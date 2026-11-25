@@ -1,0 +1,10 @@
+{
+  "seed": 202611256,
+  "nonempty_systems": 295,
+  "polynomial_linear_algebra_stabilizer_checks": 295,
+  "quotient_and_witness_reconstruction_checks": 295,
+  "safe_outer_hull_checks": 295,
+  "hidden_symmetry_example": "x1=0, x1*x2=0: full-map period 0, semantic period span(e2)",
+  "status": "PASS",
+  "scope": "The implementation uses linear algebra once a hull is supplied; test hulls are enumerated only for n<=6."
+}

@@ -1,7 +1,7 @@
 {
   "date": "2026-11-25",
-  "scope": "Round 3 additions and root coordination updates; existing historical hashes retained; excludes only the root manifest.",
-  "file_count_excluding_root_manifest": 953,
+  "scope": "Round 6 additions and root coordination updates; Round 4 and Round 5 report hashes added; existing historical hashes retained; excludes only this root manifest. Historical mathematical blobs are preserved, not all rerun or rehashed from remote in this round.",
+  "file_count_excluding_root_manifest": 982,
   "files": [
     {
       "path": ".gitignore",
@@ -10,18 +10,18 @@
     },
     {
       "path": "AGENTS.md",
-      "bytes": 2805,
-      "sha256": "3b917ae6757018b510e5c5bd514dc5ef9f158c2e66b8a629a796588f6e54c409"
+      "bytes": 4885,
+      "sha256": "65a663ab669a3caaf32a3d5e86bbe0325ccde929df5710ea97a8f51861baa835"
     },
     {
       "path": "NEXT_ROUND_P_VS_NP.md",
-      "bytes": 5491,
-      "sha256": "d28e1ac752c29a64bd719002f740d7c3164aba23ee06fac72b36b4c3d32701d4"
+      "bytes": 11189,
+      "sha256": "8564896d137ac88ae32871cd28cc4daa63a47d64e95d49b153a7c9bdcce39427"
     },
     {
       "path": "README.md",
-      "bytes": 7349,
-      "sha256": "f6e6eeca18d142aeed8a56d4a1ac0dbd391905731f3dd028d2c3cfccd9e8391f"
+      "bytes": 8861,
+      "sha256": "85b77a87777c3e2559987f017388544885b57f2c55b2622c70cc04ea212ce571"
     },
     {
       "path": "UPLOAD_STATUS.json",
@@ -4727,6 +4727,151 @@
       "path": "research/2026-11-25-pnp-round3/verify_swap_purity.py",
       "bytes": 4049,
       "sha256": "7a0b817c6f610bd22ab635ad223f41d051c405b960ce422c8663eda81fc2e475"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round4/THERMODYNAMIC_MASKING_AND_DECISION.md",
+      "bytes": 15666,
+      "sha256": "9d352164c7e3461c1b16cee644d24eee6f52119826d46279e3867f1ec9c16a98"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round5/LOCAL_DECISION_DUAL_CODES_AND_QUADRATIC_ELIMINATION.md",
+      "bytes": 20601,
+      "sha256": "7c88d41d0e92cbc3fe593053210ae4732b8004bd48e2ffbd5de466a0be248baa"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/AUDIT_ADDENDUM.md",
+      "bytes": 16296,
+      "sha256": "bb90777564b8e1a0261eb00ae776ac2379191de12fc35442bc1810cdfb430aed"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/CLAIMS.md",
+      "bytes": 5344,
+      "sha256": "fb33c60e7894a1be4820c95e0b4c70b04b4444f5a33dc80b4a3a2ddac7f648bf"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/INDEPENDENT_AUDIT.md",
+      "bytes": 18654,
+      "sha256": "b20c8d4f3c1d69438ad96800c7f56e25ad933203d844d40e4334ba4f0bdfe9c8"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/NONLINEAR_MERGING.md",
+      "bytes": 10045,
+      "sha256": "000e3787e23a78781f9c9b65254c0e83dc8465d6d0a09167039d90d187fd1e57"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/PROJECTION_TRADEOFF.md",
+      "bytes": 12884,
+      "sha256": "9f2d85e8fb248fdfb480bdd29d899b7a1175b4d42455edef277fe7b93245109d"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/QUADRATIC_FOURIER.md",
+      "bytes": 26724,
+      "sha256": "6d65cd4400fc98903a4b5bd54ddc67601e120c7facad7b3cacc94e7f66c2b0aa"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/README.md",
+      "bytes": 7942,
+      "sha256": "8ffa159f6a528ad20233f5d0f8d0e44416c9cc9bf868895fe0dfc539c27ff1d4"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/ROUND6_REPORT.md",
+      "bytes": 32523,
+      "sha256": "2e9fcced56b63296ea20560ee9a622e4b30a18d690984cae0bf1049626f3ae89"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/VERIFICATION.json",
+      "bytes": 11193,
+      "sha256": "7f1dad60d7607fd3ba8f117c4bb304d2579ed6a978ebd58574118f1a53c482d6"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/affine_symmetry.py",
+      "bytes": 5631,
+      "sha256": "94fa17e7aba615191efa49b1a0e99bd89684e300bca5e043bf6f8a41dc2811de"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/affine_symmetry_results.json",
+      "bytes": 421,
+      "sha256": "051cbbd6ff08ec929b0a84719752ef52100c6fdfde54ef706b4d9be4f0731bf2"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/audit_round6.py",
+      "bytes": 2731,
+      "sha256": "04f81f5ebb74d1f45a34a8e5a62dd4ddd075f464648b18461a33103ffc1b361b"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/audit_round6_results.json",
+      "bytes": 257,
+      "sha256": "c13e287569042462ae9cb35ce3a920c6e612a2a9d66ed1a8c259b805fd1dcfc3"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/orbit_quotient.py",
+      "bytes": 5699,
+      "sha256": "383a19056666fff997f2c6ae5629cd91af9e82cc81cf377bd37d529c5da6d12e"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/orbit_quotient_results.json",
+      "bytes": 422,
+      "sha256": "c805b773b2398a7cb5de4c214a876ea1f08c46ab740e127211549162f5a3e36c"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/quadratic_fourier_solver.py",
+      "bytes": 9555,
+      "sha256": "8f5f450c8c310de703f9de48c41b571c0097a24e0777611d2a9837cb01ddd44f"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/quadratic_fourier_solver_results.json",
+      "bytes": 3084,
+      "sha256": "cfd201319bce1b7d7f7aeccaa58dc5c30c5edf106179a2c92875d35bec4008fa"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/quadratic_fourier_verification.json",
+      "bytes": 248,
+      "sha256": "969b57d8bf28b39ba68da440a14b58372949992e4edf1b5bfcfca62d922e8ea9"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/quadratic_radical_solver.py",
+      "bytes": 8547,
+      "sha256": "bdb9cdd6073035fea7c42375fd7f5abeda1e52a5f0072ee7d9c5b35fe587ee0a"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/quadratic_radical_solver_results.json",
+      "bytes": 4699,
+      "sha256": "2a7f51ae21e3a0d36b994822cf71125a2957fe329423436650847c42028ee3db"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/run_checks.py",
+      "bytes": 1422,
+      "sha256": "62754e648d744820efa38bb280aadf0cf92d58d7c8f85859434979f3821d104a"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/semantic_elimination_results.json",
+      "bytes": 200,
+      "sha256": "0f81f5c478c6877f07a81f5e40a891d1c1560f2e0da307d9813517ac23e0eff6"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/test_orbit_quotient.py",
+      "bytes": 5095,
+      "sha256": "d819d6d816d4fb521e3d0c652329caa345d321d70b899495d1f629eb14ba7e9f"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/test_quadratic_fourier_solver.py",
+      "bytes": 4955,
+      "sha256": "c0241d2a0ee7d4280d4bbfa2c8eb8a0c6e109e9cde9f141a01c6b238b0f6f404"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/test_quadratic_radical_solver.py",
+      "bytes": 5346,
+      "sha256": "383628d9b3ed9679830479be39784ae1a3957a7ff84dd367703dbcfafcc00af8"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/verify_quadratic_fourier.py",
+      "bytes": 9345,
+      "sha256": "d0b6e20b9699f2d859c85df039bb2ad9097610c3ecac94ac60547d36ee8b2148"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round6/verify_semantic_elimination.py",
+      "bytes": 3483,
+      "sha256": "f0f347a58872bad73d439ffbe46c455671c321f6922c08dfe5c62845172312c4"
     },
     {
       "path": "research/2026-11-25-structure-pnp/SIY_Structure_PNP_20261125.md",

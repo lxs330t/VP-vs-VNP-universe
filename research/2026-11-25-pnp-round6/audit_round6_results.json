@@ -1,0 +1,8 @@
+{
+  "seed": 2026112506,
+  "translation_stabilizer_exact_checks": 503,
+  "nonempty_quadratic_systems": 503,
+  "product_separator_and_Reed_Muller_checks": 476,
+  "status": "PASS",
+  "scope": "Finite exact sanity checks; proofs are in INDEPENDENT_AUDIT.md."
+}

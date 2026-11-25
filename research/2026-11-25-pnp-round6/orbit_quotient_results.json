@@ -1,0 +1,10 @@
+{
+  "seed": 20261125,
+  "named_boundary_cases": 7,
+  "exact_orbit_and_weighted_count_instances": 80,
+  "supplied_affine_scrambling_identity_and_lift_checks": 80,
+  "corrupted_identity_certificates_rejected": 80,
+  "additional_invalid_input_cases": 4,
+  "status": "PASS",
+  "scope": "Decision/witness for supplied A(x*y)=b; optional supplied affine certificate. No general recognition and no general counting algorithm."
+}

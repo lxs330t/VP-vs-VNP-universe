@@ -1,0 +1,8 @@
+{
+  "seed": 20261125,
+  "random_systems": 510,
+  "projected_assignments": 7200,
+  "checked_forward_certificate_identities": 4610,
+  "sharp_degree_examples": 6,
+  "status": "all exact checks passed"
+}

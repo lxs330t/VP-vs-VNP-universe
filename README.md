@@ -1,10 +1,25 @@
 # VP vs VNP universe — research archive
 
-## Latest research: Round 3 (2026-11-25)
+## Latest research: Round 6 (2026-11-25)
 
-[English report and reproducibility entry](research/2026-11-25-pnp-round3/README.md). A simultaneous swap-purity bound yields a robust mixed-cut product decomposition tradeoff between term count and normalized cancellation mass. It does not prove P vs NP or unrestricted VP vs VNP. The former Round 2 archive and all historical research files remain intact. New research materials and commit messages are in English; user-facing reports are in Chinese. UPLOAD_STATUS.json records the previous verified content commit (Round 2); the Round 3 commit and verification are recorded in Git history.
+[English report](research/2026-11-25-pnp-round6/ROUND6_REPORT.md) · [code and reproducibility](research/2026-11-25-pnp-round6/README.md) · [claims and limits](research/2026-11-25-pnp-round6/CLAIMS.md) · [next research handoff](NEXT_ROUND_P_VS_NP.md).
+
+Round 6 studies effective merging in Boolean quadratic elimination. It gives a full translation-symmetry formula conditional on certified affine support, a constructive nonlinear radical/output quotient, and a decision-only product-orbit quotient whose exact counting version retains nonuniform weights. The reference algorithms and seven finite verification programs are included. The degree/auxiliary/branch tradeoff and semantic-certificate hardness results delimit these methods; they do not establish P vs NP or unrestricted VP vs VNP. Established elimination, ElimLin and Fourier ingredients are explicitly attributed.
+
+| Recent round | Research entry |
+|---|---|
+| 6: certified quadratic compression and decision quotients | [Report](research/2026-11-25-pnp-round6/ROUND6_REPORT.md) · [independent audit](research/2026-11-25-pnp-round6/INDEPENDENT_AUDIT.md) |
+| 5: a designated Gibbs marginal, dual-code controls, quadratic derivative fibers | [Report](research/2026-11-25-pnp-round5/LOCAL_DECISION_DUAL_CODES_AND_QUADRATIC_ELIMINATION.md) |
+| 4: thermodynamic masking and existential decision | [Report](research/2026-11-25-pnp-round4/THERMODYNAMIC_MASKING_AND_DECISION.md) |
+| 3: swap purity and mixed-cut cancellation mass | [Report and reproducibility](research/2026-11-25-pnp-round3/README.md) |
+
+All historical research files remain intact. New research materials and commit messages are in English; user reports are in Chinese. UPLOAD_STATUS.json is the historical Round 2 receipt. Subsequent commits and their actual file trees are recorded in Git history. The root manifest now includes the previously omitted Round 4–5 reports as well as Round 6.
 
 ---
+
+## Historical import and Rounds 1–2 record
+
+The following historical overview is preserved; its references to the then-latest second round are superseded by the reading map above.
 
 **整理日期：2026-11-25。目标仓库：[lxs330t/VP-vs-VNP-universe](https://github.com/lxs330t/VP-vs-VNP-universe)。**
 

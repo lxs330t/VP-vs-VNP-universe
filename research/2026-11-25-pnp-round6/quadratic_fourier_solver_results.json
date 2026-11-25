@@ -1,0 +1,131 @@
+{
+  "seed": 2026112507,
+  "edge_cases": [
+    {
+      "name": "zero_variables_empty",
+      "n": 0,
+      "count": 1,
+      "witness": 0,
+      "remaining_variables": 0,
+      "quadratic_dimension": 0,
+      "affine_iterations": 0,
+      "counting_gauss_sums": 1,
+      "witness_gauss_sums": 0
+    },
+    {
+      "name": "zero_variables_false",
+      "n": 0,
+      "count": 0,
+      "witness": null,
+      "remaining_variables": 0,
+      "quadratic_dimension": 0,
+      "affine_iterations": 1,
+      "counting_gauss_sums": 0,
+      "witness_gauss_sums": 0
+    },
+    {
+      "name": "free_variables",
+      "n": 5,
+      "count": 32,
+      "witness": 0,
+      "remaining_variables": 5,
+      "quadratic_dimension": 0,
+      "affine_iterations": 0,
+      "counting_gauss_sums": 1,
+      "witness_gauss_sums": 5
+    },
+    {
+      "name": "zero_equations",
+      "n": 4,
+      "count": 16,
+      "witness": 0,
+      "remaining_variables": 4,
+      "quadratic_dimension": 0,
+      "affine_iterations": 0,
+      "counting_gauss_sums": 1,
+      "witness_gauss_sums": 4
+    },
+    {
+      "name": "affine_inconsistency",
+      "n": 3,
+      "count": 0,
+      "witness": null,
+      "remaining_variables": 0,
+      "quadratic_dimension": 0,
+      "affine_iterations": 1,
+      "counting_gauss_sums": 0,
+      "witness_gauss_sums": 0
+    },
+    {
+      "name": "one_quadratic_free_variables",
+      "n": 5,
+      "count": 24,
+      "witness": 0,
+      "remaining_variables": 5,
+      "quadratic_dimension": 1,
+      "affine_iterations": 0,
+      "counting_gauss_sums": 2,
+      "witness_gauss_sums": 5
+    },
+    {
+      "name": "one_complemented_quadratic",
+      "n": 5,
+      "count": 8,
+      "witness": 3,
+      "remaining_variables": 5,
+      "quadratic_dimension": 1,
+      "affine_iterations": 0,
+      "counting_gauss_sums": 2,
+      "witness_gauss_sums": 3
+    },
+    {
+      "name": "duplicate_rows",
+      "n": 4,
+      "count": 8,
+      "witness": 0,
+      "remaining_variables": 4,
+      "quadratic_dimension": 1,
+      "affine_iterations": 0,
+      "counting_gauss_sums": 2,
+      "witness_gauss_sums": 4
+    },
+    {
+      "name": "successive_affine_elimination",
+      "n": 3,
+      "count": 2,
+      "witness": 1,
+      "remaining_variables": 1,
+      "quadratic_dimension": 0,
+      "affine_iterations": 2,
+      "counting_gauss_sums": 1,
+      "witness_gauss_sums": 1
+    },
+    {
+      "name": "hidden_affine_contradiction",
+      "n": 3,
+      "count": 0,
+      "witness": null,
+      "remaining_variables": 0,
+      "quadratic_dimension": 0,
+      "affine_iterations": 2,
+      "counting_gauss_sums": 0,
+      "witness_gauss_sums": 0
+    },
+    {
+      "name": "independent_quadratic_contradiction",
+      "n": 3,
+      "count": 0,
+      "witness": null,
+      "remaining_variables": 3,
+      "quadratic_dimension": 3,
+      "affine_iterations": 0,
+      "counting_gauss_sums": 8,
+      "witness_gauss_sums": 0
+    }
+  ],
+  "random_systems": 100,
+  "affine_fixed_point_checks": 100,
+  "equation_mixing_checks": 100,
+  "scalar_gauss_checks": 100,
+  "status": "passed"
+}

@@ -1,0 +1,10 @@
+{
+  "seed": 2026112506,
+  "gauss_checks": 700,
+  "fiber_count_checks": 540,
+  "pencil_rank_checks": 540,
+  "code_embedding_checks": 780,
+  "certificate_padding_checks": 540,
+  "isotropic_block_checks": 800,
+  "symbolic_rank_counterexample": true
+}

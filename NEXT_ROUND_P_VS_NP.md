@@ -1,3 +1,53 @@
+# Next research round: certified decision compression beyond the current quadratic quotients
+
+Updated 2026-11-25 after Round 6. Read [the latest complete report](research/2026-11-25-pnp-round6/ROUND6_REPORT.md), [claim ledger](research/2026-11-25-pnp-round6/CLAIMS.md), and [reproducible code](research/2026-11-25-pnp-round6/README.md). Preserve all historical research files. Write new material in English and report to the user in Chinese. Existing authorization covers publishing current and subsequent research to this repository; inspect the current head and use an expected-head update.
+
+## Completed checkpoint
+
+- Exact one-bit Boolean projection and its explicit forward identities; attribution to Greve–Raddum–Fløystad–Ytrehus is established.
+- Sharp degree growth and the combined degree/hidden-bit/branch inequality. These are representation bounds on an easy punctured-cube predicate.
+- Full semantic translation group from an exact affine hull; a sound subgroup from a certified outer hull; an explicit polynomially checkable sparse-identity certificate interface.
+- The common-radical/output-image quotient, reversible quadratic shear, exact free-bit multiplier, and polynomial witness lift. The implemented composite algorithm alternates it with ElimLin and then uses scalar quadratic Fourier sums.
+- A separate decision-only algorithm for a supplied product-orbit decomposition A(x⊙y)=b, optionally with a checked supplied affine scrambling. The quotient labels satisfy As=b, while exact counting retains weights 3^(k−|s|).
+- Exact resource accounting for equivalence/certificate checks; high-rank criterion coNP-completeness on easy surjective maps; Boolean matrix-completion obstruction for varying derivative blocks.
+- Targeted independent recheck of Round 4–5 dependencies, independent new proof/code reviews, and seven executed finite verification programs.
+
+Do not relabel these as unperformed future work. Established ElimLin invariance, scalar quadratic Gauss sums, the exact elimination theorem, and classical product-degree mechanisms are not new discoveries of this project. General P versus NP and unrestricted VP versus VNP remain open.
+
+## Primary next lift: varying derivative blocks with certified sections
+
+For a known common isotropic input block U, write Q(w+u)=a(w)+D(w)u. The constant-matrix case is completed by the radical/output quotient. For varying D(w), fixed-w consistency is linear, but finding a suitable Boolean w can be NP-complete, even when U is huge and explicit.
+
+Choose a concrete structural subclass extending the constant case, preferably one reached from a nontrivially coupled circuit/SAT family. Construct domains and witness sections rather than merely assuming they exist. Charge:
+
+1. The time to discover the decomposition from the actual input.
+2. The number and description sizes of domains.
+3. The construction and deterministic verification of right-inverse/consistency certificates.
+4. The residual constraint size, any degree growth, and final nonemptiness readout.
+5. The full composed witness lift, represented as an explicit circuit or list when expanded degree would grow.
+
+A general symbolic rank test over an extension field is not enough: [[z,z],[1,z]] has formal determinant z^2+z but no invertible Boolean evaluation. A large isotropic block is not enough: M(w)V=I embeds Boolean matrix completion. A universal complete semantic merge oracle is not an allowed free primitive.
+
+## Parallel positive target: complete orbit normalizers
+
+The product-orbit example suggests studying supplied or effectively discoverable affine generator families with a polynomial-time normal form, an explicit section, and tractable residual constraints. Prove orbit completeness, not merely generator invariance. Separate a many-to-one decision normalizer from a bijective coordinate change with constant free-bit multiplicity; the former can have nonuniform orbit sizes which must not be silently discarded in counting.
+
+Any recognition claim must be proved and implemented. Checking a supplied affine product decomposition is polynomial, but general recognition is not established. A short arbitrary witness map is not automatically a short certificate of its universal soundness.
+
+## Controls and universal gap
+
+Retain the punctured cube, quadratic graph equations z_i+x_i y_i=0, globally coupled product labels A(x⊙y)=b, homogeneous systems with the zero witness, and code-derived easy surjective maps whose universal high-rank certificate is hard to check. A strategy that fails on these can still be a useful restricted algorithm, but its failure is not evidence of intrinsic decision hardness.
+
+To reach P=NP requires a uniform polynomial procedure on arbitrary encoded SAT inputs, including construction and readout. To reach P≠NP through a proposed restricted normalizer requires a justified bridge to all polynomial-time Boolean algorithms or a direct universal argument. No such bridge is supplied by the current parameter bounds. Universal polynomial-size exact-hull certificates of the specified type would imply NP=coNP; no converse for that particular proof system is claimed.
+
+## Deliverable for the next independent round
+
+Close one explicit extension lemma, construct and check its algorithm, or produce a definitive counterexample to the proposed closure property. Include primary-source attribution, complete quantifiers and representation costs, independent review, and finite exact controls. Publish the English result and verify the actual remote commit. Do not claim an unattended background or scheduled process unless one has actually been created.
+
+---
+
+## Earlier handoffs, preserved for history
+
 # Next research round: P vs NP
 
 Updated 2026-11-25. Read [Round 3](research/2026-11-25-pnp-round3/SWAP_PURITY_AND_CANCELLATION.md). Preserve all existing research files. Write new repository material in English and report in Chinese.
