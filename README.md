@@ -1,5 +1,11 @@
 # VP vs VNP universe — research archive
 
+## Latest research: Round 3 (2026-11-25)
+
+[English report and reproducibility entry](research/2026-11-25-pnp-round3/README.md). A simultaneous swap-purity bound yields a robust mixed-cut product decomposition tradeoff between term count and normalized cancellation mass. It does not prove P vs NP or unrestricted VP vs VNP. The former Round 2 archive and all historical research files remain intact. New research materials and commit messages are in English; user-facing reports are in Chinese. UPLOAD_STATUS.json records the previous verified content commit (Round 2); the Round 3 commit and verification are recorded in Git history.
+
+---
+
 **整理日期：2026-11-25。目标仓库：[lxs330t/VP-vs-VNP-universe](https://github.com/lxs330t/VP-vs-VNP-universe)。**
 
 本目录收束本项目可取得的历史归档、OpenAI / Anthropic 对照与新颖性审计，以及从 SIY.Z 的研究思路出发开展的 P vs NP 独立探索。

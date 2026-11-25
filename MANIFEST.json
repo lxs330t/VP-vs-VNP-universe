@@ -1,7 +1,7 @@
 {
   "date": "2026-11-25",
-  "scope": "Verified initial archive and completed P vs NP round 2, with publication receipt; excludes only this root manifest.",
-  "file_count_excluding_root_manifest": 949,
+  "scope": "Round 3 additions and root coordination updates; existing historical hashes retained; excludes only the root manifest.",
+  "file_count_excluding_root_manifest": 953,
   "files": [
     {
       "path": ".gitignore",
@@ -10,18 +10,18 @@
     },
     {
       "path": "AGENTS.md",
-      "bytes": 2150,
-      "sha256": "993d8ce68d040d03238269aa19980bf64b3cdbf9b50d93d1c959b40d3a8f53e1"
+      "bytes": 2805,
+      "sha256": "3b917ae6757018b510e5c5bd514dc5ef9f158c2e66b8a629a796588f6e54c409"
     },
     {
       "path": "NEXT_ROUND_P_VS_NP.md",
-      "bytes": 4215,
-      "sha256": "308f6113929e5baec3976891f6a40fa364c9feb37d10908043858d98e79db01c"
+      "bytes": 5491,
+      "sha256": "d28e1ac752c29a64bd719002f740d7c3164aba23ee06fac72b36b4c3d32701d4"
     },
     {
       "path": "README.md",
-      "bytes": 6708,
-      "sha256": "ea552e0b6ed0a44ee757816305ea14498c8be9e27032983111ed5c53f7142c2e"
+      "bytes": 7349,
+      "sha256": "f6e6eeca18d142aeed8a56d4a1ac0dbd391905731f3dd028d2c3cfccd9e8391f"
     },
     {
       "path": "UPLOAD_STATUS.json",
@@ -4707,6 +4707,26 @@
       "path": "research/2026-11-25-pnp-round2/verify_independent_source_audit.py",
       "bytes": 5044,
       "sha256": "9761f15332ddf08d0481f8c365daf845290443b17990879f3833e0d59114b44a"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round3/README.md",
+      "bytes": 854,
+      "sha256": "b3e5744b68b8beeadb827d243de91318f2ffcb676e147a9685e9ecb38b3a527d"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round3/SWAP_PURITY_AND_CANCELLATION.md",
+      "bytes": 19144,
+      "sha256": "24d5d438a32f3bf7340edfe6d2afd71f3cd7182c8412b1a7385ec114e3fe2eb1"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round3/VERIFICATION.json",
+      "bytes": 765,
+      "sha256": "379ae9d93fff421de1a3c2756cd05bd891522330d471a0b70f30a4db0bdb2e26"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round3/verify_swap_purity.py",
+      "bytes": 4049,
+      "sha256": "7a0b817c6f610bd22ab635ad223f41d051c405b960ce422c8663eda81fc2e475"
     },
     {
       "path": "research/2026-11-25-structure-pnp/SIY_Structure_PNP_20261125.md",

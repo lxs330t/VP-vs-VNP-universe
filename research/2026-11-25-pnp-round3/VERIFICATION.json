@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-25",
+  "status": "passed",
+  "scope": "Finite Python checks executed interactively; no Lean run or independent second-agent audit. The reproduction script records equivalent checks.",
+  "balanced_cut_checks": [
+    6,
+    20,
+    50,
+    70,
+    50
+  ],
+  "balanced_cut_total": 196,
+  "weighted_coefficient_checks": [
+    5,
+    25,
+    125
+  ],
+  "weighted_coefficient_total": 155,
+  "graphs": [
+    "two disjoint edges",
+    "C5",
+    "K3,3",
+    "C7 plus three chords",
+    "K6"
+  ],
+  "tests": [
+    "integer swap purity identity",
+    "conditional matched-edge failure bound",
+    "global purity inequality",
+    "exact disjointness submatrix",
+    "direct square-free coefficient versus weighted independent-set partition function"
+  ]
+}

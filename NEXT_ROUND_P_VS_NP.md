@@ -1,3 +1,13 @@
+# Next research round: P vs NP
+
+Updated 2026-11-25. Read [Round 3](research/2026-11-25-pnp-round3/SWAP_PURITY_AND_CANCELLATION.md). Preserve all existing research files. Write new repository material in English and report in Chinese.
+
+The exact weighted specialization, boundary merge, fixed-cut support rank, swap-purity theorem and mixed-cut norm bounds are completed. Do not repackage them as future tasks. The full Boolean question is open. The old graph-tensor signed rank problem with unbounded cancellation is also open.
+
+Next focus: decision-specific representations preserving existential projection without universal weighted queries. A general polynomial-time simulation into small universal linear states or polynomial-mass balanced decompositions is already ruled out by the easy independent-set control. Test any proposed new invariant on arbitrary overlapping Boolean gates, threshold readouts, adaptivity, and the actual rank-two SAT reduction. For the old algebraic route, derive a source-generation-specific mass bound or a cancellation-insensitive certificate; polynomial bit length does not imply polynomial mass. Provide an actual proof or counterexample and full costs, not an unsupported sufficient conjecture.
+
+## Previous Round 2 handoff (preserved)
+
 # 后续研究交接：P vs NP 主目标
 
 更新：2026-11-25。用户已明确授权本研究线当前及后续结果上传本仓库；继续保留远端新改动，使用 expected-head 更新，不重复询问授权。
