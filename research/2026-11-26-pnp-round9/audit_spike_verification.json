@@ -1,0 +1,135 @@
+{
+  "duality_subsets": 3048,
+  "spikes": [
+    {
+      "r": 3,
+      "clauses": 7,
+      "rank": 6,
+      "maximum_deficiency": 1,
+      "unique_core": true,
+      "count": 0,
+      "dp_syndrome_dimension": 2
+    },
+    {
+      "r": 4,
+      "clauses": 9,
+      "rank": 8,
+      "maximum_deficiency": 1,
+      "unique_core": true,
+      "count": 24,
+      "dp_syndrome_dimension": 2
+    },
+    {
+      "r": 5,
+      "clauses": 11,
+      "rank": 10,
+      "maximum_deficiency": 1,
+      "unique_core": true,
+      "count": 0,
+      "dp_syndrome_dimension": 2
+    },
+    {
+      "r": 6,
+      "clauses": 13,
+      "rank": 12,
+      "maximum_deficiency": 1,
+      "unique_core": true,
+      "count": 96,
+      "dp_syndrome_dimension": 2
+    },
+    {
+      "r": 7,
+      "clauses": 15,
+      "rank": 14,
+      "maximum_deficiency": 1,
+      "unique_core": true,
+      "count": 0,
+      "dp_syndrome_dimension": 2
+    }
+  ],
+  "affine_scrambled_cases": 72,
+  "unique_solution_controls": [
+    {
+      "n": 2,
+      "variables": 3,
+      "clauses": 4,
+      "rank": 3,
+      "maximum_deficiency": 1,
+      "unique_full_core": true,
+      "count": 1
+    },
+    {
+      "n": 3,
+      "variables": 4,
+      "clauses": 5,
+      "rank": 4,
+      "maximum_deficiency": 1,
+      "unique_full_core": true,
+      "count": 1
+    },
+    {
+      "n": 4,
+      "variables": 5,
+      "clauses": 6,
+      "rank": 5,
+      "maximum_deficiency": 1,
+      "unique_full_core": true,
+      "count": 1
+    },
+    {
+      "n": 5,
+      "variables": 6,
+      "clauses": 7,
+      "rank": 6,
+      "maximum_deficiency": 1,
+      "unique_full_core": true,
+      "count": 1
+    },
+    {
+      "n": 6,
+      "variables": 7,
+      "clauses": 8,
+      "rank": 7,
+      "maximum_deficiency": 1,
+      "unique_full_core": true,
+      "count": 1
+    },
+    {
+      "n": 7,
+      "variables": 8,
+      "clauses": 9,
+      "rank": 8,
+      "maximum_deficiency": 1,
+      "unique_full_core": true,
+      "count": 1
+    },
+    {
+      "n": 8,
+      "variables": 9,
+      "clauses": 10,
+      "rank": 9,
+      "maximum_deficiency": 1,
+      "unique_full_core": true,
+      "count": 1
+    }
+  ],
+  "large_supplied_then_discovered_geometry": {
+    "r": 100,
+    "variables": 200,
+    "clauses": 201,
+    "q": 2,
+    "count": "1901475900342344102245054808064",
+    "status": "SAT"
+  },
+  "quotient_center_arbitrary_cases": 168,
+  "large_sparse_unique_solution": {
+    "variables": 101,
+    "clauses": 102,
+    "h": 1,
+    "q": 1,
+    "count": 1,
+    "status": "SAT"
+  },
+  "status": "PASS",
+  "seconds": 7.778275
+}

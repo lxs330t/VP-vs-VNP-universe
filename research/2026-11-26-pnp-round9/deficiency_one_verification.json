@@ -1,0 +1,38 @@
+{
+  "symmetric_subclass": {
+    "exhaustive_dimensions": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "symmetric_matrices": 33866,
+    "functional_targets": 1065508
+  },
+  "exact_controls": {
+    "fano": {
+      "variables": 6,
+      "clauses": 7,
+      "maximum_deficiency": 1
+    },
+    "spread": {
+      "variables": 4,
+      "clauses": 5,
+      "maximum_deficiency": 1
+    },
+    "nonsymmetric_cycle": {
+      "matrix_rows": [
+        5,
+        3,
+        6
+      ],
+      "solution_bitmasks": [
+        0,
+        7
+      ]
+    }
+  },
+  "status": "PASS",
+  "arithmetic": "exact F2 integer bit operations"
+}

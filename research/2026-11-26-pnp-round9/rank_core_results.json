@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "arithmetic": "exact F2 integer masks",
+  "checks": {
+    "exhaustive_d0_t3": 64,
+    "exhaustive_d1_t3": 4096,
+    "exhaustive_d2_t2": 4096,
+    "random_full_semantics": 1200,
+    "invertible_affine_covariance": 240,
+    "conditional_affine_restrictions": 240,
+    "single_core_clause_branch_preserves_deficiency": 888,
+    "raw_fingerprint_counterexample": 1,
+    "core_fingerprint_equivalence": 9936
+  },
+  "large_core_controls": [
+    {
+      "dimension": 1,
+      "core_size": 2,
+      "deficiency": 1,
+      "satisfiable": false
+    },
+    {
+      "dimension": 1,
+      "core_size": 2,
+      "deficiency": 1,
+      "satisfiable": true
+    },
+    {
+      "dimension": 2,
+      "core_size": 3,
+      "deficiency": 1,
+      "satisfiable": false
+    },
+    {
+      "dimension": 2,
+      "core_size": 3,
+      "deficiency": 1,
+      "satisfiable": true
+    },
+    {
+      "dimension": 3,
+      "core_size": 4,
+      "deficiency": 1,
+      "satisfiable": false
+    },
+    {
+      "dimension": 3,
+      "core_size": 4,
+      "deficiency": 1,
+      "satisfiable": true
+    },
+    {
+      "dimension": 5,
+      "core_size": 6,
+      "deficiency": 1,
+      "satisfiable": false
+    },
+    {
+      "dimension": 5,
+      "core_size": 6,
+      "deficiency": 1,
+      "satisfiable": true
+    },
+    {
+      "dimension": 10,
+      "core_size": 11,
+      "deficiency": 1,
+      "satisfiable": false
+    },
+    {
+      "dimension": 10,
+      "core_size": 11,
+      "deficiency": 1,
+      "satisfiable": true
+    },
+    {
+      "dimension": 24,
+      "core_size": 25,
+      "deficiency": 1,
+      "satisfiable": false
+    },
+    {
+      "dimension": 24,
+      "core_size": 25,
+      "deficiency": 1,
+      "satisfiable": true
+    }
+  ],
+  "limits": [
+    "Finite checks do not replace the proofs.",
+    "No general core SAT solver is implemented.",
+    "Core preprocessing preserves existence and an affine witness section, not exact counts."
+  ]
+}

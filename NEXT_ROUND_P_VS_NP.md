@@ -1,3 +1,35 @@
+# Active continuation: the exceptional deficiency-one target
+
+Updated 2026-11-26 after the first Round 9 checkpoint. Read the [integrated
+report](research/2026-11-26-pnp-round9/ROUND9_REPORT.md), [claim ledger](research/2026-11-26-pnp-round9/CLAIMS.md),
+[precise next targets](research/2026-11-26-pnp-round9/NEXT_TARGETS.md),
+[primary literature audit](research/2026-11-26-pnp-round9/literature_audit.md),
+and [actual execution record](research/2026-11-26-pnp-round9/EXECUTION_LOG.md).
+
+The basic canonical-core reduction and the deterministic all-but-one witness
+cover are completed. A directly relevant primary preprint already contains
+the parameter/core and a randomized 2^k algorithm; do not repeat them as new.
+The current intrinsic target is an isolated nonsymmetric binary complementarity
+component, equivalently the one candidate target left by the critical-core
+cover. All other targets already have constructible witnesses.
+
+Follow NEXT_TARGETS.md for the precise principal-minor-support-inclusion gap,
+small-center and cyclic-cover controls, and possible parity/twin quotients.
+The known equality test for principal minors does not close support inclusion.
+An efficient prescribed-member solution cannot be inferred from the paired
+diagonal oracle. Bounded deficiency alone does not cover the general hard
+wiring, where the parameter can grow linearly.
+
+Write English proofs, code and commits; report to the user in Chinese. Perform
+new derivations, counterexamples and necessary exact checks, then publish and
+read back the checkpoint using the existing authorization. Record actual
+execution timestamps. Hourly scheduled continuations in the six-hour window
+are not six already-completed hours of uninterrupted reasoning.
+
+---
+
+## Historical Round 8 handoff (superseded by the active targets above)
+
 # Next research round: collective relations with compositional support certificates
 
 Updated 2026-11-25 after Round 8. Read [the integrated report](research/2026-11-25-pnp-round8/ROUND8_REPORT.md), [claim ledger](research/2026-11-25-pnp-round8/CLAIMS.md), [primary-source scope](research/2026-11-25-pnp-round8/SOURCES_AND_PROVENANCE.md), and [code and reproducibility](research/2026-11-25-pnp-round8/README.md). Preserve historical mathematical files. Use English for research and commits, Chinese for the user. Standing authorization covers publication; inspect the remote head, preserve concurrent changes and verify an expected-head nonforce update.

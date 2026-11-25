@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "arithmetic": "exact F2",
+  "counts": {
+    "critical_targets": 5329,
+    "normalization_points": 37895,
+    "immediate_SAT": 309,
+    "SAT": 3768,
+    "UNSAT": 204,
+    "UNKNOWN": 1897,
+    "full_preprocessing_instances": 5869
+  },
+  "scope": "all normalized points per tested critical target; all original witnesses checked"
+}

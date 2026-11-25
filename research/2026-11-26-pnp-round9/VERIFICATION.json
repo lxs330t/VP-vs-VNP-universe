@@ -1,0 +1,777 @@
+{
+  "checkpoint": "Round 9 initial active checkpoint",
+  "snapshot_utc": "2026-11-25T17:44:10+00:00",
+  "arithmetic": "exact binary integer-mask algebra; exact integer counts",
+  "records": [
+    {
+      "record": "rank_core_results.json",
+      "scripts": [
+        "verify_rank_core.py"
+      ],
+      "status": "PASS",
+      "sha256": "33aa6e5dd33843eb78662484ca1bad6d6c3c8337096e83a0cff727a02ac1c9b7",
+      "reported_result": {
+        "status": "PASS",
+        "arithmetic": "exact F2 integer masks",
+        "checks": {
+          "exhaustive_d0_t3": 64,
+          "exhaustive_d1_t3": 4096,
+          "exhaustive_d2_t2": 4096,
+          "random_full_semantics": 1200,
+          "invertible_affine_covariance": 240,
+          "conditional_affine_restrictions": 240,
+          "single_core_clause_branch_preserves_deficiency": 888,
+          "raw_fingerprint_counterexample": 1,
+          "core_fingerprint_equivalence": 9936
+        },
+        "large_core_controls": [
+          {
+            "dimension": 1,
+            "core_size": 2,
+            "deficiency": 1,
+            "satisfiable": false
+          },
+          {
+            "dimension": 1,
+            "core_size": 2,
+            "deficiency": 1,
+            "satisfiable": true
+          },
+          {
+            "dimension": 2,
+            "core_size": 3,
+            "deficiency": 1,
+            "satisfiable": false
+          },
+          {
+            "dimension": 2,
+            "core_size": 3,
+            "deficiency": 1,
+            "satisfiable": true
+          },
+          {
+            "dimension": 3,
+            "core_size": 4,
+            "deficiency": 1,
+            "satisfiable": false
+          },
+          {
+            "dimension": 3,
+            "core_size": 4,
+            "deficiency": 1,
+            "satisfiable": true
+          },
+          {
+            "dimension": 5,
+            "core_size": 6,
+            "deficiency": 1,
+            "satisfiable": false
+          },
+          {
+            "dimension": 5,
+            "core_size": 6,
+            "deficiency": 1,
+            "satisfiable": true
+          },
+          {
+            "dimension": 10,
+            "core_size": 11,
+            "deficiency": 1,
+            "satisfiable": false
+          },
+          {
+            "dimension": 10,
+            "core_size": 11,
+            "deficiency": 1,
+            "satisfiable": true
+          },
+          {
+            "dimension": 24,
+            "core_size": 25,
+            "deficiency": 1,
+            "satisfiable": false
+          },
+          {
+            "dimension": 24,
+            "core_size": 25,
+            "deficiency": 1,
+            "satisfiable": true
+          }
+        ],
+        "limits": [
+          "Finite checks do not replace the proofs.",
+          "No general core SAT solver is implemented.",
+          "Core preprocessing preserves existence and an affine witness section, not exact counts."
+        ]
+      }
+    },
+    {
+      "record": "candidate_hole_results.json",
+      "scripts": [
+        "verify_candidate_hole.py"
+      ],
+      "status": "PASS",
+      "sha256": "52697e62238459b43f0b34138a83750d227491ce62205f68fef435ef6f9a6daa",
+      "reported_result": {
+        "status": "PASS",
+        "exhaustive_normal_arrangements_by_rank": {
+          "0": 1,
+          "1": 9,
+          "2": 2322
+        },
+        "random_critical_arrangements_by_rank": {
+          "3": 35,
+          "4": 25,
+          "5": 15,
+          "6": 8
+        },
+        "all_targets_checked": true,
+        "chart_singleton_identities_checked": true,
+        "support_types": {
+          "full": 272,
+          "punctured": 2143
+        },
+        "full_candidate_must_remain_unknown": "full",
+        "fano_control": "punctured"
+      }
+    },
+    {
+      "record": "deficiency_one_verification.json",
+      "scripts": [
+        "deficiency_one_verification.py"
+      ],
+      "status": "PASS",
+      "sha256": "2efe012a62d8611da08db90d617cdbb6ec69353b617740584b2e7d06e9000a82",
+      "reported_result": {
+        "symmetric_subclass": {
+          "exhaustive_dimensions": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "symmetric_matrices": 33866,
+          "functional_targets": 1065508
+        },
+        "exact_controls": {
+          "fano": {
+            "variables": 6,
+            "clauses": 7,
+            "maximum_deficiency": 1
+          },
+          "spread": {
+            "variables": 4,
+            "clauses": 5,
+            "maximum_deficiency": 1
+          },
+          "nonsymmetric_cycle": {
+            "matrix_rows": [
+              5,
+              3,
+              6
+            ],
+            "solution_bitmasks": [
+              0,
+              7
+            ]
+          }
+        },
+        "status": "PASS",
+        "arithmetic": "exact F2 integer bit operations"
+      }
+    },
+    {
+      "record": "complementarity_scc_verification.json",
+      "scripts": [
+        "complementarity_scc.py"
+      ],
+      "status": "PASS",
+      "sha256": "7dce0e20f894f136bee80f62837fc67836a47d45aa45d5bef819e98aaf53187a",
+      "reported_result": {
+        "status": "PASS",
+        "exhaustive_dimensions": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "accepted_matrices": 30562,
+        "unsupported_matrices": 35504,
+        "additional_random_dimensions": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "additional_accepted_random_matrices": 696
+      }
+    },
+    {
+      "record": "complementarity_solver_results.json",
+      "scripts": [
+        "verify_complementarity_solver.py"
+      ],
+      "status": "PASS",
+      "sha256": "db5cdd00c0a01d756de94ce35a55ce13da266a30e82949cc238599924e0f8adf",
+      "reported_result": {
+        "status": "PASS",
+        "arithmetic": "exact F2",
+        "counts": {
+          "critical_targets": 5329,
+          "normalization_points": 37895,
+          "immediate_SAT": 309,
+          "SAT": 3768,
+          "UNSAT": 204,
+          "UNKNOWN": 1897,
+          "full_preprocessing_instances": 5869
+        },
+        "scope": "all normalized points per tested critical target; all original witnesses checked"
+      }
+    },
+    {
+      "record": "paired_diagonal_results.json",
+      "scripts": [
+        "verify_paired_diagonal.py"
+      ],
+      "status": "PASS",
+      "sha256": "9d2f5f7dfdd5fbaf4d860d529f4c237e9344a309ab6384733d82ebd003f187b8",
+      "reported_result": {
+        "status": "PASS",
+        "exhaustive_strong_dimensions": [
+          1,
+          2,
+          3
+        ],
+        "exhaustive_pair_queries": 7094,
+        "additional_pair_queries": 160,
+        "activated_full_span_examples": 42,
+        "isolated_cyclic7_frontier": "UNSAT by exhaustive check, UNKNOWN from restricted solver"
+      }
+    },
+    {
+      "record": "audit_spike_verification.json",
+      "scripts": [
+        "verify_audit_spike_geometry.py"
+      ],
+      "status": "PASS",
+      "sha256": "7a7432fa008eae080a8298c298439fb33b7caefb01dc7dce03f14926e8ef71e6",
+      "reported_result": {
+        "duality_subsets": 3048,
+        "spikes": [
+          {
+            "r": 3,
+            "clauses": 7,
+            "rank": 6,
+            "maximum_deficiency": 1,
+            "unique_core": true,
+            "count": 0,
+            "dp_syndrome_dimension": 2
+          },
+          {
+            "r": 4,
+            "clauses": 9,
+            "rank": 8,
+            "maximum_deficiency": 1,
+            "unique_core": true,
+            "count": 24,
+            "dp_syndrome_dimension": 2
+          },
+          {
+            "r": 5,
+            "clauses": 11,
+            "rank": 10,
+            "maximum_deficiency": 1,
+            "unique_core": true,
+            "count": 0,
+            "dp_syndrome_dimension": 2
+          },
+          {
+            "r": 6,
+            "clauses": 13,
+            "rank": 12,
+            "maximum_deficiency": 1,
+            "unique_core": true,
+            "count": 96,
+            "dp_syndrome_dimension": 2
+          },
+          {
+            "r": 7,
+            "clauses": 15,
+            "rank": 14,
+            "maximum_deficiency": 1,
+            "unique_core": true,
+            "count": 0,
+            "dp_syndrome_dimension": 2
+          }
+        ],
+        "affine_scrambled_cases": 72,
+        "unique_solution_controls": [
+          {
+            "n": 2,
+            "variables": 3,
+            "clauses": 4,
+            "rank": 3,
+            "maximum_deficiency": 1,
+            "unique_full_core": true,
+            "count": 1
+          },
+          {
+            "n": 3,
+            "variables": 4,
+            "clauses": 5,
+            "rank": 4,
+            "maximum_deficiency": 1,
+            "unique_full_core": true,
+            "count": 1
+          },
+          {
+            "n": 4,
+            "variables": 5,
+            "clauses": 6,
+            "rank": 5,
+            "maximum_deficiency": 1,
+            "unique_full_core": true,
+            "count": 1
+          },
+          {
+            "n": 5,
+            "variables": 6,
+            "clauses": 7,
+            "rank": 6,
+            "maximum_deficiency": 1,
+            "unique_full_core": true,
+            "count": 1
+          },
+          {
+            "n": 6,
+            "variables": 7,
+            "clauses": 8,
+            "rank": 7,
+            "maximum_deficiency": 1,
+            "unique_full_core": true,
+            "count": 1
+          },
+          {
+            "n": 7,
+            "variables": 8,
+            "clauses": 9,
+            "rank": 8,
+            "maximum_deficiency": 1,
+            "unique_full_core": true,
+            "count": 1
+          },
+          {
+            "n": 8,
+            "variables": 9,
+            "clauses": 10,
+            "rank": 9,
+            "maximum_deficiency": 1,
+            "unique_full_core": true,
+            "count": 1
+          }
+        ],
+        "large_supplied_then_discovered_geometry": {
+          "r": 100,
+          "variables": 200,
+          "clauses": 201,
+          "q": 2,
+          "count": "1901475900342344102245054808064",
+          "status": "SAT"
+        },
+        "quotient_center_arbitrary_cases": 168,
+        "large_sparse_unique_solution": {
+          "variables": 101,
+          "clauses": 102,
+          "h": 1,
+          "q": 1,
+          "count": 1,
+          "status": "SAT"
+        },
+        "status": "PASS",
+        "seconds": 7.778275
+      }
+    },
+    {
+      "record": "dense_direction_results.json",
+      "scripts": [
+        "verify_dense_directions.py"
+      ],
+      "status": "PASS",
+      "sha256": "8d3fe644f3c9b3a9e9bf603bb0da63b80a6383761e8182d3bfd2b93c3a24d9ff",
+      "reported_result": {
+        "status": "PASS",
+        "dimension": 15,
+        "clause_count": 16,
+        "max_rank_deficiency": 1,
+        "minimum_core": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "nonzero_directions_checked": 32767,
+        "minimum_active_clauses": 4,
+        "example_minimizer": 8343,
+        "proper_subfamilies_checked": 65535,
+        "known_satisfying_assignment": 0,
+        "rows": [
+          [
+            25480,
+            2920
+          ],
+          [
+            11315,
+            8946
+          ],
+          [
+            17478,
+            6035
+          ],
+          [
+            27886,
+            16194
+          ],
+          [
+            24513,
+            17063
+          ],
+          [
+            14056,
+            27036
+          ],
+          [
+            22601,
+            3500
+          ],
+          [
+            12263,
+            7991
+          ],
+          [
+            24460,
+            29869
+          ],
+          [
+            14197,
+            4454
+          ],
+          [
+            9899,
+            2071
+          ],
+          [
+            26892,
+            9618
+          ],
+          [
+            21455,
+            20440
+          ],
+          [
+            12012,
+            29812
+          ],
+          [
+            23497,
+            27975
+          ],
+          [
+            10200,
+            16560
+          ]
+        ],
+        "constants": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "seed": 2611261501,
+        "attempt": 1,
+        "interpretation": "No low-occurrence direction is forced by deficiency one; this example is easy because zero is a known witness."
+      }
+    },
+    {
+      "record": "principal_kernel_results.json",
+      "scripts": [
+        "principal_kernel.py"
+      ],
+      "status": "PASS",
+      "sha256": "0347513aff3215101bda548c63beebd35e1cfdc94fad942b9bdee84f2e753c4c",
+      "reported_result": {
+        "status": "PASS",
+        "checks": {
+          "target_checks": 5764,
+          "minimal_witness_pivot_checks": 4346,
+          "triangular_matrices": 75,
+          "matrices": 630
+        },
+        "pme_does_not_determine_target_answer": {
+          "A_rows": [
+            0,
+            3
+          ],
+          "B_rows": [
+            0,
+            2
+          ],
+          "target": 2,
+          "K_A": [
+            0,
+            1,
+            3
+          ],
+          "K_B": [
+            0,
+            1
+          ]
+        },
+        "limits": [
+          "General checks enumerate exponentially many principal subsets/points.",
+          "No polynomial principal-minor-equivalence reduction is established.",
+          "Triangular algorithm is polynomial and outputs actual generators."
+        ]
+      }
+    },
+    {
+      "record": "cyclic_cover_control_verification.json",
+      "scripts": [
+        "audit_cyclic_cover_control.py"
+      ],
+      "status": "PASS",
+      "sha256": "2341b05617cad84a438a36de1d4e6a103d3139a7d47f416a0dde036fd222e7e5",
+      "reported_result": {
+        "clauses": [
+          [
+            1,
+            7,
+            3
+          ],
+          [
+            2,
+            14,
+            3
+          ],
+          [
+            4,
+            28,
+            3
+          ],
+          [
+            8,
+            56,
+            3
+          ],
+          [
+            16,
+            15,
+            1
+          ],
+          [
+            32,
+            30,
+            1
+          ],
+          [
+            63,
+            60,
+            0
+          ]
+        ],
+        "rank": 6,
+        "maximum_deficiency": 1,
+        "unique_full_core": true,
+        "count": 0,
+        "K_size": 8,
+        "K_span_dimension": 6,
+        "minimum_direction_occurrence": 3,
+        "paired_alternating_form_normal_rows": [
+          42,
+          1,
+          40,
+          5,
+          32,
+          21
+        ],
+        "input_center_min_cost": 8,
+        "ambient_centers_dim_at_most_two": 715,
+        "qualifying_high_savings_centers": 0,
+        "best_ambient_center": {
+          "basis": [
+            1,
+            28
+          ],
+          "h": 2,
+          "q": 4,
+          "cost": 6
+        },
+        "blowup_m2": {
+          "assignments_checked": 16384,
+          "K_size": 449,
+          "projected_K_size": 8,
+          "odd_parity_count": 0
+        },
+        "status": "PASS",
+        "seconds": 0.085197
+      }
+    },
+    {
+      "record": "critical_geometry_search.json",
+      "scripts": [
+        "explore_critical_geometry.py"
+      ],
+      "status": "FINITE_SEARCH_ONLY",
+      "sha256": "b4b88a8c4b5bd4278478509f357a5fff8aa6b67a7fb2121d5c2d4c9418d0a57a",
+      "reported_result": {
+        "status": "FINITE_SEARCH_ONLY",
+        "records": [
+          {
+            "rank": 3,
+            "attempts_budget": 4000,
+            "critical_checked": 3727,
+            "punctured": 469,
+            "anisotropic_punctured": 0
+          },
+          {
+            "rank": 4,
+            "attempts_budget": 3000,
+            "critical_checked": 703,
+            "punctured": 47,
+            "anisotropic_punctured": 30
+          }
+        ],
+        "counterexample_to_low_direction_or_isotropy": {
+          "rank": 4,
+          "rows": [
+            [
+              2,
+              7
+            ],
+            [
+              14,
+              13
+            ],
+            [
+              5,
+              14
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              11,
+              1
+            ]
+          ],
+          "constants": 159,
+          "minimum_affected_clauses": 3,
+          "omega": [
+            10,
+            13,
+            10,
+            7
+          ]
+        }
+      }
+    }
+  ],
+  "independent_audits": [
+    "The core-algorithm agent independently audited candidate_hole.py and reran verify_candidate_hole.py: PASS.",
+    "The root and literature-audit agent independently read and audited the retrieved rank-deficiency preprint; its full evaluator and claimed Lean files were not rebuilt.",
+    "The root cross-checked integrated theorem statements and original-source witness/UNKNOWN conventions.",
+    "Final integrated-document audit by the core-algorithm researcher found no concrete blocker; see INDEPENDENT_CHECKPOINT_AUDIT.md."
+  ],
+  "limits": [
+    "Finite exhaustive and seeded checks supplement the written asymptotic proofs.",
+    "UNKNOWN and UNSUPPORTED are legitimate solver outcomes, not UNSAT.",
+    "A candidate exceptional point can be satisfiable.",
+    "No general deterministic deficiency-one algorithm or P-versus-NP result is established.",
+    "No Lean kernel replay was performed; scheduled future research is not counted as completed."
+  ],
+  "publication_static_checks": {
+    "python_syntax": "PASS",
+    "python_files": 17,
+    "json_parse": "PASS",
+    "json_files_at_check": 12,
+    "root_relative_link_count": 63,
+    "root_relative_links": "PASS against the remote base tree plus new checkpoint paths"
+  }
+}

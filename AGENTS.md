@@ -10,7 +10,7 @@ Do not ask for the same upload authorization again. Do not substitute another re
 
 Read UPLOAD_STATUS.json for the verified import record. Repository access is established. Before any later write, inspect the current remote head and preserve concurrent changes. Never force-push over unseen work. Verify the remote commit and file tree before reporting a successful upload.
 
-The first two dated research directories are preserved handoff snapshots. The latest research is research/2026-11-25-pnp-round8/. Read its README.md, ROUND8_REPORT.md, CLAIMS.md and independent audits. Earlier statements that the repository URL was unknown are superseded by this root. Historical mathematical files remain unchanged; current interpretation is governed by the applicable novelty audits, CLAIMS.md and ERRATA.md.
+The first two dated research directories are preserved handoff snapshots. The latest research is research/2026-11-26-pnp-round9/. Read its README.md, ROUND9_REPORT.md, CLAIMS.md, NEXT_TARGETS.md and EXECUTION_LOG.md. Round 9 is the initial checkpoint in the requested six-hour research window; scheduled continuations are not completed research. Earlier statements that the repository URL was unknown are superseded by this root. Historical mathematical files remain unchanged; current interpretation is governed by the applicable novelty audits, CLAIMS.md and ERRATA.md.
 
 ## Next research round
 
@@ -47,7 +47,7 @@ Keep three notions of order separate: F2 algebraic degree, original-input real W
 
 The next lift should construct useful task-specific coordinates or aggregate coefficients for a coupled family beyond the solved controls, charging discovery, moment access, multiplication/readout correctness, precision and witness recovery. The exact operator state threshold after operators are supplied is already solved; discovering useful operators from arbitrary SAT is not. A failed operator certificate returns UNKNOWN. High correlation order or large retained rank on an easy affine/product example is not an unrestricted lower bound. Established flat extension, Prony, Krawtchouk and null-design results must retain attribution. No universal closure guarantee, global priority claim, P-versus-NP result or Lean formalization is established.
 
-## Current Round 8 checkpoint
+## Historical Round 8 checkpoint
 
 Start with research/2026-11-25-pnp-round8/ROUND8_REPORT.md, CLAIMS.md, SOURCES_AND_PROVENANCE.md, README.md and the current root handoff. The round applies the proof-universe, lift-proof-structure and physical-insight skills to an actual coupled extension, not only a roadmap.
 
@@ -64,3 +64,36 @@ Exact graph fiber counts equal a scaled sink-free orientation count at the speci
 For a shifted t-block chain, exact expanded Walsh exclusion needs D=2^(t+1) characters. Near-full K>=D-1 applies to the generic 2^(-3t) threshold; using a separately certified 2^(-2t) fiber threshold gives only K>D/2. Factored and source-compositional proofs can remain short. Uniform polynomial construction of the minimal attained-energy polynomial is equivalent to P=NP, but polynomial output size and the universal nonminimal annihilator do not construct it. No exact-counting consequence from P=NP is assumed.
 
 The next lift should handle collective relations among growing families of non-affine local supports while keeping products symbolic and preserving witness sections. The fixed three-plane motif, bounded-width recurrence and all other completed subroutines must not be repackaged as future work. Test any extension on the fixed-k coloring family and charge construction, verification, intermediate description and readout. General P versus NP, global novelty and Lean formalization remain unestablished.
+
+
+## Current Round 9 checkpoint
+
+Start with research/2026-11-26-pnp-round9/ROUND9_REPORT.md, CLAIMS.md,
+NEXT_TARGETS.md, literature_audit.md, principal_kernel.md and VERIFICATION.json.
+The canonical rank-deficiency core and randomized 2^k algorithm have a directly
+relevant antecedent in OpenAI Codex--Yichuan Wang, airaxiv 2611.0031, retrieved
+and independently audited. Preserve this attribution. Its claimed Lean proof
+was not replayed, and its full randomized evaluator was not rebuilt here.
+
+The deterministic all-but-one cover is implemented: every target except one
+computable candidate has an explicit polynomially recovered witness. The
+candidate can also be SAT; the cover returns UNKNOWN there. The binary
+complementarity normal form is exact. Symmetric components, nonsymmetric
+components activated by a nonzero downstream field, and discoverable
+quotient-center classes have constructive solvers. Isolated general
+nonsymmetric components remain unresolved.
+
+Principal-pivot and principal-kernel formulations are exact but do not provide
+a polynomial search bound. Principal-minor support inclusion is not the same
+as principal-minor equality; preserve the explicit PME counterexample and
+missing singularity mask. The seven-cycle control defeats the proposed union
+of low-occurrence, symmetric and small high-savings-center criteria. Its
+blowups still have easy supplied parity quotients. Large core dimension,
+SCC size, correlation order or sparse solution density is not general hardness.
+
+Follow the actual continuation schedule and timestamps in SESSION_PLAN.md and
+EXECUTION_LOG.md. Do not claim continuous six-hour computation from an hourly
+schedule. Each continuation should save new concrete work in a separately
+named checkpoint, read a fresh remote head, preserve historical mathematical
+files and verify the published tree. General P versus NP remains open, and
+the retained hard coloring family has rank deficiency growing linearly.

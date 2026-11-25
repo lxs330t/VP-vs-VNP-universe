@@ -1,0 +1,52 @@
+{
+  "status": "FINITE_SEARCH_ONLY",
+  "records": [
+    {
+      "rank": 3,
+      "attempts_budget": 4000,
+      "critical_checked": 3727,
+      "punctured": 469,
+      "anisotropic_punctured": 0
+    },
+    {
+      "rank": 4,
+      "attempts_budget": 3000,
+      "critical_checked": 703,
+      "punctured": 47,
+      "anisotropic_punctured": 30
+    }
+  ],
+  "counterexample_to_low_direction_or_isotropy": {
+    "rank": 4,
+    "rows": [
+      [
+        2,
+        7
+      ],
+      [
+        14,
+        13
+      ],
+      [
+        5,
+        14
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        11,
+        1
+      ]
+    ],
+    "constants": 159,
+    "minimum_affected_clauses": 3,
+    "omega": [
+      10,
+      13,
+      10,
+      7
+    ]
+  }
+}

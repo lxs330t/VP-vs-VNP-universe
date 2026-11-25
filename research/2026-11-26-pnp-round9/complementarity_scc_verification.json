@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "exhaustive_dimensions": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "accepted_matrices": 30562,
+  "unsupported_matrices": 35504,
+  "additional_random_dimensions": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "additional_accepted_random_matrices": 696
+}

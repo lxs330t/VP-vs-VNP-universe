@@ -1,6 +1,23 @@
 # VP vs VNP universe — research archive
 
-## Latest research: Round 8 (2026-11-25)
+## Latest research: Round 9 (2026-11-26, initial active checkpoint)
+
+[English report](research/2026-11-26-pnp-round9/ROUND9_REPORT.md) · [proofs and code](research/2026-11-26-pnp-round9/README.md) · [claims and limits](research/2026-11-26-pnp-round9/CLAIMS.md) · [continuation targets](research/2026-11-26-pnp-round9/NEXT_TARGETS.md) · [actual execution record](research/2026-11-26-pnp-round9/EXECUTION_LOG.md).
+
+Round 9 constructs a deterministic polynomial witness cover for every target
+except one computable candidate in a critical rank-deficiency-one core. It
+solves additional growing classes through binary complementarity, activated
+strong components and quotient centers, with original-source witness recovery.
+The candidate itself can be reachable and remains a separate decision problem.
+Principal-pivot formulations and explicit cyclic counterexamples sharpen the
+remaining target. A directly relevant November 23 preprint already supplies
+the basic core mechanism and a randomized parameterized algorithm; these are
+attributed and independently audited. Exact tests and failure cases accompany
+the proofs. This checkpoint starts the requested six-hour research window;
+scheduled future runs are not counted as completed continuous work.
+**General P versus NP remains unresolved.**
+
+## Previous research: Round 8 (2026-11-25)
 
 [English report](research/2026-11-25-pnp-round8/ROUND8_REPORT.md) · [code and reproducibility](research/2026-11-25-pnp-round8/README.md) · [claims and limits](research/2026-11-25-pnp-round8/CLAIMS.md) · [next research handoff](NEXT_ROUND_P_VS_NP.md).
 
@@ -12,6 +29,7 @@ Round 6 studies effective merging in Boolean quadratic elimination. It gives a f
 
 | Recent round | Research entry |
 |---|---|
+| 9: rank-deficiency cores, deterministic witness covers and complementarity | [Report](research/2026-11-26-pnp-round9/ROUND9_REPORT.md) · [claims](research/2026-11-26-pnp-round9/CLAIMS.md) |
 | 8: support renormalization, boundary elimination and collective coupling | [Report](research/2026-11-25-pnp-round8/ROUND8_REPORT.md) · [independent audit](research/2026-11-25-pnp-round8/independent_audit.md) |
 | 7: actual correlation algebras, energy closure and certified operator readout | [Report](research/2026-11-25-pnp-round7/ROUND7_REPORT.md) · [independent audit](research/2026-11-25-pnp-round7/INDEPENDENT_AUDIT.md) |
 | 6: certified quadratic compression and decision quotients | [Report](research/2026-11-25-pnp-round6/ROUND6_REPORT.md) · [independent audit](research/2026-11-25-pnp-round6/INDEPENDENT_AUDIT.md) |
@@ -19,7 +37,7 @@ Round 6 studies effective merging in Boolean quadratic elimination. It gives a f
 | 4: thermodynamic masking and existential decision | [Report](research/2026-11-25-pnp-round4/THERMODYNAMIC_MASKING_AND_DECISION.md) |
 | 3: swap purity and mixed-cut cancellation mass | [Report and reproducibility](research/2026-11-25-pnp-round3/README.md) |
 
-All historical research files remain intact. New research materials and commit messages are in English; user reports are in Chinese. UPLOAD_STATUS.json is the historical Round 2 receipt. Subsequent commits and their actual file trees are recorded in Git history. The root manifest includes all repository files except itself, through Round 8.
+All historical research files remain intact. New research materials and commit messages are in English; user reports are in Chinese. UPLOAD_STATUS.json is the historical Round 2 receipt. Subsequent commits and their actual file trees are recorded in Git history. The root manifest includes all repository files except itself, through the initial Round 9 checkpoint.
 
 ---
 

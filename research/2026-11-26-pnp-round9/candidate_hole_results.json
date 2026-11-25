@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "exhaustive_normal_arrangements_by_rank": {
+    "0": 1,
+    "1": 9,
+    "2": 2322
+  },
+  "random_critical_arrangements_by_rank": {
+    "3": 35,
+    "4": 25,
+    "5": 15,
+    "6": 8
+  },
+  "all_targets_checked": true,
+  "chart_singleton_identities_checked": true,
+  "support_types": {
+    "full": 272,
+    "punctured": 2143
+  },
+  "full_candidate_must_remain_unknown": "full",
+  "fano_control": "punctured"
+}

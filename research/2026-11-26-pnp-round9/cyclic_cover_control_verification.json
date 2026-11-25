@@ -1,0 +1,74 @@
+{
+  "clauses": [
+    [
+      1,
+      7,
+      3
+    ],
+    [
+      2,
+      14,
+      3
+    ],
+    [
+      4,
+      28,
+      3
+    ],
+    [
+      8,
+      56,
+      3
+    ],
+    [
+      16,
+      15,
+      1
+    ],
+    [
+      32,
+      30,
+      1
+    ],
+    [
+      63,
+      60,
+      0
+    ]
+  ],
+  "rank": 6,
+  "maximum_deficiency": 1,
+  "unique_full_core": true,
+  "count": 0,
+  "K_size": 8,
+  "K_span_dimension": 6,
+  "minimum_direction_occurrence": 3,
+  "paired_alternating_form_normal_rows": [
+    42,
+    1,
+    40,
+    5,
+    32,
+    21
+  ],
+  "input_center_min_cost": 8,
+  "ambient_centers_dim_at_most_two": 715,
+  "qualifying_high_savings_centers": 0,
+  "best_ambient_center": {
+    "basis": [
+      1,
+      28
+    ],
+    "h": 2,
+    "q": 4,
+    "cost": 6
+  },
+  "blowup_m2": {
+    "assignments_checked": 16384,
+    "K_size": 449,
+    "projected_K_size": 8,
+    "odd_parity_count": 0
+  },
+  "status": "PASS",
+  "seconds": 0.085197
+}

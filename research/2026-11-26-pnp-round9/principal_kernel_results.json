@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "checks": {
+    "target_checks": 5764,
+    "minimal_witness_pivot_checks": 4346,
+    "triangular_matrices": 75,
+    "matrices": 630
+  },
+  "pme_does_not_determine_target_answer": {
+    "A_rows": [
+      0,
+      3
+    ],
+    "B_rows": [
+      0,
+      2
+    ],
+    "target": 2,
+    "K_A": [
+      0,
+      1,
+      3
+    ],
+    "K_B": [
+      0,
+      1
+    ]
+  },
+  "limits": [
+    "General checks enumerate exponentially many principal subsets/points.",
+    "No polynomial principal-minor-equivalence reduction is established.",
+    "Triangular algorithm is polynomial and outputs actual generators."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "exhaustive_strong_dimensions": [
+    1,
+    2,
+    3
+  ],
+  "exhaustive_pair_queries": 7094,
+  "additional_pair_queries": 160,
+  "activated_full_span_examples": 42,
+  "isolated_cyclic7_frontier": "UNSAT by exhaustive check, UNKNOWN from restricted solver"
+}
