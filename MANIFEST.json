@@ -1,6 +1,6 @@
 {
   "date": "2026-11-25",
-  "scope": "Initial archive plus completed P vs NP round 2; excludes only this root manifest.",
+  "scope": "Verified initial archive and completed P vs NP round 2, with publication receipt; excludes only this root manifest.",
   "file_count_excluding_root_manifest": 949,
   "files": [
     {
@@ -25,8 +25,8 @@
     },
     {
       "path": "UPLOAD_STATUS.json",
-      "bytes": 1148,
-      "sha256": "9922dac38deb8496eead6d4507a96b3534c0561f2ff784644f7473c026a5cc3d"
+      "bytes": 2010,
+      "sha256": "d7018a293f8b938b563d846dd6a13c63e1ef2c3c7b96c8bfae0185e84859b683"
     },
     {
       "path": "research/2026-11-25-local-responses/.gitignore",
