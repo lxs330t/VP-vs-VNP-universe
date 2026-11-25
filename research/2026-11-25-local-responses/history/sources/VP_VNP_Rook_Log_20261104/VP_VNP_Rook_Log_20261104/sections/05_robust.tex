@@ -1,0 +1,421 @@
+\section{A cancellation-tolerant inequality and two precisely bounded relaxations}
+\label{sec:robust}
+
+This section separates three resources that should not be conflated: arbitrary
+shared arithmetic computation, positive support covers, and linear information
+passing across a prescribed row cut.  A known bridge of Hrube\v{s}
+\cite{Hrubes2020}, reconstructed below in homogeneous form, gives a valid
+inequality for the first resource.  We do not prove that its left-hand side is
+large on the rook polynomial.  The other two resources can be analyzed exactly,
+and their limitations can be exhibited explicitly.
+
+\subsection{Homogeneous epsilon-sensitive monotone complexity}
+
+For a real homogeneous polynomial $f$ of degree $d\ge1$ in $N$ variables, write
+$L=x_1+\cdots+x_N$.  Let $C_{\mathbb R}(f)$, $C_{\mathbb C}(f)$ and $C_+(f)$
+denote binary, division-free arithmetic circuit sizes over the indicated fields,
+with the last model allowing only nonnegative real constants.  Constants have
+unit cost.  Define
+\begin{equation}
+ \mathfrak m(f)=\min_{\epsilon>0}C_+(L^d+\epsilon f).
+ \label{eq:robust-definition}
+\end{equation}
+An impossible monotone computation is assigned size $+\infty$.  The minimum
+is nevertheless finite: sufficiently small positive $\epsilon$ makes every
+coefficient nonnegative, and an expanded circuit then exists.  The minimum is
+attained because circuit sizes are integers.
+
+\begin{proposition}[Homogeneous epsilon-sensitive simulation]
+\label{prop:robust-simulation}
+For absolute implicit constants,
+\begin{equation}
+ C_{\mathbb R}(f)-O(N+\log(d+1))
+ \le \mathfrak m(f)
+ \le O(d^2 C_{\mathbb R}(f)+N+1).
+ \label{eq:robust-equivalence}
+\end{equation}
+More precisely, a circuit witnessing the upper bound supplies a number
+$\epsilon_0>0$ such that every $0<\epsilon\le\epsilon_0$ admits that upper bound.
+No lower bound on $\epsilon_0$ in terms of bit complexity is asserted.
+\end{proposition}
+
+\begin{proof}
+First extract all homogeneous components of every gate through degree $d$.
+At a product gate the rule is
+\[
+ (uv)_j=\sum_{a+b=j}u_a v_b,\qquad 0\le j\le d.
+\]
+At addition the components add.  A size-$s$ circuit becomes a homogeneous
+circuit of size $O(sd^2)$ for the degree-$d$ output $f$.  This truncation does
+not require computing or enumerating the higher-degree components.
+
+For each gate $v$ of homogeneous degree $d_v$ and value $f_v$, we construct
+two nonnegative circuits simultaneously:
+\begin{equation}
+ F_v^+=L^{d_v}+\delta_v f_v,\qquad
+ F_v^-=L^{d_v}-\delta_v f_v,
+ \qquad \delta_v>0.
+ \label{eq:paired-invariant}
+\end{equation}
+At variable input $x_i$ set $\delta_v=1$.  The expressions $L+x_i$ and $L-x_i$
+are nonnegative sums; all the latter sums share prefix and suffix sums, using
+$O(N)$ gates in total.  At a real constant input $c$, of degree zero, set
+$\delta_v=(1+|c|)^{-1}$ and use the two nonnegative constants $1\pm\delta_vc$.
+Thus the displayed subtraction in the invariant is never implemented as a
+subtraction in the constructed circuit.
+
+If $v=u+w$, the two input degrees agree.  Put
+\[
+ \delta_v=(\delta_u^{-1}+\delta_w^{-1})^{-1},\qquad
+ \alpha=\delta_v/\delta_u,\qquad \beta=\delta_v/\delta_w.
+\]
+Then $\alpha,\beta>0$, $\alpha+\beta=1$, and
+\begin{equation}
+ F_v^\pm=\alpha F_u^\pm+\beta F_w^\pm.
+ \label{eq:paired-addition}
+\end{equation}
+If $v=uw$, put $\delta_v=\delta_u\delta_w$ and compute
+\begin{align}
+ F_v^+&=\tfrac12(F_u^+F_w^++F_u^-F_w^-),\nonumber\\
+ F_v^-&=\tfrac12(F_u^+F_w^-+F_u^-F_w^+).
+ \label{eq:paired-multiplication}
+\end{align}
+Expanding these formulas proves \eqref{eq:paired-invariant}.  There are only
+a constant number of operations per homogeneous gate.  Negative scalars in
+the original circuit are constant inputs and cause no difficulty.  Shared
+subcircuits remain shared.  Zero components may be dropped or kept with their
+assigned homogeneous degree.
+
+At the output take $\epsilon_0=\delta_{\rm out}$.  For smaller $\epsilon$,
+\[
+ L^d+\epsilon f=
+ (\epsilon/\epsilon_0)F_{
+ \rm out}^++(1-\epsilon/\epsilon_0)L^d.
+\]
+The additional power costs $O(N+\log(d+1))$ gates, or can be obtained as
+$(F_{\rm out}^++F_{\rm out}^-)/2$.  All coefficients used are nonnegative.
+
+Conversely, from a circuit for $G=L^d+\epsilon f$ compute
+$f=\epsilon^{-1}(G-L^d)$ using $O(N+\log(d+1))$ additional ordinary gates.
+This proves the lower inequality.
+\end{proof}
+
+This is a homogeneous consequence of the epsilon-sensitive framework of
+\cite{Hrubes2020}; the paired proof is included to make sharing, constants and
+the quantifier on $\epsilon$ explicit.  It does not claim a new separation.
+
+Complex realizations do not invalidate the bridge for a real output.  Replace
+every complex gate value by its real and imaginary parts.  Multiplication uses
+\[
+ (a+ib)(c+id)=(ac-bd)+i(ad+bc),
+\]
+so $C_{\mathbb R}(f)\le O(C_{\mathbb C}(f))$.  The real and imaginary parts of
+the original constants remain permitted scalar constants.
+
+\begin{corollary}[A valid inequality for arbitrary regular cubic states]
+\label{cor:robust-nu}
+There is an absolute $C_1>0$ such that every real homogeneous $f$ satisfies
+\begin{equation}
+ \mathfrak m(f)\le C_1(N+\nu(f)+1)^4(d+1)^4.
+ \label{eq:robust-state-upper}
+\end{equation}
+Consequently,
+\begin{equation}
+ \nu(f)\ge
+ \left[\left(\frac{\mathfrak m(f)}{C_1(d+1)^4}\right)^{1/4}
+ -N-1\right]_+.
+ \label{eq:robust-state-lower}
+\end{equation}
+Here $\nu$ may use complex potentials and auxiliary states.
+\end{corollary}
+
+\begin{proof}
+Combine the regular-state simulation
+$C_{\mathbb C}(f)=O((N+\nu(f)+1)^4(d+1)^2)$, the real-pair simulation,
+and Proposition~\ref{prop:robust-simulation}.  The additive $O(N+1)$ term is
+absorbed in the displayed bound.  Rearrangement proves the second statement.
+\end{proof}
+
+For $R_{n,k}$ this uses $N=n^2$ and $d=k$.  Thus a superpolynomial lower
+bound on $\mathfrak m(R_{n,\lceil\log_2n\rceil})$ would give the desired
+superpolynomial state lower bound.  Polynomial-size determinant families pass
+this test automatically.  The inequality is valid for arbitrary sharing and
+cancellation, but no independent estimate of its left side is obtained here:
+\eqref{eq:robust-equivalence} explains why simply renaming that quantity would
+not solve the problem.
+
+Two details are decisive.  First, the required lower bound must hold for
+\emph{every} positive $\epsilon$.  Existing epsilon-sensitive hierarchy
+separations, for example \cite{ChattopadhyayEtAl2022}, impose a positive
+lower threshold on $\epsilon$ for their particular polynomial families.
+Such a statement does not cover the unknown circuit-dependent $\epsilon_0$
+above.  Second, $L^k+\epsilon R_{n,k}$ has exactly the full homogeneous support
+of the cheap power $L^k$ for all $\epsilon>0$.  A support-only statistic cannot
+detect the needed difference; it must be sensitive to coefficient structure
+arbitrarily close to that power.
+
+\subsection{The exact strength of balanced support covers}
+
+Let $\mathcal M_{n,k}$ be the matching monomials of $R_{n,k}$, and set
+\[
+ T_{n,k}=|\mathcal M_{n,k}|=\binom nk^2k!.
+\]
+Fix $a+b=k$ with $a,b\ge1$.  A positive product rectangle is
+$\operatorname{supp}(FG)$, where $F,G$ are nonzero homogeneous polynomials
+of degrees $a,b$ with nonnegative coefficients, and
+$\operatorname{supp}(FG)\subseteq\mathcal M_{n,k}$.  This definition records
+only support; it does not demand a coefficientwise decomposition of $R_{n,k}$.
+
+\begin{proposition}[Largest matching rectangle]
+\label{prop:rectangle-max}
+Define
+\[
+ q(n,k,a)=\max_{0\le r\le n}
+ \frac{\binom ra\binom{n-r}b}{\binom nk},
+\]
+where invalid binomial coefficients are zero.  Then
+\begin{equation}
+ \max_{F,G}\frac{|\operatorname{supp}(FG)|}{T_{n,k}}
+ =\frac{q(n,k,a)^2}{\binom ka}.
+ \label{eq:rectangle-exact}
+\end{equation}
+The maximum defining $q$ is attained at
+$r_* =\lfloor a(n+1)/k\rfloor$; when $a(n+1)/k$ is an integer, $r_*-1$
+is also a maximizer.
+\end{proposition}
+
+\begin{proof}
+All factor monomials are themselves matchings.  The unions of row vertices
+used by $F$ and by $G$ are disjoint: otherwise some pair of factor monomials
+would reuse a row and produce a forbidden monomial with positive coefficient.
+The same argument applies to column vertices.  If $F$ uses $r$ rows and $c$
+columns, the two support sizes are therefore at most
+\[
+ \binom ra\binom ca a!,\qquad
+ \binom{n-r}b\binom{n-c}b b!.
+\]
+Products are distinct because their row supports separate the two factors.
+The upper bound is attained by complete matching polynomials on complementary
+rectangular submatrices.  Divide their product by $T_{n,k}$ and maximize over
+$r,c$ independently to obtain \eqref{eq:rectangle-exact}.
+Finally, the ratio of successive nonzero values of
+$\binom ra\binom{n-r}b$ is
+\[
+ \frac{r+1}{r+1-a}\frac{n-r-b}{n-r}.
+\]
+It is at least one exactly when $r\le a(n+1)/k-1$, proving the assertion
+about the maximizer.
+\end{proof}
+
+\begin{proposition}[Matching support has a small balanced cover]
+\label{prop:rectangle-cover}
+Let $\theta(n,k,a)$ be the minimum number of these rectangles covering
+$\mathcal M_{n,k}$.  Put $p=a/k$ and
+$\rho_{k,a}=\binom ka p^{2a}(1-p)^{2b}$.  Then
+\begin{equation}
+ \frac{\binom ka}{q(n,k,a)^2}
+ \le\theta(n,k,a)
+ \le\left\lceil\frac{\log T_{n,k}+1}{\rho_{k,a}}\right\rceil.
+ \label{eq:rectangle-cover}
+\end{equation}
+For $k/3\le a\le2k/3$, in particular,
+\begin{equation}
+ 2^{\Omega(k)}\le\theta(n,k,a)
+ \le O(2^k k^2\log(n+1)).
+ \label{eq:rectangle-log-barrier}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The lower bound follows from Proposition~\ref{prop:rectangle-max}.  For the
+upper bound color every row and every column independently red with
+probability $p$, blue otherwise.  Use the product of the complete degree-$a$
+matching polynomial on the red--red submatrix and the degree-$b$ matching
+polynomial on the blue--blue submatrix.  A fixed matching is covered precisely
+when $a$ edges have two red endpoints and $b$ edges have two blue endpoints.
+Its probability is exactly $\rho_{k,a}$, since all endpoints are distinct.
+With $s$ independent cuts, a union bound bounds the probability that any
+matching is missed by
+\[
+ T_{n,k}(1-\rho_{k,a})^s\le T_{n,k}e^{-s\rho_{k,a}}.
+\]
+The stated choice makes this less than one, proving existence of a cover.
+
+The binomial probability at its mode $a=kp$ is at least $1/(k+1)$, giving
+$\binom ka\ge e^{kH(p)}/(k+1)$, where
+$H(p)=-p\log p-(1-p)\log(1-p)$.  Therefore
+\[
+ \rho_{k,a}\ge\frac{e^{-kH(p)}}{k+1}
+ \ge\frac{2^{-k}}{k+1},\qquad
+ \log T_{n,k}\le2k\log n.
+\]
+The lower estimate uses $q\le1$ and the balanced binomial coefficient.
+\end{proof}
+
+A monotone circuit for a homogeneous output has homogeneous useful gates after
+pruning: two distinct degrees at a useful gate would both propagate through a
+positive context to the output.  Such a circuit yields $O(s+1)$ positive products with a factor
+degree in $[k/3,2k/3]$: cut the gates in that degree range, expand the remaining
+nonnegative expression in the cut-gate variables, and group each monomial by
+one cut variable it contains.  Every parse tree meets such a gate, as seen by
+following its largest-degree child until its degree first falls below $2k/3$.
+Thus the corresponding cover number is a valid circuit lower-bound
+relaxation.  But at $k=\lceil\log_2n\rceil$,
+\eqref{eq:rectangle-log-barrier} bounds this relaxation by
+$O(n(\log n)^3)$.  This conclusion concerns the cover relaxation only; it
+does not bound true monotone circuit complexity or the costs of its factors.
+
+There is even an exact averaging identity, with the notation for the random
+cut used above:
+\begin{equation}
+ R_{n,k}=\rho_{k,a}^{-1}
+ \mathbb E\!\left[
+ R_{U_{\rm red},V_{\rm red},a}
+ R_{U_{\rm blue},V_{\rm blue},b}\right].
+ \label{eq:cut-average}
+\end{equation}
+It follows by checking the coefficient of each matching.  The small covering
+family need not realize this expectation: covering gives positive
+multiplicity, whereas \eqref{eq:cut-average} needs exactly the same weighted
+multiplicity for every matching.  No small exact quadrature is inferred.
+
+\begin{remark}[A sharp degree-two calibration]
+Already at $k=2$ the support cover above has size $O(\log n)$, whereas any
+exact expression $R_{n,2}=\sum_{s=1}^q\ell_s m_s$ as a sum of products of
+linear forms requires $q\ge n^2/2$, even over $\mathbb C$ with signed
+coefficients.  Indeed, indexing variables by edges,
+\[
+ \nabla^2R_{n,2}=(J_n-I_n)\otimes(J_n-I_n)
+\]
+has rank $n^2$ for $n\ge2$, since $J_n-I_n$ has eigenvalues $n-1$ and $-1$.
+The Hessian of each product $\ell_s m_s$ has rank at most two.  Nevertheless
+$\nu(R_{n,2})=0$ under the usual convention allowing no auxiliary variables:
+take the quadratic polynomial itself as the potential.  Exact decomposition
+counts, support covers, and auxiliary-state counts are three different costs.
+\end{remark}
+
+\subsection{An exact row-cut rank and its restricted-model lower bound}
+
+Split the rows into $U$ of size $m$ and $V$ of size $n-m$, with
+$k\le\min(m,n-m)$.  For any polynomial $f$, its coefficient matrix
+$\operatorname{CM}_{U|V}(f)$ is indexed by monomials in the two variable sets;
+an entry is the coefficient of the product of its row and column monomials.
+Only finitely many entries are nonzero.
+
+\begin{lemma}[Subset disjointness rank]
+\label{lem:rowcut-disjointness}
+If $a+b\le n$, the matrix
+\[
+ D_{a,b}^{(n)}[A,B]=\mathbf1[A\cap B=\varnothing],
+ \qquad |A|=a,\quad |B|=b,
+\]
+has rank $\binom n{\min(a,b)}$ over a field of characteristic zero.
+\end{lemma}
+
+\begin{proof}
+By transposition assume $a\le b$.  Complementing $B$ gives the inclusion
+matrix from $a$-sets to $c=n-b$ sets, with $a\le c\le n-a$.  Suppose
+\begin{equation}
+ \sum_{A\subseteq C,\ |A|=a}u_A=0\qquad\text{for every }|C|=c.
+ \label{eq:rowcut-null}
+\end{equation}
+Induct on $a$, starting with the immediate case $a=0$.  For distinct $i,j$,
+subtract the equations for $C=T\cup\{i\}$ and $T\cup\{j\}$, with $T$ a
+$(c-1)$-set avoiding both.  This gives
+\[
+ \sum_{B\subseteq T,\ |B|=a-1}
+ (u_{B\cup\{i\}}-u_{B\cup\{j\}})=0.
+\]
+The induction applies on $n-2$ elements because
+$a-1\le c-1\le(n-2)-(a-1)$.  Thus every difference is zero.  Single-element
+exchanges connect all $a$-sets, so all $u_A$ equal one constant $u$.
+Equation~\eqref{eq:rowcut-null} now gives $\binom ca u=0$, hence $u=0$.
+The rows are independent.  This is the relevant case of the classical
+inclusion-rank theorem of Gottlieb~\cite{Gottlieb1966}.
+\end{proof}
+
+\begin{proposition}[Complete row-cut coefficient rank]
+\label{prop:rowcut-rank}
+Under the stated row-size condition,
+\begin{equation}
+ \operatorname{rank}\operatorname{CM}_{U|V}(R_{n,k})
+ =\sum_{a=0}^k\binom n{\min(a,k-a)}.
+ \label{eq:rowcut-rank}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Homogeneity splits the matrix into blocks of degree $a$ on the left and
+$k-a$ on the right.  Invalid matching monomials give zero rows or columns.
+For valid monomials, row disjointness across $U,V$ is automatic, and their
+union is a matching exactly when their used column sets are disjoint.  Every
+column set of the relevant size is realized, since both row blocks have at
+least $k$ rows.  Deleting duplicate rows and columns leaves
+$D_{a,k-a}^{(n)}$ and does not change rank.  Apply
+Lemma~\ref{lem:rowcut-disjointness} and sum the block ranks.
+\end{proof}
+
+Any row-oblivious algebraic branching program reading the rows in order has,
+at a cut of width $w$, a factorization
+\[
+ f(X_U,X_V)=\sum_{j=1}^w p_j(X_U)q_j(X_V).
+\]
+Therefore its width is at least \eqref{eq:rowcut-rank}.  The same conclusion
+holds for an ordinary read-once oblivious ABP whose variable order keeps rows
+contiguous.  For $r=\lfloor k/2\rfloor$ and $k=\lceil\log_2n\rceil$ this gives
+\begin{equation}
+ w\ge\binom nr\ge(n/r)^r
+ =\exp(\Omega((\log n)^2)).
+ \label{eq:row-oblivious-lower}
+\end{equation}
+This is an actual lower bound, with an essential restriction on the model.
+
+For a precise calibration, in a $2n\times2n$ matrix define
+\begin{equation}
+ P_{n,r}=e_r(X_{11}X_{n+1,n+1},\ldots,X_{nn}X_{2n,2n}).
+ \label{eq:paired-diagonal-calibration}
+\end{equation}
+It is homogeneous of degree $2r$, multilinear in every row and column, and
+has nonnegative coefficients.  Its coefficient matrix across the first and
+last $n$ rows is the identity on $r$-subsets, hence has rank $\binom nr$.
+Yet the recurrence
+\[
+ E_{i,j}=E_{i-1,j}+X_{ii}X_{n+i,n+i}E_{i-1,j-1},
+ \quad E_{i,0}=1,\quad E_{0,j}=0\ (j>0),
+\]
+uses $O(nr)$ gates to compute $P_{n,r}$, and therefore
+$\nu(P_{n,r})=O(nr)$.  For odd degree one may multiply by an extra diagonal
+variable.  Even within row- and column-multilinear polynomials, the large
+rank in \eqref{eq:row-oblivious-lower} need not require many shared nonlinear
+states.
+
+\begin{remark}[A recent calibration at logarithmic degree]
+The separation between ordinary monotone and unrestricted size can be much
+stronger still.  Let $G$ be a bounded-degree expander on $q^2$ bit positions,
+divided into $q$ blocks $B_i$ of size $q$.  With $N=q2^q$ variables $x_{i,b}$,
+define
+\[
+ Q_G=\sum_{a\in\{0,1\}^{q^2}}
+ \left(\sum_{\{u,v\}\in E(G)}a_ua_v-1\right)^2
+ \prod_{i=1}^q x_{i,a|_{B_i}}.
+\]
+Its coefficients are nonnegative and its degree is $q=\Theta(\log N)$.
+Expanding the square reduces it to $O(|E(G)|^2)$ terms.  Each term fixing a
+set $T$ of at most four bit positions factors as
+\[
+ \sum_a\left(\prod_{u\in T}a_u\right)\prod_i x_{i,a|_{B_i}}
+ =\prod_i\left(\sum_{b\in\{0,1\}^q}
+ \prod_{u\in T\cap B_i}b_u\,x_{i,b}\right).
+\]
+Thus it has a $\Sigma\Pi\Sigma$ circuit of size $O(Nq^4)$.  The expander
+polynomial lower bound of Cavalar et al.~\cite{CavalarEtAl2025},
+Corollary 2.8, implies $C_+(Q_G)\ge2^{\Omega(q^2)}$: substitute each
+$x_{i,b}$ by the product of its $q$ separate bit-choice variables to obtain
+their ungrouped polynomial, at additional monotone cost $O(Nq)$.  For large
+$q$, subtracting that cost from $2^{c q^2}$ preserves the bound.  Hence
+$C_+(Q_G)=N^{\Omega(\log N)}$ while its unrestricted size is polynomial.
+The cited expander lower bound is an external theorem; the grouping and size
+transfer are displayed here.  This calibration explains why even a strong
+ordinary monotone lower bound would not replace the all-$\epsilon$ task in
+\eqref{eq:robust-state-lower}.
+\end{remark}

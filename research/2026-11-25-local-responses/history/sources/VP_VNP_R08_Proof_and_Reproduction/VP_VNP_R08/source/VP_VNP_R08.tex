@@ -1,0 +1,1702 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont[Path=fonts/,BoldFont=NotoSerifCJKsc-Regular.otf,
+  BoldFeatures={FakeBold=1.7},ItalicFont=NotoSerifCJKsc-Regular.otf,
+  ItalicFeatures={FakeSlant=0.15}]{NotoSerifCJKsc-Regular.otf}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,
+  urlcolor=MidnightBlue,pdftitle={VP vs VNP R08: 有限转移张量的规模规律},
+  pdfauthor={Collaborative research note}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small VP / VNP \quad R08}
+\fancyhead[R]{\small 有限转移张量的规模规律}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\usepackage{enumitem}
+\setlist{itemsep=0.25em,topsep=0.35em}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.3em}
+\linespread{1.12}
+\allowdisplaybreaks
+\emergencystretch=2em
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{example}[theorem]{例}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{说明}
+\renewcommand{\proofname}{证明}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\refname}{参考文献与来源}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\VP}{\mathsf{VP}}
+\newcommand{\VBP}{\mathsf{VBP}}
+\newcommand{\VNP}{\mathsf{VNP}}
+\newcommand{\abp}{\operatorname{abp}}
+\newcommand{\MC}{\operatorname{MC}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\nucrit}{\nu_{\mathrm{crit}}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\bsize}{b_r}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\status}[1]{\par\noindent\textbf{状态：}#1\par}
+
+\begin{document}
+\begin{titlepage}
+\vspace*{12mm}
+{\large 研究交接包之后的集中推导 \quad R08\par}
+\vspace{12mm}
+{\LARGE\bfseries 有限转移张量的规模规律\par}
+\vspace{5mm}
+{\Large 从线性辅助状态到少量非线性反馈\par}
+\vspace{8mm}
+{\large VP vs VNP：闭合的定理、反例与剩余缺口\par}
+\vspace{12mm}
+\noindent\textbf{本轮核心结论}\par
+\medskip
+设一个正则三次作用量有 \(N\) 个物理变量、\(M\) 个辅助变量，
+其纯辅助三次项只依赖 \(r\) 个线性组合。
+若选定种子的\textbf{完整驻值级数恰好是多项式} \(p\)，则
+\[
+ \deg p\le (M+3)\binom{2r+3}{r},
+ \qquad
+ \abp(p)\le C_0(N+M+1)^{14}
+                  \binom{2r+3}{r}^{12}.
+\]
+因此
+\[
+ \abp(p)\le \poly(N,M)\,2^{O(r)}.
+\]
+这里 \(C_0\) 为绝对常数，\(\abp\) 计仿射边权代数分支程序的边数。
+报告给出不依赖通用因子分解定理的完整证明。
+
+\vspace{7mm}
+\noindent\textbf{最终状态}\par
+本轮闭合了上述规模定理、辅助二次模型的 \(\VBP\) 刻画、
+四次与一辅助的精确分类，以及几条候选下界机制的反例。
+尚未找到显式 \(\VNP\) 族对所有多项式辅助规模的违反，
+因此\textbf{没有证明 \(\VP\ne\VNP\)，也没有得到 permanent 的超多项式一般电路下界}。
+
+\vfill
+\noindent 2026 年 10 月 20 日\par
+\noindent 工作底域：\(\C\)；非一致代数复杂度；精确多项式恒等式。\par
+\noindent 本稿中的“本轮闭合”表示已给出完整推导并作独立分支审查，
+不表示已建立文献优先权或完成形式化证明。
+\end{titlepage}
+
+{\small\linespread{1.0}\selectfont\setlength{\parskip}{0pt}\tableofcontents}
+\newpage
+
+\section{问题、符号与结论的逻辑位置}
+
+\subsection{本轮回答的具体问题}
+
+交接包 R07 的关键问题是：同一组有限转移张量生成所有响应，
+是否强迫一条随辅助规模变化的规律，并且这条规律允许廉价
+\(\VP\) 族，却被显式 \(\VNP\) 族违反？
+本轮将前半句推进为可证明的定理，后半句仍未闭合。
+推导过程中最有用的跨域连接来自非线性实现、形式隐函数、
+消去矩阵、拉格朗日反演与复平方分解。
+第 \ref{sec:literature} 节给出一手文献及每项的实际用途。
+
+本稿将输入坐标保留为系数，只消去辅助状态。
+这一区别很实质：若连物理输入一起消去，即使没有辅助变量，
+响应之间的最小消去关系也可能有指数次数，见命题
+\ref{prop:kayal}。主定理控制的是一个\textbf{有明确计算成本的消去多项式}，
+并由它恢复输出的分支程序。
+
+\subsection{符号表}
+
+\begin{longtable}{p{25mm}p{125mm}}
+\toprule
+符号 & 含义\\
+\midrule
+\endhead
+\(X\) & 物理输入向量 \(X=(x_1,\ldots,x_N)\)。对 permanent 有 \(N=n^2\)。\\
+\(Z\in\C^M\) & 辅助变量；\(M\) 始终是辅助维数。\\
+\(A(X,Z)\) & 总次数至多三的作用量。\\
+\(Z_*(X)\) & 给定正规种子的唯一形式驻点支。\\
+\(p(X)\), \(d\) & 完整驻值多项式 \(A(X,Z_*(X))\)，及其次数。\\
+\(a,Q,L,\mathcal C\) & 正规形中的低次直接项、二次启动向量、
+一次对称矩阵、纯辅助三次多项式。\\
+\(K\) & 辅助二次矩阵 \(K(X)=I_M+L(X)\)。\\
+\(r\) & \(\mathcal C\) 的本质变量数，即其一阶偏导张成空间的维数。\\
+\(R,\tau\) & \(R\) 为秩 \(r\) 的常数 \(r\times M\) 矩阵，
+\(\mathcal C(Z)=\tau(RZ)\)。\\
+\(\bsize=\binom{2r+3}{r}\) & 主定理中的消去矩阵维数；不是矩阵 \(R\)。\\
+\(\abp(p)\) & 最小仿射边权代数分支程序的边数。\\
+\(\nucrit(p)\) & 完整正规三次驻值表示的最小辅助数。\\
+\(\Hom_k f\)\newline\(\Hom_{\le k}f\) & 物理变量总次数恰为 \(k\)、至多为 \(k\) 的部分。\\
+\bottomrule
+\end{longtable}
+
+\subsection{已经闭合的链条}
+
+本轮主结果为
+\begin{align}
+ \text{辅助变量次数}\le2
+ &\quad\Longleftrightarrow_{\mathrm{poly}}\quad \VBP,
+ \label{eq:linearclass}\\
+ (N,M)\text{ 为多项式预算},\ r=O(\log n)
+ &\quad\Longleftrightarrow_{\mathrm{poly}}\quad \VBP,
+ \label{eq:logclass}\\
+ (N,M,d)\text{ 为多项式预算，允许一般 }\mathcal C
+ &\quad\Longleftrightarrow_{\mathrm{poly}}\quad \VP.
+ \label{eq:fullclass}
+\end{align}
+式 \eqref{eq:linearclass}、\eqref{eq:logclass} 要求完整驻值为多项式；
+第二式的次数由主定理自动为多项式。
+第三式是 R07 已有框架的自足重建，见第 \ref{sec:vpmodel} 节。
+
+这些结论没有把 \(\VBP\) 与 \(\VP\) 等同。
+尤其是，排除小辅助二次表示只能排除 \(\VBP\)；
+排除 \(O(\log n)\) 个非线性方向也仍不足以排除一般 \(\VP\)。
+证明 \(\VP\ne\VNP\) 需要继续控制允许多项式多个非线性方向的情况。
+
+\section{共同张量的正规形}\label{sec:normal}
+
+\begin{definition}[正则三次驻值表示]
+作用量 \(A\in\C[X,Y]\) 总次数至多三，并有常数种子 \(y_0\) 满足
+\[
+ A_Y(0,y_0)=0,\qquad \det A_{YY}(0,y_0)\ne0.
+\]
+给定这一种子，形式隐函数定理给出唯一的
+\(Y_*(X)\in\C[[X]]^M\)，满足 \(Y_*(0)=y_0\) 及 \(A_Y(X,Y_*)=0\)。
+只有当完整级数 \(A(X,Y_*(X))\) 等于 \(p\in\C[X]\) 时，
+才称它为 \(p\) 的完整表示。
+\end{definition}
+
+这里形式隐函数定理只需逐总次数递推：先把线性辅助雅可比乘逆，
+使未知项的线性部分为恒等映射；每次齐次比较都由已知低阶项
+唯一决定下一阶。不存在收敛半径或解析延拓假设。
+
+\begin{lemma}[消去种子和一阶辅助响应]\label{lem:normal}
+每个正则三次作用量可在不增加 \(M\) 的情况下变成
+\begin{equation}
+ A(X,Z)=a(X)+Q(X)^TZ+
+          \frac12 Z^T(I+L(X))Z+\frac16 C(Z,Z,Z).
+ \label{eq:normal}
+\end{equation}
+其中 \(\deg a\le3\)，\(Q\) 齐次二次，\(L\) 齐次一次且对称，
+\(C\) 为常系数对称三张量；驻点支 \(Z_*\) 从物理次数二开始。
+所用变换均为常数或仿射线性辅助坐标变换。
+\end{lemma}
+
+\begin{proof}
+平移 \(Y\) 的常数种子，再将非退化复对称 Hessian 作常数合同变换，
+令其为 \(I_M\)。正规作用量先写为
+\[
+ a_0+(b_1+b_2)^TY+\tfrac12Y^TY+
+       \tfrac12Y^TH(X)Y+\tfrac16C(Y,Y,Y),
+\]
+其中下标是物理齐次次数。令 \(Y=Z-b_1(X)\)，逐项展开得到
+\begin{align*}
+ a={}&a_0-\tfrac12 b_1^Tb_1-b_2^Tb_1
+               +\tfrac12b_1^THb_1-\tfrac16C(b_1,b_1,b_1),\\
+ Q={}&b_2-Hb_1+\tfrac12C(b_1,b_1),\\
+ L={}&H-C(b_1,\cdot,\cdot).
+\end{align*}
+这里 \(C(u,v)\) 是满足 \(w^TC(u,v)=C(w,u,v)\) 的向量。
+所有总次数仍至多三，纯辅助三次项不变。
+由于 \(\partial Y/\partial Z=I\)，驻点方程及完整驻值均保持。
+一次物理齐次方程是 \(Z_1=0\)，故支从二次开始。
+\end{proof}
+
+\begin{definition}[非线性辅助方向数]\label{def:r}
+令 \(\mathcal C(Z)=C(Z,Z,Z)/6\)。定义
+\[
+ r(A)=\rank\bigl[v\longmapsto D_v\mathcal C\bigr]
+       =\dim_{\C}\operatorname{span}\{\partial_{z_i}\mathcal C:1\le i\le M\}.
+\]
+这是 \(\mathcal C\) 所需的最小线性坐标数。
+\end{definition}
+
+\begin{proof}[最后一个断言的证明]
+若 \(W=\{v:D_v\mathcal C=0\}\)，取适合 \(W\) 的线性坐标。
+特征零下，对某坐标偏导为零等价于多项式不依赖该坐标。
+故 \(\mathcal C\) 通过 \(M-\dim W=r\) 维商空间，
+可写为 \(\mathcal C(Z)=\tau(RZ)\)，其中 \(\rank R=r\)。
+任何少于 \(r\) 个线性组合的表示都会使上述导数映射的秩小于 \(r\)，矛盾。
+\end{proof}
+
+常数可逆辅助变换保持 \(r\)，引理 \ref{lem:normal} 的移位也保持 \(r\)；
+增添不耦合的非退化二次辅助变量不改变 \(r\)。
+但任意形式非线性坐标变换的计算成本不视为零。
+另一个必要限制是：\textbf{不能在没有 \(M\) 预算时单独最小化 \(r\)}。
+每个多项式均有有限的分支程序，故允许任意大 \(M\) 时都能做到 \(r=0\)。
+主定理控制的是同一表示的联合预算 \((M,r)\)。
+
+\section{辅助二次模型：严格的线性记忆规律}\label{sec:linear}
+
+本节暂不要求 Hessian 正规为 \(I\)，以保留实惯性的含义。
+设
+\begin{equation}
+ A=a(X)+b(X)^TY+\tfrac12Y^TK(X)Y,\quad
+ K=K_0+K_1(X)=K^T,\quad \det K_0\ne0,
+ \label{eq:quadmodel}
+\end{equation}
+其中 \(\deg a\le3,\deg b\le2\)，\(K_1\) 齐次一次。
+它的完整驻值为
+\begin{equation}
+ p=a-\tfrac12 b^TK^{-1}b. \label{eq:schur}
+\end{equation}
+这是常见 Schur 补和线性实现结构的直接计算；
+与分支程序、行列式的关系在经典工作中已有充分背景
+\cite{MV97,Valiant79}。下面将所需转换全部写出。
+
+\begin{theorem}[辅助二次表示恰好刻画 \(\VBP\)]\label{thm:linearclass}
+当输入变量数、输出次数和辅助数均为多项式预算时，
+完整辅助二次正则三次表示恰好刻画 \(\VBP\)。
+\end{theorem}
+
+\begin{proof}
+先消掉 \(b\) 的常数项和一阶项，得二次启动向量 \(Q\)
+及新的低次项 \(\widetilde a\)。令
+\[
+ T=-K_0^{-1}K_1,\qquad
+ p=\widetilde a-\tfrac12\sum_{k\ge0}Q^TT^kK_0^{-1}Q.
+\]
+第 \(k\) 项齐次次数为 \(k+4\)。
+若完整输出次数不超过 \(d\)，只需 \(0\le k\le d-4\)。
+逐层复制 \(M\) 个状态，边权为 \(T\) 的线性矩阵元；
+源端使用 \(Q^T\)，各层向汇点接 \(-K_0^{-1}Q/2\)。
+每个二次边权以两条仿射边的单项式路径求和替换。
+直接项用至多三条边的路径展开。因此 \(d\ge4\) 时边数可取
+\[
+ (d-4)M^2+
+ 2(d-2)M\binom{N+1}{2}+3\binom{N+3}{3}.
+\]
+
+反向，给定 \(s\) 顶点的仿射边权分支程序，把源点值置为一，
+其余 \(q=s-1\) 个顶点值记为 \(z\)。按拓扑顺序有
+\[
+ Dz=c,
+\]
+其中 \(D=I-W\) 为单位下三角仿射矩阵，\(c\) 仿射。
+若汇点为 \(t\)，取
+\[
+ A=e_t^Tz+\lambda^T(c-Dz).
+\]
+它总次数至多三、辅助次数至多二。
+驻点方程为 \(Dz=c,D^T\lambda=e_t\)，二者均有完整多项式解。
+辅助 Hessian 是
+\[
+ \begin{pmatrix}0&-D^T\\-D&0\end{pmatrix},
+ \qquad \det=(-1)^q.
+\]
+完整驻值为 \(e_t^TD^{-1}c\)，辅助数 \(2q\)。
+\end{proof}
+
+\begin{theorem}[次数界与最优性]\label{thm:lineardeg}
+若 \eqref{eq:schur} 是非零多项式且 \(\deg p=d\ge4\)，
+令 \(\delta=\deg\det K\)，则
+\begin{equation}
+ d+\delta\le M+3,\qquad M\ge d-3. \label{eq:lineardeg}
+\end{equation}
+对每个 \(d\ge4\)，\(x^d\) 有恰好 \(M=d-3\) 个辅助变量的表示。
+\end{theorem}
+
+\begin{proof}
+伴随矩阵恒等式给
+\[
+ p\det K=a\det K-\tfrac12b^T\adj(K)b.
+\]
+右侧次数不超过 \(M+3\)，左侧非零乘积的次数为 \(d+\delta\)，得界。
+
+为了看出共同响应如何产生此界，令
+\[
+ s_k=Q^TT^kK_0^{-1}Q,\qquad q=d-4.
+\]
+有 \(s_q\ne0\)，且 \(s_k=0\) 对所有 \(k>q\) 成立。
+矩阵
+\[
+ \mathcal H=(s_{i+j})_{0\le i,j\le q}
+\]
+在反对角线上为 \(s_q\)，其一侧全零，因此
+\[
+ \det\mathcal H=(-1)^{q(q+1)/2}s_q^{q+1}\ne0.
+\]
+另一方面它分解为以 \(Q^TT^i\) 为行、以
+\(T^jK_0^{-1}Q\) 为列的两个矩阵之积，故
+\[
+ d-3=\rank_{\C(X)}\mathcal H\le M.
+\]
+这个证明不要求 \(p\) 齐次。
+
+为达界，令 \(M=d-3\)，\(P\) 为反对角单位矩阵，
+\(J\) 为超对角单位 Jordan 块，\(\gamma^2=-2\)。取
+\[
+ K(x)=P(I-xJ),\qquad Q(x)=\gamma x^2e_1,\qquad a=0.
+\]
+\(PJ\) 对称，\(\det K=\det P\ne0\)，且
+\[
+ Q^TK^{-1}Q
+ =-2x^4 e_1^T(I-xJ)^{-1}e_M=-2x^{M+3}.
+\]
+所以完整驻值为 \(x^d\)。
+\end{proof}
+
+\begin{proposition}[实惯性约束]
+若 \eqref{eq:quadmodel} 的系数为实数，\(K_0\) 的惯性为
+\((n_+,n_-)\)，完整多项式次数 \(d\ge4\)，则
+\[
+ \left\lfloor\frac{d-3}{2}\right\rfloor\le\min(n_+,n_-),
+ \qquad d\le2\min(n_+,n_-)+4.
+\]
+特别，正定或负定的 \(K_0\) 只允许次数至多四的完整多项式。
+\end{proposition}
+
+\begin{proof}
+令 \(v=K_0^{-1}Q\)。\(T\) 对 \(K_0\) 双线性型自伴，
+故 \(s_{i+j}=(T^iv)^TK_0T^jv\)。
+在实点 \(X_0\) 取 \(s_q(X_0)\ne0\)，上面的 Hankel 矩阵可逆，
+所以 \(v,Tv,\ldots,T^qv\) 线性无关。
+指数 \(j=\lfloor q/2\rfloor+1,\ldots,q\) 的向量两两配对为零，
+张成维数 \(\lceil q/2\rceil=\lfloor(d-3)/2\rfloor\) 的全各向同性空间。
+这种空间投影到正定和负定部分都必须单射，其维数不超过两者较小者。
+\end{proof}
+
+\begin{remark}[径向 Hankel 秩的区分力恰好只有次数]
+对任何次数 \(d\ge4\) 的完整多项式，去掉至多三次项后的径向系数
+Hankel 秩都是 \(d-3\)：上面的反三角子矩阵给下界，尾项为零给上界。
+因此同次数的 \(\det_n,\per_n,x^n\) 得到同一个数。
+它确实检测线性记忆长度，但单独扩大这一个矩阵不能区分这些目标。
+\end{remark}
+
+\begin{example}[完整值、单阶响应及非线性模型不同]
+\[
+ A=\tfrac12(1-x)y^2+x^2y
+ \quad\Longrightarrow\quad
+ A(x,y_*)=-\frac{x^4}{2(1-x)}.
+\]
+它只有 \(M=1\)，但任何 \(d\ge4\) 的齐次响应均为 \(-x^d/2\)。
+定理 \ref{thm:lineardeg} 不能用于这种单阶提取。
+另一方面，令 \(z_0=x\)，
+\[
+ A=z_h+\sum_{j=1}^h\lambda_j(z_{j-1}^2-z_j)
+\]
+用 \(M=2h\) 的一般三次作用量精确产生 \(x^{2^h}\)。
+其中 \(j\ge2\) 的 \(\lambda_jz_{j-1}^2\) 是纯辅助三次项，
+所以不属于本节模型。
+\end{example}
+
+\section{主定理：少量非线性方向的指数规模上界}\label{sec:main}
+
+\begin{theorem}[非线性辅助维数与分支程序]\label{thm:main}
+在 \(\C\) 上，设 \(A\) 为有 \(N\) 个物理变量、\(M\) 个辅助变量的
+正则三次作用量。令 \(r=r(A)\)，
+\[
+ \bsize=\binom{2r+3}{r}.
+\]
+若选定正规种子的完整驻值恰为多项式 \(p\)，则
+\begin{align}
+ \deg p&\le(M+3)\bsize, \label{eq:main-degree}\\
+ \abp(p)&\le C_0(N+M+1)^{14}\bsize^{12}
+          \le \poly(N,M)\,2^{O(r)}, \label{eq:main-size}
+\end{align}
+其中 \(C_0\) 是与 \(N,M,r,p\) 无关的绝对常数。
+这是一个存在性、非一致的精确上界，不声称给出寻找正规种子、
+泛点或正确因子的确定性有效算法。
+\end{theorem}
+
+\status{已闭合。本节提供完整证明。消去矩阵及拉格朗日反演有经典来源
+\cite{DAndreaDickenstein,Furstenberg67,BKRSS25}；
+本轮将其与辅助三次项的本质变量数连接，并逐项保留复杂度预算。
+不以未经完成的优先权检索宣称新定理首创。}
+
+\subsection{第一步：只保留真正参与非线性的状态}
+
+用引理 \ref{lem:normal} 写
+\[
+ A=a+\tfrac12 Z^TKZ+Q^TZ+\tau(RZ),\qquad K=I+L,
+\]
+其中 \(R\) 秩为 \(r\)。记
+\begin{equation}
+ w=RZ,\quad g(w)=\nabla\tau(w),\quad
+ u=-RK^{-1}Q,\quad H=RK^{-1}R^T. \label{eq:reduction}
+\end{equation}
+驻点方程给
+\begin{equation}
+ Z=-K^{-1}Q-K^{-1}R^Tg(w),\qquad
+ w=u-Hg(w). \label{eq:feedback}
+\end{equation}
+这里 \(u\) 从物理次数二开始。\(H\) 可以奇异，
+证明不需要 \(H^{-1}\)，也不要求 \(R\) 的像对辅助双线性型非退化。
+
+二次部分完成平方，
+\[
+ \tfrac12 Z^TKZ+Q^TZ
+ =-\tfrac12Q^TK^{-1}Q+\tfrac12g(w)^THg(w).
+\]
+故原驻值为
+\[
+ p=a-\tfrac12Q^TK^{-1}Q+\tau(w)+\tfrac12g(w)^THg(w).
+\]
+因为 \(\tau\) 三次齐次，
+\[
+ w^Tg(w)=3\tau(w),\qquad
+ g(w)^THg(w)=u^Tg(w)-3\tau(w),
+\]
+所以可把读出降低到 \(w\) 的三次：
+\begin{equation}
+ p=a-\tfrac12Q^TK^{-1}Q-\tfrac12\tau(w)+\tfrac12u^Tg(w).
+ \label{eq:cubic-readout}
+\end{equation}
+这一步是之后消去矩阵取 \(\binom{2r+3}{r}\) 的原因。
+
+\subsection{第二步：清分母，保持所有系数廉价}
+
+令
+\begin{equation}
+ \Delta=\det K,\quad J=\adj K,\quad
+ U=-RJQ,\quad V=RJR^T,\quad S=Q^TJQ.
+ \label{eq:UV}
+\end{equation}
+\(\Delta(0)=1\)。引入独立的输出坐标 \(\theta\)，考虑
+\begin{align}
+ F_i(X,w)&=\Delta w_i-U_i+(Vg(w))_i,\qquad 1\le i\le r,
+ \label{eq:Fi}\\
+ E(X,\theta,w)&=\Delta(\theta-a)+\tfrac12S
+             +\tfrac12\Delta\tau(w)-\tfrac12U^Tg(w).
+ \label{eq:E}
+\end{align}
+原分支满足 \(F_i=0,E(X,p,w)=0\)。
+各 \(F_i\) 对 \(w\) 次数至多二，\(E\) 对 \(w\) 次数至多三。
+将 \(w\) 当作待消去变量，它们的系数是 \(X,\theta\) 的多项式。
+
+具体次数如下：
+\[
+ \deg_X\Delta\le M,\quad \deg_X J_{ij}\le M-1,\quad
+ \deg_XU_i\le M+1,\quad \deg_XV_{ij}\le M-1,\quad
+ \deg_XS\le M+3.
+\]
+因此每个 \(w\)-系数对 \((X,\theta)\) 的总次数不超过 \(M+3\)，
+对 \(\theta\) 至多一次。
+矩阵行列式、余子式、二次 \(Q_i\) 和三次 \(a\) 的分支程序成本
+都可以明确计数，见第五步；这里没有把任意昂贵函数藏进读出。
+
+\subsection{第三步：显式方阵与可控扰动}
+
+把 \(E\) 齐次化为 \(z=(z_0,w_1,\ldots,w_r)\) 的三次式 \(P_0\)，
+把各 \(F_i\) 齐次化为二次式 \(P_i\)。记
+\[
+ \delta_0=3,\quad \delta_i=2\ (i\ge1),\quad
+ \ell=1+\sum_{i=0}^r(\delta_i-1)=r+3.
+\]
+度数恰为 \(\ell\) 的单项式集合
+\[
+ \mathcal A_\ell=\{\alpha\in\N^{r+1}:|\alpha|=\ell\}
+\]
+有 \(\binom{\ell+r}{r}=\bsize\) 个元素。
+对每个 \(\alpha\)，至少存在一个 \(i\) 满足 \(\alpha_i\ge\delta_i\)；
+否则 \(|\alpha|\le2+r<\ell\)。
+固定选取其中一个，记为 \(\sigma(\alpha)\)。
+
+以 \(\mathcal A_\ell\) 为共同的行、列指标，定义方阵
+\begin{equation}
+ \mathcal M_{\alpha\beta}
+ =[z^\beta]\bigl\{
+ z^{\alpha-\delta_{\sigma(\alpha)}e_{\sigma(\alpha)}}
+ P_{\sigma(\alpha)}(z)\bigr\}. \label{eq:macaulay}
+\end{equation}
+若全部 \(P_i\) 有共同非零点 \(z\)，则以 \(z^\beta\) 为分量的
+非零向量被 \(\mathcal M\) 杀掉，所以 \(\det\mathcal M=0\)。
+但在特殊系统中，这个行列式可能本来就恒零；不能直接把它当非零消去关系。
+
+对此同时扰动全部方程：
+\[
+ P_i^\varepsilon=P_i+\varepsilon z_i^{\delta_i}.
+\]
+式 \eqref{eq:macaulay} 的第 \(\alpha\) 行恰好多出
+\(\varepsilon z^\alpha\)，所以新矩阵正好是
+\begin{equation}
+ \mathcal M^\varepsilon=\mathcal M+\varepsilon I_{\bsize}.
+ \label{eq:M-eps}
+\end{equation}
+于是
+\[
+ D(X,\theta,\varepsilon)
+   =\det(\mathcal M+\varepsilon I_{\bsize})
+\]
+作为 \(\varepsilon\) 的多项式是首一的、次数为 \(\bsize\)，因而非零。
+这个构造无需假设原方程组全局有限、无无穷远根、或原结果式非零。
+
+\subsection{第四步：取最低扰动系数，得到非零消去多项式}
+
+去齐次化后，扰动方程是
+\[
+ F_i(X,w)+\varepsilon w_i^2=0,\qquad
+ E(X,\theta,w)+\varepsilon=0.
+\]
+前 \(r\) 个方程在 \((X,w,\varepsilon)=(0,0,0)\) 对 \(w\) 的
+雅可比是 \(\Delta(0)I_r=I_r\)，所以有唯一形式解
+\(w_\varepsilon\in\C[[X,\varepsilon]]^r\)。
+由读出方程定义
+\begin{equation}
+ p_\varepsilon=
+ a-\frac{S}{2\Delta}-\frac{\tau(w_\varepsilon)}2
+ +\frac{U^Tg(w_\varepsilon)}{2\Delta}
+ -\frac{\varepsilon}{\Delta}.
+ \label{eq:p-eps}
+\end{equation}
+它也是形式级数，且 \(p_\varepsilon|_{\varepsilon=0}=p\)。
+注意扰动后的读出仅用于构造消去关系；不需要它仍是某个扰动作用量的驻值。
+
+点 \(z=(1,w_\varepsilon)\) 是齐次扰动方程的共同点，
+所以
+\[
+ D(X,p_\varepsilon,\varepsilon)=0.
+\]
+这一断言甚至可在形式级数环内直接证明：
+单项式评价向量的 \(z_0^\ell\) 分量为一，
+由伴随矩阵乘法可推出行列式为零。
+
+写
+\[
+ D=\sum_{j=0}^{\bsize}D_j(X,\theta)\varepsilon^j,\qquad
+ k=\min\{j:D_j\ne0\}.
+\]
+取上式的 \(\varepsilon^k\) 系数，得
+\begin{equation}
+ F(X,p(X))=0,\qquad F(X,\theta):=D_k(X,\theta)\ne0.
+ \label{eq:ann}
+\end{equation}
+而且
+\begin{equation}
+ \deg_{X,\theta}F\le(M+3)\bsize,\qquad
+ \deg_\theta F\le\bsize. \label{eq:Fdegree}
+\end{equation}
+完整值 \(p\) 为多项式，故以首一式 \(\theta-p(X)\) 作多项式除法，
+余式就是 \(F(X,p(X))=0\)，即
+\[
+ \theta-p(X)\mid F(X,\theta).
+\]
+非零多项式乘积的总次数相加，立即得到
+\(\deg p\le(M+3)\bsize\)，证明 \eqref{eq:main-degree}。
+
+\subsection{第五步：行列式本身有多项式分支程序}
+
+以下给出所需事实的自足版本，以免在消去步骤引用一个未计费黑箱。
+设 \(B\) 为 \(b\times b\) 矩阵，矩阵元暂视为输入。
+记
+\[
+ \det(I+tB)=\sum_{k=0}^b e_kt^k,\qquad e_0=1.
+\]
+由行列式求导及形式逆矩阵，
+\[
+ \frac{\mathrm d}{\mathrm dt}\det(I+tB)
+ =\det(I+tB)\sum_{i\ge1}(-1)^{i-1}\tr(B^i)t^{i-1}.
+\]
+比较系数得到 Newton 递推
+\begin{equation}
+ e_k=\frac1k\sum_{i=1}^k(-1)^{i-1}e_{k-i}\tr(B^i).
+ \label{eq:newton-det}
+\end{equation}
+在顶点 \(0,1,\ldots,b\) 的无环图上，用边
+\[
+ (k-i)\longrightarrow k
+ \quad\text{标记}\quad (-1)^{i-1}\tr(B^i)/k,
+\]
+路径和恰为 \(e_k\)。\(\tr(B^i)\) 是长度 \(i\) 的闭合矩阵行走之和：
+枚举初始点 \(j\)，逐层保留当前点，得到 \(O(i b^3)\) 边的分支程序。
+将这些程序替换进至多 \(O(b^2)\) 条边，得到 \(O(b^6)\) 边的
+\(\det B=e_b\) 分支程序。
+此处 \(1/k\) 是特征零域中的常数。
+
+若每个矩阵元已有至多 \(S_0\) 边的分支程序，逐边替换给
+\[
+ \abp(\det B)\le C b^6(S_0+1).
+ \label{eq:detcost}
+\]
+所以使用余子式表示 \(J\)，并展开 \(U,V,S\) 的有限求和，
+式 \eqref{eq:Fi}、\eqref{eq:E} 的每个系数都可用
+\[
+ S_0\le C(N+M+1)^{10}
+ \label{eq:entrycost}
+\]
+条边计算。指数十是保守预算：余子式至多 \(O(M^6)\)；
+\(U,V,S\) 用至多 \(M^2\) 项；
+原四次读出也只再引入至多 \(r^2\le M^2\) 项。
+现用三次读出不会增加成本；二次、三次输入多项式展开
+分别只需 \(O(N^2)\)、\(O(N^3)\) 条边。
+
+因此
+\[
+ \abp(D)\le C(N+M+1)^{10}\bsize^6.
+ \label{eq:Dcost}
+\]
+取 \(\varepsilon^k\) 系数，只需为每个顶点附加
+\(\varepsilon\) 次数 \(0,\ldots,k\) 的计数器。
+仿射边拆为不含 \(\varepsilon\) 的部分与其线性项，成本增加
+至多 \(C(\bsize+1)\) 倍。因此
+\begin{equation}
+ \abp(F)\le C(N+M+1)^{10}\bsize^7.
+ \label{eq:Fcost}
+\end{equation}
+
+\subsection{第六步：从一个廉价消去多项式恢复完整多项式根}
+
+根恢复的方法与 \cite{BKRSS25} 的拉格朗日版本相同，
+亦可从 Furstenberg 的有理对角公式得到 \cite{Furstenberg67}。
+这里给出证明并专门计数分支程序成本。
+
+\begin{lemma}[正规标量隐函数的有限恢复]\label{lem:root}
+设 \(P(X,y)\in\C[X,y]\)，满足
+\[
+ P(0,0)=0,\quad P_y(0,0)=1.
+\]
+令 \(\phi(0)=0,P(X,\phi)=0\)。对每个 \(d\ge1\)，
+\begin{equation}
+ \Hom_{\le d}\phi=
+ \Hom_{\le d}
+ \sum_{m=1}^{2d-1}\frac1m[y^{m-1}]\bigl(y-P(X,y)\bigr)^m.
+ \label{eq:lagrange}
+\end{equation}
+若 \(\abp(P)\le S\)，则右侧的分支程序大小为
+\(O((d+1)^4(S+1))\)。
+\end{lemma}
+
+\begin{proof}
+记 \(G(X,y)=y-P(X,y)\)，另引参数 \(\lambda\)。
+方程 \(\psi=\lambda G(X,\psi)\) 的形式解满足经典系数恒等式
+\[
+ [\lambda^m]\psi=\frac1m[y^{m-1}]G(X,y)^m.
+ \label{eq:lagrange-univ}
+\]
+一个直接证明是在 \(G\) 的系数暂为通用独立元时作留数代换
+\(\lambda=y/G(y)\)：
+\begin{align*}
+ [\lambda^m]\psi
+ &=\operatorname{Res}_{\lambda=0}\frac{\psi(\lambda)}{\lambda^{m+1}}\dd\lambda\\
+ &=\operatorname{Res}_{y=0}
+   \left(\frac{G(y)^m}{y^m}
+      -\frac{G(y)^{m-1}G'(y)}{y^{m-1}}\right)\dd y\\
+ &=[y^{m-1}]G^m-\frac{m-1}{m}[y^{m-1}]G^m.
+\end{align*}
+两边的固定系数都是 \(G\) 的有限系数的多项式恒等式，
+故去掉通用常数项可逆等临时条件后仍成立。
+
+正规条件使 \(G\) 没有常数单项式、也没有不含 \(X\) 的裸 \(y\) 项。
+在 \(G^m\) 中取 \(y^{m-1}\) 时，不含 \(X\) 的因子至少贡献两次 \(y\)，
+所以这类因子至多 \(\lfloor(m-1)/2\rfloor\) 个。
+其余至少 \(\lceil(m+1)/2\rceil\) 个因子各含一个 \(X\)。
+因此
+\[
+ \ord_X[y^{m-1}]G^m\ge\left\lceil\frac{m+1}{2}\right\rceil.
+\]
+因此 \(\psi\in\C[\lambda][[X]]\)，在这个按 \(X\) 完成的环上，
+\(\lambda\mapsto1\) 是合法的连续环同态。
+于是可在 \(X\)-进拓扑中令 \(\lambda=1\)，且次数至多 \(d\)
+只需 \(m\le2d-1\)。唯一性保证所得级数为 \(\phi\)。
+
+计算成本方面，\(G^m\) 由 \(m\) 份分支程序串联。
+边拆成常数部分、线性 \(X\) 部分和线性 \(y\) 部分，
+为每个顶点附加 \(y\) 次数 \(0,\ldots,m-1\)、
+\(X\) 总次数 \(0,\ldots,d\) 两个计数器。
+取最终 \(y\) 次数恰为 \(m-1\) 的路径，保留所有 \(X\) 次数至多 \(d\)。
+第 \(m\) 项成本 \(O(m^2(d+1)(S+1))\)；
+求和 \(1\le m\le2d-1\) 得 \(O((d+1)^4(S+1))\)。
+\end{proof}
+
+现在处理式 \eqref{eq:ann} 的可能重根。
+在 \(\C[X,\theta]\) 中令
+\[
+ F(X,\theta)=(\theta-p(X))^e H_0(X,\theta),\quad
+ H_0(X,p(X))\ne0,
+\]
+其中 \(e\) 为最大重数。取
+\[
+ P_0=\partial_\theta^{e-1}F.
+\]
+则
+\[
+ P_0(X,p)=0,\qquad
+ \partial_\theta P_0(X,p)=e!\,H_0(X,p)\ne0.
+\]
+选择使右式不为零的常数点 \(a_*\in\C^N\)，记
+\[
+ b_*=p(a_*),\qquad c_*=\partial_\theta P_0(a_*,b_*)\ne0.
+\]
+正规化
+\[
+ \widetilde P(X,y)=c_*^{-1}P_0(a_*+X,b_*+y)
+\]
+满足引理 \ref{lem:root} 的条件，其正规根为
+\(\phi(X)=p(a_*+X)-b_*\)。
+\textbf{因为 \(p\) 是完整多项式}，它的次数至多 \(d\)；
+取到 \(d\) 次就得到完整 \(\phi\)，最后移回 \(X-a_*\) 得到 \(p\)。
+若原来只有某个形式分支的有限 jet，这个移点再移回的结论不成立。
+
+由 \(\deg_\theta F\le\bsize\)，有 \(e\le\bsize\)。
+把 \(\theta\) 换成 \(\theta+\eta\)，取 \(\eta^{e-1}\) 系数并乘
+\((e-1)!\)，即可计算 \(P_0\)，成本仅增 \(O(\bsize)\) 倍。
+仿射移位不增加分支程序的边数。因此
+\begin{equation}
+ \abp(p)\le C(d+1)^4(N+M+1)^{10}\bsize^8.
+ \label{eq:pre-final-cost}
+\end{equation}
+
+\subsection{第七步：代入次数界并结束证明}
+
+由 \eqref{eq:main-degree}，
+\[
+ d+1\le (M+4)\bsize.
+\]
+代入 \eqref{eq:pre-final-cost}，吸收绝对常数得到
+\[
+ \abp(p)\le C_0(N+M+1)^{14}\bsize^{12}.
+\]
+又因为
+\[
+ \bsize=\binom{2r+3}{r}\le2^{2r+3},
+\]
+得到 \(\poly(N,M)2^{O(r)}\)。
+常数输出可直接用一条边表示，\(r=0\) 的空矩阵与空和按通常约定处理。
+定理 \ref{thm:main} 的全部断言由此证明。
+\qed
+
+\begin{corollary}[对数数量的非线性方向仍在 \(\VBP\)]\label{cor:log}
+若一族完整驻值多项式有 \(N_n,M_n\le n^{O(1)}\) 及
+\(r_n=O(\log n)\)，则该族属于 \(\VBP\)，其次数自动为多项式。
+反之，任意 \(\VBP\) 族具有多项式辅助数且 \(r_n=0\) 的表示。
+\end{corollary}
+\begin{proof}
+第一方向直接代入主定理；第二方向用定理 \ref{thm:linearclass}。
+\end{proof}
+
+\begin{proposition}[指数依赖不能普遍改成多项式]\label{prop:expnecessary}
+在不另给输出次数预算的规模定理中，\eqref{eq:main-size}
+对 \(r\) 的指数依赖在定性上不可去掉。
+\end{proposition}
+\begin{proof}
+对 \(h\ge1\)，平方链作用量
+\[
+ A_h=z_h+\sum_{j=1}^h\lambda_j(z_{j-1}^2-z_j),\qquad z_0=x
+\]
+有 \(N=1,M=2h\)，完整输出 \(x^{2^h}\)。
+其纯辅助三次多项式为
+\(\sum_{j=2}^h\lambda_jz_{j-1}^2\)。
+对应的 \(2h-2\) 个非零偏导分别含彼此独立的单项式
+\(z_{j-1}^2\) 和 \(2\lambda_jz_{j-1}\)，故 \(r=2h-2\)。
+每条仿射边最多贡献一次，任何计算次数 \(2^h\) 多项式的分支程序
+都至少有 \(2^h\) 条边。因此
+\(\abp(x^{2^h})\ge2^{r/2+1}\)，不能由 \(\poly(N,M,r)\) 一般控制。
+这是一条不限定次数的参数定理的校准，不是指数次数族的
+\(\VP/\VNP\) 分离声明。
+\end{proof}
+
+\section{所有阶共享的启动理想与精确低阶分类}\label{sec:responses}
+
+主定理把辅助非线性消去为一个有界复杂度的多项式关系。
+本节保留另一种直接响应描述，它适用于一般三次张量，
+也适用于单阶 jet。其优点是代数条件简单，局限是会在多项式预算处饱和。
+
+\subsection{同一 \texorpdfstring{\(Q,L,C\)}{Q, L, C} 的递推和前五个响应}
+
+式 \eqref{eq:normal} 的驻点方程为
+\begin{equation}
+ Z+Q+LZ+\tfrac12C(Z,Z)=0. \label{eq:state-recursion}
+\end{equation}
+若 \(Z=\sum_{j\ge2}Z_j\)，逐次数比较得
+\begin{align}
+ Z_2&=-Q,\nonumber\\
+ Z_j&=-LZ_{j-1}
+     -\tfrac12\sum_{\substack{a+b=j\\a,b\ge2}}C(Z_a,Z_b)
+       \qquad(j\ge3). \label{eq:graded-recursion}
+\end{align}
+因此
+\begin{align*}
+ Z_3&=LQ,\\
+ Z_4&=-L^2Q-\tfrac12C(Q,Q),\\
+ Z_5&=L^3Q+\tfrac12LC(Q,Q)+C(Q,LQ).
+\end{align*}
+在驻点上，用 \eqref{eq:state-recursion} 与 \(Z\) 配对可得
+\[
+ p-a=-\tfrac12Z^TZ-\tfrac12Z^TLZ-\tfrac13C(Z,Z,Z).
+\]
+由此，若 \(p_j=\Hom_jp\)，前五个非平凡响应为
+\begin{align}
+ p_4={}&-\tfrac12Q^TQ,\nonumber\\
+ p_5={}&\tfrac12Q^TLQ,\nonumber\\
+ p_6={}&-\tfrac12Q^TL^2Q-\tfrac16C(Q,Q,Q),\nonumber\\
+ p_7={}&\tfrac12Q^TL^3Q+\tfrac12C(Q,Q,LQ),\nonumber\\
+ p_8={}&-\tfrac12Q^TL^4Q-\tfrac12C(Q,Q,L^2Q)
+          -\tfrac12C(Q,LQ,LQ)\nonumber\\
+       &-\tfrac18C(Q,Q)^TC(Q,Q). \label{eq:responses}
+\end{align}
+
+下面给出统一展开证明，避免仅靠逐项计算猜系数。
+在形式环中令 \(P=(I+L)^{-1}\)，按 \(Q\) 的出现次数分级，
+暂把 \(P,C\) 视为系数。令 \(v=PQ,Z=-v+\eta\)，则
+\[
+ \eta=-\tfrac12PC(v,v)+O(Q^3).
+\]
+二次部分完成平方后，
+\[
+ p-a=-\tfrac12Q^TPQ-\tfrac16C(v,v,v)
+        -\tfrac18C(v,v)^TPC(v,v)+O(Q^5).
+\]
+四个 \(Q\) 的系数为 \(1/8-1/4=-1/8\)，分别来自
+\(\eta^TP^{-1}\eta/2\) 和 \(C(v,v,\eta)/2\)。
+因为 \(Q\) 的物理阶为二，\(O(Q^5)\) 至少是十次。
+再把 \(P=I-L+L^2-\cdots\) 展开到所需次数，就得到
+\eqref{eq:responses}。
+全部项来自同一组 \(Q,L,C\)，没有逐阶重新选择张量。
+
+\begin{theorem}[共同二次启动理想]\label{thm:ideal}
+令 \(I=(Q_1,\ldots,Q_M)\subseteq\C[X]\)。则所有 \(Z_j\) 的分量属于
+\(I\)，且所有 \(p_j\) 在 \(j\ge4\) 时属于 \(I^2\)。
+若完整值 \(p\) 为多项式，则 \(p-a\in I^2\)。
+特别，若 \(p\) 非零齐次且次数至少四，则
+\begin{equation}
+ V(I)\subseteq\Sing(p),\qquad
+ \nucrit(p)\ge\codim\Sing(p). \label{eq:sing}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\(Z_2=-Q\) 的分量在 \(I\) 中。
+式 \eqref{eq:graded-recursion} 的线性部分保持 \(I\)，
+二次部分落在 \(I^2\subseteq I\)，所以归纳得所有 \(Z_j\in I^{\oplus M}\)。
+驻值公式的二次部分属于 \(I^2\)、三次部分属于 \(I^3\subseteq I^2\)。
+由于 \(I\) 是齐次理想，可逐次提取，得到 \(p_j\in I^2\)。
+完整值为多项式时只有有限项，故 \(p-a\in I^2\)。
+
+当 \(p\) 齐次且次数至少四，辅助修正从四次开始，而 \(\deg a\le3\)，
+所以 \(a=0\)。把 \(p\) 写成有限和
+\[
+ p=\sum_{i,j}Q_iQ_jh_{ij}.
+\]
+一阶偏导后每项仍含至少一个 \(Q_i\)，所以
+\(\partial_{x_k}p\in I\)，得到零集包含。
+由多项式环中 \(M\) 个方程的高度至多 \(M\)，
+\[
+ \codim\Sing(p)\le\codim V(I)\le M.
+\]
+在所有完整表示上取最小 \(M\)，即得结论。
+\end{proof}
+
+这里使用的高度界是标准 Krull 高度定理
+\cite[引理 10.60.12]{StacksHeight}：
+本节这些共同齐次方程的零集余维不超过方程总数。
+该零集始终含原点，因此理想是适当理想。
+
+\subsection{这个必要条件在 permanent 上已经通过}
+
+对 \(n\ge4\)，令
+\[
+ I_n=(x_{1i}x_{2j}:i\ne j)
+       +(x_{3k}x_{4\ell}:k\ne\ell).
+\]
+它只需 \(2n(n-1)\) 个二次生成元。
+每个 permanent 单项式均可写为
+\[
+ \prod_{a=1}^n x_{a,\sigma(a)}
+ =(x_{1,\sigma(1)}x_{2,\sigma(2)})
+  (x_{3,\sigma(3)}x_{4,\sigma(4)})
+  \prod_{a=5}^n x_{a,\sigma(a)},
+\]
+前两个括号分别是 \(I_n\) 的生成元。因此
+\begin{equation}
+ \per_n\in I_n^2. \label{eq:perideal}
+\end{equation}
+这证明：仅用共同理想平方成员关系，不能在多项式辅助预算下排除 permanent。
+它不意味着已经构造出同时实现全部响应的 \(L,C\)。
+
+更一般地，取所有二次单项式为生成元，
+\[
+ M=\binom{N+1}{2},\qquad I=(x_1,\ldots,x_N)^2,
+\]
+就有 \(I^2=(x_1,\ldots,x_N)^4\)，包含所有次数至少四的齐次多项式。
+所以这是\textbf{候选条件能力的上界}，不是 \(\nucrit\) 的上界。
+
+\subsection{四次齐次输出恰好等于最小复 Gram 秩}
+
+\begin{theorem}[四次的精确分类]\label{thm:quartic}
+设 \(v_2(X)\) 是所有二次单项式组成的列向量。对任意四次齐次 \(p\)，
+\begin{align}
+ \nucrit(p)
+ &=\min\{\rank G:G=G^T,\ v_2(X)^TGv_2(X)=p(X)\}\nonumber\\
+ &=\min\{s:p=q_1^2+\cdots+q_s^2,\ q_i\in\C[X]_2\}.
+ \label{eq:quartic}
+\end{align}
+同样的值也刻画只要求第四次 jet 的最小辅助数。
+\end{theorem}
+
+\begin{proof}
+任何 \(M\) 辅助表示的四次响应都是
+\(-Q^TQ/2\)，吸收复常数 \(\sqrt{-1/2}\) 后给至多 \(M\) 项平方分解。
+反向，若 \(p=\sum_{i=1}^s q_i^2\)，取
+\[
+ A=\tfrac12Z^TZ+\sqrt{-2}\sum_{i=1}^s q_i(X)Z_i.
+\]
+驻点支为 \(Z_i=-\sqrt{-2}\,q_i\)，Hessian 为 \(I_s\)，
+完整值恰为 \(p\)。
+
+若 \(q=Uv_2\)，则 \(p=v_2^TU^TUv_2\)，Gram 秩至多为平方项数。
+反之，复对称秩 \(s\) 的 \(G\) 可合同对角化为
+\(\operatorname{diag}(I_s,0)\)，故其多项式是 \(s\) 个二次式的平方和。
+双向最小化得到全部等式。
+\end{proof}
+
+这里 \(\C[X]_2\) 表示二次齐次式空间。
+复 Gram 纤维与平方分解的对应可见已有文献的 Definition 1.3
+\cite{LowRankSOS}。必须对\textbf{整个纤维}取最小秩，
+不能把某个自然选定 Gram 矩阵的大秩当成最小秩的下界。
+这里也没有正半定性约束。
+
+\begin{corollary}[Fermat 四次的精确校准]
+\[
+ \nucrit\!\left(\sum_{i=1}^N x_i^4\right)=N.
+\]
+\end{corollary}
+\begin{proof}
+取 \(q_i=x_i^2\) 给上界 \(N\)；
+其梯度为 \((4x_i^3)_i\)，奇异点仅有原点，定理 \ref{thm:ideal}
+给下界 \(N\)。
+\end{proof}
+
+这是真正的辅助维数下界，但固定四次时整个系数空间只有
+\(\binom{N+3}{4}=O(N^4)\) 维，所有这类多项式均有多项式展开成本，
+所以它不可能单独给出 \(\VP/\VNP\) 分离。
+
+\subsection{一个辅助变量的完整多项式输出已经全部分类}
+
+\begin{theorem}[一辅助完整值分类]\label{thm:oneaux}
+经正规化后，设
+\[
+ A=a(X)+\tfrac12(1+\ell(X))z^2+q(X)z+\tfrac c6z^3,
+\]
+其中 \(\ell\) 一次齐次、\(q\) 二次齐次、\(c\in\C\)。
+如果种子 \(z(0)=0\) 的完整驻值为多项式，则
+\[
+ q=0\quad\text{或}\quad (\ell=0,\ c=0).
+\]
+因此 \(\nucrit(p)\le1\) 的多项式恰好是
+\[
+ p=a+q_0^2,\qquad \deg a\le3,\quad q_0\text{ 二次齐次}.
+\]
+\end{theorem}
+
+\begin{proof}
+若 \(q=0\)，唯一正规支为 \(z=0\)，值为 \(a\)。
+以下设 \(q\ne0\)，记 \(k=1+\ell\)。
+若 \(c=0\)，值为
+\[
+ p-a=-q^2/(2k).
+\]
+当 \(\ell\ne0\)，不可约仿射线性多项式 \(k\) 整除 \(q^2\)，
+故整除 \(q\)。但非零齐次式不可能被 \(1+\ell\) 整除：
+若它在 \(\ell(X)=-1\) 上为零，对任意 \(\ell(v)\ne0\)
+取 \(t=-1/\ell(v)\)，则 \(0=q(tv)=t^2q(v)\)，
+于是它在稠密开集上为零，矛盾。因此 \(\ell=0\)。
+
+若 \(c\ne0\)，令
+\[
+ D=k^2-2cq,\qquad s=\sqrt D,\quad s(0)=1.
+\]
+正规根与驻值分别为
+\[
+ z=\frac{-k+s}{c},\qquad
+ p-a=\frac{k^3-3ckq-D^{3/2}}{3c^2}.
+\]
+第二式可直接代入驻点二次方程验证，也可对 \(q\) 求导，
+其导数为 \(z\)，并用 \(q=0\) 时值为零确定积分常数。
+若 \(p\) 为多项式，则 \(D^{3/2}\in\C[X]\)。
+唯一分解环中，\(D^3\) 是多项式平方，故 \(D\) 是平方。
+因 \(\deg D\le2,D(0)=1\)，可写 \(D=(1+h)^2\)，其中 \(h\) 一次齐次。
+比较一次项得 \(h=\ell\)，再比较二次项得 \(q=0\)，矛盾。
+所以 \(c\ne0\) 的情况不能产生非零高次修正。
+\end{proof}
+
+\begin{example}
+一辅助不能产生非零五次以上的齐次完整多项式；
+但两个辅助已经能产生六次：
+\[
+ A=z_1z_2+x^2z_2-z_1^3.
+\]
+驻点为 \(z_1=-x^2,z_2=3x^4\)，Hessian 在原点为
+\(\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}\)，完整值为 \(x^6\)。
+所以 \(\nucrit(x^6)=2\)。
+这也是主定理中 \(H=0\) 仍有非平凡三次读出的精确校准。
+\end{example}
+
+\section{跨域候选机制的严格反例}\label{sec:nogo}
+
+\subsection{交换响应不能反推出每种树配对}
+
+\begin{proposition}[低阶消失不强迫固定各向同性子空间]\label{prop:isotropic}
+存在二次启动向量 \(Q:\C^2\to\C^3\)，使 \(Q(X)^TQ(X)=0\)，
+但其全部系数向量张成 \(\C^3\)。
+\end{proposition}
+\begin{proof}
+取
+\[
+ Q(x,y)=(x^2-y^2,\ i(x^2+y^2),\ 2xy).
+\]
+平方和为
+\[
+ (x^2-y^2)^2-(x^2+y^2)^2+4x^2y^2=0.
+\]
+对应 \(x^2,y^2,xy\) 的系数向量分别为
+\((1,i,0),(-1,i,0),(0,0,2)\)，显然线性无关。
+而在两个不同输入处，
+\[
+ Q(x,y)^TQ(u,v)=-2(xv-yu)^2,
+\]
+并不恒零。因此逐点像在零锥上，不等于所有像向量的两两配对为零。
+\end{proof}
+
+这精确排除了从 \(p_4=0\) 推出固定各向同性状态旗标的跳步。
+对四个方向作可观察的四阶微分，得到的是三种配对的和；
+它没有授权把每种配对分别置零。
+更大次数也必须保留这种交换化之后的混合，不能把某个选择的树提升当成输出本身。
+
+\subsection{Fliess 的 Lie 秩会自动通过所有交换多项式}
+
+在相应收敛假设下，非线性控制中的有限 Lie 秩定理
+用非交换生成级数刻画局部有限维解析实现
+\cite{Reutenauer86}。它保留向量场的括号，和普通线性 Hankel 秩不同。
+但把它直接应用于交换多项式的对称响应，会出现如下退化。
+
+\begin{proposition}[对称响应的 Lie 秩上界]\label{prop:lie}
+令字母 \(e_1,\ldots,e_N\) 对应输入方向，并为词
+\(w=e_{i_1}\cdots e_{i_k}\) 定义
+\[
+ c(w)=\partial_{i_1}\cdots\partial_{i_k}p(0).
+\]
+由这个生成级数定义的 Lie 残余空间维数至多 \(N\)，
+对任意 \(p\in\C[X]\) 均成立。
+\end{proposition}
+
+\begin{proof}
+交换偏导使 \(c(w)\) 只依赖词中字母的重数。
+任意长度至少二的自由 Lie 多项式在交换化后为零；
+即使在其前后接任意固定词，其所有系数贡献仍相消。
+所以对应的左或右残余均为零。
+只有次数一的 Lie 元可能产生非零残余，
+它们由 \(e_1,\ldots,e_N\) 张成，故维数至多 \(N\)。
+
+还有直接的系统实现：
+\[
+ \dot q_i=u_i,\qquad y=p(q_1,\ldots,q_N).
+\]
+状态只有 \(N\) 个，向量场为常向量场，输出函数却是整个 \(p\)。
+因此若不约束读出的表示成本，任意昂贵 \(p\) 也都满足小状态实现。
+\end{proof}
+
+上述结论没有否定 Fliess 定理；它说明该定理的状态维数
+不是当前问题所需的电路成本。主定理避免这一问题的方式是：
+把读出限制为明确的三次式，并在消去之后继续计算关系式的 ABP 成本。
+
+普通系数 Hankel 秩也不能替代这里的非线性资源。
+对 \(p(t)=t^D\)，矩阵
+\[
+ (a_{i+j})_{0\le i,j\le D},\qquad a_j=[t^j]p=\mathbf1_{\{j=D\}},
+\]
+是反对角单位矩阵，秩 \(D+1\)。
+平方链用 \(M=2h\) 产生 \(D=2^h\)，因此一般非线性辅助模型
+没有关于 \(M\) 的多项式普通 Hankel 秩界。
+若还允许完整输出是无限形式级数，取一个辅助变量的作用量
+\[
+ A(t,z)=\tfrac12z^2-\tfrac13z^3-tz.
+\]
+正规驻点支满足 \(z-z^2=t\)，所以
+\[
+ z(t)=\frac{1-\sqrt{1-4t}}2.
+\]
+因为 \(1-4t\) 不是 \(\C(t)\) 中的平方，\(z\) 不有理。
+包络恒等式给驻值 \(p'(t)=-z(t)\)，所以 \(p\) 也不有理。
+如果某系数序列的无限 Hankel 矩阵秩有限，
+其列空间在删除首项的移位下保持不变；该有限维线性算子的
+特征多项式给系数的常系数线性递推，从而生成函数有理。
+因此本例驻值的 Hankel 秩无限。
+这只是形式响应模型的反例，并不违反本稿完整多项式的次数上界。
+
+\subsection{零辅助的廉价响应也可强迫指数次数消去关系}
+
+\begin{proposition}[Kayal 型响应消去障碍]\label{prop:kayal}
+令
+\[
+ p_N(X)=\frac13\sum_{i=1}^N x_i^3.
+\]
+这是零辅助的三次作用量。考虑它的响应观测
+\[
+ f_i=\partial_i p_N=x_i^2\ (1\le i\le N),\qquad
+ f_{N+1}=\frac12\sum_i\partial_i^2p_N=\sum_i x_i.
+\]
+若非零 \(F(T_1,\ldots,T_N,Y)\) 满足
+\[
+ F(x_1^2,\ldots,x_N^2,\textstyle\sum_i x_i)=0,
+\]
+则 \(\deg_YF\ge2^N\)，因而 \(\deg F\ge2^N\)。
+\end{proposition}
+
+\begin{proof}
+在域
+\[
+ K=\C(x_1^2,\ldots,x_N^2)\subset
+ L=\C(x_1,\ldots,x_N)
+\]
+中，\(L/K\) 是次数 \(2^N\) 的扩张，
+由独立变号 \(x_i\mapsto\epsilon_i x_i\)，
+\(\epsilon_i\in\{1,-1\}\)，给出全部自同构。
+次数可由基
+\(\{x_1^{a_1}\cdots x_N^{a_N}:a_i\in\{0,1\}\}\)
+验证：清分母后，不同奇偶重数的单项式不能相消。
+
+令 \(s=\sum_i x_i\)。所有
+\[
+ s_\epsilon=\sum_i\epsilon_i x_i
+\]
+彼此不同，因为 \(x_i\) 代数独立。
+若 \(F(x^2,Y)\) 在 \(s\) 处为零，对所有变号自同构作用，
+它也必须在全部 \(2^N\) 个 \(s_\epsilon\) 处为零。
+\(T_i\mapsto x_i^2\) 的代入单射，所以 \(F(x^2,Y)\) 不是零多项式。
+非零一元多项式的不同根数不超过次数，得 \(\deg_YF\ge2^N\)。
+反向，\(\prod_{\epsilon}(Y-s_\epsilon)\) 在变号下不变，
+其系数属于 \(\C[x_1^2,\ldots,x_N^2]\)，给出了实际消去关系。
+\end{proof}
+
+这是 Kayal 的消去多项式次数现象在响应观测中的直接实例
+\cite{Kayal09}。因此以下猜想已经被廉价 \(\VP\) 族否定：
+“同一个小三次张量产生的任意选定的一组代数相关响应观测，
+总存在对 \(N,M,d\) 多项式次数的非零关系。”
+这里关系的系数环为 \(\C\)，且不把输入 \(X\) 本身纳入观测。
+本例 \(M=0,d=3\) 仍需指数次数。
+它讨论的是\textbf{随输入变化的观测之间消去}，
+不是 R07 的系数参数映射 \(\Gamma\) 的核；
+不能据此宣称所有系数空间障碍均不可行。
+\(\Gamma_{N,M,d}\) 只记录正规形式分支的 \(d\)-jet，
+不能把其像中的任意点当作同辅助预算下的完整多项式驻值。
+
+\subsection{多块平方分解的内部多次数不能免费施加}
+
+Rossman--Zhu 的多块平方分解成果把某类秩下界连接到公式
+\(\mathsf{VNC}^1\) 与 \(\VNP\) 的分离 \cite{RossmanZhu26}。
+它是有用的研究入口，但其内部多次数限制不是一般驻值模型的自动属性。
+
+\begin{proposition}[最终多次数与隐藏平方根的差别]
+设 \(N\ge2\)，\(q_N(X)=\sum_i x_i^2\)，
+\[
+ f_N(X,Y)=q_N(X)q_N(Y).
+\]
+不限制平方根多次数时，\(\nucrit(f_N)=2\)。
+若要求 \(f_N=\sum_{j=1}^s b_j(X,Y)^2\)，每个 \(b_j\)
+都对 \(X,Y\) 双线性，则 \(s\ge N\)。
+\end{proposition}
+
+\begin{proof}
+对任意 \(u,v\)，
+\[
+ uv=\left(\frac{u+v}{2}\right)^2+
+        \left(\frac{i(u-v)}{2}\right)^2.
+\]
+代入 \(u=q_N(X),v=q_N(Y)\) 给两项二次平方分解，
+故 \(\nucrit(f_N)\le2\)。
+当 \(N\ge2\)，\(q_N(X)\) 是平方自由多项式，
+且与 \(q_N(Y)\) 无共同因子；所以乘积不是平方。
+由定理 \ref{thm:quartic} 得最小值恰为二。
+
+若各 \(b_j\) 双线性，固定 \(X=e_1\)，则
+\[
+ q_N(Y)=\sum_{j=1}^s b_j(e_1,Y)^2.
+\]
+右边是 \(s\) 个线性式的平方和，系数矩阵秩至多 \(s\)；
+左边矩阵为 \(I_N\)，秩为 \(N\)，故 \(s\ge N\)。
+\end{proof}
+
+这个反例允许最终输出具有正确多次数，同时在隐藏状态中产生其他多次数，
+再在输出处相消。若一个下界论证要禁止这种相消，
+必须首先证明受限内部表示的转换成本，不能从终端支持直接传递。
+
+\section{一般三次作用量仍然完整容纳 \texorpdfstring{\(\VP\)}{VP}}\label{sec:vpmodel}
+
+为了判断主定理离目标还有多远，需要把它与一般电路准确对齐。
+下面重建交接包 R07 的核心等价，只追踪多项式规模，
+不以此声称有新的模型普适性发现。
+奇点理论中的稳定三次化已有明确的文献脉络
+\cite{Stevens21}，而电路框架还必须记录规模与正规种子。
+
+\begin{theorem}[一般正则三次表示与 \(\VP\)]\label{thm:vp}
+对于变量数与次数均为多项式的多项式族，
+存在多项式大小电路，当且仅当存在多项式辅助数的完整正则三次驻值表示。
+\end{theorem}
+
+\begin{proof}
+设电路有 \(m\) 个非线性乘法门，其余仿射线性运算可以合并。
+按拓扑顺序，把每个乘法门写成
+\[
+ z_j=u_j(X,z_{<j})v_j(X,z_{<j}),
+\]
+其中 \(u_j,v_j\) 仿射，输出 \(h(X,z)\) 也仿射。
+取
+\[
+ A=h(X,z)+\sum_{j=1}^m\lambda_j
+                 \bigl(u_jv_j-z_j\bigr).
+\]
+这有 \(2m\) 个辅助变量，总次数至多三。
+关于 \(\lambda\) 的驻点方程正好是正向电路计算。
+其对 \(z\) 的雅可比是对角元为 \(-1\) 的三角矩阵 \(D\)，
+所以反向方程唯一决定 \(\lambda\)，也有多项式解。
+辅助 Hessian 具有块结构
+\[
+ \begin{pmatrix}R_0&D^T\\D&0\end{pmatrix}.
+\]
+对任何 \(R_0\)，交换两个块列即可看出其行列式为
+\((-1)^m(\det D)^2=(-1)^m\ne0\)。
+所以种子正规，完整驻值恰为 \(h(X,z(X))=p(X)\)。
+
+反向，对正规形 \eqref{eq:normal} 使用逐次递推
+\eqref{eq:graded-recursion}，把 \(Z_2,\ldots,Z_d\) 作为共享中间量计算。
+每对次数 \((a,b)\) 计算 \(C(Z_a,Z_b)\) 用 \(O(M^3)\)
+次标量乘法及加法；次数对至多 \(d^2\)。
+线性 \(L\) 的作用用 \(O(M^2d)\) 个多项式乘法，
+\(Q\) 和 \(a\) 的固定次展开用 \(\poly(N,M)\) 大小。
+最后代入作用量并保留至多 \(d\) 次，成本为
+\[
+ O\bigl((N+M+1)^3(d+1)^2\bigr)
+\]
+量级的普通电路；常数系数乘法也计入时仍为同一多项式量级。
+由于完整输出就是次数至多 \(d\) 的多项式，此截断等于 \(p\)。
+这里允许共享全部先前的 \(Z_j\)，正是普通电路而不一定是分支程序。
+\end{proof}
+
+\subsection{廉价对照族在新规律中的位置}
+
+\paragraph{Determinant.}
+第 \ref{sec:main} 节的 Newton 路径构造已经自足给出
+\(\det_n\) 的多项式分支程序。因此定理 \ref{thm:linearclass}
+把它转成 \(M=\poly(n),r=0\) 的完整作用量。
+新规模规律完整允许 determinant。
+
+\paragraph{二次式的高次幂.}
+先用方程 \(z_0=q_N(X)\)，再按指数的加法链计算 \(q_N(X)^a\)，
+拉格朗日乘子作用量只需 \(O(1+\log a)\) 个辅助状态和非线性方向；
+存在长度至多 \(2\lfloor\log_2a\rfloor\) 的加法链，
+由逐位平方再按二进制非零位相乘即可得到。
+当 \(a=\poly(N)\)，主定理给多项式分支程序上界，
+与直接串联 \(a\) 份 \(q_N\) 的 \(O(aN)\) 成本一致。
+
+这些幂次仍可有巨大的常用展开秩。
+例如 \(p=q_N^a\) 的中阶 catalecticant 以 \(|\alpha|=|\beta|=a\) 为指标，
+矩阵元为
+\[
+ \partial^{\alpha+\beta}q_N^a(0)
+      =2^a a!\,\mathbb E[G^{\alpha+\beta}],
+\]
+其中 \(G\) 为标准 \(N\) 维实高斯变量。
+若 \(\alpha+\beta\) 有奇数分量，两边均为零；
+若 \(\alpha+\beta=2k\)，两边都等于
+\[
+ a!\prod_i\frac{(2k_i)!}{k_i!}.
+\]
+所以对任意非零实齐次式 \(f\) 的系数向量 \(c\)，
+\[
+ c^T\operatorname{Cat}_a(p)c=2^a a!\,\mathbb E[f(G)^2]>0.
+\]
+矩阵满秩，等于 \(\binom{N+a-1}{a}\)。
+这也与已有关于二次式幂次的 apolar/catalecticant 结果一致
+\cite{GesmundoLandsberg19}。
+取 \(a=N\) 时秩呈指数增长，而作用量中非线性方向只有 \(O(\log N)\)。
+因此该秩不是新规模定理中的成本参数。
+
+\paragraph{Permanent.}
+在本轮得到的三个输出侧必要条件下，
+permanent 仍全部可以通过：
+其次数为 \(n\)，径向 Hankel 秩为 \(n-3\)（\(n\ge4\)）；
+有式 \eqref{eq:perideal} 的多项式生成元理想平方证书；
+对称响应的 Lie 秩至多 \(n^2\)。
+这些通过不构成小电路，也不构成完整作用量。
+缺少的是：在任意预先给定的多项式辅助预算内，
+从 permanent 的输出数据排除所有共同 \(Q,L,C\)
+及其完整表示，而不是只排除某个选定的消去关系。
+
+\subsection{还差的量词是什么}
+
+定义带辅助预算的非线性参数
+\[
+ \rho_M(p)=\min\{r(A):A\text{ 完整表示 }p,\ \dim Z\le M\},
+\]
+无表示时取 \(+\infty\)。
+主定理说明每个可行表示都满足
+\[
+ \log\abp(p)\le
+ \log C_0+14\log(N+M+1)+12\log\binom{2\rho_M(p)+3}{\rho_M(p)}.
+\]
+因而一个足够强的 ABP 下界会迫使非线性方向增长；
+但在 \(M=\poly(n)\) 时，
+\(\rho_M(\per_n)=\omega(\log n)\) 仍然允许
+\(\rho_M(\per_n)\le M=\poly(n)\)。
+即使以后证明了这一增长，也尚未完成一般电路分离。
+
+由定理 \ref{thm:vp} 及 permanent 的 \(\VNP\) 完备性
+\cite{Valiant79}，要完成所选目标，仍需证明：
+\begin{equation}
+ \forall c>0,\ \forall n_0,\ \exists n\ge n_0:
+ \quad \nucrit(\per_n)>n^c.
+ \label{eq:separation-quantifiers}
+\end{equation}
+这里比“某个特定表示的 \(r\) 大”“某种正规形的矩阵秩大”
+或“没有小线性辅助表示”都严格得多。
+本轮没有证明 \eqref{eq:separation-quantifiers}。
+
+\section{文献如何实际改变了推导}\label{sec:literature}
+
+检索涵盖代数复杂度、非线性控制、形式级数、消去理论、
+奇点稳定化及平方分解。对于主链，引用的关键方法均在正文重新证明；
+对于背景与失败机制，下表标明采用范围，避免把相邻领域的定理直接移植。
+本轮没有做足够完备的查重来宣称低非线性维数桥接的优先权。
+
+\begin{longtable}{p{35mm}p{55mm}p{60mm}}
+\toprule
+一手来源 & 本轮实际用途 & 不能直接推出的内容\\
+\midrule
+\endhead
+Reutenauer 1986；Fliess 理论 \cite{Reutenauer86}
+& 明确 Lie 秩与线性 Hankel 秩的区别；构造交换响应退化命题。
+& 有限状态维数不控制任意输出函数的电路成本。\\
+Abdesselam 2003 \cite{Abdesselam03}
+& 树展开与 Lagrange--Good 反演的场论表示，为有限张量响应分级提供结构线索。
+& 不把树图数直接当作最小电路大小。\\
+Furstenberg 1967 \cite{Furstenberg67}
+& 隐函数与有理对角的非迭代表达，是根恢复的历史来源。
+& 对角表示的辅助变量数本身不是电路下界。\\
+Bhattacharjee 等 2025 \cite{BKRSS25}
+& 核对拉格朗日根公式、有限截断与受限计算模型的闭包。
+& 不能把本轮重建的根公式称为新发现。\\
+Sinhababu--Thierauf 2021 \cite{ST21}
+& 核对 \(\VBP\) 因子闭包；最初提供消去后恢复多项式根的方向。
+& 最终证明只需正文的线性因子恢复引理，没有留下该闭包的黑箱依赖。\\
+D'Andrea--Dickenstein 2000/2001 \cite{DAndreaDickenstein}
+& 核对 Macaulay 类型系数矩阵与结果式背景。
+& 不假设特化结果式或未扰动矩阵非零。\\
+Stevens 2021 \cite{Stevens21}
+& 核对稳定三次化：引理 3.1 和推论 3.2 已有明确表述。
+& 稳定等价中任意非线性坐标变换不能免费用于复杂度比较。\\
+Kayal 2009 \cite{Kayal09}
+& 把指数次数消去关系嵌入零辅助三次作用量的响应。
+& 输入观测的消去关系不是系数参数映射的核。\\
+Rossman--Zhu 2026 \cite{RossmanZhu26}
+& 多块平方分解连接公式下界；检验四次 Gram 方向的可能延伸。
+& 不推出一般 \(\VP\) 下界；隐藏平方根不能自动满足块多次数限制。\\
+Blekherman 等 2016/2017 \cite{LowRankSOS}
+& 复 Gram 纤维与平方分解的正确最小化空间。
+& 一个选定 Gram 矩阵的秩不等于纤维最小秩。\\
+Gesmundo--Landsberg 2019 \cite{GesmundoLandsberg19}
+& 二次式幂次的满 catalecticant 作为廉价族压力测试。
+& 大 apolar 展开量不直接等于共享状态成本。\\
+Valiant 等 1983 \cite{VSBR83}
+& 检查一般电路已有的深度缩减与准多项式公式模拟背景。
+& 主定理在 \(r\) 很大时不应声称优于所有已有一般模拟。\\
+\bottomrule
+\end{longtable}
+
+主链先把低维二次隐式系统变成系数成本受控的扰动消去矩阵，
+从中得到廉价多项式关系，再以受控成本恢复完整多项式根。
+树展开提供另一种直接有限 jet 上界，见附录 \ref{app:tree}；
+最终主定理采用消去矩阵，获得了独立于输出次数的单指数预算。
+
+\section{验证范围与本轮最终交付状态}\label{sec:validation}
+
+主结论的证明依据是第 \ref{sec:normal}--\ref{sec:vpmodel} 节的
+全参数数学推导。有限计算用于发现符号、次数、分母和扰动处理中的错误，
+不把小规模实验外推成一般定理。
+
+附带的四个程序分别检查：
+\begin{enumerate}
+ \item 线性模型：最优 Jordan 构造、非齐次响应 Hankel、仿射分支程序
+正规化和单阶反例，共十七组精确符号检查。
+ \item 一般响应：正规移位、第四到第八阶响应、各向同性反例、
+低辅助显式实现等，以有理数稀疏多项式作精确检查。
+ \item 消去桥接：五阶与六阶系数矩阵，\(\mathcal M+\varepsilon I\)
+的精确行列式、低非线性维数例及小规模消去关系。
+ \item 标量根恢复：十组检查，包括 Catalan 例中
+\(2d-1\) 的截断边界，以及原种子重合、移点之后恢复多项式根的情形。
+\end{enumerate}
+另有三个并行推导分支对主桥接的完整输出假设、重数、
+泛点、扰动最低系数和成本预算交叉审查。
+本稿没有使用 Lean 等证明助手生成机器可核验的全定理证书。
+
+本轮的最终数学判断是：
+\textbf{有限转移张量已经给出一条真正带成本的规律，
+且它在“少量非线性辅助方向”区域形成完整的模型刻画。}
+但这个规律目前仍是 \(\VBP\) 模拟定理；
+它没有给出 permanent 对任意多项式辅助规模的违反。
+下一次若继续推进，不能只增加响应数量或换一种固定秩：
+必须在不破坏完整输出、允许终端相消的前提下，
+找到对\emph{多项式多个}非线性方向仍有目标区分力的条件。
+本轮可复用的实质是上述精确预算、完整恢复机制及其反例边界。
+
+\appendix
+\section{保留有限 jet 的直接树计数上界}\label{app:tree}
+
+本附录不要求完整值为多项式。它给一个较弱但直接的替代定理，
+用来区分主定理的完整输出假设究竟用在何处。
+沿用 \(w=u-H\nabla\tau(w)\)，把 \(u\) 看作 \(r\) 个独立变量，
+把对称 \(H\) 的 \(s=r(r+1)/2\) 个矩阵元看作系数。
+写
+\[
+ w=\sum_{q\ge1}w^{[q]},\qquad w^{[1]}=u,
+\]
+其中上标表示 \(u\) 次数。
+递推
+\[
+ w^{[q]}=-H\sum_{\substack{a+b=q\\a,b\ge1}}
+       \tfrac12D^3\tau(w^{[a]},w^{[b]},\cdot)
+       \qquad(q\ge2)
+\]
+表明 \(w^{[q]}\) 对 \(H\) 齐次次数为 \(q-1\)。
+因此在读出
+\[
+ \Phi(u,H)=-\tfrac12\tau(w)+\tfrac12u^T\nabla\tau(w)
+\]
+中，\(u\) 次数 \(m\ge3\) 的部分 \(\Phi_m\)
+对 \(H\) 齐次次数恰为 \(m-3\)。
+图形上，这是有 \(m\) 片叶子的三价树包含 \(m-3\) 条内部边；
+这里的代数递推独立证明了这一分级，不需要图形直觉作为假设。
+
+对固定 \(\tau\)，\(\Phi_m\) 只是以下单项式空间中的一个多项式：
+\[
+ \dim\le
+ \binom{r+m-1}{m}\binom{s+m-4}{m-3}.
+\]
+因为 \(u(X)\) 的物理阶至少二，求 \(\Hom_{\le d}\Phi\)
+只需 \(m\le\lfloor d/2\rfloor\)。
+\(u,H\) 的有限物理 jet 都可由
+\[
+ K^{-1}=\sum_{j=0}^d(-L)^j\pmod{(X)^{d+1}}
+\]
+的分层行走程序计算，大小为 \(\poly(N,M,d)\)。
+逐个代入上面的单项式，串联至多 \(d\) 个这样的程序，
+最后用总次数计数器截断，即得
+\begin{equation}
+ \abp\bigl(\Hom_{\le d}A(X,Z_*(X))\bigr)
+ \le \poly(N,M,d)\left[
+ 1+\sum_{m=3}^{\lfloor d/2\rfloor}
+ \binom{r+m-1}{m}\binom{s+m-4}{m-3}\right].
+ \label{eq:treebound}
+\end{equation}
+该和可粗略界为 \((d+1)^{O(r^2)}\)；\(r=0\) 时直接用线性模型。
+
+式 \eqref{eq:treebound} 的优点是保持原点及有限 jet，且不需要泛点移位。
+它的弱点是指数作用在 \(\log d\) 上，并在 \(r\) 增大后很快失去价值。
+主定理用完整多项式条件及消去恢复，把它加强成
+\(\poly(N,M)2^{O(r)}\)。两条证明的适用范围没有混同。
+
+\section{显式消去矩阵的两个退化校准}\label{app:matrix}
+
+取
+\[
+ A=z_1z_2+x^2z_2-z_1^3,\qquad p=x^6,\qquad M=2,\ r=1.
+\]
+为便于精确计算，本例保留未作合同正规化的辅助坐标，
+\(K_0=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\)。
+消去和扰动证明只需 \(\Delta(0)\ne0\)，不要求该常数恰为一。
+它给 \(\Delta=-1,U=x^2,V=0,S=0,\tau(w)=-w^3\)，因此
+\[
+ F_1=-w-x^2,\qquad
+ E_3=-\theta+\tfrac12w^3+\tfrac32x^2w^2.
+\]
+以 \((z_0^4,z_0^3w,z_0^2w^2,z_0w^3,w^4)\) 为基，
+选择先用 \(E_3\) 的分组，得到
+\[
+ \mathcal M=
+ \begin{pmatrix}
+ -\theta&0&3x^2/2&1/2&0\\
+ 0&-\theta&0&3x^2/2&1/2\\
+ -x^2&-1&0&0&0\\
+ 0&-x^2&-1&0&0\\
+ 0&0&-x^2&-1&0
+ \end{pmatrix}.
+\]
+直接计算
+\begin{align*}
+ \det(\mathcal M+\varepsilon I)
+ ={}&\varepsilon^5-2\theta\varepsilon^4
+       +(\theta^2+3x^4)\varepsilon^3\\
+    &+(3x^2-3\theta x^4)\varepsilon^2\\
+    &+\left(\tfrac12-3\theta x^2+\tfrac94x^8\right)\varepsilon
+       +\tfrac12(x^6-\theta).
+\end{align*}
+最低非零系数直接给 \(F=(x^6-\theta)/2\)。
+
+若使用 Euler 优化前的合法四次读出
+\[
+ E_4=-\theta-w^3
+\]
+并将其齐次化到四次，Macaulay 度为五、矩阵大小为六。
+此时未扰动的行列式恒零，但
+\begin{align*}
+ \det(\mathcal M_4+\varepsilon I)
+ ={}&\varepsilon^6-2\theta\varepsilon^5+\theta^2\varepsilon^4
+       -3x^2\varepsilon^3\\
+    &+(3\theta x^2-1)\varepsilon^2
+       +(\theta-x^6)\varepsilon.
+\end{align*}
+最低非零扰动次数为一，仍恢复 \(\theta-x^6\)。
+这两个精确小例分别检查三次读出的符号，
+以及原消去矩阵恒零时不能省略最低系数步骤。
+
+\clearpage
+\section{闭合状态清单}
+
+\begin{longtable}{p{15mm}p{92mm}p{43mm}}
+\toprule
+编号 & 断言 & 状态和范围\\
+\midrule
+\endhead
+R08.1 & 正规种子及一阶辅助响应可由仿射变换消去。 & 引理 \ref{lem:normal}，全参数证明。\\
+R08.2 & 辅助二次完整值恰好对应 \(\VBP\)。 & 定理 \ref{thm:linearclass}，双向成本。\\
+R08.3 & 线性辅助满足 \(d+\deg\det K\le M+3\)，\(x^d\) 达界。 & 定理 \ref{thm:lineardeg}。\\
+R08.4 & 正定实线性辅助完整输出次数至多四。 & 实惯性命题。\\
+R08.5 & 低非线性维数满足 \(\deg p\le(M+3)b_r\)。 & 定理 \ref{thm:main}，完整值。\\
+R08.6 & \(\abp(p)\le C_0(N+M+1)^{14}b_r^{12}\)。 & 定理 \ref{thm:main}，非一致。\\
+R08.7 & 多项式辅助加 \(O(\log n)\) 非线性方向恰好为 \(\VBP\)。 & 推论 \ref{cor:log}。\\
+R08.8 & 对 \(r\) 的一般指数依赖不能换成多项式。 & 命题 \ref{prop:expnecessary}，允许大次数。\\
+R08.9 & 全部高阶齐次输出分量 \(p_j\) 属于同一个 \(I^2\)。 & 定理 \ref{thm:ideal}，也适用 jet。\\
+R08.10 & permanent 有多项式生成元的 \(I^2\) 证书。 & 式 \eqref{eq:perideal}，不声称有共同 \(L,C\)。\\
+R08.11 & 四次最小辅助数等于最小复 Gram 秩。 & 定理 \ref{thm:quartic}，取整个纤维。\\
+R08.12 & 一辅助完整多项式全部为 \(a+q^2\)。 & 定理 \ref{thm:oneaux}。\\
+R08.13 & 低阶消失不推出固定各向同性像空间。 & 命题 \ref{prop:isotropic}，显式反例。\\
+R08.14 & 对称响应 Lie 秩对所有 \(p\) 至多 \(N\)。 & 命题 \ref{prop:lie}，不能作一般下界。\\
+R08.15 & 零辅助观测消去关系也可需 \(2^N\) 次。 & 命题 \ref{prop:kayal}，观测消去范围。\\
+R08.16 & 有限 jet 有 \(\poly(N,M,d)(d+1)^{O(r^2)}\) 型 ABP 上界。 & 附录 \ref{app:tree}，不靠完整值。\\
+R08.17 & \(\nucrit(\per_n)\) 超多项式，或 \(\VP\ne\VNP\)。 & 未证明。\\
+\bottomrule
+\end{longtable}
+
+\begin{thebibliography}{99}
+
+\bibitem{R07}
+本次研究的用户交接包，
+\emph{VP\_VNP\_Standalone\_Research\_Handoff\_20261020}，
+特别是 \texttt{CURRENT\_CORRECTIONS.md}、
+R07 的正则三次驻值表示、归一化参数映射和完整值/jet 区分。
+本稿恢复并核对了所用条款；历史方法的全部证明不在此重复。
+
+\bibitem{Valiant79}
+L. G. Valiant.
+\emph{Completeness Classes in Algebra}.
+STOC 1979, pp.\ 249--261.
+\url{https://doi.org/10.1145/800135.804419}.
+
+\bibitem{MV97}
+M. Mahajan and V. Vinay.
+\emph{Determinant: Combinatorics, Algorithms, and Complexity}.
+Chicago Journal of Theoretical Computer Science, 1997, Article 5.
+\url{https://doi.org/10.4086/cjtcs.1997.005}.
+
+\bibitem{VSBR83}
+L. G. Valiant, S. Skyum, S. Berkowitz and C. Rackoff.
+\emph{Fast Parallel Computation of Polynomials Using Few Processors}.
+SIAM Journal on Computing 12(4), 641--644, 1983.
+\url{https://doi.org/10.1137/0212043}.
+
+\bibitem{Reutenauer86}
+C. Reutenauer.
+\emph{The Local Realization of Generating Series of Finite Lie Rank}.
+In M. Fliess and M. Hazewinkel (eds.),
+Algebraic and Geometric Methods in Nonlinear Control Theory,
+33--43, 1986.
+\url{https://heuklyd.github.io/papers/pdf/Reutenauer-1986.pdf}.
+本稿核对其第 2 节 Lie 秩定义及实现定理的范围。
+
+\bibitem{Furstenberg67}
+H. Furstenberg.
+\emph{Algebraic Functions over Finite Fields}.
+Journal of Algebra 7, 271--277, 1967.
+\url{https://doi.org/10.1016/0021-8693(67)90061-0}.
+
+\bibitem{Abdesselam03}
+A. Abdesselam.
+\emph{A Physicist's Proof of the Lagrange--Good Multivariable Inversion Formula}.
+Journal of Physics A 36, 9471--9478, 2003.
+\url{https://arxiv.org/abs/math/0208174}.
+
+\bibitem{DAndreaDickenstein}
+C. D'Andrea and A. Dickenstein.
+\emph{Explicit Formulas for the Multivariate Resultant}.
+Journal of Pure and Applied Algebra 164(1--2), 59--86, 2001.
+\url{https://arxiv.org/abs/math/0007036}.
+
+\bibitem{ST21}
+A. Sinhababu and T. Thierauf.
+\emph{Factorization of Polynomials Given by Arithmetic Branching Programs}.
+Computational Complexity 30, Article 15, 2021.
+\url{https://doi.org/10.1007/s00037-021-00215-0}.
+
+\bibitem{BKRSS25}
+S. Bhattacharjee, M. Kumar, S. S. Rai, V. Ramanathan,
+R. Saptharishi and S. Saraf.
+\emph{Closure under Factorization from a Result of Furstenberg}.
+ECCC TR25-084; arXiv:2506.23214, 2025.
+\url{https://eccc.weizmann.ac.il/report/2025/084/}.
+所用拉格朗日公式见第 1.2.1 节/Theorem 1.7，
+正规形式根的成本见 Theorem 4.1。
+
+\bibitem{Stevens21}
+J. Stevens.
+\emph{Conjectures on Stably Newton Degenerate Singularities}.
+Arnold Mathematical Journal 7, 441--465, 2021.
+\url{https://doi.org/10.1007/s40598-021-00178-8}.
+所用背景为引理 3.1 和推论 3.2。
+
+\bibitem{Kayal09}
+N. Kayal.
+\emph{The Complexity of the Annihilating Polynomial}.
+CCC 2009, pp.\ 184--193.
+\url{https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/annihilatingPoly.pdf}.
+
+\bibitem{RossmanZhu26}
+B. Rossman and D. Zhu.
+\emph{Multi-Quadratic Sum-Of-Squares Lower Bounds Imply
+\(\mathsf{VNC}^1\ne\VNP\)}.
+ITCS 2026, LIPIcs 362, Article 113.
+\url{https://doi.org/10.4230/LIPIcs.ITCS.2026.113}.
+
+\bibitem{LowRankSOS}
+G. Blekherman, D. Plaumann, R. Sinn and C. Vinzant.
+\emph{Low-Rank Sum-of-Squares Representations on Varieties of Minimal Degree}.
+arXiv:1606.04387, 2016; revised 2017.
+\url{https://arxiv.org/abs/1606.04387}.
+复 Gram 对应见 Definition 1.3 的最后一段。
+
+\bibitem{GesmundoLandsberg19}
+F. Gesmundo and J. M. Landsberg.
+\emph{Explicit Polynomial Sequences with Maximal Spaces of Partial Derivatives
+and a Question of K. Mulmuley}.
+Theory of Computing 15(3), 1--24, 2019.
+\url{https://theoryofcomputing.org/articles/v015a003/}.
+
+\bibitem{StacksHeight}
+The Stacks Project Authors.
+\emph{The Stacks Project}, Lemma 10.60.12, Tag 0BBZ
+(Krull height bound).
+\url{https://stacks.math.columbia.edu/tag/0BBZ}.
+访问并核对于 2026 年 10 月 20 日。
+
+\end{thebibliography}
+\end{document}

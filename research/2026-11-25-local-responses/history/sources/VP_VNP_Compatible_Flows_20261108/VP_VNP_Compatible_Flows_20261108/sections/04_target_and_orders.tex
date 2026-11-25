@@ -1,0 +1,531 @@
+\section{两套廉价标签系统与共同同步成本}
+\label{sec:target-synchronization}
+
+本节固定简单三正则二分图
+\[
+H=(U\sqcup W,E),\qquad k=|E|,\qquad v=|V(H)|=\frac{2k}{3}.
+\]
+每条边写成 $e=uw$，其中 $u\in U$、$w\in W$，并始终将
+$X^{(e)}_{a,b}$ 的第一个坐标对应 $U$ 端。
+本节的任务是给目标寻找参数明确的等价表示，并校准顺序规范化的代价；
+这些表示和反例均不构成 $T_{H,n}$ 的一般下界，也不作首创性主张。
+
+\subsection{逐模式 Kronecker 产品的精确分解}
+
+先使用每组只有 $n$ 个变量的两个多项式
+\begin{equation}\label{eq:shore-factors}
+\begin{aligned}
+A_{H,n}(Y)
+&=\prod_{u\in U}
+ \left(\sum_{a=1}^{n}\prod_{e\ni u}Y^{(e)}_a\right),\\
+B_{H,n}(Z)
+&=\prod_{w\in W}
+ \left(\sum_{b=1}^{n}\prod_{e\ni w}Z^{(e)}_b\right).
+\end{aligned}
+\end{equation}
+两个多项式都在全部 $k$ 个边组上组多线性。
+对两个同组数的系数张量，记 $\boxtimes$ 为逐模式 Kronecker 产品：
+若局部坐标分别是 $a_e,b_e$，产品的局部坐标就是 $(a_e,b_e)$。
+用粗体表示相应系数张量。
+
+\begin{proposition}[两个星系统及其同步]\label{prop:shore-product}
+$A_{H,n}$、$B_{H,n}$ 都有 $O(kn)$ 大小的二输入组多线性公式和 typed ABP，并且
+\begin{equation}\label{eq:shore-product}
+\boxed{\mathbf T_{H,n}=\mathbf A_{H,n}\boxtimes\mathbf B_{H,n}.}
+\end{equation}
+更具体地，每个因子有至多 $kn-1$ 个公式运算门和
+\[
+\frac{k}{3}+1+\frac{2kn}{3}
+\]
+个 ABP 状态。
+\end{proposition}
+
+\begin{proof}
+对固定 $u$，式 \eqref{eq:shore-factors} 中对应的一个星因子包含
+$n$ 个三变量单项式。二输入计算每个单项式需要两个乘法，
+再相加需要 $n-1$ 个加法，所以一个星需要 $3n-1$ 个门。
+共有 $|U|=k/3$ 个星，连接它们再需 $k/3-1$ 个乘法，合计 $kn-1$。
+$B_{H,n}$ 同理。
+
+按每个星的三个边组连续读取，再依次处理所有星，可以构造 ABP。
+一个星在两个内部层的宽度均为 $n$，相邻星之间宽度为 $1$。
+所以状态数为 $2n|U|+(|U|+1)$，得到所述预算。
+
+对于一组给定的局部指标 $(a_e,b_e)_{e\in E}$，
+$\mathbf A_{H,n}$ 的系数是所有 $U$ 端关联边的 $a_e$ 相等的指示函数，
+$\mathbf B_{H,n}$ 的系数是所有 $W$ 端关联边的 $b_e$ 相等的指示函数。
+两者的积恰为全部顶点的标签一致性指示函数，因而得到
+\eqref{eq:shore-product}。这同时核对了应出现和应消失的全部系数。
+\end{proof}
+
+式 \eqref{eq:shore-product} 不能按一次普通算术乘法收费。
+$A(Y)B(Z)$ 使用 $2k$ 个变量组；将每个 $Y^{(e)}_aZ^{(e)}_b$
+配成一个新的自由变量 $X^{(e)}_{a,b}$，只是在指定多线性空间上定义的配对操作，
+不是整个多项式环上的代入同态。
+事实上，若在某一组上存在代入 $Y_a\mapsto f_a$、$Z_b\mapsto g_b$，
+使所有 $f_ag_b=X_{a,b}$，就会对任意 $a,a',b,b'$ 强制
+\[
+X_{a,b}X_{a',b'}=f_af_{a'}g_bg_{b'}
+=X_{a,b'}X_{a',b},
+\]
+而当 $n\ge2$ 时这不是自由变量之间的恒等式。
+
+\begin{proposition}[共同顺序下的同步秩]\label{prop:shore-order-ranks}
+给定边组全序 $\pi$，记其前缀为 $S_j$。
+令 $A_\pi,B_\pi,T_\pi$ 为按该全序排列变量的唯一 lifts。
+则
+\begin{align}
+\rank M_j(A_\pi)
+&=n^{|\partial_HS_j\cap U|},\label{eq:left-order-rank}\\
+\rank M_j(B_\pi)
+&=n^{|\partial_HS_j\cap W|},\label{eq:right-order-rank}\\
+\rank M_j(T_\pi)
+&=\rank M_j(A_\pi)\rank M_j(B_\pi)
+=n^{|\partial_HS_j|}.\label{eq:joint-order-rank}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+一个星若全部位于切分同一侧，只贡献一个非零的单侧系数向量，
+其矩阵秩为 $1$；若星的关联边位于两侧，则其系数张量跨该切分
+为 $n$ 个独立标签方向的和，矩阵秩为 $n$。
+不同星的变量组不交，全部矩阵是这些局部矩阵的 Kronecker 产品，
+所以得到前两式。逐模式产品在同一个切分上也成为两个矩阵的
+Kronecker 产品，故秩相乘。固定顺序 lift 的第 $j$ 层 Hankel 矩阵
+与该前缀切分矩阵只是行列命名不同，最后得到第三式。
+\end{proof}
+
+因此，各自具有廉价顺序的两个系统，可能没有廉价的共同顺序。
+当所有平衡边切分均满足 $|\partial_HS|\ge\epsilon k$ 时，
+每个共同顺序都有一层同步秩至少为 $n^{\epsilon k}$。
+这严格解释了分别检查两岸标签与同步生成全部系数之间的区别，
+但仍然没有排除不同顺序之间的抵消。
+多模式电路复杂度的 Kronecker 次乘性不能无条件套用：
+Brand 等的文献定理表明，一般的多项式次乘性原则会蕴含
+$\mathrm{VP}=\mathrm{VNP}$\cite[Theorem~2]{BCKLOW}。
+该条件性结果不能反向引用为本目标的下界。
+
+\subsection{交换 Hadamard 产品的另一种校准}
+
+对交换多项式，定义逐单项式系数相乘的 Hadamard 产品
+\[
+\left(\sum_m a_mm\right)\odot\left(\sum_m b_mm\right)
+=\sum_m a_mb_mm.
+\]
+在原来的 $X$ 变量上定义
+\begin{equation}\label{eq:shore-hadamard}
+\begin{aligned}
+F_U(X)
+&=\prod_{u\in U}\left[
+ \sum_{a=1}^n\prod_{e=uw}
+ \left(\sum_{b=1}^n X^{(e)}_{a,b}\right)\right],\\
+F_W(X)
+&=\prod_{w\in W}\left[
+ \sum_{b=1}^n\prod_{e=uw}
+ \left(\sum_{a=1}^n X^{(e)}_{a,b}\right)\right].
+\end{aligned}
+\end{equation}
+两者均有 $O(kn^2)$ 大小的非负组多线性公式。
+前者只施加 $U$ 端相等约束，后者只施加 $W$ 端相等约束；
+逐系数比较给出
+\begin{equation}\label{eq:target-hadamard}
+T_{H,n}=F_U\odot F_W.
+\end{equation}
+这没有提供一个廉价的算术实现，因为交换 Hadamard 产品本身不在允许门集中。
+
+\begin{example}[permanent 已经具有两套廉价系数约束]
+Arvind--Joglekar--Srinivasan 的命题\cite[Proposition~16]{AJS}给出
+\[
+R_m(X)=\prod_{i=1}^m\left(\sum_{j=1}^m x_{ij}\right),\qquad
+C_m(X)=\prod_{j=1}^m\left(\sum_{i=1}^m x_{ij}\right),
+\qquad
+R_m\odot C_m=\operatorname{per}_m(X).
+\]
+两个因子都有 $O(m^2)$ 大小的非负公式。
+$R_m$ 的系数选择每行恰一个变量，$C_m$ 的系数选择每列恰一个变量；
+同时满足两者的单项式恰由置换给出，系数均为 $1$。
+所以，能够分别廉价地描述两套精确约束，并不能代替对它们共同生成成本的证明。
+\end{example}
+
+\section{三个廉价顺序与所有平衡切分大秩可以同时出现}
+\label{sec:three-matchings}
+
+下面构造一个明确的校准多项式。它不是 $T_{H,n}$；
+作用是排除一种通用归约：即使可以自主选择最优共同全序，
+也不能保证把一个允许多个顺序的小 ABP 廉价规范为单一顺序。
+
+为避免混淆，本节另取一个有 $k$ 个顶点的简单三正则二分扩张图 $J$，
+其顶点标记 $k$ 个变量组；这里 $k$ 沿偶数参数子族取值。
+假设某个与 $k$ 无关的 $\varepsilon>0$ 满足
+\begin{equation}\label{eq:J-balanced-expansion}
+|\delta_J(S)|\ge\varepsilon k
+\quad\text{当}\quad k/3\le|S|\le2k/3.
+\end{equation}
+三正则二分图可分解为三个完美匹配
+$E(J)=M_1\sqcup M_2\sqcup M_3$。
+这一事实由 Hall 条件直接得到：对一侧的任意顶点集 $A$，
+正则性给出 $3|A|\le3|N(A)|$；删除一个完美匹配后对二正则图重复即可。
+
+每组使用变量
+\[
+x_{z,c,a},\qquad z\in V(J),\quad c\in\{1,2,3\},\quad a\in[n].
+\]
+定义
+\begin{equation}\label{eq:three-matching-polynomial}
+P_c=\prod_{zz'\in M_c}
+\left(\sum_{a=1}^n x_{z,c,a}x_{z',c,a}\right),
+\qquad P=P_1+P_2+P_3.
+\end{equation}
+
+\begin{theorem}[三个顺序的强校准]\label{thm:three-order-counterexample}
+多项式 $P$ 有至多 $3kn-1$ 个运算门的二输入组多线性公式，并且
+\begin{equation}\label{eq:three-order-small-cost}
+\beta(P)\le\frac{3k(n+1)}2-1.
+\end{equation}
+对每个非空真子集 $S\subsetneq V(J)$，精确地有
+\begin{equation}\label{eq:three-order-all-cut-rank}
+\rank\Flat_S(P)
+=\sum_{c=1}^3 n^{|\delta_{M_c}(S)|}.
+\end{equation}
+因而，对任意固定组顺序 $\pi$，
+\begin{equation}\label{eq:three-order-large-cost}
+\rR(P_\pi)\ge n^{\varepsilon k/3},
+\qquad
+\min_\pi\rR(P_\pi)\ge n^{\varepsilon k/3}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+记 $m=k/2$。一个内积使用 $n$ 个乘法和 $n-1$ 个加法，
+连接同一匹配的 $m$ 个内积再用 $m-1$ 个乘法。
+故每个 $P_c$ 使用
+\[
+m(2n-1)+(m-1)=kn-1
+\]
+个运算门，三个输出相加得到 $3kn-1$。
+
+对每种颜色，按该匹配的边逐对读取两个端点组。
+每个 pair 的中间层宽度为 $n$，pair 之间宽度为 $1$，
+所以一个支路的总状态数为
+\[
+B_c=mn+(m+1)=\frac{k(n+1)}2+1.
+\]
+把三个支路的源分别合并、汇分别合并，保留其余状态，
+就得到一个真实的 typed ABP，状态数为
+$3(B_c-2)+2$。它的 lift 仅使用三个固定组顺序，
+从而证明 \eqref{eq:three-order-small-cost}。
+
+现固定非空真切分 $S$。
+来自颜色 $c$ 的行单项式，只能使用该颜色的变量；
+不同颜色的行支持因此互不相交。补集非空保证列侧同样互不相交。
+混合不同颜色的行、列则全为零。
+在适当排列行列后，$\Flat_S(P)$ 是三个
+$\Flat_S(P_c)$ 与一个零块的直和。
+
+对于固定 $c$，每条跨切分匹配边给出一个 $n$ 阶单位矩阵；
+完全位于一侧的匹配边只给出该侧一个非零系数向量。
+由于匹配边互不相交，重排后可写成
+\[
+\Flat_S(P_c)\ \cong\
+(a_{c,S}b_{c,S}^{\mathsf T})
+\otimes I_{n^{|\delta_{M_c}(S)|}},
+\]
+其中 $a_{c,S},b_{c,S}$ 都非零。
+这给出 $\rank\Flat_S(P_c)=n^{|\delta_{M_c}(S)|}$，
+再对三个直和块求和，得到 \eqref{eq:three-order-all-cut-rank}。
+端点 $S=\varnothing,V(J)$ 被明确排除，因为那里一侧为空单项式，
+三种颜色不再形成直和。
+
+最后，任意 $\pi$ 都有大小 $k/2$ 的前缀 $S$。
+由 \eqref{eq:J-balanced-expansion} 及匹配对跨边的划分，
+\[
+\sum_{c=1}^3|\delta_{M_c}(S)|=|\delta_J(S)|\ge\varepsilon k.
+\]
+至少一个颜色贡献 $\varepsilon k/3$ 条跨边，
+故该切分秩至少为 $n^{\varepsilon k/3}$。
+固定顺序 lift 的相应 Hankel 层正是此切分矩阵，
+得到 \eqref{eq:three-order-large-cost}。
+\end{proof}
+
+\begin{remark}[它准确排除了什么]
+取 $k=\Theta(\log n)$，允许三个顺序的成本为 $O(n\log n)$，
+每个固定顺序的成本却至少为 $n^{\Omega(\log n)}$。
+这里所有系数非负，也没有需要消去的非法词。
+所以“大秩在所有平衡切分上成立”以及“最优共同顺序也很困难”
+仍不够排除一般 typed ABP。
+此例的输出不是 $T_{H,n}$，因此并未否定目标相关的更强约束。
+若希望变量组宽度与原任务完全一致，当 $n\ge3$ 时，
+把每组 $3n$ 个变量嵌入 $n^2$ 个坐标，其他坐标闲置即可。
+\end{remark}
+
+\section{同一线图上的 GHZ 与 EPR 精确归约}
+\label{sec:ghz-epr}
+
+回到固定的三正则二分图 $H$。
+按半边重组其系数张量，得到
+\begin{equation}\label{eq:ghz-factorization}
+\mathbf T_{H,n}
+=\bigotimes_{u\in V(H)}\Delta_{3,n},
+\qquad
+\Delta_{3,n}=\sum_{a=1}^n e_a^{\otimes3},
+\end{equation}
+其中最终的 $k$ 个物理组仍是原图的边。
+这不同于通常以图顶点为物理组的 EPR graph tensor。
+下述归约明确连接这两种约定。
+
+令 $G=L(H)$ 为线图。它有 $k$ 个顶点，顶点对应 $E(H)$；
+每个原顶点的三条关联边在 $G$ 中形成一个三角形。
+这些三角形的边互不重叠，$G$ 是四正则图，且
+$|E(G)|=3v=2k$。
+定义通常的 EPR graph tensor
+\begin{equation}\label{eq:epr-graph-definition}
+\mathbf Z_{G,n}
+=\bigotimes_{\{e,f\}\in E(G)}
+\left(\sum_{a=1}^n e_a^{(e)}\otimes e_a^{(f)}\right),
+\end{equation}
+其中按 $G$ 的顶点重组局部空间。
+因此每个原边所对应的物理组有维数 $n^4$。
+记 $Z_{G,n}$ 为相应组多线性多项式。
+
+用 $\mathbf F\preceq\mathbf G$ 表示 $\mathbf F$ 可由 $\mathbf G$
+施加逐物理组的线性映射得到。
+这种限制不增加 $\beta$：
+直接在原 ABP 边线性形式中代入映射的代数转置，
+全部状态及其类型保持不变。
+
+\begin{theorem}[同一线图上的双向限制]\label{thm:ghz-epr-sandwich}
+对于所有 $n,m\ge1$，
+\begin{equation}\label{eq:ghz-epr-restrictions}
+\boxed{
+\mathbf T_{H,n}\preceq\mathbf Z_{L(H),n},
+\qquad
+\mathbf Z_{L(H),m}\preceq\mathbf T_{H,m^3}.
+}
+\end{equation}
+两方向在多项式中都只是把源变量换成目标变量或者 $0$。
+因此普通运算门数不增加，而状态成本满足
+\begin{equation}\label{eq:ghz-epr-beta}
+\boxed{
+\beta(Z_{L(H),m})
+\le\beta(T_{H,m^3})
+\le\beta(Z_{L(H),m^3}).
+}
+\end{equation}
+一般 $n$ 还有
+\begin{equation}\label{eq:ghz-epr-floor}
+\beta(Z_{L(H),\lfloor n^{1/3}\rfloor})
+\le\beta(T_{H,n})\le\beta(Z_{L(H),n}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+先考察一个三角形。它的 EPR 张量在三个局部组中写成
+\[
+\Theta_n=\sum_{a,b,c\in[n]}
+|a,b\rangle\otimes|b,c\rangle\otimes|c,a\rangle.
+\]
+定义局部映射 $P|a,b\rangle=\delta_{a,b}|a\rangle$。
+直接计算
+\begin{align*}
+(P\otimes P\otimes P)\Theta_n
+&=\sum_{a,b,c}
+\delta_{a,b}\delta_{b,c}\delta_{c,a}
+|a\rangle\otimes|b\rangle\otimes|c\rangle\\
+&=\sum_a|a\rangle^{\otimes3}
+=\Delta_{3,n}.
+\end{align*}
+对每个原顶点对应的三角形施加此映射。
+在一个原边物理组上，它是来自两个端点的两个 $P$ 的张量积，
+把 $n^4$ 维空间映到 $n^2$ 维空间，
+从而得到第一个限制。
+
+反向将 $[m^3]$ 识别为 $[m]^3$，并在三条腿上分别定义
+\[
+A_1|a,b,c\rangle=|a,b\rangle,\quad
+A_2|a,b,c\rangle=|b,c\rangle,\quad
+A_3|a,b,c\rangle=|c,a\rangle.
+\]
+于是
+\[
+(A_1\otimes A_2\otimes A_3)\Delta_{3,m^3}
+=\sum_{a,b,c}|a,b\rangle\otimes|b,c\rangle\otimes|c,a\rangle
+=\Theta_m.
+\]
+逐顶点作用，再在原边物理组上合并两端的局部映射，
+就得到 $m^6$ 维到 $m^4$ 维的限制。
+没有额外系数重数：一个三角形的三个 EPR 标签 $(a,b,c)$
+唯一确定其源 GHZ 标签，而不同三角形的标签独立。
+
+所有上述局部映射都把一个标准基向量变成一个标准基向量或零。
+对系数张量施加这样的映射，在多项式侧正是将一个源变量代入为
+一个目标变量或零。因此可重新连接原电路输入，运算门数不增加。
+若输入节点和代入表也显式计入描述，
+两个源的变量数分别为 $kn^4$ 和 $km^6$，仍只是多项式预算。
+
+逐组线性代入不增加 ABP 状态数，故有
+\eqref{eq:ghz-epr-beta}。
+若 $m^3\le n$，将 $T_{H,n}$ 中含超出 $[m^3]$ 标签的变量置零，
+就得到 $T_{H,m^3}$；结合 $m=\lfloor n^{1/3}\rfloor$
+得到 \eqref{eq:ghz-epr-floor}。
+\end{proof}
+
+\begin{proposition}[边界及固定切分秩的精确对应]\label{prop:linegraph-cut}
+对任意 $S\subseteq E(H)=V(L(H))$，
+\begin{equation}\label{eq:linegraph-boundary}
+|\delta_{L(H)}(S)|=2|\partial_HS|.
+\end{equation}
+并且
+\begin{equation}\label{eq:linegraph-ranks}
+\rank\Flat_S(T_{H,n})=n^{|\partial_HS|},\qquad
+\rank\Flat_S(Z_{L(H),n})=n^{2|\partial_HS|}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+一个原顶点的三个关联边若全部在 $S$ 中或全部在补集中，
+其线图三角形没有跨边。
+若该原顶点属于 $\partial_HS$，三个关联边被分成 $1+2$，
+三角形就恰有两条跨边。
+三角形的边互不重叠，求和即得 \eqref{eq:linegraph-boundary}。
+对于 $T$，每个被切开的 GHZ 因子贡献秩 $n$；
+对于 $Z$，每条被切开的 EPR 边贡献秩 $n$。
+其余因子只贡献非零单侧向量。
+全部局部矩阵作 Kronecker 产品，得到 \eqref{eq:linegraph-ranks}。
+\end{proof}
+
+这些映射使通常 EPR 图张量文献中的逐组限制与显式计算预算能够迁移；
+例如文献 \cite{BCKLOW} 所用的 graph-tensor 约定即为后一种。
+但张量 CP rank、某种收缩顺序的代价和一般 $\beta$ 仍是不同的量。
+式 \eqref{eq:linegraph-ranks} 不能单独升级成一般状态下界。
+
+参数上，若将来证明
+\[
+\beta(Z_{L(H),m})\ge m^{c(\log k)^2},
+\]
+则当 $n=m^3$ 时立即得到
+\[
+\beta(T_{H,n})\ge n^{(c/3)(\log k)^2}.
+\]
+一般 $n$ 使用 \eqref{eq:ghz-epr-floor}，指数只再损失一个 $o(1)$ 因子。
+因为 $\log(m^3)=3\log m$，窗口 $k=\Theta(\log n)$ 得以保留。
+这是一座已经证明且参数足够好的桥；其输入端的 EPR 下界尚未获得。
+
+\section{按局部顺序分类：可支付的压缩与不可支付的标准化}
+\label{sec:graph-traces}
+
+仍以 $H$ 的边作为变量组。
+暂只允许互不关联的原边组中的字母交换，即
+$X^{(e)}_{a,b}$ 与 $X^{(f)}_{c,d}$ 在 $e\cap f=\varnothing$ 时可以相邻交换。
+对每组恰出现一次的词，这给出一种部分交换等价关系，称其等价类为
+trace 类。此定义只用于分析，不改变原电路模型的输出要求。
+
+一个组全序为线图 $L(H)$ 的每条边指定方向：较早出现的组指向较晚出现的组。
+所得定向无环。
+同一个定向的全部线性扩展恰形成一个 trace 类。
+一个方向的证明直接来自允许交换只涉及无关联边；
+反方向可用线性扩展的标准交换论证：逐个把目标线性扩展的首个尚未匹配元素
+移到前方，途中跨过的元素必与它不可比，否则两个次序不能同时是线性扩展。
+这些不可比元素在线图中不相邻，所以每次交换均被允许。
+
+\begin{theorem}[局部顺序分类的联合状态预算]\label{thm:trace-budget}
+对任意每组恰出现一次的 lift $q$，
+存在按局部顺序 profile 划分系数的精确分解
+\begin{equation}\label{eq:trace-decomposition}
+q=\sum_{\omega\in\Omega_H}q_\omega,
+\end{equation}
+使得
+\begin{equation}\label{eq:trace-cost}
+|\Omega_H|\le6^v,\qquad
+\rR(q_\omega)\le\rR(q),\qquad
+\sum_{\omega\in\Omega_H}\rR(q_\omega)\le6^v\rR(q).
+\end{equation}
+每个分量可沿同一原始 typed 状态图，通过删除一部分类型状态实现。
+\end{theorem}
+
+\begin{proof}
+一个原顶点的三条关联边只有 $3!=6$ 种局部全序。
+所有原顶点的局部全序确定 $L(H)$ 的全部边定向；
+出现有向环的 profile 不能由任何组全序实现，将其舍弃即可。
+因此实际类数至多为 $6^v$。
+
+取实现 $q$ 的最小 typed ABP，总状态数为 $B=\rR(q)$。
+对一个可实现的 profile $\omega$，将其无环定向取传递闭包，
+得到偏序 $P_\omega$。
+保留类型 $S$ 是该偏序的序理想的状态，并保留原图中连接这些状态的边。
+这里“序理想”指：若 $e\in S$ 且 $f<_{P_\omega}e$，则 $f\in S$。
+
+一个从空集类型到全体边类型的路径被保留，
+当且仅当其每个前缀都是序理想。
+这又等价于该路径的组顺序是 $P_\omega$ 的线性扩展。
+所以剩下的 ABP 恰计算 $q_\omega$，状态数不增加。
+每个组顺序属于唯一 profile，故
+$q=\sum_\omega q_\omega$ 逐词逐系数成立，
+即使不同路径使用任意复数权重也不受影响。
+对各类状态数求和即可得到 \eqref{eq:trace-cost}。
+\end{proof}
+
+因为 $v=2k/3$，在 $k=\Theta(\log n)$ 时 $6^v=n^{O(1)}$。
+所以利用图的局部依赖，确实可以避免一开始支付枚举全部 $k!$ 个顺序的代价。
+但 $q_\omega$ 的交换输出不必分别等于目标，非法系数仍可跨 profile 抵消；
+同一 profile 内也仍可能包含许多线性扩展。
+
+\begin{example}[同一指定图、同一 trace 类内的昂贵重排]
+\label{ex:trace-reordering}
+下面给出完整构造，说明即使保持指定扩张图的 trace 类，
+也不能把任意选定的代表全序视作廉价标准形。
+
+在三正则 $H$ 中取一个极大的顶点集，使中心两两距离至少为 $3$。
+每个半径 $2$ 的球最多有 $1+3+6=10$ 个顶点，
+极大性使这些球覆盖全部顶点。
+因而中心数 $m$ 满足
+\[
+m\ge v/10=k/15.
+\]
+每个中心任选两条关联边，得到 $m$ 条顶点互不相交的二边路径。
+记第 $i$ 条路径的边组为 $e_i,f_i$。
+在这两个组中选变量 $x_{i,a},y_{i,a}$：
+中心端标签为 $a$，另一端标签为 $1$。
+每个未选边组再选一个变量 $z_e=X^{(e)}_{1,1}$。
+
+采用交错次序定义非交换多项式
+\[
+q_{\rm int}
+=\left[\prod_{i=1}^m
+\left(\sum_{a=1}^n x_{i,a}y_{i,a}\right)\right]
+\prod_{e\text{ 未选}}z_e,
+\]
+其中最后一段取任意固定次序。
+pair 内部共有 $m$ 层的秩为 $n$，
+其余 $k+1-m$ 层的秩为 $1$，所以
+\[
+\rR(q_{\rm int})=mn+k+1-m=O(kn).
+\]
+
+现保持最后一段不动，将前 $2m$ 个组改成全部 $x$ 在前、全部 $y$ 在后：
+\[
+q_{\rm sep}
+=\sum_{a_1,\ldots,a_m}
+x_{1,a_1}\cdots x_{m,a_m}
+y_{1,a_1}\cdots y_{m,a_m}
+\prod_{e\text{ 未选}}z_e.
+\]
+不同选定路径的边互不关联，故它们之间允许交换。
+每对 $e_i,f_i$ 的相对顺序保持不变；
+与全部未选边的相对顺序也保持为“选定在前”。
+所以两者的词逐项位于同一个图相关 trace 类。
+然而 $q_{\rm sep}$ 在第 $m$ 层的 Hankel 矩阵包含一个
+$n^m$ 阶单位阵，且其其余后缀因子固定，因此
+\[
+\rR(q_{\rm sep})\ge n^m\ge n^{k/15}.
+\]
+该例使用 $H$ 的全部变量组，但其交换输出是内积乘积再乘一个单项式，
+并不是 $T_{H,n}$。
+它排除的是未使用目标精确系数条件的通用重排引理。
+若允许挑选最优全序，更强的阻碍由定理
+\ref{thm:three-order-counterexample} 给出。
+\end{example}
+
+以上结果保留了实际状态图可支付的那部分结构：
+可以按局部顺序 profile 筛选原路径，不能随意把保留下来的路径重新排序。
+因此，进一步下界必须继续控制共享转移及目标相关系数关系，
+而不能把顺序规范化本身当作已经获得的免费操作。

@@ -1,0 +1,148 @@
+\section{两原子的共同退化：任意接触阶可以改成一阶}
+\label{sec:two-cut-normal-form}
+
+以下结果适用于任意有限的允许二分族 $\mathcal B$；各二分始终作用于原来的完整张量方，不拆分一个张量方内部的坐标。
+令 $\mathcal H=\bigotimes_{i=1}^k V_i$，并令
+\[
+ X_S=\operatorname{Seg}\bigl(\mathbb P\mathcal H_S\times
+ \mathbb P\mathcal H_{S^c}\bigr),\qquad
+ X_{\mathcal B}=\bigcup_{S\in\mathcal B}X_S.
+\]
+这里 $S$ 与 $S^c$ 表示同一切分。记 $\rho_{\mathcal B}$ 为使用这些切分的精确秩，$\underline\rho_{\mathcal B}$ 为其边界秩。
+我们证明的是保留原切分的结论；这比允许改成任意非平凡切分的普通 partition rank 更严格。
+
+\begin{lemma}[共同主元上的交集公式]
+\label{lem:unit-pivot-intersection}
+固定两个切分 $S,T$，记共同细分的四个块为
+\[
+ A=S\cap T,\quad B=S\cap T^c,\quad
+ C=S^c\cap T,\quad D=S^c\cap T^c.
+\]
+空块的张量空间解释为一维空间。对任意交换环 $R$，若张量 $x\in
+ (\mathcal H_A\otimes\mathcal H_B\otimes\mathcal H_C\otimes\mathcal H_D)\otimes R$
+满足 $AB|CD$ 与 $AC|BD$ 的全部 $2\times2$ 子式，并且某个坐标 $x_{0000}$ 为单位，则 $x$ 在该主元图上唯一分解为四个块的乘积，除去通常的标量规范。
+特别地，$X_S\cap X_T$ 在此图上的概形交集就是共同细分的 Segre 簇。
+\end{lemma}
+
+\begin{proof}
+除以单位 $x_{0000}$，可以假定 $x_{0000}=1$。两个矩阵秩一条件分别给出
+\[
+ x_{abcd}=x_{ab00}x_{00cd},\qquad
+ x_{abcd}=x_{a0c0}x_{0b0d}.
+\]
+第二式令 $c=d=0$ 或 $a=b=0$，得到
+\[
+ x_{ab00}=x_{a000}x_{0b00},\qquad
+ x_{00cd}=x_{00c0}x_{000d}.
+\]
+代回第一式即有
+\[
+ x_{abcd}=x_{a000}x_{0b00}x_{00c0}x_{000d}.
+\]
+所有等式在任意交换环上成立，不使用约分或域上的秩论证。因此它们也适用于带幂零元的环 $\mathbb C[t]/(t^h)$，并同时证明所述概形结论。
+\end{proof}
+
+\begin{theorem}[两原子的任意阶接触正规形]
+\label{thm:two-atom-first-order}
+令 $W\in\mathcal S_2(X_{\mathcal B})$ 为二维极限平面。存在 $S,T\in\mathcal B$，使下列两种情形之一成立：
+\begin{enumerate}
+\item $W$ 由一个 $S$ 原子和一个 $T$ 原子张成；
+\item 存在非零 $p\in\widehat X_S\cap\widehat X_T$ 以及
+\[
+ \xi\in T_p\widehat X_S,\qquad
+ \eta\in T_p\widehat X_T,
+\]
+使
+\[
+ W=\operatorname{span}\{p,\xi-\eta\}.
+\]
+在第二种情形中，$W$ 可用同样两个切分的二次多项式原子曲线实现，且二者的一阶导数已经生成 $W$。这个新见证的 Smith 指数为 $(0,1)$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+由代数曲线选择，在有限扩张参数后可以选取两个固定切分的正规形式曲线
+\[
+ x(t)\in\widehat X_S(\mathbb C[[t]]),\qquad
+ y(t)\in\widehat X_T(\mathbb C[[t]])
+\]
+作为见证。各自除去整体消失的 $t$ 次幂后，$x(0),y(0)$ 非零；若其射影点不同，取极限即为第一种情形。
+
+以下设其射影极限相同。选择共同非零的主元，分别乘以形式幂级数单位，可以令
+\[
+ x_{0000}(t)=y_{0000}(t)=1,\qquad x(0)=y(0)=p.
+\]
+设 $h\ge1$ 是 $x-y$ 的有限消失阶。因为一般参数下的平面是二维，$x-y$ 不恒为零。于是
+\[
+ W=\operatorname{span}\{p,v\},\qquad
+ v=[t^h](x(t)-y(t)),
+\]
+且 $v$ 的主元坐标为零，故 $v$ 与 $p$ 独立。
+
+在 $R_h=\mathbb C[[t]]/(t^h)$ 上，$x=y$ 同时满足两个秩一条件。
+由引理~\ref{lem:unit-pivot-intersection}，这个共同有限 Taylor 段在四个细分块上分解。
+将其四个边际坐标任意提升到 $\mathbb C[[t]]$，相乘得到
+\[
+ z(t)\in\widehat X_S\cap\widehat X_T,
+ \qquad x(t)-z(t),\ y(t)-z(t)\in t^h\mathcal H[[t]],
+\]
+且 $z(0)=p$。定义
+\[
+ \xi=[t^h](x-z),\qquad \eta=[t^h](y-z).
+\]
+对任意定义 $\widehat X_S$ 的二次子式 $F$，
+\[
+ 0=F(x)-F(z)=t^h(dF)_p(\xi)+O(t^{h+1}),
+\]
+所以 $\xi\in T_p\widehat X_S$；同理 $\eta\in T_p\widehat X_T$，且 $v=\xi-\eta$。
+
+写 $p=a\otimes b$ 为切分 $S$ 上的分解。仿射 Segre 切空间公式是
+\[
+ T_p\widehat X_S
+ =\mathcal H_S\otimes b+a\otimes\mathcal H_{S^c}.
+\]
+故 $\xi=u\otimes b+a\otimes v_1$，曲线
+\[
+ \widetilde x(s)=(a+su)\otimes(b+sv_1)
+\]
+的常数项是 $p$，一阶项是 $\xi$。同样构造 $T$ 原子曲线 $\widetilde y(s)$，常数项为 $p$，一阶项为 $\eta$。于是
+\[
+ \widetilde x(s)-\widetilde y(s)
+ =s(\xi-\eta)+O(s^2),
+\]
+两曲线张成平面的极限正是 $W$。
+在饱和格的基 $\widetilde x(s),s^{-1}(\widetilde y(s)-\widetilde x(s))$ 下，原子格的矩阵为
+$\left(\begin{smallmatrix}1&1\\0&s\end{smallmatrix}\right)$，因此 Smith 指数恰为 $(0,1)$。
+\end{proof}
+
+\begin{corollary}[保留切分的二项去边界化]
+\label{cor:border-two-exact-four}
+对任意允许二分族，
+\[
+ \underline\rho_{\mathcal B}(T)\le2
+ \quad\Longrightarrow\quad
+ \rho_{\mathcal B}(T)\le4.
+\]
+而且可选取张量 $Q$，使仿射直线 $T+sQ$ 在一般 $s$ 处具有允许秩至多二；两个允许切分不随 $s$ 改变。
+若两个原子使用同一切分，则精确秩已经至多二。
+\end{corollary}
+
+\begin{proof}
+第一种情形直接给秩至多二。在第二种情形中，任意 $T\in W$ 都属于
+$T_p\widehat X_S+T_p\widehat X_T$，因为 $p$ 本身属于两个切空间。
+每个切空间向量是两个原切分原子的和，所以总秩至多四。
+
+更精确地，将 $T=\xi'-\eta'$ 写成两个切空间向量的差，并如上构造二次原子曲线
+$x'(s),y'(s)$，使二者常数项同为 $p$、导数分别为 $\xi',\eta'$。
+则
+\[
+ s^{-1}(x'(s)-y'(s))=T+sQ.
+\]
+对于 $s\ne0$，右侧由同样两个切分的原子生成。
+同一切分时，矩阵秩至多二的子式方程在极限中保持，故无需四项。
+\end{proof}
+
+\paragraph{量词说明。}
+定理没有声称原有见证的消失阶 $h$ 至多一。任意重参数化 $t=s^N$ 会放大原见证的接触阶。
+它证明的是可以更换见证，同时保持极限平面和原来的两个切分，使其接触阶等于一。
+这种内在几何压缩与对某条既定曲线作 Taylor 截断是不同的步骤。

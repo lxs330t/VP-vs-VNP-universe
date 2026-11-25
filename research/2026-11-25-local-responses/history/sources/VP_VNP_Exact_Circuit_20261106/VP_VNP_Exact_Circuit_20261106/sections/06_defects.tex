@@ -1,0 +1,99 @@
+\section{真实门图上的一致性缺陷与必须支付的投影成本}
+
+\subsection{已经产生的标签冲突构成理想}
+考虑按组平方零的代数
+\[
+\mathcal A=\bigoplus_{S\subseteq E}\HH_S,
+\]
+其中不交支持按普通多项式相乘，有交支持的乘积规定为零。这是多项式环对“同一边组任意两个变量乘积”生成的理想取商。对每个 $S$ 令 $P_S$ 为只保留 $S$ 内一致单项式的投影，$I_S=\ker P_S$。
+
+\begin{lemma}
+$I=\bigoplus_SI_S$ 是单项式理想。因此 $A\cap B=\varnothing$ 时，
+\begin{equation}
+P_{A\cup B}(pq)=P_{A\cup B}((P_Ap)(P_Bq)).
+\label{eq:projection-ideal}
+\end{equation}
+\end{lemma}
+\begin{proof}
+一个单项式已经在两个选中 incidence 处使用不同标签，添加其他边不会修复这两个标签；若支持重叠，乘积按定义为零。故不一致单项式的任意乘积仍在 $I$ 中。展开 $p=P_Ap+(p-P_Ap)$ 和 $q$，含错误因子的项都在 $I$，得到式 \eqref{eq:projection-ideal}。
+\end{proof}
+
+\subsection{门缺陷的同源反向恒等式}
+现在固定一个实际的语法组多线性 DAG，大小 $L$。门值为 $F_g$，并\emph{定义}
+\[
+C_g=P_{S_g}F_g,\qquad E_g=F_g-C_g.
+\]
+这里的定义不保证已经拥有 $C_g$ 的小电路。对有序乘法门 $g=ab$ 令
+\begin{equation}
+\Delta_g=C_aC_b-C_g=(\Id-P_{S_g})(C_aC_b).
+\label{eq:local-defect}
+\end{equation}
+式 \eqref{eq:projection-ideal} 给出
+\begin{equation}
+\boxed{E_g=E_aF_b+C_aE_b+\Delta_g.}
+\label{eq:error-forward}
+\end{equation}
+展开右边为 $(F_a-C_a)F_b+C_a(F_b-C_b)+C_aC_b-C_g=F_g-C_g$；其中 $E_aE_b$ 已包含在第一项内，不能再重复添加。加法门则是 $E_g=E_a+E_b$。
+
+沿\emph{同一个} DAG 反向传播
+\begin{equation}
+K_o=1,\quad
+g=a+b: K_a,K_b\mathrel{+}=K_g,\quad
+g=ab: K_a\mathrel{+}=K_gF_b,\quad K_b\mathrel{+}=K_gC_a.
+\label{eq:error-reverse}
+\end{equation}
+输入错误为零。对式 \eqref{eq:error-forward} 望远镜消去内部项，得到
+\begin{equation}
+\boxed{E_o=\sum_{g\text{ 乘法}}K_g\Delta_g.}
+\label{eq:joint-error}
+\end{equation}
+每个 $K_g\in\HH_{E\setminus S_g}$，允许为零。精确输出图目标时，全部非法系数消去恰表现为
+\begin{equation}
+\sum_gK_g\Delta_g=0.
+\label{eq:error-syzygy}
+\end{equation}
+这是一个真正保留门图、两侧依赖与复用的共同关系。它的因子不能任意独立选择，但它尚未供应数值下界。
+
+若全部 $C_g$ 已有联合普通电路成本 $\sigma$，保留 $F_g$ 用 $L$ 门，反向 $K_g$ 至多再用 $3L$ 门，局部缺陷至多 $3L$ 门；连同全部错误和加权源项也被安全预算
+\begin{equation}
+\sigma+12L
+\label{eq:paid-defect-budget}
+\end{equation}
+覆盖。\textbf{未证明的恰是 $\sigma$ 可由 $L,k,n$ 的足够小表达式控制。}把投影后的门值当成免费数据，会把真正困难从符号中删掉。
+
+\begin{lemma}[一次无缺陷乘法要求共享顶点标签固定]
+设非零 $A\in\HH_{S}$、$B\in\HH_T$ 各自一致，$S\cap T=\varnothing$。则 $AB$ 一致，当且仅当每个 $v\in V(S)\cap V(T)$ 的标签在 $A$ 和 $B$ 所有非零单项式中都固定为同一个值。
+\end{lemma}
+\begin{proof}
+不交变量组使乘积单项式的两个因子分解唯一，因此其系数是两个非零系数的乘积，不能在这一次乘法内部被其他配对抵消。对共享顶点，若两侧可用标签集合为非空 $L_A,L_B$，则必须有 $L_A\times L_B\subseteq\{(a,a):a\in[n]\}$，这迫使两集合为同一个单点。反向直接成立。
+\end{proof}
+一般电路可以在不同门、不同支持之间消去非零缺陷。更要注意：直接逐合法单项式求和能让全部 $\Delta_g=0$，但电路很大。因此只最小化缺陷数、缺陷秩或式 \eqref{eq:error-syzygy} 的形式长度，不能成为图目标的生成下界；还须计入无缺陷状态的实际生成成本。
+
+\subsection{低次数算子表达不等于低门数实现}
+全部 Ward 算子在基单项式上对角。令
+\[
+\mathcal L=\sum_{v,e\ne e_v,a}D_{v,e,a}^{\,2},\qquad q=2k-|V|.
+\]
+每个失败的参考比较在两个标签上各贡献平方 $1$，其余贡献零。因此若 $r(\lambda)$ 是失败的比较数，
+\[
+\mathcal L M_\lambda=2r(\lambda)M_\lambda,\qquad 0\le r(\lambda)\le q.
+\]
+在 $\HH_E$ 上精确有
+\begin{equation}
+\boxed{P_E=\prod_{j=1}^{q}\left(\Id-\frac{\mathcal L}{2j}\right).}
+\label{eq:projector-spectrum}
+\end{equation}
+空乘积按恒等算子约定。这是完整一致性投影，而不是近似谱筛选。
+
+然而
+\begin{equation}
+P_E\prod_e\left(\sum_{a,b}X^{(e)}_{ab}\right)=T_{H,n}.
+\label{eq:projection-generates}
+\end{equation}
+右边正是待下界的目标。一个参考等式的投影也可写成
+\[
+Q_{v,e}=\Id-\frac12\sum_aD_{v,e,a}^2
+=\sum_aR_{v,e,a}R_{v,e_v,a}
+\quad\text{在 }\HH_E\text{ 上}.
+\]
+在组多线性 promise 下，$R_{v,e,a}$ 可由把边 $e$ 的非 $a$ 标签变量置零实现，故每次 $Q$ 可用 $n$ 个限制副本并求和。依次做 $q$ 次得到 $n^{O(k)}$ 的直接\emph{上界}。这里没有证明该损失必要；同样没有证明可以将它压成多项式。式 \eqref{eq:projector-spectrum} 的次数是 $O(k)$，并不自行提供便宜的全部高阶响应电路。

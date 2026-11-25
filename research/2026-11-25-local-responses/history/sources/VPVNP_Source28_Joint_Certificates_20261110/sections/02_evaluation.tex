@@ -1,0 +1,157 @@
+\section{积极结果：固定来源的联合求值核验与可构造证书}
+\label{sec:evaluation}
+上一轮的少坐标证书定理只说明：若候选失败，就存在支撑至多 $NR+1$ 个标准坐标的分离泛函。
+本节给出另一种证书表示，并实际解决\emph{给定候选时如何随机找到证书}的问题。
+允许任意复系数，成本采用精确算术及零测试；不作浮点稳定性或一般位复杂度声明。
+
+\subsection{独立半边 Segre 代入}
+为每个半边 $(v,e)$ 引入独立变量 $y_{v,e,a}$，$a\in[n]$，定义代入
+\begin{equation}
+ \Sigma:\ X^{(e)}_{a,b}\longmapsto y_{u,e,a}y_{v,e,b},\qquad e=uv.
+ \label{eq:segre}
+\end{equation}
+\begin{lemma}[单射且目标可廉价求值]
+限制 $\Sigma:\HH_S\to\C[y]$ 是线性单射，像中多项式次数为 $2|S|$，并且
+\begin{equation}
+ \boxed{\Sigma(p)=\prod_{v\in V}
+ \left(\sum_{a=1}^n\prod_{e\ni v}y_{v,e,a}\right).}
+ \label{eq:cheap-target}
+\end{equation}
+右侧在给定半边点上的求值成本为 $O(kn)$。
+\end{lemma}
+\begin{proof}
+组多线性基单项式 $\prod_{e=uv\in S}X^{(e)}_{a_e,b_e}$ 映为
+$\prod_{e=uv\in S}y_{u,e,a_e}y_{v,e,b_e}$。
+不同边坐标配置在某个独立半边变量上不同，因此映为不同单项式，给出单射。
+在目标的顶点赋值和中重排因子，有
+\[
+ \sum_{\phi:V\to[n]}\prod_{v\in V}\prod_{e\ni v}y_{v,e,\phi(v)}
+ =\prod_{v\in V}\sum_a\prod_{e\ni v}y_{v,e,a}.
+\]
+总乘法数为 $O(n\sum_v\deg v)=O(kn)$，加法同阶。
+\end{proof}
+半边变量的独立性是关键。若把同一顶点所有关联边的变量预先合并为 $y_{v,a}$，上述单射一般失效。
+该代入也不是把任意矩阵输入上的图多项式计算变容易：我们只在一个特殊输入族上求值，反向恢复完整算术电路没有免费保证。
+
+\subsection{随机求值保秩的自含证明}
+\begin{lemma}[有限维多项式空间的求值嵌入]
+设 $\WW\subseteq\C[y_1,\ldots,y_h]$ 维数为 $r$，各元素次数至多 $D$。
+取 $q\ge r$ 个点 $\eta_1,\ldots,\eta_q$，各坐标独立均匀选自有限集合 $\mathcal A\subset\C$。
+则
+\begin{equation}
+ \Pr\left[\ev:\WW\to\C^q\text{ 不单射}\right]
+ \le\frac{Dr}{|\mathcal A|},\qquad
+ \ev(f)=(f(\eta_i))_i.
+ \label{eq:randomrank}
+\end{equation}
+\end{lemma}
+\begin{proof}
+选基 $f_1,\ldots,f_r$。所有点求值泛函张成 $\WW^*$：否则其共同湮灭子中有非零多项式在全部复数点为零，矛盾。
+故可以选 $r$ 个求值泛函线性独立，即
+\[
+ \Delta(\eta_1,\ldots,\eta_r)=\det(f_j(\eta_i))_{i,j\le r}
+\]
+作为 $hr$ 个独立变量的多项式不恒为零，其总次数至多 $Dr$。
+标准多项式零点概率界给出 $\Pr[\Delta=0]\le Dr/|\mathcal A|$。
+该界可由变量数归纳证明：按最后变量展开，先控制非零首项系数为零的概率，再用一元根数界；此处域为 $\C$，有限抽样集可取整数集。见 Schwartz 的原始恒等检验工作\cite{Schwartz1980}。
+若前 $r$ 行行列式非零，全部 $q$ 行的求值映射即单射。
+\end{proof}
+
+\subsection{末层候选的算法与证书}
+设所有前驱基 $u_{e,j}\in\UU_{E-e}$ 由一个给定共同 DAG 生成，求值算术成本为 $C$。
+末层矩阵 $M$ 的列是多项式
+\[
+ f_{e,a,j}=X_a^{(e)}u_{e,j},\qquad
+ m=N\sum_e r_{E-e}\le NR.
+\]
+目标列单独使用式\eqref{eq:cheap-target}求值，不假设已有小目标电路。
+
+\begin{theorem}[固定候选的单侧随机核验]
+取 $q=m+1$ 个共同随机半边点，构造
+\[
+ \widetilde M_{i,(e,a,j)}=\Sigma(f_{e,a,j})(\eta_i),\qquad
+ \widetilde p_i=\Sigma(p)(\eta_i).
+\]
+令 $r=\dim(\im M+\C p)\le m+1$。
+比较 $\rank\widetilde M$ 与 $\rank[\widetilde M,\widetilde p]$，得到对
+$p\in\im\mu_E$ 的单侧随机核验，错误概率至多
+\begin{equation}
+ \frac{2kr}{|\mathcal A|}\le\frac{2k(m+1)}{|\mathcal A|}.
+ \label{eq:terminal-error}
+\end{equation}
+算术成本为
+\begin{equation}
+ O\left((m+1)(C+kN+m+kn)+(m+1)^3\right).
+ \label{eq:terminal-eval-cost}
+\end{equation}
+若判定不包含，则实际返回一个精确证书
+\begin{equation}
+ \boxed{\ell(f)=\sum_{i\in I}c_i f(\Sigma(\eta_i)),\quad
+ |I|\le r\le m+1,\quad \ell M=0,\quad\ell(p)\ne0.}
+ \label{eq:eval-certificate}
+\end{equation}
+这里 $f(\Sigma(\eta_i))$ 表示在式\eqref{eq:segre}给出的边矩阵处求值。
+证书一旦得到，其正确性不再带概率条件。
+\end{theorem}
+\begin{proof}
+单射代入保持 $\WW=\im M+\C p$ 的维数，所有代入后列次数至多 $2k$。
+引理保证求值在该联合空间上以所述概率单射；于是同时保持原矩阵与增广矩阵的秩，包含判断准确。
+若真实包含，任何线性求值都保持包含，故永不误判失败。只有真实不包含时可能错误接受。
+
+若采样矩阵显示不包含，设其增广秩为 $\rho$，原矩阵秩为 $\rho-1$。
+选 $\rho$ 个行及 $\rho-1$ 个原矩阵独立列，使相应增广方阵非奇异；按最后一列的余子式取权重 $c_i$。
+则 $c^\top\widetilde M=0$ 而 $c^\top\widetilde p\ne0$，给出式\eqref{eq:eval-certificate}。
+因为这些值是精确求值，所构造的\emph{线性泛函}确实湮灭所有原列，不需要另作随机推断。
+
+每点构造边输入需 $O(kN)$，共同 DAG 求值一次需 $O(C)$，形成全部列需 $O(m)$，独立目标求值需 $O(kn)$。
+矩阵消元需 $O((m+1)^3)$。全部代价相加得到式\eqref{eq:terminal-eval-cost}。
+\end{proof}
+
+这里的证书是少量乘积求值泛函的线性组合，未声称其标准系数支撑稀疏。
+它可紧凑存储为半边点及权重，区别于上一轮存在但未给出寻找算法的少坐标证书。
+随机接受仅是单侧错误的判断；若要确定性认证包含，可另给出式\eqref{eq:actualdag}的精确展开及其恒等核验。
+
+\subsection{同一批点核验全部类型}
+\begin{corollary}[全来源共同核验预算]
+若全部真来源基由同一成本 $C$ 的 DAG 求值，则取
+\[
+ q=(N+1)R,\qquad
+ |\mathcal A|\ge\frac{2k(Nk+1)R}{\varepsilon},
+\]
+同一批 $q$ 个完整半边点可同时核验所有活跃类型的前向包含，正确概率至少 $1-\varepsilon$。
+任一被拒绝的类型都产生旧式（22）的精确证书。
+一个安全算术预算为
+\begin{equation}
+ O\left(q(C+kN+NkR+kn)+(N+1)^2(Nk+1)R^3\right).
+ \label{eq:all-cost}
+\end{equation}
+\end{corollary}
+\begin{proof}
+记 $m_T=N\sum_{e\in T}r_{T-e}$，$\rho_T=\dim(\im\mu_T+\UU_T)$。
+则
+\[
+ \rho_T\le m_T+r_T\le(N+1)R,
+\]
+以及
+\[
+ \sum_{T\ne\varnothing}m_T
+ =N\sum_S(k-|S|)r_S\le NkR,
+ \qquad \sum_{T\ne\varnothing}\rho_T\le(Nk+1)R.
+\]
+分别在每型联合空间上应用引理，然后用并集界，失败概率至多
+\[
+ \frac2{|\mathcal A|}\sum_{T\ne\varnothing}|T|\rho_T
+ \le\frac{2k(Nk+1)R}{|\mathcal A|}.
+\]
+每点所有真来源复用同一 DAG，末层目标列仍使用式\eqref{eq:cheap-target}独立求值。令 $d_T=m_T+r_T\le q$，以下对非空 $T$ 求和，各 $q\times d_T$ 矩阵的消元成本之和至多
+\[
+ O\left(q\sum_Td_T^2\right)
+ \le O\left(q^2\sum_Td_T\right)
+ \le O((N+1)^2(Nk+1)R^3).
+\]
+若某型拒绝，选一个不属于采样前驱像的来源基向量，再使用上一证明的余子式构造。
+\end{proof}
+
+\paragraph{没有跨过的量词。}
+所有概率结论都针对\emph{采样前已固定的候选}。没有从这些结论得到一个排除全部低预算来源的统一证书，也没有得到一般去随机化。
+真实可行候选会被所有采样接受；要证明式\eqref{eq:goal28}，仍需证明低预算候选根本不存在。

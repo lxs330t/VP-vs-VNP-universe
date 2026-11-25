@@ -1,0 +1,173 @@
+[
+  {
+    "kind": "Waring pullback",
+    "N": 2,
+    "d": 3,
+    "coefficient_degree": 1,
+    "summands": 1,
+    "source_dimension": 4,
+    "rank": 4
+  },
+  {
+    "kind": "Waring pullback",
+    "N": 2,
+    "d": 3,
+    "coefficient_degree": 2,
+    "summands": 1,
+    "source_dimension": 10,
+    "rank": 7
+  },
+  {
+    "kind": "Waring pullback",
+    "N": 2,
+    "d": 3,
+    "coefficient_degree": 2,
+    "summands": 2,
+    "source_dimension": 10,
+    "rank": 10
+  },
+  {
+    "kind": "Waring pullback",
+    "N": 2,
+    "d": 4,
+    "coefficient_degree": 2,
+    "summands": 2,
+    "source_dimension": 15,
+    "rank": 15
+  },
+  {
+    "kind": "Waring pullback",
+    "N": 2,
+    "d": 5,
+    "coefficient_degree": 3,
+    "summands": 3,
+    "source_dimension": 56,
+    "rank": 56
+  },
+  {
+    "kind": "Waring pullback",
+    "N": 3,
+    "d": 3,
+    "coefficient_degree": 2,
+    "summands": 2,
+    "source_dimension": 55,
+    "rank": 55
+  },
+  {
+    "kind": "binary quartic square",
+    "coefficient_degree": 2,
+    "rows": [
+      [
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        1
+      ],
+      [
+        0,
+        4,
+        0
+      ],
+      [
+        1,
+        0,
+        3
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        3,
+        0
+      ],
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        3,
+        0,
+        1
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        4,
+        0,
+        0
+      ]
+    ],
+    "determinant": "-16384",
+    "rank": 15
+  },
+  {
+    "kind": "quadratic power",
+    "N": 3,
+    "power": 2,
+    "coefficient_degree": 2,
+    "source_dimension": 120,
+    "rank": 120
+  },
+  {
+    "kind": "quadratic power",
+    "N": 2,
+    "power": 3,
+    "coefficient_degree": 2,
+    "source_dimension": 28,
+    "rank": 28
+  },
+  {
+    "kind": "permanent support completion",
+    "n": 2,
+    "internal_states": 0,
+    "permutation_coordinates": 2
+  },
+  {
+    "kind": "permanent support completion",
+    "n": 3,
+    "internal_states": 1,
+    "permutation_coordinates": 6
+  },
+  {
+    "kind": "permanent support completion",
+    "n": 4,
+    "internal_states": 2,
+    "permutation_coordinates": 24
+  }
+]

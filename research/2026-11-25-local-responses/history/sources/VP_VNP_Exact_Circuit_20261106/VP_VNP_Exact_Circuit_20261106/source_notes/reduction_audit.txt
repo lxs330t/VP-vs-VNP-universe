@@ -1,0 +1,231 @@
+# Eta—Rook Log—图张量—电路前沿链条审计
+
+日期：2026-11-06。用途：本轮总报告的归约与参数附录。主包已逐节核读，旧结论与本轮新增推导严格区分。
+
+## 审计结论
+
+1. 两主包的核心归约方向与参数损失成立。匹配多项式是所有行选择、所有列注入之和，不是固定 k 行的 rectangular permanent。
+2. Rook Log 的 clone-count 提取特别有效：图张量由至多 `B_H = 2^(k−1) ∏_v deg(v) ≤ 2^(3k−1)` 个 `R_{kn,k}` 的保原点线性代入和线性组合得到。该界甚至不要求最大度有界。不能将此步骤替换为一般 partition-lattice 枚举而无故损失 `exp(O(k log k))`。
+3. 三次驻值成本与电路成本是带外部变量数和输出次数的多项式等价，不是线性等价。反向模拟中必须保留外部维数。
+4. 旧包已正确区分 `VFPT = VW[1]` 与指定对数对角线的多项式复杂性；后者更强。没有发现包把条件分类误当成无条件下界。
+5. 所有下界转移仍需要一个新的、一般复系数电路下的超多项式数值下界。匹配硬度、扩张图树宽、全体切分秩及谱完成都没有供应该数值下界。
+
+## 1. 精确定义和量词
+
+域为 C，电路非一致、二输入、无除法、任意复常数、中间门可复用。`size(p)` 计加乘门，不计系数位长。
+
+\[
+R_{N,h}(X)=\sum_{\substack{I,J\subseteq[N]\\|I|=|J|=h}}\operatorname{per}(X_{I,J}).
+\]
+
+每个 h 匹配单项式的系数为 1，无 h! 因子。固定 h 行的 rectangular permanent 则可由列扫描、行子集状态在 `O(N h 2^h)` 门内计算；枚举所有行集后才得到 `O(binomial(N,h) N h 2^h)` 的 R 上界。
+
+`ν(p)` 是正则三次驻值实现的最少辅助变量数：存在总次数 ≤3 的 A(X,Y)，Y∈C^M，且 A_Y(0,y0)=0、A_YY(0,y0) 可逆，唯一形式隐函数 y(X) 的临界值等于 p(X)。状态可以是非多项式级数。
+
+`D_N` 是每行、每列都**恰好**一次的多项式空间。`H_{N,h}` 是其中在秩 ≤1 簇上与 permanent 匹配 ≤h 阶普通偏导的完成；`η(N,h)=min_{g∈H_{N,h}}ν(g)`。
+
+对于图 H=(U⊔V,E)，k=|E|，无孤立点，每条边有独立变量组 X^(e)，定义
+\[
+T_{H,n}=\sum_{\phi:U\sqcup V\to[n]}\prod_{e=uv}X^{(e)}_{\phi(u),\phi(v)}.
+\]
+标签不要求注入。图可有平行边，但它们保持不同边颜色。
+
+## 2. ν 与电路的双向模拟
+
+旧包证明的精确预算：若 p 有 N 个外部变量、次数 ≤d，
+\[
+\nu(p)\le2\operatorname{size}(p),\qquad
+\operatorname{size}(p)\le C_0(N+\nu(p)+1)^4(d+1)^2.\tag{1}
+\]
+
+前向：令 z_i=f_i(X,z_<i) 为电路门关系，取
+\[
+A=z_s+\sum_i\lambda_i(z_i-f_i).
+\]
+Jacobian J=∂(z−f)/∂z 单位三角，辅助 Hessian 为
+\[
+\begin{pmatrix}B&J^T\\J&0\end{pmatrix},
+\]
+故可逆。临界值为 z_s，辅助数 2s。
+
+反向：平移辅助基点后驻值方程写成
+\[
+Hu+EX+Q(X,u)=0,
+\]
+H 常数可逆、Q 齐次二次。将 X 替换为 tX，逐阶算
+\[
+u_1=-H^{-1}EX,\quad u_j=-H^{-1}[t^j]Q(tX,u(t)).
+\]
+右端只依赖更低阶状态。到 d 阶的截断卷积及 A 的代回给出式(1)的保守预算。H 的逆是允许的常数，不是电路除法。
+
+限制：任何 ≤3 次稠密多项式都有 ν=0，因此不能写 `size(p)≤poly(ν(p),d)` 而省去 N。若目标是 superpoly 大小，式(1)的固定四次方损失可以承受；具体指数必须开四次根并扣除 N。
+
+## 3. Eta 的共同匹配响应
+
+若 `g=Σ_σ w_σ ∏_i X_{i,σ(i)}`，完成条件等价于
+\[
+\sum_{\sigma\supseteq\tau}w_\sigma=(N-h)!\qquad(|\tau|=h\le k).
+\]
+因此逐项展开得
+\[
+[t^h]g(aJ_N+tX)=a^{N-h}(N-h)!R_{N,h}(X).\tag{2}
+\]
+对固定电路，所有 0≤h≤k 的响应通过同一次截断求值联合生成，成本
+\[
+O((k+1)^2(\operatorname{size}(g)+N^2)).\tag{3}
+\]
+
+驻值版本不是把未知形式分支强行延续到 J_N。先在正则隐函数邻域选足够小的非零 a，继而取
+\[
+\mathcal A_h=[t^h]A(aJ_N+tX,\sum_{j=0}^hY_jt^j).
+\]
+驻值方程恰是原方程到 h 阶的全部系数；基点 Hessian 的(i,j)块仅在 i+j=h 时等于 H_a，故可逆。于是
+\[
+\nu(R_{N,h})\le(h+1)\eta(N,k)\quad(h\le k).\tag{4}
+\]
+
+这是真正的共有响应提取，但仍未下界 `ν(R)`。
+
+## 4. 图张量由匹配多项式提取：完整 clone 公式
+
+设 d_v=deg_H(v)>0，令
+\[
+\gamma_H=\prod_v(-1)^{d_v-1}(d_v-1)!,\quad
+\alpha_{d,q}=\frac{(-1)^{q-1}}q\binom dq.
+\]
+对每个 q_v∈[d_v] 构造 kn×kn 矩阵，行是(u,i,a)，u∈U,i∈[n],a∈[d_u]；列是(v,j,b)。其条目为
+\[
+\mathcal X_{\mathbf q}(z,X)_{(u,i,a),(v,j,b)}
+=\mathbf1_{a\le q_u}\mathbf1_{b\le q_v}\sum_{e=uv}z_eX^{(e)}_{ij}.
+\]
+对于每个 incidence 标签分配 ψ，令 m_{v,i}=#{e∋v:ψ(v,e)=i}。彩色系数满足
+\[
+C_H(\mathbf q,X):=[z_E]R_{kn,k}(\mathcal X_\mathbf q)
+=\sum_\psi\prod_{e=uv}X^{(e)}_{\psi(u,e),\psi(v,e)}\prod_v\prod_i(q_v)_{m_{v,i}}.\tag{5}
+\]
+每个选中的物理行/列只能使用一次，故同一(v,i)处必须为关联边指派互异的 clone；其数恰为 falling factorial `(q_v)_{m_{v,i}}`。边颜色逐一使用，所以无额外 k!。
+
+关键零系数也在式(5)中处理：每个非零 `(q)_m` 都含因子 q，故
+\[
+[q_v]\prod_i(q_v)_{m_{v,i}}=0
+\]
+除非所有 d_v 个 incidence 标签一致；一致时为 `(-1)^(d_v−1)(d_v−1)!`。因此
+\[
+[\prod_vq_v]C_H(\mathbf q,X)=\gamma_H T_{H,n}.\tag{6}
+\]
+对每个 q_v，多项式 degree≤d_v 且常数项为0，故
+\[
+[q_v]P(q_v)=\sum_{q=1}^{d_v}\alpha_{d_v,q}P(q).
+\]
+对总次数 k 的 z 多项式，符号极化给
+\[
+[z_E]F=2^{1-k}\sum_{\epsilon\in\{\pm1\}^k,\epsilon_1=1}
+ (\prod_e\epsilon_e)F(\epsilon).
+\]
+合并即旧包的完整公式
+\[
+T_{H,n}=\frac{2^{1-k}}{\gamma_H}
+\sum_{\mathbf q\in\prod_v[d_v]}
+\Bigl(\prod_v\alpha_{d_v,q_v}\Bigr)
+\sum_{\epsilon_1=1}\Bigl(\prod_e\epsilon_e\Bigr)
+R_{kn,k}(\mathcal X_\mathbf q(\epsilon,X)).\tag{7}
+\]
+每项都是原点保持的线性代入，无须 ν 的仿射基点修复。记
+\[
+B_H=2^{k-1}\prod_vd_v\le2^{3k-|V(H)|-1}\le2^{3k-1},\tag{8}
+\]
+其中用 d≤2^(d−1)、Σ_vd_v=2k。于是
+\[
+\nu(T_{H,n})\le B_H\nu(R_{kn,k}),\tag{9}
+\]
+\[
+\operatorname{size}(T_{H,n})\le C B_H(\operatorname{size}(R_{kn,k})+k^3n^2+1).\tag{10}
+\]
+
+归约方向：小 R ⇒ 小 T；大 T ⇒ 大 R。T 的某个简单实例或上界不能反过来上界所有 R。最大度有界是后续选取扩张图的条件，不是式(7)的必要条件。
+
+## 5. 精确对数对角线与参数演算
+
+令 `ℓ(m)=ceil(log_2 m)`、`Q_m=R_{m,ℓ(m)}`。对于 h≤K≤m，
+\[
+[t^h]R_{m,K}(aJ_m+tX)=a^{K-h}\binom{m-h}{K-h}^2(K-h)!R_{m,h}(X).\tag{11}
+\]
+若 m≥N 且 h≤ℓ(m)，在方向 X 上补零可得
+\[
+\nu(R_{N,h})\le(h+1)\nu(Q_m).\tag{12}
+\]
+注意补零的是方向，基点仍为 aJ_m；把整个矩阵基点误改成零会破坏该提取。
+
+对 H 的 k 条边，取 `m=max(kn,2^k,2)`。若 k≤c log_2 n，则 m≤n^O(1)，B_H≤n^(3c)，且
+\[
+\nu(T_{H,n})\le B_H(k+1)\nu(Q_m).\tag{13}
+\]
+进一步
+\[
+\nu(T_{H,n})\le B_H(k+1)(\ell(m)+1)\eta(m,\ell(m)).\tag{14}
+\]
+第一项小电路侧预算可以直接使用图张量的 `N_T=kn²,d=k`，无需迂回回匹配后再算。
+
+若只取得 `size(T)≥n^{αk}`，式(1)给
+\[
+\nu(T)\ge\left[(\operatorname{size}(T)/(C_0(k+1)^2))^{1/4}-kn^2-1\right]_+.
+\]
+因此在 k=Θ(log n) 时仍为 `n^{Ω(k)}`。若目标是 `n^{ω(1)}`，所有上述多项式因子、固定四次根和外部维数扣项仍可承受。
+
+旧平衡秩前沿桥为
+\[
+\operatorname{bpr}(T)\le2^k(k+1)^2\operatorname{size}(T).
+\]
+结合上式，包内总预算正确：
+\[
+\operatorname{bpr}(T_{H,n})\le C2^kB_H(k+1)^4
+\big((kn)^2+(k+1)\nu(Q_m)+1\big)^4.\tag{15}
+\]
+`2^kB_H≤2^(4k−1)`，故 k=Θ(log n) 时只有多项式损失。新研究不必先证明任意 bpr 分解都大；若利用真实电路来源直接排除小 circuit，式(10)—(14)同样适用。
+
+## 6. 参数化复杂性分类的准确边界
+
+核对 BE 长版 arXiv:1907.12287v2，Definition 4.7 脚注：VFPT 允许任意函数 f(k)，甚至非可计算（非一致模型）。Theorem7.22 给 weighted clique 完备性；Section8.1 Lemmas8.6–8.7 给彩色匹配及匹配的 fpt-c hardness。
+
+Eta 证明
+\[
+\eta(N,k)\le f(k)N^C\ \text{对所有 N,k}
+\Longleftrightarrow (R_{N,k})\in\mathrm{VFPT}
+\Longleftrightarrow\mathrm{VFPT}=\mathrm{VW}[1].\tag{16}
+\]
+逆向使用带 O(k³) moved points 的中心谱完成，将其按 cycle type 分组；每个 bounded-size cycle pattern 由 weighted clique 电路计算。对固定点产生的 diagonal inverses，在替换 d_i→1+t(d_i−1) 后截断到 t^N，因最终多项式 degree≤N，恢复精确；损失 N²，参数外 exponent 不依赖 k。此部分量词成立。
+
+Rook Log 后续 Jucys–Murphy 非中心完成改善 moved support 为 3k，**不**自动提供 2^O(k)N^O(1) 的 generating circuit；仍需对被移动标签集合求和。
+
+Rook Log 另证更准确的对角线分类：
+\[
+(Q_m)\in\mathrm{VP}
+\Longleftrightarrow\exists a,b,c>0:\operatorname{size}(R_{N,h})\le c2^{ah}(N+1)^b.\tag{17}
+\]
+反向从 m=max(N,2^h) 的 Q_m 抽取第 h 响应。式(17)⇒式(16)的中项，但 VFPT=VW[1] 不保证参数函数为单指数，所以没有证明反向。
+
+BE Theorem6.4 已说明 VFPT≠VW[1]⇒VP≠VNP。用它作下界假设就已假设了足够强的分离，不能当本轮无条件推进。
+
+## 7. 主包必须继续保留的校准
+
+- Eta: Hadamard-twisted determinant `c det(A⊙X)` 匹配全部一阶 rank-one jets；全支持 n! 不等于高电路成本。
+- Eta: 响应 kernel 有廉价 determinant-product generators；高秩消失阶数的 sharpness 由廉价 determinant products 实现，但 `per+P` 本身不因此廉价。
+- Rook: `E_{N,k}=[z^k]det(I+zX)` 与 R 在每一阶普通导数维数均相同：`binomial(N,min(t,k−t))²`；整个 distinguished Lefschetz Jordan profile 也相同。
+- Rook: 任何固定 q 的截断 apolar algebra 都能被同 degree、size `O(binomial(N,q)² k2^k)` 的稀疏子永久和复现；k≈logN 时该成本为多项式。
+- Rook: `m−1` 个 matching-pairing products 的正系数和有小电路、小 mixed balanced rank，却在每个 balanced cut 具有 `q^{Ω(m)}` flattening rank。
+- Rook: 精确 signed-determinant quadrature 的 `n^{Ω(log n)}` 下界只计固定测量表示；全部测量可能共享电路，且一般电路无需按此表示计算。
+- Rook: epsilon-sensitive monotone simulation 保留复用与抵消，但须对**所有正 ε**下界。普通 monotone 下界或固定 ε 下界不够。
+
+## 8. 本轮可采用的文献定位
+
+**文献定理，不能误扩展模型**：
+
+3. Komarath–Pandey–Rahul, *Graph Homomorphism Polynomials: Algorithms and Complexity*, arXiv:2011.04778v2; conference title *Monotone Arithmetic Complexity of Graph Homomorphism Polynomials*, ICALP2022, Article83。PDF https://arxiv.org/pdf/2011.04778 。已读模型、主树宽/路径宽/树深结果；下界是 monotone 模型，不能直接施于本轮允许复系数的 DAG。
+
+## 9. 复算记录
+
+重新运行 Rook Log 原包 `checks/check_hom_reduction.py`，覆盖 single、star2、path3、star3、double、parallel_tail、matching3、cycle4，n=2、含负整数矩阵，精确 Fraction 运算全部 PASS。此检查核对归一化和有平行边情形；式(5)—(7)的一般证明承担数学结论。
+
+## 尚未证明
+
+本审计没有建立图目标的一般电路下界；没有为旧式(52)或任意共同退化补上缺失引理。它确认：若本轮从真实门 DAG 找到可独立核算、在目标上 superpoly 的联合约束，回到 Rook 与 Eta 的后端传递已足够强，不会吞掉 superpoly 优势。真正缺口位于该联合约束的目标端评估，不在这些归约。

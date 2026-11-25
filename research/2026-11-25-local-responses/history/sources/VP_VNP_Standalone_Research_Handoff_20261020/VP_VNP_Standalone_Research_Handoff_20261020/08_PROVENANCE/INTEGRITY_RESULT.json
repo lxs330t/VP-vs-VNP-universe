@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-20",
+  "all_passed": true,
+  "checks": {
+    "json_files_parseable": 113,
+    "source_archives": 8,
+    "source_entries": 495,
+    "byte_preserved_entries": 490,
+    "expanded_nested_archives": 5,
+    "lossless_claim_records": 151,
+    "unique_proof_documents": 77,
+    "frozen_proof_sources": 57,
+    "frozen_manuscript_matches": true,
+    "new_document_links_checked": 160,
+    "regression_groups_passed": 7,
+    "package_files_checksummed": 589
+  },
+  "errors": [],
+  "scope": "Content/source integrity plus recorded finite regressions; not theorem verification or a Lean build."
+}

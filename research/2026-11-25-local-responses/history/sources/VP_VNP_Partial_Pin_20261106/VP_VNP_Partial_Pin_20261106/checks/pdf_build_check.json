@@ -1,0 +1,40 @@
+{
+  "pages": 27,
+  "tex_flags": {
+    "Overfull": [],
+    "Missing character": [],
+    "undefined": [],
+    "Label(s) may have changed": [],
+    "LaTeX Error": []
+  },
+  "page_text_lengths": [
+    431,
+    2298,
+    1145,
+    1245,
+    1287,
+    1126,
+    1193,
+    1176,
+    1272,
+    1412,
+    1398,
+    1247,
+    1199,
+    899,
+    1122,
+    1228,
+    1184,
+    1247,
+    1265,
+    1282,
+    1500,
+    1343,
+    1426,
+    1658,
+    1180,
+    1527,
+    2364
+  ],
+  "visual_review": "all 27 pages rendered; all contact sheets and key formula/proof/status pages inspected; no clipping or missing glyphs observed"
+}

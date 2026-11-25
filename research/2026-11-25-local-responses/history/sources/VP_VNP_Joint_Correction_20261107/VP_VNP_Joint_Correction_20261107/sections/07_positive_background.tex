@@ -1,0 +1,127 @@
+\section{另一种准确正规形：单调 DAG 加一个负背景}
+\label{sec:positive}
+
+这一节使用 Hrube\v{s} 的 $\epsilon$-敏感正规化思想 \cite{Hrubes20}，给出当前组类型和复常数模型的显式联合实现。\emph{正规化思想归于文献；本节的门数、量词和与修正的接口在这里展开核算。}
+
+\subsection{同门图的成对正状态}
+定义全系数为 $1$ 的张量
+\[
+U_S=\prod_{e\in S}u_e,\qquad u_e=\sum_{a,b}X^{(e)}_{a,b},\qquad U_\varnothing=1.
+\]
+
+\begin{proposition}
+任意复 $L$ 门组多线性电路若输出类型为 $E$ 的实系数 $F$，则存在 $\epsilon_0>0$，使
+\[
+U_E+\epsilon_0F,\qquad U_E-\epsilon_0F
+\]
+可由一个联合单调组多线性电路生成，门数至多
+\begin{equation}
+100(L+kn^2+k+1).
+\label{eq:positivebudget}
+\end{equation}
+对每个 $0<\epsilon\le\epsilon_0$ 也有同阶界。
+\end{proposition}
+\begin{proof}
+先将每个复门写为 $f_g=a_g+ib_g$。加法分开实虚部，乘法使用
+\[
+\Re(f_hf_j)=a_ha_j-b_hb_j,\qquad
+\Im(f_hf_j)=a_hb_j+b_ha_j.
+\]
+所有类型保持，至多常数倍门数；可用 $8L+O(1)$ 作为保守实化界，带类型的零输出用 $0$ 乘原类型表达式实现。
+对实电路，每门共同维护
+\begin{equation}
+P_g^\pm=U_{I_g}\pm\epsilon_g f_g,\qquad\epsilon_g>0.
+\label{eq:paired}
+\end{equation}
+
+常数 $c$ 取 $\epsilon_g=1/[2(1+|c|)]$，故 $1\pm\epsilon_gc\ge1/2$。变量 $x$ 属于组 $e$ 时取 $\epsilon_g=1/2$，计算
+\[
+P_g^-=(u_e-x)+\tfrac12x,\qquad
+P_g^+=(u_e-x)+\tfrac32x.
+\]
+此处的 $u_e-x$ 用该组的前缀和、后缀和拼接，无减法门；所有变量的补和共同只需 $O(kn^2)$ 个加法。
+
+若 $f_g=f_h+f_j$，令
+\[
+\epsilon_g=\frac{\epsilon_h\epsilon_j}{\epsilon_h+\epsilon_j},\qquad
+\alpha=\frac{\epsilon_j}{\epsilon_h+\epsilon_j},\quad
+\beta=\frac{\epsilon_h}{\epsilon_h+\epsilon_j}.
+\]
+则 $\alpha+\beta=1$，且
+\begin{equation}
+P_g^\pm=\alpha P_h^\pm+\beta P_j^\pm.
+\label{eq:positiveadd}
+\end{equation}
+加法父子同类型，式中通用背景正确。
+若 $f_g=f_hf_j$，两类型不交，令 $\epsilon_g=\epsilon_h\epsilon_j$，并计算
+\begin{align}
+P_g^+&=\tfrac12(P_h^+P_j^++P_h^-P_j^-),\notag\\
+P_g^-&=\tfrac12(P_h^+P_j^-+P_h^-P_j^+).
+\label{eq:positivemul}
+\end{align}
+展开后线性交叉项抵消，恰为 $U_{I_h}U_{I_j}\pm\epsilon_h\epsilon_jf_hf_j$。式 \eqref{eq:positivemul} 自身只有非负常数、加法和乘法；证明中展开出现的负号不代表新电路有负门。
+每个实门只增加至多 $8$ 个门，一对状态被所有后继共享。计入实化、输入补和、通用背景及常数，得到式 \eqref{eq:positivebudget}。所有非空类型的成对状态系数严格为正；输入变量及补和预处理门不作全支撑断言。
+较小 $\epsilon$ 令 $\theta=\epsilon/\epsilon_0$，使用
+\[
+U_E\pm\epsilon F=(1-\theta)U_E+\theta P_o^\pm
+\]
+即可。
+\end{proof}
+
+因此
+\begin{equation}
+F=\epsilon_0^{-1}(P_o^+-U_E).
+\label{eq:oneminus}
+\end{equation}
+一般抵消可集中到最后对一个通用秩一背景的减法。负门数量少、只有一个负背景、对应原门的成对状态全支撑，均不能被当作一般模型的额外限制。原目标的图张量依赖全部 $kn^2$ 个输入，所以 $kn^2\le L$；式 \eqref{eq:positivebudget} 在主模型中仍是 $O(L)$。
+
+取 $P_o^+$ 的真实单调前沿，再按某个平衡切分写 $U_E=U_SU_{S^c}$，就得到 $F$ 的另一精确前沿。若能修正这个新前沿得到满足每切分一个 $Q_S$ 的 $G_S$，直接令原 $E_S=F_S-G_S$，其总秩最多是原 $L$ 加新前沿的修正后总秩。第\ref{sec:geometry}节的转移公式保证这个集中点不丢失原目标。
+
+\subsection{仅保留正前沿会退回普通平衡秩}
+记 $\br_\C(F)$ 为允许各项自行选平衡切分的复乘积秩，$\br_+(P)$ 要求各因子系数非负。
+
+\begin{proposition}[本轮推导：正背景存在性不构成新约束]
+对实非零张量 $F$，
+\begin{equation}
+\boxed{\br_\C(F)-1\le
+\inf_{\epsilon>0}\br_+(U_E+\epsilon F)
+\le4\br_\C(F).}
+\label{eq:positivebr}
+\end{equation}
+\end{proposition}
+\begin{proof}
+若 $U_E+\epsilon F$ 有 $q$ 个非负平衡乘积项，减去一个 $U_E$ 并除以 $\epsilon$ 即得 $F$ 的 $q+1$ 项复分解。
+反向，$\Re(A\otimes B)=\Re A\otimes\Re B-\Im A\otimes\Im B$，所以复 $r$ 项分解可实化为至多 $2r$ 项 $A_iB_i$。选足够小的 $a_i,b_i>0$，使 $U_{S_i}\pm a_iA_i$ 和 $U_{S_i^c}\pm b_iB_i$ 系数全为正。则
+\begin{align}
+U_E+a_ib_i A_iB_i
+&=\tfrac12(U_{S_i}+a_iA_i)(U_{S_i^c}+b_iB_i)\notag\\
+&\quad+\tfrac12(U_{S_i}-a_iA_i)(U_{S_i^c}-b_iB_i).
+\label{eq:biasproduct}
+\end{align}
+令 $\epsilon_i=a_ib_i$、$\epsilon_0=(\sum_i\epsilon_i^{-1})^{-1}$、$w_i=\epsilon_0/\epsilon_i$。由于 $\sum_iw_i=1$，
+\[
+\sum_iw_i(U_E+\epsilon_iA_iB_i)=U_E+\epsilon_0F.
+\]
+式 \eqref{eq:biasproduct} 每个实项只用两个非负乘积，总计至多 $4r$ 项。
+\end{proof}
+故仅留下“正前沿加一个负背景”并不比一般平衡秩多出实质约束。可能有用的信息必须保留在式 \eqref{eq:positiveadd}--\eqref{eq:positivemul} 的\emph{全部共同门递推}中。
+
+\subsection{扰动参数不可不计代价}
+令 $b_g=-\log_2\epsilon_g$。递推严格给
+\[
+b_g=\log_2(2^{b_h}+2^{b_j})\quad(+),\qquad
+b_g=b_h+b_j\quad(\times).
+\]
+输入常数处 $b_g=1+\log_2(1+|c|)$。不能从门数自动推出 $b_g=O(\log k\log L)$。
+具体地，固定门数的电路 $x\mapsto Cx\mapsto C^{-1}(Cx)=x$，$C>0$，上述递推给
+\[
+\epsilon_o=\frac{C}{8(C+1)^2}\longrightarrow0.
+\]
+同样可以给任何未知 $T$ 电路附加相消标量对而只增加常数个门。这只证明\emph{该门图正规化产生的参数}没有门数控制的下界，不否认同一输出可有更好的正规形。
+
+FSTTCS 2022 的 graph inner-product 下界 \cite{CGM22} 要求明确的 $\epsilon$ 阈值，不能用“存在某个 $\epsilon>0$”代入。即使形式上有 $L\ge\epsilon n^{c_2k}$，若只能保证 $\epsilon\ge L^{-c_1k}$，也只得
+\[
+L^{1+c_1k}\ge n^{c_2k},\qquad
+L\ge n^{c_2k/(1+c_1k)}=n^{\Omega(1)}.
+\]
+因此目标预算必须对任意小扰动统一，或使用对具体门图可验证且更强的资源约束。

@@ -1,0 +1,191 @@
+\section{一般混合切分也满足的四级同源理想与联合乘法不等式}
+\label{sec:ambient-four-degree-joint-test}
+
+本节在环境多项式环中直接工作，因此不要求原子簇光滑、不可约或 toric。
+证明受平方理想测试的启发，但以下推导自含。
+结论是一组所有真实低边界秩候选都必须满足的有限联合条件；
+目前尚未证明图目标违反它，也没有断言它在本题候选族中严格加强已有条件。
+
+设 $\mathcal H$ 为 $N$ 维复向量空间，
+$X\subseteq\mathbb P\mathcal H$ 为张成整个环境空间的射影代数集。
+允许多个平衡切分的 Segre 并满足这些要求。
+令
+\[
+S=\operatorname{Sym}(\mathcal H^*)=\bigoplus_{d\ge0}S_d,
+\qquad \dim S_d=\binom{N+d-1}{d},
+\qquad 1\le r\le N.
+\]
+记 $I(X)\subseteq S$ 为 $X$ 的齐次理想。
+
+\subsection{独立点理想的四次平方商维数}
+
+\begin{lemma}\label{lem:independent-points-square-degree-four}
+若 $Z\subseteq\mathbb P\mathcal H$ 由 $r$ 个线性独立点组成，
+其齐次理想为 $J=I(Z)$，则
+\[
+\dim(S/J)_d=r\quad(d\ge1),
+\qquad
+\boxed{\dim(S/J^2)_4=rN.}
+\]
+\end{lemma}
+\begin{proof}
+线性独立性给出线性插值形式 $\ell_i$，满足在所选点代表上
+$\ell_i(z_j)=\delta_{ij}$。
+各 $\ell_i^d$ 在全部正次数都给出 $r$ 个独立的取值向量，
+而点上的函数空间只有 $r$ 维，故第一式成立。
+
+为计算第二式，可仅在本次维数计算中施加环境可逆线性变换，
+把各点化成前 $r$ 个坐标点；不要求此变换保持 $X$。
+于是
+\[
+S=\mathbb C[x_1,\ldots,x_r,y_1,\ldots,y_{N-r}],
+\qquad
+J=(y_1,\ldots,y_{N-r},x_ix_j:1\le i<j\le r).
+\]
+在 $S/J^2$ 中，四次单项式恰好剩下
+\[
+x_i^4,\qquad x_i^3x_j\ (i\ne j),\qquad y_ax_i^3.
+\]
+包含至少两个 $y$ 的单项式被 $y_ay_b\in J^2$ 消去；
+含一个 $y$ 和至少两种 $x$ 的单项式被 $y_ax_ix_j\in J^2$ 消去；
+只含 $x$ 的其他四次单项式，均可被两个交叉乘积生成元的乘积整除。
+由于 $J^2$ 是单项式理想，剩余单项式构成一组基。
+因此
+\[
+\dim(S/J^2)_4=r+r(r-1)+(N-r)r=rN.
+\]
+\end{proof}
+
+\subsection{四个次数必须来自同一个点组极限}
+
+定义射影参数空间
+\[
+\mathcal P_r=
+\prod_{d=1}^4\operatorname{Gr}(\dim S_d-r,S_d).
+\]
+对 $X$ 内任意 $r$ 个线性独立点 $Z$，记
+\[
+\mathbf J(Z)=(I(Z)_1,I(Z)_2,I(Z)_3,I(Z)_4)\in\mathcal P_r.
+\]
+令
+\[
+\mathcal J_r^{[4]}(X)
+=\overline{\{\mathbf J(Z):Z\subseteq X,
+\ |Z|=r,\ \dim\langle Z\rangle=r-1\}}
+\subseteq\mathcal P_r.
+\]
+这是射影闭集。四个次数同时取极限；并非分别选择四个不相关的子空间。
+
+对 $\mathbf I=(I_1,I_2,I_3,I_4)\in\mathcal P_r$，定义共同乘法映射
+\[
+\mu_{\mathbf I}:
+(I_1\otimes I_3)\oplus\operatorname{Sym}^2(I_2)
+\longrightarrow S_4,
+\qquad (f\otimes g,q\odot q')\longmapsto fg+qq'.
+\]
+这里对一般元按线性延拓；其像为 $I_1I_3+I_2^2$。
+
+\begin{theorem}[四级同源联合必要条件]
+\label{thm:ambient-four-degree-joint-test}
+若非零 $F\in\mathcal H$ 满足 $\underline{\operatorname{rank}}_X(F)\le r$，
+则存在 $\mathbf I\in\mathcal J_r^{[4]}(X)$，满足
+\begin{align}
+&\operatorname{codim}_{S_d}I_d=r\qquad(d=1,2,3,4),\label{eq:ambient-joint-codim}\\
+&I_1\subseteq F^\perp,\label{eq:ambient-joint-annihilator}\\
+&I(X)_d\subseteq I_d\qquad(d=1,2,3,4),\label{eq:ambient-joint-base-variety}\\
+&S_1I_d\subseteq I_{d+1}\qquad(d=1,2,3),\label{eq:ambient-joint-ideal-compatibility}\\
+&\boxed{\operatorname{rank}\mu_{\mathbf I}
+\le\binom{N+3}{4}-rN.}\label{eq:ambient-joint-square-rank}
+\end{align}
+若代数环面 $K$ 保持 $X$ 和 $[F]$，则还可令全部四个 $I_d$ 同时为 $K$-稳定子空间。
+\end{theorem}
+
+\begin{proof}
+首先证明满足目标条件的纤维非空。
+取 $F_j\to F$，每个 $F_j$ 的 $X$-秩至多 $r$。
+将分解原子中的线性依赖删除，并因 $X$ 张成 $\mathcal H$ 而添加原子，
+把其 span 补足为 $r$ 个独立原子 $Z_j\subseteq X$ 的 span。
+新增原子的分解系数可以取零；因此仍有
+\[
+I(Z_j)_1\subseteq F_j^\perp.
+\]
+射影参数空间 $\mathcal P_r$ 紧，故取子列令
+$\mathbf J(Z_j)\to\mathbf I\in\mathcal J_r^{[4]}(X)$。
+线性消去条件在联合变量 $(I_1,F)$ 上闭，故 $I_1\subseteq F^\perp$。
+
+余维条件由 Grassmannian 的选择保证。
+点理想包含 $I(X)$，且满足乘法包含；这些都是相应 Grassmannian 子空间上的闭条件，
+所以式 \eqref{eq:ambient-joint-base-variety}--\eqref{eq:ambient-joint-ideal-compatibility} 均传给极限。
+
+对非退化点理想 $J=I(Z)$，有 $J_0=0$，所以
+\[
+(J^2)_4=J_1J_3+J_2^2=\operatorname{im}\mu_{\mathbf J(Z)}.
+\]
+前一引理给出其秩恰为 $\dim S_4-rN$。
+在 $\mathcal P_r$ 上，$I_d$ 为定秩 tautological 子空间束，
+$\mu$ 是这些向量束之间的代数态射。
+在任意局部平凡化中，条件
+$\operatorname{rank}\mu\le\dim S_4-rN$
+由指定阶数的 minors 同时为零定义，故是闭条件。
+因此该不等式对全部 $\mathcal J_r^{[4]}(X)$ 成立。
+
+最后考虑目标纤维
+\[
+\mathcal F_{F,r}^{[4]}
+=\{\mathbf I\in\mathcal J_r^{[4]}(X):I_1\subseteq F^\perp\}.
+\]
+它非空、闭且射影。$K$ 保持 $X$ 和 $[F]$，所以该纤维为 $K$-稳定。
+对四个 Grassmannian 作 Pl\"ucker 嵌入，再作乘积的 Segre 嵌入。
+任取纤维中的点，把其嵌入坐标分解成有限个权分量；
+选择一个一参数子群，使不同出现的权有不同整数权值。
+取参数趋于零的最低权极限，得到一个被全部 $K$ 固定的射影点。
+极限仍属于上述闭纤维，故四个 $I_d$ 同时稳定，
+并继续满足全部共同乘法条件与秩不等式。
+\end{proof}
+
+\paragraph{数学内容与使用范围。}
+对实际的无限分次极限理想 $I$，式 \eqref{eq:ambient-joint-square-rank}
+等价于 $\dim(S/I^2)_4\ge rN$。
+在四级参数空间中，它可以直接由共同乘法矩阵定义，无需先构造完整理想，
+也无需把极限理想饱和。
+整个结论适用于有限个原始平衡 Segre 分量的并。
+它不是四个任意权重空间的条件：它们必须同源，满足包含、乘法以及平方秩约束。
+但是显示的有限条件仅为必要条件；本文没有证明它们刻画
+$\mathcal J_r^{[4]}(X)$，也没有证明图目标下的全部候选被这些条件排除。
+
+这里的 ``四次'' 是环境张量坐标环 $S$ 中的次数，不是原始图多项式的输入次数，
+也不意味着测试具有常数规模。
+其目标空间维数为 $\binom{N+3}{4}$，乘法映射定义域维数为
+\[
+(N-r)\left(\binom{N+2}{3}-r\right)
++\binom{\binom{N+1}{2}-r+1}{2}.
+\]
+对 $k$ 个 $n^2$ 维原始边 parties，有 $N=n^{2k}$。
+因此未作进一步结构压缩的表示规模是 $n^{O(k)}$；
+本文没有将这一必要条件转化为能独立计算并随真实分解预算增长的下界机制。
+
+\begin{proposition}[共同低次方程消失时的假阳性]
+\label{prop:ambient-four-degree-false-positive}
+若 $I(X)_d=0$ 对 $1\le d\le4$ 成立，
+取任意 $[F]\notin X$，并令 $I=I(\{[F]\})$ 为该环境点的理想。
+则其前四级片段在 $r=1$ 时满足
+式 \eqref{eq:ambient-joint-codim}--\eqref{eq:ambient-joint-square-rank} 的全部显式条件。
+若 $K$ 保持 $[F]$，这些片段还同时 $K$-稳定。
+但该四元组不属于真正的 $\mathcal J_1^{[4]}(X)$。
+\end{proposition}
+\begin{proof}
+点理想在全部正次数的余维为 $1$，其一次部分为 $F^\perp$；
+它满足理想乘法兼容性，且包含零空间 $I(X)_d$。
+由引理 \ref{lem:independent-points-square-degree-four} 的 $r=1$ 情形，
+$\operatorname{rank}\mu=\binom{N+3}{4}-N$，平方秩测试甚至达到等号。
+目标点被 $K$ 保持时，其整个齐次理想均稳定。
+另一方面，$r=1$ 的真实点参数空间就是闭射影集 $X$；
+一次片段 $I_1$ 已唯一确定原点，故目标点不在 $X$ 时，
+其四级片段不可能位于 $\mathcal J_1^{[4]}(X)$。
+\end{proof}
+
+对全部平衡切分的 Segre 并，有限群不变量的 Noether 生成次数界
+可证明 $k\ge3q!$ 时 $I(X)_q=0$。
+因此 $k\ge72$ 时，上述 $r=1$ 假阳性适用于全部四级显式条件。
+这进一步明确了所缺的信息：必须利用真实共同退化闭包中
+尚未被这些低次显式条件记录的结构，而不能把四次测试本身当成完整刻画。

@@ -1,0 +1,62 @@
+\section{完整记录多路核的正系数来源行列式}
+AA 的行列式自身可以有负系数。若希望获得一个保留所有多路线性关系的正系数对象，可使用经典的 Cauchy--Binet 与代表性多态形结构 \cite{Lyons,Branden}。这一节将它严格放回 $\mu_T$，不将它称为新的下界机制。
+
+固定 $T$，省略 $T$ 下标。令 $P_e$ 是来源 $\mathcal R_e$ 的正交投影，在 $\ZZ=\sum_e\mathcal R_e$ 上定义
+\begin{equation}
+Z_\mu(y)=\det_\ZZ\left(I+\sum_e y_eP_e\right).\label{eq:source-poly}
+\end{equation}
+每个来源取一个正交基矩阵 $B_e$，将所有基列并成矩阵 $B$。列 $c$ 的来源记为 $e(c)$。
+
+\begin{proposition}[精确支集与核维数]\label{prop:psd}
+有
+\begin{equation}
+Z_\mu(y)=\sum_{J\subseteq\mathrm{cols}(B)}
+\det(B_J^*B_J)\prod_{c\in J}y_{e(c)}.\label{eq:cb-source}
+\end{equation}
+大于 $\dim\ZZ$ 阶的 Gram 行列式为零，空集项为 1。特别地，所有系数非负。对任意来源子集 $A$，记 $r(A)=\dim\sum_{e\in A}\mathcal R_e$，则
+\begin{align}
+\deg_t Z_\mu(t\mathbf1_A)&=r(A),\label{eq:rankdegree}\\
+\dim\ker\mu_A&=\sum_{e\in A}\dim\mathcal R_e-r(A),\\
+[y^\alpha]Z_\mu>0
+&\iff \sum_{e\in A}\alpha_e\le r(A)\quad\text{对全部 }A.\label{eq:poly-support}
+\end{align}
+\end{proposition}
+\begin{proof}
+在 $\ZZ$ 的正交坐标中，$\sum_e y_eP_e=B\operatorname{diag}(y_{e(c)})B^*$。对 $\det(I+BB^*)$ 的各阶主子式应用 Cauchy--Binet，得到 \eqref{eq:cb-source}。其每个系数是一些外积范数平方之和，所以不会因复相位相消。
+
+对 $y=t\mathbf1_A$，半正定矩阵 $\sum_{e\in A}P_e$ 的像空间是 $\sum_{e\in A}\mathcal R_e$：其核等于所有 $\ker P_e$ 的交。因此其非零特征值数为 $r(A)$，$\det(I+t\sum P_e)$ 的次数恰为 $r(A)$。核维数式随即由秩零化度定理得到。
+
+若 $y^\alpha$ 出现，则有独立列集合 $J$ 从每个来源 $e$ 取了 $\alpha_e$ 列。任何 $A$ 中这些独立列数不超过 $r(A)$，故必要性成立。
+
+充分性使用线性独立代表定理，以下给出短证。若子空间 $L_1,\ldots,L_q$ 满足 $\dim\sum_{i\in A}L_i\ge|A|$ 对所有 $A$ 成立，则能取独立向量 $v_i\in L_i$。按 $q$ 归纳：若某个非空真子集 $A$ 取等号，先在 $L_A=\sum_{i\in A}L_i$ 中选独立代表，再在商空间中对其余指标归纳；对任意剩余 $B$，商中维数至少 $|A\cup B|-|A|=|B|$。若所有非空真子集的维数都严格大于其大小，任选 $0\ne v_q\in L_q$，商掉 $\C v_q$ 后，前 $q-1$ 个空间仍满足条件，再归纳即可。
+
+把每个来源 $\mathcal R_e$ 复制 $\alpha_e$ 次。式 \eqref{eq:poly-support} 右侧保证这些副本满足上述维数条件。得到的独立代表在固定来源基中展开，其非零外积至少有一个非零基列外积贡献。所以 \eqref{eq:cb-source} 中确有对应的正系数项。
+\end{proof}
+
+\subsection{旧三路关系在这个对象中如何出现}
+沿用三个二变量组 $x,y,z$，取
+\begin{align*}
+\mathcal R_x&=\HH_x\otimes\Span\{y_0z_1-y_1z_0\},\\
+\mathcal R_y&=\HH_y\otimes\Span\{z_0x_1-z_1x_0\},\\
+\mathcal R_z&=\HH_z\otimes\Span\{x_0y_1-x_1y_0\}.
+\end{align*}
+每个来源维数为 2，两两交均为零，但存在
+\[
+x_i(y_0z_1-y_1z_0)+y_i(z_0x_1-z_1x_0)+z_i(x_0y_1-x_1y_0)=0,
+\quad i=0,1.
+\]
+比较八个系数可见核恰为这两个关系张成，因此总和维数为 4。前轮已经把这组空间放入一个真正的非零、双向压缩后的 ABP 中，故不能把它当作不可能出现的抽象退化。
+
+对这些来源的正交投影，可精确算得
+\begin{equation}
+\boxed{Z_\mu(a,b,c)=
+\left(1+a+b+c+\frac34(ab+ac+bc)\right)^2.}\label{eq:three-source-polynomial}
+\end{equation}
+证明如下：按照三比特汉明重量 1 和 2 分成两个正交平面。在每个平面中，三个来源各给一条线，归一化后的两两内积绝对值均为 $1/2$。故每对方向的二阶 Gram 行列式为 $1-1/4=3/4$，三方向外积为零。两平面的行列式相乘得到 \eqref{eq:three-source-polynomial}。
+
+总次数 4 正确计下 $6-4=2$ 维共同核；只把两两交为零相加会给出错误的 6。有限精确复算同时验证了这个公式。
+
+\subsection{它保留和遗漏的信息}
+式 \eqref{eq:source-poly} 的正性来自对实际来源子空间作 Gram 运算，绝不意味着原电路已被转化为单调电路。实际 $G_{S,e}$、$F_S$ 的复数系数仍可相消。
+
+更关键的是，每一组任意子空间都有命题 \ref{prop:psd}。这个对象完整记录局部来源的维数与交叠，却没有自动记录哪个实际节点 $\UU_T\subseteq\ZZ_T$ 被选中、它怎样与后向支持配对、以及各层的实际流系数怎样满足 \eqref{eq:endpoints}--\eqref{eq:support}。因此这里只得到了可核算的局部工具，没有得到 \eqref{eq:matrix-budget} 的反向超多项式估计。

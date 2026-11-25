@@ -1,0 +1,88 @@
+\section{对象、量词与实际成本}
+
+本报告始终在 $\C$ 上工作，允许任意复常数、精确抵消和门复用。普通算术电路是无除法、二输入的加乘电路，规模包括输入、常数及运算门。为表示论计算，后文会专门选择三正则二分扩张图；不需要三价条件的结论会单独说明。
+
+设 $H=(V,E)$ 无孤立点、无自环，$k=|E|$，每条边固定方向 $e=uv$，有变量组 $X^{(e)}=(X^{(e)}_{a,b})_{a,b\in[n]}$。定义
+\begin{equation}\label{eq:target}
+T_{H,n}(X)=\sum_{\phi:V\to[n]}\prod_{e=uv\in E}X^{(e)}_{\phi(u),\phi(v)}.
+\end{equation}
+完整半边标签 $\lambda$ 给每个关联对 $(u,e)$ 一个标签。记
+\[
+\delta_H(\lambda)=\prod_{u\in V}\mathbf1\{\lambda_{u,e}\text{ 对所有 }e\ni u\text{ 相同}\}.
+\]
+式 \eqref{eq:target} 的系数正是 $\delta_H$。目标参数为 $k=\Theta(\log n)$，最大度为常数。$|V|=O(k)$；由顶点标签的二进制编码直接得到 VNP 求和表示，见第 \ref{sec:parameters} 节。
+
+\subsection{每组恰用一次的有序提升}
+
+给每个完整标签 $\lambda$ 和边顺序 $\pi\in\Sym(E)$ 记一个非交换词
+\[
+W_{\lambda,\pi}=X^{(\pi_1)}_{\lambda_{\pi_1}}\cdots X^{(\pi_k)}_{\lambda_{\pi_k}}.
+\]
+提升 $q=\sum_{\lambda,\pi}a_\pi(\lambda)W_{\lambda,\pi}$ 满足
+\begin{equation}\label{eq:allcoeff}
+\comm(q)=T_{H,n}\quad\Longleftrightarrow\quad
+\sum_\pi a_\pi(\lambda)=\delta_H(\lambda)\quad(\text{每个 }\lambda).
+\end{equation}
+这里 $\comm$ 只是将字母改作交换相乘。非法词允许有非零系数，只要求它们在所有顺序之和中抵消。
+
+对 $j=0,\ldots,k$ 定义 Hankel 矩阵
+\[
+M_j(q)_{u,v}=[uv]q,\qquad |u|=j,\quad |v|=k-j.
+\]
+若前缀所用组为 $S$，非零后缀只能用 $E\setminus S$。因此不同 $S$ 构成互不相交的矩阵块，记为 $M_S(q)$，并置
+\begin{equation}\label{eq:ranks}
+\rho_S(q)=\rank M_S(q),\qquad
+\rR(q)=\sum_{j=0}^k\rank M_j(q)=\sum_{S\subseteq E}\rho_S(q).
+\end{equation}
+对前缀词 $u$ 定义后续响应 $r_u(v)=[uv]q$，及
+\[
+\RR_S=\Span\{r_u:\operatorname{scope}(u)=S\}.
+\]
+这给出 $\dim\RR_S=\rho_S$。若 $x=X^{(e)}_{a,b}$、$e\notin S$，下一字母映射
+\begin{equation}\label{eq:next}
+A_{S,e}(a,b):\RR_S\to\RR_{S\cup\{e\}},\qquad r_u\mapsto r_{ux}
+\end{equation}
+良定：将 $\sum_i c_i r_{u_i}=0$ 作用于每个后缀 $xv$，即可得到 $\sum_i c_i r_{u_ix}=0$。因此这确实是一套共同转移，不是分别为各切分指定任意因子。
+
+选基后令源向量为 $\xi$、终点行向量为 $\ell$。任一词的系数为
+\begin{equation}\label{eq:transfer}
+a_\pi(\lambda)=
+\ell A_{S_{k-1}(\pi),\pi_k}(\lambda_{\pi_k})\cdots
+A_{\varnothing,\pi_1}(\lambda_{\pi_1})\xi,
+\end{equation}
+其中 $S_j(\pi)=\{\pi_1,\ldots,\pi_j\}$。非零提升可取两端维数为 $1$。
+
+\begin{proposition}[状态复杂性的准确含义]\label{prop:abp}
+令
+\[
+\beta_H(n)=\min_{\comm q=T_{H,n}}\rR(q),
+\]
+最小值限定在每组恰用一次的提升中。它等于计算 $T_{H,n}$ 的有类型 ABP 的最小总状态数。类型为已读组集合 $S$，边只能从 $S$ 到 $S\cup\{e\}$，并标记 $X^{(e)}$ 的线性形式；不同路径允许不同顺序。
+\end{proposition}
+\begin{proof}
+从 ABP 出发，按路径顺序解释其字母，得到提升 $q$。每个 $M_S(q)$ 通过类型 $S$ 的状态空间分解，故秩不超过该类型状态数。反方向，式 \eqref{eq:next} 的响应空间和转移精确实现 $q$，总维数就是式 \eqref{eq:ranks}。交换化后计算原目标。
+\end{proof}
+
+\paragraph{状态不等于普通门。}
+若总状态为 $R$，令 $N=n^2$，所有转移共有至多
+\[
+P=\sum_{S,e\notin S}\rho_S\rho_{S\cup\{e\}}\le R^2
+\]
+个标量矩阵位置。每个位置是 $N$ 项线性形式，构造全部转移及全部状态值只需 $O(NR^2)$ 个二输入门。此处常数也计费。反方向的小电路到小状态提升需支付第 \ref{sec:history} 节的准多项式损失。
+
+\paragraph{主要符号。}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+符号 & 含义\\\midrule
+$b(S)=|\partial_HS|$ & 同时接触 $S$ 与 $E\setminus S$ 的顶点数\\
+$\rho_S,\ R=\sum_S\rho_S$ & 类型状态维数与总状态数\\
+$\Path_H(x)$ & 最佳单一边顺序的加权边界成本，见 \eqref{eq:pathcost}\\
+$Q_n,\ U_n$ & 去常数模投影及其像 $\one^\perp$\\
+$T^\circ,\ D_{d,n}$ & 中心化图多项式及局部中心化复制张量\\
+$G=(S_n)^V$ & 各顶点独立的标签置换群\\
+$B_{S,e}(X)$ & 数值转移 $A_{S,e}(a,b)$ 对变量的线性组合\\
+$D_{S,e},K_{S;e,f}$ & 共同状态图上的顺序差异与相邻交换差异\\\bottomrule
+\end{tabular}
+\end{center}
+

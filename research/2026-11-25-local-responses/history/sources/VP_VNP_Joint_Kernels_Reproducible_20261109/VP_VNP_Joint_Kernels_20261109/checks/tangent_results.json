@@ -1,0 +1,42 @@
+{
+  "tangent_cases": [
+    {
+      "N": 2,
+      "r": 1,
+      "parameter_count": 8,
+      "gauge_dimension": 2,
+      "noncommutative_jacobian_rank": 6,
+      "commutative_jacobian_rank": 4,
+      "nongauge_invisible": 2
+    },
+    {
+      "N": 3,
+      "r": 1,
+      "parameter_count": 18,
+      "gauge_dimension": 5,
+      "noncommutative_jacobian_rank": 13,
+      "commutative_jacobian_rank": 9,
+      "nongauge_invisible": 4
+    },
+    {
+      "N": 4,
+      "r": 2,
+      "parameter_count": 32,
+      "gauge_dimension": 8,
+      "noncommutative_jacobian_rank": 24,
+      "commutative_jacobian_rank": 16,
+      "nongauge_invisible": 8
+    }
+  ],
+  "optimal_ward_counterexample": {
+    "idempotent": true,
+    "commutative_charge_zero": true,
+    "ordered_charge_nonzero_for_t_nonzero": true
+  },
+  "reduced_common_system": {
+    "forward_kernel_dimension": 1,
+    "remaining_parameter_count": 1,
+    "backward_system_unique_solution": "z=t"
+  },
+  "status": "all checks passed"
+}

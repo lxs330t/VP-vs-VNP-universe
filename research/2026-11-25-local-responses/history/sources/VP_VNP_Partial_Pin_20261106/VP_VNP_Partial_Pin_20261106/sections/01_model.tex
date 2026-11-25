@@ -1,0 +1,101 @@
+\section{对象、量词与本轮命题}
+
+\subsection{完整边变量与精确系数}
+设 $H=(U\sqcup W,E)$ 为无孤立点的二分图，$k=|E|$、$v=|V(H)|$。
+需要扩张时，固定一个显式、简单、有界度图族；可取三正则二分扩张族。
+每条边 $e=uw$ 对应完整变量组 $X^{(e)}=(X^{(e)}_{ab})_{a,b\in[n]}$，始终把完整边视为一个 party。
+定义
+\[
+T_{H,n}=\sum_{\phi:V\to[n]}M_\phi,\qquad
+M_\phi=\prod_{e=uw}X^{(e)}_{\phi(u),\phi(w)}.
+\]
+完整 incidence 标签 $\lambda(u,e)$ 独立选择时，写 $M_\lambda$。
+若同一顶点所有 incidence 标签相同，称 $M_\lambda$ 合法；否则称非法。
+目标含恰 $n^v$ 个合法单项式，系数均为 $1$，其他系数均为 $0$。
+
+记 $\HH_S$ 为在每个 $e\in S$ 恰取一次、其余组取零次的空间。
+令
+\[
+\mathcal B=\{S\subseteq E:k/3\le |S|\le2k/3\},\quad
+\partial S=\{w:w\text{ 同时关联 }S\text{ 与 }E\setminus S\},\quad
+b_H=\min_{S\in\mathcal B}|\partial S|.
+\]
+若最大度为 $\Delta$、外顶点扩张率为 $\rho>0$，则
+\begin{equation}
+b_H\ge\beta k,\qquad \beta=\frac{2\rho}{3\Delta(1+\rho)}.
+\label{eq:expansion}
+\end{equation}
+证明：对平衡 $S$，令 $B=\partial S$，$I_S,I_{S^c}$ 为只关联各自一侧的顶点。
+有 $|I_S|,|I_{S^c}|\ge2k/(3\Delta)-|B|$。
+若右边正，取较小的内部集合 $A$；它大小不超过 $v/2$，外邻居全部在 $B$，故
+$|B|\ge\rho(2k/(3\Delta)-|B|)$。右边不正时结论也直接成立。
+
+电路为 $\C$ 上非一致、二输入、无除法加乘 DAG，允许任意复常数与复用。
+$L$ 计语法组多线性电路的加乘门，$s$ 计一般电路。
+减法用乘 $-1$ 再加法；连线和输入不计。门有声明支持 $S_g$；零门可以保留此类型。
+
+\subsection{强固定与较弱固定}
+\begin{definition}[强双侧标签固定]
+非零平衡乘积 $A(X^S)B(X^{S^c})$，其中 $A\in\HH_S,B\in\HH_{S^c}$，
+在 $Q\subseteq\partial S$ 上强固定 $\alpha\in[n]^Q$，是指整项的每个非零单项式
+在每个 $w\in Q$ 的全部 incidence 上都使用 $\alpha(w)$。
+两侧因子分别满足该限制；$Q,\alpha,S$ 可以随整项变化。
+\end{definition}
+其他顶点可以非法，各项间可以任意复抵消。
+记 $\Ppin_t(T)$ 为每项强固定至少 $t$ 个边界标签的精确平衡分解最小项数。
+
+\begin{lemma}[乘积上的一致性强制固定值]
+对非零不交组乘积 $AB$ 和 $w\in\partial S$，若整项在 $w$ 上标签一致，
+则两侧全部单项式均在 $w$ 上固定同一个标签。
+\end{lemma}
+\begin{proof}
+乘积基单项式的两侧因子分解唯一，非零系数的乘积不能在这一乘法内部抵消。
+固定一侧任一单项式，再遍历另一侧单项式：所有 $w$-incidence 必须等于前者的标签。
+交换两侧即知标签统一固定。反向显然。
+\end{proof}
+
+更弱而仍有内容的条件是：\emph{仅整项的合法支持}在 $Q$ 上固定具体 $\alpha$。
+例如只一侧固定这些标签已经足够；另一侧可产生被后续消去的非法项。
+这与“合法部分满足一致性”不同，后者按定义自动成立。
+后文所有零 pin 反例均注明它针对哪一种语义。
+
+\subsection{待证的统一量词}
+取固定 $0<c_1\le c_2$，$c_1\log n\le k(n)\le c_2\log n$。
+用户命题的强版本为：存在与 $n,k,L$ 无关的常数 $A,B,\gamma>0$，使任意大小 $L$、
+精确计算 $T_{H,n}$ 的组多线性电路均有上述分解，满足
+\begin{equation}
+r\le F(k)L^{B\log k},\qquad
+F(k)\le e^{Ak\log k},\qquad
+t=\lceil\gamma k\rceil.
+\label{eq:main-conjecture}
+\end{equation}
+可以固定 $\gamma<\beta$，从而充分大 $k$ 时所有平衡切分都容许这么多边界顶点。
+本报告未证明或证伪式 \eqref{eq:main-conjecture}。
+
+\subsection{与原 VP/VNP 目标的接口}
+项目既有前沿归约 \cite{Previous} 给
+\[
+T=\sum_{g\in\mathcal F}f_gh_g,\qquad
+f_g\in\HH_{S_g},\ h_g\in\HH_{S_g^c},\ S_g\in\mathcal B,\quad
+|\mathcal F|\le L.
+\]
+全部上下文由同一 DAG 反向累积；包括原门值与全部反向乘数在内，联合门数至多 $2L$，
+其中反向部分新增至多 $L$ 门。这是指定重子前沿的预算，不是一般所有偏导数的统一常数。
+一般电路先按组编译：
+\[
+[pq]_S=\sum_{A\sqcup B=S}[p]_A[q]_B,\qquad
+L\le2^kA_0+(2\cdot3^k-2^k)M_0\le2\cdot3^ks.
+\]
+乘法的计数为 $\sum_S(2^{|S|+1}-1)=2\cdot3^k-2^k$。
+故对数窗口只损失多项式。VNP 见证是 $\phi$ 的 $O(k\log n)$ 位编码；
+图族显式时，选取各组变量并相乘有多项式验证电路。
+
+原 Eta/Rook 接口也继续有效。若 $R_{N,h}=\sum_{|I|=|J|=h}\per(X_{I,J})$，
+$Q_m=R_{m,\lceil\log_2m\rceil}$，$m=\max(kn,2^k,2)$，则既有审计给
+\[
+\nu(T_{H,n})\le B_H(k+1)\nu(Q_m)
+\le B_H(k+1)(\lceil\log_2m\rceil+1)\eta(m,\lceil\log_2m\rceil),
+\]
+$B_H=2^{k-1}\prod_wd_w=2^{O(k)}$。
+方向是图张量下界传回匹配与完成成本。比较 $\nu$ 与电路时须保留外部变量数；
+本轮没有重新使用不带外部维数的错误比较，也不将任意参数函数 $f(k)$ 当作单指数。

@@ -1,0 +1,144 @@
+\section{问题、符号与本轮结论的边界}
+
+本轮研究的对象仍是如下任意切分、任意复系数的分解：
+\begin{equation}\label{eq:main-target}
+T_{H_k,n}=\sum_{j=1}^r A_j(X^{S_j})B_j(X^{S_j^c}),
+\qquad \frac{k}{3}\le |S_j|\le\frac{2k}{3},\qquad k=\Theta(\log n).
+\end{equation}
+这里的两侧函数在其所含的每个变量组中齐次次数均为一。这不损失一般性：对原分解取每个变量组次数一的多齐次分量，每项分别变为两个对应分量的乘积，项数不会增加。我们要证明的是最少项数 $r=n^{\omega(1)}$。以下所有 Hilbert 空间均为有限维复空间，所有范数若未标注均为欧氏/Frobenius 范数。正半定算子的 $\supp$ 表示其支撑上的正交投影。任意非零标量和相位都可吸收到因子中；不假设系数非负、大小有界、代数次数有界或存在谱隙。
+
+\begin{center}\small
+\begin{tabular}{p{0.26\textwidth}p{0.62\textwidth}}
+\toprule
+对象 & 本报告中的含义\\\midrule
+$k,n$ & 边变量组数量与顶点赋值字母表大小\\
+$H=(V_L\sqcup V_R,E)$ & 固定有界度二分图，$|E|=k$，无孤立点\\
+$b(S)$ & 同时邻接 $S$ 与 $E\setminus S$ 中边的顶点数\\
+$\BB$ & 允许的平衡边切分，补集视为同一切分\\
+$\Psi$ & 归一化图系数张量 $T_{H,n}/n^{|V|/2}$\\
+$\gamma_{\BB}$ & 允许任意数量平衡乘积原子的原子范数\\
+$F=\sum_iF_i$ & 将同一切分的项先合并后的张量分解\\
+$p_i,r_i,r$ & $F_i$ 的实际切分秩、秩上界，以及 $r=\sum_i r_i$\\
+$\mathsf S,Q$ & 支撑投影之和，以及这些支撑张成空间的正交投影\\
+$U,\rho_{\bar U},d_U$ & 任意边块、目标在其补块的约化态及其支撑维数\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+本轮确立了四类结果。第一类是对任意数量切分均成立的共同支撑与谱缺陷约束。第二类是四个固定大块上的三个配对切分，已得到维数无关的完整正规化。第三类是严格反例：最少项分解仍可有无界原始重叠预算；两两近依赖的一次处理不控制共同张成空间；跨原切分的低秩投影不保证原子范数稳定。第四类是有界块因子化终点：在该附加条件下，允许任意数量切分及复系数仍可证明 $n^{\Omega(\log\log n)}$ 项数下界。把一般分解以足够小的代价送到这个终点尚未完成。
+
+\subsection{图张量与平坦的所有切分谱}
+
+对每条 $e=uv$、$u\in V_L,v\in V_R$，引入独立变量组 $X^{(e)}=(X^{(e)}_{ab})_{a,b\in[n]}$，定义
+\begin{equation}\label{eq:graph-poly}
+T_{H,n}(X)=\sum_{\phi:V\to[n]}\prod_{e=uv\in E}X^{(e)}_{\phi(u),\phi(v)}.
+\end{equation}
+把该多项式等同于其系数张量，则第 $e$ 个空间为 $\HH_e=\C^n\otimes\C^n$。将每条边的两个端点坐标重新排序后，
+\begin{equation}\label{eq:star-factor}
+\Psi=\bigotimes_{v\in V}\left(\frac1{\sqrt n}\sum_{a=1}^n\bigotimes_{e\ni v}\ket a_{v,e}\right).
+\end{equation}
+这个重排只用于描述张量；原来的一个 party 始终是一整条边的两个端点坐标。
+
+\begin{lemma}[目标的约化态]\label{lem:flat}
+对任意 $S\subseteq E$，$\Psi$ 在 $S\mid S^c$ 的非零 Schmidt 系数均为 $n^{-b(S)/2}$，数量为 $n^{b(S)}$。因此
+\begin{equation}\label{eq:flat-rho}
+\rho_S=\frac{R_S}{n^{b(S)}},\qquad R_S^2=R_S=R_S^*,\qquad \rank R_S=n^{b(S)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+式 \eqref{eq:star-factor} 中，不接触两侧的顶点因子完全留在一侧，只贡献一个纯态因子。每个跨越两侧的顶点因子恰有 $n$ 个正交 Schmidt 项，系数均为 $n^{-1/2}$。不同顶点的坐标不相交，故 Schmidt 分解作张量积：项数相乘，系数相乘，得到结论。约化态即这些 Schmidt 系数的平方。
+\end{proof}
+
+我们固定全尺度边界扩张假设
+\begin{equation}\label{eq:expansion}
+b(S)\ge h\min\{|S|,k-|S|\}\quad(\varnothing\ne S\ne E),\qquad h>0,
+\end{equation}
+其中 $h$ 与 $n,k$ 无关。常数度显式扩张图提供所需图族，扩张图构造可参见 \cite{rvw}；本报告的新引理仅使用 \eqref{eq:expansion}，不依赖其具体构造。设
+\begin{equation}\label{eq:bdef}
+b=\min_{S\in\BB}b(S),\qquad B=n^b.
+\end{equation}
+于是平衡切分给出 $b\ge hk/3$。对于任意 $S$，还总有 $b(S)\le2|S|$，因为每个边界顶点至少接触一条 $S$ 中的边。
+
+这里可直接核验通常顶点扩张到 \eqref{eq:expansion} 的转换。设图为 $d$-正则，并对 $|A|\le|V|/2$ 满足外邻域扩张 $|N(A)\setminus A|\ge c|A|$。对 $|S|\le k/2$，令 $A$ 为所有关联边均在 $S$ 中的顶点，$C=\partial_HS$。由 $d|A|\le2|S|\le k=d|V|/2$，可应用顶点扩张；又 $N(A)\setminus A\subseteq C$，所以 $|C|\ge c|A|$。所有 $S$ 中边的端点都属于 $A\cup C$，故
+\[
+2|S|\le d(|A|+|C|)\le d(1+c^{-1})|C|.
+\]
+因此 $b(S)=|C|\ge[2c/(d(1+c))]|S|$。对大 $S$ 用补集即可。
+
+\subsection{原子范数与项数之间尚缺的桥梁}
+
+\begin{definition}
+令 $\mathcal A_{\BB}$ 为所有在某个允许切分下因子化、且范数为一的张量。定义
+\begin{equation}\label{eq:atomic}
+\gamma_{\BB}(F)=\inf\left\{\sum_{j=1}^{R}|c_j|:
+F=\sum_{j=1}^{R}c_j a_j,\ a_j\in\mathcal A_{\BB},\ R<\infty\right\}.
+\end{equation}
+这里的 $R$ 可大于原来分解的最少项数。普通 partition rank 允许任意非平凡切分；$\bpr_{\BB}$ 只允许 $\BB$。
+\end{definition}
+
+原子集合紧、关于相位平衡并张成全空间，因此其绝对凸包的 Minkowski 泛函是范数，且在有限维中最优值可取到。对于任意允许切分 $S$，Schmidt 分解和 Cauchy--Schwarz 给出
+\begin{equation}\label{eq:nucbound}
+\gamma_{\BB}(F)\le\norm F_{*,S}
+\le\sqrt{\rank_S F}\,\norm F.
+\end{equation}
+其对偶范数是所有允许切分下最大 Schmidt 系数的最大值。一般原子/核范数的背景可参见 \cite{friedland}；下一个目标公式可直接计算。
+
+\begin{proposition}[目标范数的精确值]\label{prop:targetnorm}
+\begin{equation}\label{eq:exact-gamma}
+\gamma_{\BB}(\Psi)=n^{b/2}=\sqrt B.
+\end{equation}
+若 $\norm{F-\Psi}\le\varepsilon$，则
+\begin{equation}\label{eq:approx-gamma}
+\gamma_{\BB}(F)\ge(1-\varepsilon)_+\sqrt B.
+\end{equation}
+\end{proposition}
+\begin{proof}
+由引理 \ref{lem:flat}，任意单位允许原子 $a$ 均满足 $|\ip\Psi a|\le n^{-b/2}$。所以任意原子分解都有
+$1=|\ip\Psi\Psi|\le n^{-b/2}\sum_j|c_j|$，给出下界。在达到最小边界 $b$ 的切分上，平坦 Schmidt 分解恰有 $B$ 项、各系数 $B^{-1/2}$，给出相同上界。近似情形用 $|\ip\Psi F|\ge1-\varepsilon$ 即可。
+\end{proof}
+
+式 \eqref{eq:exact-gamma} 已经很大，但它是对最优系数总量的结论，不是对项数的结论。所需桥梁之一是
+\begin{equation}\label{eq:desired-regularization}
+\gamma_{\BB}(F)\le C(k)(\bpr_{\BB}(F)+1)^{a(k)}\norm F,
+\qquad a(k)=o(k),
+\end{equation}
+并且在 $k=\Theta(\log n)$ 时 $\log C(k)=o(k\log n)$。例如 $C(k)=\exp(O(k\log k))$、$a(k)=O(\log k)$ 已经足够。这是未证明的充分目标，本文不将它当作事实。
+
+\subsection{供后文使用的两切分正规化：完整证明}
+
+这里重述上一轮的引理并给出证明，使本文件无需依赖旧对话。两个任意切分的共同细分至多有四块。空块用一维空间处理，可将两切分写作 $12\mid34$ 与 $13\mid24$。
+
+\begin{lemma}[两切分]\label{lem:two-cuts}
+若 $F=U+V$，$\rank_{12|34}U\le p$、$\rank_{13|24}V\le s$，$p,s\ge1$，则
+\begin{align}\label{eq:two-cut-sharp}
+\gamma_{\{12|34,13|24\}}(F)
+&\le\left[2ps+4\sqrt p+(4+\sqrt2)\sqrt s\right]\norm F\\
+&\le4(p+s)^2\norm F.\nonumber
+\end{align}
+\end{lemma}
+\begin{proof}
+先处理第一块。在 $\HH_{234}$ 上令 $P=I_2\otimes P_{34}$、$Q=I_3\otimes Q_{24}$，其中 $P_{34}$ 和 $Q_{24}$ 分别是 $U,V$ 在相应侧的 Schmidt 支撑投影，秩至多 $p,s$。则 $P$ 固定 $U$，$Q$ 固定 $V$（都隐含 $I_1$）。令 $K=PQP$。部分迹计算给出
+\begin{equation}\label{eq:two-trace}
+0\le K\le I,\qquad
+\tr K=\tr_4\big[(\tr_3P_{34})(\tr_2Q_{24})\big]\le ps.
+\end{equation}
+最后一步使用正半定算子 $A,B$ 的 $\tr(AB)\le\tr A\tr B$。又因为 $QV=V$，
+\begin{equation}
+\ip U{(I-K)U}=\norm{(I-Q)U}^2=\norm{(I-Q)F}^2\le\norm F^2.
+\end{equation}
+取 $K$ 中特征值至少 $1/2$ 的谱空间 $E$，则 $\dim E\le2ps$，且 $U$ 到 $\HH_1\otimes E$ 的距离至多 $\sqrt2\norm F$。Schmidt 截断的最优性因而给出第一块上的投影 $\Pi_1$，秩至多 $2ps$，满足 $\norm{(I-\Pi_1)U}\le\sqrt2\norm F$。
+
+其他三块使用相应的补侧支撑对：第 2 块使用 $P_{34},Q_{13}$；第 3 块使用 $P_{12},Q_{24}$；第 4 块使用 $P_{12},Q_{13}$。得到秩同样至多 $2ps$ 的 $\Pi_2,\Pi_3,\Pi_4$。各局部投影对易，故 $\Pi=\Pi_1\otimes\Pi_2\otimes\Pi_3\otimes\Pi_4$ 满足
+\[
+\norm{U-\Pi U}\le2\sqrt2\norm F.
+\]
+分解
+\[
+F=(U-\Pi U)+(V-\Pi V)+\Pi F.
+\]
+第一项在原切分下秩至多 $2p$；第二项秩至多 $2s$，且
+$\norm{V-\Pi V}\le(1+2\sqrt2)\norm F$；第三项范数至多 $\norm F$，在 $12\mid34$ 下秩至多 $(2ps)^2$。分别应用 \eqref{eq:nucbound} 得第一行。为验证宽松常数，令 $r=p+s\ge2$，则
+$2ps\le r^2/2$，而 $4\sqrt p+(4+\sqrt2)\sqrt s\le\sqrt{34+8\sqrt2}\sqrt r<7\sqrt r$；从 $r\ge2$ 可得总量不超过 $4r^2$。
+\end{proof}
+
+需要注意：这个证明构造的是允许增加原子数的正规化。它没有证明原来的每个系数有界，也没有保证保留最少项数。这个区别在后面的非闭性讨论中不可省略。

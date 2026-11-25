@@ -1,0 +1,83 @@
+\begin{thebibliography}{99}
+\bibitem{VSBR}
+L. G. Valiant, S. Skyum, S. Berkowitz, C. Rackoff.
+\emph{Fast Parallel Computation of Polynomials Using Few Processors}.
+SIAM Journal on Computing 12(4), 641--644 (1983).
+\url{https://doi.org/10.1137/0212043}.
+原文第 642 页 Fact 1、门商定义和 Lemma 1。
+\url{https://www.cs.tau.ac.il/~amnon/Classes/2015-PRG/Papers/VSBR83.pdf}.
+
+\bibitem{BS}
+Walter Baur, Volker Strassen.
+\emph{The Complexity of Partial Derivatives}.
+Theoretical Computer Science 22(3), 317--330 (1983).
+\url{https://doi.org/10.1016/0304-3975(83)90110-X}.
+§2 Theorem 1 是非标量乘除法成本；§4 Theorem 2 讨论操作计数。
+\url{https://web.vu.lt/mif/s.jukna/tropical/Baur-Strassen.pdf}.
+
+\bibitem{AR}
+V. Arvind, S. Raja.
+\emph{Some Lower Bound Results for Set-Multilinear Arithmetic Computations}.
+arXiv:1511.02308.
+\url{https://arxiv.org/pdf/1511.02308}.
+§2 门替换导数、Claim 3 和 Claim 4、保持组多线性的深度归约。
+
+\bibitem{KOS}
+Mrinal Kumar, Rafael Oliveira, Ramprasad Saptharishi.
+\emph{Towards Optimal Depth Reductions for Syntactically Multilinear Circuits}.
+ICALP 2019, LIPIcs 132, Article 78.
+\url{https://doi.org/10.4230/LIPIcs.ICALP.2019.78}.
+长版 \url{https://arxiv.org/pdf/1902.07063}，Definition 2.4、Definition 3.1、Lemma 4.1；会议版的门商为 Definition 13。
+
+\bibitem{BHKK}
+Andreas Björklund, Thore Husfeldt, Petteri Kaski, Mikko Koivisto.
+\emph{Fourier Meets Möbius: Fast Subset Convolution}.
+STOC 2007, 67--74.
+\url{https://doi.org/10.1145/1250790.1250801}.
+\url{https://arxiv.org/pdf/cs/0611101}.
+Theorem 1，§2.2--2.4，式 (9)、(12)、(14)。
+
+\bibitem{AJS}
+V. Arvind, Pushkar S. Joglekar, Srikanth Srinivasan.
+\emph{Arithmetic Circuits and the Hadamard Product of Polynomials}.
+FSTTCS 2009, LIPIcs 4, 25--36.
+\url{https://doi.org/10.4230/LIPIcs.FSTTCS.2009.2304}.
+长版 \url{https://arxiv.org/pdf/0907.4006}：§2 非交换 ABP，§4 Proposition 4 为两个小公式的永久式 Hadamard 乘积。
+
+\bibitem{Strassen}
+Volker Strassen. \emph{Gaussian Elimination is not Optimal}.
+Numerische Mathematik 13, 354--356 (1969).
+第 354--355 页列出七乘积和四输出组合。
+\url{https://courses.grainger.illinois.edu/cs357/su2013/Honors/Strassen.pdf}.
+
+\bibitem{BE}
+Markus Bläser, Christian Engels. \emph{Parameterized Valiant's Classes}.
+IPEC 2019；长版 arXiv:1907.12287v2。
+\url{https://arxiv.org/pdf/1907.12287}.
+Definition 4.7 及脚注 4、Theorem 6.4、Theorem 7.22、§8.1 的 Lemmas 8.6--8.7。
+
+\bibitem{DPS}
+Prateek Dwivedi, Benedikt Pago, Tim Seppelt.
+\emph{Lower Bounds in Algebraic Complexity via Symmetry and Homomorphism Polynomials}.
+arXiv:2601.09343 (2026).
+\url{https://arxiv.org/html/2601.09343}.
+Theorem 3.4 和 §3.3 的 Corollary 3.6；后者有树宽非递减的族量词，并涉及 $\VFPT\ne\VW$。
+
+\bibitem{KPR}
+B. Komarath, A. Pandey, C. S. Rahul.
+\emph{Graph Homomorphism Polynomials: Algorithms and Complexity}.
+arXiv:2011.04778v2.
+\url{https://arxiv.org/pdf/2011.04778}.
+相关会议版本为 \emph{Monotone Arithmetic Complexity of Graph Homomorphism Polynomials}, ICALP 2022, Article 83。
+图宽下界的单调模型限制是本文校准的关键。
+
+\bibitem{Brand}
+Cornelius Brand, Radu Curticapean, Petteri Kaski, Baitian Li, Ian Orzel, Tim Seppelt, Jiaheng Wang.
+\emph{Beyond Bilinear Complexity: What Works and What Breaks with Many Modes?}.
+arXiv:2602.11975 (2026).
+\url{https://arxiv.org/pdf/2602.11975}.
+§3.1 的 graph tensor 定义、§4 的电路复杂性与重组讨论；本报告未导入其不同 party 模型的下界。
+
+\bibitem{Packages}
+项目既有研究包：\emph{Eta}（2026-10-31）、\emph{Rook Log}（2026-11-04）、\emph{Mixed Cuts}、\emph{General Cuts}、\emph{Homologous Supports}、\emph{Joint Gram}、\emph{Crosscut Degenerations}（后五包均为 2026-11-05）。本轮重新解析原始 \LaTeX{}、状态说明及相关反例。主链审计详见附包 \texttt{source\_notes/reduction\_audit.txt}；准确文件名、来源标识与章节位置见来源清单。本报告不把项目内既有结果标为本轮首创。
+\end{thebibliography}

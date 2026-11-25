@@ -1,0 +1,79 @@
+\section{固定对象、量词与外部结果状态}
+\subsection{图目标与成本}
+令 $H=(V,E)$ 是无孤立点的显式有界度二分图，$k=|E|$，$v=|V|$。每个边变量组有系数空间 $\HH_e=\C^n\otimes\C^n$，并记 $\HH_S=\bigotimes_{e\in S}\HH_e$。目标是
+\begin{equation}
+p=T_{H,n}=\sum_{\phi:V\to[n]}\prod_{e=uw\in E}X^{(e)}_{\phi(u),\phi(w)}.
+\end{equation}
+其系数张量在所有顶点标签一致的半边赋值上取值 1，在其余赋值上取值 0。本轮始终讨论复数域上的精确计算。图族的扩张性与 $k=\Theta(\log n)$ 的窗口都保留。
+
+对节点张量 $F_S\in\HH_E$，令 $\UU_S\subseteq\HH_S$ 和 $\WW_S\subseteq\HH_{E\setminus S}$ 是其最小两侧支持，维数同为
+\begin{equation}
+r_S=\rank\Flat_S(F_S).
+\end{equation}
+相容流由 $F_S$ 及边张量 $G_{S,e}$ 组成，满足
+\begin{align}
+F_\emptyset=F_E&=p,\label{eq:endpoints}\\
+\sum_{e\notin S}G_{S,e}&=F_S\quad(S\ne E),\label{eq:out}\\
+\sum_{e\in S}G_{S-e,e}&=F_S\quad(S\ne\emptyset),\label{eq:in}\\
+G_{S,e}&\in\UU_S\otimes\HH_e\otimes\WW_{S+e}.\label{eq:support}
+\end{align}
+总预算与原目标写为
+\begin{equation}
+R(F,G)=\sum_{S\subseteq E}r_S,\qquad
+\boxed{\beta(T_{H,n}):=\inf_{(F,G)\in\mathcal F(T_{H,n})}R(F,G)
+\ \ge n^{c(\log k)^2}.}\tag{29}
+\end{equation}
+这里 $c>0$ 是与 $n$ 无关的常数，结论要求对该图族所有充分大的参数成立。存在精确单项式展开，预算是非负整数，因此这个下确界也可写成最小值。
+
+本轮局部对象仍是
+\begin{equation}
+\boxed{\mu_T:\bigoplus_{e\in T}\mathcal R_{T,e}\longrightarrow\HH_T,
+\qquad (z_e)_e\longmapsto\sum_{e\in T}z_e,\quad
+\mathcal R_{T,e}:=\HH_e\otimes\UU_{T-e}.}\tag{30}
+\end{equation}
+为避免与后向支持混淆，记
+\begin{equation}
+\ZZ_T=\im\mu_T=\sum_{e\in T}\mathcal R_{T,e},\qquad D_T=\dim\ZZ_T.
+\end{equation}
+通常 $\UU_T\subseteq\ZZ_T$，但两者不相等。忽略这个区别会把整个候选来源空间的维数误记成实际状态维数。
+
+\subsection{与同一转移图的关系}
+前轮的重构定理给出如下精确接口。选择最小秩分解
+\[
+F_S=h_Su_S=\sum_{i=1}^{r_S}u_{S,i}h_{S,i},
+\]
+其中两侧各自线性独立。式 \eqref{eq:support} 唯一确定一组以 $X^{(e)}$ 为线性条目的矩阵 $B_{S,e}$，使
+\[
+G_{S,e}=h_{S+e}B_{S,e}u_S.
+\]
+对出流守恒比较独立的 $u_{S,i}$，对入流守恒比较独立的 $h_{S,i}$，得到同一套矩阵的双向递推：
+\begin{equation}
+u_T=\sum_{e\in T}B_{T-e,e}u_{T-e},\qquad
+h_S=\sum_{e\notin S}h_{S+e}B_{S,e}.\label{eq:recurrence}
+\end{equation}
+端点是 $u_\emptyset=h_E=1$。所以相容流重构一个总状态数 $R$ 的有类型代数分支程序（ABP）。逆向由实际 ABP 经双向语义压缩得到相容流；第 \ref{sec:obstruction} 节将给出本轮所需的压缩证明。
+
+这些条件严格强于每一层各自满足 $\sum_{|S|=j}F_S=p$。它们保留合法系数与非法零系数的同一个输出等式，并保留前后端必须共享的矩阵条目。
+
+\subsection{新 AA 证明核实到什么程度}
+找到的原始仓库为
+\begin{center}
+\url{https://github.com/physical-superintelligence/aaronson-ambainis}。
+\end{center}
+作者是 David Turturean，所属 PSI，公开日期为 2026 年 11 月 6 日。所读提交为
+\begin{center}\small\texttt{2a6ceaef872ae993708950f951989134084b851a}。\end{center}
+仓库内论文实际为 60 页。阅读重点是原稿第 3--8 节、原始猜想、\texttt{Conjecture.lean}、\texttt{Main.lean}，以及论文到形式化的对应表和公理审计记录 \cite{Turturean,AA}。
+
+其无条件主结论是：对所有 $m,d\ge1$，任意 $f:\{-1,1\}^m\to[-1,1]$ 若 Fourier 次数至多 $d$，则
+\begin{equation}
+\max_j I_j(f)\ge c_0\frac{\Var(f)^{5/2}}{d^6},\qquad
+I_j(f)=\E\left[\left(\frac{f(x)-f(x^j)}2\right)^2\right],\quad
+c_0=\frac{\sqrt{15}}{500\pi^4}.\label{eq:aa}
+\end{equation}
+对原始 $p:\{0,1\}^m\to[0,1]$，令 $f(x)=2p((1-x)/2)-1$，则
+\[
+\Var(f)=4\Var(p),\qquad I_j(f)=\Inf_j[p],
+\]
+故得到 $\Inf_j[p]\ge (\varepsilon/d)^7$，条件为 $\Var(p)\ge\varepsilon>0$。这是原始 AA 影响量猜想的量词。
+
+前三个 Lean 端点无额外假设；第四个改善常数的端点以 Agarwal--Ben-David 的界为前提 \cite{ABD}。本次没有重跑 Lean 内核；作者记录的内核核验与我们对数学、归一化和声明的阅读须明确区分。量子后果涉及均匀输入上多数情形的查询模拟，不是一般精确算术电路的时间模拟 \cite{AA}。

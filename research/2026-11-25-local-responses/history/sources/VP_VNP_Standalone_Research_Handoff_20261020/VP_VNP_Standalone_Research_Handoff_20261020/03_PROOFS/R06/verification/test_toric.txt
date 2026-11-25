@@ -1,0 +1,156 @@
+{
+  "fiber_statistics": [
+    {
+      "n": 2,
+      "k": 1,
+      "coefficient_monomials": 2,
+      "rank_plus": 2,
+      "rank_minus": 2,
+      "mixed_sign_fibers": 0
+    },
+    {
+      "n": 2,
+      "k": 2,
+      "coefficient_monomials": 3,
+      "rank_plus": 3,
+      "rank_minus": 3,
+      "mixed_sign_fibers": 0
+    },
+    {
+      "n": 2,
+      "k": 3,
+      "coefficient_monomials": 4,
+      "rank_plus": 4,
+      "rank_minus": 4,
+      "mixed_sign_fibers": 0
+    },
+    {
+      "n": 3,
+      "k": 1,
+      "coefficient_monomials": 6,
+      "rank_plus": 6,
+      "rank_minus": 6,
+      "mixed_sign_fibers": 0
+    },
+    {
+      "n": 3,
+      "k": 2,
+      "coefficient_monomials": 21,
+      "rank_plus": 21,
+      "rank_minus": 21,
+      "mixed_sign_fibers": 0
+    },
+    {
+      "n": 3,
+      "k": 3,
+      "coefficient_monomials": 56,
+      "rank_plus": 55,
+      "rank_minus": 55,
+      "mixed_sign_fibers": 1
+    },
+    {
+      "n": 4,
+      "k": 1,
+      "coefficient_monomials": 24,
+      "rank_plus": 24,
+      "rank_minus": 24,
+      "mixed_sign_fibers": 0
+    },
+    {
+      "n": 4,
+      "k": 2,
+      "coefficient_monomials": 300,
+      "rank_plus": 282,
+      "rank_minus": 282,
+      "mixed_sign_fibers": 0
+    },
+    {
+      "n": 4,
+      "k": 3,
+      "coefficient_monomials": 2600,
+      "rank_plus": 2008,
+      "rank_minus": 2008,
+      "mixed_sign_fibers": 160
+    },
+    {
+      "n": 5,
+      "k": 1,
+      "coefficient_monomials": 120,
+      "rank_plus": 120,
+      "rank_minus": 120,
+      "mixed_sign_fibers": 0
+    },
+    {
+      "n": 5,
+      "k": 2,
+      "coefficient_monomials": 7260,
+      "rank_plus": 6210,
+      "rank_minus": 6210,
+      "mixed_sign_fibers": 0
+    }
+  ],
+  "cubic_separators": [
+    {
+      "n": 3,
+      "permanent_coefficient": 2,
+      "determinant_coefficient": 0
+    },
+    {
+      "n": 4,
+      "permanent_coefficient": 2,
+      "determinant_coefficient": 0
+    },
+    {
+      "n": 5,
+      "permanent_coefficient": 2,
+      "determinant_coefficient": 0
+    },
+    {
+      "n": 6,
+      "permanent_coefficient": 2,
+      "determinant_coefficient": 0
+    }
+  ],
+  "offsupport_quadrics": [
+    {
+      "n": 2,
+      "Q_pullback": 0,
+      "permanent_pullback_coefficient": 1,
+      "determinant_pullback_coefficient": -1
+    },
+    {
+      "n": 3,
+      "Q_pullback": 0,
+      "permanent_pullback_coefficient": 1,
+      "determinant_pullback_coefficient": -1
+    },
+    {
+      "n": 4,
+      "Q_pullback": 0,
+      "permanent_pullback_coefficient": 1,
+      "determinant_pullback_coefficient": -1
+    },
+    {
+      "n": 5,
+      "Q_pullback": 0,
+      "permanent_pullback_coefficient": 1,
+      "determinant_pullback_coefficient": -1
+    },
+    {
+      "n": 6,
+      "Q_pullback": 0,
+      "permanent_pullback_coefficient": 1,
+      "determinant_pullback_coefficient": -1
+    }
+  ],
+  "support_conditioned": {
+    "n": 3,
+    "support_conditioned_r1_certificate_degree": 2,
+    "support_conditioned_r2_certificate_degree": 3
+  },
+  "complete_cubic_ideals": {
+    "support_subsets_checked": 64,
+    "exact_coefficient_ideals": "C0=all_coordinates; C1=same_parity_pairs; C2=even_triple,odd_triple; C3=zero"
+  },
+  "status": "all exact assertions passed"
+}

@@ -1,0 +1,80 @@
+\section{回到式（29）：现在必须保留哪些实际系数}
+\subsection{来源空间之外，实际转移留下一个明确的外幂等式}
+固定节点 $T$，选择每个实际前向支持 $\UU_S$ 的基。把全部来源基向量 $X^{(e)}_a u_{T-e,i}$ 并成列矩阵 $A_T$；允许不同来源之间有任意关系。实际输出支持的基矩阵记为 $Q_T$，其列数为 $r_T$。
+
+同一门图上的真实转移给出一个矩阵 $C_T$，满足
+\begin{equation}
+\boxed{A_TC_T=Q_T.}\label{eq:actual-source-lift}
+\end{equation}
+若 $B_{S,e}[j,i;a]$ 表示转移条目中变量 $X^{(e)}_a$ 的系数，则
+\begin{equation}
+C_{S+e}[(e,a,i),j]=B_{S,e}[j,i;a].\label{eq:incoming-coeff}
+\end{equation}
+同一个系数在后向递推中又出现为
+\begin{equation}
+D_S[(e,a,j),i]=B_{S,e}[j,i;a],\label{eq:outgoing-coeff}
+\end{equation}
+其中 $D_S$ 将后继的 $X^{(e)}_a h_{S+e,j}$ 来源送到 $h_{S,i}$。这不是两套可以分别优化的未知数，而是同一三指标系数张量的两种排布。
+
+对 \eqref{eq:actual-source-lift} 取 $r_T$ 次外幂，可得
+\begin{equation}
+\boxed{
+q_1\wedge\cdots\wedge q_{r_T}
+=\sum_{|I|=r_T}\det(C_T[I,:])\bigwedge_{i\in I}a_i.}\label{eq:exterior-actual}
+\end{equation}
+证明是外积的多线性展开：有重复列的项为零，按不同列集合合并后，系数正好是相应子式的行列式。
+
+令 $c_I=\det(C_T[I,:])$，令
+\[
+\Gamma_{I,J}=\det(A_T[:,I]^*A_T[:,J]).
+\]
+取外积范数平方，得到准确的共同 Gram 恒等式
+\begin{equation}
+\det(Q_T^*Q_T)=c^*\Gamma c.\label{eq:exterior-gram}
+\end{equation}
+正来源多项式主要记录 $\Gamma_{I,I}$ 以及哪些外积非零；实际精确抵消则还依赖全部非对角 $\Gamma_{I,J}$ 和复子式系数 $c_I$。各 $c_I$ 本身受 Plücker 关系限制，并且各层 $C_T,D_S$ 受 \eqref{eq:incoming-coeff}--\eqref{eq:outgoing-coeff} 的同源关系限制。
+
+因此，可以独立计算的局部来源秩结构与真正难的全局生成成本之间，缺少的部分已具体到这些共享子式系数。任意改变 $C_T$ 的 $\ker A_T$ 分量虽不改变单个前向式，却一般会改变相邻后向方程。反过来，仅凭 $Z_{\mu_T}$ 的正性，也不能忽略 \eqref{eq:exterior-gram} 中的交叉项。
+
+\subsection{AA 思想能在哪一步继续工作}
+本轮没有再假设一个新的覆盖下界。可继续研究的操作已经来自式 \eqref{eq:actual-source-lift}：在共同前后转移系数及其子式系统内，研究哪些行、列变换可同时保持两种递推，并且其变换行列式在所选过滤的初始处是单位。
+
+AA 的 $P(0)=I$ 技巧说明，在真实闭包已被验证时，可以置零不允许的匹配而保留非零最低项。我们的定理 \ref{thm:wing-general} 验证了这类操作对实际来源的一个局部版本。推论 \ref{cor:constant} 则说明，若只对未限制来源取任意基上的最低项，字符方向会使证书平凡。故任何后续应用都必须明确说明它保留了哪一个标签相关限制或指定子式，且为何不会重犯式 \eqref{eq:mask-cost} 或 \eqref{eq:restriction-sum} 的成本错误。
+
+这里的“同一套系数”有可核查含义，就是 \eqref{eq:incoming-coeff} 与 \eqref{eq:outgoing-coeff}。尚未证明这种共同消元存在，更未证明它能迫使式（29）的数值增长。这一缺口不能由 AA 的最终影响量不等式自动填上。
+
+\subsection{代回原参数，哪些后果已经成立}
+沿用已核对的编译界：大小 $s$ 的一般电路先编译为组多线性电路，规模
+\[
+L\le2\cdot3^k(s+1),
+\]
+再用平衡递归得到
+\[
+\beta(T_{H,n})\le(L+1)^{A\log(k+1)}
+\]
+的有类型状态上界，$A$ 为绝对常数。故若最终证明 $\beta(T_{H,n})\ge n^{g(k)}$，则
+\begin{equation}
+\log_n(s+1)\ge
+\frac{g(k)}{A\log(k+1)}-O\!\left(\frac{k}{\log n}\right).\label{eq:parameter}
+\end{equation}
+在 $k=\Theta(\log n)$ 时，最后一项是 $O(1)$。
+
+\begin{center}
+\begin{tabular}{p{.39\textwidth}p{.51\textwidth}}
+\toprule
+对全部相容流的下界 & 一般电路后果\\
+\midrule
+$n^{c\log k}$ & 仅固定幂下界，不能据此分离\\
+$n^{\omega(\log k)}$ & 排除所有固定多项式规模\\
+$n^{c(\log k)^2}$ & $s\ge n^{\Omega(\log\log n)}$\\
+$n^{ck}$ & $s\ge n^{\Omega(\log n/\log\log n)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+本轮的 \eqref{eq:matrix-budget} 是对局部矩阵总阶数的上界；\eqref{eq:subspace-bound} 是其最低项的坐标上界；\eqref{eq:allconstant} 又表明最低项可能在二倍预算后同时成为常数。它们都不能代入表格的目标端下界。因此本轮\textbf{没有证明 $\VP\ne\VNP$，也没有提高已知的一般电路数值下界}。
+
+\subsection{本轮真正收紧的认识}
+AA 的重要输入是一个同时尊重所有坐标预算的非零证书，以及使这个证书具有正确配置语义的闭包。我们可以迁移前者的代数骨架，却必须同时检查后者是否被合法基变换抹去。本轮在固定图目标上证明，未经限制的重叠匹配确实会被抹去。
+
+式（29）与式（30）仍保留，因为它们已经表达了实际共同生成，而非强于原问题的覆盖假设。后续若获得进展，应表现为对 \eqref{eq:exterior-actual}--\eqref{eq:outgoing-coeff} 的共享系数作出新控制，并在标签限制后仍支付得起其联合成本。这里给出的全部恒等式、二倍状态障碍和多路核例子，可作为任何下一条候选引理的直接检验。

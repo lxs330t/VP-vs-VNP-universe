@@ -1,0 +1,98 @@
+\section{本轮完整命题：以 $O(k)$ 个恒等式检验全部图系数}
+本节给出一条输出侧、可独立核算的精确刻画。它不依赖预先拥有 $T_{H,n}$ 的小电路，且同时处理所有合法和非法系数。必须严格区分它的\emph{验证成本}与未知的\emph{生成成本}。
+
+\subsection{Euler 算子、循环重标和锚点}
+对每个顶点 $v$ 选参考关联边 $e_v$。定义
+\[
+R_e=\sum_{a,b}X^{(e)}_{ab}\partial_{X^{(e)}_{ab}},\qquad
+R_{v,e,a}=\sum_{\eta:\eta(v)=a}X^{(e)}_\eta\partial_{X^{(e)}_\eta},
+\]
+以及
+\[
+D_{v,e,a}=R_{v,e,a}-R_{v,e_v,a}\quad(e\ne e_v).
+\]
+左端点固定行标签，右端点固定列标签。参考比较共有
+$q=\sum_v(d_v-1)=2k-|V|$ 个。令 $\tau_v$ 同时把 $v$ 的所有 incidence 标签循环平移 $a\mapsto a+1\pmod n$，其他顶点标签不动。$\xi$ 表示每条边只把 $X^{(e)}_{11}$ 置一，其余变量置零。
+
+\begin{theorem}[完整系数的 $3k$ 个恒等式刻画]
+对任意 $F\in\C[X]$，有
+\begin{equation}
+\boxed{
+F=T_{H,n}\iff
+\begin{cases}
+R_eF-F=0,&e\in E,\\
+D_{v,e,1}F=0,&v\in V,\ e\ni v,\ e\ne e_v,\\
+F(\tau_vX)-F(X)=0,&v\in V,\\
+F(\xi)=1.&
+\end{cases}}
+\label{eq:complete-test}
+\end{equation}
+前三行合计恰 $k+q+|V|=3k$ 个多项式恒等式；若已知 $F\in\HH_E$，可删去第一行，只剩 $2k$ 个。
+\label{thm:full-coeff-verifier}
+\end{theorem}
+\begin{proof}
+\textbf{第一步，强制每组一次。}任意标准单项式 $M$ 是 $R_e$ 的特征向量，特征值等于其在第 $e$ 组的总次数 $d_e(M)$。特征零下，$(R_e-\Id)F=0$ 逐系数强制 $d_e(M)=1$。所有 $e$ 合起来恰得到 $F\in\HH_E$，无需次数上界 promise。
+
+\textbf{第二步，强制全部非法系数为零。}在完整组多线性基上，
+\begin{equation}
+D_{v,e,a}M_\lambda
+=\bigl(\one_{\lambda(v,e)=a}-\one_{\lambda(v,e_v)=a}\bigr)M_\lambda.
+\label{eq:ward-eigen}
+\end{equation}
+若某个不一致单项式的系数非零，取冲突的 $(v,e)$。通过 $\tau_v$ 的某次幂把 $\lambda(v,e)$ 移到 $1$；另一标签仍不同于 $1$。循环不变性保证变换后系数仍非零，而它在 $D_{v,e,1}$ 下特征值为 $1$，矛盾。所以所有非法系数消失。这一步没有假设系数非负，也没有把不同非法项的数目当成独立计算成本。
+
+\textbf{第三步，强制全部合法系数为一。}无孤立顶点时，合法单项式由 $\phi:V\to[n]$ 唯一指定。独立循环群 $(\mathbb Z/n\mathbb Z)^V$ 已传递地作用于这些赋值：对每个顶点单独选择所需标签差。因此所有合法系数相等。$F(\xi)$ 只留下全一标签单项式，锚点把公共系数固定为 $1$。反向由 $T$ 的定义逐项成立。
+\end{proof}
+
+若不压缩标签，则式 \eqref{eq:ward-eigen} 直接证明
+\begin{equation}
+F\in\HH_E:\qquad P_EF=F\iff D_{v,e,a}F=0\text{ 对全部 }(v,e,a),
+\label{eq:all-ward}
+\end{equation}
+其中 $P_E$ 删除非法系数。循环重标的作用是把 $nq$ 个 Ward 恒等式压缩成 $q$ 个，同时固定所有合法系数。
+
+\subsection{不是逐个计算导数：明确联合预算}
+\begin{proposition}[验证残差的联合门数]
+若 $F$ 由 $s$ 门一般电路计算，式 \eqref{eq:complete-test} 的全部残差及锚点残差可由至多
+\begin{equation}
+(|V|+6)s+2kn^2+2kn+|V|+2
+\label{eq:verifier-budget}
+\end{equation}
+门联合计算。若 $F\in\HH_E$ 已作为 promise 给出，$2k$ 个残差的对应上界可取
+\begin{equation}
+(|V|+6)s+4kn+|V|+1.
+\label{eq:verifier-sm-budget}
+\end{equation}
+\end{proposition}
+\begin{proof}
+一次反向微分同时计算 $F$ 和全部偏导：保留原 $s$ 门，至多增加 $2s$ 个乘法、$2s$ 个累积加法，总计 $5s$。这是 Baur--Strassen 原理 \cite{BS} 的直接加乘门计数；同名输入变量先合并，重复输入槽位仍各自贡献。
+
+一般版本先算全部 $X^{(e)}_{ab}\partial_{X^{(e)}_{ab}}F$，用 $kn^2$ 个乘法。总组和用 $k(n^2-1)$ 个加法；各边第 $1$ 行、第 $1$ 列和再用 $2k(n-1)$ 个加法。共享 $-F$ 后构成组 Euler 残差；参考项预先取负并构成 Ward 差，共用 $|V|+q=2k$ 门。每个循环重标副本仅替换输入坐标，仍用 $s$ 门；共有 $|V|$ 个，残差各加一门。再以 $s$ 门评价锚点、减去 $1$。逐项相加即为式 \eqref{eq:verifier-budget}。
+
+有组多线性 promise 时不必算总组和，只需每条边第 $1$ 行和第 $1$ 列的 $2n-1$ 个加权偏导。相应额外计数为
+$k(2n-1)+2k(n-1)+2k=4kn-k$；加入循环副本和锚点评价，得到式 \eqref{eq:verifier-sm-budget} 的安全上界。
+\end{proof}
+
+这给出从“候选电路是否精确等于图目标”到普通多项式恒等检验（PIT）的显式归约。它在任意复常数的代数模型中成立；没有宣称有限精度数值检验能够可靠判定精确零。也没有从廉价验证推出廉价生成。
+
+\subsection{不能删除的条件及对下界的意义}
+以下反例取 $n\ge2$。廉价公式
+\[
+F_{\rm all}=\prod_e\left(\sum_{a,b}X^{(e)}_{ab}\right)
+\]
+满足全部循环对称性，合法系数均为一，锚点也为一，却含有非法项。对有度至少二顶点的图，Ward 条件不能删除。反过来，
+\[
+F_{\rm diag}=\sum_{a=1}^n\prod_eX^{(e)}_{aa}
+\]
+满足全部 Ward 条件及锚点，却缺失很多合法赋值；独立循环重标条件不能删除。常数 $1$ 满足 Ward、循环和锚点，说明一般候选必须检验组次数；$0$ 满足前三类恒等式，说明锚点也不可少。
+
+真实门图上对任意 Ward derivation $D$，有
+\[
+D(P_aP_b)=D(P_a)P_b+P_aD(P_b),\qquad
+DF=\sum_xq_xD(x).
+\]
+在前沿上则为
+\[
+\sum_v\bigl((Df_v)h_v+f_v(Dh_v)\bigr)=0.
+\]
+这些都是同一门递推的真实关系；但最后一个等式也由任何已相加为 $T$ 的因子族自动满足。\textbf{目前的实质是把完整目标条件变得可精确检验，而非证明小电路无法同时满足这些条件。}这条区分必须保留到最终结论。

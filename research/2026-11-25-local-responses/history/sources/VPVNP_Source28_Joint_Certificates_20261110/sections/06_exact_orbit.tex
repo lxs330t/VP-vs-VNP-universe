@@ -1,0 +1,255 @@
+\section{指定图目标的稳定子退化：来源维数不变，合法像的位置改变}
+\label{sec:orbit}
+
+本节给出一个与式\eqref{eq:goal28}直接使用同一目标的校准：对简单三正则二分图，存在保持图目标不变的一参数环面作用，使一族可行前向来源在固定维数的 Grassmann 空间中收敛，全部真类型包含在极限仍成立，唯独末层生成失败。
+构造的预算为 $n^{\Theta(k)}$，高于式\eqref{eq:goal28}要求排除的范围；因此它不反驳该式。它精确说明，为来源作对称退化时必须另外控制什么。
+
+\subsection{一个最小的三组例子}
+先在三组二维空间中取
+\[
+ p_2=x_1y_1z_1+x_2y_2z_2.
+\]
+除两个端点外，只有以下来源非零：
+\begin{align}
+ \UU_x&=\Span\{x_1,x_2\},\notag\\
+ \UU_{xy}(t)&=\C\bigl(x_1y_2+t x_1y_1\bigr),\notag\\
+ \UU_{xz}(t)&=\C\bigl(-x_1z_1+t x_2z_2\bigr).
+ \label{eq:orbit-small-sources}
+\end{align}
+来源总维数为 $R=6$，对全部 $t$ 保持不变。两个二组来源均由 $\UU_x$ 生成。对 $t\ne0$，
+\begin{equation}
+ p_2=t^{-1}z_1\bigl(x_1y_2+t x_1y_1\bigr)
+ +t^{-1}y_2\bigl(-x_1z_1+t x_2z_2\bigr).
+ \label{eq:orbit-small-output}
+\end{equation}
+在 $t=0$，末层全部前驱都有因子 $x_1$，所以 $[x_2y_2z_2]$ 是分离证书。
+
+预算 $6$ 在这个例子中达到最优。记一组、二组来源的总维数分别为 $a,b$。两者都必须为正。
+若 $a=1$，所有路径都从某一组中的同一个线性形式开始，输出在该组切分上秩至多1；若 $b=1$，输出由唯一二组来源乘以剩余组的线性形式得到，相应切分秩也至多1。
+而 $p_2$ 在三个单组切分上的秩都为2。因此 $a,b\ge2$，总预算至少 $1+a+b+1\ge6$。
+
+令 $g_t$ 只作如下变量缩放：
+\[
+ y_1\longmapsto t y_1,\qquad z_1\longmapsto t^{-1}z_1.
+\]
+它保持 $p_2$ 不变。对于 $t\ne0$，式\eqref{eq:orbit-small-sources}恰为 $g_t\UU(1)$，因为
+\[
+ \C(x_2z_2-t^{-1}x_1z_1)=\C(t x_2z_2-x_1z_1).
+\]
+所以这里是目标稳定子的一条实际轨道，其来源子空间具有有限极限。
+
+\subsection{嵌入简单三正则二分图的精确目标}
+\label{subsec:orbit-cubic}
+设 $H$ 是简单三正则二分图，$m=|V|$、$k=|E|=3m/2$，$n\ge2$。显式三正则二分扩张图族属于此范围，但本构造不使用扩张性。
+固定一个顶点 $v$，其三条边记为 $e_i=vu_i$，并置
+\[
+ F=E\setminus\{e_1,e_2,e_3\}.
+\]
+简单三正则性保证 $H-v$ 无孤立顶点。对
+$\psi:V\setminus\{v\}\to[n]$，定义
+\begin{equation}
+ P_\psi=\prod_{f=ab\in F}X^{(f)}_{\psi(a),\psi(b)}.
+ \label{eq:orbit-prefix-monomial}
+\end{equation}
+这些单项式彼此不同：$F$ 的边坐标已记录每个非 $v$ 顶点的标签。
+
+局部变量采用以下简写，第一项表示 $v$ 的标签：
+\[
+ x_{\psi,a}=X^{(e_1)}_{a,\psi(u_1)},\quad
+ y_{\psi,a}=X^{(e_2)}_{a,\psi(u_2)},\quad
+ z_{\psi,a}=X^{(e_3)}_{a,\psi(u_3)}.
+\]
+若 $v$ 位于二分图右侧，就交换所写两个端点的顺序。这只改变记号。
+目标恰为
+\begin{equation}
+ T_{H,n}=\sum_\psi\sum_{a=1}^n
+ P_\psi x_{\psi,a}y_{\psi,a}z_{\psi,a}.
+ \label{eq:orbit-target-expanded}
+\end{equation}
+
+\paragraph{前缀来源。}
+固定 $F$ 的任意边顺序，令 $T_j$ 为前 $j$ 条边，$1\le j\le k-3$。
+在 $T_j$ 使用所有局部合法单项式的线性包。若 $v_j$ 为 $T_j$ 覆盖的顶点数，该空间的维数是 $n^{v_j}$。
+每个合法单项式都等于新边变量乘以前一前缀的合法单项式，所以这些来源满足前向递推。
+在最终前缀 $F$，来源就是 $\Span\{P_\psi\}$，维数为 $n^{m-1}$。
+
+\paragraph{最后三条边的来源。}
+设置
+\begin{align}
+ \UU_{F+e_1}
+ &=\Span\{P_\psi x_{\psi,a}:\psi,\ a\in[n]\},\notag\\
+ u_{\psi,12}(t)
+ &=P_\psi x_{\psi,1}(y_{\psi,2}+t y_{\psi,1}),\notag\\
+ c_{\psi,a}
+ &=P_\psi x_{\psi,a}y_{\psi,a}\quad(3\le a\le n),\notag\\
+ u_{\psi,13}(t)
+ &=P_\psi(-x_{\psi,1}z_{\psi,1}+t x_{\psi,2}z_{\psi,2}),\notag\\
+ \UU_{F+e_1+e_2}(t)
+ &=\Span\{u_{\psi,12}(t),c_{\psi,a}:\psi,\ 3\le a\le n\},\notag\\
+ \UU_{F+e_1+e_3}(t)
+ &=\Span\{u_{\psi,13}(t):\psi\}.
+ \label{eq:orbit-graph-sources}
+\end{align}
+当 $n=2$ 时，$c_{\psi,a}$ 的列表为空。除前缀、式\eqref{eq:orbit-graph-sources}及两个端点外，其余来源为零。
+端点始终为 $\UU_\varnothing=\C$、$\UU_E=\C T_{H,n}$。
+
+\begin{theorem}[同一图目标的恒维来源轨道]
+\label{thm:orbit-graph}
+上述来源族具有以下性质。
+\begin{enumerate}
+ \item 所有真类型前向包含关系对全部 $t\in\C$ 成立。
+ \item 每个来源的维数在 $t=0$ 处保持；总预算为
+ \begin{equation}
+ R=2+\sum_{j=1}^{k-3}n^{v_j}+2n^m
+ \le2+(k-3)n^{m-1}+2n^m.
+ \label{eq:orbit-budget}
+ \end{equation}
+ \item 对 $t\ne0$，来源精确计算 $T_{H,n}$；对 $t=0$，末层来源不能生成该目标。
+ \item 对 $t\ne0$，这族来源属于 $T_{H,n}$ 的一个稳定子环面轨道。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+前缀包含已说明。$\UU_{F+e_1}$ 由 $\UU_F$ 乘以 $e_1$ 变量得到；两个最后前驱中的每个生成元，都是 $\UU_{F+e_1}$ 的元素分别乘以 $e_2$ 或 $e_3$ 变量后的线性组合。
+其他真类型来源为零，其包含自动成立。这些论证也适用于 $t=0$。
+
+不同 $\psi$ 的 $P_\psi$ 支撑互不相交。同一个 $\psi$ 内，$x$ 标签区分 $\UU_{F+e_1}$ 的 $n$ 个方向；$u_{\psi,12}(t)$ 的 $x$ 标签为1，$c_{\psi,a}$ 的 $x$ 标签为 $a\ge3$；$u_{\psi,13}(t)$ 始终有非零的 $-P_\psi x_{\psi,1}z_{\psi,1}$ 项。
+因此最后三个来源的维数对所有 $t$ 都依次为
+\[
+ n^m,\qquad (n-1)n^{m-1},\qquad n^{m-1}.
+\]
+与前缀及两个端点相加得到\eqref{eq:orbit-budget}。这些生成元在 $0$ 附近给出正则且保持独立的局部基，因此来源在相应 Grassmann 空间中确实收敛。
+
+当 $t\ne0$，对每个 $\psi$ 有
+\begin{align}
+ &t^{-1}z_{\psi,1}u_{\psi,12}(t)
+ +t^{-1}y_{\psi,2}u_{\psi,13}(t)
+ +\sum_{a=3}^n z_{\psi,a}c_{\psi,a}\notag\\
+ &\hspace{3em}=\sum_{a=1}^n
+ P_\psi x_{\psi,a}y_{\psi,a}z_{\psi,a}.
+ \label{eq:orbit-output}
+\end{align}
+对 $\psi$ 求和即为目标。
+在 $t=0$，所有末层前驱在 $e_1$ 上的 $v$ 标签都属于 $\{1,3,\ldots,n\}$。
+任取 $\phi:V\to[n]$ 满足 $\phi(v)=2$，其合法单项式的系数泛函 $[M_\phi]$ 湮灭末层全部生成像，却在 $T_{H,n}$ 上取值1。
+
+最后定义 $g_t$：把所有 $e_2$ 上 $v$ 标签为1的变量乘以 $t$，把所有 $e_3$ 上 $v$ 标签为1的变量乘以 $t^{-1}$，其余变量不动。
+每个合法图单项式中，这两个缩放同时出现或同时不出现，所以 $g_tT_{H,n}=T_{H,n}$。
+前缀及 $\UU_{F+e_1}$ 不变，$g_tu_{\psi,12}(1)=u_{\psi,12}(t)$，且
+\[
+ g_tu_{\psi,13}(1)=t^{-1}u_{\psi,13}(t).
+\]
+标量不改变所张成直线，故全部来源满足所述轨道关系。
+\end{proof}
+
+\subsection{完整边维数下的生成像与合法像}
+\label{subsec:orbit-ranks}
+以下计算始终使用真实物理空间 $\HH_{e_i}\cong\C^{n^2}$，记 $N=n^2$。
+虽然 $x_{\psi,a},y_{\psi,a},z_{\psi,a}$ 各只使用 $n$ 个坐标，末层乘数仍遍历剩余边的全部 $N$ 个坐标；邻居标签不匹配的项也必须纳入非法系数检查。
+
+定义合法单项式
+\[
+ m_{\psi,a}=P_\psi x_{\psi,a}y_{\psi,a}z_{\psi,a}.
+\]
+由于 $F$ 已覆盖全部非 $v$ 顶点，一个固定 $P_\psi$ 块中的完整合法坐标恰好是这 $n$ 个单项式。
+
+\begin{proposition}[秩下降与合法像的位置]
+\label{prop:orbit-ranks}
+末层生成映射的秩为
+\begin{equation}
+ \rank\mu_E(t)=
+ \begin{cases}
+ n^{m+2},&t\ne0,\\
+ n^{m+2}-n^{m-1},&t=0.
+ \end{cases}
+ \label{eq:orbit-mu-rank}
+\end{equation}
+其合法像精确为
+\begin{equation}
+ A_E(t)\ker B_E(t)=
+ \begin{cases}
+ \Span\{m_{\psi,1}+m_{\psi,2},m_{\psi,a}:a\ge3,\ \psi\},&t\ne0,\\
+ \Span\{m_{\psi,1},m_{\psi,a}:a\ge3,\ \psi\},&t=0.
+ \end{cases}
+ \label{eq:orbit-legal-image}
+\end{equation}
+因而该合法像的维数始终为 $(n-1)n^{m-1}$，而非法部分的秩为
+\begin{equation}
+ \rank B_E(t)=
+ \begin{cases}
+ n^{m+2}-(n-1)n^{m-1},&t\ne0,\\
+ n^{m+2}-n^m,&t=0.
+ \end{cases}
+ \label{eq:orbit-b-rank}
+\end{equation}
+\end{proposition}
+\begin{proof}
+不同 $\psi$ 的前缀支撑不交，所以逐 $\psi$ 计算后可以相加，以下暂略下标 $\psi$。
+两个末层前驱像的维数分别为 $(n-1)N$ 与 $N$。
+当 $t\ne0$ 时，第二个像中的向量形如
+\[
+ P_\psi(-x_1z_1+t x_2z_2)\,q(Y),\qquad q\in\HH_{e_2}.
+\]
+第一个前驱像完全没有 $x_2$ 坐标，所以如果该向量也在第一个像中，则 $tP_\psi x_2z_2q(Y)=0$，从而 $q=0$。
+两像交为零，合成秩为 $nN$。
+当 $t=0$ 时，交空间恰为
+\[
+ \C P_\psi x_1y_2z_1,
+\]
+因为 $x$ 标签 $a\ge3$ 的规范项不能参与，余下是 $x_1y_2\HH_{e_3}$ 与 $x_1z_1\HH_{e_2}$ 的交。
+每块秩因此降为 $nN-1$。乘以块数 $n^{m-1}$ 得到\eqref{eq:orbit-mu-rank}。
+
+下面同时处理合法与非法系数。对于 $a\ge3$，$P_\psi x_ay_aq(Z)$ 合法时，$q$ 只能是 $z_a$ 的倍数：其他 $v$ 标签或其他邻居标签都会产生无法由另一来源取消的非法项。
+
+当 $t\ne0$，第二前驱的 $x_2z_2q(Y)$ 部分同样强制 $q$ 为 $y_2$ 的倍数。
+第一个特殊来源的 $x_1y_2q'(Z)$ 全部非法，其系数只有在 $q'$ 为 $z_1$ 的倍数时，才可能被第二前驱的 $-x_1z_1y_2$ 项取消。
+两倍数必须相等，剩余合法向量正是 $t(m_{\psi,1}+m_{\psi,2})$。
+这证明非零参数时的合法像公式。
+
+当 $t=0$，第二前驱可以直接乘以 $y_1$，得到 $-m_{\psi,1}$。
+特殊第一前驱 $P_\psi x_1y_2q'(Z)$ 仍然全部非法；它与第二前驱可抵消的公共项只给零向量，不产生标签2的合法方向。
+连同 $a\ge3$ 的规范项，得到零参数时的公式。
+特别必须保留 $m_{\psi,1}$：零参数合法像没有消失，其位置发生了改变。
+
+最后，\eqref{eq:legalimage}给出
+\[
+ \dim(A_E\ker B_E)=\rank\mu_E-\rank B_E.
+\]
+代入已得的秩与合法像维数即得\eqref{eq:orbit-b-rank}。
+\end{proof}
+
+\paragraph{极点是终端方程强制的。}
+在式\eqref{eq:orbit-graph-sources}的正则基中，考虑任意精确终端表示。
+合法坐标 $m_{\psi,2}$ 只能由 $u_{\psi,13}(t)$ 中的 $tP_\psi x_{\psi,2}z_{\psi,2}$ 项，再乘以 $y_{\psi,2}$ 得到。
+目标系数为1，故对应乘数系数必为
+\begin{equation}
+ c_{\psi,y_2}(t)=\frac1t.
+ \label{eq:orbit-forced-pole}
+\end{equation}
+这对所有终端解都成立，不能另选一组有界解消除。
+在 $t=0$ 处正则且可逆的来源基变换，也不能使全部解系数变得有界，否则逆变换会与\eqref{eq:orbit-forced-pole}矛盾。
+
+\subsection{可严格保留的正面闭性条件}
+\begin{lemma}[常秩层上的前向闭性]
+\label{lem:orbit-constant-rank}
+设来源族在 $t=0$ 附近连续变化，逐类型维数固定，并在 $t\ne0$ 时满足前向包含。
+若每个 $\mu_T(t)$ 的秩在 $0$ 附近保持常数，则全部前向包含在 $t=0$ 也成立。
+尤其，若真类型包含已在极限通过、端点 $p$ 固定，且末层 $\mu_E$ 保持秩，则末层可行性在极限保持。
+\end{lemma}
+\begin{proof}
+在各 Grassmann 图册中选择连续局部基，得到 $\mu_T(t)$ 的连续矩阵 $M_T(t)$，以及 $\UU_T(t)$ 的连续基列 $u_j(t)$。
+设 $\rank M_T(t)=r$。对 $t\ne0$，增广矩阵 $[M_T(t),u_j(t)]$ 的全部 $(r+1)$ 阶子式为零。
+由连续性，这些子式在 $0$ 处仍为零；而 $\rank M_T(0)=r$，故 $u_j(0)\in\im M_T(0)$。
+对所有基列、所有类型应用即可。
+\end{proof}
+
+因此，指定来源的可行性在极限丢失，必然伴随某个真实生成像的秩下降。
+上述图例中，$\rank\mu_E$ 与 $\rank B_E$ 同时下降 $n^{m-1}$，两者之差保持，而 $A_E\ker B_E$ 换成了不含目标的另一个同维子空间。
+这也是为什么仅控制合法像维数不足以处理式\eqref{eq:goal28}。
+
+\paragraph{与此前结果的关系和本节范围。}
+此前报告已有指定双向节点的非闭相容性，以及目标稳定子作用下节点张量发散的例子。
+这里保留了更直接的前向来源量词：来源子空间有恒定维数和有限极限，全部真类型递推通过，目标就是指定图张量。
+因此不能对这一来源可行集直接使用紧性或 Borel 不动点论证，免费取得一个不变可行来源。
+本节没有排除另一个同预算不变实现的存在。
+又因三正则图 $m=2k/3$，\eqref{eq:orbit-budget}处在 $n^{\Theta(k)}$ 尺度，显著高于 $n^{c(\log k)^2}$。
+故本节给出的是一种一般规范化步骤的明确失败范围，未证伪式\eqref{eq:goal28}，也未给出该式所需的全称下界。

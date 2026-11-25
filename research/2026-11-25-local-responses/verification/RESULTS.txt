@@ -1,0 +1,116 @@
+### verify_original_jets.py
+PASS full and block all-ones jets: 21 (N,h) pairs, all monomials
+PASS HC principal-block zero for every 1 <= h < N <= 6
+PASS rank and full symbolic block identities: 126 (N,h,p,family) cases
+PASS characteristic-zero HC off-principal response: 21 (N,h) pairs
+PASS generic rank-r factorization over F_p: 72 (d,r,p,family) cases
+All finite checks passed. The general bounds use the proofs in 01 and 02.
+
+
+### verify_clone_reduction.py
+two-edge star: explicit cloned-graph matchings q=0..4 and inclusion-exclusion verified
+F(q) coefficient array: [0, 0, 0, -552, 1020] ; Hom= 552 ; [q^3]F= -552
+K3 incidence, m= 2 : base incidence assignments= 64
+F(q) coefficient array: [0, 0, 0, 0, 0, 0, 0, -96, 480, -1280, 1920, -1536, 512] ; Cl= 0 ; [q^6]F= 0
+K3 incidence, m= 3 : base incidence assignments= 46656
+F(q) coefficient array: [0, 0, 0, 0, 0, 0, 180, -8460, 91680, -518160, 1610880, -2612160, 1728000] ; Cl= 30 ; [q^6]F= 180
+PASS: all checks exact over integers; no floating point used.
+
+
+### verify_additions.py
+PASS low-rank factor identity: 60 exact cases
+PASS R2 and R3 formulas: 10 exact cases
+PASS isolated-edge padding with exact interpolation: 27 cases
+PASS graph-tensor incidence projection: all 8 symbolic monomials, 512 assignments
+PASS geometry constant arithmetic and C4 valuation obstruction
+All additional checks passed. The asymptotic theorem is not a numerical claim.
+
+
+### verify_rank_space.py
+PASS: skew rank 2, h=2 ; response = -w**2 + 2*w*x - 2*w*y - x**2 - 2*x*y - y**2
+PASS: skew rank 2, h=1 ; response = 0
+PASS: polynomial rank 1, degree 3, h=1 ; response = x**3 + x**2 + x*y + x + y + 1
+PASS: polynomial rank 1, degree 3, h=2 ; response = 2*x**3*y + 2*x*y
+PASS: Laurent rank 1, poles cancel, h=2 ; response = 2*x*y
+PASS: rank 0, h=1 (zero-rank constant)
+PASS: h=0 (zero-order constant)
+PASS: binomial lower inequalities for 1<=h,r<=12 (integer arithmetic).
+All checks passed. Finite checks do not certify an external complexity lower bound.
+
+
+### verify_r08_root_extraction.py
+{
+  "status": "passed",
+  "checks": [
+    {
+      "case": "Catalan: cutoff 2d-1 is attained",
+      "degree": 6,
+      "pass": true,
+      "truncated_root": "42*x**6 + 14*x**5 + 5*x**4 + 2*x**3 + x**2 + x"
+    },
+    {
+      "case": "mixed physical-state term",
+      "degree": 6,
+      "pass": true,
+      "truncated_root": "x"
+    },
+    {
+      "case": "quadratic and cubic feedback",
+      "degree": 5,
+      "pass": true,
+      "truncated_root": "38*x**5 + 10*x**4 + 3*x**3 + x**2 + x"
+    },
+    {
+      "case": "source starts at degree three",
+      "degree": 7,
+      "pass": true,
+      "truncated_root": "x**7 + x**6 + x**5 + x**4 + x**3"
+    },
+    {
+      "case": "one-term-too-short loses Catalan coefficient",
+      "degree": 2,
+      "pass": true,
+      "lost_term": "x**2"
+    },
+    {
+      "case": "one-term-too-short loses Catalan coefficient",
+      "degree": 3,
+      "pass": true,
+      "lost_term": "2*x**3"
+    },
+    {
+      "case": "one-term-too-short loses Catalan coefficient",
+      "degree": 4,
+      "pass": true,
+      "lost_term": "5*x**4"
+    },
+    {
+      "case": "one-term-too-short loses Catalan coefficient",
+      "degree": 5,
+      "pass": true,
+      "lost_term": "14*x**5"
+    },
+    {
+      "case": "one-term-too-short loses Catalan coefficient",
+      "degree": 6,
+      "pass": true,
+      "lost_term": "42*x**6"
+    },
+    {
+      "case": "multiple factor, singular old seed, generic shift",
+      "pass": true,
+      "normalized_equation": "-3*x**4/2 - 10*x**3 + 3*x**2*y - 35*x**2/2 + 10*x*y - 3*x - 3*y**2/2 + y",
+      "recovered_polynomial": "x**2 + x"
+    }
+  ]
+}
+
+
+### verify_singular_center.py
+PASS: regular seed at x=0; complete value P=x^3; no finite stationary point at x=1.
+PASS: divergent auxiliary v=-1/(t+zU), orders h=0..6, and all recovered jets at x=1.
+
+
+### verify_weft_membership.py
+PASS: 18 symbolic monomial comparisons, N=1..4 including h>N.
+PASS: N^2(N-1) conflicts; N^3 factors in the single unbounded product.

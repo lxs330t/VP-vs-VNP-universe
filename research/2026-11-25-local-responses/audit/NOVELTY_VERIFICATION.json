@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-25",
+  "scope": "Novelty and attribution audit; no external Lean build; previous seven mathematical scripts unchanged and not rerun in this follow-up.",
+  "independent_reviews": [
+    "OA_DIRECT_ROUTE.md",
+    "PARAMETERIZED_LITERATURE.md",
+    "INDEPENDENT_NOVELTY_AUDIT.md"
+  ],
+  "math_render": {
+    "count": 1523,
+    "errors": []
+  },
+  "local_links": {
+    "files": 23,
+    "broken": []
+  },
+  "history_integrity": {
+    "historical_entries_checked": 873,
+    "changed": []
+  },
+  "pdfs": [
+    {
+      "file": "VPVNP_Novelty_Audit_20261125.pdf",
+      "bytes": 227663,
+      "layout_warnings": [],
+      "pages": 6
+    },
+    {
+      "file": "VPVNP_Comparison_Report_20261125.pdf",
+      "bytes": 269142,
+      "layout_warnings": [],
+      "pages": 8
+    }
+  ],
+  "pdf_visual_review": "All pages reviewed via contact sheets; final reference layout rechecked; no overfull boxes or missing-glyph warnings."
+}

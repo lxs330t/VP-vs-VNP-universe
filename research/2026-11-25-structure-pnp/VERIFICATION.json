@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "date": "2026-11-25",
+  "arithmetic": "exact symbolic rational/algebraic arithmetic",
+  "sympy_version": "1.14.0",
+  "checks": [
+    "Four-mode Gaussian unitary maps crossing to GHZ magic state",
+    "Sixteen Majorana columns are exactly orthonormal",
+    "Ordinary/signed crossing defects and two-term correction",
+    "Hermite endpoint identities for h=0..6",
+    "Known Gaussian-rank coefficient inequalities for k=1..30",
+    "Pluecker identity and all nine cut ranks",
+    "Closed recurrence formula checked symbolically for eight levels",
+    "Off-cube mixed jets vanish through total order three",
+    "All two-bit cube mixed positive jets vanish through total order two",
+    "Arbitrary symbolic weights obey the Birkhoff cubic",
+    "Linear determinant certificate vanishes identically on every symbolic source",
+    "Tensor-product witness ranks checked for one, two, and three blocks",
+    "Exact complex two-determinant representation of permanent_3",
+    "Robust rank bound singular spectrum and 27/25 constant",
+    "General-linear-substitution counterexample violates the restricted source bound"
+  ],
+  "pluecker_cut_ranks": [
+    [
+      4,
+      4,
+      1
+    ],
+    [
+      4,
+      1,
+      4
+    ],
+    [
+      1,
+      4,
+      4
+    ]
+  ],
+  "determinant_tensor_ranks": [
+    {
+      "blocks": 1,
+      "target": 3,
+      "source_example": 2
+    },
+    {
+      "blocks": 2,
+      "target": 9,
+      "source_example": 4
+    },
+    {
+      "blocks": 3,
+      "target": 27,
+      "source_example": 8
+    }
+  ],
+  "scope": "Finite checks supplement the written analytic proofs; they do not establish asymptotic claims, literature priority, or P vs NP.",
+  "lean_build_performed": false,
+  "weighted_determinant_suite": {
+    "status": "PASS",
+    "script": "verify_weighted_determinants.py",
+    "checks": [
+      "Symbolic cubic relation and rank-2 source certificate",
+      "Frobenius isometry and exact normalized singular spectrum",
+      "Hölder moment 25/54 and robust base 27/25",
+      "Complex and real zero-weight two-term permanent_3 identities",
+      "All 720 permutations for a 6x6 block restriction",
+      "512 signed test matrices under arbitrary diagonal-dominant weights",
+      "Joint column-partition isometry, source factorization, ranks, and full target spectrum for n=4,5,6"
+    ],
+    "joint_column_maps": [
+      {
+        "n": 4,
+        "partitions": 4,
+        "coefficients": 24,
+        "source_rank": 8,
+        "target_rank": 12
+      },
+      {
+        "n": 5,
+        "partitions": 10,
+        "coefficients": 120,
+        "source_rank": 20,
+        "target_rank": 30
+      },
+      {
+        "n": 6,
+        "partitions": 20,
+        "coefficients": 720,
+        "source_rank": 80,
+        "target_rank": 180
+      }
+    ]
+  }
+}

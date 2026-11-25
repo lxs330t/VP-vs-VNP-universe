@@ -1,0 +1,114 @@
+\section{最优修正：数值在加性 L 内只依赖输出}
+\label{sec:geometry}
+
+\subsection{块对角秩分解与覆盖接口}
+固定切分 $S$ 及 $Q\subseteq\partial S$。对 $\alpha\in[n]^Q$，令 $\HH_{S,\alpha}$ 为 $S$ 侧所有关联于 $Q$ 的端点都固定标签 $\alpha$ 的坐标子空间。其余坐标张成 $\HH_{S,\mathrm{bad}}$，所以
+\[
+\HH_S=\left(\bigoplus_{\alpha\in[n]^Q}\HH_{S,\alpha}\right)
+\oplus\HH_{S,\mathrm{bad}}.
+\]
+这里已经排除了\emph{同一侧}关联边在 $Q$ 处发生的冲突，而不只是检查两侧各选一个代表标签。
+完全 $Q$ 一致子空间是
+\begin{equation}
+\mathcal C_{S,Q}:=\operatorname{im}P_Q
+=\bigoplus_{\alpha\in[n]^Q}
+\HH_{S,\alpha}\otimes\HH_{S^c,\alpha}.
+\label{eq:consistentblocks}
+\end{equation}
+对 $G\in\mathcal C_{S,Q}$，矩阵 $\Flat_S(G)$ 为对角块 $M_\alpha$ 的直和，并在坏行、坏列上为零。因此
+\[
+\rank_S G=\sum_\alpha\rank M_\alpha.
+\]
+逐块做普通矩阵秩分解，恰得 $\rank_SG$ 个乘积项；每项在 $Q$ 的\emph{全部关联边}上固定同一个 $\alpha$。因子允许任意复系数，此结论不依赖非负性。
+
+每个这样的项在 $T$ 的合法坐标上最多支撑 $n^{v-|Q|}$ 个赋值。若 $T$ 是 $R$ 个至少固定 $t$ 个标签的项之和，则每个合法坐标至少落入某项的支撑，否则该位置总和为零。于是
+\begin{equation}
+n^v\le Rn^{v-t},\qquad R\ge n^t.
+\label{eq:cover}
+\end{equation}
+复系数之间可以任意抵消，但抵消不能创造所有项都不支撑的坐标。这就是式 \eqref{eq:basiclower} 的准确来源。
+
+\subsection{两种成本与精确比较}
+令 $\mathcal M_t(T)$ 表示所有满足 $\sum_SG_S=T$、且每个非零 $G_S$ 对某个共同 $t$ 元集 $Q_S\subseteq\partial S$ 一致的分组。定义
+\begin{equation}
+\Omega_t(T):=\min_{G\in\mathcal M_t(T)}\rho(G),\qquad
+D_t(F):=\min_{G\in\mathcal M_t(T)}\rho(F-G).
+\label{eq:twocosts}
+\end{equation}
+可行集为空时置为 $+\infty$；非空时整数值最小值存在，不需要紧性、边界秩或极限论证。
+
+\begin{theorem}[本轮推导：修正成本比较]
+只要可行集非空，任意精确前沿 $F$ 满足
+\begin{equation}
+\boxed{|D_t(F)-\Omega_t(T)|\le\rho(F).}
+\label{eq:distance}
+\end{equation}
+两个同输出前沿 $F,F'$ 还满足
+\begin{equation}
+|D_t(F)-D_t(F')|\le\rho(F-F')\le\rho(F)+\rho(F').
+\label{eq:transportcost}
+\end{equation}
+\end{theorem}
+\begin{proof}
+逐切分使用矩阵秩次可加性，对任意可行 $G$ 有
+\[
+\rho(G)\le\rho(F)+\rho(F-G),\qquad
+\rho(F-G)\le\rho(F)+\rho(G).
+\]
+分别取最小值即得第一式。第二式由
+\[
+\rho(F'-G)\le\rho(F'-F)+\rho(F-G)
+\]
+取最小值再交换 $F,F'$ 得到。
+\end{proof}
+若已有 $F$ 的修正 $E$，转到 $F'$ 的显式公式是
+\[
+E'_S=F'_S-F_S+E_S.
+\]
+它保留同一组 $G_S$ 及每组的那个 $Q_S$，不引入分组量词上的偷换。
+
+对真实前沿 $\rho(F)\le L$，最优修正数值与输出成本最多相差 $L$。\textbf{这没有否定门图的用途；它说明门图必须用于构造新的低秩可行见证。}最优化后的 $D_t(F)$ 不会因我们称其为“同源修正”就额外携带可直接使用的生成成本上界。
+
+\subsection{同切分不同标签集合不可自动合并}
+若允许按 $(S,Q)$ 带标签分组，定义 $\Omega_t^{\mathrm{tag}}$。令 $\mathsf P_t(T)$ 是每项可独立选切分、$Q$ 和固定标签的最少强固定乘积项数。块对角分解及同标签合并给
+\begin{equation}
+\Omega_t^{\mathrm{tag}}(T)=\mathsf P_t(T)\le\Omega_t(T).
+\label{eq:tagged}
+\end{equation}
+但最后的不等式不能仅凭定义改成等号。
+
+例如同一切分有两个边界点 $u,w$，行列标签顺序均取 $(u,w)$，令
+\[
+a=e_{(1,1)},\quad b_1=e_{(1,2)},\quad b_2=e_{(2,1)},
+\qquad G_1=ab_1^T,\quad G_2=ab_2^T.
+\]
+$G_1$ 在 $u$ 强固定标签 $1$ 却在 $w$ 冲突，$G_2$ 情形相反。总和 $a(b_1+b_2)^T$ 仍然秩一，却没有一个共同一致边界点。把内部顶点标签固定为 $1$ 即可嵌入 $C_4$ 的连续两边切分。
+带标签松弛仍足以支持覆盖下界，所以值得研究；但它是明确的放宽。标签集合数量只有 $e^{O(k)}$ 并不自动给出原分组模型的秩转换，因为搬到另一切分可能改变矩阵秩。
+
+\subsection{一般图上的精确上下界}
+\begin{lemma}
+对每个图和每个切分，
+\begin{equation}
+\rank_S T_{H,n}=n^{|\partial S|}.
+\label{eq:flatgraph}
+\end{equation}
+\end{lemma}
+\begin{proof}
+在行侧和列侧内部，把端点坐标按顶点重排。每个跨切分顶点 $u$ 贡献局部矩阵
+\[
+\sum_{a=1}^n |a\rangle^{\otimes d_S(u)}
+\big(\langle a|^{\otimes d_{S^c}(u)}\big),
+\]
+两侧各有 $n$ 个独立坐标向量，故秩为 $n$。不跨切分的顶点只贡献一个非零行向量或列向量，秩因子为 $1$。整体矩阵是这些局部矩阵的 Kronecker 乘积，秩相乘即得结论。此处仅重排\emph{切分内}坐标，没有非法拆开边变量组来改变切分。
+\end{proof}
+令
+\[
+b_t(H)=\min\{|\partial S|:S\in\BB,\ |\partial S|\ge t\}.
+\]
+只要存在这样的切分，把 $T$ 全放在达到最小值的一组中，结合覆盖和比较定理，得到
+\begin{equation}
+\boxed{n^t\le\Omega_t(T)\le n^{b_t(H)},\qquad
+n^t-\rho(F)\le D_t(F)\le n^{b_t(H)}+\rho(F).}
+\label{eq:generalbounds}
+\end{equation}
+若 $b_t(H)=t$，则 $\Omega_t(T)=n^t$。对于主扩张图，$b_t(H)\ge\beta k$，这个构造仍付出 $n^{\Theta(k)}$ 级成本，未达到目标预算。

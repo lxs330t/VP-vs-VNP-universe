@@ -1,0 +1,140 @@
+{
+  "determinant": {
+    "symbolic": [
+      {
+        "n": 2,
+        "slots": 0,
+        "identity": true
+      },
+      {
+        "n": 3,
+        "slots": 9,
+        "identity": true
+      },
+      {
+        "n": 4,
+        "slots": 32,
+        "identity": true
+      }
+    ],
+    "integer_instances": 22
+  },
+  "support": {
+    "target_degree2_rank": 21,
+    "conditional_degree2_rank": 15,
+    "same_parity_pair_test_rank": 6,
+    "conditional_pair_test_rank": 0,
+    "even_odd_cubic_exponents": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "active_support_patterns_verified": 64,
+    "hilbert_counts": [
+      {
+        "degree": 0,
+        "target": 1,
+        "budget1": 1,
+        "budget2": 1
+      },
+      {
+        "degree": 1,
+        "target": 6,
+        "budget1": 6,
+        "budget2": 6
+      },
+      {
+        "degree": 2,
+        "target": 21,
+        "budget1": 15,
+        "budget2": 21
+      },
+      {
+        "degree": 3,
+        "target": 55,
+        "budget1": 24,
+        "budget2": 54
+      },
+      {
+        "degree": 4,
+        "target": 120,
+        "budget1": 33,
+        "budget2": 114
+      },
+      {
+        "degree": 5,
+        "target": 231,
+        "budget1": 42,
+        "budget2": 210
+      },
+      {
+        "degree": 6,
+        "target": 406,
+        "budget1": 51,
+        "budget2": 351
+      },
+      {
+        "degree": 7,
+        "target": 666,
+        "budget1": 60,
+        "budget2": 546
+      },
+      {
+        "degree": 8,
+        "target": 1035,
+        "budget1": 69,
+        "budget2": 804
+      }
+    ]
+  },
+  "partial_homogenization": [
+    {
+      "run": 0,
+      "registers": 4,
+      "verified_grades": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "run": 1,
+      "registers": 4,
+      "verified_grades": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "run": 2,
+      "registers": 4,
+      "verified_grades": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "run": 3,
+      "registers": 4,
+      "verified_grades": [
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "arithmetic": "Python Fraction exact rational sparse polynomials",
+  "all_passed": true
+}

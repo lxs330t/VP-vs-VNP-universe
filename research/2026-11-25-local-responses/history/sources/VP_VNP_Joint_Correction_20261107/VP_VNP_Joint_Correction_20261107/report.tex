@@ -1,0 +1,42 @@
+\input{preamble}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{1.6cm}
+{\sffamily\Large VP vs VNP 研究记录\par}
+\vspace{0.9cm}
+{\sffamily\bfseries\LARGE 共同修正的总秩\par}
+\vspace{0.4cm}
+{\Large 真实门图、反向响应与一致块的生成成本\par}
+\vspace{1.2cm}
+{\large 本轮整理：2026-11-07（北京时间）\par}
+\vspace{1.4cm}
+\begin{minipage}{0.91\textwidth}
+\textbf{结论状态。}尚未证明扩张图目标上的
+\[
+\sum_S\rank\Flat_S(E_S)
+\le \exp(O(k\log k))L^{O(\log k)}.
+\]
+本报告没有得到一般算术电路的超多项式下界，也没有证明 $\VP\ne\VNP$。
+
+本轮闭合了：最优修正成本的精确比较；真实停止空间无法一致化的显式反例及其最优修正；全部反向响应与门对响应的联合门数；一个在固定门图上可用线性代数检验、且一旦满足就自动具有所需秩预算的充分条件；连通路径和偶环上的最优修正反例；正背景正规形的准确接口；标签一致性谓词的常数 discrepancy 下界。
+
+\textbf{最有用的正面接口。}同一门图的反向响应能够通过精确抵消生成原停止空间没有的一致方向。问题可以进一步检验为：用至多 $O(\log k)$ 个共同门源的乘积张成的空间，是否已足以包含扩张图目标所需的一致块。其维数预算已证，所需包含关系未证。
+\end{minipage}
+\vfill
+{\small 范围：复数域、非一致、二输入、无除法、允许任意复常数及门复用。\par}
+{\small 所有“本轮推导”均给出自含证明；不据此主张文献首创。\par}
+\end{titlepage}
+\tableofcontents
+\clearpage
+\input{sections/01_model}
+\input{sections/02_geometry}
+\input{sections/03_stop_spaces}
+\input{sections/04_source_closure}
+\input{sections/05_cycle}
+\input{sections/06_syzygies}
+\input{sections/07_positive_background}
+\input{sections/08_discrepancy}
+\input{sections/09_audit}
+\input{references}
+\end{document}

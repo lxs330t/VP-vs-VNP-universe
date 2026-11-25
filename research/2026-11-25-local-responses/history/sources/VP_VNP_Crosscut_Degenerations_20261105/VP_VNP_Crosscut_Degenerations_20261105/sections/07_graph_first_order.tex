@@ -1,0 +1,386 @@
+\section{共同基点的任意多切分一阶退化：图目标的完整排除}
+\label{sec:graph-common-center}
+
+本节保留原来的完整边 parties，并只使用上一轮图相位环面
+$K_H$ 及其零权标签刻画。新的输入是：多个不同切分的 Segre 簇
+在共同基点处的切空间之和，组成一个秩恒定的代数向量丛。
+这允许在保持目标包含关系的同时把共同基点固定下来，
+无需假设某一组四个或更多去边界化原子各自仍属于最终极限平面。
+
+以下先用一般的 $k$ 个向量空间 $V_e$ 论证几何部分，随后取
+$V_e=\mathcal H_e=\mathbb C^n\otimes\mathbb C^n$。
+对非平凡二分切分 $S\mid S^c$，记
+\[
+X_S=\operatorname{Seg}(\mathbb P\mathcal H_S\times
+\mathbb P\mathcal H_{S^c})\subseteq\mathbb P\mathcal H,
+\qquad \mathcal H_S=\bigotimes_{e\in S}V_e.
+\]
+对 $[p]\in X_S$，$\widehat T_pX_S$ 表示其仿射锥切空间。
+若 $p=a\otimes b\ne0$，则
+\[
+\widehat T_pX_S
+=\mathcal H_S\otimes b+a\otimes\mathcal H_{S^c}.
+\tag{G1}
+\]
+它只依赖 $[p]$，不依赖非零代表的缩放。
+
+\subsection{交集、切空间和及其恒定秩}
+
+令 $\Sigma$ 为任意有限非空切分族。
+以所有切分的成员关系定义 $[k]$ 的共同细分
+$\pi(\Sigma)=\{B_1,\ldots,B_s\}$：
+两个原始因子属于同一块，当且仅当每个 $S\in\Sigma$ 都把它们放在同一侧。
+令 $W_j=\bigotimes_{e\in B_j}V_e$。
+
+\begin{lemma}[切分 Segre 的交集及 clean intersection]
+\label{lem:graph-clean-intersection}
+有
+\[
+Y_\Sigma:=\bigcap_{S\in\Sigma}X_S
+=\operatorname{Seg}\bigl(\mathbb PW_1\times\cdots\times\mathbb PW_s\bigr).
+\tag{G2}
+\]
+该等式在每个非零坐标仿射图中也作为闭子概形成立。
+对 $[p]\in Y_\Sigma$，有
+\[
+\bigcap_{S\in\Sigma}\widehat T_pX_S=\widehat T_pY_\Sigma.
+\tag{G3}
+\]
+此外
+\[
+V_\Sigma(p):=\sum_{S\in\Sigma}\widehat T_pX_S
+\tag{G4}
+\]
+的维数与 $[p]\in Y_\Sigma$ 无关，且
+$[p]\mapsto V_\Sigma(p)$ 是到某一固定 Grassmannian 的正则映射。
+\end{lemma}
+
+\begin{proof}
+在一个张量坐标非零的仿射图中，将该坐标归一化为 $1$，并把各因子的
+对应基向量称为第 $0$ 个基向量。
+记 $m_I$ 为任意多重坐标，其中 $I$ 记录非零局部坐标的位置及取值，
+$m_\varnothing=1$。
+沿切分 $S$ 的秩一矩阵条件等价于
+\[
+m_I=m_{I\cap S}\,m_{I\cap S^c}
+\quad\text{对全部多重坐标 }I.
+\tag{G5}
+\]
+这在任意交换基环上均成立，只需归一化枢轴是单位：
+它正是所有含该枢轴的 $2\times2$ 子式方程。
+依次使用全部切分，将任意 $m_I$ 拆成
+\[
+m_I=\prod_{j=1}^s m_{I\cap B_j}.
+\]
+这就是共同细分的 Segre 方程，反向包含直接成立。
+因此得到集合及局部概形层面的 (G2)。
+
+将 $p$ 写成 $p_1\otimes\cdots\otimes p_s$，并在每块选补空间
+$W_j=\mathbb Cp_j\oplus E_j$。
+定义直和分量
+\[
+\mathcal H_R=
+\bigotimes_{j\in R}E_j\otimes
+\bigotimes_{j\notin R}\mathbb Cp_j,
+\qquad R\subseteq[s].
+\]
+对每个切分 $S$，以 $J(S)=\{j:B_j\subseteq S\}$ 表示其块集合，则
+\[
+\widehat T_pX_S
+=\bigoplus_{R\subseteq J(S)\text{ 或 }R\subseteq J(S)^c}
+\mathcal H_R.
+\tag{G6}
+\]
+如果 $R$ 同时含两个不同细分块，就有某个切分把它们分开。
+所以各切空间的交恰好保留 $|R|\le1$ 的分量，
+即 $\widehat T_pY_\Sigma$，证明 (G3)。
+
+切空间之和的维数则是
+\[
+\dim V_\Sigma(p)=
+\sum_{\substack{R\subseteq[s]:\ \exists S\in\Sigma,\\
+R\subseteq J(S)\text{ 或 }R\subseteq J(S)^c}}
+\prod_{j\in R}(\dim W_j-1).
+\tag{G7}
+\]
+空乘积为 $1$。该值不依赖 $p$。
+切空间构成代数向量丛；将它们映到平凡丛 $Y_\Sigma\times\mathcal H$ 后相加，
+由恒定秩得到一个像子丛。等价地，在非零最大子式的局部图上选一组像基，
+即可直接得到到 Grassmannian 的正则映射。
+\end{proof}
+
+\paragraph{与已有文献的关系。}
+不同分划对应 Segre 簇的交集结构也出现在
+Gesmundo--Han--Lovitz，\emph{Linear preservers of secant varieties and other varieties of tensors}，
+arXiv:2407.16767v2，第 6 节（partition varieties）中：
+\url{https://arxiv.org/html/2407.16767v2}。
+上面补出本题所需的局部概形方程、切空间交与恒定秩证明。
+这些事实不应被误称为一般高阶共同退化的去边界化定理。
+
+\subsection{保持一阶实现的共同基点固定化}
+
+\begin{proposition}[共同一阶空间的闭纤维]
+\label{prop:graph-fixed-common-center}
+设代数环面 $K$ 按原始 factors 局部作用于 $\mathcal H$，
+且 $W\subseteq\mathcal H$ 为 $K$-稳定子空间。
+若存在 $[p]\in Y_\Sigma$ 使 $W\subseteq V_\Sigma(p)$，
+则也存在被 $K$ 射影固定的 $[p_0]\in Y_\Sigma$，使
+\[
+W\subseteq V_\Sigma(p_0).
+\tag{G8}
+\]
+特别地，若目标直线 $\mathbb CT$ 被 $K$ 保持，
+则 $T\in V_\Sigma(p)$ 的存在性也可由 $K$-固定共同基点实现。
+\end{proposition}
+
+\begin{proof}
+由前一引理，$[p]\mapsto V_\Sigma(p)$ 为正则映射。
+包含固定 $W$ 的 Grassmannian 点构成闭集，故
+\[
+\mathcal F_{W,\Sigma}
+=\{[p]\in Y_\Sigma:W\subseteq V_\Sigma(p)\}
+\]
+是非空射影闭集。
+局部作用保持每个 $X_S$，所以
+$gV_\Sigma(p)=V_\Sigma(gp)$。
+由 $gW=W$ 可知该纤维 $K$-稳定。
+
+将任一非零代表 $p$ 分成有限个环面权分量。
+选择一个整数一参数子群，使所有不同权的指数互异，取其最低权射影极限。
+极限仍属于上述闭纤维，并由单个权向量代表，故被整个 $K$ 射影固定。
+\end{proof}
+
+\paragraph{此处没有遗漏的闭性条件。}
+一般多中心表达 $\sum_i\widehat T_{p_i}X_{S_i}$ 的维数会在中心变化时跳降，
+不能直接对其使用同一个论证。本命题使用的是\emph{一个共同基点}，
+恒定秩 (G7) 正是保证闭纤维的必要步骤。
+
+\subsection{图零权柱集控制所有共同基点一阶方向}
+
+恢复图模型与相位环面 $K_H$。
+对任意切分 $S$，$\partial S$ 是同时关联两侧边的顶点集。
+记归一化图目标为 $\Psi_H$。
+
+\begin{lemma}[权原子的切空间零权支撑]
+\label{lem:graph-eigenatom-tangent}
+若 $[p]\in X_S$ 被 $K_H$ 固定，则
+$P_0(\widehat T_pX_S)$ 的一致标签坐标支撑
+包含于至多两个 $\partial S$-赋值柱集。
+若 $p$ 本身为全局零权，则至多需要一个柱集。
+\end{lemma}
+
+\begin{proof}
+写 $p=a\otimes b$。全局原子为权向量意味着其两侧都为权向量：
+可以逐个群元素使用秩一张量分解唯一性，或使用
+非零总权集合等于两侧权集合之和这一事实。
+设两侧权为 $\lambda,\mu$。
+由 (G1)，
+\[
+P_0(\widehat T_pX_S)
+=\mathcal H_{S,-\mu}\otimes b
++a\otimes\mathcal H_{S^c,-\lambda}.
+\tag{G9}
+\]
+对图相位环面，能够与固定半侧权配成全局零权的部分，
+若非零，就对应唯一边界赋值 $\alpha\in[n]^{\partial S}$。
+因此上式两项各自至多覆盖一个柱集。
+若 $\lambda+\mu=0$，两个柱集对应相同赋值，故合计一个。
+\end{proof}
+
+\begin{theorem}[任意多切分的共同基点一阶图界]
+\label{thm:graph-common-center-first-order}
+设 $\Sigma\subseteq\mathcal B$，且 $W$ 为 $K_H$-稳定子空间。
+若存在 $[p]\in\bigcap_{S\in\Sigma}X_S$，使
+$W\subseteq\sum_{S\in\Sigma}\widehat T_pX_S$，则
+\[
+\boxed{
+\|P_W\Psi_H\|^2
+\le \min\left(1,\ 2\sum_{S\in\Sigma}n^{-b_H(S)}\right)
+\le\min(1,2|\Sigma|n^{-b}).
+}
+\tag{G10}
+\]
+尤其，只要
+\[
+2\sum_{S\in\Sigma}n^{-b_H(S)}<1,
+\tag{G11}
+\]
+就不存在任何共同基点 $p$ 使
+$\Psi_H\in\sum_{S\in\Sigma}\widehat T_pX_S$。
+最后一个结论不要求预先给出不变 $W$：取 $W=\mathbb C\Psi_H$ 即可。
+\end{theorem}
+
+\begin{proof}
+先由命题 \ref{prop:graph-fixed-common-center} 固定共同基点，
+得到 $K_H$-权原子 $p_0$，同时保留同一个 $W$ 及其包含关系。
+由前一引理，各切空间的零权部分合计最多覆盖所列柱集。
+每个 $\partial S$-赋值柱集在均匀图目标中的平方质量为
+$n^{-b_H(S)}$。
+因此对任意
+$F\in\sum_{S\in\Sigma}\widehat T_{p_0}X_S$，有
+\[
+|\langle\Psi_H,F\rangle|^2
+=|\langle P_C\Psi_H,P_0F\rangle|^2
+\le\left(2\sum_{S\in\Sigma}n^{-b_H(S)}\right)\|F\|^2,
+\]
+其中 $C$ 为所有相关柱集之并。
+对 $F\in W\setminus\{0\}$ 取归一化相关的上确界，得到 (G10)。
+若 $F=\Psi_H$ 则得到与 (G11) 矛盾的不等式 $1<1$。
+\end{proof}
+
+\paragraph{同时容纳全部允许切分。}
+按无向二分计数，$|\mathcal B|\le2^{k-1}$。
+因此 $n^b>2^k$ 时，图目标不属于\emph{任何共同基点}处的全部平衡切空间之和。
+在 $b\ge\beta k$ 的扩张图族中，只需 $n^\beta>2$。
+这一点排除了同一中心的任意多分支一阶构造，但没有排除任意高阶共同退化。
+
+\subsection{全部二原子极限平面的图界}
+
+\begin{lemma}[两分支任意接触阶可降为共同一阶方向]
+\label{lem:graph-two-branch-contact}
+设 $x(t)\in\widehat X_S\setminus\{0\}$、
+$y(t)\in\widehat X_T\setminus\{0\}$ 为形式或收敛曲线，
+在 $t\ne0$ 时线性独立，且射影极限相同为 $[p]\in X_S\cap X_T$。
+若
+\[
+W=\lim_{t\to0}\operatorname{span}\{x(t),y(t)\},
+\]
+则
+\[
+W\subseteq\widehat T_pX_S+\widehat T_pX_T.
+\tag{G12}
+\]
+此结论不要求两曲线的接触阶为一。
+\end{lemma}
+
+\begin{proof}
+归一化一个在 $p$ 处非零的共同枢轴为 $1$。
+设 $h$ 为 $x(t)-y(t)$ 首次非零的阶数，
+于是 $x(t)\equiv y(t)\pmod{t^h}$。
+在局部环 $\mathbb C[[t]]/(t^h)$ 上，
+共同截断张量同时满足两个切分的秩一方程，枢轴仍为单位。
+由 (G5) 的环上证明，它因子化为两个切分共同细分的 Segre 张量。
+将各细分块的边际坐标任意提升到 $\mathbb C[[t]]$，
+得到 $z(t)\in\widehat Y_{\{S,T\}}$，使
+$x(t)-z(t),y(t)-z(t)$ 均被 $t^h$ 整除。
+
+因为 $x(t),z(t)$ 位于 $X_S$ 中，并且具有相同的 $h-1$ 阶 jet，
+将定义多项式作一阶 Taylor 展开可得
+\[
+u=[t^h](x-z)\in\widehat T_pX_S.
+\]
+同理 $v=[t^h](y-z)\in\widehat T_pX_T$。
+于是 $[t^h](x-y)=u-v$ 属于两切空间之和。
+该向量的枢轴坐标为零且非零，故与枢轴为 $1$ 的 $p$ 独立。
+极限平面为 $\operatorname{span}\{p,u-v\}$，证明结论。
+\end{proof}
+
+\begin{corollary}[不变二割极限平面的无条件图界]
+\label{cor:graph-all-border-two}
+若 $W\in\mathcal S_2(X_{\mathcal B})$ 且 $K_HW=W$，则
+\[
+\boxed{\|P_W\Psi_H\|^2\le\min(1,4n^{-b}).}
+\tag{G13}
+\]
+因此 $n^b>4$ 时有
+$\underline{\operatorname{bpr}}_{\mathcal B}(\Psi_H)>2$。
+\end{corollary}
+
+\begin{proof}
+切分类型只有有限种，故可在一对固定的切分 $S,T$ 上取得相应极限。
+闭包中的点可由代数曲线取得（取闭包中经过该点、一般点在给定稠密构造集的曲线，
+再归一化并作必要有限分歧参数代换）。
+令两个原子的射影极限为 $[p],[q]$。
+若两者不同，则 $W=\operatorname{span}\{p,q\}$ 由两个真实原子张成。
+每个真实原子的两侧权集合 $P,Q$ 满足 $|P+Q|\le2$，因为其轨道张成空间包含于稳定的二维 $W$。由无挠和集不等式 $|P|+|Q|-1\le2$，相反权匹配至多 $\min(|P|,|Q|)\le1$；每个原子的零权部分因此至多占一个边界柱。两个原子共同给出 $\|P_W\Psi_H\|^2\le2n^{-b}$。
+若两者相同，则由引理 \ref{lem:graph-two-branch-contact}，
+$W\subseteq V_{\{S,T\}}(p)$。
+定理 \ref{thm:graph-common-center-first-order} 给出至多 $4n^{-b}$。
+最后，边界秩至多 $2$ 时可保持包含目标关系地取不变二割极限平面，
+与 $\Psi_H\in W$ 蕴含的投影范数 $1$ 矛盾。
+\end{proof}
+
+\paragraph{新的适用范围与尚未覆盖的情形。}
+本节覆盖了任意接触阶的两原子共同退化，并覆盖一个共同基点处任意多切分的一阶空间。
+它没有将一般 $r$ 原子共同极限降到这些情形。
+多个中心之间的线性依赖、高阶混合残差，以及在进一步固定化时出现的维数跳跃，
+均可能产生不在上述一阶空间中的方向。
+因此 (G13) 是严格的全二原子结论，尚不是 $r=n^D$ 时的一般下界。
+
+\subsection{多中心一阶实现：中心只需位于共同稳定小空间}
+
+共同基点不是控制一阶空间的唯一方式。
+若各实际中心已经位于一个小的稳定空间，
+可以直接计算两侧的权，无需对多中心切空间之和作任何闭性假设。
+
+\begin{theorem}[共同稳定中心空间的一阶图界]
+\label{thm:graph-multicenter-first-order}
+设 $Z\subseteq\mathcal H$ 为 $K_H$-稳定空间，$\dim Z=d$。
+取任意非零实际原子
+\[
+p_i=a_i\otimes b_i\in Z\cap\widehat X_{S_i},
+\qquad i=1,\ldots,m,
+\]
+其切分完全任意，中心不必为权向量，也不必相同。
+设 $P_i=\operatorname{wt}(a_i)$、$Q_i=\operatorname{wt}(b_i)$。
+则对所有
+$F\in\sum_{i=1}^m\widehat T_{p_i}X_{S_i}$，有
+\[
+\boxed{
+|\langle\Psi_H,F\rangle|^2
+\le
+\left[\sum_{i=1}^m(|P_i|+|Q_i|)n^{-b_H(S_i)}\right]\|F\|^2
+\le m(d+1)n^{-b}\|F\|^2.
+}
+\tag{G14}
+\]
+所以任何子空间 $W\subseteq\sum_i\widehat T_{p_i}X_{S_i}$ 均满足
+\[
+\|P_W\Psi_H\|^2\le\min(1,m(d+1)n^{-b}).
+\tag{G15}
+\]
+这里不要求 $W$ 或切空间之和自身稳定。
+\end{theorem}
+
+\begin{proof}
+由于 $p_i=a_i\otimes b_i$，其非零总权集合恰为 $P_i+Q_i$：
+同一总权的不同半侧权配对处于直和块中，不能相互消去。
+环面轨道的线性张成空间维数因此为 $|P_i+Q_i|$。
+又因 $p_i\in Z$ 且 $Z$ 稳定，得到
+\[
+|P_i+Q_i|\le d.
+\]
+字符格的无挠和集不等式给出
+\[
+|P_i|+|Q_i|\le |P_i+Q_i|+1\le d+1.
+\tag{G16}
+\]
+
+将 $a_i,b_i$ 分解为半侧权分量，则
+\[
+P_0(\widehat T_{p_i}X_{S_i})
+=
+\sum_{\mu\in Q_i}\mathcal H_{S_i,-\mu}\otimes b_{i,\mu}
++\sum_{\lambda\in P_i}a_{i,\lambda}\otimes\mathcal H_{S_i^c,-\lambda}.
+\tag{G17}
+\]
+每一个非零求和项均只能占据一个边界赋值柱集。
+因此任意 $P_0F$ 的支撑都落在至多所列数量的柱集之并 $C$ 中。
+于是
+\[
+|\langle\Psi_H,F\rangle|^2
+=|\langle P_C\Psi_H,P_0F\rangle|^2
+\le\|P_C\Psi_H\|^2\|P_0F\|^2
+\le\left[\sum_i(|P_i|+|Q_i|)n^{-b_H(S_i)}\right]\|F\|^2.
+\]
+使用 (G16) 得到 (G14)，再对 $F\in W$ 取上确界得到 (G15)。
+\end{proof}
+
+\paragraph{对不变极限平面的准确用途。}
+若一个 $r$ 维不变极限平面 $W$ 含至多 $r$ 个实际原子中心，
+且已知 $W$ 属于这些中心的切空间之和，
+取 $Z=W$ 就给出 $\|P_W\Psi_H\|^2\le r(r+1)n^{-b}$。
+若只知 $\Psi_H$ 属于该切空间之和，同样得到
+$1\le r(r+1)n^{-b}$ 的必要条件。
+不过，一般高阶共同极限不保证具有这样的多中心一阶实现；
+本定理不包含这一尚未证明、而且一般情况下会失败的正规化步骤。

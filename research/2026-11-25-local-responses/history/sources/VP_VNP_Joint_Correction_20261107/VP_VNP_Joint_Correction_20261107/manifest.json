@@ -1,0 +1,145 @@
+{
+  "report": "VP_VNP_Joint_Correction_Rank.pdf",
+  "files": [
+    {
+      "path": "README.txt",
+      "bytes": 1820,
+      "sha256": "ad3661170232713cc7dab39389a2a83124f7ffdc623e9d52f8c0e05227f3f338"
+    },
+    {
+      "path": "VP_VNP_Joint_Correction_Rank.pdf",
+      "bytes": 405061,
+      "sha256": "dc1412d36617c18e87fffff486f7b59f662891191b4136637e8843ceba6c06ba"
+    },
+    {
+      "path": "checks/exact_checks.json",
+      "bytes": 1941,
+      "sha256": "69fe9c1357fb2da2056d2bd1c82afa54b7713793b4a632712042623df9167ac6"
+    },
+    {
+      "path": "checks/exact_checks.py",
+      "bytes": 3205,
+      "sha256": "5954ea7531ce71e220ceb7ae22475863441ddf25b801c4617b36340842717710"
+    },
+    {
+      "path": "checks/pdf_build_check.json",
+      "bytes": 3114,
+      "sha256": "6de17513748a0c5680e015f16ff4a8abe47d0cff49403aa2e65ff17d9672794a"
+    },
+    {
+      "path": "checks/verify_joint_adjoint.py",
+      "bytes": 4671,
+      "sha256": "18538549ce67ed86beb43574a15233e0922e2339850c2b0d33bb51d8c1fff8e3"
+    },
+    {
+      "path": "checks/verify_joint_adjoint_results.json",
+      "bytes": 597,
+      "sha256": "4dc4a7f440c5bf6ff7c3c8364feeea3f105286c26091a461957dfb70dff380ce"
+    },
+    {
+      "path": "checks/verify_stop_space.py",
+      "bytes": 4477,
+      "sha256": "2383311ca7bd0a508d9c86a3cd4510de5fabcbff77ac54989af75a1e66e6e110"
+    },
+    {
+      "path": "checks/verify_stop_space_results.json",
+      "bytes": 1283,
+      "sha256": "58cf3dc5aebf2df29ba1ea9251456c8f037ec93ce4f15688df5cebc157e4ddd1"
+    },
+    {
+      "path": "preamble.tex",
+      "bytes": 2278,
+      "sha256": "2bd9c9f61ffd0e5ff078d27a44ca395eb3562f643a97eab2f511850236ff894d"
+    },
+    {
+      "path": "prior_work/VP_VNP_Partial_Pin_20261106.pdf",
+      "bytes": 458541,
+      "sha256": "edf44fcf5fa50dbe79b3de9c41eacd27aee4141bb5fe1529c477e6a996a257ab"
+    },
+    {
+      "path": "references.tex",
+      "bytes": 5096,
+      "sha256": "cee7d8cb7675e2f860e84d9455b14d73fbe30c51006b0548ee2826b886dbebf7"
+    },
+    {
+      "path": "report.tex",
+      "bytes": 1952,
+      "sha256": "2dd5d56f7a4f8526b887c31972b9cea16ad8bc7294cb5486e660887836b56905"
+    },
+    {
+      "path": "result_status.json",
+      "bytes": 2033,
+      "sha256": "0351beba4639edfefe1c3d62120558db3845502ee650fc5ed73c10470379c5be"
+    },
+    {
+      "path": "sections/01_model.tex",
+      "bytes": 6067,
+      "sha256": "5b83c1ca03269636fea9ae1d2187b260c5d48288f6c8861fc978e685fb8fdfc7"
+    },
+    {
+      "path": "sections/02_geometry.tex",
+      "bytes": 5473,
+      "sha256": "f281128ef3058a347c7bba2462d1d9e4204bb8d5581a54413df01e0f091232e1"
+    },
+    {
+      "path": "sections/03_stop_spaces.tex",
+      "bytes": 5373,
+      "sha256": "a3e14a4d8b9a55f2c38082a0ea845fc31ee94ff69b9025f4c43d79520dc12abe"
+    },
+    {
+      "path": "sections/04_source_closure.tex",
+      "bytes": 9932,
+      "sha256": "74c173433bcbba1061e10013f4b882c3235b503d98e9c5700ad3a4905b43f888"
+    },
+    {
+      "path": "sections/05_cycle.tex",
+      "bytes": 4195,
+      "sha256": "f75a708bb503b79f7a851de470123a928b489b5c7980d305c7fa734bb5b47b4d"
+    },
+    {
+      "path": "sections/06_syzygies.tex",
+      "bytes": 4719,
+      "sha256": "b8bc3a022fee394d5b86bcb2fc4e03080f88764655783b099356999b180e2cb2"
+    },
+    {
+      "path": "sections/07_positive_background.tex",
+      "bytes": 6190,
+      "sha256": "1474b92e5b6f41bcf8ca0f81aa8020224012338b04798db40c9fa00f2c6c9aae"
+    },
+    {
+      "path": "sections/08_discrepancy.tex",
+      "bytes": 2715,
+      "sha256": "52b369ea36c34e720264c4f025e27466ccf9a723e0cb29cf4c50e0272a590ded"
+    },
+    {
+      "path": "sections/09_audit.tex",
+      "bytes": 7097,
+      "sha256": "d7b2e186f50971ffbe886921b1090938ce461df5b61f67cfc19257d30917922e"
+    },
+    {
+      "path": "source_notes/adjoint_source_closure.md",
+      "bytes": 12533,
+      "sha256": "1ff7032f0851fb16b6c8c166d63ecbdb006fb6653974f1ba29fa8b005624b125"
+    },
+    {
+      "path": "source_notes/circuit_normalization_and_discrepancy.md",
+      "bytes": 19013,
+      "sha256": "418c08c96185230ffd692083be5e8a00a627fca5a079296500d07601815abe8d"
+    },
+    {
+      "path": "source_notes/geometry_results.md",
+      "bytes": 15407,
+      "sha256": "dca39824352cf98a4b5124354039f8bf6e75ce8b99d120dcf645effc261bf925"
+    },
+    {
+      "path": "source_notes/literature_notes.md",
+      "bytes": 6637,
+      "sha256": "7c521321a6ff4662511c4e8d59f3b1d83d825a08ee83ff9ce0c7306249698b50"
+    },
+    {
+      "path": "source_notes/stop_space_obstruction.md",
+      "bytes": 10915,
+      "sha256": "8f4746793405f4eb75ddbc84de8386c11375da7c9e3e45a86e7605606f4c5f32"
+    }
+  ]
+}

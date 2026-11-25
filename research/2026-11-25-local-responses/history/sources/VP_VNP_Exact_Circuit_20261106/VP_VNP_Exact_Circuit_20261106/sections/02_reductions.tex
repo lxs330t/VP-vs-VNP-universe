@@ -1,0 +1,140 @@
+\section{Eta、Rook Log 与图目标：归约方向及实际损失}
+本节复核研究包中的既有结果。新的工作应放在一般图电路的下界端；下述后端接口不会吞掉一个真正的超多项式下界。
+
+\subsection{匹配多项式和三次驻值成本}
+定义
+\[
+R_{N,h}(X)=\sum_{\substack{I,J\subseteq[N]\\|I|=|J|=h}}\per(X_{I,J}).
+\]
+每个 $h$ 匹配的系数为 $1$，没有额外 $h!$。固定 $h$ 行、只对列注入求和的 rectangular permanent 是另一个对象；列扫描和行子集状态给它 $O(Nh2^h)$ 门，不能据此上界上述对全部行集求和的 $R_{N,h}$。
+
+沿用 Eta 包的 $\nu(p)$：存在总次数至多三的 $A(X,Y)$，$Y\in\C^M$，在 $(0,y_0)$ 有 $A_Y=0$、$A_{YY}$ 可逆，形式隐函数 $y(X)$ 的临界值等于 $p(X)$；取最小 $M$。若 $p$ 有 $N$ 个外部变量、次数至多 $d$，则包内证明给出
+\begin{equation}
+\nu(p)\le2\size(p),\qquad
+\size(p)\le C_0(N+\nu(p)+1)^4(d+1)^2.
+\label{eq:nu-circuit}
+\end{equation}
+前向模拟可逐门引入 $z_i$ 及拉格朗日乘子 $\lambda_i$，取
+\[
+A=z_s+\sum_i\lambda_i(z_i-f_i(X,z_{<i})).
+\]
+门约束的 $z$-Jacobian $J$ 为单位三角；辅助 Hessian 的块矩阵为
+$\bigl(\begin{smallmatrix}B&J^T\\J&0\end{smallmatrix}\bigr)$，所以可逆。反向模拟平移基点后写为
+\[
+Hu+EX+Q(X,u)=0,
+\]
+$H$ 为常数可逆矩阵、$Q$ 齐次二次。令 $u(tX)=\sum_{j\ge1}u_jt^j$，则
+\[
+u_1=-H^{-1}EX,\qquad
+u_j=-H^{-1}[t^j]Q(tX,u(tX)).
+\]
+右边只含低阶状态。截断到 $d$ 阶并代回 $A$，稠密系数求和及卷积的保守门数被式 \eqref{eq:nu-circuit} 覆盖。$H^{-1}$ 的条目是允许的复常数，不使用变量除法。外部维数 $N$ 不能删除：任意稠密三次多项式都可取 $M=0$。
+
+\subsection{Eta 的共同响应}
+Eta 中的完成空间是每行、每列\emph{恰好一次}的空间。写
+\[
+g(X)=\sum_{\sigma\in\mathfrak S_N}w_\sigma\prod_iX_{i,\sigma(i)}.
+\]
+在秩一簇上匹配 permanent 至多 $k$ 阶响应，等价于对每个 $h\le k$ 的部分匹配 $\tau$，
+\[
+\sum_{\sigma\supseteq\tau}w_\sigma=(N-h)!.
+\]
+设 $J_N$ 为全一矩阵。直接选出展开中的 $h$ 个方向变量即得
+\begin{equation}
+[t^h]g(aJ_N+tX)=a^{N-h}(N-h)!R_{N,h}(X).
+\label{eq:eta-response}
+\end{equation}
+对一个实现 $g$ 的正则三次系统，先在其解析正则邻域内取充分小的非零 $a$。令
+\[
+\mathcal A_h(X,Y_0,\ldots,Y_h)
+=[t^h]A\left(aJ_N+tX,\sum_{j=0}^hY_jt^j\right).
+\]
+其 $Y_j$ 驻值方程是原方程的 $t^{h-j}$ 系数。在 $X=0,Y_0=y(aJ_N),Y_{j>0}=0$ 处，辅助 Hessian 的 $(i,j)$ 块为 $\one_{i+j=h}H_a$，故可逆。临界值是式 \eqref{eq:eta-response}，辅助数为 $(h+1)M$。因此
+\begin{equation}
+\nu(R_{N,h})\le(h+1)\eta(N,k)\qquad(h\le k).
+\label{eq:eta-rook}
+\end{equation}
+这里没有把未知分支不经证明地延拓到 $J_N$。这一步提取了真正的共有响应，但未下界其生成成本。
+
+\subsection{从 rook 提取整套图标签条件的 clone 公式}
+以下甚至允许二分多重图。记 $d_v=\deg_H(v)>0$，
+\[
+\gamma_H=\prod_v(-1)^{d_v-1}(d_v-1)!,\qquad
+\alpha_{d,q}=\frac{(-1)^{q-1}}q\binom dq.
+\]
+构造 $kn\times kn$ 矩阵：行标为 $(u,i,a)$，其中 $u\in U,i\in[n],a\in[d_u]$；列相似。对 $q_v\in[d_v]$ 令
+\[
+\mathcal X_{\boldsymbol q}(z,X)_{(u,i,a),(v,j,b)}
+=\one_{a\le q_u}\one_{b\le q_v}\sum_{e=uv}z_eX^{(e)}_{ij}.
+\]
+设 $z_E=\prod_ez_e$。若一组 incidence 标签 $\lambda$ 在顶点 $v$、标签 $i$ 处出现 $m_{v,i}$ 次，则彩色系数为
+\begin{equation}
+[z_E]R_{kn,k}(\mathcal X_{\boldsymbol q})
+=\sum_\lambda M_\lambda\prod_v\prod_i(q_v)_{m_{v,i}},
+\label{eq:clone-count}
+\end{equation}
+其中 $(q)_m=q(q-1)\cdots(q-m+1)$。理由是同一物理行或列不能重复使用；给同一 $(v,i)$ 的关联边指派互异 clone 恰有 $(q_v)_{m_{v,i}}$ 种。每条边颜色只使用一次，所以没有排列因子 $k!$。
+
+对每个 $v$，所有非零 $(q)_m$ 都含一个 $q$。故
+\[
+[q_v]\prod_i(q_v)_{m_{v,i}}=
+\begin{cases}
+(-1)^{d_v-1}(d_v-1)!,&\lambda(v,e)\text{ 全相同},\\
+0,&\text{否则}.
+\end{cases}
+\]
+这一步同时证明全部非法系数消失、合法系数正确。由于次数至多 $d$ 且常数项为零，插值给
+\[
+[q]P(q)=\sum_{j=1}^d\alpha_{d,j}P(j).
+\]
+对总次数恰为 $k$ 的 $F(z)$，符号极化给
+\[
+[z_E]F=2^{1-k}\sum_{\substack{\epsilon\in\{\pm1\}^k\\\epsilon_1=1}}
+\left(\prod_e\epsilon_e\right)F(\epsilon).
+\]
+全符号求和筛选每个指数为奇数；总次数 $k$ 迫使全部指数为 $1$。$\epsilon$ 和 $-\epsilon$ 的贡献相同，故可将项数减半。合并得到完整公式
+\begin{equation}
+T_{H,n}=\frac{2^{1-k}}{\gamma_H}
+\sum_{\boldsymbol q\in\prod_v[d_v]}
+\left(\prod_v\alpha_{d_v,q_v}\right)
+\sum_{\epsilon_1=1}\left(\prod_e\epsilon_e\right)
+R_{kn,k}(\mathcal X_{\boldsymbol q}(\epsilon,X)).
+\label{eq:clone-final}
+\end{equation}
+令
+\begin{equation}
+B_H=2^{k-1}\prod_vd_v\le2^{3k-|V|-1}\le2^{3k-1}.
+\label{eq:BH}
+\end{equation}
+这里使用 $d\le2^{d-1}$、$\sum_vd_v=2k$。每项都是保原点线性代入，因此
+\begin{align}
+\nu(T_{H,n})&\le B_H\nu(R_{kn,k}),\label{eq:T-R-nu}\\
+\size(T_{H,n})&\le C B_H\bigl(\size(R_{kn,k})+k^3n^2+1\bigr).
+\label{eq:T-R-size}
+\end{align}
+方向是“小 $R$ 推出小 $T$，大 $T$ 推出大 $R$”。式 \eqref{eq:clone-final} 没有反向上界所有 rook 多项式的含义。
+
+\subsection{准确接回对数对角线}
+记 $\ell(m)=\lceil\log_2m\rceil$、$Q_m=R_{m,\ell(m)}$。对 $0\le h\le K\le m$，完成一个固定 $h$ 匹配的方法数给出
+\[
+[t^h]R_{m,K}(aJ_m+tX)
+=a^{K-h}\binom{m-h}{K-h}^{\!2}(K-h)!R_{m,h}(X).
+\]
+在方向 $X$ 上补零到 $m\times m$，并使用同样的正则 jet 提取，得到
+\[
+\nu(R_{N,h})\le(h+1)\nu(Q_m)\quad(m\ge N,\ h\le\ell(m)).
+\]
+取 $m=\max(kn,2^k,2)$，于是
+\begin{equation}
+\nu(T_{H,n})\le B_H(k+1)\nu(Q_m)
+\le B_H(k+1)(\ell(m)+1)\eta(m,\ell(m)).
+\label{eq:whole-transfer}
+\end{equation}
+当 $k=\Theta(\log n)$ 时，$m=n^{O(1)}$、$B_H=n^{O(1)}$。同时式 \eqref{eq:nu-circuit} 给
+\[
+\nu(T_{H,n})\ge
+\pos{\left(\frac{\size(T_{H,n})}{C_0(k+1)^2}\right)^{1/4}-kn^2-1}.
+\]
+真正的 $n^{\omega(1)}$ 下界可通过固定四次根及多项式扣项，再沿式 \eqref{eq:whole-transfer} 传回去；所得对角线下界至少在相应 $m(n)$ 上成立，已足以排除该族属于 $\VP$。
+
+Eta 包的参数化分类是 $\eta(N,k)\le f(k)N^C$ 对所有 $N,k$ 成立当且仅当 $\VFPT=\VW$；Rook Log 的对数对角线多项式上界等价于更强的统一 $2^{O(k)}N^{O(1)}$ 上界。任意 $f(k)$ 不保证单指数，所以不能把前者的反向蕴含写到后者。Bläser--Engels 的原文定义、匹配硬度和参数化分离接口见 \cite{BE}；本轮不将 $\VFPT\ne\VW$ 当作无条件证据。

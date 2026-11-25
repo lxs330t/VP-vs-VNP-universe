@@ -1,0 +1,130 @@
+\section{直接作用于图目标：一顶点标签族的完整分类}
+\label{sec:graph}
+
+\subsection{半边分解与最小支持的精确计算}
+将每条边物理空间暂拆成两条半边，按顶点重排张量因子，则有严格恒等式
+\begin{equation}
+p=\bigotimes_{v\in V}\delta_v,
+\qquad
+\delta_v=\sum_{a=1}^n|a\rangle^{\otimes\deg(v)}.
+\label{eq:vertex-ghz}
+\end{equation}
+这是张量因子重分组，不是投影。每个顶点的系数恰为标签相等指示量，乘起来即为 \eqref{eq:exact-coeff}。GHZ 型半边资源与张量网络的关系也见 \cite{ResourceTN}。
+
+跨边集切分 $S$，已完全读入的顶点贡献一维 $\C\delta_v$，未读顶点贡献标量，边界顶点贡献 $n$ 个独立标签方向。因此
+\begin{equation}
+\rank\Flat_S(p)=n^{b(S)}.
+\label{eq:graph-rank}
+\end{equation}
+固定一个顶点 $v$，记
+\[
+P_a=|a\rangle^{\otimes\deg(v)}\otimes\bigotimes_{w\ne v}\delta_w,
+\qquad p=\sum_{a=1}^nP_a.
+\]
+对 $F_S=\sum_ac_{S,a}P_a$，若 $v\in\partial_HS$，则不同 $a$ 的行、列支撑均不相交，故
+\begin{align}
+r_S&=|A_S|n^{b(S)-1},\quad A_S=\{a:c_{S,a}\ne0\},\label{eq:weighted-rank}\\
+\UU_S(F_S)&=\bigoplus_{a\in A_S}\UU_S(P_a),&
+\WW_S(F_S)&=\bigoplus_{a\in A_S}\WW_S(P_a).
+\label{eq:weighted-support}
+\end{align}
+非零权重的大小不影响最小来源，只影响两侧之间的准确配对。
+
+对任意张量 $q$ 与 $T=S+e$，最小支持总满足
+\begin{align}
+\UU_T(q)&\subseteq\HH_e\otimes\UU_S(q),&
+\WW_S(q)&\subseteq\HH_e\otimes\WW_T(q),\label{eq:nested-support}\\
+q&\in\UU_S(q)\otimes\HH_e\otimes\WW_T(q).\label{eq:q-edge}
+\end{align}
+第一行由对补集的收缩直接得到。第二行用
+\[
+[\UU_S(q)\otimes\HH_{E-S}]\cap[\HH_T\otimes\WW_T(q)]
+=\UU_S(q)\otimes\HH_e\otimes\WW_T(q).
+\]
+
+\subsection{连续三边块，及其外部连接}
+取 $\deg(v)\ge3$，选其三条关联边 $I=\{e_1,e_2,e_3\}$。任选 $R\subseteq E\setminus I$，读取顺序先经过 $R$ 的固定链，再经过三边 Boolean 块，再经过剩余固定链。块内类型 $S_J=R\cup\{e_i:i\in J\}$，$J\subseteq[3]$，令
+\begin{equation}
+F_{S_J}=\sum_ac_{J,a}P_a,\qquad
+c_{\varnothing,a}=c_{[3],a}=1,\qquad
+\sum_{|J|=j}c_{J,a}=1\ (j=1,2).
+\label{eq:block-family}
+\end{equation}
+块外链节点取 $p$，其余节点零。每层之和都是 $p$。块内真节点的 $v$ 必为边界顶点，所以 \eqref{eq:weighted-support} 成立。
+
+外接时没有假定顶点度恰为三。块初始 $R$ 尚未读完 $v$，所以 $\UU_R(P_a)\subseteq\UU_R(p)$；块末尾已经读过 $v$，故 $\WW_{R+I}(P_a)\subseteq\WW_{R+I}(p)$。这由 \eqref{eq:vertex-ghz} 逐因子可见，再结合 \eqref{eq:q-edge} 保证每个颜色流能与原端点来源连接。
+
+\subsection{准确的连通分量条件}
+对每个标签 $a$、块层 $j=0,1,2$，建立二分图 $\Gamma_{j,a}$：左节点为 $|J|=j,c_{J,a}\ne0$，右节点为 $|K|=j+1,c_{K,a}\ne0$；$K=J+i$ 时连边。保留孤立活动节点。
+
+\begin{theorem}[一顶点加权族的精确分类]
+\label{thm:label-components}
+候选族 \eqref{eq:block-family} 存在原最小支持上的精确相容流，当且仅当对每个 $j,a$ 及 $\Gamma_{j,a}$ 的每个连通分量 $C$，
+\begin{equation}
+\boxed{\sum_{J\in C\cap L}c_{J,a}=\sum_{K\in C\cap R}c_{K,a}.}
+\label{eq:component-balance}
+\end{equation}
+必要性允许任意复边张量及非法边系数抵消；成立时可选全部边张量本身合法。
+\end{theorem}
+\begin{proof}
+固定合法完整赋值 $\phi$ 满足 $\phi(v)=a$，记其系数泛函为 $\ell_\phi$。若某内部左节点没有标签 $a$，由 \eqref{eq:weighted-support}，其前向来源在已读 $v$ 半边上的该标签系数全为零，所以该节点所有允许边张量的 $\ell_\phi$ 值为零。若右节点没有 $a$，后向来源同理。端点始终活动，无例外。
+
+因此任何允许边流对这个合法系数的贡献只能沿 $\Gamma_{j,a}$。对一个连通分量的节点方程求和，内部边逐项抵消，得到 \eqref{eq:component-balance}。这个步骤没有假定边流本身合法；非法系数不能改变已选合法系数的必要关系。
+
+反之，在有限连通图上，任意复需求只要总和为零，就能通过生成树消叶构造有符号边流。故 \eqref{eq:component-balance} 给出标量 $g_{J,i,a}$ 满足
+\[
+\sum_{i\notin J}g_{J,i,a}=c_{J,a},\qquad
+\sum_{i\in K}g_{K-i,i,a}=c_{K,a}.
+\]
+取 $G_{J,i}=\sum_ag_{J,i,a}P_a$。活动标签的 $P_a$ 由 \eqref{eq:weighted-support}、外接包含及 \eqref{eq:q-edge} 属于原边支持。因此两向流守恒逐标签成立，非法系数都为零。块外沿固定链取 $G=p$，即得全图精确相容流。
+\end{proof}
+
+在这个族里，前后分别包含只检测活动节点是否有活动邻居；共同方程还检测各非平凡连通分量的准确权重。若每层每标签的允许图连通，则层和条件已足够，不能再由扩张性凭空推出额外不相容。
+
+\subsection{同一个指定图目标、同一来源，仍有不同相容性}
+令 $P_+=\sum_{a=2}^nP_a$，取
+\begin{align}
+F_{S_1}&=\tfrac14P_1+\tfrac13P_+,&
+F_{S_2}&=\tfrac34P_1+\tfrac13P_+,&
+F_{S_3}&=\tfrac13P_+,\label{eq:graph-bad-left}\\
+F_{S_{12}}&=\tfrac13P_+,&
+F_{S_{13}}&=\tfrac34P_1+\tfrac13P_+,&
+F_{S_{23}}&=\tfrac14P_1+\tfrac13P_+.
+\label{eq:graph-bad-right}
+\end{align}
+所有节点自身合法且系数非负，两层之和都是完整 $p$。标签 $1$ 的中层允许图只有
+\[
+S_1\longrightarrow S_{13},\qquad S_2\longrightarrow S_{23}.
+\]
+活动节点都有邻居，故全部单侧包含成立。但第一分量左需求 $1/4$、右需求 $3/4$，不可能用同一边满足。
+
+这还能直接落到原剩余系统上。固定 $\phi(v)=1$ 的合法赋值。任何入端特解在 $S_1$ 的 $\ell_\phi$ 出流都为 $3/4$；任何保持入端不变的修正，其该系数出流均为零。因此对后向残差 $b$ 的泛函
+\[
+\Lambda(b)=\ell_\phi(u_{S_1}b_{S_1})
+\]
+满足
+\begin{equation}
+\boxed{\Lambda\mathcal L_{u,h}=0,\qquad\Lambda(b_{u,h})=-\tfrac12.}
+\label{eq:graph-residual-witness}
+\end{equation}
+
+现在只把两靶 $S_{13},S_{23}$ 的 $P_1$ 权重改为 $1/4,3/4$。定理 \ref{thm:label-components} 立即给出相容流。两族的逐节点活动标签集合完全相同，所以
+\begin{equation}
+\UU_S^{\rm bad}=\UU_S^{\rm good},\quad
+\WW_S^{\rm bad}=\WW_S^{\rm good}\quad\text{对每个 }S.
+\label{eq:same-sources}
+\end{equation}
+因此所有 $\mu_T^\pm$、核、边空间及固定边空间的合成映射都相同。端点和层和也同为 $T_{H,n}$。相容性的区别仅在 $F_S$ 的准确配对系数，即共同方程的右端和障碍类。
+
+\textbf{成本边界。}由 \eqref{eq:weighted-rank}，该族的平衡类型已有 $n^{\Omega(k)}$ 级状态，块外的固定顺序链也经过大边界。它不反驳低预算（29），也不构成新的全称数值下界。它说明只保留全部来源空间和局部核仍不够，节点配对不能被丢掉。
+
+\subsection{正节点并不允许偷偷加入非负流}
+对一个标签，把单组权重取为 $(9/10,1/20,1/20)$，双组 $(12,13,23)$ 权重取为 $(1/10,1/10,4/5)$。所有活动节点正，允许图为连通六边形，所以有复数流。
+
+但非负流不存在：单组 $1$ 只能去双组 $12,13$，其需求 $9/10$ 超过两靶总需求 $1/5$。精确有符号流却可取
+\[
+g_{1,12}=g_{1,13}=9/20,\quad
+g_{2,12}=g_{3,13}=-7/20,\quad
+g_{2,23}=g_{3,23}=2/5.
+\]
+逐行、逐列求和即得上述需求。乘上 $P_a$ 并给其余标签任选相容权，即得到真实图目标上的合法边流。这排除了把非负运输的 Hall 不等式用于一般复数相容流。

@@ -1,0 +1,119 @@
+\section{对象、量词与本轮审计范围}
+\label{sec:scope}
+
+\subsection{图目标及全部精确系数}
+所有空间均为有限维复向量空间，所有等式均为精确等式。代数对偶不取复共轭；讨论 Fourier 正交分解时另说明使用的配对。电路为非一致、二输入、无除法算术电路，允许任意复常数及门复用。
+
+令 $H=(V,E)$ 为指定的简单有界度二分扩张图，$k=|E|$。每个边组
+$e=uv$ 有空间 $\HH_e=\C^n\otimes\C^n$、维数 $N=n^2$，变量为 $X^{(e)}_{a,b}$。记 $\HH_S=\bigotimes_{e\in S}\HH_e$，$\HH_\varnothing=\C$。固定目标
+\begin{equation}
+p=T_{H,n}=\sum_{\phi:V\to[n]}\prod_{e=uv\in E}X^{(e)}_{\phi(u),\phi(v)}.
+\label{eq:target}
+\end{equation}
+一个完整半边赋值 $\lambda$ 的系数恰为
+\[
+[X^\lambda]p=
+\begin{cases}
+1,&\text{每个顶点的关联半边标签全部相同},\\
+0,&\text{否则}.
+\end{cases}
+\]
+二者同时属于问题输入，不能只保留非零支撑大小。
+
+设
+\[
+\partial_HS=\{v:0<|E(v)\cap S|<\deg v\},\qquad b(S)=|\partial_HS|.
+\]
+本报告只使用扩张图族的明确性质
+\begin{equation}
+b(S)\ge\gamma k\qquad(k/3\le |S|\le2k/3)
+\label{eq:expansion}
+\end{equation}
+及其有界度；$\gamma>0$ 与 $n,k$ 无关。最终 $k=\Theta(\log n)$，$\log$ 取底 $2$。
+
+该族属于 $\mathrm{VNP}$。例如用每个顶点的 $\lceil\log_2n\rceil$ 个布尔位编码标签，令 $\chi_a$ 为编码 $a$ 的指示多项式。验证多项式
+\[
+\prod_{e=uv}\left(\sum_{a,b=1}^n
+\chi_a(y_u)\chi_b(y_v)X^{(e)}_{a,b}\right)
+\]
+有 $O(kn^2\log n)$ 大小电路；对全部编码位求和得到 \eqref{eq:target}，无效编码贡献零。
+
+\subsection{实际状态、相容流与三个固定目标}
+一个分类组多线性 ABP 在类型 $S$ 上有状态空间 $V_S$，维数 $\rho_S$，源、汇各一维，转移为
+\[
+B_{S,e}(X_e):V_S\longrightarrow V_{S+e},\qquad e\notin S,
+\]
+矩阵元是第 $e$ 组线性形式。它允许路径有不同的组读取顺序。总状态数为 $R=\sum_S\rho_S$。前后响应为
+\begin{align}
+u_\varnothing&=1,&u_T&=\sum_{e\in T}B_{T-e,e}u_{T-e},\label{eq:fwd}\\
+h_E&=1,&h_S&=\sum_{e\notin S}h_{S+e}B_{S,e}.\label{eq:bwd}
+\end{align}
+两式使用同一套转移，输出为 $u_E=h_\varnothing=p$。
+
+令 $\beta(p)$ 为计算 $p$ 的这种程序的最小总状态数。涉及零输出时约定使用两个端点的零程序，预算为 $2$；以下精确相容流与 Hankel 等式均针对非零输出。既有重构定理将其预算等同于非交换精确提升的总 Hankel 秩最小值，以及下述相容流预算；本文第 \ref{sec:completion} 节再次给出所需的语义压缩证明。固定词级数的 Hankel 实现理论可参考 Nisan、Chien--Sinclair \cite{Nisan,CS}，但这里允许改变提升而保持交换输出。
+
+对节点 $F_S\in\HH_E$，记其 $S\mid E\setminus S$ 切分的最小支持为
+\[
+\UU_S\subseteq\HH_S,\qquad
+\WW_S\subseteq\HH_{E\setminus S},\qquad
+r_S=\dim\UU_S=\dim\WW_S=\rank\Flat_S(F_S).
+\]
+相容流要求端点 $F_\varnothing=F_E=p$，且存在共同边张量
+\begin{align}
+\sum_{e\notin S}G_{S,e}&=F_S,&
+\sum_{e\in T}G_{T-e,e}&=F_T,\label{eq:flow}\\
+G_{S,e}&\in\UU_S\otimes\HH_e\otimes\WW_{S+e}.\label{eq:D-support}
+\end{align}
+从而每层 $\sum_{|S|=j}F_S=p$。目标保持为
+\begin{equation}
+\boxed{\beta(T_{H,n})
+=\min_{(F,G)\in\mathcal F(T_{H,n})}\sum_S\rank\Flat_S(F_S)
+\ge n^{c(\log k)^2}.}
+\tag{29}\label{eq:goal29}
+\end{equation}
+
+局部生成对象保持为
+\begin{equation}
+\boxed{\mu_T^+:
+\bigoplus_{e\in T}(\HH_e\otimes\UU_{T-e})\longrightarrow\HH_T,\qquad
+(z_e)_e\longmapsto\sum_ez_e.}
+\tag{30}\label{eq:goal30}
+\end{equation}
+前向检查是 $\UU_T\subseteq\im\mu_T^+$，后向有对称版本。
+
+固定一对相邻层，写
+\[
+D_{S,T}=\UU_S\otimes\HH_{T\setminus S}\otimes\WW_T,\quad
+\EE_j=\bigoplus_{\substack{|S|=j,\,|T|=j+1\\S\subset T}}D_{S,T}.
+\]
+入端、出端和全部求和分别为 $A_j,C_j,\sigma_j$。若两侧问题分别可解、层和相等，取 $A_jg^+=f^+$、$C_jg^-=f^-$，既有定理定义
+\[
+\OO_j=\ker\sigma_j/(\ker A_j+\ker C_j),\qquad
+\omega_j(F)=[g^+-g^-].
+\]
+共同边流存在当且仅当 $\omega_j(F)=0$。因而此前的全称目标为：每个预算低于 \eqref{eq:goal29} 门槛的正确端点候选，要么层和或单侧生成失败，要么有一层
+\begin{equation}
+\boxed{\omega_j(F)\ne0.}
+\tag{24}\label{eq:goal24}
+\end{equation}
+其完整对偶为
+\begin{equation}
+(\varphi_S-\psi_T)|_{D_{S,T}}=0,\qquad
+\sum_S\varphi_S(F_S)-\sum_T\psi_T(F_T)\ne0.
+\label{eq:dual}
+\end{equation}
+这一线性对偶与双核商是既有结果，本轮不重新作为新下界。
+
+\subsection{必须保留的旧边界}
+本轮同步了前轮报告与其源码。以下已证边界继续适用：固定切分秩大并不排除小一般电路；廉价 determinant 关系可涉及很多来源；所有普通向量割仍可能漏掉共同障碍；相同全部来源不能决定指定配对的相容性；逐边正化会遗漏路径相位；给定提升的合法化可能昂贵；双向饱和不等于全局最优。这里不把任何一条旧结论重新包装成新成果。
+
+本轮增加的是三个层次之间的严格区别：
+\begin{center}
+\begin{tabular}{p{0.21\textwidth}p{0.68\textwidth}}
+\toprule
+固定的数据 & 所问问题\\\midrule
+全部前向来源 $\UU$ & 是否能以其维数预算生成终点？全部（30）已经给出完整重构。\\
+全部节点配对 $F$ & 是否能同时实现这些指定节点？（24）准确检测额外失败。\\
+仅输出 $p$ 与预算 & 需对所有来源优化；否定某个指定配对不能代替这个量词。\\\bottomrule
+\end{tabular}
+\end{center}

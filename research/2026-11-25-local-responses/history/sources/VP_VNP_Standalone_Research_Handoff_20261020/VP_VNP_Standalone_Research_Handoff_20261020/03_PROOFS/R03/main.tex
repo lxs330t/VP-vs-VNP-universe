@@ -1,0 +1,514 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs,booktabs,array,enumitem}
+\usepackage[table]{xcolor}
+\usepackage{microtype,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[colorlinks=true,linkcolor=teal!60!black,urlcolor=teal!60!black,citecolor=teal!60!black]{hyperref}
+\definecolor{ink}{HTML}{17334A}\definecolor{accent}{HTML}{087E8B}\definecolor{pale}{HTML}{EFF6F7}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textsf{FRO / VP--VNP research}}
+\fancyhead[R]{\small\textsf{Round 3 / 16 October 2026}}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlist{nosep,leftmargin=17pt}\renewcommand{\arraystretch}{1.15}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\MC}{\operatorname{MC}}\newcommand{\HMC}{\operatorname{HMC}}
+\newcommand{\Crit}{\operatorname{Crit}}\newcommand{\per}{\operatorname{per}}
+\newcommand{\rank}{\operatorname{rank}}\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\Xex}{X^{\mathrm{ex}}_{m,N,d}}\newcommand{\Xpr}{X^{\mathrm{pr}}_{m,N,d}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} Shared circuit structure, multiplicity directions,\\and exact output equations}\\[5pt]
+{\large A third concentrated function--representation--operator research round}\\[4pt]
+{\small Complete finite certificates, model boundaries, and the remaining asymptotic problem}
+\end{center}
+\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{Status.} No VP--VNP separation or superpolynomial permanent lower bound is proved. This round closes explicit finite FRO examples, a complete local-ideal certificate theorem, stronger shared-prefix constraints, exact classifications through five-product quartics, and a tight all-variable theorem for homogeneous quartic circuits. These are internal derivations and calibrations; literature priority is not claimed.}}
+
+\section{The concrete advance}
+The most informative positive result is a fully resolved two-dimensional multiplicity block: for ternary cubics, the determinant-character block at coefficient degree twelve has multiplicity two. Exact three-product circuits occupy one line; the discriminant gives the orthogonal annihilating line. We compute both the exact Fischer Gram matrix and the rank-one annihilator projector, and evaluate the normalized projector weight on the Fermat cubic. The degree-three projected supermodel instead fills the entire coefficient space and has no annihilator at any degree. Thus the same-budget distinction between exact homogeneous output and a homogeneous component changes the answer completely.
+
+A second finite example detects an actual four-by-four permanent restriction. A prescribed $220\times220$ gradient matrix has determinant zero on every projected three-product quaternary quartic, and nonzero on the displayed permanent restriction. The intrinsic degree-108 discriminant lies in an isotype that already occurs for cheap circuits, so this too is a genuine multiplicity-direction obstruction.
+
+The scalable local rank-two ideal is now explicit, prime, and representation-theoretically computable. Its pullback certificates are complete, but this alone supplies neither a useful output equation nor a nonzero permanent value. A stronger mixed-prefix hierarchy produces new output consequences yet still admits permanent at a polynomial budget. These limitations determine where the next round should focus.
+
+\begin{center}\small
+\begin{tabular}{p{.29\linewidth}p{.43\linewidth}p{.20\linewidth}}\toprule
+Object & Closed result & Scope\\\midrule
+Local gate ideal & $F(\Psi)\in J$ iff $F$ vanishes on the projected circuit closure & All budgets; reformulation\\
+Shared prefix and tail & $p_d\in I_s+J_{s,t}^{r}$ and explicit critical-space bounds & Stronger, still saturated\\
+Ternary cubic block & Exact $2\times2$ Gram, image, kernel, projector & Complete finite FRO\\
+Quartic budget boundary & $\MC\le4\Rightarrow p=QR$; $\MC\le5\Rightarrow\kappa\le3$ & General intermediates\\
+Fermat quartics & $\HMC(\sum x_i^4)=N+\ceil{N/2}$ & Homogeneous gates only\\
+Actual $\per_4$ slice & Same explicit coefficient certificate vanishes/nonvanishes & Weak finite lower bound\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Models, closures, and the actual VP target}\label{sec:models}
+Work over $\C$. Affine combinations, scalar operations and fan-out are free; charge only products of two nonconstant polynomials. An $m$-product sequence allows operands in the affine span of inputs and all earlier registers, hence covers all DAG topologies, reuse and cancellation. Write $Y_m$ for its full outputs in degrees at most $2^m$, and $W_d=\Sym^d\C^N$ for degree-$d$ forms. Keep the following objects distinct:
+\[
+\Xex=Y_m\cap W_d,\qquad \Xpr=\{[f]_d:f\in Y_m\},\qquad
+\overline{Y_m}\cap W_d.
+\]
+Here bars denote Zariski closure. In particular
+\begin{equation}\label{eq:border}
+\overline{\Xex}\ \subseteq\ \overline{Y_m}\cap W_d\ \subseteq\ \overline{\Xpr}.
+\end{equation}
+The first inclusion must not be reversed without proof: closure need not commute with intersecting terminal homogeneity. We call the left-hand class \emph{homogeneous-output border}; the middle is ordinary full-output border restricted to homogeneous targets. Every same-budget border equality below specifies the former. The projected model safely contains both.
+
+Budget-preserving centering gives
+\begin{equation}\label{eq:center}
+h_i=\left(L_i+\sum_{j<i}b_{ij}h_j\right)
+     \left(M_i+\sum_{j<i}e_{ij}h_j\right),\qquad
+\Psi_{m,N,d}=\left[\sum_i k_i h_i\right]_d,
+\end{equation}
+where $L_i,M_i$ are homogeneous linear forms and $h_i$ has order at least two. Indeed $(u-u(0))(v-v(0))$ differs from $uv$ by an affine combination of the operands. Induction preserves the register span with one product per old product. Thus $\im\Psi=\Xpr$ exactly.
+
+\begin{proposition}[Explicit homogenization overhead]\label{prop:homog}
+For $d\ge2$, $\MC([f]_d)\le\binom d2\MC(f)$. The resulting circuit can have homogeneous intermediate registers. Consequently
+\[
+\Xex\subseteq\Xpr\subseteq X^{\rm ex}_{\binom d2m,N,d}.
+\]
+\end{proposition}
+\begin{proof}
+Keep every gate component through degree $d$. For $g=uv$ compute $u_av_b$ for $a,b\ge1$, $a+b\le d$, at most $\sum_{s=2}^d(s-1)=\binom d2$ products. Constant-component terms are scalar operations. Reuse previously computed components; free combinations produce each $g_s$. This works regardless of original intermediate degrees and cancellations.
+\end{proof}
+The same polynomial overhead bridges the three closure models in \eqref{eq:border}. For polynomially bounded $N,d$, polynomial multiplicative complexity is equivalent to polynomial ordinary circuit size: expanding the affine operands costs $O(m(N+m))$ ordinary gates. Thus a superpolynomial exact multiplicative lower bound for permanent would separate VP and VNP. Output polynomial equations necessarily prove nonmembership in a \emph{closure}, a stronger target than exact nonmembership at the same budget. The exact-versus-border distinction is substantive \cite{boundaries}.
+
+\section{The FRO map as an actual shared pullback}\label{sec:fro}
+Let $\mathcal H_D=\Sym^D W_d$. Use a finite invariant source space containing every coefficient of $\Psi^D$, including zero coefficients, and define the coefficient pullback
+\[
+\Phi_D:\mathcal H_D^*\longrightarrow\mathcal R,\qquad F\longmapsto F(\Psi).
+\]
+The ring $\mathcal R$ is the legitimate parameter coordinate ring specified in Section~\ref{sec:local}; for exact homogeneous outputs it must instead be the reduced homogeneity quotient. Choose compatible $U(N)$-invariant Hermitian inner products and let $\mathcal E=\Phi_D^\dagger$. Then
+\begin{equation}\label{eq:fro}
+\mathcal E Q_\lambda=P_\lambda\mathcal E,\qquad
+\mathcal E^\dagger\mathcal E=G,\qquad
+\mathcal E\mathcal E^\dagger=\Sigma,\qquad
+\mathcal E L=\mathscr D\mathcal E.
+\end{equation}
+The last equality holds for corresponding derived Lie-algebra or Casimir generators of the intertwined physical action; it is not a license to identify arbitrary source-color and target-color operators. If $T_g$ denotes the actual source action, $\mathcal E T_g=R(g)\mathcal E$. For an unconstrained factor-parameter source, a full Bargmann/Gaussian graded space realizes this adjoint by integration. Exact terminal homogeneity is measure-zero there and needs its own reduced source, not unconstrained Gaussian sampling.
+
+Define the coherent circuit span
+\[
+S_{m,d,D}=\Span\{p^{\otimes D}:p\in\Xpr\}.
+\]
+Then $\im\mathcal E=S_{m,d,D}$ and $\ker\Phi_D=S_{m,d,D}^{\perp}$. For
+$\mathcal H_D=\bigoplus_\lambda V_\lambda\otimes M_\lambda$,
+\[
+\Sigma=\bigoplus_\lambda I_{V_\lambda}\otimes\sigma_\lambda.
+\]
+The required datum is the \emph{actual image of the shared pullback in $M_\lambda$}. Its source dimension, a list of allowed Young diagrams, or a generic equivariant-map rank does not determine it.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=7mm and 10mm,every node/.style={font=\small,align=center},box/.style={draw=accent,rounded corners,fill=pale,text width=39mm,minimum height=13mm}]
+\node[box](g){Physical action $G=GL(V)$\\and legal shared circuit map};
+\node[box,right=of g](f){Function side\\$F\mapsto F(\Psi)$ in a reduced ring};
+\node[box,below=of g](r){Representation side\\actual multiplicity image};
+\node[box,right=of r](o){Operator side $O=A_F$\\annihilator and target weight};
+\draw[->](g)--(f);\draw[->](g)--(r);\draw[->](f)--(o);\draw[->](r)--(o);
+\draw[<->,dashed](f)--(r);
+\end{tikzpicture}
+\end{center}
+Here $O,G,f$ retain different roles: $G$ organizes covariance, the coefficient function $f=F$ specifies the constraint, and $O=A_F$ tests its target component. For a homogeneous coefficient polynomial $F$, Riesz duality gives
+\[
+A_F=\frac{|v_F\rangle\langle v_F|}{\|v_F\|^2},\qquad
+\langle p^{\otimes D},A_Fp^{\otimes D}\rangle=\frac{|F(p)|^2}{\|v_F\|^2}.
+\]
+This is an exact witness, not an assertion that constructing or evaluating $F$ is efficient. The link to differential equations and special functions is still the same generator-intertwining statement in \eqref{eq:fro}: spectral equations on one side transport through $\mathcal E$ to the other. A spectral decomposition organizes a certificate; it does not create its missing kernel direction.
+
+\section{Local rank-two equations: a complete certificate theorem}\label{sec:local}
+For gate $i$ put $E_i=\C^N\oplus\C^{i-1}$, $\xi_i=(x,z_{<i})$, and use a full independent symmetric matrix $C_i$:
+\[
+r_i=\xi_i^TC_i\xi_i,\qquad h_i=r_i(x,h_{<i}),\qquad O=\sum_i k_ih_i.
+\]
+The gate is a legal centered product iff $\rank C_i\le2$, since over $\C$ every rank-two quadratic factors. In $A=\C[C_1,\ldots,C_m,k]$ set
+\[
+J=\sum_i I_3(C_i),\qquad \Psi_d=O_{[d]},
+\]
+where $I_3$ includes \emph{all row/column three-minors}. Principal minors alone fail: the symmetric matrix with off-diagonal blocks $\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$ has rank four and every principal three-minor zero.
+
+\begin{lemma}[Prime local source]
+$J$ is prime. For $E=\C^s$, the degree-$t$ rank-two gate quotient is
+\[
+(R_s)_t=\bigoplus_{j=0}^{\floor{t/2}}S_{(2t-2j,2j)}E^*
+\cong\Sym^2(\Sym^tE^*),\qquad
+\dim(R_s)_t=\binom{\binom{s+t-1}{t}+1}{2}.
+\]
+\end{lemma}
+\begin{proof}
+The symmetric Cauchy identity decomposes the full matrix polynomial ring multiplicity-free as $\bigoplus_\lambda S_{2\lambda}E^*$. A highest-weight vector is $\prod_j\Delta_j^{\lambda_j-\lambda_{j+1}}$, with $\Delta_j$ a leading principal $j$-minor. If $\ell(\lambda)>2$, one factor has size at least three and lies in the all-three-minor ideal by Laplace expansion. If $\ell(\lambda)\le2$, this vector survives on a diagonal rank-two matrix. Hence that ideal equals the rank-two vanishing ideal. The rank locus is irreducible as the image of $U\mapsto UU^T$, so the ideal is prime. Independent gate factor variables embed the tensor product quotient into a polynomial ring, proving $A/J$ a domain. The displayed decomposition and dimension follow by the symmetric square of the Pieri rule.
+\end{proof}
+
+Give $C$ degree $(1,0)$ and $k$ degree $(0,1)$. Each degree-$a$ gate coefficient has $C$-degree $a-1$: a binary parse tree has $a-1$ product vertices, also with repeated gate labels. Thus $\deg\Psi_d=(d-1,1)$.
+
+\begin{theorem}[Complete projected certificate]\label{thm:cert}
+For every degree-$D$ output coefficient polynomial $F$,
+\[
+F\in I(\overline{\Xpr})\quad\Longleftrightarrow\quad
+F(\Psi_d)=\sum_{i,\alpha}H_{i,\alpha}\Delta_{i,\alpha},\qquad
+\deg H_{i,\alpha}=((d-1)D-3,D),
+\]
+where $\Delta_{i,\alpha}$ are the local three-minors.
+\end{theorem}
+\begin{proof}
+Vanishing on the image is equivalent to vanishing on the legal parameter variety $V(J)$. Its ideal is radical by the lemma, so the pullback belongs to $J$. Project any ideal representation to the indicated bidegree to obtain the multiplier degrees. The converse follows by evaluation.
+\end{proof}
+This is completeness, not a useful bound on $D$, multiplier description size, or permanent value. Gate rescaling $h_i\mapsto t_i h_i$ further restricts multipliers to opposite torus characters, but does not by itself constrain the shared image. Local Hilbert functions bound source capacity; they do not compute output routing rank.
+
+\subsection*{An explicit nontrivial local-to-output identity}
+For $m=2,d=3,N=3$, write $p=\ell q$, $q=x^TCx$, $\ell=b^Tx$, and $H(p)=\det\nabla^2p$. The matrix determinant lemma, first on the invertible locus and then polynomially everywhere, gives
+\[
+H(\ell q)=-8(b^T\operatorname{adj}(C)b)p+32\det(C)\ell^3.
+\]
+Taking the coefficient wedge yields the explicit certificate
+\[
+\boxed{p\wedge H(p)=32\det(C)\,[p\wedge\ell^3].}
+\]
+All 45 coefficient identities are checked symbolically. With output weight $k_2$, both sides acquire $k_2^4$; the multiplier has bidegree $(5,4)$, agreeing with Theorem~\ref{thm:cert}. This closes an actual local-minor identity rather than merely invoking ideal membership.
+
+For every quadratic budget the full chain is also explicit: $Q=\sum_i k_i(C_i)_{xx}$ has rank at most $2m$, and conversely every such symmetric form is computable. Thus
+\[
+\MC(x^TQx)=\ceil{\rank Q/2}.
+\]
+When $N\ge2m+1$, the first equation degree is exactly $2m+1$. Expanding a $(2m+1)$-minor of $Q$ by column ownership forces some gate to own three columns; Laplace expansion extracts a local three-minor. These calibrations are classical linear algebra, with no asymptotic separation.
+
+\section{Exact output equations and the radical correction}\label{sec:terminal}
+At the same budget, exact homogeneous outputs require all other components of the terminal output to vanish. Set
+\[
+K=J+\bigl((O_e)_\alpha:2\le e\le2^m,\ e\ne d\bigr).
+\]
+Then
+\begin{equation}\label{eq:rad}
+F\in I(\overline{\Xex})\iff F(O_d)\in\sqrt K.
+\end{equation}
+Equivalently some $a\ge1$ satisfies
+\[
+F(O_d)^a=\sum H\Delta+\sum_{e\ne d,\alpha}G_{e,\alpha}(O_e)_\alpha,
+\]
+with multiplier bidegrees $((d-1)aD-3,aD)$ and $((d-1)aD-(e-1),aD-1)$ respectively. This is the Nullstellensatz followed by homogeneous projection.
+
+The radical is necessary as a general formulation. Already with one input, two gates, and desired degree three,
+\[
+h_1=ax^2,\quad h_2=bx^2+2cax^3+ea^2x^4,\quad
+K=(k_1a+k_2b,k_2ea^2).
+\]
+Here $f=k_2ea$ has $f^2\in K$, but $f\notin K$: specialize $k_1=b=0$, $k_2=e=1$ to obtain $a\notin(a^2)$. This proves nonradicality of the actual parameter ideal; it does not assert that a particular output equation in this tiny example needs a power.
+
+The correct exact-output function source is $A/\sqrt K$, including all components. Sampling a generic Gaussian source or selecting one convenient smooth chart may omit all legitimate exact outputs or entire components. Section~\ref{sec:cubic} shows the resulting fixed-budget loss is real, not merely a technical caution.
+
+\section{Stronger shared gluing and its exact capacity}\label{sec:mixed}
+Put $q_i=L_iM_i$ and $I_s=(q_1,\ldots,q_s)$. The triangular identity gives $(h_1,\ldots,h_s)=I_s$. Reset the first $s$ formal outputs to zero and execute the tail with the same coefficients. Before quotienting, subtracting the reset polynomial yields an element of $(h_1,\ldots,h_s)$; homogeneous extraction preserves membership in $I_s$. This avoids any assumption that the quotient is a domain.
+
+\begin{theorem}[Mixed prefix/tail powers]
+Let $s+t+u=m$, $t\ge1$, and $J_{s,t}=(q_{s+1},\ldots,q_{s+t})$. Then
+\[
+\boxed{p_d\in I_s+J_{s,t}^{\,r},\qquad
+r=\max\left\{0,\ceil{\frac{d-2^u}{2^t-1}}\right\}.}
+\]
+For $t=0$, $d>2^u$ implies $p_d\in I_s$.
+\end{theorem}
+\begin{proof}
+After resetting the prefix, cut the next $t$ outputs as independent atoms $z$. The remaining $u$ products have symbolic degree at most $2^u$ in $x,z$. Restored atoms have physical degree at most $2^t$ and lie in $J_{s,t}$. A monomial with $a$ atoms and $b$ physical linear factors has $a+b\le2^u$, hence physical degree at most $2^u+a(2^t-1)$. Reaching degree $d$ forces $a\ge r$. Restore all atoms and add back the prefix difference. This is a polynomial identity before any quotient.
+\end{proof}
+If $2^u+2^t\le d$, then $r\ge2$. The critical locus contains a linear space defined by both factors of each prefix $q_i$ and one factor of each cut $q_j$, of codimension at most $2s+t$. With $\kappa(p)=\codim_{\mathbb A^N}\Crit(p)$, define
+\[
+g_m(d)=\max\{2u+t:u,t\ge0,\ u+t\le m,\ 2^u+2^t\le d\}.
+\]
+The $t=0$ case is included, and gives
+\begin{equation}\label{eq:critical}
+\boxed{\kappa(p_d)\le2m-g_m(d).}
+\end{equation}
+For $d=2^a$, $a\ge2$, the maximum without the budget constraint is $3a-3$ at $u=t=a-1$. If $\kappa\ge4a-5$, the essential-variable bound $m\ge\ceil{\kappa/2}$ ensures this pair is allowed, yielding
+\[
+\MC(p)\ge\ceil{\frac{\kappa+3a-3}{2}}.
+\]
+A simpler maximum-degree tail argument gives $p_d=cq_{m-a+1}^{d/2}\pmod{I_{m-a}}$, hence $\MC(p)\ge a+\floor{\kappa/2}$ for $a\ge2$. The degree-two case is excluded; a split rank-two quadratic is a counterexample to extending this formula to $a=1$.
+
+\subsection*{A strict gain over the old flags, followed by a saturation theorem}
+For $m=3,d=4$, direct expansion gives
+\[
+p_4=q_1 A_{21}A_{32}+a q_1^2+bq_1q_2+cq_2^2,
+\quad A_{ij}=e_{ij}L_i+b_{ij}M_i.
+\]
+Thus $\Crit(p_4)$ contains $L_1=L_2=A_{32}=0$. Every such quartic in four variables is singular. The smooth form $x_1^4-x_2^4+x_3^4-x_4^4$ passes \emph{all} old prefix-power flags via the split quadrics $q_1=x_1^2-x_2^2$, $q_2=x_3^2-x_4^2$, but violates this new necessary condition. Shared gluing has therefore produced a strictly stronger output consequence.
+
+Nevertheless, if $p$ belongs to an ideal of $R$ split quadrics, put these first and pad with zero gates. With
+\[
+B(d)=\max\{u+t:2^u+2^t\le d\}=O(\log d),\quad m=R+B(d),
+\]
+\emph{every} mixed ideal condition is satisfied. For $r\ge2$ the prefix length is at least $R$; for $r=1$, $s+t\ge R$ because $u\le B(d)$. The $t=0$ condition similarly has $s\ge R$. Thus uncosted cofactors still saturate. The previous round's split-quadratic permanent ideal has $R=\binom n2+1$, so this entire relaxation admits permanent at $O(n^2)$ budget. It cannot prove the main separation by itself.
+
+More precisely let $A_d=\floor{\log_2(d-1)}$ and let $B_\kappa(d)$ be the smallest $m\ge\ceil{\log_2d}$ passing \eqref{eq:critical}. Since $g_m(d)\le3A_d$,
+\[
+B_\kappa(d)\le\max\left\{\ceil{\log_2d},\ceil{\frac{\kappa+3A_d}{2}}\right\}.
+\]
+Two zero rows lie in $\Crit(\per_n)$, so $\kappa(\per_n)\le2n$ and this profile yields at most $n+O(\log n)$. The recent preprint \cite{xie} proves equality $\kappa(\per_n)=2n$; the ceiling here needs only the elementary upper bound. Even unrestricted scalar critical-codimension methods face the easy family $\sum x_i^d$, with $\kappa=N$ and cost $N\ell(d)=O(N\log d)$.
+
+\section{A fully closed \texorpdfstring{$2\times2$}{two-by-two} multiplicity example}\label{sec:cubic}
+\begin{theorem}[Three-product cubic classification]
+Every exact homogeneous cubic of cost at most three has the form $p=\ell Q$ with $\rank Q\le4$, and conversely. The projected class consists precisely of sums of two products of three linear forms.
+\end{theorem}
+\begin{proof}
+In centered form $h_1=q_1$ and $h_2=q_2+q_1\ell_2+cq_1^2$. If $\deg h_2\ge3$, a final operand using this unique highest-degree register produces degree greater than all earlier outputs, so exact cubics cannot use it there. Every cubic contribution is then divisible by $q_1$. If $\deg h_2\le2$, both earlier gates are split quadrics. At the third product the degree-four part is the product of its two quadratic operand components; exactness forces one component zero in the polynomial domain. Thus $p=\ell(aq_1+bq_2)$, with rank at most four. Conversely compute $Q$ as a sum of two split quadrics and multiply by $\ell$. For projection, the recurrence gives $\ell_1q_1+\ell_2q_2$; compute $q_1,q_2$ and use $(\ell_1+q_2)(\ell_2+q_1)$ to realize that cubic component.
+\end{proof}
+For $N=3$ the exact class is the closed dimension-eight line-times-conic cone. The projected class is dense in the ten-dimensional cubic space: the tangent space at $xyz$ spans all seven mixed monomials, and the tangent space at $(x+y+z)^3$ adds three independent pure cubes. In particular
+\[
+\MC(x^3+y^3+z^3)=4,\qquad \MC_{\rm projected,3}(x^3+y^3+z^3)=3.
+\]
+The lower bound follows from smoothness; the upper bound computes $x^3+y^3$ as a product of three linear factors in two products and $z^3$ in two more. The Hesse identity supplies the projected upper bound.
+
+\subsection*{Invariant coordinates constructed from the differential operator}
+Write $H(p)=\det\nabla^2p$. Define polynomial invariants $S$ and $T$ by the universal Hessian identities
+\begin{align*}
+[\lambda^2\mu]H(\lambda p+\mu H(p))&=12S(p)p,\\
+[\lambda\mu^2]H(\lambda p+\mu H(p))&=48T(p)p-12S(p)H(p).
+\end{align*}
+They have coefficient degrees four and six and determinant characters four and six. The code constructs their sparse expressions and verifies both identities for the general ten-coefficient cubic, not only a sample family. Their existence also follows by checking the dominant $GL_3$-saturation of the Hesse family and then using the primitivity of the coefficient vector of the universal cubic. For $p=a(x^3+y^3+z^3)+bxyz$,
+\[
+S=b(b^3-216a^3),\qquad T=b^6+540a^3b^3-5832a^6,
+\]
+and
+\[
+\Delta:=S^3-T^2=-1728a^3(b^3+27a^3)^3.
+\]
+Up to a nonzero scalar, $\Delta$ is the cubic discriminant. An exact Weyl-character computation gives multiplicity two for $\det^{12}$ inside $\Sym^{12}(\Sym^3\C^3)$:
+\[
+2204-2137-2137+2022+2036-1986=2.
+\]
+The independent functions $(S^3,T^2)$ therefore form a basis of this block. On all exact cost-three cubics $\Delta=0$, while at $xyz$ their values are $(1,1)$. Hence their evaluation image is exactly $\Span(1,1)$ and their coefficient pullback kernel is exactly $\Span(1,-1)$. At the Fermat cubic the values are $(0,34012224)$, giving a rank-two evaluation matrix for the projected class:
+\[
+\begin{pmatrix}1&1\\0&34012224\end{pmatrix}.
+\]
+This proves an actual multiplicity-image statement, not an occurrence count.
+
+\subsection*{Exact metric and the annihilator operator}
+Equip $W_3$ with the Fischer metric $\|x^\alpha\|^2=\alpha!$, and $\Sym^{12}W_3$ with the induced symmetric tensor metric. Let $v_1,v_2$ be the Riesz vectors of $(S^3,T^2)$. Direct sparse summation gives
+\begin{equation}\label{eq:gram}
+G_{ij}=\langle v_i,v_j\rangle
+=\begin{pmatrix}20125/11&10045/11\\10045/11&88445/22\end{pmatrix},
+\qquad \|v_1-v_2\|^2=88515/22.
+\end{equation}
+For auditability, if $F_i(c)=\sum_\beta f_{i,\beta}c^\beta$ in raw cubic coefficients, the exact formula is
+\[
+G_{ij}=\sum_\beta f_{i,\beta}f_{j,\beta}
+\frac{\prod_\alpha\beta_\alpha!}{12!\prod_\alpha(\alpha!)^{\beta_\alpha}}.
+\]
+The normalized discriminant projector, in this \emph{nonorthonormal Riesz basis}, is
+\begin{equation}\label{eq:projector}
+\boxed{A_\Delta=\frac1{281}\begin{pmatrix}64&-217\\-64&217\end{pmatrix}.}
+\end{equation}
+It obeys $A_\Delta^2=A_\Delta$ and $GA_\Delta=A_\Delta^*G$. Its kernel is the allowed physical image line $\Span(217,64)$, which differs from the raw evaluation-coordinate line $(1,1)$ because the basis is not orthonormal. The normalized Fermat coherent vector has projector weight
+\begin{equation}\label{eq:weight}
+\boxed{\frac{|\Delta(x^3+y^3+z^3)|^2}{\|v_\Delta\|^2\,\|x^3+y^3+z^3\|^{24}}=\frac{22}{88515}>0.}
+\end{equation}
+Indeed $\|p\|^2=18$ and $\Delta(p)=-18^6$. This closes the function, representation, metric, operator and target parts of the finite certificate. It does not imply an asymptotic spectral gap.
+
+\section{Quartics: projection dominance and exact low-budget structure}\label{sec:quartic}
+For every $N\ge3$,
+\begin{equation}\label{eq:dim5N}
+\dim\overline{X^{\rm pr}_{3,N,4}}=5N.
+\end{equation}
+For the upper bound the general quartic formula of Section~\ref{sec:mixed} is contained in
+\[
+uv(er+fs)t+a(uv)^2+buvrs+c(rs)^2,
+\]
+with $5N+5$ parameters and five independent scaling gauges. For the lower bound use
+\[
+h_1=xy,\quad h_2=(z+h_1)(x+y+z+h_1),\quad
+h_3=(x+2y+3z+h_2)(h_1+h_2),\quad O=h_2+h_3.
+\]
+The quartic coefficient Jacobian has a $15\times15$ minor $256$. Each additional physical variable adds five independent tangent directions with minor $-8$, yielding the nonzero minor $256(-8)^{N-3}$. The code records the full integer matrices. For $N=3$, \eqref{eq:dim5N} equals the entire ambient dimension fifteen: no nonzero projected output equation exists at \emph{any} coefficient degree. The displayed quartic component is even smooth; a degree-seven gradient matrix has a $36\times36$ minor $303\bmod1009$.
+
+\begin{theorem}[Exact homogeneous quartics of cost at most four]\label{thm:quartic4}
+For every $N$, every nonzero exact homogeneous quartic with $\MC\le4$ factors into two homogeneous quadrics. Intermediate registers may be nonhomogeneous.
+\end{theorem}
+\begin{proof}
+Center and pad to four products, discarding an unused last product. Put $q=h_1$; let $S_j$ be the span of all linear forms and $h_1,\ldots,h_j$. The following degree cases exhaust all cancellations.
+
+If $\deg h_3>4$, the last product cannot use its unique highest-degree register in an operand: its degree would exceed all earlier outputs. Both $h_3,h_4$ are quadratic expressions in $S_2$, so the final output is contained in
+\[
+Ah_2^2+Bqh_2+Lh_2+Cq^2+Mq+R_2+\alpha h_2+\beta q+R_1.
+\]
+Here $L,M,R_1$ are linear and $R_2$ quadratic. If $\deg h_2=4$, its top is $cq^2$; the degree-eight, six and five terms successively force $A=B=L=0$. The quartic is a multiple of $q^2$. If $\deg h_2=3$, the degree-six and five terms force $A=B=0$ and the quartic is divisible by $q$. If $\deg h_2\le2$, it is a binary quadratic in $q,h_2$, which factors over $\C$.
+
+If both $h_2,h_3$ have degree at most three, the final quartic top is a product of types $2+2$ or $1+3$. Every available cubic top has a quadratic factor: either all are $q$ times a linear form, or there is one cubic built from a linear form times a combination of the two earlier quadrics. Both types yield a product of two quadrics.
+
+It remains that an earlier degree-four register exists and none has greater degree. If $\deg h_2\le2$, the filtered span supplies two quadratic directions and no cubic direction; every quartic top is binary quadratic in them. If $\deg h_2=3$, every cubic and quartic top is divisible by $q$. If $\deg h_2=4$, $h_3$ cannot use it without exceeding degree four. When $h_3$ has degree at most two we again have two quadratic directions; when it has degree three all relevant tops are divisible by $q$. When both have degree four, subtract their proportional $q^2$ tops. A degree-three residual has top divisible by $q$ and supplies no new quadratic direction; a residual of degree at most two supplies at most one new quadratic direction and no cubic direction. Thus the final quartic is either divisible by $q$ or a binary quadratic in two quadrics. Both factor as required.
+\end{proof}
+
+Smoothness excludes a product of two plane conics. The five-product circuit
+\[
+x^2,\ y^2,\ z^2,\ (x^2+iy^2)(x^2-iy^2),\ (z^2)^2
+\]
+therefore proves $\boxed{\MC(x^4+y^4+z^4)=5}$. The product-of-conics cone is closed. Moreover a generic conic pencil has two distinct split members, so its generic product is computable in three products. Hence
+\[
+\overline{X^{\rm ex}_{3,3,4}}=\overline{X^{\rm ex}_{4,3,4}}
+=\{QR:Q,R\in\Sym^2\C^3\},\qquad \dim=11,
+\]
+whereas $\overline{X^{\rm pr}_{3,3,4}}=W_4$ has dimension fifteen. The Fermat homogeneous-output border cost is also five. This argument does \emph{not} determine its ordinary full-output border cost.
+
+An explicit nonclosed exact image is also available. Let $P=(xz-y^2)z^2$. Its exact cost is four: a three-product quartic must have its factor pencil spanned by two split quadrics (or be a product of four linear forms), but
+\[
+\det\operatorname{Mat}(a(xz-y^2)+bz^2)=a^3/4
+\]
+has only one projective split member. Its homogeneous-output border cost is three, via split quadrics
+\[
+A_\pm=(z\pm u^2x)^2\mp2u^2y^2,\qquad
+\frac{(A_+-A_-)(A_++A_-)}{8u^2}=(xz-y^2)(z^2+u^4x^2)\longrightarrow P.
+\]
+Two products compute $A_\pm$ and a third computes their indicated product. Again no ordinary border lower bound is silently inferred.
+
+\section{Five products: closing the remaining terminal-cancellation cases}\label{sec:mc5}
+\begin{theorem}[Unrestricted five-product quartics]\label{thm:mc5}
+For every $N$, an exactly homogeneous quartic computed with at most five nonscalar products satisfies $\kappa(p)\le3$. In particular
+\[
+\boxed{\MC(x_1^4+x_2^4+x_3^4+x_4^4)=6.}
+\]
+This allows nonhomogeneous intermediates, arbitrary constants, sharing and cancellation. It also excludes the smooth Fermat form from the five-product homogeneous-output closure; no ordinary full-output border equality is inferred.
+\end{theorem}
+\begin{proof}
+Here is the case structure and its critical-set certificate; the full coefficient reductions are included in the canonical five-product addendum in the package. Center five gates and put $q=h_1$, $P=h_2$. A redundant gate reduces to the previous theorem. Any $P$ is either quadratic, cubic $m(q+l)$, or quartic $(q+l)(q+m)$ after register rescaling.
+
+First use the following \emph{quadratic-extension lemma}: if $R$ has order at least two and is any quadratic expression in the linear forms, $q,P$, and an exact quartic $p$ is any quadratic expression in the linear forms, $q,P,R$, then $\kappa(p)\le3$. Both expressions are allowed to be sums of products, a safe enlargement. Write the outer expression $AR^2+RU+R_0$. If $\deg R>4$, the $R^2$ and $RP$ coefficients vanish by unique highest degrees, and a scalar $R$ term can be absorbed into $R_0$. The only surviving high-degree triples $(\deg P,\deg R,\deg U)$ are $(4,6,2),(4,5,1),(3,5,1)$; the degree-eight and degree-six alternatives for $R$ force $U=0$.
+
+For $P=q^2+Sq+r$, $S=l+m$, $r=lm$, the first triple has
+\[
+R=P(q+L)+Cq^2+qM+Q,\quad U=q+K,\quad
+R_0=-P^2+BPq+PH+C_0q^2+\text{lower terms}.
+\]
+Vanishing in degrees seven, six and five gives $K=S-L$, $L(S-L)-r=-(B+C)q$, $H=CL-M$, and the quartic is
+\[
+p=q(CLS-ML-Cr+Q+C_0q).
+\]
+The second triple gives $R=PL+Cq^2+qM+Q$, $U=K$, $LK+Bq=0$, $H=-CK$, and $p=q(-CKS+MK+C_0q)$. The third, with $P=mq+ml$, gives $U=-m$, $m(l-L)=\eta q$, $B=C-\eta$, and $p=q(Cml-mM+mH+C_0q)$. All three exact reductions are independently checked in integer polynomial rings. Thus every high-extension case factors.
+
+For low extensions the exhaustive list is short. If $\deg P=4$, subtract the quartic part of $R$ using $P$; the residual is $qK+Q$, giving $p=qG+cQ^2$. If $\deg P=3$, $\deg R=4$, comparison of degrees six and five gives either a linear factor, $p=qG+m^2G'$, or a multiple of $q$. For $\deg P=3$, $\deg R\le3$, cancellation of the fourth-degree head is $mL+cq=0$. When $m\mid q$ (including $c=0$), all cubic heads and earlier quadratic parts except one share $m$, giving $p=mG+c_0Q^2$. Otherwise $c=L=0$; independent cubic heads force their quadratic outer coefficients zero, while dependent heads can be subtracted to reveal one quadratic. This gives a multiple of $q$ or $p=qG+c_0Q^2$. Finally, if $P$ is quadratic, $R$ of degree four leaves a binary quadratic in $q,P$; $R$ cubic gives $p=B(q,P)+LC_3$ with $C_3\in(q,P)$; $R$ quadratic gives a quadratic form in three quadrics. Each displayed form is critical on a common zero set of at most three positive-degree forms, proving the lemma by the height theorem.
+
+If gate three or four has degree greater than four, apply the lemma. When a later gate uses the unique highest register its degree strictly increases, so gate five cannot use that new unique high register. If two independent high paths have different degrees, keep the lower one as $R$ and absorb the higher one's quadratic expression into $R_0$. If their highest heads agree, subtract them: one high register remains and the residual is still a quadratic expression in the earlier space. Gate five cannot use the unique high register. Independent equal-degree heads cannot cancel in an operand. These cases exhaust the high-register possibilities without assuming any homogeneous normalization.
+
+It remains that all registers have degree at most four. Let $(a,b,t)$ be the dimensions of the degree-two, degree-three and degree-four filtered leading spaces after four gates. These spaces grow monotonically and $a+b+t\le4$. If $t=0$, the quartic is a single $2+2$ or $1+3$ leading product. Otherwise: $a\ge3$ forces $(a,b,t)=(3,0,1)$ and the output is quadratic in three quadrics. If $a=2,b=0$, it is binary quadratic in two quadrics. If $(a,b,t)=(2,1,1)$, the only cubic direction $C_3$ belongs to the two-quadric ideal, and $p=B(Q_1,Q_2)+LC_3$ is critical on $Q_1=Q_2=L=0$.
+
+If $a=1,b\le1$, all cubic and quartic heads are divisible by the sole quadratic $Q$. The only exceptional pattern is $(1,2,1)$. When gate two is cubic, its quadratic part shares the cubic linear factor; cancellation of proportional quartic heads either cancels those parts or forces their product back into $(Q)$. When gates two and three are quartic, their difference can be $R=QM+H$. To create another cubic by canceling a cubic-by-linear quartic with $Q^2$, one must have $ML\propto Q$. The new cubic head is $HL+QA$; both cubic heads and the quadratic and quartic directions share $L$. Therefore the final quartic has a linear factor. If gate five has degree below four, its quartic contribution is zero and the same argument applies to the earlier quartic space. Every case gives $\kappa\le3$.
+
+For the Fermat form $\kappa=4$, so five products are impossible. Four input squares and two paired-square products give the six-product upper bound. This proves the equality.
+\end{proof}
+This finite theorem was accepted only after a complete degree/coverage audit, a separate audit of the filtered low-degree cases, and exact checks of the high-degree identities. It is not a consequence of agent agreement or of the homogeneous model below. No general all-$m$ inequality $\kappa\le\floor{2m/3}$ is inferred.
+
+\section{A tight all-variable theorem for homogeneous circuits}\label{sec:hmc}
+Let $\HMC$ require \emph{every intermediate register} to be homogeneous and free combinations to preserve degree. This is stricter than exact homogeneous terminal output.
+
+\begin{theorem}\label{thm:hmc}
+For every homogeneous polynomial $p$ of degree $d\ge4$,
+\[
+\HMC(p)\ge\kappa(p)+\ceil{\kappa(p)/2}.
+\]
+In particular for every $N\ge1$,
+\[
+\boxed{\HMC(x_1^4+\cdots+x_N^4)=N+\ceil{N/2}.}
+\]
+\end{theorem}
+\begin{proof}
+Let $k_2,k_3$ count degree-two and degree-three product gates. Each quadratic register lies in the span of the $k_2$ quadratic products $q_j$. Every cubic product is $L_aQ_a$ with $Q_a$ in that span. Set $J'=(q_j,L_a)$. Every cubic register belongs to $(J')^2$. Inductively every higher-degree register also belongs to $(J')^2$: a $1+(e-1)$ product inherits this membership, and a product with both degrees at least two has both factors in $J'$. Thus $p\in(J')^2$, $V(J')\subseteq\Crit(p)$ and the height theorem gives $\kappa\le k_2+k_3$.
+
+Independently let $T_d$ count degree-$d$ product gates. Their outputs span $p$. Vanishing of all their $2T_d$ positive-degree factors forces every first derivative of $p$ to vanish. Hence $\kappa\le2T_d$. Since $d\ge4$, these gate sets are disjoint, so $m\ge k_2+k_3+T_d\ge\kappa+\ceil{\kappa/2}$. This includes all homogeneous linear--cubic paths and arbitrary reuse.
+
+For the Fermat quartic $\kappa=N$. Compute $q_i=x_i^2$ in $N$ products and each pair $q_i^2+q_j^2$ in one product $(q_i+iq_j)(q_i-iq_j)$, with one last square if needed. The cost is $N+\ceil{N/2}$.
+\end{proof}
+No same-budget normalization of arbitrary mixed-degree registers is proved. The general statement $\MC(\sum x_i^4)=N+\ceil{N/2}$ is therefore \emph{not} a conclusion of this round. At $N=3,4$ it follows separately from Theorems~\ref{thm:quartic4} and~\ref{thm:mc5}. The five-product proof explicitly handles independent high-degree paths whose cancellation reveals a lower filtered register; extending that mechanism to arbitrary gate budgets remains open.
+
+\section{One certificate on a genuine permanent target}\label{sec:per4}
+For a quaternary quartic $p$, index the 220 degree-nine monomials by $\alpha$. Choose the first $i$ with $\alpha_i\ge3$ and make the $\alpha$ row of $M(p)$ the coefficient vector of $x^{\alpha-3e_i}\partial_i p$. Define the fully prescribed coefficient polynomial
+\[
+F_{220}(p)=\det M(p).
+\]
+All entries are linear in the quartic coefficients. If $p$ has a nonzero critical vector $v$, evaluation of degree-nine monomials at $v$ is a nonzero right kernel vector of $M(p)$, so $F_{220}(p)=0$. Every projected three-product quaternary quartic is singular by Section~\ref{sec:mixed}, so the same $F_{220}$ annihilates the entire class.
+
+Take the actual linear permanent restriction
+\[
+A=\begin{pmatrix}
+x&y&z&w\\2y&x&2w&-2z\\z&2w&2x&-2y\\w&2z&-2y&-2x
+\end{pmatrix}.
+\]
+Its permanent is
+\begin{align*}
+p={}&-4x^4+8y^4-4z^4+4w^4-4x^2y^2-10x^2z^2-6x^2w^2\\
+&-4y^2z^2-12y^2w^2-12xyzw,
+\end{align*}
+and exact modular elimination gives
+\[
+\boxed{F_{220}(p)=115117\pmod{1000003}\ne0.}
+\]
+Thus $p$ is smooth over $\C$ and the same explicit coefficient certificate separates it from the projected cost-three class. Theorem~\ref{thm:mc5} further makes this same certificate vanish on every exact cost-five quartic, so the actual slice has exact cost at least six. This yields $\MC(\per_4)\ge6$, still weaker than the known Hessian baseline eight. None of these finite bounds is an asymptotic permanent advance.
+
+The intrinsic quartic discriminant has coefficient degree $108=4\cdot3^3$, determinant character $\det^{108}$, vanishes on the same class and is nonzero on this target. A degree-four semiinvariant in the same physical action is
+\[
+I_4(p)=\sum_{\sigma_1,\ldots,\sigma_4\in S_4}
+\left(\prod_b\operatorname{sgn}\sigma_b\right)
+\prod_{a=1}^4 (\partial_{\sigma_1(a)}\cdots\partial_{\sigma_4(a)}p).
+\]
+Four epsilon contractions give $I_4(p\circ g)=\det(g)^4I_4(p)$. Exact enumeration gives $I_4(xyzw)=576\ne0$. Since $xyzw$ costs three products, $I_4^{27}$ is nonzero on cheap circuits and has the same degree and character as $\Disc$. Therefore the weight
+\[
+\lambda=(108,108,108,108)
+\]
+has both a nonzero circuit image and a nonzero annihilating multiplicity direction. The entire Young diagram is not missing. This finite example illustrates why no-occurrence results for particular determinant-orbit strategies do not settle general multiplicity questions \cite{nooccurrence}.
+
+Theorem~\ref{thm:cert} implies that $F_{220}(\Psi)$ and $\Disc(\Psi)$ have local-minor decompositions. Their full multipliers are \emph{not} computed here. The cubic identity in Section~\ref{sec:local}, rather than this huge quartic example, is the explicit multiplier-level calibration.
+
+\section{The remaining logical chain to VP versus VNP}\label{sec:chain}
+Let $N=n^2,d=n$ and $a_n=\per_n\in W_n$. An equation-based sufficient theorem would be:
+\begin{quote}
+For every constant $c>0$, for all sufficiently large $n$, construct some $D=D(n,c)$ and $F_{n,c}\in\Sym^D W_n^*$ with $F_{n,c}(\Psi_{\floor{n^c},n^2,n})=0$ identically on legal parameters, and $F_{n,c}(a_n)\ne0$.
+\end{quote}
+No polynomial upper bound on $D$ is logically necessary for a separation; explicit uniform descriptions and manageable verification are additional research desiderata. The theorem would exclude permanent from every polynomial-budget projected closure, hence from VP. One may alternatively use exact-output radical certificates; these still prove homogeneous-output border nonmembership, not only exact nonmembership.
+
+For exact nonmembership alone there is another route. If $F(\Psi)=\sum H\Delta$ and $F(a)\ne0$, use
+$F(y)-F(a)=\sum G_\alpha(y,a)(y_\alpha-a_\alpha)$ to obtain
+\[
+1=\frac{\sum H\Delta-\sum G_\alpha(\Psi,a)(\Psi_\alpha-a_\alpha)}{F(a)}.
+\]
+This is a fiber Nullstellensatz refutation, closely related to ideal proof systems \cite{ips}. The converse fails: $(s,t)\mapsto(s,st)$ omits $(0,1)$ but has dense image, while $1=ts-(st-1)$ refutes that fiber. Thus a target might admit an exact fiber refutation but no global output equation. The ordinary VP problem does not require first proving the stronger border claim.
+
+\begin{center}\small
+\begin{tabular}{p{.26\linewidth}p{.29\linewidth}p{.37\linewidth}}\toprule
+Proof interface & Current closure & Missing step\\\midrule
+All-circuit coverage & Same-budget centered map; full local rank-two source & None for projected model\\
+Exact-output coverage & Reduced homogeneity quotient with radical certificate & Effective component/syzygy control\\
+Representation reduction & Exact intertwining and finite actual image examples & Budget-growing shared image theorem\\
+Permanent side & Explicit finite cubic/quartic targets & Same asymptotic witness nonvanishing\\
+Scale & Polynomial ceilings for tested relaxations & Constraint beyond uncosted flags and scalar critical geometry\\
+Exact vs border & Three separate closure models and overhead bridge & Choose target strength; no silent identification\\\bottomrule
+\end{tabular}
+\end{center}
+The central unresolved theorem is not another decomposition of the local gate source. It is a budget-sensitive constraint on the \emph{joint substitution image}, or an exact fiber refutation, together with a proved asymptotic permanent violation. Algebraic natural-proofs barriers must be checked against precise constructivity, largeness and hardness hypotheses; they are conditional restrictions, not unconditional bans on equations \cite{natural}.
+
+\section{A focused next round with concrete stop conditions}\label{sec:next}
+There are two scales of work. The cost-five smooth-quartic question is now closed; its filtered-cancellation proof is a finite regression for a more general theorem, not a reason to spend every later round increasing a small constant budget. The main track should seek a shared-image invariant that still depends on the gate budget after all split-ideal, critical-codimension and fixed-locality relaxations have saturated.
+
+\begin{enumerate}
+\item \textbf{Exact model and elimination owner.} Work in $A/\sqrt K$, or in the exact target fiber if border nonmembership is unnecessarily strong. Derive an effective elimination/syzygy theorem preserving every terminal component. Deliver a precise finite module and a proof of coverage; a source character alone is insufficient.
+\item \textbf{Shared routing owner.} Track products and additions with the same parameter labels through a separator of the DAG. Seek constraints on costed cofactors or their joint dependencies. Test every proposed constraint on cheap sums of powers and on the permanent's known split-quadratic ideal. Reject it if arbitrary cofactors erase the budget again.
+\item \textbf{Representation/operator owner.} Generalize the cubic $2\times2$ computation to a budget-indexed block. Compute the actual pullback rank, not merely plethysm multiplicity. Deliver a nonzero kernel vector and its normalization or an exact full-rank counterexample.
+\item \textbf{Target owner.} Evaluate that very same vector on permanent, determinant, iterated matrix multiplication and easy smooth families. A different witness for each side is not a separation. Deliver an exact formula or a certified zero explaining why the candidate fails.
+\item \textbf{Independent auditor.} Check quantifiers, all topology coverage, shared parameters, high-degree cancellation, radical powers, border limits, and parameter growth. A complete minimal counterexample is an acceptable decisive outcome.
+\end{enumerate}
+Every candidate uses the proposition card: assumptions; conclusion; parameter range; proof dependencies; resulting lower bound. Finite exhaustive or exact symbolic computations certify examples, not an unproved all-$n$ theorem. Agent agreement can locate errors but does not replace the proof. The next successful asymptotic milestone must either beat a proved capacity ceiling or retain demonstrably new information that those ceilings discard.
+
+\section{Reproducibility, source scope and claim status}
+The package includes this report and LaTeX source, the five main branch reports, the homogeneous-quartic addendum, exact Python scripts, sparse invariant polynomials, integer Jacobian matrices, modular certificates and verification logs. Run \texttt{python3 code/run\_all.py} from the Round 3 folder. It uses only the Python standard library; all displayed identities use integers, rationals, or finite-field elimination with recorded primes. There are fourteen verification runs, including an independent reconstruction of the invariant Gram matrix from the saved sparse polynomials. Universal theorems are proved in the text and branch reports, not inferred from sampled circuits.
+
+The recent critical-locus preprint \cite{xie} is used only as an optional context result; our capacity obstruction uses the elementary two-zero-row subspace. Sections 2--3 of that preprint were checked directly, including the fixed-fiber dimension bound. No formal verification or audit of every scheme-theoretic claim is asserted. The older papers below locate exact/border, occurrence, proof-complexity and natural-proof issues; they are not evidence for mathematical novelty of our finite derivations.
+
+\begin{thebibliography}{9}\small
+\bibitem{xie} Y. Xie, \emph{Dimensions of permanental varieties in arbitrary size}, arXiv:2609.27320v1, 23 September 2026. \url{https://arxiv.org/abs/2609.27320v1}.
+\bibitem{ips} J. A. Grochow and T. Pitassi, \emph{Circuit complexity, proof complexity, and polynomial identity testing}, arXiv:1404.3820, 2014. \url{https://arxiv.org/abs/1404.3820}.
+\bibitem{nooccurrence} P. B\"urgisser, C. Ikenmeyer and G. Panova, \emph{No occurrence obstructions in geometric complexity theory}, arXiv:1604.06431v3, 2018. \url{https://arxiv.org/abs/1604.06431}.
+\bibitem{boundaries} J. A. Grochow, K. D. Mulmuley and Y. Qiao, \emph{Boundaries of VP and VNP}, arXiv:1605.02815, 2016. \url{https://arxiv.org/abs/1605.02815}.
+\bibitem{natural} M. A. Forbes, A. Shpilka and B. L. Volk, \emph{Succinct Hitting Sets and Barriers to Proving Lower Bounds for Algebraic Circuits}, Theory of Computing 14(18), 2018. \url{https://theoryofcomputing.org/articles/v014a018/}.
+\end{thebibliography}
+\end{document}

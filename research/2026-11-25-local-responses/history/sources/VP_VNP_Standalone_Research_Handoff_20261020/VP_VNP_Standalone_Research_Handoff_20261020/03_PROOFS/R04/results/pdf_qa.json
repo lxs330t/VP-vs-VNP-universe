@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "pages": 15,
+  "render_dpi": 110,
+  "all_pages_visually_inspected": true,
+  "layout_warnings": 0,
+  "undefined_references": false,
+  "pdf_sha256": "469bcc0c4e3ef4a340887cf87218ec5fea810a5305e40551893ecff6bfc35e97",
+  "source_sha256": "d541ac600f23e601c6708f7147fe0c21bde4e5deb79c97d7b1be0c89f19ebef1",
+  "mathematical_review": [
+    "agents/audit4.md",
+    "agents/shared4_synthesis_audit.md"
+  ],
+  "resolved_corrections": [
+    "Fischer dual/Riesz convention",
+    "fixed D versus exists D",
+    "tree monomial basis notation",
+    "literal quad corrected",
+    "homogeneous versus general cost scopes",
+    "bounded-row versus all-exponent quantifiers"
+  ]
+}

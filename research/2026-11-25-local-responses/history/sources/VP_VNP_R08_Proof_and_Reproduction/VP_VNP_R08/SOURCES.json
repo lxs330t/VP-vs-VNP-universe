@@ -1,0 +1,168 @@
+{
+  "date": "2026-10-20",
+  "source_policy": "研究依据以原始论文、作者原文、出版者页面和 Stacks 原始陈述为主；书目信息与论证适用范围分别核对。",
+  "original_handoff": {
+    "filename": "VP_VNP_Standalone_Research_Handoff_20261020(1).zip",
+    "sha256": "5b7f31e79576fce36df1074ddb1369840d7c1154aa5fa298e81575e567dca706"
+  },
+  "sources": [
+    {
+      "key": "R07",
+      "bibliographic_text_latex": "本次研究的用户交接包，\n\\emph{VP\\_VNP\\_Standalone\\_Research\\_Handoff\\_20261020}，\n特别是 \\texttt{CURRENT\\_CORRECTIONS.md}、\nR07 的正则三次驻值表示、归一化参数映射和完整值/jet 区分。\n本稿恢复并核对了所用条款；历史方法的全部证明不在此重复。",
+      "urls": [],
+      "reviewed_scope": "用户提供的原始交接包",
+      "actual_use": "恢复核对 CURRENT_CORRECTIONS 与 R07 正则三次模型、完整值和 jet 区分。",
+      "limitation": "既有研究输入；不重复声称原创模型普适性。"
+    },
+    {
+      "key": "Valiant79",
+      "bibliographic_text_latex": "L. G. Valiant.\n\\emph{Completeness Classes in Algebra}.\nSTOC 1979, pp.\\ 249--261.\n\\url{https://doi.org/10.1145/800135.804419}.",
+      "urls": [
+        "https://doi.org/10.1145/800135.804419"
+      ],
+      "reviewed_scope": "原始论文出版记录与相关论述",
+      "actual_use": "permanent 的 VNP 完备性及问题的标准端点。",
+      "limitation": "所选完整表示的超多项式辅助数仍是未证明的目标。"
+    },
+    {
+      "key": "MV97",
+      "bibliographic_text_latex": "M. Mahajan and V. Vinay.\n\\emph{Determinant: Combinatorics, Algorithms, and Complexity}.\nChicago Journal of Theoretical Computer Science, 1997, Article 5.\n\\url{https://doi.org/10.4086/cjtcs.1997.005}.",
+      "urls": [
+        "https://doi.org/10.4086/cjtcs.1997.005"
+      ],
+      "reviewed_scope": "原始论文公开归档与摘要",
+      "actual_use": "行列式与路径/ABP 计算背景。",
+      "limitation": "正文另以 Newton 恒等式构造 ABP，没有免费引用黑箱。"
+    },
+    {
+      "key": "VSBR83",
+      "bibliographic_text_latex": "L. G. Valiant, S. Skyum, S. Berkowitz and C. Rackoff.\n\\emph{Fast Parallel Computation of Polynomials Using Few Processors}.\nSIAM Journal on Computing 12(4), 641--644, 1983.\n\\url{https://doi.org/10.1137/0212043}.",
+      "urls": [
+        "https://doi.org/10.1137/0212043"
+      ],
+      "reviewed_scope": "出版者摘要及正式书目信息。",
+      "actual_use": "一般算术电路的深度缩减背景。",
+      "limitation": "当 r 很大时，新参数上界不声称优于已有全部一般模拟。"
+    },
+    {
+      "key": "Reutenauer86",
+      "bibliographic_text_latex": "C. Reutenauer.\n\\emph{The Local Realization of Generating Series of Finite Lie Rank}.\nIn M. Fliess and M. Hazewinkel (eds.),\nAlgebraic and Geometric Methods in Nonlinear Control Theory,\n33--43, 1986.\n\\url{https://heuklyd.github.io/papers/pdf/Reutenauer-1986.pdf}.\n本稿核对其第 2 节 Lie 秩定义及实现定理的范围。",
+      "urls": [
+        "https://heuklyd.github.io/papers/pdf/Reutenauer-1986.pdf"
+      ],
+      "reviewed_scope": "原文第 2 节定义及实现定理",
+      "actual_use": "有限 Lie 秩、向量场实现与读出成本差别。",
+      "limitation": "解析实现需要原文收敛假设；正文交换多项式反例自足。"
+    },
+    {
+      "key": "Furstenberg67",
+      "bibliographic_text_latex": "H. Furstenberg.\n\\emph{Algebraic Functions over Finite Fields}.\nJournal of Algebra 7, 271--277, 1967.\n\\url{https://doi.org/10.1016/0021-8693(67)90061-0}.",
+      "urls": [
+        "https://doi.org/10.1016/0021-8693(67)90061-0"
+      ],
+      "reviewed_scope": "原始发表信息及 BKRSS25 中重述的公式",
+      "actual_use": "代数级数与有理对角表示的背景。",
+      "limitation": "主证明使用正文重证的拉格朗日版本，不移植有限域结论。"
+    },
+    {
+      "key": "Abdesselam03",
+      "bibliographic_text_latex": "A. Abdesselam.\n\\emph{A Physicist's Proof of the Lagrange--Good Multivariable Inversion Formula}.\nJournal of Physics A 36, 9471--9478, 2003.\n\\url{https://arxiv.org/abs/math/0208174}.",
+      "urls": [
+        "https://arxiv.org/abs/math/0208174"
+      ],
+      "reviewed_scope": "原始预印本及摘要；相关树计数在正文独立推导。",
+      "actual_use": "Lagrange-Good 反演及树展开的物理来源。",
+      "limitation": "树数本身不是电路下界；有限 jet 预算在附录 A 另证。"
+    },
+    {
+      "key": "DAndreaDickenstein",
+      "bibliographic_text_latex": "C. D'Andrea and A. Dickenstein.\n\\emph{Explicit Formulas for the Multivariate Resultant}.\nJournal of Pure and Applied Algebra 164(1--2), 59--86, 2001.\n\\url{https://arxiv.org/abs/math/0007036}.",
+      "urls": [
+        "https://arxiv.org/abs/math/0007036"
+      ],
+      "reviewed_scope": "原始预印本摘要及正式出版记录",
+      "actual_use": "Macaulay 型消去矩阵。",
+      "limitation": "正文直接构造所需方阵与统一扰动，不假设原结果式非零。"
+    },
+    {
+      "key": "ST21",
+      "bibliographic_text_latex": "A. Sinhababu and T. Thierauf.\n\\emph{Factorization of Polynomials Given by Arithmetic Branching Programs}.\nComputational Complexity 30, Article 15, 2021.\n\\url{https://doi.org/10.1007/s00037-021-00215-0}.",
+      "urls": [
+        "https://doi.org/10.1007/s00037-021-00215-0"
+      ],
+      "reviewed_scope": "出版者原始条目和摘要",
+      "actual_use": "算术分支程序因子封闭的背景。",
+      "limitation": "主证明仅需一个多项式根，另给自足恢复与明确成本。"
+    },
+    {
+      "key": "BKRSS25",
+      "bibliographic_text_latex": "S. Bhattacharjee, M. Kumar, S. S. Rai, V. Ramanathan,\nR. Saptharishi and S. Saraf.\n\\emph{Closure under Factorization from a Result of Furstenberg}.\nECCC TR25-084; arXiv:2506.23214, 2025.\n\\url{https://eccc.weizmann.ac.il/report/2025/084/}.\n所用拉格朗日公式见第 1.2.1 节/Theorem 1.7，\n正规形式根的成本见 Theorem 4.1。",
+      "urls": [
+        "https://eccc.weizmann.ac.il/report/2025/084/"
+      ],
+      "reviewed_scope": "原文 Theorem 1.7、Theorem 4.1 与相关证明",
+      "actual_use": "正规多项式根的有限拉格朗日恢复及成本保持。",
+      "limitation": "正文重证 2d-1 截断、重根处理和泛物理平移；不主张该公式为新。"
+    },
+    {
+      "key": "Stevens21",
+      "bibliographic_text_latex": "J. Stevens.\n\\emph{Conjectures on Stably Newton Degenerate Singularities}.\nArnold Mathematical Journal 7, 441--465, 2021.\n\\url{https://doi.org/10.1007/s40598-021-00178-8}.\n所用背景为引理 3.1 和推论 3.2。",
+      "urls": [
+        "https://doi.org/10.1007/s40598-021-00178-8"
+      ],
+      "reviewed_scope": "原文 Lemma 3.1、Corollary 3.2",
+      "actual_use": "稳定三次化的奇点理论背景。",
+      "limitation": "复杂度论中坐标变换及辅助规模必须计费。"
+    },
+    {
+      "key": "Kayal09",
+      "bibliographic_text_latex": "N. Kayal.\n\\emph{The Complexity of the Annihilating Polynomial}.\nCCC 2009, pp.\\ 184--193.\n\\url{https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/annihilatingPoly.pdf}.",
+      "urls": [
+        "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/annihilatingPoly.pdf"
+      ],
+      "reviewed_scope": "原始论文关于指数次数 annihilator 的构造",
+      "actual_use": "以平方和及独立变号重构响应观测消去障碍。",
+      "limitation": "只针对输入观测的关系，不针对系数参数映射 Gamma。"
+    },
+    {
+      "key": "RossmanZhu26",
+      "bibliographic_text_latex": "B. Rossman and D. Zhu.\n\\emph{Multi-Quadratic Sum-Of-Squares Lower Bounds Imply\n\\(\\mathsf{VNC}^1\\ne\\VNP\\)}.\nITCS 2026, LIPIcs 362, Article 113.\n\\url{https://doi.org/10.4230/LIPIcs.ITCS.2026.113}.",
+      "urls": [
+        "https://doi.org/10.4230/LIPIcs.ITCS.2026.113"
+      ],
+      "reviewed_scope": "原始 LIPIcs 论文与摘要",
+      "actual_use": "多块平方分解到 VNC^1/VNP 的下界联系。",
+      "limitation": "不推出一般 VP 分离；正文证明内部多次数限制不能免费施加。"
+    },
+    {
+      "key": "LowRankSOS",
+      "bibliographic_text_latex": "G. Blekherman, D. Plaumann, R. Sinn and C. Vinzant.\n\\emph{Low-Rank Sum-of-Squares Representations on Varieties of Minimal Degree}.\narXiv:1606.04387, 2016; revised 2017.\n\\url{https://arxiv.org/abs/1606.04387}.\n复 Gram 对应见 Definition 1.3 的最后一段。",
+      "urls": [
+        "https://arxiv.org/abs/1606.04387"
+      ],
+      "reviewed_scope": "原文 Definition 1.3，尤其复 Gram 对应段",
+      "actual_use": "整个复 Gram 纤维与平方分解的关系。",
+      "limitation": "正文自足证明四次辅助数等式；不把实正性条件套到复数。"
+    },
+    {
+      "key": "GesmundoLandsberg19",
+      "bibliographic_text_latex": "F. Gesmundo and J. M. Landsberg.\n\\emph{Explicit Polynomial Sequences with Maximal Spaces of Partial Derivatives\nand a Question of K. Mulmuley}.\nTheory of Computing 15(3), 1--24, 2019.\n\\url{https://theoryofcomputing.org/articles/v015a003/}.",
+      "urls": [
+        "https://theoryofcomputing.org/articles/v015a003/"
+      ],
+      "reviewed_scope": "作者刊发页面、摘要及书目信息；相关高斯矩公式独立推导。",
+      "actual_use": "二次式幂次的最大偏导空间/满 catalecticant。",
+      "limitation": "正文以高斯矩公式自足证明，作为廉价族校准。"
+    },
+    {
+      "key": "StacksHeight",
+      "bibliographic_text_latex": "The Stacks Project Authors.\n\\emph{The Stacks Project}, Lemma 10.60.12, Tag 0BBZ\n(Krull height bound).\n\\url{https://stacks.math.columbia.edu/tag/0BBZ}.\n访问并核对于 2026 年 10 月 20 日。",
+      "urls": [
+        "https://stacks.math.columbia.edu/tag/0BBZ"
+      ],
+      "reviewed_scope": "Lemma 10.60.12 (Tag 0BBZ) 的陈述和证明",
+      "actual_use": "M 个二次启动方程的高度不超过 M。",
+      "limitation": "只应用适当理想的高度界，不声称任意逐方程交切都有同一余维增量。"
+    }
+  ]
+}

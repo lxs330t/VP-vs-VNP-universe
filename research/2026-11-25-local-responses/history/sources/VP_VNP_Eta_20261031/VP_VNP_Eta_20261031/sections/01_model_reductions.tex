@@ -1,0 +1,350 @@
+\section{The completion problem and exact reductions}
+\label{sec:model}
+
+Unless a field is explicitly displayed, we work over \(\C\), with
+arbitrary field constants and nonuniform arithmetic circuits. Circuit
+size counts arithmetic gates; it does not measure coefficient bit
+length. The degree of an output is always a separate parameter.
+
+For an \(n\times n\) matrix of variables \(X=(X_{ij})\), put
+\[
+ x_\sigma=\prod_{i=1}^n X_{i,\sigma(i)},\qquad
+ \D_n=\Span_{\C}\{x_\sigma:\sigma\in S_n\},\qquad
+ \per_n=\sum_{\sigma\in S_n}x_\sigma.
+\]
+Thus \(\D_n\) consists of polynomials of degree exactly one in every
+row and every column. This is stronger than merely being at most
+multilinear in each row and column: lower-degree terms are not
+included.
+
+\begin{definition}[Regular cubic critical-value complexity]
+\label{def:nu}
+A realization of \(p(Z)\in\C[Z_1,\ldots,Z_N]\) uses an action
+\(A(Z,Y)\) of total degree at most three, with \(Y\in\C^M\), and a
+point \(y_0\) such that
+\[
+ A_Y(0,y_0)=0,\qquad A_{YY}(0,y_0)\in\mathrm{GL}_M(\C).
+\]
+The unique formal implicit branch \(y(Z)\), based at \(y_0\), must
+satisfy
+\[
+ A_Y(Z,y(Z))=0,\qquad A(Z,y(Z))=p(Z).
+\]
+The smallest possible \(M\) is denoted by \(\nu(p)\).
+\end{definition}
+
+The implicit states need not be polynomial. The output must be
+polynomial, and regularity is initially required only at external
+zero. In particular, replacing an external variable by a nonzero
+constant requires a justification.
+
+\begin{definition}[Response completions]
+\label{def:eta}
+For \(0\le k\le n\), let \(\HH_{n,k}\subseteq\D_n\) be the set of
+polynomials whose ordinary partial derivatives of every order at most
+\(k\) agree with those of \(\per_n\) at every matrix of rank at most
+one. Define
+\[
+ \eta(n,k)=\min_{g\in\HH_{n,k}}\nu(g).
+\]
+For an injection \(\tau:I\hookrightarrow[n]\), write
+\(|\tau|=|I|\), \(\sigma\supset\tau\) when
+\(\sigma(i)=\tau(i)\) for every \(i\in I\), and
+\(\partial_\tau=\prod_{i\in I}\partial/\partial X_{i,\tau(i)}\).
+\end{definition}
+
+\begin{proposition}[Exact marginal description]
+\label{prop:marginals}
+For \(g=\sum_\sigma w_\sigma x_\sigma\), the following are equivalent:
+\begin{enumerate}
+\item \(g\in\HH_{n,k}\);
+\item for every injection \(\tau\) with \(|\tau|=h\le k\),
+\begin{equation}\label{eq:marginals}
+ \sum_{\sigma\supset\tau}w_\sigma=(n-h)!;
+\end{equation}
+\item equation~\eqref{eq:marginals} holds for every injection of size
+exactly \(k\).
+\end{enumerate}
+The weights may be complex and need not be nonnegative.
+\end{proposition}
+\begin{proof}
+For a rank-one matrix \(uv^{\mathsf T}\), direct differentiation gives
+\begin{equation}\label{eq:rankone-derivative}
+ \partial_\tau g(uv^{\mathsf T})
+ =\left(\sum_{\sigma\supset\tau}w_\sigma\right)
+   \prod_{i\notin I}u_i
+   \prod_{j\notin\tau(I)}v_j.
+\end{equation}
+The analogous coefficient for the permanent is \((n-h)!\).
+Derivatives that repeat a variable, a row, or a column vanish on every
+polynomial in \(\D_n\). Consequently \eqref{eq:marginals} gives all
+the derivative identities, including at rank zero. Conversely,
+evaluate \eqref{eq:rankone-derivative} at the all-one matrix to recover
+each marginal.
+
+To obtain a size-\(h\) marginal from size-\(k\) marginals, fix a
+\(k\)-element row set containing \(I\), and sum over all injections on
+that row set extending \(\tau\). Every permutation extending
+\(\tau\) occurs exactly once. There are
+\((n-h)!/(n-k)!\) such extensions, and each has marginal
+\((n-k)!\). Their sum is \((n-h)!\).
+\end{proof}
+
+In particular \(\HH_{n,k+1}\subseteq\HH_{n,k}\), so \(\eta(n,k)\)
+is nondecreasing in \(k\). Since an \((n-1)\)-matching has a unique
+permutation completion,
+\[
+ \HH_{n,n-1}=\HH_{n,n}=\{\per_n\}.
+\]
+
+\subsection{Why the auxiliary cost remains a general circuit cost}
+
+We recall the cost comparison, including the source of its degree
+dependence. This prevents later geometric constraints from being
+mistaken for bounds on a more restricted linear-state model.
+
+\begin{proposition}[Circuit simulations]
+\label{prop:circuit-simulation}
+A division-free \(s\)-gate arithmetic circuit for \(p\) gives
+\(\nu(p)\le2s\). Conversely, if \(p\) has \(N\) variables, degree at
+most \(d\), and \(\nu(p)\le M\), then
+\begin{equation}\label{eq:circuit-simulation}
+ \size(p)=O\bigl((N+M+1)^4(d+1)^2\bigr).
+\end{equation}
+Consequently, for polynomially bounded numbers of variables and
+degrees, polynomial auxiliary size is equivalent to membership in
+\(\VP\).
+\end{proposition}
+\begin{proof}
+Order the circuit gates as \(z_i=f_i(Z,z_{<i})\), where every
+\(f_i\) is affine or the product of two earlier wires. Introduce
+states \(z_i\) and multipliers \(\lambda_i\), and set
+\[
+ A=z_s+\sum_{i=1}^s\lambda_i\bigl(z_i-f_i(Z,z_{<i})\bigr).
+\]
+This action has degree at most three. The multiplier equations impose
+all gate relations. If
+\(J=\partial(z-f)/\partial z\), then \(J\) is unit triangular, and
+the other equations determine
+\(\lambda=-J^{-\mathsf T}e_s\). The auxiliary Hessian is
+\[
+ \begin{pmatrix}B&J^{\mathsf T}\\J&0\end{pmatrix}.
+\]
+It is invertible: a vector \((u,v)\) in its kernel has \(Ju=0\),
+then \(u=0\), and finally \(J^{\mathsf T}v=0\). The critical value
+is the circuit output. This construction is regular at every input.
+
+For the converse, write \(Y=y_0+u\). The stationarity equation has
+the form
+\[
+ Hu+EZ+Q(Z,u)=0,
+\]
+where \(H\) is an invertible constant matrix and \(Q\) is homogeneous
+quadratic in its joint arguments. Substitute \(Z\mapsto tZ\) and
+compute \(u(t)=\sum_{j=1}^d u_j(Z)t^j\) modulo \(t^{d+1}\):
+\[
+ u_1=-H^{-1}EZ,\qquad
+ u_j=-H^{-1}[t^j]Q(tZ,u(t))\quad(j\ge2).
+\]
+Every factor in a quadratic term has positive \(t\)-order, so the
+right side at step \(j\) uses only previously computed coefficients.
+There are \(O(M(N+M+1)^2)\) quadratic coefficient entries. Dense
+matrix operations and truncated convolutions, followed by evaluation
+of \(A(tZ,y_0+u(t))\), fit within the conservative bound
+\eqref{eq:circuit-simulation}. Its coefficients are exactly those of
+\(p(tZ)\); the degree promise permits their sum to recover \(p(Z)\).
+All inversions used here are inversions of fixed field constants.
+\end{proof}
+
+We will repeatedly use three elementary properties:
+\begin{equation}\label{eq:nu-elementary}
+ \nu(p(LZ))\le\nu(p),\qquad
+ \nu(cp)=\nu(p)\ (c\ne0),\qquad
+ \nu(p+q)\le\nu(p)+\nu(q).
+\end{equation}
+The first follows by substituting into the action and retaining its
+regular basepoint. For the second, multiply the action by \(c\) and
+then use \(c^{-1}\) for the reverse inequality. For the third, add
+actions with disjoint state variables; the auxiliary Hessian becomes
+block diagonal. Invertible linear changes of the external variables
+therefore preserve \(\nu\) exactly.
+
+\subsection{Repairing the basepoint in affine projections}
+
+\begin{theorem}[Homogeneous affine specialization]
+\label{thm:homogeneous-affine}
+If \(p\) is homogeneous of degree \(d\) over \(\C\), then every
+affine substitution satisfies
+\begin{equation}\label{eq:homogeneous-affine}
+ \boxed{\nu\bigl(p(LZ+a)\bigr)\le\nu(p).}
+\end{equation}
+The conclusion is nonuniform: arbitrary complex constants in the
+new action and its regular basepoint are permitted.
+\end{theorem}
+\begin{proof}
+Let \(A(X,Y)\) be a realizing action with \(M\) states. The
+holomorphic implicit-function theorem supplies a convergent branch
+\(y(X)\) on a neighborhood \(U\) of zero. Its Taylor series is the
+specified formal branch. Hence its critical value is \(p(X)\) on
+\(U\), since the two holomorphic functions have identical Taylor
+series. Shrink \(U\) so that the auxiliary Hessian remains invertible.
+
+Choose a nonzero scalar \(c\) sufficiently small that \(ca\in U\).
+Define
+\[
+ B(Z,Y)=c^{-d}A\bigl(c(LZ+a),Y\bigr).
+\]
+At \(Z=0\), take the state \(y(ca)\). Its auxiliary Hessian is
+\(c^{-d}A_{YY}(ca,y(ca))\), which is invertible. Near zero, the
+critical value is
+\[
+ c^{-d}p\bigl(c(LZ+a)\bigr)=p(LZ+a)
+\]
+by homogeneity. Passing to Taylor series gives the required formal
+realization with the same \(M\) states.
+\end{proof}
+
+\begin{remark}[Algebraic formulation and scope]
+The same argument works over an algebraically closed field of
+characteristic zero without analytic convergence. Let \(V_0\) be the
+irreducible component of \(A_Y=0\) through the regular point
+\((0,y_0)\). Formal implicit-function uniqueness shows that
+\(A-p\) vanishes identically on \(V_0\). On the locus where
+\(\det A_{YY}\ne0\), projection to the external variables is
+\'{e}tale. Its restriction to the component is open, and its image
+contains zero. The inverse image of this open set along the ray
+\(t\mapsto ta\) contains a nonzero \(c\). A regular point above
+\(ca\) gives the same rescaled action. This proves existence; it
+does not bound the algorithmic or bit cost of finding the constants.
+Exact affine monotonicity for an arbitrary nonhomogeneous output is
+not asserted by this theorem.
+\end{remark}
+
+For comparison, a constructive repair with a degree factor is
+available without algebraic closure.
+
+\begin{proposition}[Field-general affine repair]
+\label{prop:affine-repair}
+Over a characteristic-zero field \(\K\), if \(\deg p\le d\) and
+\(\nu_{\K}(p)\le M\), then
+\[
+ \nu_{\K}\bigl(p(LZ+a)\bigr)\le(d+1)M.
+\]
+\end{proposition}
+\begin{proof}
+Use the algebra \(R=\K[t]/(t^{d+1})\) and the linear functional
+\(\lambda(\sum_{i=0}^d b_i t^i)=\sum_i b_i\). The pairing
+\((u,v)\mapsto\lambda(uv)\) is nondegenerate: its matrix in the
+power basis is anti-triangular with anti-diagonal entries one. Lift
+each state to \(Y(t)=\sum_{i=0}^dY_i t^i\) and take the scalar action
+\[
+ \widetilde A(Z,(Y_i))=\lambda A(LZ+ta,Y(t)).
+\]
+It still has total degree at most three. Nondegeneracy of the pairing
+makes its stationary equations equivalent to
+\(A_Y(LZ+ta,Y(t))=0\) in \(R\). At \(Z=0\), use the original
+formal state \(y(ta)\) truncated to \(R\). Its \(R\)-valued Hessian
+has invertible constant coefficient, so is invertible over \(R\).
+Composing that map with the nondegenerate pairing gives an invertible
+ordinary scalar Hessian on the \((d+1)M\) lifted states. The critical
+value is
+\[
+ \lambda p(LZ+ta)=p(LZ+a),
+\]
+because this polynomial in \(t\) has degree at most \(d\).
+Here \(\lambda\) is a linear functional on truncated representatives,
+not a ring homomorphism obtained by setting a nilpotent element to
+one.
+\end{proof}
+
+\subsection{Smaller permanents and the zero-window endpoint}
+
+\begin{theorem}[Every completion contains a smaller permanent]
+\label{thm:per-projection}
+For \(1\le h\le k\le n\),
+\begin{equation}\label{eq:per-projection-bound}
+ \boxed{\nu(\per_h)\le\eta(n,k)\le\nu(\per_n).}
+\end{equation}
+\end{theorem}
+\begin{proof}
+For \(g\in\HH_{n,k}\), insert an \(h\times h\) matrix of variables
+\(Z\) in its first \(h\) rows and columns, put zero in the rest of
+the first \(h\) rows, and put one in every entry of the other rows.
+The resulting polynomial is
+\begin{equation}\label{eq:per-projection}
+ g\!\left(\begin{array}{cc}
+ Z&0\\ \one&\one
+ \end{array}\right)=(n-h)!\per_h(Z).
+\end{equation}
+Indeed, for each permutation of the first \(h\) columns, the
+coefficient after summing its completions is its prescribed
+size-\(h\) marginal. Since \(g\) is homogeneous of degree \(n\),
+Theorem~\ref{thm:homogeneous-affine} applies to this affine
+specialization. Scalar invariance gives \(\nu(\per_h)\le\nu(g)\).
+The upper bound uses \(\per_n\) itself as a feasible completion.
+\end{proof}
+
+Over a general coefficient field, an explicit alternative replaces
+the lower all-one rows in \eqref{eq:per-projection} by all-\(t\) rows.
+The output becomes \((n-h)!t^{n-h}\per_h\). Taking the top coefficient
+over \(\K[t]/(t^{n-h+1})\), with the same nondegenerate-pairing
+argument, gives
+\(\nu_{\K}(\per_h)\le(n-h+1)\eta_{\K}(n,k)\).
+The exact bound \eqref{eq:per-projection-bound} uses the homogeneous
+rescaling argument over \(\C\).
+
+\begin{proposition}[Exact zero-window calibration]
+\label{prop:eta-zero}
+If \(M_n(z)=z_1\cdots z_n\), then
+\[
+ \boxed{\eta(n,0)=\nu(M_n),\qquad
+        \eta(n,k)\ge\nu(M_n)\quad(0\le k\le n).}
+\]
+\end{proposition}
+\begin{proof}
+Every feasible \(g\) is nonzero, since its coefficient sum is
+\(n!\). Choose a permutation \(\sigma\) with \(w_\sigma\ne0\),
+and set all entries outside its permutation pattern to zero. Relabel
+the remaining entries as \(z_1,\ldots,z_n\). This homogeneous
+linear projection gives \(w_\sigma M_n\), so
+\(\nu(M_n)\le\nu(g)\). Conversely, \(n!x_{\Id}\) satisfies the
+zero-window constraint and has auxiliary cost \(\nu(M_n)\).
+\end{proof}
+
+This does not identify the exact auxiliary cost of the squarefree
+monomial. A lower bound for ordinary multiplication-gate complexity
+cannot be substituted for such an identification without a separate
+simulation theorem.
+
+\begin{corollary}[Every polynomially growing window reaches the
+VP--VNP question]
+\label{cor:polynomial-window}
+Let \(\kappa(n)\le n\), and suppose that
+\(\kappa(n)\ge n^\epsilon\) eventually for some fixed
+\(\epsilon>0\). Then
+\[
+ \eta(n,\kappa(n))\in n^{O(1)}
+ \quad\Longleftrightarrow\quad \VP=\VNP.
+\]
+In particular this holds for every fixed window
+\(\kappa(n)=\lceil n^\alpha\rceil\), \(0<\alpha\le1\).
+\end{corollary}
+\begin{proof}
+If \(\VP=\VNP\), the permanent has polynomial circuit size, hence
+polynomial auxiliary size, and is an admissible completion. For the
+converse, given \(m\), choose a sufficiently large
+\(n=O((m+1)^{1/\epsilon})\) so that \(\kappa(n)\ge m\).
+Theorem~\ref{thm:per-projection} gives
+\[
+ \nu(\per_m)\le\eta(n,\kappa(n))\in m^{O(1)}.
+\]
+Proposition~\ref{prop:circuit-simulation} then places the permanent
+family in \(\VP\). Its standard characteristic-zero
+\(\VNP\)-completeness~\cite{Valiant1979} yields \(\VP=\VNP\).
+\end{proof}
+
+For a logarithmic window, the same smaller-permanent reduction only
+gives an exponential bound after inverting the relation between
+\(m\) and \(n\). The next section's all-matching response retains
+the large ambient dimension and provides a more informative
+parameterized reduction in that regime.

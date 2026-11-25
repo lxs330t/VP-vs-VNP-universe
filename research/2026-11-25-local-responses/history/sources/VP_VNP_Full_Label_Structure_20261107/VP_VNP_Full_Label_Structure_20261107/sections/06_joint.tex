@@ -1,0 +1,104 @@
+\section{共同生成机制：能严格推出的约束，与它尚不能收费的原因}
+\label{sec:joint}
+
+\subsection{只读合法赋值相当于取一个丢失困难的商}
+定义合法坐标读取映射
+\[
+\rho_S(p)(\phi)=c_p\big((\phi(u))_{(u,e)\in I(S)}\big).
+\]
+加法与之交换；不交类型的乘法满足
+\begin{equation}
+\rho_{A\sqcup B}(pq)=\rho_A(p)\rho_B(q).
+\label{eq:legalhom}
+\end{equation}
+限制后只是再乘相应顶点比特掩码。可是
+\begin{equation}
+\rho_E(T)=\rho_E(U)=\rho_E(F_{b^*})=1.
+\label{eq:samequotient}
+\end{equation}
+因此，若仅以合法输出系数为目标条件，再使用一般 DAG 加乘与反向递推，仍不能推出覆盖：第\ref{sec:calibration}节的实际小电路也满足这些条件。这里没有声称两个具体电路在每个内部来源上的读取值都相同。
+
+形式上，在分级系数代数 $\bigoplus_{S\subseteq E}\HH_S$ 中定义重叠类型相乘为零，不交类型相乘为张量积。对 $\rho=\bigoplus_S\rho_S$ 的目标也保留类型副本。则 $\ker\rho$ 恰是非法系数单项式张成的理想，且由同顶点不同边上标签冲突的二次单项式生成。证明是：每个非法单项式含某个冲突对；合法单项式的读取函数在不同标签上支撑不交，因而线性独立。式 \eqref{eq:samequotient} 说明三个多项式在商代数中相同。
+
+把商类取回合法坐标代表是线性投影 $\Pi_S$，通常不保持乘法。准确关系是
+\begin{equation}
+\Pi_{A\sqcup B}(pq)=\Pi_{A\sqcup B}\big((\Pi_Ap)(\Pi_Bq)\big),
+\label{eq:projectionproduct}
+\end{equation}
+而一般不等于 $(\Pi_Ap)(\Pi_Bq)$。左右内部已经一致，仍须支付新切分处共同顶点的匹配。式 \eqref{eq:joinrank} 测出了把此投影用作通用操作时的费用。
+
+\subsection{完整平移不变性仍留下多少自由度}
+这里须严格区分\emph{原坐标的非法标签零系数}与\emph{Fourier 坐标的非守恒词零系数}。二者不是同一个条件。
+
+\begin{proposition}[标签差值给出不变空间的准确坐标]
+令 $G=\Z_n$，在每个顶点选择参考半边 $e_u^0$。对完整半边标签 $\lambda$ 定义
+\begin{equation}
+\delta_{u,e}=\lambda_{u,e}-\lambda_{u,e_u^0},\qquad e\ne e_u^0.
+\label{eq:defect}
+\end{equation}
+顶点平移群 $G^V$ 的轨道由 $\delta\in G^{2k-v}$ 一一参数化。因此完整类型的平移不变系数空间维数恰为 $n^{2k-v}$。在这个空间中，
+\begin{equation}
+T\longleftrightarrow\one_{\delta=0},\qquad
+U\longleftrightarrow1,\qquad
+F_{b^*}\longleftrightarrow
+\omega^{\sum_u\sum_{e\ne e_u^0}b^*_{u,e}\delta_{u,e}}.
+\label{eq:orbitfunctions}
+\end{equation}
+\end{proposition}
+\begin{proof}
+无孤立点保证每个顶点有参考半边。给定差值 $\delta$ 和每个参考标签，就唯一恢复全部半边标签。平移改变参考标签而不改变差值；两组标签差值相同，当且仅当由某个顶点平移相连。作用自由，每个轨道有 $n^v$ 个标签词，轨道数为 $n^{2k}/n^v$。不变系数向量恰是在每个轨道上常值的函数，故维数等于轨道数。
+
+原标签合法当且仅当全部差值为零。对相位乘积，由 $\sum_{e\ni u}b^*_{u,e}=0$，
+\[
+\sum_{e\ni u}b^*_{u,e}\lambda_{u,e}
+=\sum_{e\ne e_u^0}b^*_{u,e}(\lambda_{u,e}-\lambda_{u,e_u^0}),
+\]
+得到式 \eqref{eq:orbitfunctions}。
+\end{proof}
+所以全部合法原标签只是\emph{一个}轨道，要求合法系数正确只固定该不变空间的一个坐标值。$T,U,F_{b^*}$ 均有完整平移不变性；在 Fourier 坐标里，它们都已满足非守恒频率系数为零。$F_{b^*}$ 与目标仍有决定性区别：它只保留一个守恒词，而目标要求\emph{全部}守恒词都具有相同非零系数。完整 Fourier 条件的两部分必须一起保留。等价地，在差值空间中，目标是零差值点质量，而廉价相位乘积只是一个字符；将许多字符组合成这个点质量的共同电路成本仍未得到下界。
+
+\subsection{同一真实前沿给出的联合频率覆盖}
+保留实际前沿式 \eqref{eq:frontier}。在 Fourier 坐标中，令 $\widehat f_g(b_{S_g})$ 和 $\widehat h_g(b_{E\setminus S_g})$ 为系数。完整的加权恒等式是
+\begin{equation}
+\boxed{\sum_g\widehat f_g(b_{S_g})\widehat h_g(b_{E\setminus S_g})
+=n^{v-2k}\one_{b\in\mathcal C_H}\qquad\text{对所有半边频率词 }b.}
+\label{eq:allweighted}
+\end{equation}
+右侧包括全部零和词的非零系数，也包括\emph{全部非零和词的零系数}。这是一般复系数下不可丢失的部分。
+
+从 $\mathcal C_H$ 中均匀取 $b$。固定某切分 $S$，其边界电荷 $\sigma_S(b)$ 在 $G^{\partial S}$ 上均匀分布：每个边界顶点的两侧都至少有一条半边，因此任意指定电荷均有相同数量解。给定 $\sigma$ 后，两侧局部频率词独立均匀，各自的 fiber 大小为
+\begin{equation}
+N_S=n^{2|S|-|V(S)|},\qquad
+N_{E\setminus S}=n^{2|E\setminus S|-|V(E\setminus S)|}.
+\label{eq:fibers}
+\end{equation}
+这是因为在每个碰到 $S$ 的顶点，对其 $S$ 半边加一个和式约束，独立损失一个 $n$ 因子；即使 $n$ 合数，求和映射仍满射，计数成立。
+
+令 $\rho_g(\sigma)$ 是对应 $S_g$ fiber 内 $\widehat f_g$ 非零的比例，$\tau_g(-\sigma)$ 为另一侧非零比例。由式 \eqref{eq:allweighted}，每个合法流至少被某项非零乘积覆盖，所以并集界给出
+\begin{equation}
+\boxed{1\le\sum_g n^{-|\partial S_g|}
+\sum_{\sigma\in G^{\partial S_g}}
+\rho_g(\sigma)\tau_g(-\sigma).}
+\label{eq:jointfrequency}
+\end{equation}
+它保留了实际两侧来源的联合支撑，比单侧最大字符宽度记录更多。若 $\Lambda_g$ 是两侧都出现的电荷集合，则还得到
+\[
+1\le\sum_g|\Lambda_g|n^{-|\partial S_g|}.
+\]
+扩张性可使每项的分母至少为 $n^{\beta k}$。\emph{但目前没有把分子按 $L$ 廉价收费的理由。}
+
+\subsection{联合支撑仍会被廉价跨切分抵消欺骗}
+一个原坐标单项式
+\[
+P=\prod_eX^{(e)}_{a_e,b_e}
+\]
+只需 $O(k)$ 个门。由 Fourier 逆变换，它在\emph{每个}频率词上都非零。任意切分的两侧因子因而满足 $\rho=\tau=1$。
+
+更强地，用两份私有内部节点、不同边顺序的链乘计算同一个 $P$，取差得到一个大小 $O(k)$ 的零电路。两条链的平衡前沿可选择不同前缀 $S_1\ne S_2$，得到
+\begin{equation}
+0=P_{S_1}P_{E\setminus S_1}-P_{S_2}P_{E\setminus S_2}.
+\label{eq:crosszero}
+\end{equation}
+两个实际前沿项各自覆盖全部合法频率流；按切分合并也不能预先删除它们。该零电路可加到任何目标电路上。故单凭式 \eqref{eq:jointfrequency} 的非零事件或 $|\Lambda_g|$，没有一般门数收费。这不是目标小电路反例，而是支持预算的反例。
+
+由此，真实共享机制目前提供了三类确切信息：原 DAG 的加乘递推及全部端口响应；式 \eqref{eq:schursources} 的受限掩码结构；式 \eqref{eq:allweighted} 的完整加权联立方程。前两者连同原坐标合法系数及平移不变性已被实际廉价校准排除。下一步必须使用原坐标的\emph{非法标签零系数}；换到 Fourier 坐标时，它须通过完整的目标系数模式体现，不能只保留非守恒词的零系数。再把加权方程降为支持覆盖也会丢掉所需信息。

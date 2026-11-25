@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "case": "Catalan: cutoff 2d-1 is attained",
+      "degree": 6,
+      "pass": true,
+      "truncated_root": "42*x**6 + 14*x**5 + 5*x**4 + 2*x**3 + x**2 + x"
+    },
+    {
+      "case": "mixed physical-state term",
+      "degree": 6,
+      "pass": true,
+      "truncated_root": "x"
+    },
+    {
+      "case": "quadratic and cubic feedback",
+      "degree": 5,
+      "pass": true,
+      "truncated_root": "38*x**5 + 10*x**4 + 3*x**3 + x**2 + x"
+    },
+    {
+      "case": "source starts at degree three",
+      "degree": 7,
+      "pass": true,
+      "truncated_root": "x**7 + x**6 + x**5 + x**4 + x**3"
+    },
+    {
+      "case": "one-term-too-short loses Catalan coefficient",
+      "degree": 2,
+      "pass": true,
+      "lost_term": "x**2"
+    },
+    {
+      "case": "one-term-too-short loses Catalan coefficient",
+      "degree": 3,
+      "pass": true,
+      "lost_term": "2*x**3"
+    },
+    {
+      "case": "one-term-too-short loses Catalan coefficient",
+      "degree": 4,
+      "pass": true,
+      "lost_term": "5*x**4"
+    },
+    {
+      "case": "one-term-too-short loses Catalan coefficient",
+      "degree": 5,
+      "pass": true,
+      "lost_term": "14*x**5"
+    },
+    {
+      "case": "one-term-too-short loses Catalan coefficient",
+      "degree": 6,
+      "pass": true,
+      "lost_term": "42*x**6"
+    },
+    {
+      "case": "multiple factor, singular old seed, generic shift",
+      "pass": true,
+      "normalized_equation": "-3*x**4/2 - 10*x**3 + 3*x**2*y - 35*x**2/2 + 10*x*y - 3*x - 3*y**2/2 + y",
+      "recovered_polynomial": "x**2 + x"
+    }
+  ]
+}

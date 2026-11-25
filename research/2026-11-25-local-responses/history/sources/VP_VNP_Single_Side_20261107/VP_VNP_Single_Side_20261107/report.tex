@@ -1,0 +1,46 @@
+\input{preamble}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{1.4cm}
+{\sffamily\Large VP vs VNP 研究记录\par}
+\vspace{0.8cm}
+{\sffamily\bfseries\LARGE 单侧标签覆盖\par}
+\vspace{0.5cm}
+{\Large 同一扩张图上的真实电路反例\par}
+\vspace{0.35cm}
+{\large 单比特 Fourier 变换、局部奇偶守恒与门源空间\par}
+\vspace{1cm}
+{\large 2026-11-07（北京时间）\par}
+\vspace{1.1cm}
+\begin{minipage}{0.91\textwidth}
+\textbf{本轮闭合的结论。}对任意无孤立点的无自环图 $H$，包括原来指定的显式有界度二分扩张图，以及任意偶数标签规模 $n$，存在一个精确计算 $T_{H,n}$ 的真实组多线性电路，使报告的完整共同来源
+\[
+\ZZ=\{f_g\}\cup\{q_{u,g}\}\cup\{h_g^{\rm fr}\}
+\]
+满足，对每个 $S$、$Q\subseteq\partial_HS$ 和标签 $\alpha$，
+\[
+|Q|>4d\quad\Longrightarrow\quad
+\cV_S^{[d]}\cap\HH_{S,\alpha}=\{0\}.
+\]
+因此，在 $d=O(\log k)$、$t=\lceil(\log k)^2\rceil$ 时，单侧标签覆盖率可以恰为零。证明核对了全部门对响应、共享原输入、常数端口和实际截断前沿乘数。
+
+\textbf{必须保留的范围。}反例规模为 $n^{\Theta(k)}$，不是多项式大小电路。它否定的是不加 $L$ 上界的全称覆盖命题；没有否定只在 $L\le n^C$ 假设下提出的版本，没有否定允许任意新因子的总秩修正目标，也没有解决 VP 与 VNP 的分离。
+
+\textbf{可继续使用的接口。}本轮还证明了稳定的夹角上界，并给出能消除该反例的低成本变量限制来源。增强来源后的\emph{一般}覆盖下界仍未证明。
+\end{minipage}
+\vfill
+{\small 所有本轮数学结论给出自含证明；有限复算不替代一般证明。\par}
+{\small 相关文献用于核对原始技术及适用范围，不据此主张本轮构造的文献首创。\par}
+\end{titlepage}
+\tableofcontents
+\clearpage
+\input{sections/01_target}
+\input{sections/02_fourier}
+\input{sections/03_actual_circuit}
+\input{sections/04_obstruction}
+\input{sections/05_extensions}
+\input{sections/06_source_repair}
+\input{sections/07_status}
+\input{references}
+\end{document}

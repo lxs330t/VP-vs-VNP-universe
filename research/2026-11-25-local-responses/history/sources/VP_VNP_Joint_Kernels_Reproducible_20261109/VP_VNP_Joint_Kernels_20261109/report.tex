@@ -1,0 +1,48 @@
+\input{preamble}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{1.8cm}
+{\LARGE 相容流的共同核与精确抵消\par}
+\vspace{0.6cm}
+{\Large 保持 VP 与 VNP 目标（29）及局部映射（30）不变\par}
+\vspace{0.8cm}
+{\large 集中理论推导与文献核验\quad 2026 年 11 月 9 日\par}
+\vspace{1cm}
+\begin{minipage}{0.9\textwidth}
+\textbf{本轮最强的新约束。} 对任意互补组来源 $\mathcal U_i\subseteq\mathcal H_{T-i}$，记 $r_i=\dim\mathcal U_i$、$r=\sum_i r_i$、$m=\max_i r_i$，则
+\[
+\dim\ker\!\left[\bigoplus_i(\mathcal H_i\otimes\mathcal U_i)\longrightarrow\mathcal H_T\right]
+\le m(r-m).
+\]
+应用到同一实际门图，前后向全部来源共同核的总维数满足
+\[
+\sum_T\kappa_T^++\sum_S\kappa_S^-
+\le R^2-\sum_S r_S^2.
+\]
+证明使用同一批评价点，允许任意复数抵消，与每组环境维数无关。在组多线性模型中，共同一阶响应还可精确识别全部核。
+
+\medskip
+\textbf{其准确边界。} 该界不等于图目标的状态下界。我们完整构造一个廉价、双向饱和的 determinant 程序，其任何真来源子族均无关系，全部来源却达到秩一前驱情形的极值共同核。另给出一个小程序，在所有半边坐标限制和所有物理组切分上同时满秩。两者分别排除低元关系与秩画像的捷径。
+
+\medskip
+\textbf{实际共同转移留下什么。} 固定候选节点张量以后，全部前向方程可先消元；余下自由参数恰沿共同核变化，总量为 $O(R^3)$，后向相容性是一套使用同一转移的线性系统。我们还证明一阶精确短正合列，将内部换基与真正改变有序词系数的交换零方向分开，并给出全局最小的两组反例。
+
+\medskip
+\textbf{结论状态。} 一般超多项式下界和 $\VP\ne\VNP$ 尚未证明。本报告不以新的覆盖猜想替换原目标，不把受限对称程序的结论代入一般模型。全部新增数学命题均给出证明，有限复算仅校验指标与具体实例。
+\end{minipage}
+\vfill
+{\small 文献事实、本轮自含推导、已证反例与未闭合问题分别标注。\par}
+\end{titlepage}
+\tableofcontents
+\clearpage
+\input{sections/01_model}
+\input{sections/02_joint_kernel}
+\input{sections/03_determinantal}
+\input{sections/04_tangent}
+\input{sections/05_rank_profile}
+\input{sections/06_labels}
+\input{sections/07_literature}
+\input{sections/08_consequences}
+\input{references}
+\end{document}

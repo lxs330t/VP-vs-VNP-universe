@@ -1,0 +1,305 @@
+\section{An exact lower bound for shared signed-determinant quadrature}
+\label{sec:quadrature}
+
+The Godsil--Gutman identity expresses matching quantities as expectations
+of signed determinants. Related identities underlie the theory of
+matching polynomials and interlacing families
+\cite{GodsilGutman1981,Amini2019}. The expectation identity alone does
+not bound the cost of computing its exact polynomial coefficients.
+Here a joint moment argument gives a quantitative obstruction for one
+precisely specified recovery scheme. The individual determinant
+calculations are cheap; the number of required exact measurements is
+large.
+
+\subsection{The determinant identity and the model}
+
+For \(S\in\{1,-1\}^{n\times n}\), write \(A=S\odot Z\), where
+\(\odot\) means entrywise product, and define
+\begin{equation}\label{eq:sign-F}
+ F_{S,k}(Z)=[t^k]\det(I_n+tAA^{\mathsf T}).
+\end{equation}
+The transpose is algebraic, with no complex conjugation. Cauchy--Binet
+and the principal-minor expansion give
+\begin{equation}\label{eq:cauchy-binet}
+ F_{S,k}(Z)=
+ \sum_{\substack{I,J\subseteq[n]\\ |I|=|J|=k}}
+                  \det((S\odot Z)_{I,J})^2 .
+\end{equation}
+Every such polynomial has a circuit of size \(O(kn^3+k^2)\):
+compute \(AA^{\mathsf T}\), its first \(k\) powers and traces, and use
+Newton identities to extract the elementary characteristic coefficient.
+
+For independent uniform signs,
+\begin{equation}\label{eq:sign-expectation}
+ \mathbb E_S F_{S,k}(Z)=R_{n,k}(Z^{\odot2}).
+\end{equation}
+Indeed, expand each squared determinant into pairs of matchings.
+Identical matchings survive with coefficient one. If two matchings
+differ, an edge in their symmetric difference has an independent sign
+to an odd power, so its expectation is zero.
+
+\begin{definition}[Exact signed quadrature]
+Let \(\mathsf{DQ}(n,k)\) be the least \(q\) for which there are fixed
+sign matrices \(S_1,\ldots,S_q\) and input-independent scalar weights
+\(w_1,\ldots,w_q\in\C\) such that
+\begin{equation}\label{eq:quadrature}
+ R_{n,k}(Z^{\odot2})=\sum_{\alpha=1}^q
+                         w_\alpha F_{S_\alpha,k}(Z)
+\end{equation}
+as an exact polynomial identity. The matrices may depend on \(n,k\);
+weights may be negative or complex. They may not depend on \(Z\).
+\end{definition}
+
+This model includes arbitrary cancellations between the chosen
+determinant evaluations. It does not include nonlinear postprocessing
+of those evaluations, input-dependent weights, arbitrary edge
+scalings in place of signs, or an arbitrary shared circuit for the
+final polynomial.
+
+\subsection{The coefficient constraints force orthogonal characters}
+
+For a matching \(\sigma:I\to J\) write
+\[
+ z_\sigma=\prod_{i\in I}Z_{i,\sigma(i)},\qquad
+ \chi_\sigma(S)=\prod_{i\in I}S_{i,\sigma(i)}.
+\]
+The sign of \(\sigma\) is taken relative to the increasing orders on
+\(I,J\).
+
+\begin{lemma}[Exact moment equations]\label{lem:sign-moments}
+Every quadrature \eqref{eq:quadrature} with \(1\le k\le n\) satisfies
+\begin{equation}\label{eq:orthogonality-small}
+ \sum_\alpha w_\alpha=1,\qquad
+ \sum_\alpha w_\alpha
+       \chi_\sigma(S_\alpha)\chi_\tau(S_\alpha)=0
+\end{equation}
+for any distinct size-\(k\) matchings \(\sigma,\tau\) with the same
+row set and the same column set.
+\end{lemma}
+\begin{proof}
+The coefficient of \(z_\sigma^2\) in \eqref{eq:cauchy-binet} is
+\(\chi_\sigma(S)^2=1\). Its coefficient in the target is one, proving
+the normalization.
+
+For the second assertion, the union of \(\sigma,\tau\) consists of
+common doubled edges and \(c\ge1\) disjoint alternating cycles.
+Let \(d\) be the number of rows on those cycles; each cycle has at
+least two such rows. The monomial \(z_\sigma z_\tau\) records precisely
+this multigraph. It can be decomposed into an \emph{ordered} pair of
+matchings in exactly \(2^c\) ways, one choice for each cycle.
+Every decomposition has the same product of determinant signs:
+\[
+ \sgn(\sigma)\sgn(\tau)=(-1)^{d-c}.
+\]
+It also has the same sign character, namely the product of \(S_{ij}\)
+over the edges occurring to odd power. Thus its full coefficient in
+\(F_{S,k}\) is
+\begin{equation}\label{eq:cycle-coefficient}
+ 2^c(-1)^{d-c}\chi_\sigma(S)\chi_\tau(S).
+\end{equation}
+This integer multiplier is nonzero. No other pair of row and column
+sets contributes to the same monomial: its row and column degrees are
+two on exactly \(I\) and \(J\). The target \(R(Z^{\odot2})\) contains
+only monomials whose edge exponents are all even, so the coefficient
+in question is zero. Comparing coefficients proves
+\eqref{eq:orthogonality-small}. The cycle analysis is needed: simply
+selecting a pair in a determinant expansion without accounting for
+coincident monomials would not suffice.
+\end{proof}
+
+For a full permutation \(\pi\in S_n\), define
+\(\chi_\pi(S)=\prod_{i=1}^nS_{i,\pi(i)}\). Let
+\[
+ d_H(\pi,\rho)=|\{i:\pi(i)\ne\rho(i)\}|
+\]
+be the permutation Hamming distance.
+
+\begin{lemma}[All nearby permutations share the same moment system]
+\label{lem:sign-pad}
+If \(0<d_H(\pi,\rho)\le k\), every exact quadrature satisfies
+\[
+ \sum_\alpha w_\alpha\chi_\pi(S_\alpha)\chi_\rho(S_\alpha)=0 .
+\]
+\end{lemma}
+\begin{proof}
+Let \(D=\{i:\pi(i)\ne\rho(i)\}\). Since the permutations agree outside
+\(D\), they have the same column-image set on \(D\).
+Extend \(D\) to any \(k\)-element set \(K\). They still have the same
+image set on \(K\); their restrictions are distinct \(k\)-matchings
+to which Lemma~\ref{lem:sign-moments} applies. The factors on all
+shared edges, including those outside \(K\), square to one. Therefore
+\[
+ \chi_\pi(S)\chi_\rho(S)
+ =\chi_{\pi|_K}(S)\chi_{\rho|_K}(S),
+\]
+which proves the claim.
+\end{proof}
+
+\subsection{A superpolynomial exact quadrature lower bound}
+
+\begin{theorem}[Permutation-diameter lower bound]
+\label{thm:quadrature}
+For every family \(\mathcal F\subseteq S_n\) of Hamming diameter at most
+\(k\), and \(1\le k\le n\),
+\[
+ \mathsf{DQ}(n,k)\ge|\mathcal F|.
+ \]
+In particular, writing \(r=\lfloor k/2\rfloor\) and \(D_j\) for the
+number of derangements of \(j\) labels, with \(D_0=1,D_1=0\),
+\begin{equation}\label{eq:dq-lower}
+ \boxed{\mathsf{DQ}(n,k)\ge
+ \max\left\{k!,\,\sum_{j=0}^r\binom njD_j\right\}.}
+\end{equation}
+For \(k=\ell(n)\), the second quantity is
+\begin{equation}\label{eq:dq-log}
+ \exp\bigl(\Omega((\log n)^2)\bigr)
+ =n^{\Omega(\log n)}.
+\end{equation}
+The bound holds for arbitrary complex weights.
+\end{theorem}
+\begin{proof}
+Let \(V\) have rows indexed by \(\pi\in\mathcal F\), columns by the
+chosen sign matrices, and entries \(V_{\pi,\alpha}=\chi_\pi(S_\alpha)\).
+The preceding lemmas imply the exact matrix identity
+\begin{equation}\label{eq:gram}
+ V\diag(w_1,\ldots,w_q)V^{\mathsf T}=I_{|\mathcal F|}.
+\end{equation}
+Consequently \(|\mathcal F|\le\rk V\le q\). No positive-semidefinite
+argument or positivity of the weights has been used.
+
+One diameter-\(k\) family consists of all permutations of a fixed
+\(k\)-element set, fixing its complement, and has size \(k!\).
+Another consists of all permutations moving at most \(r\) labels.
+The support of the difference of two such permutations is contained
+in the union of their moved supports, of size at most \(2r\le k\).
+Choosing the moved set and a derangement on it gives the second count.
+
+For \(r\ge2\), the elementary bound \(D_r\ge r!/3\) gives
+\[
+ \sum_{j=0}^r\binom njD_j
+ \ge\frac{(n)_r}{3}\ge\frac{(n-r+1)^r}{3}.
+\]
+Here \((n)_r=n(n-1)\cdots(n-r+1)\). At \(r=\lfloor\ell(n)/2\rfloor\)
+this proves \eqref{eq:dq-log}. More precisely, since
+\(r\to\infty\) and \(r^2/n\to0\),
+\[
+ \sum_{j=0}^r\binom njD_j\sim \frac{n^r}{e}.
+\]
+The last term has this asymptotic value; earlier terms are smaller
+by a geometric factor tending to zero.
+\end{proof}
+
+\begin{remark}[What the theorem establishes]
+This is an exact obstruction to compressing the expectation
+\eqref{eq:sign-expectation} into polynomially many evaluations of
+the specified determinant family. It is not a lower bound for
+\(\nu(R)\): a shared circuit could calculate the final polynomial
+without explicitly representing that many evaluations. Even the
+chosen evaluations might admit common subcomputations. Equation
+\eqref{eq:gram} is a rank bound on this measurement representation,
+not on every nonlinear realization.
+\end{remark}
+
+The appearance of squared variables is not a general complexity
+loophole. For homogeneous \(p\) of degree \(k\), a circuit for \(p\)
+gives one for \(p(Z_1^2,\ldots,Z_N^2)\) at an additional \(N\) gates.
+Conversely, suppose the latter polynomial has a circuit of size \(s\).
+Substitute into it the truncated series
+\[
+ Z_i=\sum_{j=0}^k\binom{1/2}{j}t^jX_i^j
+      \pmod{t^{k+1}}.
+\]
+Their squares equal \(1+tX_i\) modulo \(t^{k+1}\). The resulting
+output is \(p(\one+tX)\) modulo that ideal, and its coefficient of
+\(t^k\) is \(p(X)\). This gives
+\begin{equation}\label{eq:square-input}
+ \size(p)\le O((k+1)^2s+N(k+1)^2)
+\end{equation}
+from a circuit for the squared-input polynomial. Thus their
+polynomial-size circuit questions, and hence their polynomial-size
+auxiliary questions, are equivalent in our degree range.
+
+\subsection{An exact-versus-approximate precision gap}
+
+The preceding obstruction is genuinely sensitive to exactness. The
+norm in the next statement is \emph{coefficientwise}:
+\[
+ \|p\|_{\mathrm{coef},\infty}=\max_\alpha |[Z^\alpha]p|.
+\]
+It is not a bound on values over a continuous domain, nor a relative
+approximation to matching counts.
+
+\begin{proposition}[Polynomially many samples give coefficient accuracy]
+\label{prop:approx-quadrature}
+For every \(1\le k\le n\), \(\epsilon>0\), and \(0<\delta<1\), there
+exist \(q\) sign matrices with uniform positive weights \(1/q\) such
+that
+\[
+ \left\|\frac1q\sum_{\alpha=1}^qF_{S_\alpha,k}
+               -R_{n,k}(Z^{\odot2})\right\|_{\mathrm{coef},\infty}
+ \le\epsilon ,
+\]
+provided
+\begin{equation}\label{eq:approx-q}
+ q\ge\frac{2\,2^{2\lfloor k/2\rfloor}}{\epsilon^2}
+            \log\!\left(\frac{2(n)_k^2}{\delta}\right).
+\end{equation}
+In particular \(q=O(2^k(k\log(n+1)+\log(1/\delta))/\epsilon^2)\)
+suffices. At \(k=\ell(n)\), fixed coefficient accuracy admits
+polynomial-size circuits of this form.
+\end{proposition}
+\begin{proof}
+The number of monomials appearing in any \(F_{S,k}\) is at most the
+number of ordered matching pairs:
+\[
+ M=\binom nk^2(k!)^2=(n)_k^2.
+\]
+By \eqref{eq:cycle-coefficient}, a non-square monomial has coefficient
+a sign times \(2^c\), where \(c\le\lfloor k/2\rfloor\); its mean
+is zero. Square monomials have deterministic coefficient one.
+Let \(B=2^{\lfloor k/2\rfloor}\). For independent uniform sign
+samples, the usual exponential-moment bound for independent variables
+in \([-B,B]\) gives
+\[
+ \Pr\!\left(\left|\frac1q\sum_{\alpha=1}^q W_\alpha
+                        -\mathbb EW_\alpha\right|>\epsilon\right)
+ \le2\exp(-q\epsilon^2/(2B^2)).
+\]
+For completeness, this follows from
+\(\mathbb E e^{t(W-\mathbb EW)}\le e^{t^2B^2/2}\), Markov's
+inequality, and optimization at \(t=\epsilon/B^2\), with the same
+argument for the negative tail.
+The union bound over at most \(M\) monomials proves that
+\eqref{eq:approx-q} succeeds with probability at least \(1-\delta\).
+Each sample has the polynomial-size circuit already described.
+\end{proof}
+
+There is a complementary necessary precision relation. Suppose the
+weights are normalized, \(\sum_\alpha w_\alpha=1\), and the same
+coefficient error is at most \(\epsilon\). For any diameter-\(k\)
+permutation family of size \(D\), form \(G=V\diag(w)V^{\mathsf T}\).
+Its diagonal is one. Every off-diagonal entry has magnitude at most
+\(\epsilon/2\), by \eqref{eq:cycle-coefficient}. Therefore
+\[
+ \|G\|_F^2\le D+D(D-1)\epsilon^2/4.
+\]
+For any complex matrix \(G\),
+\(|\tr G|^2\le\rk(G)\|G\|_F^2\): if \(P\) is the Hermitian
+orthogonal projection onto the column image of \(G\), then \(PG=G\)
+and Cauchy--Schwarz gives
+\(|\tr(P^*G)|\le\sqrt{\rk(G)}\|G\|_F\).
+Since \(\tr G=D\) and \(\rk G\le q\), we obtain
+\begin{equation}\label{eq:precision-rank}
+ \boxed{q\ge\frac{D}{1+(D-1)\epsilon^2/4}.}
+\end{equation}
+For the bound \eqref{eq:precision-rank} to retain a constant fraction
+of \(D\), the accuracy must be on the scale \(D^{-1/2}\).
+Fixed accuracy does not retain that conclusion from this inequality.
+
+These approximation circuits do not establish bounded-size border
+complexity: their size grows as the accuracy parameter tends to zero.
+Nor can one round every polynomial coefficient inside an arithmetic
+circuit for free. Extracting and rounding the full coefficient array
+would itself require accounting for its many entries. The exact and
+approximate statements are compatible, and together isolate the cost
+of enforcing all shared sign moments exactly.

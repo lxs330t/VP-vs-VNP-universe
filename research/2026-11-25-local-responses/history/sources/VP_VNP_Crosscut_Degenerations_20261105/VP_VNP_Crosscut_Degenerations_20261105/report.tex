@@ -1,0 +1,34 @@
+\input{preamble}
+\title{\textbf{VP vs VNP：任意跨切分共同退化}\\[0.5em]
+\large 带标记交换代数、前缀权约束与图连通响应}
+\author{研究推导与证明审计记录}
+\date{2026 年 11 月 5 日起草；本轮独立续篇}
+\begin{document}
+\maketitle
+\begin{abstract}
+研究对象是完整边作为张量方的图多项式，以及允许任意复系数、任意平衡切分的边界乘积秩。本轮不假设原始乘积支撑之和稳定，而直接研究真实割平面的共同退化。主要结果包括：所有真实退化的带切分交换 order 与忠实模正规形；同时固定全部原切分可见子空间后的 $rn^{-b}$ 图界；极点阶与最大 Smith 指数的精确相等；任意两原子退化的一阶正规形及尖锐的平衡精确秩四、边界秩二例子；共同基点任意多切分的一阶图排除；以及适用于每一份任意阶 Laurent 证书的前缀权下界 $\sum_i(\ell_i+1)\ge n^b$。另给出同时线性化切分的累积量坐标，并证明图目标的对数恰为诱导连通响应之和。
+
+另外构造固定三个原子、七个完整张量方的真实极限平面：其任何基都必须含有在所有平衡切分上矩阵秩任意大的向量；原子列格与分组饱和格分别优化后的最大 Smith 指数都恰为二。这严格否定了仅依靠项数与方数的统一单切分低秩基正规形。
+
+这些结果没有证明一般平衡秩超多项式下界，也没有证明 VP 与 VNP 分离。仍缺少的量化步骤是：对真实跨切分来源证明能够生成并消去大量中间权的成本，或给出保留原切分且损失足够小的短正规形。文中用小代数假阳性、真实 socle 遗漏例及廉价行列式对照明确排除几个看似可以省略的步骤。所有本轮使用的数学论断均注明假设，主要推导自含；未对其文献首创性作未经核查的宣称。
+\end{abstract}
+\tableofcontents
+\newpage
+\input{sections/01_scope_setup}
+\input{sections/02_graph_weights}
+\input{sections/03_marked_order}
+\input{sections/03b_two_orders}
+\input{sections/04_smith_cost}
+\input{sections/05_two_atom_normal_form}
+\input{sections/06_sharp_example}
+\input{sections/06b_three_atom}
+\input{sections/07_graph_first_order}
+\input{sections/08_prefix_weight}
+\input{sections/09_cumulants}
+\input{sections/10_literature_interfaces}
+\input{sections/10b_broad_literature}
+\input{sections/11_remaining_cost}
+\input{sections/12_circuit_bridge}
+\input{sections/13_checks}
+\input{references}
+\end{document}

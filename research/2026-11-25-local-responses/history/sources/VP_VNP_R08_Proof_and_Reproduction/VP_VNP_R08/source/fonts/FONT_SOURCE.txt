@@ -1,0 +1,8 @@
+Font: NotoSerifCJKsc-Regular.otf
+Source: https://github.com/notofonts/noto-cjk/raw/main/Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Regular.otf
+License source: https://github.com/notofonts/noto-cjk/blob/main/Serif/LICENSE
+SIL Open Font License 1.1: see OFL.txt. Original font is included without modification.
+SHA-256: 2a2eae2628df83556c54018c41e20fa532c1b862c5256ae8b3f23feb918d12ca
+
+Embedded copyright notices:
+© 2017-2024 Adobe (http://www.adobe.com/).

@@ -1,0 +1,499 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,tabularx,longtable,array,enumitem,microtype,xcolor,graphicx}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!55!black,citecolor=blue!45!black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\lhead{VP/VNP research round 6}\rhead{19 October 2026}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\MC}{\operatorname{MC}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calE}{\mathcal E}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\title{Constructive coefficient identities for shared arithmetic states\\\large Exact obstructions, support constraints, and a complete cubic calibration}
+\author{FRO / VP--VNP research notebook, round 6}
+\date{19 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We test a constructive route to arithmetic circuit lower bounds through actual shared-state parameter maps and their pullbacks on polynomial functions of output coefficients. We prove uniform circuit-to-state transfer, target-independent low-degree saturation, an all-degree obstruction to observing only permanent's nonzero coefficients, and a precise support-conditioned repair. The repair gives a complete classification of matching-supported cubics, including explicit optimal-degree certificates for one and two states. It also has its own saturation threshold. A torus-orbit counterexample shows why the cubic argument does not extend directly to arbitrary multiplication-compatible state spaces. These are model, obstruction, and finite-calibration results. They do not prove a new asymptotic lower bound, a superpolynomial lower bound, or VP $\ne$ VNP. Classical ingredients and imported theorems are identified; novelty is not claimed.
+\end{abstract}
+
+\section{Outcome and notation}
+
+The strongest positive conclusion of this round is an exact, all-profile calculation at physical degree three. The strongest general conclusion is a collection of rigorous restrictions on a candidate constructive proof. In particular, replacing a combinatorial count by a coherent function space is insufficient unless the actual image, all output zeros, and shared multiplication transitions are retained.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Symbol & Meaning \\\midrule
+$X=(x_1,\ldots,x_N)$, $W_e=\C[X]_e$ & Physical variables and homogeneous degree-$e$ forms. For permanent, $N=n^2$ and $d=n$.\\
+$d$, $k$, $s$ & Physical degree, degree in output coefficients, and internal state budget. These are three different quantities.\\
+$\mathbf r$, $\Theta_{\mathbf r}$, $\Phi_{\mathbf r}$ & State slots, transition-parameter space, and actual coefficient map.\\
+$\mu(p)$, $\MC(p)$ & Minimum internal slots and nonscalar multiplications, respectively. Linear operations and field scalars are free for $\MC$.\\
+$z_\alpha$, $\calH_k=\Sym^k(W_d^*)$ & Coordinate $[X^\alpha]p$ and homogeneous coefficient tests.\\
+$\Psi_+(T)$, $\Psi_-(T)$ & Weighted permanent and weighted determinant as maps into $W_n$.\\
+$\calS_n$ & Linear subspace spanned by perfect-matching monomials.\\
+$J_{\rm bad}$ & Parameter ideal imposing zero final coefficients outside $\calS_n$.\\
+$\lambda(p)$, $\tau(\supp p)$ & Minimum number of linear ideal generators and minimum variable hitting set of the monomial support.\\\bottomrule
+\end{tabularx}\end{center}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.40\linewidth}X@{}}\toprule
+Statement proved & Precise scope \\\midrule
+$\mu(p)\le(d-2)\MC(p)$ & Division-free circuits, $d\ge3$; one polynomial parameter lift over $\C[T]$.\\
+No unconditional degree-$k$ equation when $s\ge k(\ell(d)-1)$ & A single profile already saturates every coherent test space.\\
+Matching-only tests fail when $s\ge n-2$ & Every coefficient degree; the row product has the same observed functions.\\
+Support-conditioned equations are valid & Exact outputs and support-preserving limits; unrestricted border requires an extra argument.\\
+Conditional tests saturate when $s\ge k(d-2)$ & One profile contains all $k$-sparse supported coefficient vectors.\\
+$\mu(p)=\max(|E(p)|,|O(p)|)$ for $p\in\calS_3$ & Complete cubic classification. In particular both $\per_3$ and $\det_3$ have $\mu=3$.\\\bottomrule
+\end{tabularx}\end{center}
+
+Here $\ell(d)$ denotes minimum addition-chain length. All algebra is over $\C$, in characteristic zero. Finite exact computations supplement proofs; they do not replace asymptotic arguments or independent mathematical review.
+
+\section{An actual shared-state model}
+
+A profile is $\mathbf r=(N,r_2,\ldots,r_{d-1},1)$ with nonnegative integer entries. Set $u_{1,j}=x_j$, and recursively define
+\begin{equation}\label{eq:states}
+ u_{e,i}=\sum_{\substack{a+b=e\\a,b\ge1}}\ \sum_{j=1}^{r_a}\sum_{l=1}^{r_b}
+ c_{e,i;a,j;b,l}\,u_{a,j}u_{b,l},\qquad
+ \Phi_{\mathbf r}(c)=u_{d,1}.
+\end{equation}
+The same lower state is used wherever its index recurs. Ordered pairs introduce harmless redundancy. Dependent or zero slots are allowed, so specialization does not change the legal domain. The domain $\Theta_{\mathbf r}=\C^{q(\mathbf r)}$ is affine, where
+\begin{equation}
+q(\mathbf r)=\sum_{e=2}^d r_e\sum_{a+b=e}r_ar_b,
+\quad \cost(\mathbf r)=\sum_{e=2}^{d-1}r_e,
+\quad q(\mathbf r)\le(s+1)(N+s)^2\quad(\cost\le s).
+\end{equation}
+Every output coefficient is homogeneous of parameter degree $d-1$: the induction is $1+(a-1)+(b-1)=e-1$. Define
+\begin{equation}
+\calC_s=\bigcup_{\cost(\mathbf r)\le s}\im\Phi_{\mathbf r},
+\qquad \mu(p)=\min\{s:p\in\calC_s\}.
+\end{equation}
+There are $\binom{s+d-2}{d-2}$ profiles. Thus the union is finite for fixed $d,s$. Evaluating every bilinear term gives $\MC(p)\le q(\mathbf r)$; ordinary circuit size is also polynomial in $q,N,s$. A state is not being charged as a single multiplication gate.
+
+\begin{theorem}[Uniform circuit transfer]\label{thm:transfer}
+Let $P(X,T)$ be computed by a division-free circuit with $m$ nonscalar multiplication registers. For $d\ge3$, its homogeneous $X$-degree-$d$ component factors as
+\begin{equation}
+H_d^X P(X,T)=\Phi_{\mathbf r}(\eta(T))(X),\qquad
+r_e=m\ (2\le e<d),
+\end{equation}
+where $\eta$ is polynomial in $T$. Consequently an $X$-homogeneous $P$ satisfies $\mu(P(\cdot,t))\le(d-2)m$ for every $t$.
+\end{theorem}
+\begin{proof}
+Work over $R=\C[T]$ and collapse affine operations into ordered registers
+\[
+y_j=A_j(X,y_{<j})B_j(X,y_{<j}).
+\]
+Here $A_j,B_j$ are affine-linear over $R$ in inputs and earlier registers. This is a relaxation, since all $T$-only computations may be absorbed into coefficients. Write $f[e]=H_e^Xf$. Grade zero lies in $R$, and grade one is an $R$-linear form in $X$. For $e\ge2$,
+\begin{equation}\label{eq:homog}
+y_j[e]=A_j[0]B_j[e]+A_j[e]B_j[0]
+ +\sum_{a=1}^{e-1}A_j[a]B_j[e-a].
+\end{equation}
+The first two terms are $R$-linear combinations of $y_i[e]$ with $i<j$. Eliminate them in register order. The remaining terms are linear combinations of products of strictly lower positive grades. At each internal grade retain the $m$ slots $y_1[e],\ldots,y_m[e]$, including zeros. The degree-$d$ output is an $R$-linear combination of $y_j[d]$; substituting the same triangular identities expresses it as a single top transition. No division occurs, so all transitions are polynomial in $T$. Higher-degree components never enter \eqref{eq:homog}; arbitrary cancellation in an inhomogeneous circuit is allowed.
+\end{proof}
+
+For polynomially bounded $N,d$, polynomial $\mu$ and polynomial circuit size are therefore equivalent. In particular, an unbounded hierarchy of state lower bounds is required to separate VP and VNP using permanent:
+\begin{equation}\label{eq:quantifiers}
+\forall C>0\ \forall n_0\ \exists n\ge n_0:
+\quad \mu(\per_n)>n^C.
+\end{equation}
+The stronger assertion with ``all sufficiently large $n$'' would suffice too. A bound $\mu(\per_n)>s$ implies $\MC(\per_n)>s/(n-2)$ for $n\ge3$.
+
+\section{Pullback identities: a correct conditional total theorem}
+
+Let $L\subseteq\calH_k$. Put $A_{\mathbf r}=\Phi_{\mathbf r}^*|_L$, where $\Phi^*F=F\circ\Phi$, and let $B=\Psi^*|_L$ for a target morphism $\Psi:T\to W_d$.
+
+\begin{theorem}[All-profile rank criterion]\label{thm:gap}
+If $T$ is irreducible and
+\begin{equation}\label{eq:gap}
+\rank B>\max_{\cost(\mathbf r)\le s}\rank A_{\mathbf r},
+\end{equation}
+then some target point is outside $\overline{\calC_s}$.
+\end{theorem}
+\begin{proof}
+If $\ker A_{\mathbf r}\subseteq\ker B$, then $B$ factors through $L/\ker A_{\mathbf r}$ and $\rank B\le\rank A_{\mathbf r}$. Hence \eqref{eq:gap} supplies $F_{\mathbf r}\in L$ with $F_{\mathbf r}\circ\Phi_{\mathbf r}=0$ and $F_{\mathbf r}\circ\Psi\ne0$. Each $F_{\mathbf r}$ vanishes on $\overline{\im\Phi_{\mathbf r}}$. The product of the finitely many nonzero functions $F_{\mathbf r}\circ\Psi$ is nonzero in the coordinate domain of $T$. Choose a point where the product does not vanish. This point avoids every profile closure, whose finite union is $\overline{\calC_s}$.
+\end{proof}
+
+The product certificate has coefficient degree at most $k\binom{s+d-2}{d-2}$. That cost cannot be ignored. The rank inequality is sufficient, not necessary: the relevant condition is $\ker A_{\mathbf r}\not\subseteq\ker B$; equal ranks can conceal different kernels. No explicit efficient construction of these witnesses follows merely from dimension counting. This is the universal-map/elusiveness interface of Raz \cite{raz}, reconstructed for the present model.
+
+For $X=(x_{ij})$ define
+\begin{equation}\label{eq:targets}
+\Psi_+(T)=\sum_{\sigma\in S_n}\prod_i t_{i,\sigma(i)}x_{i,\sigma(i)},\qquad
+\Psi_-(T)=\sum_{\sigma\in S_n}\sgn(\sigma)\prod_i t_{i,\sigma(i)}x_{i,\sigma(i)}.
+\end{equation}
+Every profile is preserved by all physical linear substitutions $X\mapsto AX$: expand any grade-one factors in \eqref{eq:states} and absorb $A$ into their transition coefficients. This gives a polynomial parameter lift. For diagonal $A$, multiply a transition coefficient by the corresponding $t_j$ for each grade-one factor. Thus if $p\in\im\Phi_{\mathbf r}$, the entire family $p(T\odot X)$ factors through that profile; the same stability holds for its closure. For invertible diagonal $T$,
+\begin{equation}
+\mu(p(T\odot X))=\mu(p).
+\end{equation}
+Therefore a successful all-profile criterion for $\Psi_+$ would exclude $\per_n$ itself, even from $\overline{\calC_s}$. Weighting is a probe, not an easier substitute for the permanent lower-bound problem.
+
+For completeness, the joint polynomial $P_n(X,T)=\Psi_+(T)(X)$ is in VNP. For Boolean $B=(b_{ij})$ let
+\begin{align}
+R_i(B)&=\sum_jb_{ij}\prod_{l\ne j}(1-b_{il}),&
+C_j(B)&=\sum_ib_{ij}\prod_{h\ne i}(1-b_{hj}),\\
+V_n&=\Bigl(\prod_iR_i\Bigr)\Bigl(\prod_jC_j\Bigr)
+\prod_{i,j}(1-b_{ij}+b_{ij}t_{ij}x_{ij}).
+\end{align}
+On Boolean inputs, the first two factors select permutation matrices, so $P_n=\sum_{B\in\{0,1\}^{n^2}}V_n$. The witness has polynomial size and degree at most $5n^2$. Moreover
+\begin{equation}
+\MC(\per_n)\le\MC(P_n)\le\MC(\per_n)+n^2.
+\end{equation}
+
+\section{Universal saturation before the first possible equation}
+
+Let $1=a_0<a_1<\cdots<a_L=d$ be an addition chain: each $a_j$ is the sum of two earlier entries. Write $a(d)=\ell(d)-1$.
+
+\begin{theorem}[One-profile saturation]\label{thm:saturation}
+One legal profile of cost $k(L-1)$ contains every weighted sum
+\begin{equation}
+\sum_{i=1}^k t_i\ell_i(X)^d.
+\end{equation}
+Its pullback is injective on every coefficient polynomial of degree at most $k$. Hence for $d\ge3$ the rank gap \eqref{eq:gap} is impossible if $s\ge k a(d)$, for any target and any coherent $L\subseteq\calH_k$.
+\end{theorem}
+\begin{proof}
+Allocate $k$ states $\ell_i^{a_j}$ at every internal chain degree. At a $1+1$ transition use quadratic coefficients $A_{ip}A_{iq}$ where $\ell_i=\sum_pA_{ip}x_p$; at $1+a$ use $A_{ip}$; at $a+b$ with $a,b>1$ use coefficient one on the corresponding same-$i$ product. At output weight the $i$th product by $t_i$. This is a polynomial specialization into one fixed profile.
+
+Suppose $F$ has homogeneous coefficient degree $q\le k$ and vanishes on the image. Its symmetric polarization $B_F$ satisfies
+\begin{equation}
+0=[t_1\cdots t_q]F\Bigl(\sum_{i=1}^q t_i\ell_i^d\Bigr)
+=q! B_F(\ell_1^d,\ldots,\ell_q^d).
+\end{equation}
+Pure powers span $W_d$: a linear functional annihilating every $(\sum A_jx_j)^d$ annihilates every monomial by coefficient comparison in $A$. Multilinearity therefore gives $B_F=0$ and $F=0$. Scaling all $t_i$ separates homogeneous pieces of an inhomogeneous test. Thus the entire filtered test space through degree $k$ is injective.
+\end{proof}
+
+This is the classical secant/polarization mechanism \cite{lm,ss}, embedded into an actual shared profile. It applies before any representation or Hermite basis is selected. Since $\ell(d)=O(\log d)$, excluding budget $n^C$ in degree $d=n$ by an unconditional equation requires coefficient degree $k>n^C/a(n)$. A fixed bounded-order calculation cannot exclude every polynomial budget. This is not a barrier to every possible high-degree or representation-aware construction.
+
+Two useful refinements are proved in the branch report. At internal grade $e$ the $k$ powers may be replaced by a spanning list of length $\min(k,\dim W_e)$; this gives one smaller profile but does not assert a global polynomial choice of bases. Also every nonzero degree-$d$ form needs at least $a(d)$ slots: restrict to a line on which the output is nonzero. The distinct surviving state degrees, together with $1,d$, form an addition chain, since each surviving degree has a nonzero product witness from earlier degrees. Powers attain this floor.
+
+For $d=2$, no internal states are necessary: the top transition parametrizes all quadratics and saturates coefficient tests of every degree.
+
+\section{Powers of quadratics and the actual representation map}
+
+The Waring threshold is a sufficient saturation budget, not the exact threshold. A cone $Y\subset W$ whose restriction maps are injective through coefficient degree $t$ has $r$-fold sums with injective restriction through degree $rt$. Indeed choose $q_i\le t$, $\sum_iq_i=q\le rt$. The coefficient of $\prod z_i^{q_i}$ in $F(\sum z_iv_i)$ is a tensor in $\bigotimes_i\Sym^{q_i}(W^*)$. Restriction on each factor is injective, hence so is its tensor product. If this tensor is zero, evaluating every $v_i=v$ gives $\binom q{q_1,\ldots,q_r}F(v)=0$. Weights are essential unless $Y$ is a cone.
+
+\begin{proposition}[Quartic strengthening]\label{prop:quartic}
+For every $N$, the family $Y=\{q^2:q\in W_2\}\subset W_4$ has no coefficient equations of degrees one or two. A profile of $s$ quadratic states therefore saturates every coefficient degree $k\le2s$.
+\end{proposition}
+\begin{proof}
+For $q=Ax^2+Bxy+Cy^2$, write
+\begin{equation}
+(c_0,c_1,c_2,c_3,c_4)=(A^2,2AB,B^2+2AC,2BC,C^2).
+\end{equation}
+The fifteen products $c_ic_j$ span all degree-four monomials in $A,B,C$. For example,
+\begin{align}
+A^3C&=\tfrac12(c_0c_2-\tfrac14c_1^2),&
+AB^3&=\tfrac12(c_1c_2-2c_0c_3),\\
+B^4&=c_2^2-c_1c_3-4c_0c_4,&
+B^3C&=\tfrac12(c_2c_3-2c_1c_4).
+\end{align}
+The remaining monomials follow immediately by symmetry and products with $c_0,c_4$; all fifteen identities and an exact determinant $-16384$ are supplied in the saturation branch. Thus the binary restriction map is injective. Put $V=W_1^*$. The actual pullback $\Sym^2(\Sym^4V)\to\Sym^4(\Sym^2V)$ is equivariant, with multiplicity-free source
+\begin{equation}
+\Sym^2(\Sym^4 V)=\mathbb S_{(8)}V\oplus\mathbb S_{(6,2)}V\oplus\mathbb S_{(4,4)}V.
+\end{equation}
+Each summand has a highest-weight vector on two variables; binary injectivity excludes it from the kernel for every $N\ge2$. Semisimplicity then proves injectivity; $N=1$ is immediate. Pure fourth powers give degree-one spanning. An arbitrary $q$ costs one state, and sums of $s$ such squares use $s$ states. Apply the preceding secant argument with $t=2$.
+\end{proof}
+
+\textbf{Imported extension, separately identified.} Raicu--Sam--Weyman--Yang \cite{rswy}, Theorem 1.4 with binary quadratic input, gives degree-$\le2$ injectivity for $q\mapsto q^m$. The decomposition
+$\Sym^2(\Sym^{2m}V)=\bigoplus_{j=0}^m\mathbb S_{(4m-2j,2j)}V$
+extends that conclusion to arbitrary $N$, since every summand is visible on two variables. Computing $q^m$ costs $\ell(m)$ internal states, including $q$. Thus for $d=2m\ge4$, budget $r\ell(m)$ saturates coefficient degree $\le2r$. The binary theorem is imported, not reproved here. It cannot justify arbitrary higher coefficient-degree conclusions in many variables.
+
+This literature also illustrates why an abstract Hermite reciprocity isomorphism is insufficient: the particular pullback map must have the asserted rank. Representation multiplicities alone do not determine it.
+
+\section{An all-degree obstruction: permanent's zeros carry information}
+
+Let $n\ge2$. Let $\pi_{\calS}$ retain only permutation coefficients, and define the easy family
+\begin{equation}\label{eq:rowproduct}
+Q_n(X,T)=\prod_{i=1}^n\Bigl(\sum_{j=1}^n t_{ij}x_{ij}\Bigr).
+\end{equation}
+Prefix products use one state at each grade $2,\ldots,n-1$, with polynomial transitions. Hence $\mu(Q_n(\cdot,t))\le n-2$, and
+\begin{equation}\label{eq:clone}
+[\prod_i x_{i,\sigma(i)}]Q_n=\prod_i t_{i,\sigma(i)}
+=[\prod_i x_{i,\sigma(i)}]\Psi_+(T).
+\end{equation}
+
+\begin{theorem}[Matching-only obstruction]\label{thm:clone}
+For $n\ge2$ and $s\ge n-2$, no coefficient test space using only permutation coordinates can satisfy \eqref{eq:gap}. This holds in every degree, for arbitrary coherent linear combinations and for filtered spaces.
+\end{theorem}
+\begin{proof}
+For the prefix profile there is a polynomial parameter map $\eta(T)$ realizing $Q_n$. Equation \eqref{eq:clone} gives, on every such test space,
+$\Psi_+^*=\eta^*\Phi_{\mathbf r}^*$. Rank cannot increase under composition.
+\end{proof}
+
+This does not compute permanent: $Q_n$ also has repeated-column terms. In fact
+\begin{equation}
+\per_n(X)=[z_1\cdots z_n]\prod_i\Bigl(\sum_jx_{ij}z_j\Bigr).
+\end{equation}
+The coefficient projection is already the desired hard output operation. On row-multilinear forms of degree $n$, a formal projector is
+\begin{equation}
+\Pi_{\calS}=\prod_{j=1}^n\prod_{\substack{0\le r\le n\\r\ne1}}
+\frac{N_j-r}{1-r},\qquad N_j=\sum_i x_{ij}\partial_{ij}.
+\end{equation}
+Each monomial is an $N_j$ eigenvector with its column occupancy as eigenvalue, so this formula is exact. Its circuit cost is not free. A function--operator correspondence must account for implementing this projector.
+
+The opposite extreme, taking $L=\calH_k$ in full, also fails at $s\ge n-2$. Its target rank is
+\begin{equation}
+H_n(k)=\#\{A\in\N^{n\times n}: A\mathbf1=k\mathbf1, A^\mathsf T\mathbf1=k\mathbf1\}.
+\end{equation}
+Every such integer matrix is a sum of $k$ permutation matrices. The case $k=0$ is immediate. For $k\ge1$, its $k$-regular bipartite multigraph satisfies $k|S|\le k|N(S)|$ for each vertex subset $S$ on one side. Hall's theorem supplies a perfect matching, and induction removes one. Distinct exponents give independent $T$-monomials. For $Q_n$ only row margins are fixed, and every row-margin matrix is attainable, so
+\begin{equation}
+\rank Q_n^*|_{\calH_k}=\binom{n+k-1}{k}^{n}\ge H_n(k).
+\end{equation}
+Thus the full space fails by a rank count, while every matching-only space fails by an exact factorization. This leaves some coherent spaces involving forbidden coefficients, but does not provide one with a useful gap.
+
+\section{Signs, coherent kernels, and spectra}
+
+For a coefficient monomial $z^b=\prod_\sigma z_\sigma^{b_\sigma}$, the two pullbacks are
+\begin{equation}
+\Psi_+^*z^b=T^{\sum b_\sigma M_\sigma},\qquad
+\Psi_-^*z^b=\Bigl(\prod_\sigma\sgn(\sigma)^{b_\sigma}\Bigr)
+T^{\sum b_\sigma M_\sigma}.
+\end{equation}
+Every column has a single nonzero monomial, merely with a sign. Therefore on every space spanned by coefficient-coordinate monomials, the two ranks agree in every degree. Off-support coordinates simply give zero columns.
+
+For $n=3$, name the even coordinates $e_1,e_2,e_3$ and odd coordinates $o_1,o_2,o_3$, and let
+\begin{equation}\label{eq:UV}
+U=e_1e_2e_3,\qquad V=o_1o_2o_3.
+\end{equation}
+Both triples cover all nine matrix entries once. Thus $U-V$ is the unsigned relation and $U+V$ the signed relation:
+\begin{equation}
+\Psi_+^*(U+V)=2\prod_{i,j=1}^3t_{ij},\qquad
+\Psi_-^*(U+V)=0.
+\end{equation}
+The distinction first occurs in degree three. In degree two the union of two matchings decomposes into alternating cycles; the product of their permutation signs is determined by the cycle lengths and hence by the exponent matrix. Consequently signed and unsigned kernels agree through degree two. The degree-three example extends to larger $n$ by fixing outside diagonal positions.
+
+It is not a universal small-circuit equation. On $p=(\sum_{i,j}x_{ij})^n$, each selected matching coefficient is $n!$, so $(U+V)(p)=2(n!)^3\ne0$, although $\mu(p)=a(n)=O(\log n)$. At $n=3$ this is a one-state counterexample with value $432$.
+
+There is an equally precise spectral obstruction. Let $S$ change each matching coefficient by $\sgn(\sigma)$ and leave other coordinates fixed. It is unitary for any coefficient-diagonal Fischer metric, and $\Psi_-=S\Psi_+$. On $\calH_k$, its induced unitary $D_k$ gives
+\begin{equation}\label{eq:gram}
+A_-=A_+D_k,\qquad A_-^\dagger A_-=D_k^\dagger(A_+^\dagger A_+)D_k.
+\end{equation}
+Full ranks, eigenvalues, kernel dimensions and Schatten invariants coincide. A non-$D_k$-invariant coherent subspace may distinguish the maps, as above. Since $S$ is not asserted to arise from a physical $\GL_N$ substitution, \eqref{eq:gram} does not identify all physical representation blocks or their relative orientations.
+
+\section{A support-conditioned repair, with its exact border scope}
+
+For a profile put $A_{\mathbf r}=\C[\Theta_{\mathbf r}]$ and $a_\alpha(c)=[X^\alpha]\Phi_{\mathbf r}(c)$. Impose zeros only on final output:
+\begin{equation}
+J_{{\rm bad},\mathbf r}=(a_\beta:\beta\notin\calS_n),\qquad
+\overline\Phi_{\mathbf r}^{\,*}:
+\C[z_\sigma:\sigma\in S_n]\longrightarrow
+A_{\mathbf r}/\sqrt{J_{{\rm bad},\mathbf r}}.
+\end{equation}
+The map sends $z_\sigma$ to $a_\sigma$ modulo the radical. By the Nullstellensatz,
+\begin{equation}\label{eq:radical}
+F\in\ker\overline\Phi_{\mathbf r}^{\,*}
+\iff (F\circ\Phi_{\mathbf r})^M
+=\sum_{\beta\notin\calS_n}h_\beta(c)a_\beta(c)
+\quad\text{for some }M\ge1,\ h_\beta\in A_{\mathbf r}.
+\end{equation}
+Using $A/J$ instead of $A/\sqrt J$ requires $M=1$ and can yield a smaller kernel. Radicality of the output image ideal does not imply radicality of this parameter ideal.
+
+Internal states remain completely unrestricted; all final cancellation is retained. But \eqref{eq:radical} controls
+\begin{equation}\label{eq:closure}
+\overline{\im\Phi_{\mathbf r}\cap\calS_n},
+\quad\text{not automatically}\quad
+\overline{\im\Phi_{\mathbf r}}\cap\calS_n.
+\end{equation}
+For example $\Phi(a,b)=(a,ab)$ and $\calS=\{x=0\}$ give $\im\Phi\cap\calS=\{(0,0)\}$ while $\overline{\im\Phi}=\C^2$. Therefore a conditional rank gap initially gives an exact lower bound and a support-preserving-border lower bound. General unrestricted-border claims require another theorem. Exact lower bounds would already suffice for VP/VNP.
+
+There is also a conditional saturation threshold.
+\begin{proposition}\label{prop:conditional-saturation}
+Let $d\ge3$, $k\ge1$, and let $M$ be the number of allowed degree-$d$ monomials. One profile of cost $k(d-2)$ has support-conditioned pullback injective on all coefficient tests of degree at most $k$.
+\end{proposition}
+\begin{proof}
+Use $k$ slots at each grade $2,\ldots,d-1$. For any choice of at most $k$ allowed monomials, compute each by a successive product of its $d$ variables, repetitions permitted, then sum their weighted final products at output. Unused slots are zero. Every such output has the required support. This one profile therefore contains every coordinate subspace of dimension at most $\min(k,M)$. A monomial of coefficient degree $q\le k$ involves at most $k$ distinct coordinates. If a polynomial test vanishes on all these subspaces, restricting to one containing that monomial's support shows its coefficient is zero; distinct monomials are linearly independent there. Every coefficient vanishes. Vanishing in the radical quotient implies precisely the pointwise vanishing used here.
+\end{proof}
+Thus support conditioning repairs the row-product defect, but it does not permit a fixed low coefficient degree to exclude arbitrarily large polynomial budgets: a conditional gap requires $s<k(d-2)$. This bound is different from the stronger unconditional Waring bound; the two hypotheses must not be interchanged.
+
+\section{Complete matching-supported cubic theory}
+
+Define
+\begin{equation}
+\lambda(p)=\min\{\dim L:L\subset W_1,\ p\in(L)\}.
+\end{equation}
+This is slice strength of a homogeneous polynomial. For cubics, every output with $r$ quadratic states is $p=\sum_{j=1}^r\ell_jq_j$, and every such decomposition is a legal profile. Hence
+\begin{equation}\label{eq:cubic}
+\mu(p)=\lambda(p)\qquad(d=3).
+\end{equation}
+
+\begin{theorem}[Torus/hitting calculation]\label{thm:hitting}
+Suppose $p$ is an eigenvector for a one-parameter diagonal torus whose variable weights are pairwise distinct. Then $\lambda(p)$ equals the minimum number of variables meeting every monomial in $\supp p$. In particular this holds for every matching-supported polynomial in an $n\times n$ matrix.
+\end{theorem}
+\begin{proof}
+A hitting set of variables generates an ideal containing every supported monomial, proving $\lambda\le\tau$. Conversely suppose $p\in(L)$, $\dim L=r$. Let $g(t)$ be the torus. Since $g(t)p$ is a nonzero scalar multiple of $p$, we have $p\in(g(t)L)$ for $t\ne0$. Take the Grassmannian limit $L_0=\lim_{t\to0}g(t)L$. It is invariant under $g$: for fixed $u\ne0$, $g(u)L_0=\lim_{t\to0}g(ut)L=L_0$. Distinct weights on $W_1$ force $L_0$ to be a span of $r$ individual variables.
+
+Membership $p\in(L)_d$ is closed in $L$: over $\Gr(r,W_1)$ it is the zero locus of the class of $p$ in the vector bundle $\Sym^d(W_1/L)$, of constant rank. Thus $p\in(L_0)$. A coordinate ideal contains $p$ exactly when each supported monomial contains one of its generating variables. Therefore $\tau\le r$.
+
+For matching support choose positive integer weights $w_{ij}=ni+j$ ($1\le i,j\le n$). They are all distinct, and every matching has weight $\sum_i ni+\sum_jj$. The preceding argument applies.
+\end{proof}
+
+This is a reconstruction of known slice-strength/support methods; the recent Gale-antichain formulation in Brand--Kaski--Wang \cite{bkw} supplies a direct literature connection. Low-slice loci and defining equations are studied in \cite{fgov}; the determinant's minimum slice decompositions have a sharper classification in \cite{lampert}. We claim no new priority for Theorem~\ref{thm:hitting}.
+
+For full $n\times n$ matching support, $n$ cyclic matchings are edge-disjoint, so a hitting set needs at least $n$ variables. One row of $n$ entries suffices. Hence $\lambda(\per_n)=\lambda(\det_n)=n$. Equation \eqref{eq:cubic}, however, applies only when $n=3$.
+
+For $n=3$ each matrix entry belongs to exactly one even and one odd permutation, and every even/odd pair shares exactly one entry. The nine entries correspond bijectively to the nine pairs. If $E(p),O(p)$ are the active even and odd coordinates, a variable covers at most one of each parity; conversely pair the smaller active set with distinct elements of the larger, and cover any remainder using arbitrary partners. Thus
+\begin{equation}\label{eq:complete}
+\boxed{\ \mu(p)=\max\{|E(p)|,|O(p)|\}\quad(p\in\calS_3).\ }
+\end{equation}
+In particular $\mu(\per_3)=\mu(\det_3)=3$. Three quadratic cofactors and one output give the matching upper bound.
+
+Let $C_r=\calC_r\cap\calS_3$. The complete reduced coefficient ideals are
+\begin{align}
+I(C_0)&=(e_1,e_2,e_3,o_1,o_2,o_3),\\
+I(C_1)&=(e_ie_j:i<j)+(o_io_j:i<j),\\
+I(C_2)&=(U,V),\qquad I(C_3)=0.
+\end{align}
+Indeed $C_r$ is the union of coordinate subspaces with at most $r$ active even and $r$ active odd coordinates. A monomial survives on this union precisely when it does not contain $r+1$ different coordinates of either parity. This proves the displayed ideals and their radicality. Every coefficient test of degree $\le r$ is detectable on a coordinate $r$-plane, so the first equation degrees $2,3$ for $r=1,2$ are optimal.
+
+These cubic classes are also globally closed in $W_3$. The incidence
+$\{(L,p):L\in\Gr(r,W_1),\ p\in(L)_3\}$ is closed by the constant-rank quotient bundle, and its projection is closed since the Grassmannian is projective. Its image is exactly $\{p:\lambda(p)\le r\}=\calC_r$. This separate argument justifies unrestricted cubic border bounds; it does not remove the general qualification in \eqref{eq:closure}.
+
+\section{Exact ranks and a closed finite proof chain}
+
+At $n=3$ the matching incidence matrix has rank five. Indeed an integer relation with coefficients $a_i$ on even matchings and $b_j$ on odd matchings reads $a_i+b_j=0$ at their unique shared entry, for all nine pairs. Hence all $a_i$ equal one integer $t$ and all $b_j=-t$. The kernel lattice is generated by $(1,1,1,-1,-1,-1)$. Every binomial fiber relation is a multiple of $U-V$, after cancelling common factors and using $U^a-V^a$. The kernel of a monomial map is spanned by binomial fiber relations, by grouping terms with the same exponent. Thus the unsigned toric ideal is $(U-V)$ and its Hilbert function is
+\begin{equation}
+h_+(k)=\binom{k+5}{5}-\binom{k+2}{5}.
+\end{equation}
+Use $\binom ab=0$ when $a<b$ or $a<0$. For the one-state conditional model, $h_1(0)=1$ and $h_1(k)=6+9(k-1)=9k-3$ for $k\ge1$: six pure powers and nine two-parity supports each contributing $k-1$ monomials. For two states, the two coprime monomial generators $U,V$ give
+\begin{equation}
+h_2(k)=\binom{k+5}{5}-2\binom{k+2}{5}+\binom{k-1}{5}.
+\end{equation}
+These formulas concern the image coordinate rings, not an uncomputed parameter-ideal radical.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$k$ & all matching tests & target rank $h_+(k)$ & conditional $\mu\le1$ & conditional $\mu\le2$\\\midrule
+0&1&1&1&1\\1&6&6&6&6\\2&21&21&15&21\\3&56&55&24&54\\4&126&120&33&114\\5&252&231&42&210\\6&462&406&51&351\\7&792&666&60&546\\8&1287&1035&69&804\\\bottomrule
+\end{tabular}
+\end{center}
+Thus degree two gives $21>15$, excluding one state, and degree three gives $55>54$, excluding two. Even simpler: all same-parity pair products vanish at budget one, while $U$ and $V$ vanish at budget two and are nonzero on either full-support target. This closes the finite lower-bound proof, but distinguishes neither permanent from determinant nor general small circuits from large ones asymptotically.
+
+The exact test suite uses only Python integers and rational fractions. Independent exponent enumeration agrees with contingency-table dynamic programming. For $n=4$, target ranks at $k=0,\ldots,6$ are
+\begin{equation}
+1,\ 24,\ 282,\ 2008,\ 10147,\ 40176,\ 132724.
+\end{equation}
+Additional checks include all $64$ cubic supports, symbolic determinant recurrences for $n=2,3,4$, inhomogeneous register homogenization, the quartic-square matrix, and both multiplication-image dimensions below. The package contains exact inputs, code and JSON results.
+
+\section{Two tempting extensions that fail}
+
+\textbf{Torus degeneration of the full state tuple.} The previous constant-rank ideal argument cannot be repeated for arbitrary product spaces. Let
+\begin{equation}
+U_2(t)=\Span\{x^2,xy,y^2+t^2z^2\},\qquad U_4(t)=\C x^2z^2.
+\end{equation}
+For $t\ne0$,
+\begin{equation}
+x^2z^2=t^{-2}\{x^2(y^2+t^2z^2)-(xy)^2\}\in U_2(t)U_2(t).
+\end{equation}
+At $t=0$ the product space is $\C[x,y]_4$, which misses $x^2z^2$. Its dimension drops from six to five: at $t\ne0$ the six products have distinct pivots $x^4,x^3y,x^2y^2,x^2z^2,xy^3,y^4$; at zero only the five binary quartics remain. This is a genuine torus orbit: $x\mapsto x$, $y\mapsto ty$, $z\mapsto t^2z$ takes $U_2(1)$ to $U_2(t)$ after normalizing basis vectors, and preserves the target line. Multiplication compatibility is not closed in these Grassmannian coordinates. Transition coefficients can diverge. A proof using flat limits or additional state data must control this explicitly; it is not supplied here.
+
+\textbf{Rejecting only the row-product family.} For the two matching sequences $a=(1,2,3,\ldots,n)$, $b=(2,1,3,\ldots,n)$ and nonmatching sequences $c=(1,1,3,\ldots,n)$, $e=(2,2,3,\ldots,n)$, the quadratic
+\begin{equation}
+F_2=z_a z_b-z_c z_e
+\end{equation}
+vanishes on $Q_n$ but not on permanent. Yet the support-correct polynomial
+\begin{equation}
+p=(x_{11}x_{22}+x_{12}x_{21})\prod_{i=3}^n x_{ii}
+\end{equation}
+has $\mu(p)\le n-2$ and $F_2(p)=1$. The same test is nonzero on determinant. Detecting one completion is not a universal circuit equation.
+
+\section{Determinant control and literature routes}
+
+An explicit uniform polynomial determinant profile is needed whenever a test is compared with an easy control. Put $A=T\odot X$ and $q(z)=\det(I-zA)=\sum_{e=0}^n c_ez^e$. Formal differentiation gives
+\begin{equation}
+q'(z)=-q(z)\tr(A(I-zA)^{-1}),\qquad
+ec_e=-\sum_{i=1}^e c_{e-i}\tr(A^i).
+\end{equation}
+Set $B_0=I$, $B_e=\sum_{j=0}^ec_jA^{e-j}$. Then
+\begin{equation}
+c_e=-\tfrac1e\tr(AB_{e-1}),\qquad B_e=AB_{e-1}+c_eI.
+\end{equation}
+The entries of $B_1=A-\tr(A)I$ are linear. At grades $2,\ldots,n-1$ retain only the $n^2$ entries of $B_e$; substitute $c_e$ directly:
+\begin{equation}
+(B_e)_{ij}=\sum_h A_{ih}(B_{e-1})_{hj}
+-\frac{\delta_{ij}}e\sum_{a,h}A_{ah}(B_{e-1})_{ha}.
+\end{equation}
+The final output is $\det A=(-1)^{n+1}\tr(AB_{n-1})/n$. Thus
+\begin{equation}
+\mu(\det(T\odot X))\le(n-2)n^2.
+\end{equation}
+This is slot bookkeeping for the classical Faddeev--LeVerrier algorithm \cite{baer}, not a new determinant algorithm. Any universal certificate at this budget must vanish on determinant as well.
+
+The broad literature search was used to identify distinct mechanisms rather than to equate their conclusions. The accompanying source ledger records versions and precise use.
+\begin{itemize}
+\item \textbf{Elusive functions and sumsets.} Raz \cite{raz} supplies universal-map noncontainment as a circuit-lower-bound interface. Narayanan \cite{narayanan} uses monomial pullbacks, sumset dimension and Fourier minors for a conditional constructive route; its explicitness and degree obstacles remain substantive. Neither result fills our universal support-conditioned kernel gap.
+\item \textbf{Secants, prolongation and binary forms.} The classical equation-degree filter \cite{lm,ss} gives the saturation proof. The recent binary power-map theorem \cite{rswy} sharpens an actual pullback, rather than merely matching representation multiplicities.
+\item \textbf{Slice strength, partition rank and polynomial geometry.} Sources \cite{bkw,fgov,lampert} identify useful finite mechanisms and equations. A single slice measure is at most $N$, since $p\in(x_1,\ldots,x_N)$. Two-slice strength is at most $\binom{N+1}{2}$ by assigning each degree-$d$ monomial to a quadratic divisor. These ambient bounds alone cannot yield superpolynomial lower bounds when $N=n^2$.
+\item \textbf{GCT and proof complexity.} The occurrence obstruction barrier \cite{bip} has a specific padded-permanent/determinant orbit-closure scope, not all multiplicity or pullback methods. Algebraic natural-proof results \cite{natural} require their stated hypotheses. An ideal-membership identity in \eqref{eq:radical} is not automatically cheap; IPS \cite{ips} illustrates why certificate complexity can itself be central. We import no general impossibility theorem from these analogies.
+\end{itemize}
+The withdrawn main theorem of Lenz's arXiv:0801.0495 is not used. For the valid Birkhoff-specific Markov-degree result, use Yamaguchi--Ogawa--Takemura \cite{yot}. Our cubic calculation is proved directly and needs no general generator theorem.
+
+\section{What remains of the FRO mechanism}
+
+The original organizing objects retain distinct roles:
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+Object & Present algebraic realization & What must remain visible\\\midrule
+$O$: observation & All output coefficients, including zeros; or exact output-support equations & A projection to legal matchings is a computational operation, not free readout.\\
+$G$: symmetry and evolution & Variable substitutions; row/column torus; actual multiplication transitions & Symmetry of the output does not imply a small equivariant internal realization.\\
+$f$: postprocessing & Polynomial coefficient test $F$, possibly coherent and representation-resolved & Test degree and construction cost; kernel orientation, not only dimensions or spectra.\\\bottomrule
+\end{tabularx}\end{center}
+
+With finite polynomial spaces, define $\calE_{\mathbf r}=\Phi_{\mathbf r}^*$ and the corresponding target map $\calE_+=\Psi_+^*$. For a compatible group action, these maps intertwine the induced actions. Differentiation gives the corresponding Lie-algebra generator identity. Where a compact-group decomposition is available, an equivariant map has the form
+\begin{equation}
+\calH_k=\bigoplus_\lambda V_\lambda\otimes M_\lambda,
+\qquad \calE=\bigoplus_\lambda I_{V_\lambda}\otimes E_\lambda.
+\end{equation}
+Representation theory organizes the blocks; the actual maps $E_\lambda$ on multiplicity spaces still have to be determined. With chosen invariant inner products, $\calE^\dagger\calE$ records their Gram operators. Hermite/Wick coordinates provide another exact polynomial basis; invertible basis changes preserve ranks and kernels. A truncation or codomain projection requires a new justification. The algebraic application is an analogue of the earlier quantum FRO construction, not an assertion that these parameter maps are physical unitaries.
+
+The main unsolved statement can now be written without an assumed ``small shared-state controller.'' For each budget exponent $C$ and arbitrarily large $n$, one needs, for every profile of cost at most $n^C$, an explicit coefficient test $F_{\mathbf r}$ such that
+\begin{equation}\label{eq:next}
+F_{\mathbf r}\circ\Phi_{\mathbf r}\in\sqrt{J_{{\rm bad},\mathbf r}},
+\qquad F_{\mathbf r}\circ\Psi_+\ne0.
+\end{equation}
+If permanent had such a profile realization, its entire diagonal family would lift into $V(J_{\rm bad})$, contradicting \eqref{eq:next}. Thus this family of certificates would prove \eqref{eq:quantifiers}. Their degrees must escape Proposition~\ref{prop:conditional-saturation}; above determinant's polynomial budget they must also accept determinant. All-profile coverage, radical witnesses and their quantitative costs remain to be proved.
+
+\textbf{Recommended next focus.} Retain one main proposition and complementary audits. First analyze a precise higher-grade conditional image, recording both state spaces and transitions through multiplication-rank drops. Seek a bound on its support-conditioned kernel that scales with the budget, and test it on permanent, determinant, row products, powers and cancellation examples. A finite $n=4$ or $5$ calculation is useful only if it reveals a parameterized mechanism; accumulating isolated distinguishing polynomials is insufficient. A next round should deliver either such a mechanism with explicit quantifiers or a counterexample that closes it. No theorem in this report supplies that mechanism yet.
+
+\section*{Package and verification record}
+The archive contains this PDF and its \LaTeX\ source, the frozen contract, five branch reports, exact standard-library Python checks with JSON results, the primary-source ledger, a proposition/status ledger, and the unchanged round-5 archive for provenance. The latter is historical material and is not a claim that all earlier results were revalidated in this round. The present report distinguishes full-image closure, exact support intersection and support-preserving closure throughout. No automated checks establish novelty or a VP/VNP separation.
+
+\begin{thebibliography}{99}\small
+\bibitem{raz} R. Raz. \emph{Elusive Functions and Lower Bounds for Arithmetic Circuits}. Theory of Computing 6 (2010), 135--177. \url{https://theoryofcomputing.org/articles/v006a007/v006a007.pdf}.
+\bibitem{narayanan} A. K. Narayanan. \emph{Arithmetic circuit lower bounds from sumset expansion}. ECCC TR26-138 (2026). \url{https://eccc.weizmann.ac.il/report/2026/138/}.
+\bibitem{lm} J. M. Landsberg and L. Manivel. \emph{On the ideals of secant varieties of Segre varieties}. Found. Comput. Math. 4 (2004), 397--422. Lemma 3.1. \url{https://arxiv.org/abs/math/0311388}.
+\bibitem{ss} J. Sidman and S. Sullivant. \emph{Prolongations and computational algebra}. Canad. J. Math. 61 (2009), 930--949. \url{https://arxiv.org/abs/math/0611696}.
+\bibitem{rswy} C. Raicu, S. V. Sam, J. Weyman and F. Yang. \emph{Powers of binary forms and derived Hermite reciprocity}. arXiv:2602.15175v2 (2 September 2026), Theorem 1.4. \url{https://arxiv.org/html/2602.15175v2}.
+\bibitem{bkw} C. Brand, P. Kaski and J. Wang. \emph{Partition Rank and Algebraic Circuit Lower Bounds}. arXiv:2607.02241v2 (5 August 2026), especially Lemmas 7--8. \url{https://arxiv.org/html/2607.02241v2}.
+\bibitem{fgov} C. Flavi, F. Gesmundo, A. Oneto and E. Ventura. \emph{Polynomials of small slice rank and strength}. arXiv:2509.12322v1 (2025). \url{https://arxiv.org/html/2509.12322v1}.
+\bibitem{lampert} A. Lampert and G. Moshkovitz. \emph{Slice Rank and Partition Rank of the Determinant}. ITCS 2026, LIPIcs 362, 90:1--90:15. \url{https://doi.org/10.4230/LIPIcs.ITCS.2026.90}.
+\bibitem{baer} C. B\"ar. \emph{The Faddeev--LeVerrier algorithm and the Pfaffian}. \url{https://arxiv.org/abs/2008.04247}.
+\bibitem{yot} T. Yamaguchi, M. Ogawa and A. Takemura. \emph{Markov degree of the Birkhoff model}. J. Algebraic Combin. 40 (2014), 293--311. \url{https://arxiv.org/abs/1304.1237}.
+\bibitem{bip} P. B\"urgisser, C. Ikenmeyer and G. Panova. \emph{No occurrence obstructions in geometric complexity theory}. \url{https://arxiv.org/abs/1604.06431}.
+\bibitem{natural} P. Chatterjee, M. Kumar, C. Ramya, R. Saptharishi and A. Tengse. \emph{On the Existence of Algebraic Natural Proofs}. arXiv:2004.14147v4. \url{https://arxiv.org/html/2004.14147v4}.
+\bibitem{ips} J. A. Grochow and T. Pitassi. \emph{Circuit Complexity, Proof Complexity, and Polynomial Identity Testing}. \url{https://arxiv.org/abs/1404.3820}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,73 @@
+{
+  "round": 4,
+  "date": "2026-10-17",
+  "passed": true,
+  "completed_scripts": 9,
+  "expected_scripts": 9,
+  "scope": "Exact regressions support proofs; finite-field ranks are labelled in each result.",
+  "runs": [
+    {
+      "script": "model4_profile.py",
+      "exit_code": 0,
+      "seconds": 0.0461,
+      "source_sha256": "07c0db1d8212bbf9bd82e2ca474c98f2bf76f7ad3c773fdc0cb420768db06c4c",
+      "log": "results/verification_logs/model4_profile.log"
+    },
+    {
+      "script": "model4_state_architecture.py",
+      "exit_code": 0,
+      "seconds": 0.0417,
+      "source_sha256": "a1c4cb3d87953a9b6396bddcd50677caf558aad188cd0604aaa5a7664d3a73fa",
+      "log": "results/verification_logs/model4_state_architecture.log"
+    },
+    {
+      "script": "shared4_interfaces.py",
+      "exit_code": 0,
+      "seconds": 0.3252,
+      "source_sha256": "ddc5424e43e4899f7b5521a4c6421de5d8df19e7fb6576f13c5e83166a322667",
+      "log": "results/verification_logs/shared4_interfaces.log"
+    },
+    {
+      "script": "target4_exact_checks.py",
+      "exit_code": 0,
+      "seconds": 0.3806,
+      "source_sha256": "3e22df752d3be3c6cf93c1193adb84e8607e163f6dd6cad7662b37eafed15b82",
+      "log": "results/verification_logs/target4_exact_checks.log"
+    },
+    {
+      "script": "target4_state_rank.py",
+      "exit_code": 0,
+      "seconds": 5.5976,
+      "source_sha256": "8fd0ef39785cddec123550d9aa52dad6ef3ebdf4097c878b80f21c8476c8b712",
+      "log": "results/verification_logs/target4_state_rank.log"
+    },
+    {
+      "script": "representation4_shared_powers.py",
+      "exit_code": 0,
+      "seconds": 1.4522,
+      "source_sha256": "66eeef40710a0fa3744a89c7b7c6ff9a13c4bfd1cd355efea55e2e7ca30e7caf",
+      "log": "results/verification_logs/representation4_shared_powers.log"
+    },
+    {
+      "script": "audit4_rank_counterexamples.py",
+      "exit_code": 0,
+      "seconds": 0.0438,
+      "source_sha256": "59506a3822eddf9d2dda5b387becd6bca517c532f4082f1d8938ea3f62dbc41e",
+      "log": "results/verification_logs/audit4_rank_counterexamples.log"
+    },
+    {
+      "script": "audit4_tree_hankel.py",
+      "exit_code": 0,
+      "seconds": 0.0278,
+      "source_sha256": "dc705e773a7b01a1d36bfc88715288ad3a6f98b09c1fcfb3ec92e6fe3658803c",
+      "log": "results/verification_logs/audit4_tree_hankel.log"
+    },
+    {
+      "script": "root_wick_bridge.py",
+      "exit_code": 0,
+      "seconds": 0.5665,
+      "source_sha256": "5e0fc222e2bbee5ef219d064d82910210c7ede73ec0977f3a7bb1c0d2c3700bc",
+      "log": "results/verification_logs/root_wick_bridge.log"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+\section{跨切分投影的极点阶与 Smith 指数：精确计费}
+\label{sec:smith-marker-cost}
+
+令 $R=\mathbb C[[t]]$、$K=\mathbb C((t))$。
+对一条带切分标记的退化曲线，将相同切分的原子先分组。
+设切分 $S$ 的原子的一般线性张成空间为 $V_S\subset\mathcal H\otimes K$，维数为 $d_S$。
+取其饱和格
+\[
+ L_S=V_S\cap(\mathcal H\otimes R).
+\]
+假设各 $V_S$ 的和为直和；这是研究独立原子张成的极限平面时的情形。
+记
+\[
+ d=\sum_Sd_S,\quad
+ M=\sum_SL_S,\quad
+ \Lambda=\operatorname{Sat}_{\mathcal H\otimes R}(M),\quad
+ W=\Lambda/t\Lambda.
+\]
+从同切分原子中选择 $K$ 上的一个基，说明 $V_S$ 中每个向量的切分 $S$ 矩阵秩都至多 $d_S$。
+如果已知更强的统一矩阵秩上界，记为 $p_S\le d_S$；没有额外信息时取 $p_S=d_S$。
+
+\begin{definition}[跨切分投影与极点预算]
+在 $\Lambda\otimes K=\bigoplus_SV_S$ 上令 $D_S$ 为投影到 $V_S$ 的幂等算子。
+定义
+\[
+ h_S=\min\{h\ge0:t^hD_S\Lambda\subseteq L_S\}.
+\]
+由于 $L_S=\Lambda\cap V_S$，这也等于使 $t^hD_S$ 属于 $\operatorname{End}_R\Lambda$ 的最小非负整数。
+\end{definition}
+
+\begin{theorem}[Smith 指数的精确投影解释]
+\label{thm:smith-max-pole}
+设
+\[
+ \Lambda/M\simeq\bigoplus_{j=1}^{d}R/(t^{a_j}),
+ \qquad 0\le a_1\le\cdots\le a_d.
+\]
+则
+\[
+ \boxed{a_d=\max_Sh_S.}
+\]
+此外，下列条件等价：
+\begin{enumerate}
+\item $M=\Lambda$；
+\item 全部 $a_j=0$；
+\item 全部 $D_S$ 延拓为 $\Lambda$ 上的正则幂等算子；
+\item $\Lambda=\bigoplus_SL_S$，并且特化后 $W=\bigoplus_S(L_S/tL_S)$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+因为 $D_SM=L_S$，对任意整数 $h\ge0$ 有
+\[
+ t^h\Lambda\subseteq M
+ \quad\Longleftrightarrow\quad
+ t^hD_S\Lambda\subseteq L_S\quad\text{对全部 }S.
+\]
+正向由施加 $D_S$ 得到；反向由 $\sum_SD_S=\mathrm{id}$ 得到。
+左侧所需的最小 $h$ 恰是最大 Smith 指数，右侧所需的最小 $h$ 恰是 $\max_Sh_S$。
+取 $h=0$ 即得前三项等价。
+当这些条件成立时，$M$ 的直和分解就是 $\Lambda$ 的直和分解，特化后仍为直和，得到第四项；反向显然。
+\end{proof}
+
+\begin{theorem}[对任意极限向量的带标记 Taylor 成本]
+\label{thm:smith-vector-debordering}
+对任意 $v\in W$，
+\[
+ \boxed{\rho_{\mathcal B}(v)
+ \le\sum_Sp_S(h_S+1)
+ \le d(a_d+1).}
+\]
+\end{theorem}
+
+\begin{proof}
+取提升 $u(t)\in\Lambda$，使 $u(0)=v$。令
+\[
+ v_S(t)=t^{h_S}D_Su(t)\in L_S.
+\]
+则作为 Laurent 级数恒等式，
+\[
+ u(t)=\sum_St^{-h_S}v_S(t),\qquad
+ v=\sum_S[t^{h_S}]v_S(t).
+\]
+每个 $v_S(t)$ 属于 $V_S$，故相应矩阵秩至多 $p_S$。
+对 $R$ 上的矩阵使用 Smith 正规形，可将其写为
+\[
+ v_S(t)=\sum_{\ell=1}^{p_S}a_{S,\ell}(t)\otimes b_{S,\ell}(t)
+\]
+且所有向量因子都属于 $R$；不需要在这一因子化中引入极点。
+逐项取系数，
+\[
+ [t^{h_S}]v_S(t)
+ =\sum_{\ell=1}^{p_S}\sum_{j=0}^{h_S}
+ [t^j]a_{S,\ell}(t)\otimes[t^{h_S-j}]b_{S,\ell}(t).
+\]
+这给出 $p_S(h_S+1)$ 个保留切分 $S$ 的原子。对 $S$ 求和即得结论。
+\end{proof}
+
+\paragraph{不能省去的平面条件。}
+上式中的各向量 $[t^{h_S}]v_S(t)$ 未必属于 $W$。
+因此该定理只给出每个 $v\in W$ 的允许秩上界，不能据此断言 $W$ 拥有同成本的单切分低秩基。
+尤其不能直接把这些分量逐个施加只对 $W$ 内向量有效的零权投影支撑论证。
+这一区别正是从曲线去边界化过渡到图目标重叠界时需要补上的条件。
+
+\begin{corollary}[无跨切分扭结时的图界]
+\label{cor:torsion-free-graph-bound}
+在图目标设置中，若 $W$ 对图相位群稳定，且 $M=\Lambda$，则已有的零权支撑引理给出
+\[
+ \chi(W)=\|P_W\Psi_H\|^2
+ \le d\sum_Sd_Sp_S\,n^{-b_H(S)}.
+\]
+特别地，取 $p_S=d_S$ 且 $b=\min_Sb_H(S)$ 时，
+\[
+ \chi(W)\le d\sum_Sd_S^2n^{-b_H(S)}\le d^3n^{-b}.
+\]
+\end{corollary}
+
+\begin{proof}
+由定理~\ref{thm:smith-max-pole}，可以在每个 $L_S/tL_S\subset W$ 中选取 $d_S$ 个基向量。
+子式方程在特化中保持，故这些向量的切分 $S$ 矩阵秩都至多 $p_S$。
+现在这些向量确实属于 $W$，故可以合法应用稳定 $d$ 维平面的零权支撑界
+$\chi(W)\le d\sum_j\operatorname{rank}_{S_j}(v_j)n^{-b_H(S_j)}$。
+\end{proof}
+
+\subsection{同一个短幂零代数可以承载任意大的极点阶}
+
+取任意整数 $h\ge1$，令
+\[
+ \Lambda=Re_1\oplus Re_2,
+ \quad L_1=Re_1,
+ \quad L_2=R(e_1+t^he_2).
+\]
+则 $\Lambda/M\simeq R/(t^h)$，且
+\[
+ D_1=\begin{pmatrix}1&-t^{-h}\\0&0\end{pmatrix},\qquad
+ D_2=\begin{pmatrix}0&t^{-h}\\0&1\end{pmatrix},
+ \qquad h_1=h_2=h.
+\]
+在两维交换代数 $KD_1\oplus KD_2\simeq K^2$ 中，正则算子构成的 $R$-order 为
+\[
+ \mathcal A_R
+ =\{aD_1+bD_2:a,b\in R,\ b-a\in t^hR\}
+ =R\,\mathrm{id}\oplus R\alpha,
+ \quad \alpha=t^hD_2.
+\]
+因为 $\alpha^2=t^h\alpha$，
+\[
+ \mathcal A_R\simeq R[z]/(z^2-t^hz),\qquad
+ \mathcal A_R/t\mathcal A_R\simeq\mathbb C[z]/(z^2).
+\]
+因此所有 $h$ 的特殊纤维都有相同的长度二局部代数和相同的 Loewy 长度二，最大 Smith 指数却是任意给定的 $h$。
+这说明局部代数长度或 Loewy 长度不控制一条既定见证的 Taylor 极点阶。
+
+同时，基变换 $t=s^N$ 将全部 Smith 指数与全部 $h_S$ 乘以 $N$，而不改变极限平面。
+若要用这些整数建立下界，应先对所有允许见证取最小值，或者证明更换见证后存在短正规形。
+第~\ref{sec:two-cut-normal-form} 节对两原子给出了后一种结论；一般项数下尚未得到可满足分离需要的统一量化。
+
+\subsection{与标记 order 中单色幂零算子的对接}
+
+令 $\mathcal A_R=(\bigoplus_SKD_S)\cap\operatorname{End}_R\Lambda$。则
+\[
+ \mathcal A_R\cap KD_S=t^{h_S}RD_S.
+\]
+记 $N_S$ 为 $t^{h_S}D_S$ 在 $\mathcal A_0=\mathcal A_R/t\mathcal A_R$ 中的像。
+它非零：若 $h_S>0$，否则 $t^{h_S-1}D_S$ 已正则，违反最小性；若 $h_S=0$，则 $D_S$ 的迹为正整数 $d_S$，不可能属于 $t\operatorname{End}_R\Lambda$。
+并且
+\[
+ S\ne T\Longrightarrow N_SN_T=0,
+ \qquad h_S>0\Longrightarrow N_S^2=0,
+ \qquad\operatorname{im}N_S\subseteq L_S/tL_S\subseteq W.
+\]
+最后一个包含说明，虽然一般 Taylor 分量不属于 $W$，这些规范的幂零像确实属于 $W$，并且保留切分矩阵秩至多 $p_S$ 的约束。
+如果不同 $N_S$ 在特殊纤维中重合，其共同像同时落在相应的多个受限空间中；不能把它们当成独立的免费支撑。

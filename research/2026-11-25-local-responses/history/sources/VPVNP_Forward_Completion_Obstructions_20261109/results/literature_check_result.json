@@ -1,0 +1,25 @@
+{
+  "graph": "K_3,3",
+  "alphabet": 2,
+  "groups": 9,
+  "target_legal_coefficients": 64,
+  "sparse_legal_coefficients": 4,
+  "matching_evaluation_t": [
+    0,
+    1,
+    -1,
+    2
+  ],
+  "sparse_coefficients": [
+    "1",
+    "-1779223847898719037368421038324168485289783289247175279",
+    "31",
+    "1779223847898719037368421038324168485289783289247175311"
+  ],
+  "illegal_coefficients_all_zero": true,
+  "disagrees_at_t_3": true,
+  "typed_ABP_state_budget": 34,
+  "epsilon_elimination_identity": true,
+  "epsilon_example_output": "10906*x*y",
+  "scope": "Finite exact checks only; neither an exact graph-target computation nor a lower-bound theorem."
+}

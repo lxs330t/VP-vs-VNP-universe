@@ -1,0 +1,136 @@
+\section{本轮问题、已闭合结论与统一符号}
+\label{sec:scope}
+
+\subsection{一般分离还没有闭合}
+
+本轮继续处理上一轮目标
+\[
+\boxed{r\le n^D,\quad W\in\mathcal S_r(X_{\mathcal B}),\quad
+K_HW=W\quad\Longrightarrow\quad\Psi_H\notin W}
+\tag{O}
+\]
+对每个固定 $D>0$、充分大的 $n$ 成立的问题。这里 $\mathcal S_r$ 必须是真实允许原子平面的联合闭包，不能换成仅满足若干低次数方程的松弛集合。
+
+本轮已有一条不限制阶数的必要条件，但还没有把其中的中间响应成本压回原始项数。因此不能将下表中的受限数值下界当成一般 $r=n^{\omega(1)}$ 下界。
+\begin{center}\small
+\begin{tabular}{p{0.23\textwidth}p{0.44\textwidth}p{0.23\textwidth}}
+\toprule
+结果 & 准确内容 & 适用边界\\
+\midrule
+任意共同退化正规形 & $m$ 维交换代数、忠实 $r$ 维模及全部标记子集相容 & 必须保留真实源闭包\\
+两个有限代数 & 作用 order、评价格、坐标 order 的包含链与精确 span 缺陷 & 坐标饱和与切分分裂不同\\
+可见部分图界 & $\|P_{\sum_sW_s}\Psi_H\|^2\le rn^{-b}$ & 目标仍可在商方向中\\
+Smith 极点公式 & $a_{\max}=\max_sh_s$；精确秩 $\le\sum_sp_s(h_s+1)$ & 不自动给稳定平面低秩基\\
+两原子正规形 & 任意阶可换为一阶；精确允许秩 $\le4$ & 一般多原子尚未推广\\
+尖锐四比二例 & 四个完整张量方，局部维数十一，精确四、边界二 & 与普通 partition rank 区别明确\\
+真实三原子障碍 & 固定七方，每个基均含所有平衡切分秩任意大的向量 & 否定通用低秩基，不否定图特定下界\\
+任意多切分一阶 & 同一中心时 $\chi(W)\le2\sum_Sn^{-b_H(S)}$ & 多中心高阶不由此覆盖\\
+任意阶前缀权界 & 每份证书均满足 $\sum_i(\ell_i+1)n^{-b_H(S_i)}\ge1$ & 权数不是已证明的生成成本\\
+图累积量恒等式 & $\log M_H=\sum_{H[C]\text{ 连通}}Q_C$ & 非线性变换不保留项数\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+本轮的推进是把任意共同退化的量词、可见部分与高阶残差分开，并找到对任意阶证书成立的图专属约束。最终分离所需的新不等式仍未得到。
+
+\subsection{原始图模型}
+
+基域为 $\mathbb C$。令 $H=(V,E)$ 是无孤立顶点的简单图，$k=|E|$。每条完整边 $e=uv$ 对应一个张量方
+\[
+\mathcal H_e=\mathbb C^n_{u,e}\otimes\mathbb C^n_{v,e},\qquad
+\mathcal H=\bigotimes_{e\in E}\mathcal H_e.
+\]
+半边标签只用于描述坐标和群作用，\emph{允许的切分始终切分完整边}。
+对 $\sigma:V\to[n]$ 置
+\[
+g_\sigma=\bigotimes_{e=uv}|\sigma(u),\sigma(v)\rangle_e,
+\quad T_{H,n}=\sum_{\sigma\in[n]^V}g_\sigma,
+\quad\Psi_H=n^{-|V|/2}T_{H,n}.
+\]
+不同 $g_\sigma$ 正交，故 $\|\Psi_H\|=1$。对应多项式为
+\[
+T_{H,n}(X)=\sum_{\sigma\in[n]^V}\prod_{e=uv\in E}
+X^{(e)}_{\sigma(u),\sigma(v)}.
+\]
+每个边变量组分别为一次。归一化不改变任何精确或边界秩。
+
+取平衡切分族
+\[
+\mathcal B=\{S\subseteq E:k/3\le |S|\le2k/3\}/(S\sim S^c).
+\]
+定义
+\[
+\partial S=\{v:0<|S\cap\delta(v)|<\deg(v)\},\quad
+b_H(S)=|\partial S|,\quad b=\min_{S\in\mathcal B}b_H(S).
+\]
+用于分离的窗口是 $k=\Theta(\log n)$ 与 $b\ge\beta k$，其中 $\beta>0$ 不随 $n$ 变化。后续结构定理无需扩张性，只在代入渐近界时使用这个假设。
+
+\begin{lemma}[扩张性到平衡边界]
+若最大度数为 $\Delta$，且所有 $|U|\le |V|/2$ 都满足
+$|N(U)\setminus U|\ge c|U|$，则
+\[
+b\ge\frac{2c}{3\Delta(1+c)}k.
+\]
+\end{lemma}
+\begin{proof}
+固定 $S$，将顶点分为只关联 $S$ 的 $L$、只关联 $S^c$ 的 $R$ 与 $B=\partial S$。
+$2|S|\le\Delta(|L|+|B|)$ 且 $2|S^c|\le\Delta(|R|+|B|)$，故
+$|L|,|R|\ge2k/(3\Delta)-|B|$。二者之间没有边。取其中较小者 $U$，则 $|U|\le|V|/2$，且其外邻域包含于 $B$，所以
+$|B|\ge c(2k/(3\Delta)-|B|)$。整理即得。
+\end{proof}
+
+\subsection{秩、极限平面与记号表}
+
+令
+\[
+X_S=\operatorname{Seg}(\mathbb P\mathcal H_S\times\mathbb P\mathcal H_{S^c}),
+\qquad X_{\mathcal B}=\bigcup_{S\in\mathcal B}X_S.
+\]
+记 $\rho_{\mathcal B}(T)$ 为最小乘积项数，$\underline\rho_{\mathcal B}(T)$ 为同一集合的边界秩。本文的 $\rho_{\mathcal B}$ 与上一轮的 $\operatorname{bpr}_{\mathcal B}$ 完全相同。每项两侧向量可以任意，系数可以为任意复数。
+\[
+\mathcal S_r(X)=\overline{\{\operatorname{span}(a_1,\ldots,a_r):
+[a_i]\in X,\ a_i\text{ 线性无关}\}}
+\subseteq\operatorname{Gr}(r,\mathcal H).
+\]
+\begin{center}\small
+\begin{tabular}{p{0.23\textwidth}p{0.68\textwidth}}
+\toprule
+符号 & 含义\\\midrule
+$n,k,b$ & 标签数、完整边数、最小平衡顶点边界\\
+$r,m,r_s$ & 原子总预算、不同标记切分数、每个切分的原子数；$r=\sum_sr_s$\\
+$W,W_C,W_s$ & 总极限平面、标记子集极限平面、单切分极限平面\\
+$\chi(U)$ & $\|P_U\Psi_H\|^2$，标准 Hermitian 内积下的目标投影质量\\
+$K_H,P_0,\Gamma$ & 图相位环面、零权投影、无挠字符格\\
+$R,F,\Lambda,L_s$ & $\mathbb C[[t]]$、$\mathbb C((t))$、总饱和格、单切分饱和格\\
+$D_s,\mathscr A_R,A$ & 一般切分投影、其正则交换 order、特殊纤维交换代数\\
+$J_C,N_s$ & 同源标记理想、单切分极点归一化后留下的算子\\
+$h_s,a_{\max}^{\rm cut}$ & 切分投影的最小极点预算、分组饱和后最大 Smith 指数\\
+$a_{\max}^{\rm raw}$ & 本原原子列格的最大 Smith 指数；不同于分组指数\\
+$h_i,\ell_i$ & 第 $i$ 条 Laurent 原子的提取阶与严格更低阶前缀的字符数\\
+$M_H,Q_C$ & 枢轴归一化图张量、恰好在顶点集 $C$ 改变标签的响应\\
+\bottomrule
+\end{tabular}
+\end{center}
+文中局部证明可能将 Laurent 系数域记作 $K$；它与代数环面 $K_H$ 不是同一对象。字母 $A$ 在累积量一节临时表示平方零坐标代数，与切分 order 的特殊纤维无混淆。
+Smith 计费一节省略上标时，指 $a_{\max}^{\rm cut}$。两原子与三原子的曲线列矩阵若明确说“原子列格”，则指 $a_{\max}^{\rm raw}$。即使单切分三原子曲线具有原子列指数 $(0,1,2)$，该切分的整个张成空间先饱和后只有一个块，分组指数仍全为零。
+
+\begin{lemma}[边界秩的平面表述]
+对非零 $T$ 与 $1\le r\le\dim\mathcal H$，
+\[
+\underline\rho_{\mathcal B}(T)\le r
+\iff \exists W\in\mathcal S_r(X_{\mathcal B})\text{ 使 }T\in W.
+\]
+\end{lemma}
+\begin{proof}
+若 $T_j\to T$ 且每个 $T_j$ 由至多 $r$ 原子生成，将各原子支撑补到 $r$ 个独立原子。每个 Segre 簇张成整个环境空间，所以可以逐个补齐。Grassmannian 紧性给出子列极限 $W$；包含关系闭合，故 $T\in W$。
+反向，若实际原子平面 $W_j\to W$，令 $T_j=P_{W_j}T$。正交投影随 Grassmannian 连续，所以 $T_j\to T$；每个 $T_j$ 的允许秩至多 $r$。
+\end{proof}
+
+\begin{proposition}[只固定平面的保预算步骤]
+若 $\underline\rho_{\mathcal B}(\Psi_H)\le r$，则存在包含目标且 $K_H$ 稳定的 $W\in\mathcal S_r(X_{\mathcal B})$。
+\end{proposition}
+\begin{proof}
+$\{W\in\mathcal S_r:\Psi_H\in W\}$ 是非空射影闭集。在 Pl\"ucker 坐标 $[w]\in\mathbb P(\bigwedge^r\mathcal H)$ 中，其额外条件是 $\Psi_H\wedge w=0$。$K_H$ 保持每个切分和目标，故保持该闭集。
+把 $w$ 分解成有限个权分量，选一个整数一参数子群，使这些不同权的指数互异。取最低指数的射影极限，仍在上述闭集，并是全环面固定点。
+\end{proof}
+该步骤只保留包含关系与维数。它既不保留一个真实原子基，也不保留额外的约化性或任意定量相关值。第~\ref{sec:marked-order-algebra} 节会把真正来源与全部标记一并固定。

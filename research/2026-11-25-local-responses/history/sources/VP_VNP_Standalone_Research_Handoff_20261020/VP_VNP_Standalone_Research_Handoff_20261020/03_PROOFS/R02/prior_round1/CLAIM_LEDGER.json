@@ -1,0 +1,92 @@
+[
+  {
+    "id": "M1",
+    "status": "exact_reformulation",
+    "hypotheses": "C is a GL-stable cone covered by polynomial parameter maps with full-support measures",
+    "conclusion": "Unbounded degree Gram/multiplicity kernels exactly separate points outside Zariski closure C",
+    "range": "all finite N,d,s,D; existential unbounded D",
+    "dependencies": "positivity, graded vanishing ideal, Schur lemma",
+    "lower_bound": "border complexity; no efficient algorithm asserted"
+  },
+  {
+    "id": "M2",
+    "status": "standard_universal_normal_form_reconstructed",
+    "hypotheses": "At most m nonscalar multiplication gates; all affine operations free; arbitrary complex constants",
+    "conclusion": "Single triangular straight-line map covers all topologies and reuse; r=(2m+1)N+(m+1)^2; parameterdegree<=2^(m+1)-1",
+    "range": "all finite N,m; degree-d projection is a safe enlarged model",
+    "dependencies": "collapse affine subcircuits between topologically ordered products",
+    "lower_bound": "polynomial-family VP equivalence; no lower bound from normal form alone"
+  },
+  {
+    "id": "G1",
+    "status": "proved_exact_dictionary",
+    "hypotheses": "Positive-degree homogeneous arithmetic DAG with shared parameter labels",
+    "conclusion": "Joint frontier copy-degree sum d_v k_v=dD; exact Bargmann/Hermite gluing",
+    "range": "all such finite DAGs",
+    "dependencies": "binomial/polynomial multiplication, Gaussian orthogonality",
+    "lower_bound": "dictionary only; no new equation from change of basis"
+  },
+  {
+    "id": "D1",
+    "status": "classical_secant_lemma_reconstructed",
+    "hypotheses": "Free linear inputs, binary internal gate cost",
+    "conclusion": "s>=D(ell(d)+1)-1 implies full coefficient-degree-D span",
+    "range": "all N,d,D",
+    "dependencies": "polarization and repeated powering",
+    "lower_bound": "necessary copy-degree growth for exact-certificate approach"
+  },
+  {
+    "id": "D2",
+    "status": "standard_dimension_argument",
+    "hypotheses": "Universal polynomial map with r parameters and degree L covers circuit outputs",
+    "conclusion": "rank<=binom(r+LD,r); ambient larger implies exact kernel",
+    "range": "D=r suffices if M>e(L+1)r",
+    "dependencies": "Raz universal maps and monomial counting",
+    "lower_bound": "generic separation; explicit permanent overlap remains open"
+  },
+  {
+    "id": "H1",
+    "status": "known_bound_reproved",
+    "hypotheses": "Arbitrary division-free DAG with m nonscalar products; free affine operations",
+    "conclusion": "rank Hessian<=2m; MC(per_n)>=ceil(n^2/2)",
+    "range": "all n>=2",
+    "dependencies": "reverse sensitivities and permanent Hessian at ones",
+    "lower_bound": "polynomial strength, not new"
+  },
+  {
+    "id": "N1",
+    "status": "exact_no_go",
+    "hypotheses": "normalized det_n,per_n; full variable group U(n^2)",
+    "conclusion": "Full two-copy twirls equal; all pair-additive invariant probes on D copies equal",
+    "range": "all n and D",
+    "dependencies": "flat k-particle RDMs and Schur-Weyl double cosets",
+    "lower_bound": "pair-additive probes cannot separate permanent once determinant is allowed"
+  },
+  {
+    "id": "W1",
+    "status": "explicit_restricted_model_realization",
+    "hypotheses": "Binary quartic Waring rank<=2; d=D=4",
+    "conclusion": "A=P140(O+2Q-3984I)/768 rank5, expectation=(2985984/7)|J|^2||p||^2",
+    "range": "all complex binary quartics; q value1/7",
+    "dependencies": "classical catalecticant J; exact70D and independent Riesz proof",
+    "lower_bound": "restricted Waring only; violated by a two-product DAG"
+  },
+  {
+    "id": "C2",
+    "status": "complete_finite_general_cost_model",
+    "hypotheses": "Binary quartic degree component; <=2 nonscalar products; arbitrary free additions/constants/reuse/cancellation",
+    "conclusion": "Exactly quadratic squares; T=Jac(p,HessDet p); TdagT=14400 P_(9,3)",
+    "range": "all binary quartics; x^4+y^4 normalizedvalue1/5 and exactMC3",
+    "dependencies": "all-topology classification; classical binary covariant; independent35D checks",
+    "lower_bound": "true finite arithmetic-cost lower bound; no new asymptotic result"
+  },
+  {
+    "id": "OPEN",
+    "status": "unproved",
+    "hypotheses": "General circuits with all polynomial size budgets, growing N=n^2,d=n,D",
+    "conclusion": "A common cost-indexed multiplicity restriction and explicit permanent nonvanishing",
+    "range": "every fixed exponent k, infinitely many n",
+    "dependencies": "new operation-compatible structural upper bound",
+    "lower_bound": "would suffice for VP!=VNP; not established"
+  }
+]

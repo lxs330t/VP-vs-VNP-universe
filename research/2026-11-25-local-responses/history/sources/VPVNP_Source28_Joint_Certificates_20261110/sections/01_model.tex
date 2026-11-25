@@ -1,0 +1,83 @@
+\section{对象、量词与来源成本}
+设 $n\ge2$，$H=(V,E)$ 是指定的简单有界度二分扩张图，无孤立顶点，
+\[
+ k=|E|=\Theta(\log n),\qquad N=n^2,\qquad
+ \HH_e=\C^N,\qquad \HH_S=\bigotimes_{e\in S}\HH_e.
+\]
+对每条边 $e=uv$，变量写为 $X^{(e)}_{a,b}$。端点标签的顺序始终按图的二分方向固定；在第\ref{sec:orbit}节局部记号中，如有必要交换书写顺序，但不改变变量。
+目标为
+\begin{equation}
+ p=T_{H,n}(X)=\sum_{\phi:V\to[n]}\prod_{e=uv}X^{(e)}_{\phi(u),\phi(v)}.
+ \label{eq:target}
+\end{equation}
+系数坐标 $\gamma$ 给每个半边 $(v,e)$ 一个标签 $\gamma_{v,e}$。
+称其合法，若每个顶点关联的全部半边标签相同。因无孤立顶点，每个合法坐标恰对应一个 $\phi$，目标系数为1，其余系数为0。
+
+来源族及预算为
+\[
+ \UU_S\subseteq\HH_S,\qquad r_S=\dim\UU_S,\qquad
+ R=\sum_{S\subseteq E}r_S,
+ \qquad \UU_\varnothing=\C,\quad \UU_E=\C p.
+\]
+定义
+\begin{equation}
+ D_T=\bigoplus_{e\in T}(\HH_e\otimes\UU_{T-e}),\qquad
+ \mu_T:D_T\to\HH_T,\qquad (z_e)_e\mapsto\sum_e z_e.
+ \label{eq:mu}
+\end{equation}
+前向可行性指 $\UU_T\subseteq\im\mu_T$ 对全部非空 $T$ 成立。
+给各来源选基 $u_{S,j}$，包含关系等价于存在常数 $c_{T,j;e,a,i}$ 使
+\begin{equation}
+ u_{T,j}=\sum_{e\in T}\sum_{a\in[N]}\sum_{i=1}^{r_{T-e}}
+ c_{T,j;e,a,i}X_a^{(e)}u_{T-e,i}.
+ \label{eq:actualdag}
+\end{equation}
+因此它是按已读类型标记、读取顺序可随路径改变的实际 ABP。所有前驱基在同一 DAG 上生成。
+转移标量系数的总数至多
+\begin{equation}
+ N\sum_{S,e\notin S}r_Sr_{S+e}\le NR^2.
+ \label{eq:transfercost}
+\end{equation}
+给定这些系数，可用 $O(NR^2+R)$ 算术门联合求值，反向乘数也可沿同一图反向累积。
+这不声称能够从任意抽象高复杂度子空间描述免费求出其基或转移。
+
+\subsection{原式（28）与合法像}
+按合法、非法坐标分块
+\[
+ \HH_T=\LL_T\oplus\mathcal I_T,\qquad
+ \mu_T=\begin{bmatrix}A_T\\B_T\end{bmatrix}.
+\]
+对合法向量 $u$，
+\begin{equation}
+ u\in\im\mu_T\iff u\in A_T\ker B_T.
+ \label{eq:legalimage}
+\end{equation}
+证明是 $\mu_Tz=u$ 等价于 $A_Tz=u$、$B_Tz=0$。
+而 $\ker\mu_T$ 只记录完整零关系；有短正合列
+\[
+ 0\to\ker\mu_T\to\ker B_T\xrightarrow{A_T}
+ (\im\mu_T)\cap\LL_T\to0.
+\]
+
+原目标保持为：存在绝对 $c>0$，对指定图族及充分大的 $n$，每个满足全部真类型前向包含的来源族都有
+\begin{equation}
+ \boxed{R<n^{c(\log k)^2}\ \Longrightarrow\ p_{\rm leg}\notin A_E\ker B_E.}
+ \tag{28}\label{eq:goal28}
+\end{equation}
+若某真类型包含已失败，则直接有旧式（22）的泛函证书。
+因此允许先排除这些候选，剩余问题确实落在末层。
+这里的 $R$ 仍包含两个端点，$\UU_E=\C p$ 不因末层失败而删除。
+
+\subsection{已有反例继续生效}
+上一轮已证明：全局最优来源也可能依赖非法抵消；直接删去非法分量会在保持多项维数统计时破坏目标生成；全部切分同时满秩仍可由 $n^{2+o(1)}$ 状态生成。
+这些结论在本轮不被替换。
+特别，本文中出现的 $n^{|\partial_HS|}$ 有时是\emph{指定恢复算子或表示的成本}，不能不经归约就改写成 $R$ 的下界。
+
+令 $\beta(p)$ 为全部可行来源的最小预算。原编译链为
+\begin{equation}
+ L\le2\cdot3^k(s+1),\qquad
+ \beta(p)\le(L+1)^{A\log(k+1)}.
+ \label{eq:compile}
+\end{equation}
+前一项来自每门所有不交类型分拆的总数 $\sum_S2^{|S|}=3^k$；后一项保留电路平衡化转公式的 $O(\log k)$ 指数损失。
+本轮没有发现该方向的错误，也没有把它免费改善为常数指数。

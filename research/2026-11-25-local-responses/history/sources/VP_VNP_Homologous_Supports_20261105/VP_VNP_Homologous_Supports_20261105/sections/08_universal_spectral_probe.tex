@@ -1,0 +1,220 @@
+\section{EPR 图目标的共同谱点支配：一个更广的校准定理}
+\label{sec:universal-spectral-probe}
+
+本节首先处理 EPR 图张量；将结果转回原始 GHZ 星形图张量需要另外证明渐近支配桥梁。设 $G$ 是 $k\ge2$ 个粗 parties 上的无自环多重图，$d_i=\deg_G(i)$，$\Delta=\max_i d_i$，并取
+\[
+q=t^2,\qquad t\in\mathbb Z,\quad t\ge2.
+\]
+第 $i$ 个 party 的空间为 $\mathcal H_i=\mathbb C^{q^{d_i}}$，图目标为
+\[
+E(G,q)=\bigotimes_{e\in E(G)}E_q,
+\qquad E_q=\sum_{a=1}^{q}|a\rangle|a\rangle,
+\]
+其中同一顶点的所有端点归为同一个 party。
+
+一个 universal spectral point $f$ 指在固定 $k$ 个 parties 的张量半环上，对 direct sum 可加、对 Kronecker product 可乘、在局部线性 restriction 下单调，并满足 $f(U_r^k)=r$ 的非负函数。这里 $U_r^k=\sum_{a=1}^r|a\rangle^{\otimes k}$。这是 Strassen 渐近谱的通常定义；可核对 \url{https://arxiv.org/html/2604.18283v2} 的 Section 2.1。由非零标量乘法和局部坐标嵌入均可逆地互相 restriction，$f$ 不受它们影响。
+
+\subsection{分数容量极点具有小分隔集}
+
+令 $\mathcal P(d)$ 为完全图上的分数容量多面体：
+\begin{equation}\label{eq:fractional-degree-polytope}
+\mathcal P(d)=\left\{x\in\mathbb R_{\ge0}^{\binom k2}:
+\sum_{j\ne i}x_{ij}\le d_i\quad\text{对每个 }i\right\}.
+\end{equation}
+因为每个 $x_{ij}\le\min(d_i,d_j)$，这个多面体紧致。
+
+\begin{lemma}[极点的支撑与半整数性]\label{lem:degree-extreme-pseudoforest}
+$\mathcal P(d)$ 的任意极点 $x$ 都是半整数向量。其正支撑图的每个非孤立连通分量是树或仅含一个奇圈的单圈图。
+\end{lemma}
+\begin{proof}
+记 $E_+=\{ij:x_{ij}>0\}$，$I$ 为容量约束取等号的顶点集。令 $A_I$ 是无向关联矩阵保留 $I$ 行后的矩阵，每一列在其两个端点行上为 $1$。$A_I$ 在 $E_+$ 上的列必须线性无关：否则存在非零 $z$，支撑于 $E_+$，且 $A_Iz=0$。充分小的正数 $\epsilon$ 使 $x\pm\epsilon z$ 保持非负，并保持所有非紧约束的严格余量，因此两者可行，与 $x$ 为极点矛盾。
+
+在一个有 $v$ 个顶点、$e$ 条边的正支撑连通分量中，列独立给出 $e\le|I\cap V|\le v$，而连通性给出 $e\ge v-1$。所以它是树或单圈图。如果唯一的圈为偶圈，在圈边上交替放置 $+1,-1$，就得到全关联矩阵的非零列依赖，矛盾。因此单圈只能是奇圈。
+
+树分量有 $e=v-1$，故至多有一个非紧顶点。以这个顶点为根；如果所有顶点都紧，则任选一个根。从非根叶子开始依次删除。每步叶子边的值等于该紧顶点的剩余容量；初始容量 $d_i$ 为整数，已删除边值也为整数，所以全部树边值为整数。
+
+奇单圈分量有 $e=v$，故所有顶点均紧。先以同样方法剥掉树枝，所有树枝值为整数。余下长度 $2\ell+1$ 的圈满足
+\[
+x_{i-1}+x_i=b_i\in\mathbb Z\qquad(i\bmod 2\ell+1).
+\]
+交替代入后，每个 $2x_i$ 都是 $b_j$ 的整数线性组合。因此所有剩余边值均为半整数。
+\end{proof}
+
+\begin{lemma}[平衡切分的容量损失至多 $2\Delta$]\label{lem:pseudoforest-balanced-cut}
+对任意 $\mathcal P(d)$ 的极点 $x$，存在
+\[
+k/3\le|S|\le2k/3,
+\]
+使
+\begin{equation}\label{eq:pseudoforest-cut-capacity}
+\sum_{i\in S,\ j\notin S}x_{ij}\le2\Delta.
+\end{equation}
+\end{lemma}
+\begin{proof}
+先在正支撑图中找至多两个顶点的集合 $Z$，使删去 $Z$ 后每个连通分量的顶点数至多 $k/2$。若原来每个连通分量已满足这一条件，取 $Z=\varnothing$。否则只有一个过大的分量。若它是树，删除其一个 centroid；树的 centroid 可由沿着大于一半的分支移动来找到，移动时该分支大小严格减小，因此最终停止。若它是奇单圈图，先删除圈上的一个顶点，所得为森林；如仍有分量大于 $k/2$，在这个唯一的大分量中再删除一个 centroid。这样 $|Z|\le2$。
+
+从 $G_+\setminus Z$ 的分量中选一个并集 $S$，其大小位于 $[k/3,2k/3]$：若有分量大小至少 $k/3$，直接选它，因为其大小至多 $k/2$；否则逐个加入大小小于 $k/3$ 的分量，首次达到 $k/3$ 时总和小于 $2k/3$。这些分量的总顶点数足够：当 $k\ge3$ 时，$k-|Z|\ge k-2\ge k/3$。当 $k=2$ 时，正支撑图是一个树或两个孤立点，只需至多删除一个点，直接选另一个点即可。
+
+所有从 $S$ 到其补集的正支撑边都与 $Z$ 相接，所以
+\[
+\sum_{i\in S,j\notin S}x_{ij}
+\le\sum_{z\in Z}\sum_{j\ne z}x_{zj}
+\le\sum_{z\in Z}d_z
+\le2\Delta.
+\]
+\end{proof}
+
+\subsection{同一小组平衡原子同时控制所有谱点}
+
+对 $1\le i<j\le k$，记 $E_{ij}(r)$ 为仅在 parties $i,j$ 上放置 $E_r$、在其他 parties 上放置单位向量的 $k$ 阶张量。对任意谱点 $f$，置
+\[
+w_{ij}(f)=\log_q f(E_{ij}(q)).
+\]
+因为 $U_q^k$ 可限制为 $E_{ij}(q)$，且 $E_{ij}(q)$ 可限制为非零完全乘积张量，故
+\begin{equation}\label{eq:spectral-edge-bounds}
+0\le w_{ij}(f)\le1.
+\end{equation}
+若 $x_{ij}\in\tfrac12\mathbb Z_{\ge0}$，则 $q^{x_{ij}}$ 是整数。并且写 $q=t^2$，由 Kronecker 可乘性精确得到
+\begin{equation}\label{eq:spectral-half-edge}
+f(E_{ij}(q^{x_{ij}}))
+=f(E_{ij}(q))^{x_{ij}}.
+\end{equation}
+因此，对半整数容量图 $x$ 的 EPR 网络 $E(x)$，
+\[
+f(E(x))=q^{\sum_{i<j}w_{ij}(f)x_{ij}}.
+\]
+此式不需要跨不同底数的连续性假设。
+
+\begin{theorem}[全部 universal 谱点的共同加权支配]\label{thm:universal-spectrum-common-atoms}
+存在至多
+\[
+K\le\binom k2+1
+\]
+个同原始格式 $\bigotimes_i\mathbb C^{q^{d_i}}$ 中的平衡乘积张量 $a_1,\ldots,a_K$，以及固定权重 $\lambda_\ell>0$、$\sum_\ell\lambda_\ell=1$，使对\emph{每个} universal spectral point $f$ 同时成立
+\begin{equation}\label{eq:all-spectra-weighted-domination}
+\boxed{
+ f(E(G,q))
+ \le q^{2\Delta}\prod_{\ell=1}^K f(a_\ell)^{\lambda_\ell}
+ \le q^{2\Delta}\sum_{\ell=1}^K\lambda_\ell f(a_\ell).
+}
+\end{equation}
+原子和权重都不依赖于 $f$。
+\end{theorem}
+\begin{proof}
+记 $x^G_{ij}$ 为原多重图在 $ij$ 上的边重数，则 $x^G\in\mathcal P(d)$。紧多面体是其极点的凸包：若一个点不是极点，在其最小 face 内沿非零方向延长至两个边界点，再对 face 维数归纳即可。由有限维凸包的 Carath\'eodory 结论，可写
+\[
+x^G=\sum_{\ell=1}^K\lambda_\ell x^{(\ell)},
+\qquad K\le\binom k2+1,
+\]
+其中每个 $x^{(\ell)}$ 为极点。这里 Carath\'eodory 的界可直接证明：若一个凸表示使用超过环境维数加一的点，则这些点仿射相关；沿一个仿射关系调整系数直至至少一个系数变零，反复执行即可。
+
+对每个极点选引理 \ref{lem:pseudoforest-balanced-cut} 的平衡切分 $S_\ell$，将跨过该切分的容量清零，所得记为 $y^{(\ell)}$。令
+\[
+a_\ell=E(y^{(\ell)}),
+\]
+并在每个 party 上嵌入原空间。局部嵌入确实可行，因为
+\[
+\dim\mathcal H_i(a_\ell)
+=q^{\sum_j y^{(\ell)}_{ij}}
+\le q^{d_i}.
+\]
+没有边跨过 $S_\ell$，所以 $a_\ell$ 是允许的平衡乘积张量。
+
+对任意 $f$，由 \eqref{eq:spectral-edge-bounds} 和容量损失界，
+\[
+\sum_{i<j}w_{ij}(f)x^{(\ell)}_{ij}
+\le\sum_{i<j}w_{ij}(f)y^{(\ell)}_{ij}+2\Delta.
+\]
+另一方面，谱点在 EPR 网络上的对数值关于容量是线性的，所以
+\begin{align*}
+\log_q f(E(G,q))
+&=\sum_{i<j}w_{ij}(f)x^G_{ij}\\
+&=\sum_\ell\lambda_\ell\sum_{i<j}w_{ij}(f)x^{(\ell)}_{ij}\\
+&\le2\Delta+\sum_\ell\lambda_\ell\log_q f(a_\ell).
+\end{align*}
+指数化给出第一式，正数的加权算术--几何平均不等式给出第二式。构造从始至终只依赖 $G,q$，不依赖 $f$。
+\end{proof}
+
+\begin{corollary}[非负谱点探针的统一上限]\label{cor:nonnegative-spectrum-certificate-cap}
+令 $\mathcal F(T)=\sum_{j=1}^m c_jf_j(T)$，其中 $c_j\ge0$，$f_j$ 为任意 universal spectral points。则
+\[
+\mathcal F(E(G,q))
+\le q^{2\Delta}\sup_{a\in\mathcal A_{\mathcal B}}\mathcal F(a).
+\]
+因此，使用 $\mathcal F$ 的普通和次可加性、并对全部允许平衡单项作统一计费的项数证书，至多为 $q^{2\Delta}$。
+\end{corollary}
+\begin{proof}
+将 \eqref{eq:all-spectra-weighted-domination} 的第二式乘以 $c_j$，对 $j$ 求和并交换有限求和，再用 $\sum\lambda_\ell=1$。谱点在普通张量和下的次可加性由 direct sum 可加性及局部 restriction 推出。因此所述证书类型确实成立，但不能超过该阈值。
+\end{proof}
+
+\subsection{扩张格式中的一个共同谱支配张量}
+
+令
+\[
+B=\bigoplus_{\ell=1}^K a_\ell,
+\qquad R=q^{2\Delta},
+\qquad F_*=U_R^k\boxtimes B.
+\]
+则对所有 universal spectral points，
+\begin{equation}\label{eq:single-spectral-dominator}
+\boxed{f(F_*)\ge f(E(G,q)).}
+\end{equation}
+确实，$f(F_*)=R\sum_\ell f(a_\ell)$，而该和不小于带权和。另一方面，direct sum 的每一块仍是一个平衡乘积项，$U_R^k$ 有 $R$ 个完全乘积项，故
+\[
+\operatorname{bpr}_{\mathcal B}(F_*)\le KR.
+\]
+第 $i$ 个 party 的维数为
+\[
+KRq^{d_i}=Kq^{d_i+2\Delta}\le Kq^{3\Delta}.
+\]
+这里明确发生了局部格式扩张；\eqref{eq:single-spectral-dominator} 不声称原格式存在同样的单个谱支配张量。事实上，本构造中的因子还具有可控的算术电路，见下面的引理。
+
+\begin{lemma}[共同原子的单调电路成本]\label{lem:pseudoforest-circuit-cost}
+选择标准坐标嵌入，并使用未归一化的 $a_\ell$，则其对应的 set-multilinear 多项式具有大小
+\[
+O\bigl(k(1+\Delta)q^{2\Delta}\bigr)
+\]
+的单调算术电路。每个原子的两个平衡因子也满足同一上界。于是 $F_*$ 对应的多项式有大小
+\begin{equation}\label{eq:spectral-dominator-circuit-cost}
+O\bigl(KRk(1+\Delta)q^{2\Delta}\bigr)
+=O\bigl(Kk(1+\Delta)q^{4\Delta}\bigr)
+\end{equation}
+的单调算术电路。其非零系数可以全为 $1$。
+\end{lemma}
+\begin{proof}
+对删边后的半整数容量图 $y$，置 $N_e=q^{y_e}$。其张量多项式为
+\[
+P_y(X)=\sum_{\alpha_e\in[N_e]\ (e\in E_+(y))}
+\prod_{i=1}^k X^{(i)}_{(\alpha_e:e\ni i)}.
+\]
+每个 party 使用的局部坐标数为 $\prod_{e\ni i}N_e\le q^\Delta$。每条正容量至少为 $1/2$，故正支撑图的每个顶点度数至多为 $2\Delta$。不同边标签配置给不同的全体局部基配置，所以 $P_y$ 的非零系数为 $1$。
+
+若一个连通分量为树，将其有根化。由叶向根传递关于父边标签的 message：对该顶点的其他 incident 标签求和，求和项为一个输入变量与各子 message 的乘积。枚举全部 incident 标签组合至多需要 $q^\Delta$ 次，每项乘法数为 $O(1+\Delta)$。因此整个树分量的成本是 $O(|V_C|(1+\Delta)q^\Delta)$。
+
+若分量含一个圈，选一条圈边并固定其标签。删去该边后成为树，用上一步计算；然后对所固定标签的全部 $N_e\le q^\Delta$ 个取值求和。成本至多 $O(|V_C|(1+\Delta)q^{2\Delta})$。不同连通分量分别计算再相乘，总成本对顶点数相加，而不将各圈的枚举成本相乘。这给出所需整体上界，也分别适用于 $S_\ell$ 与 $S_\ell^c$ 中的因子。
+
+采用标准基坐标嵌入只重命名输入变量或保留一个局部坐标子集，不增加上述量级。最后，$F_*=U_R^k\boxtimes\bigoplus_\ell a_\ell$ 的多项式是 $KR$ 个独立局部坐标 sectors 中的 $P_{y^{(\ell)}}$ 之和。因此电路成本乘以 $KR$。不同 sectors 使用不同局部变量，非零系数仍为 $1$。所有运算只需加法、乘法及非负常数。未归一化不改变谱点值或平衡项数。\qedhere
+\end{proof}
+
+该现象与渐近谱的 restriction 判据相容，但不能从中推出目标的平衡 partition rank 很小：不同平衡切分下的 rank-one 类不对 Kronecker product 封闭。例如四个 parties 上
+\[
+a=E_{AB}(q)\boxtimes E_{CD}(q),\qquad
+b=E_{AC}(q)\boxtimes E_{BD}(q)
+\]
+分别沿 $AB|CD$ 与 $AC|BD$ 为乘积。可是 $a\boxtimes b$ 的三个 $2|2$ flattening 秩分别为 $q^2,q^2,q^4$，均大于 $1$，因此它不再是任何允许的平衡乘积项。于是不能无证明地使用
+\[
+\operatorname{bpr}_{\mathcal B}(T^{\boxtimes N})
+\le\operatorname{bpr}_{\mathcal B}(T)^N.
+\]
+
+\paragraph{与原始图问题的严格关系。}
+若从最大度 $D\ge2$ 的原图 $H$ 作 star-to-EPR 限制，可选
+\[
+q=4^{\lfloor\log_4(n^{1/(D-1)})\rfloor},
+\qquad \Delta\le2(D-1).
+\]
+当 $n$ 足够大使 $q\ge4$ 时，$q$ 为所需整数平方，且
+\[
+q^{2\Delta}\le n^4.
+\]
+所以本节的证书上限在这一 EPR 受限格式中为多项式。仅凭这个 star-to-EPR 方向，不能反过来比较原始目标的全部谱点。第 \ref{sec:cycle-lift-spectral} 节将用另一条保持格式的渐近桥梁补上这一步。可以另用 EPR 环向 GHZ 的渐近支配来补上原始目标的桥梁，但这需要额外论证，不能与上述 star-to-EPR 限制混淆。本节也不排除保留各切分系数与支撑位置的非半环型联合探针。

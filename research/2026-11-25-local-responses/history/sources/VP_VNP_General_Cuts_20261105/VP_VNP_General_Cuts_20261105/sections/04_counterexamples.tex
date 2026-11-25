@@ -1,0 +1,207 @@
+\section{原始重叠预算的严格反例：最小分解也可以有巨大预算}
+\label{sec:raw-counterexamples}
+
+本节检验一个很自然的补洞想法：既然任意多切分的支撑定理把困难归结为实际支撑的重叠，那么能否直接从分解长度最小，推出这些重叠至多是项数的一个固定次幂？答案是否定的。下面的反例同时满足每个局部空间都被用满、分解长度最小、每项只有一个可分离切分，仍然有无界的原始重叠预算。
+
+\textbf{结论范围必须分清。}这些构造反驳的是上述具体补洞步骤。它们不反驳目标图张量的下界，也不反驳允许重新选择分解的最优正规化不等式。事实上，反例的归一化原子范数趋于最小可能值 $1$。
+
+\subsection{最简单的现象：最小项数不控制表示中的角度}
+
+先取每个局部空间为 $\C^r$，并选取线性无关、但彼此很接近的单位向量
+\[
+u_1=e_0,\qquad
+u_i=\sqrt{1-\varepsilon^2}\,e_0+\varepsilon e_{i-1}
+\quad(2\le i\le r),\qquad 0<\varepsilon<1.
+\]
+令 $F=\sum_{i=1}^r u_i^{\otimes k}$。一个局部可逆线性变换把 $F$ 变成具有 $r$ 个非零对角条目的对角张量。Naslund 的对角张量引理给出普通 partition rank 恰为 $r$；因此平衡 partition rank 也恰为 $r$\cite{naslund}。然而每项都是完全可分离张量，可以任意标记切分，而且当 $\varepsilon\to0$ 时
+\[
+1\le \frac{\gamma_{\BB}(F)}{\norm{F}_2}
+\le \frac r{\norm{F}_2}\longrightarrow1.
+\]
+最小项数和很小的原子范数并不矛盾。为了排除这个例子中任意标记切分的自由，我们接下来让每一项的切分变成内在且唯一的。
+
+\subsection{每项切分唯一的完整构造}
+
+取
+\[
+k=2^s\ge8,\qquad r=s,
+\]
+并把 $k$ 个原始 parties 标记为 $\{0,1\}^s$。对 $1\le i\le r$ 定义
+\begin{equation}
+S_i=\{a\in\{0,1\}^s:a_i=1\}.
+\label{eq:counter-binary-cuts}
+\end{equation}
+每个切分大小为 $k/2$，所有切分的共同细分恰好是 $k$ 个单点：不同二进制字符串总在某个坐标上不同。
+
+每个局部空间取为
+\begin{equation}
+\HH_a=\C^r_{\mathrm{flag}}\otimes\C^d_{\mathrm{aux}},\qquad d\ge2.
+\label{eq:counter-local-format}
+\end{equation}
+其中 flag 空间上的 $u_i$ 仍取上面的线性无关单位向量。对任意非空 party 集 $I$，令
+\begin{equation}
+\chi_I(t)=\frac{\ket{0}^{\otimes I}
++t\sum_{\ell=1}^{d-1}\ket{\ell}^{\otimes I}}{\sqrt Z},
+\qquad Z=1+(d-1)t^2,\qquad t>0.
+\label{eq:counter-chi}
+\end{equation}
+定义单位张量
+\begin{equation}
+X_i=u_i^{\otimes k}\otimes\chi_{S_i}(t)\otimes\chi_{S_i^c}(t),
+\qquad F=\sum_{i=1}^rX_i.
+\label{eq:counter-F}
+\end{equation}
+张量因子按原始 parties 重新归组；每项都在指定的平衡切分 $S_i\mid S_i^c$ 上是单位乘积。
+
+\begin{proposition}[唯一切分、最小长度和局部满支撑]
+\label{prop:counter-minimal-unique}
+对每个有限的 $d$、$t>0$ 和 $0<\varepsilon<1$，构造 \eqref{eq:counter-F} 满足：
+\begin{enumerate}
+\item 每个 $X_i$ 的唯一非平凡乘积分解切分为 $S_i\mid S_i^c$，忽略互补次序。
+\item $\pr(F)=\bpr_{\BB}(F)=r$，所以显示的 $r$ 项分解长度最小。
+\item 每个单 party flattening 的秩均为 $rd$。因此局部格式 \eqref{eq:counter-local-format} 是 concise 的，即没有未使用的局部方向。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+对 $I$ 的任意非平凡二分，\eqref{eq:counter-chi} 显示了 $d$ 个非零、两侧均正交的 Schmidt 项。因此 $\chi_I(t)$ 在该二分上的 Schmidt 秩恰为 $d$。
+
+对整个 party 集的切分 $T$，令 $q_i(T)$ 为 $S_i,S_i^c$ 中被 $T$ 真正切开的集合个数。Kronecker 乘积的矩阵秩相乘，故
+\[
+\rank_T(X_i)=d^{q_i(T)}.
+\]
+秩为 $1$ 当且仅当 $T$ 不切开这两个集合，即 $T$ 是它们的并。去掉空集和全集，只剩 $S_i$ 与 $S_i^c$，证明第一项。
+
+令 $L:\C^r_{\mathrm{flag}}\to\C^r$ 是把 $u_i$ 映到第 $i$ 个标准基向量 $f_i$ 的可逆线性映射。每个 party 上施加 $L\otimes\bra0$，得到
+\begin{equation}
+\left(\bigotimes_{a=1}^k(L\otimes\bra0)\right)F
+=\frac1Z\sum_{i=1}^r f_i^{\otimes k}.
+\label{eq:counter-diagonal-restriction}
+\end{equation}
+局部线性映射不会增大普通或平衡 partition rank。右端的普通 partition rank 为 $r$\cite{naslund}，左端原张量有显示的平衡 $r$ 项分解。因此
+\[
+r\le\pr(F)\le\bpr_{\BB}(F)\le r.
+\]
+
+最后固定 party $a$。对每个 $i$，$S_i,S_i^c$ 中含 $a$ 的集合至少有两个 parties，所以 $X_i$ 在 $a\mid a^c$ 上的局部支撑恰为
+\[
+\operatorname{span}\{u_i\}\otimes\C^d_{\mathrm{aux}}.
+\]
+由于 flags 线性无关，这 $r$ 个局部支撑空间是直和。其对应的补空间 Schmidt 向量也联合线性无关：在任意一个补空间 party 上施加选择 $u_i$ 的对偶 flag 泛函，就能消去所有 $j\ne i$ 的项；在剩余的第 $i$ 组中，$d$ 个补空间 Schmidt 向量因辅助 GHZ 张量的 Schmidt 秩为 $d$ 而线性无关。因此 $a\mid a^c$ flattening 的秩恰为 $rd$。
+\end{proof}
+
+\subsection{实际支撑重叠的精确计算}
+
+固定 $i\ne j$，选择 $a\in S_i\cap S_j$，并记
+\begin{equation}
+A_i=S_i^c,\quad A_j=S_j^c,\quad
+R=A_i\cap A_j,\quad
+C=(S_i\cap S_j)\setminus\{a\}.
+\label{eq:counter-sets}
+\end{equation}
+在 $\HH_{a^c}$ 上，令 $P_{i,a}$ 为 $X_i$ 在不含 $a$ 的切分侧 $A_i$ 上的单位因子的支撑投影，延拓时在其余模式上取恒等：
+\begin{equation}
+P_{i,a}=
+\proj{u_i^{\otimes A_i}\otimes\chi_{A_i}(t)}
+\otimes I_{S_i\setminus\{a\}}.
+\label{eq:counter-support-P}
+\end{equation}
+令 $\rho_{i,R}$、$\rho_{j,R}$ 为辅助态 $\chi_{A_i}(t)$、$\chi_{A_j}(t)$ 在 $R$ 上的约化密度矩阵。
+
+\begin{lemma}[重叠公式]
+\label{lem:counter-trace-formula}
+有
+\begin{equation}
+\tr(P_{i,a}P_{j,a})
+=(rd)^{|C|}|\ip{u_i}{u_j}|^{2|R|}
+\tr(\rho_{i,R}\rho_{j,R}).
+\label{eq:counter-trace-exact}
+\end{equation}
+对二进制切分 \eqref{eq:counter-binary-cuts}，进一步有
+\begin{equation}
+\tr(P_{i,a}P_{j,a})
+=(rd)^{k/4-1}|\ip{u_i}{u_j}|^{k/2}
+\frac{1+(d-1)t^4}{Z^2}.
+\label{eq:counter-trace-binary}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+在两个支撑侧都没有约束的 $C$ 上，两个投影都为恒等，产生维数因子 $(rd)^{|C|}$。在 $A_i\setminus A_j$ 和 $A_j\setminus A_i$ 上，仅一侧有单位向量投影，取迹产生因子 $1$。公共 flag 模式 $R$ 上，每个模式产生 $|\ip{u_i}{u_j}|^2$。剩余的辅助因子用部分迹恒等式
+\[
+\tr\bigl[(P\otimes I)(I\otimes Q)\bigr]
+=\tr\bigl[(\tr_{\mathrm{left}}P)(\tr_{\mathrm{right}}Q)\bigr]
+\]
+收缩，得到 \eqref{eq:counter-trace-exact}。
+
+二进制切分满足 $|R|=k/4$、$|C|=k/4-1$，而 $A_i\setminus R$ 与 $A_j\setminus R$ 都非空。因此两份约化辅助态均为
+\[
+\rho_{i,R}=\rho_{j,R}
+=\frac1Z\left(\proj{0^R}
++t^2\sum_{\ell=1}^{d-1}\proj{\ell^R}\right).
+\]
+这些矩阵显式对角，故
+\[
+\tr(\rho_{i,R}\rho_{j,R})
+=\frac{1+(d-1)t^4}{Z^2}.
+\]
+代入即得所需结论。这里没有把任意正半定矩阵的对角项乘积当作其乘积迹的下界；我们直接使用了本构造的对角表达。
+\end{proof}
+
+\begin{theorem}[原始预算无界，而归一化原子范数趋于 $1$]
+\label{thm:raw-budget-counterexample}
+固定 $k=2^s\ge8$ 和 $r=s$，令 $d\to\infty$，并取
+\[
+t=\varepsilon=\frac1d.
+\]
+则命题 \ref{prop:counter-minimal-unique} 的全部结论对每个 $d$ 都成立，且
+\begin{equation}
+\tr(P_{i,a}P_{j,a})\longrightarrow\infty,
+\qquad
+\frac{\gamma_{\BB}(F)}{\norm{F}_2}\longrightarrow1.
+\label{eq:counter-main-limits}
+\end{equation}
+因此，长度最小、局部 concise、每项切分唯一和共同细分为单点，合起来仍不能推出原始支撑重叠的维数无关上界。
+\end{theorem}
+
+\begin{proof}
+此时 $Z\to1$，而所有 flag 内积趋于 $1$。由于 $k/4-1\ge1$，\eqref{eq:counter-trace-binary} 至少按常数倍 $d^{k/4-1}$ 发散。
+
+另一方面，所有辅助态 $\chi_I(t)$ 都在范数意义下趋于 $\ket0^{\otimes I}$，且所有 flags 趋于 $e_0$。因此所有单位张量 $X_i$ 趋于同一单位完全乘积张量，从而 $\norm{F}_2\to r$。由原子范数定义及 Hilbert 范数的三角不等式，
+\[
+\norm{F}_2\le\gamma_{\BB}(F)\le\sum_i\norm{X_i}_2=r.
+\]
+两侧除以 $\norm{F}_2$ 并取极限，完成证明。
+\end{proof}
+
+这个反例明确区分了两个量：\emph{一个选定最小分解的原始重叠预算}可以非常大，而\emph{输出本身的最优原子范数}却可以非常小。若要继续使用预算方法，必须构造新的分解、引入对表示选择取最优值的量，或者证明只针对目标图张量的额外结构规律。
+
+\begin{corollary}[反例也可放在实际对数窗口和 $n^2$ 局部格式中]
+\label{cor:counter-logwindow}
+令 $s\to\infty$，取
+\[
+k=2^s,\qquad r=s,\qquad n=r2^k,\qquad d=r4^k,
+\qquad t=\varepsilon=1/d.
+\]
+则每个原始 party 的维数恰为 $rd=n^2$，且 $k\sim\log_2n$。构造仍满足最小项数为 $r$、每项切分唯一、共同细分为单点和局部 concise，并且
+\[
+\tr(P_{i,a}P_{j,a})=(1+o(1))n^{k/2-2},
+\qquad
+\frac{\gamma_{\BB}(F)}{\norm F_2}\longrightarrow1.
+\]
+\end{corollary}
+
+\begin{proof}
+维数和对数关系由定义直接得到。\eqref{eq:counter-trace-binary} 中的主维数因子为
+\[
+(rd)^{k/4-1}=n^{k/2-2}.
+\]
+其余因子趋于 $1$：$Z=1+O(1/d)$，且 flag 内积至少为 $1-1/d^2$，故其 $k/2$ 次幂趋于 $1$。
+
+令 $v$ 为所有 flag 与辅助坐标都为 $0$ 的共同单位乘积张量。由两组因子的显式内积，统一地有
+\[
+\max_i\norm{X_i-v}_2
+=O\!\left(\frac{\sqrt k}{d}+\frac1{\sqrt d}\right)=o(1).
+\]
+因此 $\norm{F-rv}_2=o(r)$，即 $\norm F_2/r\to1$。再用 $\norm F_2\le\gamma_{\BB}(F)\le r$ 即可。
+\end{proof}

@@ -1,0 +1,6 @@
+PASS full and block all-ones jets: 21 (N,h) pairs, all monomials
+PASS HC principal-block zero for every 1 <= h < N <= 6
+PASS rank and full symbolic block identities: 126 (N,h,p,family) cases
+PASS characteristic-zero HC off-principal response: 21 (N,h) pairs
+PASS generic rank-r factorization over F_p: 72 (d,r,p,family) cases
+All finite checks passed. The general bounds use the proofs in 01 and 02.

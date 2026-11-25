@@ -1,0 +1,47 @@
+{
+  "status": "all exact normalized-jet checks passed",
+  "scope": "finite corroboration; general proofs in report and model/audit branches",
+  "scalar_full_normalized_cubic": [
+    {
+      "physical_degree": 1,
+      "branch_parameter_degree": 1,
+      "value_parameter_degree": 0
+    },
+    {
+      "physical_degree": 2,
+      "branch_parameter_degree": 3,
+      "value_parameter_degree": 2
+    },
+    {
+      "physical_degree": 3,
+      "branch_parameter_degree": 5,
+      "value_parameter_degree": 4
+    },
+    {
+      "physical_degree": 4,
+      "branch_parameter_degree": 7,
+      "value_parameter_degree": 6
+    },
+    {
+      "physical_degree": 5,
+      "branch_parameter_degree": 9,
+      "value_parameter_degree": 8
+    },
+    {
+      "physical_degree": 6,
+      "branch_parameter_degree": 11,
+      "value_parameter_degree": 10
+    },
+    {
+      "physical_degree": 7,
+      "branch_parameter_degree": 13,
+      "value_parameter_degree": 12
+    },
+    {
+      "physical_degree": 8,
+      "branch_parameter_degree": 15,
+      "value_parameter_degree": 14
+    }
+  ],
+  "polynomial_family_hyperbolic_normalization": "S(theta)^T K(theta) S(theta) = [[0,-I],[-I,0]] over Q[theta]"
+}

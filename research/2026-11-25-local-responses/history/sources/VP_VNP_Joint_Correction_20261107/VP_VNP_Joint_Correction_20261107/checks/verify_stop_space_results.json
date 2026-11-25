@@ -1,0 +1,82 @@
+[
+  {
+    "n": 2,
+    "internal_gates": 13,
+    "frontier_ranks": [
+      1,
+      1,
+      1
+    ],
+    "optimal_correction_ranks": [
+      1,
+      1,
+      1
+    ],
+    "optimal_correction_sum": 3,
+    "frozen_stop_spaces_have_zero_legal_part": true
+  },
+  {
+    "n": 3,
+    "internal_gates": 21,
+    "frontier_ranks": [
+      2,
+      1,
+      1
+    ],
+    "optimal_correction_ranks": [
+      2,
+      1,
+      1
+    ],
+    "optimal_correction_sum": 4,
+    "frozen_stop_spaces_have_zero_legal_part": true
+  },
+  {
+    "n": 4,
+    "internal_gates": 29,
+    "frontier_ranks": [
+      3,
+      1,
+      1
+    ],
+    "optimal_correction_ranks": [
+      3,
+      1,
+      1
+    ],
+    "optimal_correction_sum": 5,
+    "frozen_stop_spaces_have_zero_legal_part": true
+  },
+  {
+    "n": 5,
+    "internal_gates": 37,
+    "frontier_ranks": [
+      4,
+      1,
+      1
+    ],
+    "optimal_correction_ranks": [
+      4,
+      1,
+      1
+    ],
+    "optimal_correction_sum": 6,
+    "frozen_stop_spaces_have_zero_legal_part": true
+  },
+  {
+    "n": 6,
+    "internal_gates": 45,
+    "frontier_ranks": [
+      5,
+      1,
+      1
+    ],
+    "optimal_correction_ranks": [
+      5,
+      1,
+      1
+    ],
+    "optimal_correction_sum": 7,
+    "frozen_stop_spaces_have_zero_legal_part": true
+  }
+]

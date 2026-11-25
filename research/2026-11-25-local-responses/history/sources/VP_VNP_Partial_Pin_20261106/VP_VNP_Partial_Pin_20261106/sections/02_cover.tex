@@ -1,0 +1,135 @@
+\section{目标端完全闭合：覆盖、退化与显式共同证书}
+
+\subsection{加权覆盖和近似误差}
+本节不要求各项非法系数已经消失，也不要求系数有界或为实数。
+令 $Z=\sum_{i=1}^rZ_i$。假设第 $i$ 项的每个合法非零坐标 $\phi$ 都满足
+$\phi|_{Q_i}\in\Lambda_i$，其中 $Q_i\subseteq V$、$\Lambda_i\subseteq[n]^{Q_i}$。
+定义
+\[
+\Gamma=\sum_{i=1}^r|\Lambda_i|n^{-|Q_i|},\qquad
+\Psi=\frac{T_{H,n}}{n^{v/2}}.
+\]
+\begin{theorem}[加权覆盖与统一距离]
+在系数单项式正交的欧氏范数下，
+\begin{equation}
+\norm{\Psi-Z}_2^2\ge(1-\Gamma)_+.
+\label{eq:cover-distance}
+\end{equation}
+因此精确表示时 $\Gamma\ge1$；每项单标签且 $|Q_i|\ge t$ 时，
+误差不超过 $\varepsilon<1$ 必须满足 $r\ge(1-\varepsilon^2)n^t$。
+\end{theorem}
+\begin{proof}
+第 $i$ 项可覆盖的合法坐标位于 cylinder
+$C_i=\{\phi:\phi|_{Q_i}\in\Lambda_i\}$，大小恰为 $|\Lambda_i|n^{v-|Q_i|}$。
+在未被并集覆盖的合法坐标，$Z$ 系数恒零，$\Psi$ 系数为 $n^{-v/2}$。
+故平方误差至少为 $1-|\cup_iC_i|/n^v$。并集上界即得。
+强 pin 表示的整体归一化不改变其支持限制。
+\end{proof}
+
+特别地，只要 $t\le b_H$，
+\begin{equation}
+n^t\le\Ppin_t(T)\le n^{b_H}\le n^{2k}.
+\label{eq:pin-sandwich}
+\end{equation}
+上界由一个最小边界切分、逐个固定全部边界标签得到全一致分解。
+
+\begin{corollary}[任意退化仍满足覆盖]
+少于 $n^t$ 个强 $t$-pin 项的和，其欧氏闭包和 Zariski 闭包均不包含 $T$。
+\end{corollary}
+\begin{proof}
+欧氏情形由统一正距离给出。代数情形：固定 $n,k,r$ 后，
+所有切分、固定顶点和固定标签的模式只有有限种。每种模式的和均位于固定坐标支撑线性子空间；
+有限个这样的线性子空间的并为 Zariski 闭集。覆盖不足使每个子空间均缺失一个合法目标坐标。
+因子退化或系数发散不能改变这个结论。
+\end{proof}
+这是\emph{获得固定标签结构之后}的结论，不能倒过来证明任意边界秩证书已经具有该结构。
+
+\subsection{任意切分共用的编码证书}
+设 $q\le n$ 为素数幂且 $q\ge v$，取互异点 $\zeta_w\in\mathbb F_q$。
+对 $1\le t\le v$，令
+\[
+\mathcal C_t=\{\phi_p:\phi_p(w)=p(\zeta_w),\
+p\in\mathbb F_q[z],\ \deg p<t\}.
+\]
+有限域仅用于\emph{标签}；系数域仍为 $\C$。
+不同次数小于 $t$ 的多项式之差最多有 $t-1$ 个根，因此任何指定 $t$ 个顶点及标签，
+至多命中一个码字；码字共有 $q^t$ 个。这是 Reed--Solomon 求值构造的基本性质 \cite{RS}。
+
+对合法赋值 $\phi$，令 $\xi_\phi$ 在每条边只把被 $\phi$ 选中的变量置一，其他置零。
+对 $F\in\HH_E$，有 $F(\xi_\phi)=[M_\phi]F$。
+共同线性映射
+\[
+\mathcal E(F)=\bigl(F(\xi_\phi)\bigr)_{\phi\in\mathcal C_t}
+\]
+将每个强 $t$-pin 项（以及合法支持固定 $t$ 个标签的项）送到至多一个非零坐标，
+将 $T$ 送到全一向量。
+
+\begin{theorem}[显式消失多项式]
+若 $r<q^t$，任取 $r+1$ 个不同码字 $\phi_1,\ldots,\phi_{r+1}$，则
+\begin{equation}
+\mathcal F_r(F)=\prod_{j=1}^{r+1}[M_{\phi_j}]F
+\label{eq:rs-separator}
+\end{equation}
+在所有 $r$ 个 $t$-pin 项的和及其 Zariski 闭包上恒零，而 $\mathcal F_r(T)=1$。
+\end{theorem}
+\begin{proof}
+$r$ 项至多覆盖被选择的 $r+1$ 个坐标中的 $r$ 个，所以乘积至少有一个零因子。
+多项式零集闭，因而也包含闭包。目标每个因子均为一。
+\end{proof}
+存在容许 $t$ 个边界顶点的切分时，合法单项式的标量倍数实现任意单点坐标向量，
+故上述图像恰为 $r$-sparse 向量集。其最低非零消失多项式次数恰为 $r+1$：
+次数至多 $r$ 的任一单项式只涉及至多 $r$ 个坐标，将多项式限制到这些坐标的线性子空间，
+就强制该系数为零。对一般 $n$ 可取 $q=2^{\lfloor\log_2n\rfloor}\ge n/2$。
+
+\textbf{限制。}廉价 $U=\prod_e\sum_{a,b}X^{(e)}_{ab}$ 在这些合法码字坐标也全部为一。
+式 \eqref{eq:rs-separator} 是固定标签结构的显式证书，尚不是一般小电路的消失式。
+
+\subsection{不必双侧强固定：合法边界交集}
+对一个切分 $S$，先删除 $A,B$ 在各自边集内任一顶点（包括边界顶点）已有冲突的单项式，再按完整边界标签分为
+$A_\alpha,B_\alpha$，$\alpha\in[n]^{\partial S}$。
+令
+\[
+\Lambda_S(A,B)=\{\alpha:A_\alpha\ne0,\ B_\alpha\ne0\}.
+\]
+不交变量组使合法乘积的系数无内部配对歧义，因而合法支持大小恰为
+\[
+\sum_{\alpha\in\Lambda_S(A,B)}
+|\supp A_\alpha|\,|\supp B_\alpha|
+\le |\Lambda_S(A,B)|\,n^{v-|\partial S|}.
+\]
+任何精确分解（甚至只匹配全部合法系数）必须满足
+\begin{equation}
+\sum_i|\Lambda_{S_i}(A_i,B_i)|\,n^{-|\partial S_i|}\ge1.
+\label{eq:capacity}
+\end{equation}
+强固定 $t$ 个标签保证该项贡献不超过 $n^{-t}$。单侧固定也够；
+更一般的相关标签列表同样可用。例如列表为所有坐标相同的 $n$ 个元组，
+有效限制量为 $|\partial S|-1$，尽管没有任何坐标固定为某一个具体值。
+
+\subsection{真正需要的标签数只有超对数}
+若已得到 $r\le e^{Ak\log k}L^{B\log k}$ 个项，每项具有 $t(k)$ 个强固定标签，
+或只在合法支持上固定这些标签，覆盖给
+\begin{equation}
+\log_nL\ge\frac{t(k)}{B\log k}-\frac{Ak}{B\log n}
+ =\frac{t(k)}{B\log k}-O(1).
+\label{eq:weaker-threshold}
+\end{equation}
+因此 $t(k)=\omega(\log k)$ 已足以分离。例如 $t(k)=\lceil(\log k)^2\rceil$ 给
+$L\ge n^{\Omega(\log k)}$，再减去一般电路编译的 $n^{O(1)}$ 损失仍为超多项式。
+式 \eqref{eq:capacity} 中若每项的有效限制量
+$|\partial S_i|-\log_n|\Lambda_i|$ 超对数，也有相同结论。
+
+\subsection{纯存在性版本并未降低原强下界的难度}
+在 $t=\lceil\gamma k\rceil$、$k=\Theta(\log n)$ 下，
+以下两个“存在固定常数”的断言在渐近量级上等价：
+\[
+\Ppin_t(T)\le e^{Ak\log k}C_{\rm sm}(T)^{B\log k}
+\quad\Longleftrightarrow\quad
+C_{\rm sm}(T)\ge n^{\delta k/\log k}.
+\]
+正向由覆盖及 $k/\log n=\Theta(1)$ 得出；充分大时分子
+$t\log n-Ak\log k\ge(\gamma/2)k\log n$。
+反向用式 \eqref{eq:pin-sandwich}：
+$\Ppin_t(T)\le n^{2k}\le C_{\rm sm}(T)^{(2/\delta)\log k}$。
+即使要求联合因子电路，朴素合法单项式展开的 $O(kn^v)$ 成本也可吸收到同量级。
+因此真正需要的进展是一条可核算的转换或结构不等式；不能把存在性表述本身视为已独立完成的小电路端。

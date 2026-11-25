@@ -1,0 +1,73 @@
+{
+  "formula_13_gate": {
+    "old_circuit_gates": 13,
+    "old_formula_gates": 13,
+    "new_formula_gates": 13,
+    "old_illegal_parse_monomials": 2,
+    "new_illegal_parse_monomials": 0
+  },
+  "quotient_9_gate": {
+    "gates": 9,
+    "all_original_gates_legal": true,
+    "quotient_illegal_monomials": [
+      [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ]
+    ],
+    "normalization_correct": true
+  },
+  "contexts": [
+    {
+      "components": 3,
+      "n": 2,
+      "edges": 6,
+      "original_gates": 71,
+      "g_contexts": 8,
+      "independent_restricted_states": 8,
+      "cloned_gates": 127,
+      "target_monomials": 512,
+      "positive_parse_support_correct": true
+    },
+    {
+      "components": 2,
+      "n": 3,
+      "edges": 4,
+      "original_gates": 82,
+      "g_contexts": 9,
+      "independent_restricted_states": 9,
+      "cloned_gates": 152,
+      "target_monomials": 729,
+      "positive_parse_support_correct": true
+    }
+  ],
+  "block_diagonal": [
+    {
+      "rows": 16,
+      "cols": 16,
+      "pins": 2,
+      "input_rank": 1,
+      "projected_rank": 4,
+      "invalid_rows": 0,
+      "invalid_cols": 0
+    },
+    {
+      "rows": 16,
+      "cols": 4,
+      "pins": 1,
+      "input_rank": 1,
+      "projected_rank": 2,
+      "invalid_rows": 8,
+      "invalid_cols": 0
+    }
+  ],
+  "status": "all exact assertions passed; finite checks do not replace general proofs"
+}

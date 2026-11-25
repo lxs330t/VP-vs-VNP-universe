@@ -1,0 +1,270 @@
+\section{两个不同的有限代数：坐标代数与作用代数}
+\label{sec:two-orders-span-defect}
+
+前节的作用代数记住了共同投影如何退化。
+真实原子坐标还给出另一个同样小的代数，但两者不能混同。
+本节将它们通过一个评价格连接起来，并精确计算
+``先取有限 scheme 再取张成空间'' 与 ``先取张成空间再取极限'' 的差别。
+以下全部断言针对一条给定退化，不把该退化的 span 损失误称为目标张量的内在 wildness。
+
+\subsection{共同归一化与双 order 包含链}
+
+将所有原子分别标记为 $i=1,\ldots,r$，
+切分标记 $s(i)$ 可以重复。
+令 $a_i(t)\in\mathcal H_R$ 为正则 primitive 原子代表，
+其一般纤维线性无关，且 $a_i(0)\ne0$。
+由于基点只有有限个，可选同一泛线性泛函 $\ell\in\mathcal H^*$，
+使 $\ell(a_i(0))\ne0$ 对所有 $i$ 成立。
+以正则单位 $\ell(a_i(t))$ 相除后，令
+\[
+\ell(a_i(t))=1\quad\text{对所有 }i.
+\tag{D1}
+\]
+这只改变每个原子的非零代表，不改变原子线或任何原切分条件。
+本节的共同 $\ell$ 用于局部代数计算，通常不是环面权向量。
+因此这里没有额外声称该仿射归一化或其全部坐标自动保持前节的环面对称性；
+若需同时固定有限 scheme 的资料，应保留相应线丛及其射影参数，而非忽略这次归一化。
+
+记 $V=\operatorname{span}_F\{a_i(t)\}$、
+$\Lambda=V\cap\mathcal H_R$、$W=\Lambda/t\Lambda$。
+通过 $a_i(t)$ 这组一般纤维基，把 $V^*$ 识别为 $F^r$。
+定义评价格
+\[
+\mathscr E=\Lambda^*
+=\left\{\bigl(f(a_1(t)),\ldots,f(a_r(t))\bigr):
+f\in\mathcal H_R^*\right\}\subseteq R^r.
+\tag{D2}
+\]
+等号中的满射成立，因为 $\Lambda$ 在自由模 $\mathcal H_R$ 中饱和，
+故为直和项，其对偶限制映射满射。
+由 (D1)，$\mathbf1=(1,\ldots,1)\in\mathscr E$。
+并且 $\mathscr E$ 是秩 $r$ 的自由 $R$-模，但一般不是子代数。
+
+\begin{proposition}[作用 order 与坐标 order]
+\label{prop:two-orders-chain}
+令 $\mathscr A_R^{\mathrm{at}}$ 为前节按 $r$ 个单原子标记构造的作用 order，
+令 $\mathscr B_R=R[\mathscr E]\subseteq R^r$ 为所有评价坐标生成的代数。
+则
+\[
+\boxed{
+\mathscr A_R^{\mathrm{at}}
+=\{a\in F^r:a\mathscr E\subseteq\mathscr E\}
+\subseteq\mathscr E\subseteq\mathscr B_R\subseteq R^r.
+}
+\tag{D3}
+\]
+其中 $\mathscr A_R^{\mathrm{at}}$ 与 $\mathscr B_R$ 都是有限自由、秩为 $r$
+的交换 $R$-代数，一般纤维均为 $F^r$。
+特殊纤维
+\[
+A^{\mathrm{at}}=\mathscr A_R^{\mathrm{at}}/t\mathscr A_R^{\mathrm{at}},\qquad
+B=\mathscr B_R/t\mathscr B_R
+\]
+因此都具有维数 $r$，但它们一般不同。
+\end{proposition}
+
+\begin{proof}
+在原子基上，每个投影为坐标投影。
+对角算子保持 $\Lambda$ 当且仅当其转置保持对偶格 $\Lambda^*$；
+而对角算子的转置仍是同一个坐标乘法算子。
+这证明 (D3) 的等号。
+由于 $1\in\mathscr E$，任何乘子 $a$ 都满足 $a=a\cdot1\in\mathscr E$。
+$\mathscr B_R$ 是 $R^r$ 的 $R$-子模，故有限；它无挠，故自由。
+又 $F\mathscr E=F^r$，所以 $F\mathscr B_R=F^r$，自由秩为 $r$。
+作用 order 的相应结论已在前节直接证明。
+\end{proof}
+
+\begin{proposition}[坐标代数只需有限乘法层生成]
+\label{prop:two-orders-degree-generation}
+令 $\mathscr E^{[q]}$ 为至多 $q$ 个 $\mathscr E$ 中元素的乘积的 $R$-线性张成，
+其中 $\mathscr E^{[0]}=R\cdot1$。
+则
+\[
+\boxed{\mathscr B_R=\mathscr E^{[r-1]}.}
+\tag{D12}
+\]
+而且可以从次数至多 $r-1$ 的此类单项式中选出 $r$ 个，作为
+$\mathscr B_R$ 的一个 $R$-基。
+\end{proposition}
+
+\begin{proof}
+令 $L_q\subseteq B=\mathscr B_R/t\mathscr B_R$ 为 $\mathscr E^{[q]}$ 的像。
+它们满足 $\dim L_0=1$、$L_q\subseteq L_{q+1}$。
+如果 $L_q=L_{q+1}$，则 $L_q$ 在 $\mathscr E$ 的特殊像的乘法下稳定。
+该像生成整个代数 $B$，而 $1\in L_q$，故 $L_q=B$。
+因此在到达 $B$ 之前，每一步维数至少增加一；$\dim B=r$ 给出 $L_{r-1}=B$。
+于是 $\mathscr B_R=\mathscr E^{[r-1]}+t\mathscr B_R$。
+对有限 $R$-模 $\mathscr B_R/\mathscr E^{[r-1]}$ 应用 Nakayama 引理，得到 (D12)。
+取 $\mathscr E$ 的一个有限 $R$-基，次数至多 $r-1$ 的对应单项式的像张成 $B$。
+选出其中 $r$ 个像线性无关的单项式，提升后给出 $\mathscr B_R$ 的基。
+\end{proof}
+
+\paragraph{这一成本界究竟控制什么。}
+(D12) 控制从原子线性坐标恢复坐标代数所需的\emph{乘法次数}，
+没有控制 $t$ 的赋值、原子曲线的 Taylor 阶数或中间权种数。
+候选单项式的枚举规模也不由该命题保证为多项式。
+当 $r\le n^D$ 时，次数上界为 $n^D-1$；这远不是所需的分离不等式。
+
+\subsection{原切分方程真正进入坐标代数}
+
+对切分标签 $s$，记 $C_s=\{i:s(i)=s\}$，$|C_s|=r_s$。
+在 $\mathscr B_R$ 中定义理想
+\[
+\mathscr K_s=\mathscr B_R\cap F^{C_s^c}.
+\tag{D4}
+\]
+它在 $\mathscr B_R$ 中饱和，且商 $\mathscr B_R/\mathscr K_s$
+是秩 $r_s$ 的自由 $R$-模。
+对任意线性坐标 $f\in\mathcal H^*$，记 $\widetilde f=(f(a_i(t)))_i\in\mathscr E$。
+若 $q$ 是切分 $S_s$ 的任意 $2\times2$ 子式，则
+\[
+q(\widetilde f_1,\ldots,\widetilde f_N)\in\mathscr K_s.
+\tag{D5}
+\]
+理由是：该值在所有 $i\in C_s$ 的坐标上为零，而属于 $\mathscr B_R$。
+此式在特殊纤维中仍成立，因为 $\mathscr K_s$ 饱和。
+所以长度为 $r_s$ 的带颜色商 scheme
+$\operatorname{Spec}(B/K_s)$ 确实映入原切分 Segre 的 $\ell=1$ 仿射图。
+整个 $\operatorname{Spec}(B)$ 长度为 $r$，并嵌入该仿射图内的允许原子簇之并。
+最后一项也可直接验证：原子簇之并的每个方程在全部一般坐标上为零，
+所以在 $\mathscr B_R\subseteq R^r$ 中为零。
+这些是真正的原子方程兼容性，不能由抽象小交换代数的存在替代。
+
+\subsection{span 缺陷等于一个明确的模核}
+
+设
+\[
+E=\mathscr E/t\mathscr E=W^*,\qquad
+\iota_0:E\longrightarrow B,
+\qquad \delta=\dim\ker\iota_0.
+\tag{D6}
+\]
+包含 $\mathscr E\subseteq\mathscr B_R$ 在约化后不一定单射。
+目标空间中，由特殊有限 scheme 的线性张成得到的子空间恰为
+\[
+\boxed{
+W_{\mathrm{scheme}}=\operatorname{im}(\iota_0^*:B^*\to W)
+=(\ker\iota_0)^\perp\subseteq W,
+\qquad \dim W_{\mathrm{scheme}}=r-\delta.
+}
+\tag{D7}
+\]
+这里 $\perp$ 是线性对偶湮灭子，不是 Hermitian 正交补。
+证明只需观察：限制到特殊 scheme 的线性形式映射为
+$\mathcal H^*\twoheadrightarrow E\xrightarrow{\iota_0} B$；
+其对偶像正是 scheme 的仿射锥张成空间。
+
+更明确地，令 $\mathscr D=\mathscr B_R/\mathscr E$。
+它是有限长度的 $R$-挠模，张量化短正合列给出
+\[
+0\longrightarrow\operatorname{Tor}_1^R(\mathscr D,\mathbb C)
+\longrightarrow E\xrightarrow{\iota_0}B
+\longrightarrow\mathscr D/t\mathscr D\longrightarrow0.
+\tag{D8}
+\]
+若 $\mathscr D\simeq\bigoplus_{j=1}^{\delta}R/(t^{a_j})$，$a_j>0$，
+则 $\delta$ 只数正 elementary divisor 的个数，
+而 $\sum_j a_j$ 是另一个通常更大的赋值长度。
+不能从 $\delta\le r$ 推出极点或 Taylor 成本小。
+
+\begin{theorem}[给定退化无 span 损失的等价刻画]
+\label{thm:two-orders-cyclicity}
+在以上归一化下，以下条件等价：
+\[
+\begin{split}
+&\delta=0;\qquad \mathscr E=\mathscr B_R;\qquad
+\mathscr A_R^{\mathrm{at}}=\mathscr E=\mathscr B_R;\\
+&E\text{ 是 }A^{\mathrm{at}}\text{ 的循环模}.
+\end{split}
+\tag{D9}
+\]
+最后一个条件也可表述为：忠实极限模 $W$ 的对偶是循环模。
+\end{theorem}
+
+\begin{proof}
+若 $\delta=0$，两个 $r$ 维空间间的 $\iota_0$ 为同构。
+于是 $\mathscr B_R=\mathscr E+t\mathscr B_R$。
+对有限 $R$-模 $\mathscr B_R/\mathscr E$ 应用 Nakayama 引理，得到
+$\mathscr B_R=\mathscr E$；反向显然。
+若 $\mathscr E=\mathscr B_R$ 为子代数，则它的乘子环恰是自身：
+乘子保持 $\mathscr E$ 当且仅当其在 $1$ 上的值属于 $\mathscr E$。
+故它也等于 $\mathscr A_R^{\mathrm{at}}$。
+反过来，$\mathscr E=\mathscr A_R^{\mathrm{at}}$ 已使 $\mathscr E$ 乘法封闭，
+故 $\mathscr B_R=\mathscr E$。
+此时特殊纤维 $E$ 是 $A^{\mathrm{at}}$ 自身，当然循环。
+
+最后假设 $E=A^{\mathrm{at}}\bar u$。
+提升 $\bar u$ 为 $u\in\mathscr E$，Nakayama 引理给出
+$\mathscr E=\mathscr A_R^{\mathrm{at}}u$。
+因为 $1\in\mathscr E$，存在 $a\in\mathscr A_R^{\mathrm{at}}$ 满足 $au=1$。
+由 (D3)，$a,u\in R^r$，所以每个坐标 $a_i,u_i$ 均为 $R$ 中单位。
+乘以 $a$ 在秩 $r$ 的自由代数 $\mathscr A_R^{\mathrm{at}}$ 上的行列式
+在一般纤维等于 $\prod_i a_i$，是 $R$ 的单位。
+因此该乘法算子在 $R$ 上可逆，特别地存在 $b\in\mathscr A_R^{\mathrm{at}}$
+满足 $ab=1$。
+在 $F^r$ 中逆元唯一，故 $b=u$。
+于是 $u\in\mathscr A_R^{\mathrm{at}}$，从而
+$\mathscr E=\mathscr A_R^{\mathrm{at}}u\subseteq\mathscr A_R^{\mathrm{at}}$。
+结合反向包含完成证明。
+\end{proof}
+
+\subsection{真实三点例：坐标代数约化而极限张成空间仍掉维}
+
+在三维空间的固定基 $p_0,p_1,p_2$ 中取
+\[
+a_1(t)=p_0,\quad a_2(t)=p_0+p_1,\quad
+a_3(t)=p_0+2p_1+t^h p_2,\qquad h\ge1.
+\tag{D10}
+\]
+以 $p_0$ 坐标作 $\ell$，三点均满足 (D1)，一般纤维独立，且
+$\Lambda=Rp_0\oplus Rp_1\oplus Rp_2$。
+置 $x=(0,1,2)$、$e_3=(0,0,1)$，则
+\[
+\mathscr E=R\mathbf1\oplus Rx\oplus R t^h e_3.
+\]
+但 $x^2-x=2e_3$，所以 $\mathscr B_R=R^3$。
+故特殊评价映射的核正好为第三个基向量方向，$\delta=1$，
+\[
+W=\operatorname{span}\{p_0,p_1,p_2\},\qquad
+W_{\mathrm{scheme}}=\operatorname{span}\{p_0,p_1\},\qquad
+\mathscr B_R/\mathscr E\simeq R/(t^h).
+\tag{D11}
+\]
+特殊有限 scheme 是三个位于同一直线上的\emph{不同}约化点；
+极限三维张成空间中的 $p_2$ 方向并不属于其线性张成。
+所以此现象甚至不要求特殊坐标代数非约化。
+将三维空间嵌入一个原始 party、固定其余 parties，
+即可使 (D10) 全部为任意允许切分上的真实原子。
+这仍不是图目标的低成本见证。
+
+\paragraph{两个缺陷确实不同。}
+在 (D10) 中可以把三个原子全部标为\emph{同一个}允许切分。
+于是按切分合并并饱和后的格就是 $\Lambda$，没有跨切分格扭结；
+但 $\delta=1$，即坐标 scheme 仍丢失一个张成方向，且 $B\simeq\mathbb C^3$ 约化。
+
+反向，本报告定理~\ref{thm:three-atom-second-order} 的三切分二阶例
+具有强制的跨切分格扭结，但其显示见证满足 $\delta=0$。
+具体地，三个原子上的某个线性坐标取值为
+$x=(0,t,2t)$，另一个取值为 $x^2=(0,t^2,4t^2)$；
+全部其他坐标也属于 $R\cdot1+R x+R x^2$。
+由于 $x(x-t)(x-2t)=0$，这个模本身就是代数，所以
+\[
+\mathscr A_R^{\mathrm{at}}=\mathscr E=\mathscr B_R
+\simeq R[x]/\bigl(x(x-t)(x-2t)\bigr),\qquad
+B\simeq\mathbb C[x]/(x^3).
+\tag{D13}
+\]
+无 span 损失只说明一个长度三的特殊 scheme 张成了整个 $W$，
+并不把这个 scheme 分拆为各原切分上的独立部分。
+因此，控制饱和理想的 span 缺陷与控制跨切分共同退化，不能互相替代。
+
+\paragraph{与饱和理想方法的准确连接。}
+(D8) 给出的 $\operatorname{Tor}$ 核是一个具体的线性 span 缺陷，
+它提示应在带原切分标记的 homogeneous ideal 或 flag Hilbert 参数空间中
+跟踪坐标格及其饱和化。
+Jelisiejew--Ma\'ndziuk 的 \emph{Limits of saturated ideals}
+给出了判定候选理想能否来自饱和理想极限的
+$\operatorname{Ext}^1$ 障碍；
+本节没有声称已对图目标计算出这个障碍，
+也没有将 (D8) 中的一维基环 $\operatorname{Tor}$ 与其多分次
+$\operatorname{Ext}^1$ 群混为一谈。

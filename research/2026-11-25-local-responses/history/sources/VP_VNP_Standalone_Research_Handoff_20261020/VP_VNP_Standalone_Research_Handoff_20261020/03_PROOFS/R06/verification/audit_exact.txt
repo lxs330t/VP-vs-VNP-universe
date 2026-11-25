@@ -1,0 +1,75 @@
+{
+  "row_product": [
+    {
+      "n": 2,
+      "matching_coordinates": 2,
+      "nonmatching_monomials": 2,
+      "state_budget": 0
+    },
+    {
+      "n": 3,
+      "matching_coordinates": 6,
+      "nonmatching_monomials": 21,
+      "state_budget": 1
+    },
+    {
+      "n": 4,
+      "matching_coordinates": 24,
+      "nonmatching_monomials": 232,
+      "state_budget": 2
+    },
+    {
+      "n": 5,
+      "matching_coordinates": 120,
+      "nonmatching_monomials": 3005,
+      "state_budget": 3
+    }
+  ],
+  "signed_monomial_ranks": [
+    {
+      "n": 3,
+      "coefficient_degree": 1,
+      "domain_dimension": 6,
+      "rank_plus": 6,
+      "rank_minus": 6
+    },
+    {
+      "n": 3,
+      "coefficient_degree": 2,
+      "domain_dimension": 21,
+      "rank_plus": 21,
+      "rank_minus": 21
+    },
+    {
+      "n": 3,
+      "coefficient_degree": 3,
+      "domain_dimension": 56,
+      "rank_plus": 55,
+      "rank_minus": 55
+    },
+    {
+      "n": 3,
+      "coefficient_degree": 4,
+      "domain_dimension": 126,
+      "rank_plus": 120,
+      "rank_minus": 120
+    },
+    {
+      "n": 3,
+      "coefficient_degree": 5,
+      "domain_dimension": 252,
+      "rank_plus": 231,
+      "rank_minus": 231
+    }
+  ],
+  "coherent_cubic": {
+    "all_supports_checked": 64,
+    "hitting_number_le2": 49,
+    "unconditional_cube_certificate_value": 432
+  },
+  "multiplication_image_dimensions": {
+    "t_zero": 5,
+    "t_one": 6,
+    "t_two": 6
+  }
+}

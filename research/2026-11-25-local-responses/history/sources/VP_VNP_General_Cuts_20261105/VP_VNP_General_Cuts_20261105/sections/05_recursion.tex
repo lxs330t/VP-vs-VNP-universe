@@ -1,0 +1,423 @@
+\section{从两切分到一般切分：哪些递归步骤仍缺少证明}
+\label{sec:recursion-audit}
+
+本节先给出一个可用的两两阈值清理引理，再说明为什么单次清理不足以闭合一般情形。所有反例均针对明确写出的推理步骤；它们不构成式 (52) 或最优正规化猜想的反例。
+
+\subsection{固定阈值会漏掉集体的小正特征值}
+
+\begin{proposition}[没有精确核的 simplex 反例]
+\label{prop:simplex-positive}
+对每个 $m\ge3$，存在 $m$ 个线性无关的单位向量 $u_1,\ldots,u_m$，使其秩一投影 $P_i=\proj{u_i}$ 满足
+\[
+P_iP_jP_i=m^{-2}P_i\quad(i\ne j),
+\]
+而 $S=\sum_iP_i$ 有特征值 $1/m>0$。所以任何固定正阈值的两两高重叠空间，都不能捕获所有集体的小正谱方向。
+\end{proposition}
+
+\begin{proof}
+在 $(m-1)$ 维空间 $V$ 中取 regular simplex 单位向量 $v_i$，满足
+\[
+\sum_iv_i=0,\qquad
+\ip{v_i}{v_j}=-\frac1{m-1}\ (i\ne j),\qquad
+\sum_i\proj{v_i}=\frac m{m-1}I_V.
+\]
+例如可在 $\C^m$ 中取
+\[
+v_i=\sqrt{\frac m{m-1}}
+\left(e_i-\frac1m\sum_je_j\right),\qquad
+V=\left\{x:\sum_jx_j=0\right\}.
+\]
+令 $w$ 为垂直于 $V$ 的单位向量，置
+\[
+u_i=\sqrt{1-\epsilon^2}\,v_i+\epsilon w.
+\]
+因为 simplex 的和为零，交叉项消失，故
+\begin{equation}
+S=\frac{m(1-\epsilon^2)}{m-1}I_V
++m\epsilon^2\proj w.
+\label{eq:simplex-S}
+\end{equation}
+对 $i\ne j$，
+\[
+\ip{u_i}{u_j}=\frac{m\epsilon^2-1}{m-1}.
+\]
+取 $\epsilon=1/m$，则 $Sw=m^{-1}w$，而 $|\ip{u_i}{u_j}|=1/m$，得到所需公式。若 $\sum_ic_iu_i=0$，$w$ 分量给出 $\sum_ic_i=0$；simplex 的唯一线性关系又要求所有 $c_i$ 相等，因此它们全为零。故本例不是精确 Gram 核造成的退化。
+\end{proof}
+
+需要注意，这个例子只说明阈值必须随 $m$ 缩小，或必须对联合算子阈值化。它没有排除多项式依赖于 $m$ 的联合估计。
+
+\subsection{一个成立的两两阈值清理引理}
+
+\begin{lemma}[残余子空间的稳定 frame]
+\label{lem:pairwise-residual-frame}
+设 $P_1,\ldots,P_m$ 是同一有限维 Hilbert 空间上的正交投影，$m\ge2$，且 $0<\delta<1/(m-1)$。令
+\[
+E_{ij}=\ran\one_{[\delta^2,1]}(P_iP_jP_i)\quad(i\ne j),
+\]
+并令 $Q_i$ 为 $\sum_{j\ne i}E_{ij}$ 上的正交投影。则 $Q_i\le P_i$，$R_i=P_i-Q_i$ 是正交投影，且对任意 $x_i\in\ran R_i$，
+\begin{equation}
+\bigl(1-(m-1)\delta\bigr)\sum_i\norm{x_i}^2
+\le\norm{\sum_ix_i}^2
+\le\bigl(1+(m-1)\delta\bigr)\sum_i\norm{x_i}^2.
+\label{eq:residual-frame}
+\end{equation}
+此外，
+\begin{equation}
+\sum_i\rank Q_i
+\le2\delta^{-2}\sum_{i<j}\tr(P_iP_j).
+\label{eq:residual-frame-rank}
+\end{equation}
+特别地，取 $\delta=1/[2(m-1)]$，frame 常数为 $1/2,3/2$，且右端维数预算为 $8(m-1)^2\sum_{i<j}\tr(P_iP_j)$。
+\end{lemma}
+
+\begin{proof}
+因为 $E_{ij}\subseteq\ran P_i$，所以 $Q_i\le P_i$。若 $x\in\ran R_i$，则 $x\perp E_{ij}$，谱定理给出
+\[
+\norm{P_jx}^2=\ip{x}{P_iP_jP_ix}\le\delta^2\norm{x}^2.
+\]
+因此对 $x_i\in\ran R_i,x_j\in\ran R_j$，
+\[
+|\ip{x_i}{x_j}|=|\ip{P_jx_i}{x_j}|
+\le\delta\norm{x_i}\norm{x_j}.
+\]
+展开平方范数，并用
+\[
+2\sum_{i<j}\norm{x_i}\norm{x_j}
+\le(m-1)\sum_i\norm{x_i}^2,
+\]
+就得到 \eqref{eq:residual-frame}。另一方面，
+\[
+\rank E_{ij}\le\delta^{-2}\tr(P_iP_jP_i)
+=\delta^{-2}\tr(P_iP_j).
+\]
+对每个 $i$ 用子空间和的维数次可加性，再对有序对求和，即得 \eqref{eq:residual-frame-rank}。
+\end{proof}
+
+这个引理确实对任意多子空间成立，无须预先假设全局 Gram 谱隙。但它只正规化了各个被删去高重叠空间的正交补。
+
+\begin{example}[单次清理不能控制重新组装]
+\label{ex:one-pass}
+取正交单位向量 $u,g$，设
+\[
+P_1=\proj g,\qquad P_2=\proj u,\qquad
+P_3=\proj q,\qquad q=\sqrt{1-\eta^2}u+\eta g,
+\]
+其中 $0<\eta<\delta$，且 $1-\eta^2>\delta^2$。上一个引理定义的高重叠空间满足
+\[
+Q_1=0,\qquad Q_2=P_2,\qquad Q_3=P_3.
+\]
+于是保留下来的稳定空间为 $\operatorname{span}\{g\}$，而被删去空间之和
+\[
+\operatorname{span}\{u,q\}=\operatorname{span}\{u,g\}
+\]
+已经包含 $g$。每个单独坏空间与好空间都可以有很小的重叠，但坏空间的\emph{和}仍可包含整个好方向。
+\end{example}
+
+具体来说，若 $F=\sum_i y_i$ 且 $y_i\in\ran P_i$，引理仅给出
+\[
+\sum_i\norm{R_iy_i}^2
+\le2\norm{F-\sum_iQ_iy_i}^2.
+\]
+不能把右端未经证明地替换成 $O(\norm F^2)$。被删去部分之间仍可能发生抵消，或与保留部分发生新的近线性关系。
+
+\subsection{两种不能直接做的替换}
+
+\paragraph{把无权迹预算替换成目标密度矩阵加权迹。}
+取二维空间中的正交基 $e_0,e_1$，令 $0<s<1$、$c=\sqrt{1-s^2}$，并置
+\[
+Q_1=\proj{e_0},\qquad Q_2=\proj{ce_0+se_1},\qquad W=\proj{e_1}.
+\]
+两个支撑张成整个二维空间，所以 $Q_{\mathrm{span}}=I$，然而
+\begin{align*}
+\tr(WQ_{\mathrm{span}})&=1,&
+\tr(WQ_1)&=0,&\tr(WQ_2)&=s^2,\\
+\tr(WQ_1Q_2Q_1)&=0,&
+\tr(WQ_2Q_1Q_2)&=c^2s^2.
+\end{align*}
+当 $s\to0$ 时，右侧所有显示的带权局部量都趋于零，张成支撑的目标权重仍等于 $1$。因此，无权支撑维数不等式不能仅通过在每个迹中插入目标密度矩阵就变成正确的加权版。
+
+\paragraph{把 Hilbert 范数收缩当作平衡原子范数收缩。}
+下面的例子直接涉及四个 parties 的全部 $2\mid2$ 平衡切分。令
+\[
+v=\ket0_A\otimes\ket{000}_{BCD},\qquad
+e=\frac{\ket{000}+n^{-1/2}\sum_{a=1}^n\ket{aaa}}{\sqrt2},
+\qquad
+\Pi=I_A\otimes\proj e.
+\]
+这是作用在一个 party 的补空间上的正交投影，$\norm\Pi_{\mathrm{op}}=1$。但
+\begin{equation}
+\gamma_{\BB}(v)=1,\qquad
+\gamma_{\BB}(\Pi v)=\frac{1+\sqrt n}{2}.
+\label{eq:projection-not-gamma-contractive}
+\end{equation}
+第二个等式的上界来自显式完全乘积展开。为证明下界，取
+\[
+W_0=\ket0_A\otimes\sum_{a=0}^n\ket{aaa}_{BCD}.
+\]
+在任意 $2\mid2$ 切分上，$BCD$ 都被分成非空的两部分，故 $W_0$ 的非零 Schmidt 系数全为 $1$。因此它在平衡原子范数的对偶范数下恰为 $1$，而
+\[
+\ip{W_0}{\Pi v}=\frac12+\frac n{2\sqrt n}
+=\frac{1+\sqrt n}{2}.
+\]
+证明了 \eqref{eq:projection-not-gamma-contractive}。所以，若递归使用的共同投影不是每个原始 party 上的局部乘积，就必须重新证明它对允许切分的代价，不能只引用其 Hilbert 算子范数为 $1$。
+
+\subsection{两个异常模块的结合仍然可控}
+
+为了避免把困难归因于实际上已经能处理的步骤，记录如下直接推论。设一个自由因子为 $\HH_D$，两个模块在其余模式上的支撑分别为 $P,Q$，其对应原切分的支撑秩为 $p,s$。若
+\[
+Z\in(\ran P+\ran Q)\otimes\HH_D,
+\]
+则可写成 $Z=U+V$，其中 $U,V$ 在各自原切分上的秩至多为 $p,s$。自由因子并没有增加这些切分秩。由本报告使用的两切分正规化结论，
+\begin{equation}
+\gamma_{\BB}(Z)\le4(p+s)^2\norm Z_2.
+\label{eq:two-modules-freefactor}
+\end{equation}
+若局部高重叠阈值给出的异常空间维数为 $q\le2ps/\theta^2$，这个 $q$ 只记录局部异常空间的维数；无需再把 \eqref{eq:two-modules-freefactor} 乘以 $\sqrt q$。真正没有闭合的是\emph{许多}交叉模块的共同重新组装。
+
+\subsection{Karam 的精确细分及其随阶数变化的代价}
+
+Karam 的 Proposition 2.5 使用\emph{同一个张量的两份分解}，对其中一个按包含关系最大的部分 $J$，选择共同支撑很小的坐标对偶泛函。所需互补因子必须联合线性无关。若两份分解长度不超过 $p,q$，一次细分后的长度上界为
+\begin{equation}
+p\bigl((p+q)^2+1\bigr).
+\label{eq:karam-one-step}
+\end{equation}
+论文的 identity-product 下界逐个移除最大的子集，最多进行 $2^d$ 次，最终指数为
+\begin{equation}
+c(d)=3^{-2^{d+1}}.
+\label{eq:karam-exponent}
+\end{equation}
+这些界对各个模式的维数一致，但对增长的张量阶数 $d$ 并不足够\cite{karam}。坐标对偶的支撑数很小，并不意味着其系数范数有维数无关上界。
+
+这里不能自动把逐个子集的处理改成 $O(\log k)$ 层。令 $k=3t$，取 $|J|=2t$、$j\in J$，并记 $J'=J\setminus\{j\}$。切分 $J\mid J^c$ 和 $J'\mid(J')^c$ 都平衡，其共同细分为
+\[
+\{J',\{j\},J^c\}.
+\]
+一次有效细分可能只把最大部分的大小减少 $1$。更强的强制等比例缩小也不是一个正确的普遍命题：对位于 $J'$ 的任意张量 $A$、位于 $\{j\}$ 的向量 $b$ 和位于 $J^c$ 的张量 $C$，
+\[
+F=A\otimes b\otimes C
+\]
+在上述两个切分上的秩都为 $1$，但 $A$ 在它的任意预先指定的非平凡二分上都可以有任意大的矩阵秩。一个正确的正规化需要能够保留这种无害的大公共因子，而不能强迫所有因子都进一步均衡分裂。
+
+\subsection{针对目标的尝试：有界星形部分能否并行细分？}
+
+在 incidence legs 的表示中，目标是
+\begin{equation}
+T_{H,n}=\Delta_{\mathcal P}
+=\bigotimes_{v\in V(H)}\Delta_{I_v},\qquad
+|I_v|=\deg_H(v)\le D.
+\label{eq:target-star-partition}
+\end{equation}
+这里原始 party 仍是一条边的两个 incidence legs 合起来的空间。允许的切分必须尊重这两个 legs 的归组；若任意允许 incidence-leg 切分，就可以按整个星形部分取并，使目标变成秩一，研究问题也随之改变。
+
+把假定分解按不同切分 $J\in\CC$ 分组，并消去每组内部的线性依赖，写为
+\begin{equation}
+\Delta_{\mathcal P}
+=\sum_{J\in\CC}\sum_{\alpha=1}^{r_J}
+A_{J,\alpha}(x(J^c))B_{J,\alpha}(x(J)).
+\label{eq:grouped-fragmentation}
+\end{equation}
+选取 $D_{J,\alpha}\cdot A_{J,\beta}=\delta_{\alpha\beta}$ 的互补对偶，收缩得到精确的联立方程
+\begin{equation}
+\begin{split}
+B_{J,\alpha}
+={}&D_{J,\alpha}\cdot\Delta_{\mathcal P}\\
+&-\sum_{K\ne J}\sum_{\beta=1}^{r_K}
+D_{J,\alpha}\cdot(A_{K,\beta}B_{K,\beta}).
+\end{split}
+\label{eq:coupled-fragmentation}
+\end{equation}
+若对偶均支撑在同一个 $r_J$ 点的坐标集合上，右边第一项至多是 $r_J$ 个目标切片之和。每个目标切片确实按 $I_v\cap J$ 分解，因此每块大小至多为常数 $D$。
+
+但是第二行保留所有其他切分。一个 $K$ 项在固定 $J^c$ 后，只保证按 $J\cap K$ 和 $J\cap K^c$ 分开；一般情形下其中一块还可能为空。即使像 Karam 的步骤那样选择最大的部分 $J$，从而保证相关细分非平凡，近包含切分仍可留下大小 $|J|-1$ 的块。因此有界星形结构使\emph{源项}迅速细分，却尚未证明\emph{混合残余}能同时以小代价消除。
+
+把每组 $A_{J,\alpha}$ 正交化，定义合成映射
+\[
+\Phi_J:(B_{J,\alpha})_\alpha
+\longmapsto\sum_\alpha A_{J,\alpha}\otimes B_{J,\alpha},
+\]
+再令 $\Phi$ 为全部组的联合合成映射，便得到
+\begin{equation}
+\Phi B=\Delta_{\mathcal P},\qquad
+G B=\Phi^*\Delta_{\mathcal P},\qquad
+G=\Phi^*\Phi,\quad G_{JJ}=I.
+\label{eq:fragmentation-Gram}
+\end{equation}
+同时应用全部对偶方程，是在处理这个块 Gram 系统。目标的星形部分很小，并不自动使 $G$ 的非零谱有下界，也不使其非对角块变成无环或幂零算子。
+
+还有一个精确的代价张力。对边界星形数为 $b_J$ 的切分，归一化目标有 Schmidt 展开
+\begin{equation}
+\Psi=n^{-b_J/2}\sum_{\lambda\in[n]^{b_J}}
+L_\lambda\otimes R_\lambda,
+\label{eq:target-Schmidt-fragmentation}
+\end{equation}
+两组向量都正交归一。用范数为 $1$ 的对偶向量 $A=\sum_\lambda c_\lambda L_\lambda$ 收缩，得到
+\begin{equation}
+(\bra A\otimes I)\Psi
+=n^{-b_J/2}\sum_\lambda\overline{c_\lambda}R_\lambda.
+\label{eq:stable-dual-full-response}
+\end{equation}
+右端可以是整个 $n^{b_J}$ 维 Schmidt 支撑中的任意方向。因而用稳定的 Hilbert 对偶替代稀疏坐标对偶，并不会保留只有少量星形切片的性质。反过来，稀疏坐标对偶可以保留切片数，却可能放大系数。
+
+这轮没有证明上述系统存在 $O(\log k)$ 层的共同细分，也没有证明逐层代价能够满足下一小节的阈值。并且，\emph{递归深度为对数也不自动足够}：如果每层满足 $R_{j+1}\le R_j^q$，$L$ 层后只能得到
+\[
+R_L\le r^{q^L}.
+\]
+例如 $q=2$、$L=\log_2k$ 就产生 $r^k$，仍然太大。真正需要控制的是累计的 $r$ 指数，而非只控制层数。若每层仅乘以原始项数的 $r^{O(1)}$，才会在 $O(\log k)$ 层后得到 $r^{O(\log k)}$。所需的新定理应当同时利用 $\Omega(k)$ 个被跨过的星形约束，控制联立恢复的代价；只数单个切片或单个边界的独立响应仍不够。
+
+\subsection{一般正规化需要达到的精确量级}
+
+若能对目标或对所有张量证明
+\begin{equation}
+\gamma_{\BB}(F)
+\le C(k)(\bpr_{\BB}(F)+1)^{a(k)}\norm F_2,
+\label{eq:desired-normalization-scale}
+\end{equation}
+而图目标满足 $\gamma_{\BB}(\Psi)=n^{b/2}$、$b\ge\beta k$，就会得到
+\begin{equation}
+\log_n(r+1)
+\ge\frac{\beta k/2-(\log C(k))/(\log n)}{a(k)}.
+\label{eq:normalization-exponent-exact}
+\end{equation}
+所以在 $k=\Theta(\log n)$ 时，充分条件为
+\begin{equation}
+a(k)=o(k),\qquad \log C(k)=o(k^2).
+\label{eq:normalization-thresholds}
+\end{equation}
+固定次数并不是唯一可用的目标。比如 $a(k)=O(\log k)$、$C(k)=k^{O(k)}$ 就足以给出
+\[
+r+1\ge n^{\Omega(k/\log k)}
+=n^{\Omega(\log n/\log\log n)}.
+\]
+这里不能漏掉前因子：$k^{O(k)}$ 的对数为 $O(k\log k)$，仍然可承受；$\exp(O(k^2))$ 的常数则必须保留在 \eqref{eq:normalization-exponent-exact} 中核算。若 $a(k)=\Theta(k)$，即使前因子很好，上述推导通常也只给出固定幂次的下界。
+
+\subsection{一个可闭合的细分终点：随机维数 flattening}
+\label{subsec:fragmented-endpoint}
+
+还可以把并行细分希望达到的终点写成一个严格定理。这个终点允许任意多项、任意复系数和任意不同的细分；附加要求是每项已经因子化为大小有界的 incidence 小块。本节给出 lopsided-rank 型计算的直接证明，不声称该技术思想具有文献上的新颖性。
+
+\paragraph{先把星形张量局部限制成 EPR 对网络。}
+设最大度数为 $D\ge2$，置
+\[
+q=\left\lfloor n^{1/(D-1)}\right\rfloor.
+\]
+对每个顶点 $v$，在它的 $d_v=\deg_H(v)$ 条 incident edges 上选择一棵生成树 $\mathcal T_v$。把该顶点 GHZ 求和中的前 $q^{d_v-1}$ 个标签编码为
+\[
+(z_f)_{f\in E(\mathcal T_v)}\in[q]^{d_v-1}.
+\]
+在与边 $e$ 对应的 incidence leg 上，施加局部线性映射
+\begin{equation}
+\ket{(z_f)_f}\longmapsto
+\bigotimes_{\substack{f\in E(\mathcal T_v)\\ e\in f}}\ket{z_f},
+\label{eq:star-to-EPR-local}
+\end{equation}
+对其余标签映为零。可用标签数足够，因为 $q^{d_v-1}\le n$。各树边的数字独立求和，故该星形张量变成
+\[
+\bigotimes_{f\in E(\mathcal T_v)}
+\left(\sum_{a=1}^q\ket a\otimes\ket a\right).
+\]
+一条原始边的两个 incidence 映射合起来仍是该原始 party 内部的局部线性映射。因此它不会增加原始平衡 partition rank。
+
+全图得到
+\begin{equation}
+E_q^{\otimes M},\qquad
+E_q=\sum_{a=1}^q\ket a\otimes\ket a,
+\qquad M=\sum_v(d_v-1)=2k-|V(H)|,
+\label{eq:EPR-network-total}
+\end{equation}
+只是各 EPR half-legs 仍按照原始 parties 归组。每个被原始切分跨过的顶点，其生成树至少有一条树边跨过该切分。因此任何原始允许切分都切开至少
+\[
+b=\min_{S\in\BB}|\partial_HS|
+\]
+个 EPR 对。这里不需要把树边加倍，因为我们没有进行后续的 Steiner packing。
+
+\begin{theorem}[大小有界的细分块给出任意多项下界]
+\label{thm:bounded-piece-endpoint}
+设 $\Omega$ 是 $M$ 个 EPR 对的 $2M$ 个 half-legs，$q\ge2$。假设
+\begin{equation}
+E_q^{\otimes M}
+=\sum_{j=1}^R\prod_{I\in\mathcal Q_j}A_{j,I},
+\label{eq:bounded-piece-decomposition}
+\end{equation}
+其中每个 $\mathcal Q_j$ 是 $\Omega$ 的一个分割，$A_{j,I}$ 是 $I$ 上的任意复张量。假设每个块满足 $|I|\le t$，并且每个分割都把至少 $b$ 个 EPR 对的两个 half-legs 放到不同块中。令
+\[
+L=\lfloor\log_2q\rfloor,
+\qquad C_0=\sum_{z\in\mathbb Z}2^{-|z|/2}
+=\frac{1+2^{-1/2}}{1-2^{-1/2}}<6,
+\qquad
+p=\left\lceil\frac{2b}{t(t+1)}\right\rceil.
+\]
+当 $L>C_0$ 时，
+\begin{equation}
+R\ge\left(\frac L{C_0}\right)^p.
+\label{eq:bounded-piece-lower}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+对每个 EPR 对 $e$，独立选择整数 $w_e\in\{1,\ldots,L\}$，并把该对的两侧都局部限制到前 $2^{w_e}$ 个坐标。预先为每个 EPR 对选定一个 half-leg 放到矩阵的行侧，另一个放到列侧。这种 flattening 不需要尊重原始 parties；此处只是在对已经给出的细分表达式使用矩阵秩。
+
+记 $W=\sum_ew_e$。限制后的目标矩阵是恒等矩阵的 Kronecker 乘积，所以矩阵秩恰为 $2^W$。对于一个固定分割 $\mathcal Q$ 的一项，令 $\ell_I,c_I$ 为块 $I$ 内行侧、列侧 half-legs 的总二进制维数指数，即对应 $w_e$ 的和。该因子的矩阵秩至多为
+\[
+2^{\min(\ell_I,c_I)}.
+\]
+整项的 flattening 是各块矩阵的 Kronecker 乘积，因而其秩除以目标秩后，至多为
+\begin{equation}
+2^{-W}\prod_{I\in\mathcal Q}2^{\min(\ell_I,c_I)}
+=2^{-\frac12\sum_{I\in\mathcal Q}|\ell_I-c_I|}.
+\label{eq:weighted-flat-defect}
+\end{equation}
+这里使用了 $\sum_I(\ell_I+c_I)=2W$。
+
+现在建立不含自环的多重图 $G_{\mathcal Q}$：顶点是分割的块；每个被分到不同块的 EPR 对给出一条边，允许平行边。每个顶点的度数按重数计算至多为 $t$，因为块中最多有 $t$ 个 half-legs。若该图有 $b_{\mathcal Q}\ge b$ 条边和 $N_{\mathcal Q}$ 个非孤立顶点，则
+\[
+2b\le2b_{\mathcal Q}\le tN_{\mathcal Q}.
+\]
+忽略平行边后，简单图的最大度仍至多为 $t$。贪心选点并删除其邻域，得到至少
+\begin{equation}
+\left\lceil\frac{N_{\mathcal Q}}{t+1}\right\rceil
+\ge\left\lceil\frac{2b}{t(t+1)}\right\rceil=p
+\label{eq:independent-boundary-blocks}
+\end{equation}
+个非孤立且两两不相邻的块；记其集合为 $\mathcal I$。
+
+对块 $I$，内部 EPR 对的两个 half-legs 对 $\ell_I-c_I$ 的贡献抵消。因此
+\[
+D_I:=\ell_I-c_I
+=\sum_{e\in\delta(I)}\sigma_{I,e}w_e,\qquad
+\sigma_{I,e}\in\{1,-1\}.
+\]
+对 $I\in\mathcal I$，选择一条 incident edge $e_I$。条件于其余权重后，$D_I=a+\sigma_{I,e_I}w_{e_I}$，其中 $a$ 为整数。于是
+\begin{equation}
+\mathbb E\,2^{-|D_I|/2}
+\le\frac1L\sum_{z\in\mathbb Z}2^{-|z|/2}
+=\frac{C_0}L.
+\label{eq:weighted-single-block}
+\end{equation}
+因为 $\mathcal I$ 中的块两两不相邻，它们的 incident-edge 集合两两不相交，所以对应 $D_I$ 使用的随机权重集合也两两不相交。这些随机变量相互独立。由 \eqref{eq:weighted-flat-defect}，该项的归一化矩阵秩期望至多为
+\[
+\mathbb E\prod_{I\in\mathcal I}2^{-|D_I|/2}
+\le\left(\frac{C_0}L\right)^{|\mathcal I|}
+\le\left(\frac{C_0}L\right)^p.
+\]
+最后，对每个权重选择，矩阵秩的次可加性都给出：目标的归一化秩 $1$ 不超过所有项的归一化秩之和。取期望得到
+\[
+1\le R\left(\frac{C_0}L\right)^p,
+\]
+即为所需下界。整个证明允许复系数和任意抵消；它没有对分解的符号或系数大小作假设。
+\end{proof}
+
+\paragraph{这个终点能推出什么，尚不能推出什么。}
+若 $D,t$ 为常数，$b=\Omega(k)$，而 $k=\Theta(\log n)$，则 $L=\Theta(\log n)$，所以
+\begin{equation}
+R\ge(\log n)^{\Omega(k)}
+=n^{\Omega(\log\log n)}.
+\label{eq:bounded-piece-logwindow}
+\end{equation}
+若每个 $\mathcal Q_j$ 细化一个原始允许切分，``至少切开 $b$ 对''的条件自动成立。若原先的细分块至多包含 $t_0$ 个旧 incidence legs，每个旧 leg 在上述局部映射后至多展开成 $D-1$ 个 EPR half-legs，因此新块大小可取 $t\le t_0(D-1)$；当 $D,t_0$ 固定时仍为常数。但一般平衡分解的两个大因子，并不自动具有大小有界的 fine-leg 因子化；这正是未完成的细分步骤。
+
+如果设想先以代价 $R\le C_{\mathrm{frag}}(k)(r+1)^{a_{\mathrm{frag}}(k)}$ 达到本终点，那么对于常数 $t$，上述下界仅给出 $\log_nR=\Omega(\log k)$。因此一个充分的转移条件为
+\[
+a_{\mathrm{frag}}(k)=o(\log k),\qquad
+\log C_{\mathrm{frag}}(k)=o(k\log k).
+\]
+这比 \eqref{eq:normalization-thresholds} 针对强原子范数见证所要求的累计指数更严格。不能把这个较弱的细分终点与较强的正规化阈值混用。本定理闭合的是一个附加细分假设下的任意多切分终点，而非一般式 (52)。

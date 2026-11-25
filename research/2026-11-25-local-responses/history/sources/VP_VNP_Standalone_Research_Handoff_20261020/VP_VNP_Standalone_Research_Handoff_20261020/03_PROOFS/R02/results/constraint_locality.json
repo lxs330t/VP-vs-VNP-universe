@@ -1,0 +1,65 @@
+{
+  "coherent_kernel": {
+    "M": 3,
+    "D": 5,
+    "r": 2,
+    "operator_terms": 43,
+    "coherent_kernel_coefficients": 218,
+    "factorization_exact": true
+  },
+  "polarization": {
+    "W_dimension": 3,
+    "Sym2W_dimension": 6,
+    "one_power_span_rank": 5,
+    "two_power_span_rank": 6
+  },
+  "maximal_degree": [
+    {
+      "m": 1,
+      "degree": 2,
+      "all_gate_top_components_exact": true
+    },
+    {
+      "m": 2,
+      "degree": 4,
+      "all_gate_top_components_exact": true
+    },
+    {
+      "m": 3,
+      "degree": 8,
+      "all_gate_top_components_exact": true
+    },
+    {
+      "m": 4,
+      "degree": 16,
+      "all_gate_top_components_exact": true
+    }
+  ],
+  "early_splitideal": [
+    {
+      "m": 1,
+      "independent_linear_forms": 2,
+      "degrees_checked": 1,
+      "early_ideal_membership_exact": true
+    },
+    {
+      "m": 2,
+      "independent_linear_forms": 4,
+      "degrees_checked": 3,
+      "early_ideal_membership_exact": true
+    },
+    {
+      "m": 3,
+      "independent_linear_forms": 6,
+      "degrees_checked": 7,
+      "early_ideal_membership_exact": true
+    },
+    {
+      "m": 4,
+      "independent_linear_forms": 8,
+      "degrees_checked": 15,
+      "early_ideal_membership_exact": true
+    }
+  ],
+  "arithmetic": "exact Python integers and Fractions"
+}

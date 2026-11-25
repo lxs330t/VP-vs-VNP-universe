@@ -1,0 +1,22 @@
+{
+  "pdf": {
+    "pages": 14,
+    "latex_references": "resolved",
+    "overfull_boxes": 0,
+    "text_placeholders": 0,
+    "all_pages_rendered_and_decoded": true,
+    "visual_review": "all 14 final pages inspected; no clipping, overlap, missing glyphs or broken references observed"
+  },
+  "mathematics": {
+    "branch_reports": 5,
+    "exact_check_scripts": 6,
+    "new_normalized_jet_check": "passed",
+    "claims_not_proved": [
+      "superpolynomial lower bound",
+      "VP/VNP separation",
+      "permanent noncontainment in normalized Gamma image or closure"
+    ]
+  },
+  "historical_scope": "Round 6 ZIP preserved unchanged; not all older statements re-audited in Round 7",
+  "historical_archive_sha256": "2e187b44094c4f40a1323355ce1b404bd7a668eccb532ffb2bf47485a1ec7aa8"
+}

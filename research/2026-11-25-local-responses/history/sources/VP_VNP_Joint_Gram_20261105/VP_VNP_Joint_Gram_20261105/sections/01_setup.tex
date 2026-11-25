@@ -1,0 +1,192 @@
+\section{目标、符号与结论强度}
+\label{sec:setup}
+
+\subsection{本轮解决了哪一个问题}
+
+本轮沿用一般平衡分解目标，不把切分限制为固定切分、层状族或非负系数。
+研究对象是一个明确的图张量族，以及任意复系数、任意多种平衡切分下的共同生成成本。
+本轮证明的图目标定理保留全部这些自由度，但另加了\emph{总支撑空间的图相位对称性}。
+这一附加条件必须显示在定理中；一般算术电路归约不会保证它。
+
+主要结论按逻辑强度排列如下。
+\begin{center}\small
+\begin{tabular}{p{0.23\textwidth}p{0.43\textwidth}p{0.25\textwidth}}
+\toprule
+对象 & 已证明结论 & 尚未提供的条件\\
+\midrule
+图目标、总支撑稳定 & $z^*G^+z\le r^3n^{-b}$ & 一般分解的保成本稳定化\\
+真实原子生成的稳定平面 & $\|P_W\Psi\|^2\le r^2n^{-b}$ & 极限平面中的真实原子基\\
+优化全部原始支撑 & $\Xi_r=1-\mathrm{dist}(\Psi,\overline{\mathcal C_r})^2$ & 数值距离下界\\
+固定维数的交叉退化 & 精确秩 $6$、边界秩 $3$；三项最优系数发散 & 不是扩张图目标反例\\
+一级 PPT 提升 & 无迹预算时最优值恒为 $1$ & 合法的额外成本或高阶约束\\
+跨领域正规化技术 & 合并成本、删除增殖因子均已核算 & 足够小的总体损失\\
+一般共同理想极限 & 四次共同乘法秩约束 & 其无标记显式松弛有假阳性\\
+固定次数共同方程 & $k\ge3q!\Rightarrow I(X_{\mathcal B})_q=0$ & 不涵盖带切分标记的约束\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{统一符号与原始格式}
+
+全篇基域为 $\mathbb C$，Hilbert 内积采用标准正交基。
+$H=(V,E)$ 是没有孤立顶点的简单图，$k=|E|$，每个顶点标签取自 $[n]=\{1,\ldots,n\}$。
+每条完整边 $e=uv$ 对应一个 party
+\[
+\mathcal H_e=\mathbb C^n_{u,e}\otimes\mathbb C^n_{v,e},
+\qquad \dim\mathcal H_e=n^2,
+\qquad \mathcal H=\bigotimes_{e\in E}\mathcal H_e.
+\]
+使用半边坐标只是为了描述对角作用；\emph{允许的切分始终切分完整边 parties}。
+不能将 $2k$ 个半边改作新的分解 parties。
+
+对顶点赋值 $\sigma:V\to[n]$，定义一致标签基向量
+\[
+g_\sigma=\bigotimes_{e=uv\in E}|\sigma(u),\sigma(v)\rangle_e.
+\]
+由于没有孤立顶点，不同赋值对应不同基向量。图张量及其归一化为
+\begin{equation}\label{eq:graph-tensor}
+T_{H,n}=\sum_{\sigma\in[n]^V}g_\sigma,
+\qquad \Psi=\Psi_{H,n}=n^{-|V|/2}T_{H,n},
+\qquad \|\Psi\|=1.
+\end{equation}
+同一个符号也指系数张量对应的组多线性多项式
+\[
+T_{H,n}(X)=\sum_{\sigma\in[n]^V}\prod_{e=uv\in E}
+X^{(e)}_{\sigma(u),\sigma(v)}.
+\]
+标量归一化不改变精确或边界分解项数。
+
+允许切分族为
+\[
+\mathcal B=\{S\subseteq E:k/3\le |S|\le2k/3\}.
+\]
+将 $S$ 与 $S^c$ 视作同一个无向切分不会改变任何最小值。
+定义
+\[
+\partial S=\{v\in V: \delta(v)\cap S\ne\varnothing,
+\ \delta(v)\cap S^c\ne\varnothing\},
+\quad b_H(S)=|\partial S|,
+\quad b=\min_{S\in\mathcal B}b_H(S).
+\]
+目标图族具有 $b\ge\beta k$，其中 $\beta>0$ 为常数；工作窗口是 $k=\Theta(\log n)$。
+后续定理对任意没有孤立点的图成立，扩张性仅在最后把 $b$ 变成 $\Omega(k)$ 时使用。
+
+\begin{center}\small
+\begin{tabular}{p{0.20\textwidth}p{0.71\textwidth}}
+\toprule
+符号 & 含义\\
+\midrule
+$n,k,b$ & 标签数、完整边 party 数、最小平衡顶点边界\\
+$\operatorname{bpr}_{\mathcal B}(F)$ & 使用允许切分的最少乘积项数\\
+$\underline{\operatorname{bpr}}_{\mathcal B}(F)$ & 同一切分族下的边界平衡秩\\
+$A_i,B_i,p_i$ & 第 $i$ 个原始两侧支撑，以及各侧的维数预算\\
+$r=\sum_i p_i$ & 真实项数预算；不同于提升矩阵阶数\\
+$U=\operatorname{ran}\Phi$ & 所有原始乘积支撑的和；$\dim U$ 可达 $r^2$\\
+$G,z,\chi$ & $G=\Phi^*\Phi$，$z=\Phi^*\Psi$，$\chi=z^*G^+z$\\
+$\Xi_r(\Psi)$ & 预算至多 $r$ 时对所有允许支撑取 $\chi$ 的上确界\\
+$\gamma,\gamma_{\le r}$ & 任意项数原子范数、至多 $r$ 项的系数成本；二者不同\\
+$K_H$ & 逐顶点相位乘积为 $1$ 的图相位环面\\
+$q,h$ & 环境消失式次数、退化参数的 Taylor 阶数；均不同于 $k$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{图目标的平坦 Schmidt 谱}
+
+\begin{lemma}\label{lem:graph-flat-spectrum}
+沿任意完整边切分 $S|S^c$，$\Psi$ 的非零 Schmidt 系数全部为
+$n^{-b_H(S)/2}$，个数为 $n^{b_H(S)}$。
+\end{lemma}
+\begin{proof}
+将顶点分成 $V_S^\circ$、$\partial S$、$V_{S^c}^\circ$，其中第一组的所有 incident 边位于 $S$，第三组全部位于 $S^c$。
+固定边界赋值 $\alpha\in[n]^{\partial S}$ 后，左右两侧的内部顶点标签分别独立求和。
+因此
+\[
+\Psi=n^{-b_H(S)/2}\sum_{\alpha\in[n]^{\partial S}}
+L_\alpha\otimes R_\alpha,
+\]
+其中
+\[
+L_\alpha=n^{-|V_S^\circ|/2}
+\sum_{\sigma_S\in[n]^{V_S^\circ}}|\sigma_S,\alpha\rangle_S
+\]
+且 $R_\alpha$ 同理。每个向量范数为 $1$；不同 $\alpha$ 在两侧至少一个 incidence 上有不同标准基标签，故两组分别正交。
+这就是 Schmidt 展开。
+\end{proof}
+
+\begin{lemma}[扩张性到边界数的核算]
+若图最大度数至多 $\Delta$，且对 $|W|\le|V|/2$ 的顶点集有
+$|N(W)\setminus W|\ge h|W|$，则
+\[
+b\ge \frac{2h}{3\Delta(1+h)}k.
+\]
+\end{lemma}
+\begin{proof}
+固定平衡 $S$，记 $B=\partial S$，$L=V_S^\circ$，$R=V_{S^c}^\circ$。
+由边端点计数，$2|S|\le\Delta(|L|+|B|)$，故
+$|L|\ge2k/(3\Delta)-|B|$；同理 $|R|$ 满足相同下界。
+$L,R$ 之间没有边。取二者中较小的 $W$，则 $|W|\le|V|/2$，且其外邻域包含于 $B$。
+所以
+$|B|\ge h|W|\ge h(2k/(3\Delta)-|B|)$，整理即得结论。
+\end{proof}
+
+\subsection{Gram 恒等式与原式 (42) 的参数}
+
+给定允许的两侧支撑
+\[
+A_i\subseteq\mathcal H_{I_i},\quad B_i\subseteq\mathcal H_{I_i^c},
+\quad \dim A_i,\dim B_i\le p_i,
+\quad r=\sum_i p_i,
+\]
+定义
+\[
+\Phi:\bigoplus_i A_i\otimes B_i\to\mathcal H,
+\quad \Phi(c_1,\ldots,c_m)=\sum_i c_i,
+\quad G=\Phi^*\Phi,\quad z=\Phi^*\Psi.
+\]
+提升矩阵阶数满足
+\[
+M=\sum_i\dim A_i\dim B_i\le\sum_i p_i^2\le r^2.
+\]
+每个 $A_i\otimes B_i$ 中的向量在原切分上的矩阵秩至多 $p_i$，
+故 $\Psi\in\operatorname{ran}\Phi$ 确实给出至多 $r$ 个允许乘积项。
+反之，任意 $r$ 项分解都可用 $p_i=1$ 的支撑实现。
+
+\begin{lemma}\label{lem:gram-identity-setup}
+有
+\[
+\chi=z^*G^+z=\|P_U\Psi\|^2,\qquad U=\operatorname{ran}\Phi,
+\]
+并且对 $\tau\ge0$，
+\[
+zz^*\preceq\tau G\quad\Longleftrightarrow\quad \chi\le\tau.
+\]
+\end{lemma}
+\begin{proof}
+对 $\Phi$ 作奇异值分解，在其非零奇异值子空间上直接计算，
+$\Phi(\Phi^*\Phi)^+\Phi^*=P_U$。
+又因为 $\ker G=\ker\Phi$，有 $z\perp\ker G$。
+在 $\operatorname{ran}G$ 上用 $G^{-1/2}$ 作合同变换，
+不等式等价于 $ww^*\preceq\tau I$，其中 $w=G^{+1/2}z$。
+秩一算子唯一非零特征值是 $\|w\|^2=z^*G^+z$，故得结论。
+\end{proof}
+
+一般目标仍为对\emph{每一组}允许原始支撑证明
+\begin{equation}\label{eq:main-target}
+zz^*\preceq C(k)r^{a(k)}n^{-b}G,
+\qquad a(k)>0,\quad a(k)=o(k),\quad\log C(k)=o(k\log n).
+\end{equation}
+精确分解存在时 $\chi=1$，所以
+\begin{equation}\label{eq:target-lower-bound}
+\log r\ge\frac{b\log n-\log C(k)}{a(k)}.
+\end{equation}
+由于 $b\ge\beta k$，分子为 $\Omega(k\log n)$，故 $r=n^{\omega(1)}$。
+例如，若 $a(k)=O(\log k)$、$C(k)=\exp(O(k\log k))$，则
+\[
+r\ge n^{\Omega(k/\log k)}
+=n^{\Omega(\log n/\log\log n)}.
+\]
+这是条件推论；本文不把它当成已得的一般下界。
+
+下一节在明确的图对称性条件下给出 $C=1,a=3$，
+并进一步区分可保留维数的极限平面与可保留成本的真实原子生成空间。

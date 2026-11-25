@@ -1,0 +1,109 @@
+NEXT RESEARCH BRIEF — VP/VNP FRO Round 4, 17 October 2026
+
+Accepted mathematical baseline
+------------------------------
+Field C. MC counts nonscalar products; affine operations and fan-out are free.
+HMC restricts intermediate registers to homogeneous forms.
+MC <= HMC <= binom(d,2) MC for degree-d homogeneous targets.
+N=n^2,d=n,p=per_n. No separation or superpolynomial lower bound has been proved.
+
+MAIN CLOSED REFORMULATION
+rho(p)=min_{pi(f)=p} rank H_f over ALL ordered nonassociative lifts.
+rho(p)=min sum_e dim U_e, with common graded polynomial spaces,
+U1 subset V, p in Ud, Ue subset span(sum_{a+b=e} Ua Ub).
+rho<=2HMC+1 and HMC<=rho^2. All intermediate state dimensions are charged.
+An optimum has U1=essential-variable space and Ud=Cp.
+
+Do not discard this model because it fails equality with exact HMC at small
+budgets: polynomial equivalence is enough asymptotically. Do not confuse it
+with uncharged membership in the polynomial algebra of a prefix.
+
+Proof target and quantifiers
+---------------------------
+For every fixed c, arbitrarily large n must satisfy rho(per_n)>n^c.
+This suffices for permanent not in VP and VP!=VNP.
+Equivalently, rule out every coherent graded-state tuple of total dimension
+at most n^c, retaining all cancellations and all operand-degree types.
+
+Output-equation alternative: for each c and arbitrarily large n find some D,F
+with F in the INTERSECTION of actual pullback kernels over every legal type,
+and F(per_n)!=0. This separates a closure, stronger than exact separation.
+An exact empty-fiber refutation is a distinct alternative. Any nonzero exact
+value is enough; inverse-polynomial normalized spectral weight is not needed.
+
+Concrete normal form
+--------------------
+For a graded width profile r_e, use u1=A x and
+ue= sum_{a+b=e} B_(e;a,b)(ua tensor ub), with SAME states in all uses.
+All B are arbitrary bilinear tensors; one output state suffices.
+This parametrizes rho at most sum_e r_e with polynomially many source
+parameters (at most Nr+r^3). State basis changes give an internal gauge
+group. They are necessary symmetries, not the complete parameter quotient.
+Physical GL_N, state gauge groups and tree permutations are distinct.
+
+Recommended focused cooperation
+-------------------------------
+A. Coherent incidence / Hankel fiber
+   Study pi(f)=per_n plus structured Hankel rank constraints, retaining ALL
+   lifts. Deliver a universal inequality or a minimal counterexample.
+   A chosen symmetric lift is invalid as a lower-bound surrogate.
+
+B. Gauge and actual multiplicity
+   Derive source Ward/balance identities in the exact state normal form,
+   then compute ACTUAL output pullback images in a family with increasing
+   degree and state budget. A source invariant dimension is not actual rank.
+   Desired delivery: one constraint surviving nontrivial budget slack, with
+   every profile/width quantifier and every cost overhead explicit.
+
+C. Permanent versus easy controls
+   Apply the SAME candidate to per, det, IMM, quadratic powers and Fermat.
+   Target nonvanishing alone is insufficient: det and cheap powers have many
+   large independent spectral measures. Produce formulas or counterexamples.
+
+D. Independent audit
+   Check cancellation, all lifts, all graded profiles, closure versus exact,
+   copy degree D, Schur row depth and degree-dependent constants. Keep proof
+   cards: hypotheses; conclusion; parameter range; dependencies; lower bound.
+
+Mandatory exact calibrations
+----------------------------
+rho(p)>=E(p)+ell(d).
+rho(q)=E(q)+1.
+rho(cubic)=E+S_(2,1)+1.
+rho(quartic)>=E+codim Crit+1.
+rho(sum x_i^3)=N+ceil(N/2)+1.
+rho(sum x_i^4)=2N+1.
+rho((sum x_i^2)^(2^h))=N+h+1.
+
+Known scalable traps
+---------------------
+1. Cheap product product_i(x_i+y_i) has x|y rank 2^r.
+2. Cheap reused (sum x_i y_i)^a has cut rank binom(r+a-1,a).
+3. q_N^a has full middle catalecticant and singleton strength at least
+   (N/a)^ceil(k/2)/2^k, yet HMC<=ceil(N/2)+ell(a).
+   Any transfer S<=C(d,k)(HMC+1)^b(k), C independent of N, needs
+   b(k)>=ceil(k/2). No uniform polynomial exponent in growing k.
+4. A symmetrized left-associated lift of product_i x_i has exponential
+   Hankel rank, though the minimum-lift rank is small.
+5. Full shared quadratic-prefix algebra membership admits every even-degree
+   form. Paired-row free-tail P_s is VNP-complete.
+6. Maximum-degree m-gate power family has a complete actual multiplicity
+   kernel, but one extra gate wipes out every binary equation of D<=4.
+7. m>=d-1 fills all two-row sectors at EVERY D. Every fixed row depth r
+   eventually saturates at a sufficiently large polynomial budget.
+8. The graph relation v-u^k uses fixed edge scalars. Adding free b in
+   (u,v)=(a,b a^k) makes the joint ideal zero.
+
+Literature transfer checklist
+-----------------------------
+Hankel: STACS2020 theorem is nonassociative; all lifts required.
+RSWY26: actual binary-power map, not just Hermite reciprocity of characters.
+BKW26: Brand--Kaski--Wang, not the separate Bjorklund scaling paper.
+Rank barriers: only stated flattening classes; do not claim universal FRO ban.
+Natural proofs: conditional/framework-specific; unrestricted VP-equation
+obstacle is not established by the cited VNP-equation result.
+Set multilinearity: no free row multihomogenization for arbitrary circuits.
+Prior finite Fermat/quartic certificates: calibration, not asymptotic proof.
+
+All exact scripts and detailed branch reports are bundled. Read main.tex
+and CLAIM_LEDGER.tsv before introducing new definitions or claims.

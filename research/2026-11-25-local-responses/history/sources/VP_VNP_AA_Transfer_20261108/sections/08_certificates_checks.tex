@@ -1,0 +1,130 @@
+\section{AA 证书链的常数与适用条件}
+此附录把第 2 节使用的文献接口展开，便于复算；AA 的一般 all-pairs 定理仍明确归于 \cite{Turturean}，不被当作本报告的新结论。
+
+\subsection{有界次数为何产生二次成本的行证书}
+次数至多 $d$、在 Boolean 立方体上值域为 $[-1,1]$ 的函数，其多线性延拓 $\widetilde f$ 在整个 $[-1,1]^m$ 内仍有界，因为它是顶点值的乘积概率凸组合。
+
+先证明单点增量界。对一个次数至多 $D$ 的有界函数 $G$，将 $G(\mathbf1)-G(\mathbf1^i)$ 的正、负索引分别记为 $I_+,I_-$。只让 $I_+$ 中的坐标同时等于 $t$、其余为 1，得到区间上有界的单变量次数 $D$ 多项式。Markov 端点界给出
+\[
+\frac12\sum_{i\in I_+}|G(\mathbf1)-G(\mathbf1^i)|\le D^2.
+\]
+对 $I_-$ 同理，因此全部增量之和至多 $4D^2$。坐标符号变换将任意基点变成 $\mathbf1$，故此界在每个点成立。
+
+固定 $x$，考虑一组改动块 $S_1,\ldots,S_b$，每个坐标出现不超过 $N$ 次。取整数 $q$ 使 $N(1-\cos(\pi/q))\le2$，令 $c=1-\cos(\pi/q)$，并定义
+\[
+\theta_j(w)=T_q\!\left(1-c\sum_{a:j\in S_a}\frac{1-w_a}{2}\right),
+\]
+其中 $T_q$ 是 Chebyshev 多项式。对所有 Boolean $w$，其自变量在 $[-1,1]$，所以 $|\theta_j(w)|\le1$；在 $w=\mathbf1$ 时 $\theta_j=1$；只翻转第 $a$ 位时，$\theta_j=-1$ 当且仅当 $j\in S_a$。
+
+于是
+\[
+G(w)=\widetilde f(x_1\theta_1(w),\ldots,x_m\theta_m(w))
+\]
+在 Boolean 立方体上有界、次数至多 $dq$，且 $G(\mathbf1)=f(x)$、$G(\mathbf1^a)=f(x^{S_a})$。应用增量界得
+\[
+\sum_a|f(x)-f(x^{S_a})|\le4d^2q^2.
+\]
+给定分数打包 $\kappa_S\ge0$、$\sum_{S\ni j}\kappa_S\le1$，令每个块重复 $\lfloor M^2\kappa_S\rfloor$ 次，取 $N=M^2$ 与 $q=\lceil\pi M/2\rceil$。由 $1-\cos t\le t^2/2$，所需条件成立。除以 $M^2$ 后令 $M\to\infty$，得到
+\[
+\sum_S\kappa_S|f(x)-f(x^S)|\le\pi^2d^2.
+\]
+这个有限线性规划的对偶正是寻找满足 \eqref{eq:row} 的非负 $a^x$，目标最小化 $\sum_ja_j^x$。强对偶给 $K=\pi^2d^2$。对单元素块，前面的单点增量界还给 $L(f)\le4d^2$。Agarwal--Ben-David 的原定理改善了常数，但不是完成无条件主结论所必需的假设 \cite{ABD}。
+
+\subsection{消去所有正权重的计算}
+假设非负向量族 $\lambda^x,\nu^y$ 对每个 $w_j>0$ 都满足
+\[
+\sum_{x,y}\left(\sum_{j\in J(x,y)}w_j\lambda_j^x\nu_j^y\right)^{-1}
+\le C\sum_jw_j^{-1},
+\]
+且所有分母为正。记
+\[
+v_x=\|\lambda^x\|_1^{-1},\quad u_y=\|\nu^y\|_1^{-1},\quad
+V=\sum_xv_x,\ U=\sum_yu_y,
+\]
+以及 $A_j=\sum_xv_x^2\lambda_j^x$、$B_j=\sum_yu_y^2\nu_j^y$。Cauchy--Schwarz 及非负性给出
+\[
+(VU)^2\le C\left(\sum_jw_j^{-1}\right)\left(\sum_jw_jA_jB_j\right).
+\]
+令 $w_j=(\sqrt{A_jB_j}+\varepsilon)^{-1}$，并令 $\varepsilon\downarrow0$，右端不超过
+\[
+C\left(\sum_j\sqrt{A_jB_j}\right)^2
+\le C\left(\sum_j A_j\right)\left(\sum_jB_j\right)=CVU.
+\]
+因此
+\begin{equation}
+\left(\sum_x\|\lambda^x\|_1^{-1}\right)
+\left(\sum_y\|\nu^y\|_1^{-1}\right)\le C.\label{eq:removeweights}
+\end{equation}
+所有正权重的量词不可替换为只对一个固定权重成立。
+
+在 \eqref{eq:integrated} 中只保留 $f(x)>r\ge f(y)$，用
+\[
+\lambda^x=a^x/(f(x)-r)^3,\qquad\nu^y=a^y
+\]
+代入 \eqref{eq:removeweights}，并用 $\max_jL_j(f)$ 控制右侧，得到
+\[
+\E[(f-r)_+^3]\Pr[f\le r]\le\tfrac32 K^2\max_jL_j(f).
+\]
+对 $-f$ 也应用，取中位数 $r$，可得
+\[
+\E|f-r|^3\le6K^2\max_jL_j(f).
+\]
+而 $\Var(f)\le\E(f-r)^2\le(\E|f-r|^3)^{2/3}$，即得 \eqref{eq:l1-aa}。
+
+\subsection{平均步骤为何改善方差指数}
+令 $V=\Var(f)>0$、$L=\sum_jL_j(f)$，并取
+\[
+B=\{j:5L I_j(f)<2V L_j(f)\}.
+\]
+那么 $\sum_{j\in B}I_j(f)\le2V/5$。令 $h$ 是对这些坐标取均匀平均的函数。逐次平均满足
+\[
+\Var(f)\le\Var(h)+\sum_{j\in B}I_j(f),\quad
+L_i(h)\le L_i(f),\quad L_i(h)=0\ (i\in B).
+\]
+行证书也可逐点平均，所以成本不超过原 $K$。因此 $\Var(h)\ge3V/5$。由 \eqref{eq:l1-aa}，某个 $j\notin B$ 满足
+\[
+L_j(h)\ge (3V/5)^{3/2}/(6K^2).
+\]
+再用 $I_j(f)\ge2VL_j(f)/(5L)\ge2VL_j(h)/(5L)$，得到
+\[
+I_j(f)\ge\frac{1}{15}(3/5)^{3/2}\frac{V^{5/2}}{LK^2}
+=\frac{\sqrt{15}}{125}\frac{V^{5/2}}{LK^2}.
+\]
+这完整解释了 \eqref{eq:cert-infl} 的常数。
+
+\subsection{tribes 反例：遗漏另一侧成本会怎样}
+取 $M=2^w$ 个互不相交的宽度 $w$ 块，令 $g$ 为这些块的 AND 再作 OR。则
+\[
+\Pr[g=0]=(1-2^{-w})^{2^w},\qquad
+\mathcal I_j(g):=\Pr[g(x)\ne g(x^j)]
+=2^{1-w}(1-2^{-w})^{2^w-1}=\Theta(2^{-w}).
+\]
+对 $g(x)=1$，选一个全 1 块即得成本 $w$ 的证书。对 $g(x)=0$，每个块内当前所有零位构成一个敏感块，且这 $M$ 个敏感块互不相交，因此任何分数证书成本至少 $M$。
+
+在 $\{0,1\}$ 坐标中，令 $X=g^{-1}(1)$、$Y=g^{-1}(0)$。对任意 $x\in X$，每个 $y\in Y$ 在 $x$ 的某个全 1 块中至少有一个零，故任何 $z\in\operatorname{conv}(Y)$ 与 $x$ 的最大坐标差至少 $1/w$。反向，随机在 $x$ 的每个全 1 块中均匀清零一位，所得点都在 $Y$，其均值与 $x$ 的最大差恰为 $1/w$。于是
+\[
+d_\infty(x,\operatorname{conv}(Y))=1/w\quad\text{对所有 }x\in X.
+\]
+LZ Conjecture 37 使用的是在 $X,Y$ 内条件化的离开概率；它们也均为 $O(2^{-w})$，因为两侧概率有常数下界。因此不存在它按原量词要求的 $d_\infty\le\operatorname{poly}(\tau)$，这里多项式表示随 $\tau\downarrow0$ 按正幂衰减的量 \cite{LZ,Turturean}。
+
+AA 的正确双侧关系为
+\[
+4\E\frac{1_{\{g=1\}}}{\|\lambda^x\|_1}
+\E\frac{1_{\{g=0\}}}{\|\lambda^x\|_1}
+\le\max_j\mathcal I_j(g).
+\]
+若将第二个逆成本平均换为 $\Pr[g=0]$，左侧为 $\Omega(1/w)$，右侧为 $O(2^{-w})$，立即矛盾。该例反驳的是任意集合的强化，不是本轮固定相容流目标。
+
+\section{精确有限复算与阅读边界}
+随附 \texttt{checks/verify\_transfer.py}，仅依赖 SymPy，运行命令为
+\begin{center}\texttt{python3 checks/verify\_transfer.py}。\end{center}
+它不调用外部网络，也不执行所下载 AA 仓库中的代码。检查包括：
+\begin{enumerate}
+\item 在一个非正交、来源相适应的三维基上，直接验证 $PK=\Lambda Q$、最低项与共同坐标预算。该例的行列式为 $z_1z_2(1-z_1^2)(1-z_2^2)$，最低项为 $z_1z_2$。
+\item 用八维系数空间的精确有理数矩阵验证三个来源各维数 2、两两交零、共同核维数 2，以及式 \eqref{eq:three-source-polynomial}。
+\item 验证三位 COPY 向量的压缩核为 $1+z_1z_2z_3$；验证两组匹配例的四状态提升经反转平均后六状态实现仍满足二倍预算。
+\item 验证一维乘积来源在三位限制后产生八个非零一维分量，以及秩缺陷固定而范数影响趋零的公式。
+\end{enumerate}
+这些是指标、常数和有限恒等式的核查。一般子空间定理、二倍状态障碍与复杂度参数后果由正文证明承担，程序结果不替代它们。
+
+本轮对新 AA 原稿的核心行列式、all-pairs、证书成本、阈值积分与平均链作了数学阅读与复算；对 Lean 只检查了声明端点、归一化、依赖边界与作者验证说明，没有独立完整构建。引用的经典来源秩多项式、量子等周文献与 AA 新结果各自保持其原来的假设和资源模型。

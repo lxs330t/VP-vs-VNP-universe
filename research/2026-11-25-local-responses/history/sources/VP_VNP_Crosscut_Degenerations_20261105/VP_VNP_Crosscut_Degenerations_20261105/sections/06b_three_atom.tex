@@ -1,0 +1,302 @@
+\section{三原子处的二阶残差：单切分低秩基不存在统一维数界}
+\label{sec:three-atom-second-order}
+
+本节给出一个对\emph{完整平衡切分族}成立的显式例子。
+它没有解决一般三项退化的分类，但严格证明：两原子的一阶正规形不能推广到三原子；
+即使极限平面只有三维，也未必存在只依赖项数与张量方数的单切分低秩基。
+
+固定七个完整张量方，允许族为
+\[
+ \mathcal B=\{S|S^c:3\le |S|\le4\}.
+\]
+将方分成 $A=\{1,2,3\}$、$B=\{4,5\}$ 和第 $6,7$ 方。
+固定整数 $D,L\ge4$。在块 $A$ 的每一方中选取彼此独立的向量
+$e_{j,q}$，其中 $0\le j\le D+2$、$1\le q\le L$；在块 $B$ 的各方作同样选择。
+定义
+\[
+ a_j=\sum_{q=1}^{L}e_{j,q}^{\otimes3}\in\mathcal H_A,
+ \qquad b_j=\sum_{q=1}^{L}e_{j,q}^{\otimes2}\in\mathcal H_B.
+\]
+不同方中的 $e_{j,q}$ 分属各自空间，张量幂仅为简记。
+第六方取独立向量 $f_0,f_1,\ldots,f_D$，第七方固定非零向量 $g$。
+可将所有局部空间补到同一维数 $L(D+3)$。
+
+\begin{lemma}[块内码空间的所有非零向量都保持大秩]
+\label{lem:private-ghz-code}
+令 $U=\operatorname{span}\{a_0,\ldots,a_{D+2}\}$，$V=\operatorname{span}\{b_0,\ldots,b_{D+2}\}$。
+任何非零 $a=\sum_jc_ja_j\in U$，沿 $A$ 内任意非平凡切分的矩阵秩为
+\[
+ L\cdot\#\{j:c_j\ne0\}\ge L.
+\]
+$V$ 满足同样结论。
+\end{lemma}
+
+\begin{proof}
+沿任何非平凡切分，$a$ 的展开
+\[
+ \sum_{j,q}c_j
+ \Bigl(\bigotimes_{i\in A\cap S}e_{j,q}^{(i)}\Bigr)
+ \otimes
+ \Bigl(\bigotimes_{i\in A\setminus S}e_{j,q}^{(i)}\Bigr)
+\]
+在左右两侧分别使用互相独立的基向量，故每个 $c_j\ne0$ 恰贡献 $L$ 个非零对角项。
+\end{proof}
+
+省略固定的张量积括号，定义
+\begin{align*}
+ p&=a_0b_0f_0g,\\
+ u&=(a_1b_0+a_0b_1)f_0g,\\
+ v&=(a_2b_0+a_1b_1+a_0b_2)f_0g,\\
+ P_{A6}&=\sum_{j=1}^{D}a_{j+2}f_j,
+ &P_{B6}&=\sum_{j=1}^{D}b_{j+2}f_j,\\
+ q_2&=P_{A6}b_0g,
+ &q_3&=a_0P_{B6}g,\\
+ w&=v+q_2+q_3,
+ &W&=\operatorname{span}\{p,u,w\}.
+\end{align*}
+涉及的三个平衡切分为
+\[
+ S_1=A\mid B67,\qquad
+ S_2=A6\mid B7,\qquad
+ S_3=A7\mid B6.
+\]
+
+\begin{theorem}[三原子二阶平面与全部切分的秩障碍]
+\label{thm:three-atom-second-order}
+上述 $W$ 满足下列性质。
+\begin{enumerate}
+\item $W\in\mathcal S_3(X_{\mathcal B})$。一个显式三原子见证分别使用 $S_1,S_2,S_3$，其原子列格的 Smith 指数为 $(0,1,2)$。
+\item 对任意 $\alpha,\beta,\gamma\in\mathbb C$，若 $\gamma\ne0$，则
+\begin{equation}
+ \min_{S\in\mathcal B}
+ \operatorname{rank}_S(\alpha p+\beta u+\gamma w)
+ \ge\min\{D,L\}.
+ \label{eq:three-plane-all-cut-rank}
+\end{equation}
+\item $\mathbb P(W)\cap X_{\mathcal B}=\{[p]\}$，并且
+\[
+ W\not\subseteq\sum_{S:\,[p]\in X_S}T_p\widehat X_S.
+\]
+\item 任何三原子见证的原子列格最大 Smith 指数至少为二。
+因此对原子列格取所有见证的最小值后，该最小最大指数恰为二。
+\item 任何三原子见证在按切分分组并分别饱和后，最大 Smith 指数也至少为二。
+对所有见证取最小值后，该最小最大指数同样恰为二。
+原子列格与分组格仍是不同的格；本例需要独立论证，才得到这两个最优最大指数恰好相同。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{显式曲线。}
+置
+\[
+ a(t)=a_0+ta_1+t^2a_2,
+ \qquad b(t)=b_0+tb_1+t^2b_2,
+\]
+并取
+\begin{align*}
+ x_0(t)&=p,\\
+ x_1(t)&=(a(t)f_0-t^2P_{A6})\,(b(t)g),\\
+ x_2(t)&=(a(2t)g)\,(b(2t)f_0+2t^2P_{B6}).
+\end{align*}
+三者分别为 $S_1,S_2,S_3$ 原子。逐项展开二阶项得到
+\[
+ x_1=p+tu+t^2(v-q_2)+O(t^3),
+ \qquad
+ x_2=p+2tu+t^2(4v+2q_3)+O(t^3).
+\]
+所以
+\[
+ x_0\longrightarrow p,\qquad
+ \frac{x_1-x_0}{t}\longrightarrow u,\qquad
+ \frac{x_2-2x_1+x_0}{2t^2}\longrightarrow v+q_2+q_3=w.
+\]
+$p,u,w$ 独立，因此三原子的一般张成空间为三维，极限正是 $W$。
+上述三个正规向量构成饱和格的一个基；原子列在此基中的矩阵为
+\[
+ \begin{pmatrix}1&1&1\\0&t&2t\\0&0&2t^2\end{pmatrix}.
+\]
+对列作 $x_1-x_0$、$x_2-2x_1+x_0$，即得 Smith 指数 $(0,1,2)$。
+
+\textbf{切开 $A$ 或 $B$ 的切分。}
+所有 $W$ 中的向量都属于 $U\otimes V\otimes V_6\otimes\mathbb Cg$。
+设某个 $S$ 非平凡地切开 $A$，并取任意非零 $z\in W$。
+因为各方的坐标泛函张量积张成其对偶空间，可以对 $A$ 之外的每一方分别选择一个坐标泛函，使收缩后得到某个非零 $a\in U$。
+这些收缩是\emph{逐原始张量方}完成的：位于 $S$ 的方的泛函作用于矩阵左侧，位于 $S^c$ 的作用于右侧，因此不会增加 $S$ 矩阵秩。
+由引理~\ref{lem:private-ghz-code}，收缩后的矩阵秩至少 $L$，所以
+\[
+ \operatorname{rank}_S(z)\ge L.
+\]
+若切开 $B$，论证完全相同。
+
+\textbf{不切开 $A,B$ 的切分。}
+平衡切分每侧至多四方，而 $|A\cup B|=5$，所以 $A,B$ 必须分在两侧。
+将切分取向为包含 $A$ 的一侧，则这一侧只能是 $A,A6,A7$，恰为上面的 $S_1,S_2,S_3$。
+对 $z=\alpha p+\beta u+\gamma w$ 且 $\gamma\ne0$，使用下表的局部限制：
+\[
+\begin{array}{c|c|c|c}
+ \text{切分}&\text{保留私有块}&\text{剩余张量}&\text{矩阵秩}\\\hline
+ A\mid B67& a_3,\ldots,a_{D+2};\ f_1,\ldots,f_D;
+              \ b_0
+     &\gamma\sum_{j=1}^{D}a_{j+2}\otimes f_j&D\\
+ A6\mid B7& b_3,\ldots,b_{D+2};\ f_1,\ldots,f_D;
+              \ a_0
+     &\gamma\sum_{j=1}^{D}f_j\otimes b_{j+2}&D\\
+ A7\mid B6& a_3,\ldots,a_{D+2};\ f_1,\ldots,f_D;
+              \ b_0
+     &\gamma\sum_{j=1}^{D}a_{j+2}\otimes f_j&D
+\end{array}
+\]
+表内对 $A$ 或 $B$ 的码空间投影与收缩均作用于当前切分的\emph{完整一侧}，因而合法且不增加矩阵秩。
+私有块会杀死其余各项，故得到秩 $D$。这证明第二项。
+
+\textbf{唯一原子与二阶混合分量。}
+第二项先排除任何 $\gamma\ne0$ 的秩一向量。
+对 $\gamma=0$，切开 $A$ 或 $B$ 的切分仍给秩至少 $L$。
+在三个尊重块的切分上，$\alpha p+\beta u$ 的非零核心矩阵为
+\[
+ \begin{pmatrix}\alpha&\beta\\\beta&0\end{pmatrix},
+\]
+若 $\beta\ne0$ 其秩为二。因此唯一的射影原子是 $[p]$。
+
+记 $a_1^*\in\mathcal H_A^*$、$b_1^*\in\mathcal H_B^*$ 为在码基上提取 $a_1,b_1$ 的线性泛函，
+$f_0^*,g^*$ 归一化为提取相应基向量。线性泛函
+\[
+ \lambda=a_1^*\otimes b_1^*\otimes f_0^*\otimes g^*
+\]
+满足 $\lambda(w)=1$。
+但 $[p]$ 仅属于 $S_1,S_2,S_3$ 的 Segre 簇；在这些切分的任一仿射切空间中，每个向量都固定 $a_0$ 或固定 $b_0$，所以 $\lambda$ 恒为零。
+故 $w$ 不属于这些切空间之和。
+
+\textbf{任何原子见证都需要二阶消元。}
+取任意三个原子曲线 $y_i(t)$ 张成 $W$ 的见证，除去整体 $t$ 次幂，使各曲线原始且 $y_i(0)\ne0$。
+点--平面包含关系在极限中保持，故 $[y_i(0)]\in\mathbb P(W)\cap X_{\mathcal B}=\{[p]\}$。
+乘以标量单位后可令全部 $y_i(0)=p$，并写
+\[
+ y_i(t)=p+t\xi_i+O(t^2),\qquad\xi_i\in T_p\widehat X_{S_i}.
+\]
+若其原子列格 $P=\sum_iRy_i$ 的饱和格 $\Lambda$ 满足 $t\Lambda\subseteq P$，
+那么任意 $z(t)\in\Lambda$ 可写 $tz(t)=\sum_ic_i(t)y_i(t)$。
+比较 $t^0,t^1$ 系数得到
+\[
+ \sum_ic_i(0)=0,
+ \qquad z(0)=\sum_ic_i(0)\xi_i+\sum_ic_i'(0)p.
+\]
+所以 $W\subseteq\sum_iT_p\widehat X_{S_i}$，与 $\lambda(w)=1$ 矛盾。
+最大原子 Smith 指数必至少二，显式曲线给出等号。
+
+\textbf{分组后同样需要至少二阶。}
+设某个三原子见证按实际使用的切分分成 $m$ 组。
+当 $m=1$ 时，$W$ 中每个向量在这个切分上的矩阵秩至多三，与第二项矛盾。
+当 $m=3$ 时，各组都是原始原子线，其饱和格就是原子线格，所以前面已经证明最大指数至少二。
+
+只剩 $m=2$，其一般维数分配必为 $2+1$。
+记二维组的切分为 $S$、格为 $L_S$，另一个组由原始原子曲线 $y(t)$ 生成。
+每个 $L_S/tL_S$ 中向量的切分 $S$ 矩阵秩至多二。
+由第二项，必有
+\[
+ L_S/tL_S=U_0:=\operatorname{span}\{p,u\}.
+\]
+从二维组原来的两个原子中选取一条原始曲线 $e_0(t)$。
+唯一原子结论允许乘以单位，使 $e_0(0)=p$；它在 $L_S$ 中也是原始向量，因而可以延拓为一个 $R$-基 $e_0,e_1$，并调整使 $e_1(0)=u$。
+同样归一化 $y(0)=p$。
+
+若分组最大 Smith 指数至多一，则 $t\Lambda\subseteq M=L_S+Ry$。
+对任意 $z(t)\in\Lambda$，可写
+\[
+ tz(t)=A(t)e_0(t)+B(t)e_1(t)+C(t)y(t).
+\]
+比较常数项，得到 $B(0)=0$、$A(0)+C(0)=0$；比较一次项，得到
+\[
+ z(0)=A(0)\bigl(e_0'(0)-y'(0)\bigr)
+       +B'(0)u+\bigl(A'(0)+C'(0)\bigr)p.
+\]
+$e_0,y$ 是原来的真实原子曲线，因此其导数在相应 $p$ 处的 Segre 切空间中。
+另外 $p,u$ 也属于每个与 $p$ 相容的允许切分的切空间。
+故 $\lambda(z(0))=0$，与 $w\in W$、$\lambda(w)=1$ 矛盾。
+这证明分组最大 Smith 指数同样至少二；显式三切分见证给出上界二。
+
+两个格的区别还可以直接看到：将显式见证的恒定原子 $x_0=p$ 重标记为 $S_2$，与 $x_1$ 分在一组，另一组仍为 $x_2$。
+记前面的显式饱和基为
+$b_1=x_0$、$b_2=(x_1-x_0)/t$、$b_3=(x_2-2x_1+x_0)/(2t^2)$。
+二维组格由 $b_1,b_2$ 生成，而
+$x_2=b_1+2tb_2+2t^2b_3$。
+所以此时分组格的 Smith 指数为 $(0,0,2)$，而原子列格仍为 $(0,1,2)$。
+最大指数相同，扭结总长度却分别为二与三。
+\end{proof}
+
+\begin{corollary}[单切分低秩基的维数无关预算不成立]
+\label{cor:no-uniform-single-cut-basis}
+固定七方和三原子边界平面，将 $L=D$ 取任意大的整数。
+对任意基 $z_1,z_2,z_3$ 以及任意允许切分 $S_1',S_2',S_3'$，都有
+\[
+ \max_j\operatorname{rank}_{S_j'}(z_j)\ge D.
+\]
+因此不存在只依赖 $r,k$ 的有限函数 $F(r,k)$，能保证每个
+$W\in\mathcal S_r(X_{\mathcal B})$ 都具有切分矩阵秩至多 $F(r,k)$ 的基。
+\end{corollary}
+
+\begin{proof}
+任何三维基中至少有一个向量的 $w$ 系数非零，应用式~\eqref{eq:three-plane-all-cut-rank}。
+\end{proof}
+
+\subsection{同一个三维单生成标记代数，任意大的物理切分秩}
+
+在上述显式曲线的饱和基
+\[
+ e_1=x_0,\quad e_2=(x_1-x_0)/t,
+ \quad e_3=(x_2-2x_1+x_0)/(2t^2)
+\]
+中，分别投影到三个原子线的算子为
+\begin{align*}
+ D_0&=\begin{pmatrix}1&-t^{-1}&(2t^2)^{-1}\\0&0&0\\0&0&0\end{pmatrix},\\
+ D_1&=\begin{pmatrix}0&t^{-1}&-t^{-2}\\0&1&-t^{-1}\\0&0&0\end{pmatrix},\\
+ D_2&=\begin{pmatrix}0&0&(2t^2)^{-1}\\0&0&t^{-1}\\0&0&1\end{pmatrix}.
+\end{align*}
+因此 $h_0=h_1=h_2=2$。
+一个谱算子 $aD_0+bD_1+cD_2$ 正则，当且仅当
+\[
+ a,b,c\in R,\qquad b-a\in tR,\qquad a-2b+c\in t^2R.
+\]
+令
+\[
+ Z=tD_1+2tD_2
+ =\begin{pmatrix}0&1&0\\0&t&1\\0&0&2t\end{pmatrix}.
+\]
+上述条件直接给出
+\[
+ \mathcal A_R=R[Z]
+ \simeq R[z]/\bigl(z(z-t)(z-2t)\bigr),
+ \qquad \mathcal A_0\simeq\mathbb C[z]/(z^3).
+\]
+例如 $Z^2-tZ=2t^2D_2$，所以 $1,Z,Z^2$ 张成全部正则谱算子。
+特殊纤维作用为
+\[
+ Z_0w=u,\qquad Z_0u=p,\qquad Z_0p=0.
+\]
+它是三维截断多项式代数的正则模。
+三个规范单色幂零算子只有同一个像：
+\[
+ N_0=\tfrac12Z_0^2,\qquad
+ N_1=-Z_0^2,\qquad
+ N_2=\tfrac12Z_0^2,
+ \qquad\operatorname{im}N_i=\mathbb Cp.
+\]
+这个标记 order 及其模作用都不依赖 $D,L$。
+与此同时，当 $D=L\to\infty$，顶层向量 $w$ 在每个平衡切分上的矩阵秩趋于无穷。
+因此即使标记代数单生成、Loewy 长度等于三，也不能仅凭其抽象代数和模同构类型推出物理嵌入中的单切分低秩基界。
+
+\paragraph{此反例不否定的结论。}
+本例的每个向量仍具有允许秩至多五。确切地，
+\begin{align*}
+ \alpha p+\beta u+\gamma w
+ ={}&\bigl[a_0(\alpha b_0+\beta b_1+\gamma b_2)
+       +a_1(\beta b_0+\gamma b_1)+\gamma a_2b_0\bigr]f_0g\\
+   &+\gamma q_2+\gamma q_3.
+\end{align*}
+前三项使用 $S_1$，后两项分别使用 $S_2,S_3$。
+因此反例不排除按\emph{允许秩}计费的统一去边界化；它排除的是给每个平面内基向量指定\emph{单个切分}后的矩阵秩预算。
+上式的五个分量一般不都属于 $W$，所以也不能由它免费得到平面内的低矩阵秩基。
+
+这里没有要求 $W$ 对图目标的相位群 $K_H$ 稳定，也没有声称 $W$ 包含图目标。
+因此它不能否定额外使用图稳定性、联合权重或真实标记退化方程的更强不等式。
+它精确排除的是：仅凭项数、方数和属于极限割线 Grassmann 闭包，就免费取得统一成本的单切分低秩基。

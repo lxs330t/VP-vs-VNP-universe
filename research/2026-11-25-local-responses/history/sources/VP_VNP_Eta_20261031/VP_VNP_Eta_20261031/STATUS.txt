@@ -1,0 +1,61 @@
+RESEARCH STATUS -- 2026-10-31
+
+The requested focused research round is complete. The open complexity
+question remains open in this work.
+
+PROVED IN THE REPORT
+1. Every g in H_{n,k} satisfies
+   [t^h]g(a J_n+tX)=a^(n-h)(n-h)! R_{n,h}(X), h<=k.
+2. nu(R_{n,h}) <= (h+1) eta(n,k), with all auxiliary regularity details.
+3. R_{n,k} generates its complete response prefix with joint polynomial
+   overhead; the natural packed polynomial has exactly the same nu.
+4. Parameterized completion cost f(k)n^C exists iff VFPT=VW[1].
+5. The signed spectral filter has degree (k^3+2k)/3, bounded moved support,
+   and exactly computable class coefficients. Its generating-polynomial
+   complexity is not claimed to be unconditionally fixed-parameter easy.
+6. Some nondecreasing unbounded polynomial-cost window exists iff the
+   same parameterized collapse holds. The existential window can be
+   noncomputable. This does not prove a converse for the log window.
+7. Polynomial eta(n,ceil(log_2 n)) would give matching circuits of size
+   2^{O(k)}(N+1)^{O(1)} and collapse VFPT and VW[1].
+8. nu(per_k)<=eta(n,k), and nu(per_n)<=2^(n-k-1)eta(n,k).
+9. The 2^(n-k-1) recovery query count is optimal in the specified
+   fixed-kept-row diagonal-evaluation model, not for general circuits.
+10. Rank-r forced vanishing order is max(n-r(n-k-1),0), and is sharp
+    even among nonnegative completion weights.
+11. A determinant with an entrywise Fourier twist is a first-order
+    completion with full factorial support. No one such twisted
+    determinant is a second-order completion for n>=3.
+
+STANDARD INPUTS, EXPLICITLY ATTRIBUTED
+- Characteristic-zero VNP completeness of permanent.
+- The parameterized matching/clique completeness theorem of Blaser--Engels.
+- Specht decomposition of low-order permutation responses (KLP).
+- Standard determinantal symbolic-power/bitableau facts.
+- Monomial Waring rank and secant/prolongation principles, whose relevant
+  special cases are also proved in the report.
+
+NOT PROVED
+- A numerical superpolynomial lower bound on eta(n,ceil(log_2 n)).
+- A general circuit/state lower bound from support, Fourier rank,
+  vanishing order, or the number of determinant-product generators.
+- VFPT != VW[1], VP != VNP, or the opposite equalities.
+- A uniform or bit-complexity algorithm from nonuniform complex circuits.
+- Small circuits for a generating polynomial merely from an efficient
+  exact/approximate sampler.
+
+VERIFICATION
+- Main exact finite checks: all passed, using integers and Fraction.
+- Independent cut/join class recurrence versus direct group algebra:
+  all tested cases passed.
+- Small incidence ranks were computed modulo a stated prime and agree
+  with the independently proved characteristic-zero rank formula.
+- Finite checks audit normalizations and examples; general theorems
+  rely on their proofs, not on numerical extrapolation.
+- The PDF and source were compiled and visually checked before delivery.
+
+MOST IMPORTANT NEXT TARGET
+  An independently estimable lower-bound quantity for R_{n,k}, valid
+  for unrestricted shared nonlinear cubic/circuit computation, especially
+  when k=ceil(log_2 n). Merely restating its circuit complexity, counting
+  matchings, or adding derivative ranks does not provide that quantity.

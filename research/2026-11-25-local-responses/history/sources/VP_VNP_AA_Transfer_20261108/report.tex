@@ -1,0 +1,41 @@
+\input{preamble}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{17mm}
+{\sffamily\LARGE VP vs VNP 研究：固定相容流对象\par}
+\vspace{8mm}
+{\sffamily\Huge Aaronson--Ambainis 新证明\par}
+\vspace{5mm}
+{\sffamily\LARGE 可迁移的行列式结构与其精确障碍\par}
+\vspace{11mm}
+{\large 2026 年 11 月 8 日\par}
+\vspace{12mm}
+\begin{minipage}{0.89\textwidth}
+\textbf{主目标保持不变。} 本报告继续研究所有精确相容流的总原生切分秩，以及同一门图上真实来源的求和映射 $\mu_T$。没有将它们换成一个新的覆盖猜想。
+
+\textbf{核实的外部结果。} 阅读了 David Turturean（PSI）于 2026 年 11 月 6 日公开的 Aaronson--Ambainis 证明原稿、Lean 端点及验证说明，并核对原始猜想和相关分数证书文献。该仓库本次所读版本为 \texttt{2a6ceaef872a}。本报告未独立重放 Lean 内核。
+
+\textbf{本轮可保留的推导。} 将原文的最低项控制推广到任意复子空间，得到由子空间翻转缺陷控制的共同非零重叠匹配；它能直接用于实际 $\mu_T$。另一方面，证明了一个针对同一图目标的障碍：总状态数至多翻倍的全标签反转对称化，就能使这些未受限制的局部行列式全部具有非零常数项，且使重叠匹配由字符基平凡满足。
+
+\textbf{结论边界。} 这不是扩张图存在小电路的反例，也不是 $\VP\ne\VNP$ 的证明。它精确排除了一条看似自然的直接迁移，并说明仍须利用同一双向相容流在标签限制下的联合信息。所有新推导给出完整条件；有限复算不代替一般证明。
+\end{minipage}
+\vfill
+{\small 复数域\quad 精确计算\quad 任意常数\quad 保留共享与抵消\par}
+\end{titlepage}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\vspace{6mm}
+\noindent\textbf{阅读顺序。} 第 1 节固定量词；第 2 节提炼 AA 的数学机制；第 3 节是严格迁移；第 4 节记录全部多路核；第 5 节证明成本二倍的障碍；第 6 节核算直接应用与限制的成本；第 7 节回到原下界。附录补充证书链与可复算例子。
+\newpage
+\input{sections/01_model_status}
+\input{sections/02_aa_mechanism}
+\input{sections/03_subspace_transfer}
+\input{sections/04_source_polynomial}
+\input{sections/05_symmetry_obstruction}
+\input{sections/06_other_obstructions}
+\input{sections/07_consequences}
+\appendix
+\input{sections/08_certificates_checks}
+\input{references}
+\end{document}

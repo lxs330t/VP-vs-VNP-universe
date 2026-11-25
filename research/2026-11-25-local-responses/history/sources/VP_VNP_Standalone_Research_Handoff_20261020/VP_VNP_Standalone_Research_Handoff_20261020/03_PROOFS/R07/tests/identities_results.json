@@ -1,0 +1,94 @@
+{
+  "apolar_syzygy_block": [
+    {
+      "sign": -1,
+      "generator_component_dimension": 24,
+      "image_rank": 6,
+      "kernel_dimension": 18,
+      "linear_generated_rank": 17,
+      "rank_after_adjoining_rho": 18,
+      "functional_on_rho": 2
+    },
+    {
+      "sign": 1,
+      "generator_component_dimension": 24,
+      "image_rank": 6,
+      "kernel_dimension": 18,
+      "linear_generated_rank": 18,
+      "rank_after_adjoining_rho": 18
+    }
+  ],
+  "gaussian_middle_catalecticants": [
+    {
+      "N": 2,
+      "m": 2,
+      "dimension": 3,
+      "middle_rank": 3
+    },
+    {
+      "N": 3,
+      "m": 2,
+      "dimension": 6,
+      "middle_rank": 6
+    },
+    {
+      "N": 3,
+      "m": 3,
+      "dimension": 10,
+      "middle_rank": 10
+    },
+    {
+      "N": 4,
+      "m": 3,
+      "dimension": 20,
+      "middle_rank": 20
+    }
+  ],
+  "easy_product_quadrics_vs_permanent": [
+    {
+      "n": 4,
+      "N": 16,
+      "state_upper": 2,
+      "MC_upper": 17,
+      "easy_beta_2_4_lower": 1225,
+      "permanent_beta_2_4": 12,
+      "ratio": "1225/12"
+    },
+    {
+      "n": 6,
+      "N": 36,
+      "state_upper": 4,
+      "MC_upper": 38,
+      "easy_beta_2_4_lower": 17787,
+      "permanent_beta_2_4": 450,
+      "ratio": "5929/150"
+    },
+    {
+      "n": 8,
+      "N": 64,
+      "state_upper": 6,
+      "MC_upper": 67,
+      "easy_beta_2_4_lower": 109350,
+      "permanent_beta_2_4": 3920,
+      "ratio": "10935/392"
+    },
+    {
+      "n": 10,
+      "N": 100,
+      "state_upper": 8,
+      "MC_upper": 104,
+      "easy_beta_2_4_lower": 436810,
+      "permanent_beta_2_4": 18900,
+      "ratio": "43681/1890"
+    },
+    {
+      "n": 20,
+      "N": 400,
+      "state_upper": 18,
+      "MC_upper": 409,
+      "easy_beta_2_4_lower": 30184245,
+      "permanent_beta_2_4": 1841100,
+      "ratio": "2012283/122740"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+\section{兼容切分的无维数损失正规化}
+\label{sec:laminar-normalization}
+
+本节给出一般交叉切分问题的一个正面校准。它允许多个切分，也允许原始分解中任意复系数与抵消；限制在于，这些切分能够同时选择一侧，使所选子集构成层状族。
+
+令 $\mathcal H=\bigotimes_{v=1}^k\mathcal H_v$ 为有限维复 Hilbert 空间。集合族 $\mathcal L\subseteq 2^{[k]}$ 称为层状的（laminar），若任意两个成员 $S,T$ 满足 $S\subseteq T$、$T\subseteq S$ 或 $S\cap T=\varnothing$。所有成员均假定非空且不等于 $[k]$。
+
+对允许的切分族 $\mathcal B$，定义其原子范数
+\[
+\gamma_{\mathcal B}(F)=\inf\left\{\sum_j|c_j|:
+F=\sum_jc_ja_j\otimes b_j,
+\ \|a_j\|_2=\|b_j\|_2=1,
+\ S_j\mid S_j^c\in\mathcal B\right\}.
+\]
+这里允许任意有限项数，故没有把固定表达式的系数范数误认成最优原子范数。
+
+\begin{theorem}[层状切分的正交正规化]\label{thm:laminar-normalization}
+设 $\mathcal L$ 层状，每个 $S\in\mathcal L$ 的切分均被 $\mathcal B$ 允许。给定 $A_S\subseteq\mathcal H_S$，令 $p_S=\dim A_S$，且
+\[
+F\in\mathcal W:=\sum_{S\in\mathcal L}A_S\otimes\mathcal H_{S^c},
+\qquad r=\sum_{S\in\mathcal L}p_S.
+\]
+则存在两两正交的张量 $F_S$，满足
+\[
+F=\sum_{S\in\mathcal L}F_S,
+\qquad \operatorname{rank}_{S\mid S^c}(F_S)\le p_S.
+\]
+特别地，
+\begin{equation}\label{eq:laminar-gamma}
+\boxed{\gamma_{\mathcal B}(F)\le\sqrt r\,\|F\|_2.}
+\end{equation}
+此式与所有局部维数无关。
+\end{theorem}
+
+\begin{proof}
+对每个 $S\in\mathcal L$，在 $\mathcal H_S$ 中置
+\[
+\mathcal D_S=\sum_{\substack{T\in\mathcal L\\T\subsetneq S}}
+A_T\otimes\mathcal H_{S\setminus T},
+\qquad
+\widetilde A_S=(I-P_{\mathcal D_S})A_S.
+\]
+空和定义为零空间。显然 $\dim\widetilde A_S\le p_S$。此外，任意 $a\in A_S$ 可写为
+\[
+a=(I-P_{\mathcal D_S})a+P_{\mathcal D_S}a
+\in \widetilde A_S+\mathcal D_S,
+\]
+而 $\widetilde A_S\subseteq A_S+\mathcal D_S$。按包含关系从小到大归纳，得到
+\begin{equation}\label{eq:laminar-sum-preserved}
+\mathcal W=\sum_{S\in\mathcal L}
+\widetilde A_S\otimes\mathcal H_{S^c}.
+\end{equation}
+
+令
+\[
+P_S=P_{\widetilde A_S}\otimes I_{S^c}.
+\]
+这些是全空间 $\mathcal H$ 上的正交投影。若 $S\cap T=\varnothing$，它们作用于不交的局部因子，所以 $P_SP_T=P_TP_S$。若 $S\subsetneq T$，则
+\[
+\widetilde A_S\otimes\mathcal H_{T\setminus S}
+\subseteq \mathcal D_T,
+\qquad \widetilde A_T\perp\mathcal D_T.
+\]
+第一项包含关系来自
+$\widetilde A_S\subseteq A_S+\mathcal D_S$，其中所有原始支持均位于 $T$ 的严格后代。因此
+\[
+P_SP_T=P_TP_S=0.
+\]
+层状性保证这穷尽所有两两关系，故所有 $P_S$ 可交换。
+
+任取一个线性排序 $S_1,\ldots,S_m$，并定义
+\[
+Q_j=P_{S_j}\prod_{i<j}(I-P_{S_i}).
+\]
+因为投影可交换，$Q_j$ 仍为正交投影，并且 $Q_iQ_j=0$ 对 $i\ne j$ 成立。望远镜恒等式给出
+\[
+\sum_{j=1}^mQ_j=I-\prod_{j=1}^m(I-P_{S_j})=P_{\mathcal W},
+\]
+最后一个等式使用 \eqref{eq:laminar-sum-preserved}。令 $F_{S_j}=Q_jF$，则
+\[
+F=\sum_jF_{S_j},\qquad
+\sum_j\|F_{S_j}\|_2^2=\|F\|_2^2,
+\qquad F_{S_j}\in\widetilde A_{S_j}\otimes\mathcal H_{S_j^c}.
+\]
+所以每个分量在其对应切分上的 Schmidt 秩至多 $p_{S_j}$。写出该切分上的 Schmidt 分解，并以 Cauchy--Schwarz 控制奇异值之和：
+\[
+\gamma_{\mathcal B}(F_{S_j})
+\le\|\operatorname{Flat}_{S_j}(F_{S_j})\|_*
+\le\sqrt{p_{S_j}}\,\|F_{S_j}\|_2.
+\]
+再次使用 Cauchy--Schwarz，
+\[
+\gamma_{\mathcal B}(F)
+\le\sum_j\sqrt{p_{S_j}}\,\|F_{S_j}\|_2
+\le\sqrt{\sum_jp_{S_j}}\,
+\sqrt{\sum_j\|F_{S_j}\|_2^2}
+=\sqrt r\,\|F\|_2.
+\]
+这证明了全部断言。
+\end{proof}
+
+\begin{corollary}[层状支持的谱并集界]\label{cor:laminar-support-union}
+在定理的记号下，对任意单位张量 $\Psi$，令
+$\rho_S=\operatorname{Tr}_{S^c}|\Psi\rangle\langle\Psi|$。则
+\begin{equation}\label{eq:laminar-support-union}
+\boxed{\|P_{\mathcal W}\Psi\|_2^2
+\le\sum_{S\in\mathcal L}p_S\|\rho_S\|_\infty.}
+\end{equation}
+\end{corollary}
+\begin{proof}
+使用上证的互相正交投影 $Q_j$，以及
+$0\le Q_j\le P_{\widetilde A_{S_j}}\otimes I_{S_j^c}$，有
+\[
+\langle\Psi,P_{\mathcal W}\Psi\rangle
+=\sum_j\langle\Psi,Q_j\Psi\rangle
+\le\sum_j\operatorname{Tr}(\rho_{S_j}P_{\widetilde A_{S_j}})
+\le\sum_jp_{S_j}\|\rho_{S_j}\|_\infty.
+\]
+\end{proof}
+
+\paragraph{对任意给定分解的应用。}
+若 $F=\sum_iX_i$ 且每个 $X_i$ 沿某个层状切分 $S_i\mid S_i^c$ 的矩阵秩为 $r_i$，将同一切分的左支持取线性张成，便得到 $p_S\le\sum_{i:S_i=S}r_i$。因此定理的总预算至多 $\sum_ir_i$。正规化允许改变支持，但不会增加每个切分聚合后的秩预算。
+
+\paragraph{未定向切分的兼容性。}
+若任意两个未定向切分 $S\mid S^c,T\mid T^c$ 的四个交集
+$S\cap T,S\cap T^c,S^c\cap T,S^c\cap T^c$ 中至少一个为空，称这些切分两两兼容。固定一个根 party，并将每个切分定向为不含根的一侧。这时任何两个所选侧的补集交集都含根；兼容性因此强制其余三个交集之一为空，即两侧嵌套或不交。所以它们自动形成层状族，定理适用。
+
+\paragraph{对图目标的严格结论。}
+设单位图目标 $\Psi$ 满足本项目已经证明的精确原子范数公式
+\[
+\gamma_{\mathcal B}(\Psi)=n^{b/2},
+\qquad b=\min_{S\mid S^c\in\mathcal B}b_H(S).
+\]
+若 $\Psi$ 的一个分解只使用两两兼容的允许切分，且总切分秩为 $r$，则
+\[
+n^{b/2}\le\sqrt r,
+\qquad \boxed{r\ge n^b.}
+\]
+更一般地，若这些层状支持能够将 $\Psi$ 逼近到 Hilbert 范数误差 $\zeta<1$，谱并集界直接给出
+\[
+\boxed{1-\zeta^2\le\sum_{S\in\mathcal L}p_Sn^{-b_H(S)}\le rn^{-b}.}
+\]
+这不是一般式 (52) 的下界：交叉切分缺少上述可交换投影结构，不能沿用正交化。该特例清楚表明，困难并非仅在切分数量，而在同源支持投影的非交换交叉关系。

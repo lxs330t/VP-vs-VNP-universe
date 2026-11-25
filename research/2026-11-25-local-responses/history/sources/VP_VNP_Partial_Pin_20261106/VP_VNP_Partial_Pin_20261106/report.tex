@@ -1,0 +1,37 @@
+\input{preamble}
+\begin{document}
+\begin{titlepage}
+\vspace*{13mm}
+{\sffamily\Large 新方法研究项目\par}
+\vspace{12mm}
+{\sffamily\huge\bfseries VP vs VNP：\par 部分标签固定与真实电路重组\par}
+\vspace{8mm}
+{\Large 覆盖证书、公式正规化、跨切分修正与有限阶缺陷障碍\par}
+\vspace{10mm}
+{\large 集中理论推导报告\par 2026 年 11 月 6 日\par}
+\vfill
+\noindent\textbf{结论状态。}本报告没有证明或证伪扩张图专属的
+$\exp(O(k\log k))L^{O(\log k)}$ 部分标签固定重组命题，未证明一般电路超多项式下界，也未分离 $\VP$ 与 $\VNP$。
+本轮给出：部分固定的加权覆盖及退化稳定性；显式编码证书；按切分合并后的零额外项数正规化；
+局部一致公式的零门数增长正规化及坏顶点预算；以及通用投影、原始上下文计数和有限阶理想近似的明确反例。
+一般模型的定量重组仍是待证核心。
+
+\noindent\textbf{更弱目标。}在上述预算下，每项固定 $t(k)=\omega(\log k)$ 个边界标签就已足够；
+不必先证明线性多个标签固定。报告严格区分强双侧固定、合法支持固定和单纯的标签一致性。
+
+\noindent\textbf{新颖性口径。}文献定理、项目既有接口、本轮自含推导和待证命题分别标注。
+“本轮推导”不表示已确认文献首创，也不表示已经外部同行评审。
+\end{titlepage}
+\tableofcontents
+\newpage
+\input{sections/01_model}
+\input{sections/02_cover}
+\input{sections/03_grouped_frontier}
+\input{sections/04_formula}
+\input{sections/05_ideal_lifts}
+\input{sections/06_projection_cost}
+\input{sections/07_counterexamples}
+\input{sections/08_literature}
+\input{sections/09_next}
+\input{references}
+\end{document}

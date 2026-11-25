@@ -1,0 +1,49 @@
+\input{preamble}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{19mm}
+{\sffamily\LARGE VP vs VNP 集中研究报告\par}
+\vspace{8mm}
+{\sffamily\Huge 共同支撑流与精确抵消\par}
+\vspace{7mm}
+{\Large 从任意精确提升到双向相容的实际状态\par}
+\vspace{14mm}
+{\large 2026 年 11 月 8 日\par}
+\vspace{14mm}
+\begin{minipage}{0.88\textwidth}
+\textbf{本轮结论。} 对每个实际有类型 ABP，可以在不增加状态数、保持交换输出精确不变的前提下，同时消除前向与后向的线性冗余。正规化后，每个节点的原生切分秩恰等于该处状态维数；相邻节点之间必须存在同时属于两端实际系数支持的边流。反过来，这些相容流方程足以重构同一套转移。
+
+这给出了一个有完整来源、可逐边核查的联合约束。它排除了各层分别正确、秩都很低却不能由共同转移生成的伪前沿。经典矩阵秩恒等式进一步精确刻画了一个共同切口上的抵消冗余，但尚未支付不同原生切口之间的对齐成本。
+
+\textbf{没有完成的部分。} 本轮未证明对扩张图目标的所有精确提升都有 $\rR(q)\ge n^{c(\log k)^2}$，因而没有证明 $\VP\ne\VNP$。本报告交付的是完整结构定理、确切反例、可迁移的目标表示，以及它们的准确参数后果。
+
+\textbf{证据分层。} 明确区分文献定理、本轮自含推导和仍未解决的下界。所谓“本轮推导”不表示经过原创性检索后的首创声明。有限程序只核验公式和指标，不代替一般证明。
+\end{minipage}
+\vfill
+{\small 复数域\quad 精确计算\quad 任意复常数\quad 允许共享与抵消\par}
+\end{titlepage}
+\setcounter{tocdepth}{1}
+\hypersetup{bookmarksdepth=2}
+\tableofcontents
+\vspace{8mm}
+\section*{阅读指引}
+\textbf{主结果先读第 2 节。} 语义压缩、节点精确秩、相容流的双向重构及其线性对偶，构成本轮关于真实共同生成机制的完整结论。
+
+\textbf{再读第 3、5、8 节的反例。} 它们分别说明最优状态中可以发生的斜投影抵消、多顺序与所有平衡切分高秩的兼容性，以及部分对称平均的真实成本。每个反例都明确写出被否定的量词范围。
+
+\textbf{目标迁移读第 4、6、7、9 节。} 这里整理左右标签系统、GHZ/EPR 限制、图相关局部顺序分类和文献工具的准确参数。
+
+\textbf{一般电路后果与剩余问题见第 10 节。} 其中保留原有超多项式门槛，明确本轮尚未完成一般分离。附录给出有限精确复算的范围与入口。
+\newpage
+\input{sections/01_model}
+\input{sections/02_compatible_flows}
+\input{sections/03_rank_and_syzygies}
+\input{sections/04_target_and_orders}
+\input{sections/05_projection_cost}
+\input{sections/06_literature}
+\input{sections/07_conclusion}
+\appendix
+\input{sections/08_checks}
+\input{references}
+\end{document}

@@ -1,0 +1,27 @@
+{
+  "classification_proved_in_report": "Exact homogeneous MC<=3 cubic iff p=ell Q with rank(Q)<=4",
+  "N3_exact_class_dimension": 8,
+  "N3_projected_class_closure_dimension": 10,
+  "projected_full_rank_tangent_basis": "7 mixed cubics at xyz plus s^2 x,s^2 y,s^2 z at s^3",
+  "tangent_rank_over_Q": 10,
+  "Hesse_identity_exact_Zomega": "prod_j=0,1,2 (x+omega^j y+omega^(2j) z)=x^3+y^3+z^3-3xyz",
+  "Fermat3_exact_MC": 4,
+  "Fermat3_projected_MC": 3,
+  "discriminant_certificate_degree": 12,
+  "discriminant_GL3_partition": [
+    12,
+    12,
+    12
+  ],
+  "det12_isotypic_multiplicity": 2,
+  "weyl_formula_weight_counts": {
+    "(12, 12, 12)": 2204,
+    "(12, 13, 11)": 2137,
+    "(13, 11, 12)": 2137,
+    "(13, 13, 10)": 2022,
+    "(14, 11, 11)": 2036,
+    "(14, 12, 10)": 1986
+  },
+  "ambient_12copy_dimension": 293930,
+  "status": "Finite exact calibration; no new permanent asymptotic lower bound"
+}

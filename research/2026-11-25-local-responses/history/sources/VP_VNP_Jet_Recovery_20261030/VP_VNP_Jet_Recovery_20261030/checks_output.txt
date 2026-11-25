@@ -1,0 +1,98 @@
+{
+  "Hermite_Gram": [
+    {
+      "nodes": [
+        1
+      ],
+      "orders": [
+        1
+      ],
+      "det": "1"
+    },
+    {
+      "nodes": [
+        2
+      ],
+      "orders": [
+        3
+      ],
+      "det": "-64"
+    },
+    {
+      "nodes": [
+        1,
+        2
+      ],
+      "orders": [
+        2,
+        2
+      ],
+      "det": "64"
+    },
+    {
+      "nodes": [
+        1,
+        2
+      ],
+      "orders": [
+        3,
+        3
+      ],
+      "det": "-32768"
+    },
+    {
+      "nodes": [
+        -2,
+        1,
+        3
+      ],
+      "orders": [
+        2,
+        1,
+        2
+      ],
+      "det": "1679616"
+    }
+  ],
+  "cubic_x4_lift": {
+    "auxiliary_variables": 12,
+    "Hessian_det": "1073741824"
+  },
+  "shared_source": {
+    "auxiliary_variables": 12,
+    "base_Hessian_det": "1",
+    "coefficient_multipliers": [
+      1,
+      4,
+      6
+    ]
+  },
+  "permanent_Ryser_Kronecker_row_scaling": [
+    {
+      "n": 1,
+      "permutation_monomials": 1,
+      "Kronecker_target": 1
+    },
+    {
+      "n": 2,
+      "permutation_monomials": 2,
+      "Kronecker_target": 4
+    },
+    {
+      "n": 3,
+      "permutation_monomials": 6,
+      "Kronecker_target": 21
+    },
+    {
+      "n": 4,
+      "permutation_monomials": 24,
+      "Kronecker_target": 156
+    }
+  ],
+  "failure_boundaries": {
+    "constant_coefficient_pairing_degenerate": true,
+    "two_direction_first_jet_pairing_degenerate": true,
+    "sharp_pole_threshold_ed": 6
+  },
+  "status": "All exact finite checks passed; general proofs are in report.tex."
+}

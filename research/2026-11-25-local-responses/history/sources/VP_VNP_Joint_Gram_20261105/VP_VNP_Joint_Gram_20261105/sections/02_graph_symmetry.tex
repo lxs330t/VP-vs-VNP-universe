@@ -1,0 +1,417 @@
+\section{保留项数的环面极限平面，以及图目标的零权支撑}
+\label{sec:torus-secant-planes}
+
+本节区分两个不同的对称化层次：边界分解的\emph{总极限平面}可以保持维数地取为环面不变；
+原来的每个切分乘积块则不能据此取为不变。
+对逐块稳定以及较弱的真实总支撑稳定，我们分别给出图目标的完整联合 Gram 界；
+一般极限平面中出现的 jet 方向仍是两者无法自动覆盖的情形。
+
+这一思路与 Buczy\'nska--Buczy\'nski \cite{BB} 的固定理想方法一致：
+\emph{Apolarity, border rank and multigraded Hilbert scheme}，
+arXiv:1910.01944v2，Theorem 4.3 和 Corollary 4.5，使用射影参数空间上的固定点。
+该文的完整 border-apolarity 定理针对光滑射影 toric 基簇；
+这里的允许原子簇是许多不同 Segre 簇之并，故以下平面级结论直接证明，
+不将该文的完整理想刻画未经核查地套到该可约并上。
+参考原文：\url{https://arxiv.org/pdf/1910.01944}。
+
+\subsection{极限割平面的严格保 \texorpdfstring{$r$}{r} 对称化}
+
+令 $\mathcal H$ 为 $N$ 维复向量空间，
+$X\subseteq\mathbb P\mathcal H$ 为张成整个 $\mathcal H$ 的射影代数集。
+在本题中，$X$ 是所有允许平衡切分的二因子 Segre 簇之并。
+取整数 $1\le r\le N$，定义
+\[
+\mathcal S_r(X)
+=\overline{\left\{
+\operatorname{span}(a_1,\ldots,a_r):
+[a_j]\in X,\ a_1,\ldots,a_r\text{ 线性无关}
+\right\}}
+\ \subseteq\operatorname{Gr}(r,\mathcal H).
+\]
+闭包可以取复欧氏闭包或 Zariski 闭包，两者在这里相同。
+这里 $r$ 指向量子空间维数，对应射影中的 $r-1$ 维平面。
+
+\begin{lemma}[边界秩与极限平面]
+\label{lem:secant-plane-border-equivalence}
+对非零 $T\in\mathcal H$，以下两项等价：
+\[
+\underline{\operatorname{rank}}_X(T)\le r;
+\qquad
+\exists W\in\mathcal S_r(X)\text{ 使 }T\in W.
+\]
+而且每个 $W\in\mathcal S_r(X)$ 的全部向量均有边界 $X$ 秩至多 $r$。
+\end{lemma}
+\begin{proof}
+设 $T_j\to T$，每个 $T_j$ 为至多 $r$ 个原子的线性组合。
+其原子张成空间的维数可能小于 $r$。
+因为 $X$ 张成整个 $\mathcal H$ 且 $r\le N$，可以逐次添加不在已有空间中的原子，
+把它补成由 $r$ 个独立原子张成的 $r$ 维空间 $W_j$；添加原子的系数取零即可。
+Grassmannian 在复欧氏拓扑下紧，故取子列使 $W_j\to W$。
+由包含关系的闭性，$T\in W$，且 $W\in\mathcal S_r(X)$。
+
+反之，取 $W_j$ 为上述独立原子平面，$W_j\to W$。
+选任意 Hermitian 内积，对 $w\in W$ 置 $w_j=P_{W_j}w$。
+Grassmannian 收敛等价于正交投影收敛，所以 $w_j\to w$。
+每个 $w_j\in W_j$ 为至多 $r$ 个允许原子的线性组合，故其极限的边界秩至多 $r$。
+\end{proof}
+
+\begin{theorem}[固定极限平面，不固定原始原子]
+\label{thm:torus-fixed-secant-plane}
+令复代数环面 $K\cong(\mathbb C^*)^s$ 线性作用于 $\mathcal H$，保持 $X$，
+并保持目标一维子空间 $\mathbb CT$。
+若 $\underline{\operatorname{rank}}_X(T)\le r\le N$，则存在
+\[
+\boxed{
+W\in\mathcal S_r(X),\qquad T\in W,\qquad KW=W,\qquad\dim W=r.
+}
+\]
+特别地 $W=\bigoplus_\chi W_\chi$ 可以按环面权分解。
+\end{theorem}
+\begin{proof}
+由前一引理，集合
+\[
+\mathcal F_{T,r}=
+\{W\in\mathcal S_r(X):T\in W\}
+\]
+非空。它是射影闭集：在 Pl\"ucker 嵌入
+$\operatorname{Gr}(r,\mathcal H)\hookrightarrow\mathbb P(\bigwedge^r\mathcal H)$ 下，
+条件 $T\in W$ 等价于 $T\wedge w=0$，其中 $[w]$ 为对应的 Pl\"ucker 坐标。
+因为 $K$ 保持 $X$ 和 $\mathbb CT$，该集合也为 $K$ 稳定。
+
+任取其中的 $W$，将非零 Pl\"ucker 向量分解为有限个权分量
+$w=\sum_\chi w_\chi$。
+选择整向量 $u\in\mathbb Z^s$，使 $\langle u,\chi\rangle$
+在所有非零分量对应的不同权上互不相同；只需避开有限多个真超平面即可。
+对一参数子群 $\lambda_u(t)$，若 $\chi_0$ 使该整数最小，则
+\[
+\lim_{t\to0}[\lambda_u(t)w]=[w_{\chi_0}].
+\]
+该极限仍位于闭集 $\mathcal F_{T,r}$ 中，故其 Pl\"ucker 向量仍可分解，
+对应某个 $r$ 维空间 $W_0$。
+$w_{\chi_0}$ 为单个权向量，所以其射影点被全部 $K$ 固定，亦即 $KW_0=W_0$。
+\end{proof}
+
+\paragraph{不能从定理省略的限制。}
+定理只得到一个不变的\emph{极限平面}，不保证它有 $r$ 个实际允许原子作为基，
+也不保证原来的每个切分块各自不变。
+极限平面可能含有碰撞原子产生的导数或更高阶 jet 方向。
+另外，定理保持的是 $T\in W$ 这一精确边界可行性。
+一般复环面元素不是酉变换，因此上述极限不能直接用于保持
+$\|P_W\Psi\|^2<1$ 时的定量相关值。
+原子分量的权、Taylor 阶数及将总空间重新分配到切分块的成本，均未由该定理控制。
+
+\paragraph{最小的警示例。}
+即使只有一个二因子 Segre 簇，这一区别也真实存在。
+在 $\mathbb C^2\otimes\mathbb C^2$ 中，
+\[
+W_\varepsilon=
+\operatorname{span}\{e_0\otimes e_0,
+(e_0+\varepsilon e_1)\otimes(e_0+\varepsilon e_1)\}
+\longrightarrow
+W=\operatorname{span}\{e_0\otimes e_0,
+e_0\otimes e_1+e_1\otimes e_0\}.
+\]
+环面作用
+$\operatorname{diag}(s^{-1},1)\otimes\operatorname{diag}(1,s)$
+保持 $W$，并逐点固定第二个基向量。
+但 $W$ 中的一般向量对应矩阵
+\[
+\begin{pmatrix}a&b\\ b&0\end{pmatrix},\qquad\det=-b^2,
+\]
+所以唯一的秩一方向是 $b=0$。
+因此 $W$ 是环面不变的二割极限平面，却不能由两个实际秩一原子张成。
+这说明不能把 ``固定极限平面'' 自动替换为 ``固定的真实原子张成空间''；
+它并不否定后文针对图目标的任何下界。
+
+\subsection{图环面的零权空间恰为一致标签空间}
+
+令 $H=(V,E)$ 为没有孤立顶点的有限无向简单图，$|E|=k$。
+每条边 $e=\{u,v\}$ 对应完整 party
+\[
+\mathcal H_e=\mathbb C^n_{u,e}\otimes\mathbb C^n_{v,e},
+\qquad
+\mathcal H=\bigotimes_{e\in E}\mathcal H_e.
+\]
+标准基向量以每个 incidence $(v,e)$ 的标签
+$\omega_{v,e}\in[n]$ 编号。
+对顶点赋值 $\sigma:V\to[n]$，令 $g_\sigma$ 为所有相邻 incidence 都取
+$\omega_{v,e}=\sigma(v)$ 的基向量。
+归一化图目标为
+\[
+\Psi_H=n^{-|V|/2}\sum_{\sigma\in[n]^V}g_\sigma.
+\]
+
+定义对角环面
+\[
+K_H=
+\left\{(t_{v,e,a})\in(\mathbb C^*)^{2kn}:
+\prod_{e\ni v}t_{v,e,a}=1\quad\forall v\in V,\ a\in[n]
+\right\},
+\]
+其在 incidence 基向量上的作用为
+$|a\rangle_{v,e}\mapsto t_{v,e,a}|a\rangle_{v,e}$。
+在加性一参数记法中，这正是每个 $(v,a)$ 的半边权重之和为零。
+此作用按完整边 parties 张量分解，故保持每个允许切分的 Segre 原子簇。
+它逐点固定每个 $g_\sigma$，因而固定 $\Psi_H$。
+
+\begin{lemma}[零权基的精确刻画]
+\label{lem:graph-torus-zero-weight}
+图环面的零权空间为
+\[
+\boxed{
+\mathcal H_0=\operatorname{span}\{g_\sigma:\sigma\in[n]^V\},
+\qquad \dim\mathcal H_0=n^{|V|}.
+}
+\]
+因此零权条件强制图标签一致，但不把目标唯一化为一条直线。
+\end{lemma}
+\begin{proof}
+一个标准基向量的权在每个 $(v,a)$ 上由整数向量
+$c_e=\mathbf1\{\omega_{v,e}=a\}$ 给出。
+该角色在 $\prod_{e\ni v}t_{v,e,a}=1$ 的子环面上恒为 $1$，
+当且仅当 $(c_e)_{e\ni v}$ 是全一向量的整数倍。
+因为 $c_e\in\{0,1\}$，所以对每个 $a$，要么没有 incidence 取 $a$，
+要么全部 incidence 取 $a$。
+这恰好意味着每个顶点的 incidence 标签全部相同。
+无孤立顶点保证不同 $\sigma$ 给出不同标准基向量，故维数公式成立。
+\end{proof}
+
+\subsection{原始块逐块不变时，联合 Gram 界完全闭合}
+
+对边切分 $S\mid S^c$ 定义顶点边界
+\[
+\partial S=\{v:0<|S\cap\delta(v)|<\deg(v)\}.
+\]
+记 $V_S^\circ=\{v:\delta(v)\subseteq S\}$ 为所有 incident 边均在 $S$ 的顶点。
+对 $\alpha\in[n]^{\partial S}$，令 $\mathcal L_{S,\alpha}$ 为下述半侧基向量的张成空间：
+每个 $v\in V_S^\circ$ 的 incidence 标签一致，但该标签任意；
+每个边界顶点 $v$ 的 $S$ 侧 incidence 标签均为指定 $\alpha_v$。
+于是
+\[
+\dim\mathcal L_{S,\alpha}=n^{|V_S^\circ|}.
+\]
+该空间是一个完整的 $K_H$ 权空间，对应角色
+\[
+\lambda_{S,\alpha}(t)=
+\prod_{v\in\partial S}\prod_{e\in S\cap\delta(v)}t_{v,e,\alpha_v}.
+\]
+不同 $\alpha$ 的角色互不相同。
+补侧空间 $\mathcal L_{S^c,\alpha}$ 的角色为 $\lambda_{S,\alpha}^{-1}$。
+
+这些是\emph{所有}能跨两侧配对成全局零权的半侧权空间。
+理由是：对于边界顶点，未包含的 incidence 的指数均为零，
+所以比较两个半侧角色时，模掉全一向量关系不会产生新的相等；
+而全局零权又由引理 \ref{lem:graph-torus-zero-weight} 强制所有 incidence 标签一致。
+因此有精确的正交分解
+\[
+\mathcal H_0=
+\bigoplus_{\alpha\in[n]^{\partial S}}
+\mathcal L_{S,\alpha}\otimes\mathcal L_{S^c,\alpha}.
+\]
+
+\begin{theorem}[逐块环面不变的联合支撑界]
+\label{thm:torus-blockwise-gram}
+给定任意允许切分 $S_i\mid S_i^c$，令
+$A_i\subseteq\mathcal H_{S_i}$、$B_i\subseteq\mathcal H_{S_i^c}$，
+$\dim A_i,\dim B_i\le p_i$，且每个 $A_i,B_i$ 都为 $K_H$ 稳定子空间。
+令 $U=\sum_i A_i\otimes B_i$，$r=\sum_i p_i$，
+$b=\min_{S\in\mathcal B}|\partial S|$。则
+\begin{equation}\label{eq:torus-blockwise-gram}
+\boxed{
+\|P_U\Psi_H\|^2
+\le\min\left(1,\sum_i p_i n^{-|\partial S_i|}\right)
+\le\min(1,rn^{-b}).
+}
+\end{equation}
+该界允许任意多种切分、任意复系数和任意块间抵消。
+对合成映射 $\Phi$，左侧就是 $z^*G^+z$。
+\end{theorem}
+\begin{proof}
+环面表示完全可约，因此 $A_i,B_i$ 分解为各自权空间的直和。
+令
+\[
+\mathcal Q_i=
+\{\alpha\in[n]^{\partial S_i}:
+A_i\cap\mathcal L_{S_i,\alpha}\ne0,
+\ B_i\cap\mathcal L_{S_i^c,\alpha}\ne0\}.
+\]
+各 $\alpha$ 对应不同的半侧权，故
+\[
+q_i:=|\mathcal Q_i|
+\le\min(\dim A_i,\dim B_i)\le p_i.
+\]
+第 $i$ 块的零权部分恰为
+\[
+(A_i\otimes B_i)_0=
+\bigoplus_{\alpha\in\mathcal Q_i}
+(A_i\cap\mathcal L_{S_i,\alpha})\otimes
+(B_i\cap\mathcal L_{S_i^c,\alpha}).
+\]
+所以它的标准坐标支撑包含于 $q_i$ 个柱集
+\[
+\mathcal C_{S_i,\alpha}
+=\{\sigma\in[n]^V:\sigma|_{\partial S_i}=\alpha\},
+\qquad
+|\mathcal C_{S_i,\alpha}|=n^{|V|-|\partial S_i|}.
+\]
+
+因每块稳定，总空间 $U$ 也稳定。
+取 $K_H$ 的最大紧子环面，其作用在标准内积下酉，
+所以 $P_U$ 与该作用交换，且 $\Psi_H\in\mathcal H_0$ 意味着
+$P_U\Psi_H\in U_0$。
+而 $U_0=\sum_i(A_i\otimes B_i)_0$ 的坐标支撑包含于所有上述柱集之并。
+在均匀目标 $\Psi_H$ 中，每个柱集的平方质量为 $n^{-|\partial S_i|}$。
+投影到任意包含于该坐标支撑的线性空间，其平方范数不超过投影到整个坐标支撑的平方范数。
+最后用并集计数，得到
+\[
+\|P_U\Psi_H\|^2
+\le n^{-|V|}\left|\bigcup_{i,\alpha\in\mathcal Q_i}
+\mathcal C_{S_i,\alpha}\right|
+\le\sum_i q_i n^{-|\partial S_i|}
+\le\sum_i p_i n^{-|\partial S_i|}.
+\]
+\end{proof}
+
+\subsection{进一步加强：只要求总支撑空间不变}
+
+\begin{theorem}[总空间环面稳定的原始 Gram 模型]
+\label{thm:torus-global-gram}
+沿用上述原始支撑 $A_i,B_i,p_i$，但不再要求各侧或各块分别稳定。
+只假设总空间
+\[
+U=\sum_{i=1}^m A_i\otimes B_i
+\]
+为 $K_H$ 稳定，且所有块非零。
+令 $d=\dim U$，$r=\sum_i p_i$。则存在整数
+$q_i\le\lfloor(d+1)/2\rfloor$，使
+\begin{equation}\label{eq:torus-global-gram}
+\boxed{
+\|P_U\Psi_H\|^2
+\le\min\left(1,\sum_i q_i n^{-|\partial S_i|}\right)
+\le\min\left(1,m\left\lfloor\frac{d+1}{2}\right\rfloor n^{-b}\right)
+\le\min(1,r^3n^{-b}).
+}
+\end{equation}
+其中使用了 $m\le r$ 与 $d\le\sum_i p_i^2\le r^2$。
+\end{theorem}
+\begin{proof}
+固定第 $i$ 块，记 $P_i$ 为所有使半侧权投影
+$\operatorname{pr}_{\lambda}(A_i)\ne0$ 的权之集合；同理定义 $Q_i$。
+从 $A_i$ 中取一个一般向量 $a$，则它同时激活 $P_i$ 中所有权：
+只需避开每个非零投影的核，这些核是有限多个真线性子空间。
+同样从 $B_i$ 中取同时激活 $Q_i$ 的 $b$。
+
+对于 $a\otimes b$，其非零总权集合恰为 Minkowski 和 $P_i+Q_i$。
+确切地说，同一总权 $\chi$ 的分量是
+\[
+\sum_{\lambda+\mu=\chi}a_\lambda\otimes b_\mu;
+\]
+不同有序对 $(\lambda,\mu)$ 位于不同半侧权空间的直和块，故不能互相抵消。
+不同总权的非零分量线性无关，而环面角色作为函数也线性无关，
+所以该原子的轨道张成空间维数恰为 $|P_i+Q_i|$。
+由于 $a\otimes b\in U$ 且 $U$ 稳定，故
+\[
+|P_i+Q_i|\le d.
+\tag{E}
+\]
+
+角色格是无挠阿贝尔群，对任意非空有限集合 $P,Q$ 有
+$|P+Q|\ge|P|+|Q|-1$。
+为看出这一点，选一个实线性泛函在 $P+Q$ 上取不同值，
+依其排序为 $p_1<\cdots<p_s$ 与 $q_1<\cdots<q_t$。
+链
+$p_1+q_1<\cdots<p_s+q_1<p_s+q_2<\cdots<p_s+q_t$
+给出 $s+t-1$ 个不同和。
+故 (E) 蕴含
+\[
+q_i:=|P_i\cap(-Q_i)|
+\le\min(|P_i|,|Q_i|)
+\le\left\lfloor\frac{d+1}{2}\right\rfloor.
+\]
+
+每个匹配的零权对 $(\lambda,-\lambda)$ 对应唯一边界赋值
+$\alpha\in[n]^{\partial S_i}$。
+因此 $P_0(A_i\otimes B_i)$ 的坐标支撑包含于 $q_i$ 个边界柱集。
+这里 $P_0$ 是零权正交投影；无需假设这些半侧权投影仍属于 $A_i,B_i$。
+只因总空间 $U$ 稳定，便有
+\[
+U_0=P_0U=\sum_i P_0(A_i\otimes B_i).
+\]
+于是定理 \ref{thm:torus-blockwise-gram} 中的同一柱集并计数直接适用，
+给出所述界。
+\end{proof}
+
+\begin{corollary}[由真实原子张成的不变割平面]
+\label{cor:actual-secant-torus}
+若 $W$ 为 $K_H$ 稳定，且由至多 $r$ 个实际允许平衡原子张成，
+则 $d=\dim W\le r$，并有
+\[
+\boxed{
+\|P_W\Psi_H\|^2
+\le\min\left(1,d\left\lfloor\frac{d+1}{2}\right\rfloor n^{-b}\right)
+\le\min(1,r^2n^{-b}).
+}
+\]
+\end{corollary}
+\begin{proof}
+从给定原子中选出 $d$ 个作为基。
+将每个基原子作为一个一维乘积块，应用定理 \ref{thm:torus-global-gram} 的中间界。
+\end{proof}
+
+\paragraph{有条件的有限 jet 计费。}
+还可保留一个更一般、但必须明确前提的结论。
+若 $K_H$ 稳定空间 $W$ 的维数为 $d$，
+且 $W$ 由 $s$ 个向量 $v_j\in W$ 张成，
+其中每个 $v_j$ 分别沿某个允许切分 $S_j$ 的矩阵秩至多 $q_j$，则
+\[
+\boxed{
+\|P_W\Psi_H\|^2
+\le\min\left(1,d\sum_{j=1}^s q_j n^{-|\partial S_j|}\right).
+}
+\]
+证明如下：$v_j$ 的非零总权至多 $d$ 个，因为其环面轨道张成空间包含于 $W$。
+有限个不同角色线性无关，所以可以选至多 $d$ 个环面元素，
+使 $P_0v_j$ 为这些元素作用于 $v_j$ 后的线性组合。
+每个环面元素沿 $S_j|S_j^c$ 分解为可逆局部作用，保持该切分的矩阵秩。
+因此
+$\operatorname{rank}_{S_j}(P_0v_j)\le d q_j$。
+零权矩阵按照不同边界赋值 $\alpha$ 分块对角，
+每个非零边界块至少贡献一个矩阵秩，故它支撑在至多 $d q_j$ 个柱集上。
+对所有 $j$ 取并即得结论。
+
+特别地，若 $d,s\le r$，且上述基向量确实是同一切分的二因子乘积曲线的
+至多 $h$ 阶 Taylor 系数，则卷积给出 $q_j\le h+1$，从而
+\[
+\|P_W\Psi_H\|^2\le\min(1,r^2(h+1)n^{-b}).
+\]
+但一般跨切分退化\emph{不保证}能选择这种基：
+提取常数项产生的各个切分 Taylor 项未必各自属于 $W$，
+总空间内的极限方向可能依靠不同切分曲线共同消去低阶项才出现。
+所以这不是只凭极点阶 $h$ 就得到的无条件界。
+
+\paragraph{一个明确且尚未闭合的接口。}
+当 $b=\Omega(k)$ 时，以上定理分别给出 $C=1,a=1,2,3$ 的正确强度，
+但都需要真实原子或原始乘积支撑位于一个环面稳定空间中。
+定理 \ref{thm:torus-fixed-secant-plane} 只提供包含目标的全局不变 $r$ 维\emph{极限}平面 $W$。
+该平面未必由 $r$ 个实际允许原子张成，不能直接使用推论 \ref{cor:actual-secant-torus}。
+真正需要控制的是：由 $r$ 个允许原子的共同极限生成的零权方向
+$W_0$，能否用总预算 $C(k)r^{a(k)}$ 的逐块不变乘积支撑包含，其中 $a(k)=o(k)$；
+或能否给出上段所要求的有限单切分秩基，并控制其总秩预算。
+如果能在这些特定极限平面上证明前一种转换，则
+\[
+1=\|P_W\Psi_H\|^2\le C(k)r^{a(k)}n^{-b}
+\]
+将给出所需边界平衡秩下界。
+但这项转换本身目前没有证明，不能把它作为免费的对称化。
+
+更直接的图特定研究对象是上述共同极限的边界标签支撑：
+普通零权乘积块最多携带 $p_i$ 个边界标签；
+碰撞原子形成的 jet 方向可能通过非零权的抵消获得更多零权标签。
+需要估计的是这种\emph{新增标签必须消耗多少共同极限维数或 Taylor 阶数}，
+并保留原始切分与共享关系。
+仅知道一个方向处在维数 $n^{|V|}$ 的零权空间、仅把全部非零权丢弃，
+或仅将单个原子作环面平均，均没有完成此成本估计。
+
+这一入口利用了图目标的实际 incidence 一致性，
+避开对一般张量不成立的无条件系数正规化；
+它仍是一项结构化的下界任务，尚非已得到的一般超多项式下界。

@@ -1,0 +1,36 @@
+{
+  "D": 4,
+  "encoded_target_support": 11,
+  "displayed_curve_coefficient_checks": true,
+  "respectful_cut_ranks_of_w": {
+    "S1": 7,
+    "S2": 7,
+    "S3": 7
+  },
+  "balanced_unoriented_cuts": 35,
+  "block_respecting_size3_representatives": [
+    [
+      1,
+      2,
+      3
+    ],
+    [
+      4,
+      5,
+      6
+    ],
+    [
+      4,
+      5,
+      7
+    ]
+  ],
+  "marker_idempotent_checks": true,
+  "marker_generator_characteristic_polynomial": "lambda*(-lambda + t)*(-lambda + 2*t)",
+  "raw_smith_exponents": [
+    0,
+    1,
+    2
+  ],
+  "warning": "Checks use block-code coordinates. Internal-party GHZ rank and universal-witness bounds are proved in TeX."
+}

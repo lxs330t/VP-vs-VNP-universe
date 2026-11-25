@@ -1,0 +1,109 @@
+\section{统一局部容量将共同谱点阈值改进到二次}
+\label{sec:uniform-capacity-spectral}
+
+原始图张量的每个边 party 都有相同的局部维数。对环替换得到的 EPR 图使用各自实际度数作为容量，会丢掉这一统一格式提供的空间。本节利用统一容量 $4$，将共同谱点支配的损失从 $q^8$ 改进为 $q^4$；转回原变量后，上限从 $n^{4+o(1)}$ 改进为 $n^{2+o(1)}$。这是对所指定谱点证书方法的能力校准，不是目标的平衡 partition rank 上界。
+
+\subsection{统一容量的极点分类}
+
+在 $k\ge2$ 个顶点的完全图上定义
+\begin{equation}\label{eq:uniform-four-polytope}
+\mathcal P_4=\left\{x\in\mathbb R_{\ge0}^{\binom k2}:
+\sum_{j\ne i}x_{ij}\le4\quad(i\in[k])\right\}.
+\end{equation}
+
+\begin{lemma}[统一容量极点]\label{lem:uniform-four-extremes}
+$\mathcal P_4$ 的每个极点的正支撑分量，只可能为
+\begin{enumerate}
+\item 一条容量为 $4$ 的单边；
+\item 一个各边容量均为 $2$ 的奇圈。
+\end{enumerate}
+此外允许孤立顶点。因此每个极点的全部容量均为整数。
+\end{lemma}
+\begin{proof}
+先复述极点正支撑的基本论证。设 $I$ 为紧顶点约束的集合。正支撑边对应的无向关联矩阵列，必须在 $I$ 的行上独立；否则可以沿一个非零核方向作充分小的正负扰动，保持非负性与所有非紧约束的余量，与极点性矛盾。因此每个含 $v$ 个顶点的正支撑连通分量至多有 $v$ 条边；连通性又保证至少有 $v-1$ 条边。偶圈会给出交替符号的列依赖，所以每个分量为树或奇单圈。
+
+树分量有 $v-1$ 条边，因此至多有一个非紧顶点。若树至少有三个顶点，其至少两个叶子中必有一个紧叶子。该叶子唯一的边容量必须为 $4$，便已经耗尽相邻顶点的全部容量。相邻顶点不能再有其他正容量边，与树连通且至少三个顶点矛盾。所以树分量只能是一条边，且它的容量为 $4$。
+
+奇单圈分量有 $v$ 条边，因此全部顶点约束均紧。若有悬挂树枝，就有一个紧叶子，上一段同样给出矛盾。因此该分量是纯奇圈。环上方程为
+\[
+x_{i-1}+x_i=4.
+\]
+沿环交替代入，奇长度强制每个 $x_i=2$。
+\end{proof}
+
+\begin{lemma}[只切开一个极点分量]\label{lem:uniform-four-balanced-cut}
+对每个 $\mathcal P_4$ 极点 $x$，存在 $|S|=\lfloor k/2\rfloor$，使
+\begin{equation}\label{eq:uniform-four-cut-cost}
+\boxed{\sum_{i\in S,j\notin S}x_{ij}\le4.}
+\end{equation}
+\end{lemma}
+\begin{proof}
+将正支撑图的各个连通分量依次排列；每个分量的顶点放在一起，奇圈内部按环顺序排列，孤立顶点视为单点分量。令 $S$ 为整个序列的前 $\lfloor k/2\rfloor$ 个顶点。至多一个分量部分落在 $S$ 中。若它是一条边，跨割容量为 $4$；若它是一个奇圈，$S$ 在圈内是一段非空真连续区间，因此跨过恰好两条容量为 $2$ 的边；若没有分量被部分切开，则跨割容量为零。这也覆盖 $k=2$ 的单边情形。
+\end{proof}
+
+\subsection{同一组原子共同支配所有谱点}
+
+设 $G$ 是 $k$ 个粗 parties 上的无自环多重图，且 $\Delta(G)\le4$。每个粗 party 统一放在 $\mathbb C^{q^4}$ 中，$q\ge2$ 为\emph{任意整数}。局部实际维数不足 $q^4$ 时使用标准坐标嵌入。定义 EPR 图张量 $E(G,q)$ 如前。
+
+\begin{theorem}[统一容量的共同谱点支配]\label{thm:uniform-four-spectrum}
+存在至多
+\[
+K\le\binom k2+1
+\]
+个格式 $(\mathbb C^{q^4})^{\otimes k}$ 中的平衡乘积张量 $a_1,\ldots,a_K$，以及固定权重 $\lambda_\ell>0$、$\sum_\ell\lambda_\ell=1$，使对每个 universal spectral point $f$ 同时有
+\begin{equation}\label{eq:uniform-four-spectrum-domination}
+\boxed{
+f(E(G,q))
+\le q^4\prod_{\ell=1}^K f(a_\ell)^{\lambda_\ell}
+\le q^4\sum_{\ell=1}^K\lambda_\ell f(a_\ell).
+}
+\end{equation}
+每个原子的允许切分都可取为精确的 $\lfloor k/2\rfloor\mid\lceil k/2\rceil$。原子与权重不依赖于 $f$。
+\end{theorem}
+\begin{proof}
+令 $x^G_{ij}$ 为 $G$ 在 $ij$ 上的边重数，则 $\Delta(G)\le4$ 意味着 $x^G\in\mathcal P_4$。由紧多面体极点表示及 Carath\'eodory，取
+\[
+x^G=\sum_{\ell=1}^K\lambda_\ell x^{(\ell)},
+\qquad K\le\binom k2+1.
+\]
+对每个极点执行引理 \ref{lem:uniform-four-balanced-cut}，删除其跨割边，所得容量向量记为 $y^{(\ell)}$，并令 $a_\ell=E(y^{(\ell)})$。由于没有 EPR 边跨过该切分，$a_\ell$ 是平衡乘积项。每个 party 的剩余总容量至多为 $4$，因此所有原子都能嵌入同一个原始统一格式。
+
+对任意 $f$，写
+\[
+w_{ij}(f)=\log_q f(E_{ij}(q))\in[0,1].
+\]
+本次极点容量均为整数，所以对任意整数 $m\ge0$，直接由 $m$ 个 EPR 因子的 Kronecker 乘法得到
+\[
+f(E_{ij}(q^m))=f(E_{ij}(q))^m.
+\]
+不再需要 $q$ 是整数平方。于是
+\begin{align*}
+\log_q f(E(G,q))
+&=\sum_\ell\lambda_\ell\sum_{i<j}w_{ij}(f)x^{(\ell)}_{ij}\\
+&\le4+\sum_\ell\lambda_\ell\sum_{i<j}w_{ij}(f)y^{(\ell)}_{ij}\\
+&=4+\sum_\ell\lambda_\ell\log_q f(a_\ell).
+\end{align*}
+第二行使用跨割总容量至多 $4$ 及 $0\le w_{ij}\le1$。指数化并使用加权算术--几何平均不等式，即得结论。
+\end{proof}
+
+因此，对任意有限非负谱点组合 $\mathcal F=\sum_j c_jf_j$，同一组原子给出
+\[
+\mathcal F(E(G,q))\le q^4
+\sum_\ell\lambda_\ell\mathcal F(a_\ell)
+\le q^4\sup_{a\in\mathcal A_{\mathcal B}}\mathcal F(a).
+\]
+这里没有因谱点数或原子数增加而产生的额外损失。
+
+
+\subsection{统一容量原子的实际电路成本}
+
+
+删边后的 $y^{(\ell)}$ 只含三种非孤立分量：容量 $4$ 的单边、容量 $2$ 的路径、容量 $2$ 的奇圈。选择标准坐标嵌入并使用未归一化 EPR 张量，则每个原子多项式的非零系数为 $1$。
+
+容量 $4$ 的单边是维数 $q^4$ 的内积，计算成本为 $O(q^4)$。容量 $2$ 的路径可逐步传递边维数 $q^2$ 的消息，每个内部顶点的局部坐标数为 $q^4$，成本为 $O(|V_C|q^4)$。容量 $2$ 的奇圈固定一条圈边的 $q^2$ 种标签之一后成为路径；对标签求和，成本为 $O(|V_C|q^6)$。不同连通分量分别计算后相乘，所以总成本是
+\begin{equation}\label{eq:uniform-atom-circuit-cost}
+\boxed{\operatorname{size}(a_\ell)=O(kq^6).}
+\end{equation}
+同样的界分别适用于它的两个平衡因子。
+
+下一节将这些原子组合为一个共同谱支配的 VP 族，并逐项核算格式扩张。

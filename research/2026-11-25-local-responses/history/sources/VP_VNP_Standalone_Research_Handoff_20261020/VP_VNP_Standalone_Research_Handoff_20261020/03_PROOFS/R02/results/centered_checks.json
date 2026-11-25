@@ -1,0 +1,316 @@
+{
+  "centering": {
+    "products": 5,
+    "all_exact_affine_reconstructions": true,
+    "all_centered_orders_at_least_two": true,
+    "last_output_degree": 24
+  },
+  "flows": [
+    {
+      "m": 2,
+      "d": 4,
+      "D": 3,
+      "monomials": 1,
+      "scalar_flows": 1,
+      "leaf_coordinate_maxima": [
+        6,
+        6,
+        0,
+        0
+      ],
+      "trigrading_exact": true,
+      "flow_conservation_exact": true,
+      "scalar_flow_uniquely_fixes_leaves": true
+    },
+    {
+      "m": 3,
+      "d": 4,
+      "D": 2,
+      "monomials": 43,
+      "scalar_flows": 43,
+      "leaf_coordinate_maxima": [
+        4,
+        4,
+        4,
+        4,
+        2,
+        2
+      ],
+      "trigrading_exact": true,
+      "flow_conservation_exact": true,
+      "scalar_flow_uniquely_fixes_leaves": true
+    },
+    {
+      "m": 3,
+      "d": 6,
+      "D": 1,
+      "monomials": 5,
+      "scalar_flows": 5,
+      "leaf_coordinate_maxima": [
+        3,
+        3,
+        2,
+        2,
+        0,
+        0
+      ],
+      "trigrading_exact": true,
+      "flow_conservation_exact": true,
+      "scalar_flow_uniquely_fixes_leaves": true
+    },
+    {
+      "m": 3,
+      "d": 8,
+      "D": 1,
+      "monomials": 1,
+      "scalar_flows": 1,
+      "leaf_coordinate_maxima": [
+        4,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "trigrading_exact": true,
+      "flow_conservation_exact": true,
+      "scalar_flow_uniquely_fixes_leaves": true
+    }
+  ],
+  "prefix_powers": [
+    {
+      "m": 3,
+      "s": 1,
+      "d": 2,
+      "predicted_ideal_power": 0,
+      "minimum_prefix_occurrences": 0,
+      "tau_one_exact": true,
+      "universal_monomials": 3
+    },
+    {
+      "m": 3,
+      "s": 1,
+      "d": 3,
+      "predicted_ideal_power": 0,
+      "minimum_prefix_occurrences": 0,
+      "tau_one_exact": true,
+      "universal_monomials": 6
+    },
+    {
+      "m": 3,
+      "s": 1,
+      "d": 4,
+      "predicted_ideal_power": 0,
+      "minimum_prefix_occurrences": 0,
+      "tau_one_exact": true,
+      "universal_monomials": 9
+    },
+    {
+      "m": 3,
+      "s": 1,
+      "d": 5,
+      "predicted_ideal_power": 1,
+      "minimum_prefix_occurrences": 1,
+      "tau_one_exact": true,
+      "universal_monomials": 8
+    },
+    {
+      "m": 3,
+      "s": 1,
+      "d": 6,
+      "predicted_ideal_power": 2,
+      "minimum_prefix_occurrences": 2,
+      "tau_one_exact": true,
+      "universal_monomials": 5
+    },
+    {
+      "m": 3,
+      "s": 1,
+      "d": 7,
+      "predicted_ideal_power": 3,
+      "minimum_prefix_occurrences": 3,
+      "tau_one_exact": true,
+      "universal_monomials": 2
+    },
+    {
+      "m": 3,
+      "s": 1,
+      "d": 8,
+      "predicted_ideal_power": 4,
+      "minimum_prefix_occurrences": 4,
+      "tau_one_exact": true,
+      "universal_monomials": 1
+    },
+    {
+      "m": 3,
+      "s": 2,
+      "d": 2,
+      "predicted_ideal_power": 0,
+      "minimum_prefix_occurrences": 0,
+      "tau_one_exact": true,
+      "universal_monomials": 3
+    },
+    {
+      "m": 3,
+      "s": 2,
+      "d": 3,
+      "predicted_ideal_power": 1,
+      "minimum_prefix_occurrences": 1,
+      "tau_one_exact": true,
+      "universal_monomials": 6
+    },
+    {
+      "m": 3,
+      "s": 2,
+      "d": 4,
+      "predicted_ideal_power": 1,
+      "minimum_prefix_occurrences": 1,
+      "tau_one_exact": true,
+      "universal_monomials": 9
+    },
+    {
+      "m": 3,
+      "s": 2,
+      "d": 5,
+      "predicted_ideal_power": 1,
+      "minimum_prefix_occurrences": 1,
+      "tau_one_exact": true,
+      "universal_monomials": 8
+    },
+    {
+      "m": 3,
+      "s": 2,
+      "d": 6,
+      "predicted_ideal_power": 2,
+      "minimum_prefix_occurrences": 2,
+      "tau_one_exact": true,
+      "universal_monomials": 5
+    },
+    {
+      "m": 3,
+      "s": 2,
+      "d": 7,
+      "predicted_ideal_power": 2,
+      "minimum_prefix_occurrences": 2,
+      "tau_one_exact": true,
+      "universal_monomials": 2
+    },
+    {
+      "m": 3,
+      "s": 2,
+      "d": 8,
+      "predicted_ideal_power": 2,
+      "minimum_prefix_occurrences": 2,
+      "tau_one_exact": true,
+      "universal_monomials": 1
+    },
+    {
+      "m": 3,
+      "s": 3,
+      "d": 2,
+      "predicted_ideal_power": 1,
+      "minimum_prefix_occurrences": 1,
+      "tau_one_exact": true,
+      "universal_monomials": 3
+    },
+    {
+      "m": 3,
+      "s": 3,
+      "d": 3,
+      "predicted_ideal_power": 1,
+      "minimum_prefix_occurrences": 1,
+      "tau_one_exact": true,
+      "universal_monomials": 6
+    },
+    {
+      "m": 3,
+      "s": 3,
+      "d": 4,
+      "predicted_ideal_power": 1,
+      "minimum_prefix_occurrences": 1,
+      "tau_one_exact": true,
+      "universal_monomials": 9
+    },
+    {
+      "m": 3,
+      "s": 3,
+      "d": 5,
+      "predicted_ideal_power": 1,
+      "minimum_prefix_occurrences": 1,
+      "tau_one_exact": true,
+      "universal_monomials": 8
+    },
+    {
+      "m": 3,
+      "s": 3,
+      "d": 6,
+      "predicted_ideal_power": 1,
+      "minimum_prefix_occurrences": 1,
+      "tau_one_exact": true,
+      "universal_monomials": 5
+    },
+    {
+      "m": 3,
+      "s": 3,
+      "d": 7,
+      "predicted_ideal_power": 1,
+      "minimum_prefix_occurrences": 1,
+      "tau_one_exact": true,
+      "universal_monomials": 2
+    },
+    {
+      "m": 3,
+      "s": 3,
+      "d": 8,
+      "predicted_ideal_power": 1,
+      "minimum_prefix_occurrences": 1,
+      "tau_one_exact": true,
+      "universal_monomials": 1
+    }
+  ],
+  "low_degree_recursion": {
+    "products": 4,
+    "all_H3_and_H4_components_exact": true,
+    "shared_b_e_retained": true,
+    "cubic_flag_converse_exact": true
+  },
+  "local_compatibility": {
+    "earlier_gates": 3,
+    "universal_outer_product_identity_exact": true,
+    "rank_one_minors_zero": 9,
+    "rank_S_at_most_two_exact": true
+  },
+  "full_gate_rank": {
+    "extended_gate_dimension": 4,
+    "all_symbolic_3x3_minors_zero": 16
+  },
+  "binary": {
+    "covariants": [
+      {
+        "d": 4,
+        "quadratic_power_covariant_zero": true,
+        "target_covariant_nonzero": true
+      },
+      {
+        "d": 6,
+        "quadratic_power_covariant_zero": true,
+        "target_covariant_nonzero": true
+      },
+      {
+        "d": 8,
+        "quadratic_power_covariant_zero": true,
+        "target_covariant_nonzero": true
+      },
+      {
+        "d": 16,
+        "quadratic_power_covariant_zero": true,
+        "target_covariant_nonzero": true
+      }
+    ],
+    "three_product_projection_example": "[(1+x)^8]_7=8x^7"
+  },
+  "degree_gap": {
+    "checked_m_through": 8,
+    "induction_arithmetic_exact": true
+  }
+}

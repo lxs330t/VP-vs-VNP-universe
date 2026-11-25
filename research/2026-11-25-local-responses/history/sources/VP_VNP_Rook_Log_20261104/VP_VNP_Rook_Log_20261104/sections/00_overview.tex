@@ -1,0 +1,92 @@
+\begin{abstract}
+We study the matching polynomial
+\[
+ Q_n=R_{n,\lceil\log_2 n\rceil},\qquad
+ R_{n,k}=\sum_{|I|=|J|=k}\per(X_{I,J}),
+\]
+with regular cubic auxiliary size \(\nu\). The aim is a constraint on
+joint nonlinear generation that permits determinant computation and could
+imply \(\nu(Q_n)=n^{\omega(1)}\).
+
+The unconditional numerical lower bound obtained here concerns exact
+sign-determinant quadrature: even with arbitrary complex weights, it needs
+at least
+\(\sum_{j=0}^{\lfloor k/2\rfloor}\binom njD_j\) measurements, hence
+\(n^{\Omega(\log n)}\) in the logarithmic window. Here \(D_j\) counts
+derangements. This is a lower bound for a specified representation, not
+for arbitrary arithmetic circuits.
+
+For unrestricted circuits we prove explicit cost transfers to balanced
+partition rank of edge-coloured graph contractions, and reconstruct the
+epsilon-sensitive monotone simulation in the cubic-state model.
+The independent numerical lower estimates needed on these two measures
+remain open. We also establish exact calibrations: a cheap determinant
+coefficient has the whole derivative Hilbert function of \(R_{n,k}\);
+every fixed apolar truncation of \(R_{n,k}\) is realized by a cheap
+polynomial of the same degree; and a polynomial-size monotone circuit can
+have quasipolynomial rank across every balanced cut while its mixed-cut
+partition rank is only logarithmic. These statements locate the missing
+step without equating an expanded response space with generation cost.
+
+No superpolynomial unrestricted lower bound for \(Q_n\), and no separation
+of VP from VNP, is claimed. The report distinguishes proofs derived here,
+classical inputs, restricted-model bounds, and unproved targets.
+\end{abstract}
+
+\subsection*{How to read the result}
+
+The central question is whether an independently estimable quantity
+\(\mathcal I(f)\) satisfies both
+\[
+ \mathcal I(f)\le\operatorname{poly}(N,\deg f,\nu(f))
+ \quad\text{for every allowed realization},\qquad
+ \mathcal I(Q_n)=n^{\omega(1)}.
+\]
+One must prove both assertions for the same quantity and the same model.
+A restricted numerical bound cannot be substituted for the second
+assertion of an unrelated unrestricted cost inequality.
+
+The main conclusions are as follows.
+\begin{enumerate}
+\item \textbf{An exact complexity classification.}
+Polynomial circuits for \(Q_n\) are equivalent to bounds
+\(2^{O(k)}n^{O(1)}\) for all \(R_{n,k}\), with constants independent
+of \(n,k\). This is quantitatively stronger than allowing an arbitrary
+parameter factor \(f(k)\). See Theorem~\ref{thm:diagonal}.
+\item \textbf{A closed lower bound for determinant measurements.}
+Fixed sign matrices and input-independent weights representing
+\(R_{n,k}(Z^{\odot2})\) by a sum of squared-minor determinant
+coefficients obey the lower bound above. The proof builds a common
+Gram identity from all nearby permutations. Positivity of weights is
+unnecessary. Coefficientwise approximation has a different complexity,
+which is quantified in Section~\ref{sec:quadrature}.
+\item \textbf{A concrete unrestricted route.}
+A \(k\)-edge bipartite contraction reduces to \(R_{kn,k}\) by at most
+\(2^{3k-1}\) linear projections. Balanced partition rank is bounded by
+\(2^k(k+1)^2\) times circuit size. Both losses are polynomial at logarithmic
+degree. The remaining task is a mixed-partition numerical lower bound,
+not another fixed-cut rank computation. See Section~\ref{sec:tensor}.
+\item \textbf{Strong calibrations at the target degree.}
+All ordinary derivative dimensions, a full distinguished Lefschetz profile,
+and every fixed truncation of the matching apolar multiplication have
+polynomial-cost calibrations. The full apolar multiplication rank is itself
+too expensive even for the determinant coefficient. See
+Section~\ref{sec:apolar}.
+\item \textbf{A second unrestricted bridge and its quantifier.}
+Hrube\v{s}'s epsilon-sensitive framework gives a state-cost inequality,
+but would require a coefficient-sensitive lower bound valid for every
+positive epsilon. Support covers cannot supply it. See
+Section~\ref{sec:robust}.
+\end{enumerate}
+
+Appendix~\ref{app:jucys} records a secondary improvement for the preceding
+completion problem: a noncentral Jucys--Murphy filter of degree \(3k-1\).
+Its short spectral formula does not by itself give a small arithmetic
+implementation.
+
+The accompanying package contains the full source, small exact-arithmetic
+checks, a Chinese guide, and a reading-scope log. Finite computations check
+normalizations and examples; the general theorems are supported by the
+proofs in this report. They have not undergone external peer review.
+No priority claim is made for a theorem merely because it is derived here.
+

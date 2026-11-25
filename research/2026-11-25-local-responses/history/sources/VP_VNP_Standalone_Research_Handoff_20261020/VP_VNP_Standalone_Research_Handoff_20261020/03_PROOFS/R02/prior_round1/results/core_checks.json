@@ -1,0 +1,177 @@
+{
+  "scope": "Exact finite checks only; no superpolynomial circuit lower bound.",
+  "gaussian_moments": [
+    {
+      "n": 2,
+      "copies": 1,
+      "permanent": 2,
+      "determinant": 2
+    },
+    {
+      "n": 2,
+      "copies": 2,
+      "permanent": 12,
+      "determinant": 12
+    },
+    {
+      "n": 2,
+      "copies": 3,
+      "permanent": 144,
+      "determinant": 144
+    },
+    {
+      "n": 3,
+      "copies": 1,
+      "permanent": 6,
+      "determinant": 6
+    },
+    {
+      "n": 3,
+      "copies": 2,
+      "permanent": 144,
+      "determinant": 144
+    },
+    {
+      "n": 3,
+      "copies": 3,
+      "permanent": 8784,
+      "determinant": 8640
+    },
+    {
+      "n": 4,
+      "copies": 1,
+      "permanent": 24,
+      "determinant": 24
+    },
+    {
+      "n": 4,
+      "copies": 2,
+      "permanent": 2880,
+      "determinant": 2880
+    },
+    {
+      "n": 4,
+      "copies": 3,
+      "permanent": 1092096,
+      "determinant": 1036800
+    }
+  ],
+  "rdm_spectra": [
+    {
+      "n": 2,
+      "k": 1,
+      "determinant": false,
+      "rank": 4,
+      "normalized_nonzero_eigenvalue": "1/4"
+    },
+    {
+      "n": 2,
+      "k": 1,
+      "determinant": true,
+      "rank": 4,
+      "normalized_nonzero_eigenvalue": "1/4"
+    },
+    {
+      "n": 3,
+      "k": 1,
+      "determinant": false,
+      "rank": 9,
+      "normalized_nonzero_eigenvalue": "1/9"
+    },
+    {
+      "n": 3,
+      "k": 1,
+      "determinant": true,
+      "rank": 9,
+      "normalized_nonzero_eigenvalue": "1/9"
+    },
+    {
+      "n": 3,
+      "k": 2,
+      "determinant": false,
+      "rank": 9,
+      "normalized_nonzero_eigenvalue": "1/9"
+    },
+    {
+      "n": 3,
+      "k": 2,
+      "determinant": true,
+      "rank": 9,
+      "normalized_nonzero_eigenvalue": "1/9"
+    },
+    {
+      "n": 4,
+      "k": 1,
+      "determinant": false,
+      "rank": 16,
+      "normalized_nonzero_eigenvalue": "1/16"
+    },
+    {
+      "n": 4,
+      "k": 1,
+      "determinant": true,
+      "rank": 16,
+      "normalized_nonzero_eigenvalue": "1/16"
+    },
+    {
+      "n": 4,
+      "k": 2,
+      "determinant": false,
+      "rank": 36,
+      "normalized_nonzero_eigenvalue": "1/36"
+    },
+    {
+      "n": 4,
+      "k": 2,
+      "determinant": true,
+      "rank": 36,
+      "normalized_nonzero_eigenvalue": "1/36"
+    },
+    {
+      "n": 4,
+      "k": 3,
+      "determinant": false,
+      "rank": 16,
+      "normalized_nonzero_eigenvalue": "1/16"
+    },
+    {
+      "n": 4,
+      "k": 3,
+      "determinant": true,
+      "rank": 16,
+      "normalized_nonzero_eigenvalue": "1/16"
+    }
+  ],
+  "hessian": [
+    {
+      "n": 2,
+      "rank_at_all_ones": 4,
+      "multiplication_lower_bound": 2
+    },
+    {
+      "n": 3,
+      "rank_at_all_ones": 9,
+      "multiplication_lower_bound": 5
+    },
+    {
+      "n": 4,
+      "rank_at_all_ones": 16,
+      "multiplication_lower_bound": 8
+    },
+    {
+      "n": 5,
+      "rank_at_all_ones": 25,
+      "multiplication_lower_bound": 13
+    }
+  ],
+  "latin_coefficient": {
+    "per3": 12,
+    "det3": 0,
+    "det3_after_invertible_linear_map": 120
+  },
+  "binary_quartic_three_power_jacobian_rank": 5,
+  "top_irrep_weight_per3_copies3": "61/2520",
+  "top_irrep_weight_det3_copies3": "1/42",
+  "top_irrep_gap": "1/2520",
+  "success": true
+}

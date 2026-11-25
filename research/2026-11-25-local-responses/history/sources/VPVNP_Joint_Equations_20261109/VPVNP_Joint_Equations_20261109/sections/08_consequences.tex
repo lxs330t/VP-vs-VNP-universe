@@ -1,0 +1,69 @@
+\section{原参数后果与真正剩余的全称命题}
+
+\subsection{没有改变的数值门槛}
+若对全部精确相容流证明 $\beta(T_{H,n})\ge n^{g(k)}$，结合 \eqref{eq:compile}，有
+\[
+n^{g(k)}\le (L+1)^{A\log(k+1)}
+\le\bigl(3\cdot3^k(s+1)\bigr)^{A\log(k+1)}.
+\]
+取 $\log_n$ 并移项得到
+\begin{equation}
+\boxed{\log_n(s+1)
+\ge\frac{g(k)}{A\log(k+1)}
+-\frac{k\log3+\log3}{\log n}.}
+\label{eq:final-threshold}
+\end{equation}
+当 $k=\Theta(\log n)$ 时，最后一项为 $O(1)$。
+
+\begin{center}
+\begin{tabular}{p{0.42\textwidth}p{0.47\textwidth}}
+\toprule
+对全部相容流成立的下界 & 一般电路后果\\\midrule
+$\beta\ge n^{c\log k}$ & 至多推出固定幂下界，不足以分离\\
+$\beta\ge n^{\omega(\log k)}$ & 排除所有固定多项式规模\\
+$\beta\ge n^{c(\log k)^2}$ & $s\ge n^{\Omega(\log\log n)}$\\
+$\beta\ge n^{ck}$ & $s\ge n^{\Omega(\log n/\log\log n)}$\\\bottomrule
+\end{tabular}
+\end{center}
+本轮没有获得表中足以分离的全称数值下界。合法来源的 \eqref{eq:legal-bound} 仍不能代入全部相容流量词。
+
+\subsection{剩余命题：不是新增充分条件}
+设 $R_\star=n^{c(\log k)^2}$。根据已证重构与定理 \ref{thm:obstruction}，（29）严格等价于以下排除命题：
+
+对每一族候选节点 $F_S$，若
+\begin{equation}
+F_\varnothing=F_E=T_{H,n},\quad
+\sum_S\rank\Flat_S(F_S)<R_\star,
+\label{eq:candidate-budget}
+\end{equation}
+则至少发生下列一种失败：层和不等于目标；某个前向或后向包含不成立；或在这些检查全部通过后，存在一层
+\begin{equation}
+\boxed{\omega_j(F)\ne0\quad\text{于 }\OO_j.}
+\label{eq:remaining-exact}
+\end{equation}
+最后一种失败等价于存在势函数，满足
+\begin{align}
+(\varphi_S-\psi_T)|_{D_{S,T}}&=0\quad\text{对每条边},\label{eq:final-witness-a}\\
+\sum_S\varphi_S(F_S)-\sum_T\psi_T(F_T)&\ne0.\label{eq:final-witness-b}
+\end{align}
+等价性理由是：如果所有层都无失败，就各自选共同边流，合起来得到全图相容流，再由同一节点最小因子重构实际程序，违反 \eqref{eq:candidate-budget} 下的（29）。因此这里没有改变原目标，也没有另加覆盖假设。
+
+\subsection{本轮对底层机制增加了什么理解}
+\textbf{第一，真正需要同时保留三种数据。} 来源子空间决定边上允许发送什么；节点张量决定这些来源之间怎样配对；实际复相位决定不同路径的非法系数怎样相消。第 \ref{sec:graph} 节证明删去第二项会失去相容信息，第 \ref{subsec:phase} 节证明逐边正化会失去第三项。
+
+\textbf{第二，局部维数与普通割不是共同生成成本。} 双核商把局部关系都模掉后，仍可有一维准确障碍；它发生在四组真实最小来源中。反过来，某些固定节点纤维又能有 $\Theta(R^3)$ 个精确可积分的共同方向。单独数核大小，既不能保证失败，也不能保证高成本。
+
+\textbf{第三，扩张性现在的入口仍然有限。} 一旦来源已经按边界标签分块，\eqref{eq:graph-rank} 和 \eqref{eq:legal-bound} 给出 $n^{\Omega(k)}$。但一般来源可以把标签混合，且非法系数只在跨节点求和后消失。输出对称性不能免费把这种混合变成分块。新的论证必须在保留节点配对与复抵消的同时，让 \eqref{eq:expansion} 进入 \eqref{eq:final-witness-a}--\eqref{eq:final-witness-b}；这一步尚未得到。
+
+\textbf{第四，固定候选与全称排除的难度不同。} 第 \ref{sec:evaluations} 节给出短评价反证以及随机核查，但证书随候选变化。由单个候选可有效检查，不能推出所有低秩候选可被统一排除。这也是为什么更换同调、箭图或优化语言后，最困难的量词仍保留。
+
+\subsection{继续研究时可直接执行的检验}
+保持（29）、（30）不动，下一步应针对一个\emph{实际提出的证书构造}依次做以下检验，而不先假设它充分：
+\begin{enumerate}
+\item 在边空间上逐项验证 \eqref{eq:final-witness-a}，并模掉 \eqref{eq:dual-quotient} 中重复层和的势；否则可能只是在重述端点条件。
+\item 在图目标的合法和非法系数上计算其准确配对值。不能把不同 $F_S$ 的同一个合法系数都替换成 $1$；已知的仅是这些值的层和为 $1$。
+\item 检验四组全割反例、同来源图反例与最优相位例。若证书只依赖割、来源维数或逐箭头正数据，它已经被具体反例校准。
+\item 对构造中每次投影、细分、枚举与复用给出成本，并代入 \eqref{eq:final-threshold}。尤其 $R^{\Theta(k)}$、$n^{\Theta(k)}$ 的中间损失不能隐藏在常数中。
+\end{enumerate}
+
+本轮的实质产出是更准确的共同方程结构、两个不同层次的显式失败机制，以及固定候选的可检验反证。它们减少了可继续使用的错误捷径；它们没有把距离一般分离的最后困难变成一个已经可支付的技术步骤。

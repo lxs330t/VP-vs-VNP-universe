@@ -1,0 +1,87 @@
+\section{图相位、半侧权与边界柱集}
+\label{sec:weights}
+
+\subsection{零权空间的精确坐标}
+
+定义按完整边局部作用的复代数环面
+\[
+K_H=\left\{(t_{v,e,a})\in(\mathbb C^*)^{2kn}:
+\prod_{e\ni v}t_{v,e,a}=1\quad\forall(v,a)\right\},
+\quad |a\rangle_{v,e}\longmapsto t_{v,e,a}|a\rangle_{v,e}.
+\]
+每个一致向量 $g_\sigma$ 被逐点固定。$K_H$ 的字符格记为 $\Gamma$；它是无挠自由阿贝尔群。其标准坐标权空间正交，零权投影记作 $P_0$。
+
+\begin{lemma}[全局零权与边界配对]
+\label{lem:graph-weight-basic}
+有
+\[
+\mathcal H_0=\operatorname{span}\{g_\sigma:\sigma\in[n]^V\}.
+\]
+固定完整边切分 $S$，令 $V_S^\circ$ 为所有关联边位于 $S$ 的顶点集。对边界赋值 $\alpha\in[n]^{\partial S}$，令 $\mathcal L_{S,\alpha}$ 是内部顶点一致、边界标签固定为 $\alpha$ 的半侧基向量张成空间。则
+\[
+\dim\mathcal L_{S,\alpha}=n^{|V_S^\circ|},\qquad
+\mathcal H_0=\bigoplus_{\alpha\in[n]^{\partial S}}
+\mathcal L_{S,\alpha}\otimes\mathcal L_{S^c,\alpha}.
+\tag{W1}
+\]
+这些是全部可以跨切分配成零权的半侧权空间；每一对非零相反半侧权唯一确定一个 $\alpha$。
+\end{lemma}
+\begin{proof}
+给定任意半边标签标准基向量。对每个 $(v,a)$，它的权由指数向量
+$c_e=\mathbf1\{\omega_{v,e}=a\}$ 给出。在关系 $\prod_{e\ni v}t_{v,e,a}=1$ 上，该角色平凡，当且仅当 $(c_e)_{e\ni v}$ 是全一向量的整数倍。由于每个 $c_e\in\{0,1\}$，这意味着该标签要么在该顶点所有关联半边上出现，要么完全不出现。因此零权恰好要求每个顶点标签一致。
+
+内部顶点的一致标签任意，不贡献权；边界顶点标签 $\alpha_v$ 在 $S$ 侧给出角色
+\[
+\lambda_{S,\alpha}(t)=
+\prod_{v\in\partial S}\prod_{e\in S\cap\delta(v)}t_{v,e,\alpha_v}.
+\]
+不同 $\alpha$ 产生不同角色：比较半侧权时，未在 $S$ 中的 incidence 指数为零，所以不能利用全一向量关系把两个不同边界标签等同。补侧相同标签的角色是其逆。任意零权半侧配对又必须由前段的全局一致性产生，故不存在遗漏的配对，得到 (W1)。
+\end{proof}
+
+对 $S,\alpha$ 定义柱集
+\[
+\mathcal C_{S,\alpha}=\{\sigma:\sigma|_{\partial S}=\alpha\}.
+\]
+它在目标中的平方质量为
+\[
+\|P_{\mathcal C_{S,\alpha}}\Psi_H\|^2
+=n^{-|V|}|\mathcal C_{S,\alpha}|=n^{-b_H(S)}.
+\tag{W2}
+\]
+因此，若一个空间的零权坐标支撑落在若干这样的柱集之并中，其目标投影质量至多各柱质量之和。这个结论容纳任意复数抵消，因为抵消只能减少支撑。
+
+\subsection{平坦 Schmidt 谱及稳定空间的含义}
+
+固定 $\alpha$ 后，两侧内部标签分别独立求和。令
+\[
+L_\alpha=n^{-|V_S^\circ|/2}\sum_{\sigma_S}|\sigma_S,\alpha\rangle_S,
+\qquad R_\alpha=n^{-|V_{S^c}^\circ|/2}\sum_{\sigma_{S^c}}|\sigma_{S^c},\alpha\rangle_{S^c}.
+\]
+两组分别正交归一，且
+\[
+\Psi_H=n^{-b_H(S)/2}\sum_{\alpha\in[n]^{\partial S}}L_\alpha\otimes R_\alpha.
+\tag{W3}
+\]
+所以切分矩阵秩为 $n^{b_H(S)}$，最大 Schmidt 系数平方为 $n^{-b_H(S)}$。单独的这个谱结论不能控制许多不同切分的共同抵消。
+
+若 $L$ 对 $K_H$ 稳定，则它是权空间的直和；特别地 $P_0L\subseteq L$。这可以直接由字符的线性无关性证明：$L$ 包含每个向量的整个群轨道，从而包含各权分量。由于权空间在标准内积下正交，且目标为零权，
+\[
+\|P_L\Psi_H\|^2=\|P_{P_0L}\Psi_H\|^2.
+\tag{W4}
+\]
+之后使用的稳定低秩空间引理，会同时控制一个空间的全部向量，而不是分别计算导数秩后相加。
+
+\subsection{原始联合 Gram 问题与本轮边界目标的区别}
+
+若 $\Phi:\bigoplus_i(A_i\otimes B_i)\to\mathcal H$ 为求和映射，$G=\Phi^*\Phi$、$z=\Phi^*\Psi_H$，则奇异值分解直接给出
+\[
+\Phi G^+\Phi^*=P_{\operatorname{ran}\Phi},\quad
+z^*G^+z=\chi(\operatorname{ran}\Phi).
+\tag{W5}
+\]
+又 $z\in\operatorname{ran}G$，故在该子空间用 $G^{-1/2}$ 作合同变换，得到
+\[
+zz^*\preceq\tau G\iff z^*G^+z\le\tau.
+\tag{W6}
+\]
+因此原来的目标相关 Gram 界仍是一条充分路线。但目标 (O) 只需排除真实极限平面中的精确包含，逻辑上更弱。不能把一次固定点操作当作保持任意 $\chi<1$ 的酉操作；也不能从排除某种较弱标记松弛推回真实来源，除非包含方向经过证明。

@@ -1,0 +1,215 @@
+{
+  "description": "Independent dense-matrix verification of the explicit two-slot PSD/PPT kernel filling, trace cost, and dual witness.",
+  "seed": 20261105,
+  "case_count": 10,
+  "all_checks_passed": true,
+  "cases": [
+    {
+      "name": "generic_unitaries_0",
+      "physical_dimension": 6,
+      "lift_shape": [
+        5,
+        5
+      ],
+      "lambda": 1.449929292302698,
+      "t": 0.3034806439604746,
+      "kernel_output_error": 1.5318158199634113e-15,
+      "min_eigenvalue_K": -5.28345884033231e-16,
+      "min_eigenvalue_K_PT": -9.307736382935188e-16,
+      "min_eigenvalue_sigma": -3.250527598646743e-16,
+      "min_eigenvalue_sigma_PT": -8.750508576166859e-17,
+      "pure_output_error": 6.821813174894663e-16,
+      "trace": 10.36209890675301,
+      "trace_formula_error": 1.7763568394002505e-15,
+      "dual_witness_error": 1.6653345369377348e-16,
+      "trace_fidelity_lower_bound": 1.1143728817749177
+    },
+    {
+      "name": "generic_unitaries_1",
+      "physical_dimension": 8,
+      "lift_shape": [
+        6,
+        6
+      ],
+      "lambda": 1.764090237754246,
+      "t": 0.38761048030761736,
+      "kernel_output_error": 1.668614127682122e-15,
+      "min_eigenvalue_K": -7.887162319701812e-16,
+      "min_eigenvalue_K_PT": -4.440892098510708e-16,
+      "min_eigenvalue_sigma": -3.1981167460207584e-16,
+      "min_eigenvalue_sigma_PT": -2.835188681050237e-16,
+      "pure_output_error": 1.0218646853529276e-15,
+      "trace": 20.877364972159924,
+      "trace_formula_error": 3.552713678800501e-15,
+      "dual_witness_error": 3.3306690738754696e-16,
+      "trace_fidelity_lower_bound": 1.0585527334372313
+    },
+    {
+      "name": "generic_unitaries_2",
+      "physical_dimension": 9,
+      "lift_shape": [
+        6,
+        6
+      ],
+      "lambda": 1.6845916585543461,
+      "t": 0.4129875528985405,
+      "kernel_output_error": 2.582213392762994e-15,
+      "min_eigenvalue_K": -7.417596345228697e-16,
+      "min_eigenvalue_K_PT": 1.1102230246251565e-16,
+      "min_eigenvalue_sigma": -3.628676411812747e-16,
+      "min_eigenvalue_sigma_PT": 1.033517962449056e-16,
+      "pure_output_error": 1.1094143248508284e-15,
+      "trace": 20.956652912767485,
+      "trace_formula_error": 0.0,
+      "dual_witness_error": 5.551115123125783e-17,
+      "trace_fidelity_lower_bound": 1.240870322897191
+    },
+    {
+      "name": "canonical_cuts_0",
+      "physical_dimension": 16,
+      "lift_shape": [
+        8,
+        8
+      ],
+      "lambda": 2.0,
+      "t": 0.4399623911158043,
+      "kernel_output_error": 0.0,
+      "min_eigenvalue_K": 0.0,
+      "min_eigenvalue_K_PT": -7.339694608451217e-16,
+      "min_eigenvalue_sigma": -3.613729223025095e-16,
+      "min_eigenvalue_sigma_PT": -9.829510984393564e-16,
+      "pure_output_error": 8.41519704317476e-17,
+      "trace": 43.236389547117206,
+      "trace_formula_error": 7.105427357601002e-15,
+      "dual_witness_error": 1.1102230246251565e-16,
+      "trace_fidelity_lower_bound": 1.4622470046766727,
+      "cut_reshuffle_norm_error": 0.0
+    },
+    {
+      "name": "canonical_cuts_1",
+      "physical_dimension": 12,
+      "lift_shape": [
+        5,
+        10
+      ],
+      "lambda": 2.4494897427831783,
+      "t": 0.48702128826706204,
+      "kernel_output_error": 0.0,
+      "min_eigenvalue_K": 0.0,
+      "min_eigenvalue_K_PT": 1.7320621315997437e-17,
+      "min_eigenvalue_sigma": -3.261618056026619e-16,
+      "min_eigenvalue_sigma_PT": -5.551115123125788e-17,
+      "pure_output_error": 9.338952749539415e-17,
+      "trace": 43.705305821717154,
+      "trace_formula_error": 0.0,
+      "dual_witness_error": 3.3306690738754696e-16,
+      "trace_fidelity_lower_bound": 1.512198512062954,
+      "cut_reshuffle_norm_error": 4.440892098500626e-16
+    },
+    {
+      "name": "canonical_cuts_2",
+      "physical_dimension": 12,
+      "lift_shape": [
+        10,
+        5
+      ],
+      "lambda": 2.4494897427831783,
+      "t": 0.42496956457932733,
+      "kernel_output_error": 0.0,
+      "min_eigenvalue_K": 0.0,
+      "min_eigenvalue_K_PT": 1.8041124150158794e-16,
+      "min_eigenvalue_sigma": -4.0835732074347555e-16,
+      "min_eigenvalue_sigma_PT": -9.076681382448496e-17,
+      "pure_output_error": 8.946868911166325e-17,
+      "trace": 38.26419287513835,
+      "trace_formula_error": 0.0,
+      "dual_witness_error": 0.0,
+      "trace_fidelity_lower_bound": 1.3781070125398007,
+      "cut_reshuffle_norm_error": 4.440892098500626e-16
+    },
+    {
+      "name": "canonical_cuts_3",
+      "physical_dimension": 12,
+      "lift_shape": [
+        9,
+        6
+      ],
+      "lambda": 1.4142135623730951,
+      "t": 0.4057921455071548,
+      "kernel_output_error": 0.0,
+      "min_eigenvalue_K": 0.0,
+      "min_eigenvalue_K_PT": -6.040653218950753e-16,
+      "min_eigenvalue_sigma": -2.528468463218415e-16,
+      "min_eigenvalue_sigma_PT": -3.4375238907499973e-16,
+      "pure_output_error": 5.803551028055223e-17,
+      "trace": 27.955314162592565,
+      "trace_formula_error": 7.105427357601002e-15,
+      "dual_witness_error": 4.440892098500626e-16,
+      "trace_fidelity_lower_bound": 1.28386773363063,
+      "cut_reshuffle_norm_error": 0.0
+    },
+    {
+      "name": "flat_same_cut_D2",
+      "physical_dimension": 4,
+      "lift_shape": [
+        4,
+        4
+      ],
+      "lambda": 1.0,
+      "t": 0.4999999999999999,
+      "kernel_output_error": 0.0,
+      "min_eigenvalue_K": 0.0,
+      "min_eigenvalue_K_PT": 0.0,
+      "min_eigenvalue_sigma": -1.1737173867038976e-16,
+      "min_eigenvalue_sigma_PT": 0.0,
+      "pure_output_error": 0.0,
+      "trace": 8.999999999999998,
+      "trace_formula_error": 0.0,
+      "dual_witness_error": 2.7755575615628914e-16,
+      "trace_fidelity_lower_bound": 2.0000000000000004,
+      "cut_reshuffle_norm_error": 0.0
+    },
+    {
+      "name": "flat_same_cut_D3",
+      "physical_dimension": 9,
+      "lift_shape": [
+        6,
+        6
+      ],
+      "lambda": 1.0,
+      "t": 0.3333333333333334,
+      "kernel_output_error": 0.0,
+      "min_eigenvalue_K": 0.0,
+      "min_eigenvalue_K_PT": 0.0,
+      "min_eigenvalue_sigma": -4.441158181425377e-16,
+      "min_eigenvalue_sigma_PT": 0.0,
+      "pure_output_error": 0.0,
+      "trace": 13.000000000000004,
+      "trace_formula_error": 0.0,
+      "dual_witness_error": 3.3306690738754696e-16,
+      "trace_fidelity_lower_bound": 2.999999999999999,
+      "cut_reshuffle_norm_error": 0.0
+    },
+    {
+      "name": "flat_same_cut_D4",
+      "physical_dimension": 16,
+      "lift_shape": [
+        8,
+        8
+      ],
+      "lambda": 1.0,
+      "t": 0.25,
+      "kernel_output_error": 0.0,
+      "min_eigenvalue_K": 0.0,
+      "min_eigenvalue_K_PT": 0.0,
+      "min_eigenvalue_sigma": -2.3061544269327257e-16,
+      "min_eigenvalue_sigma_PT": 0.0,
+      "pure_output_error": 0.0,
+      "trace": 17.0,
+      "trace_formula_error": 0.0,
+      "dual_witness_error": 0.0,
+      "trace_fidelity_lower_bound": 4.0,
+      "cut_reshuffle_norm_error": 0.0
+    }
+  ]
+}

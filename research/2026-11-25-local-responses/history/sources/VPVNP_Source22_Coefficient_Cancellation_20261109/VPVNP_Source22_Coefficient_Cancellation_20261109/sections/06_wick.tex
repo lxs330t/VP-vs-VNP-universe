@@ -1,0 +1,159 @@
+\section{显式共同 Gaussian 来源：大切分秩可以由廉价递推产生}
+\label{l-sec-wick}
+
+本节给出一个完全显式的校准对象。它并非图目标的计算方法；它说明，保留实际共同来源以后，所有平衡切分同时具有很大秩，仍不足以推出来源预算很大。构造所用的矩恒等式是经典 Isserlis--Wick 公式\cite{Isserlis1918}；\cite{MuntheKaas2025} 从正交不变张量给出了另一种证明。以下来源预算、切分秩以及读取顺序的比较均在本节直接证明。
+
+\subsection{同一个 Gaussian 向量与实际前向递推}
+
+设 $k=2m\ge2$，每组变量为 $X_i=(X_{i,1},\ldots,X_{i,N})$，$i\in[k]$。在比较图目标时取 $N=n^2$。令 $g\sim\mathcal N(0,I_N)$，定义
+\begin{equation}
+ W_S(X)=\E_g\prod_{i\in S}\langle X_i,g\rangle,
+ \qquad W_\varnothing=1.
+ \label{l-wick-def}
+\end{equation}
+这里内积是双线性式 $\langle X_i,g\rangle=\sum_aX_{i,a}g_a$；Gaussian 积分只是定义有限系数多项式的工具，不是计算模型中的随机门。
+
+对任意多项式 $f$，一维分部积分及 Gaussian 密度的乘积结构给出
+\begin{equation}
+ \E[g_af(g)]=\E[\partial_af(g)].
+ \label{l-wick-ibp}
+\end{equation}
+边界项消失，因为多项式乘 $e^{-x^2/2}$ 在无穷远趋于零；各积分绝对收敛。故对任意 $i\in S$，
+\begin{align}
+ W_S
+ &=\sum_aX_{i,a}\E\!\left[g_a\prod_{j\in S\setminus\{i\}}
+                  \langle X_j,g\rangle\right]\notag\\
+ &=\sum_{j\in S\setminus\{i\}}\sum_{a=1}^N
+       X_{i,a}X_{j,a}W_{S\setminus\{i,j\}}.
+ \label{l-wick-recurrence}
+\end{align}
+奇数阶矩为零；对偶数 $|S|$，由空集基例归纳得到
+\begin{equation}
+ W_S=\sum_{M\in\operatorname{PM}(S)}
+             \prod_{\{i,j\}\in M}\langle X_i,X_j\rangle,
+ \label{l-wick-pairings}
+\end{equation}
+其中 $\operatorname{PM}(S)$ 是 $S$ 的完全配对集合。因此全部系数都是非负整数。
+
+\begin{proposition}[显式低预算来源]
+\label{l-prop-wick-sources}
+令 $\HH_i=\Span_\C\{X_{i,a}:a\in[N]\}$，并定义
+\begin{equation}
+ \UU_S=
+ \begin{cases}
+   \C W_S,& |S|\text{ 为偶数},\\
+   \Span_\C\{X_{i,a}W_{S\setminus\{i\}}:i\in S,\ a\in[N]\},
+       & |S|\text{ 为奇数}.
+ \end{cases}
+ \label{l-wick-sources}
+\end{equation}
+这是一族满足全部前向包含的实际来源，且
+\begin{equation}
+ \beta(W_{[k]})\le\sum_{S\subseteq[k]}\dim\UU_S
+       \le 2^{k-1}+Nk2^{k-2}.
+ \label{l-wick-budget}
+\end{equation}
+\end{proposition}
+\begin{proof}
+空类型与完整类型满足端点条件。若 $|S|$ 为奇数，每个列出的生成元都在
+$\HH_i\otimes\UU_{S\setminus\{i\}}$ 中。若 $|T|$ 为偶数，任选 $i\in T$；令
+\[
+ u_a=\sum_{j\in T\setminus\{i\}}X_{j,a}W_{T\setminus\{i,j\}}
+          \in\UU_{T\setminus\{i\}}.
+\]
+式\eqref{l-wick-recurrence} 给出 $W_T=\sum_aX_{i,a}u_a$，从而甚至有
+$\UU_T\subseteq\HH_i\otimes\UU_{T\setminus\{i\}}$。这对每个非空类型同时成立。偶数类型共有 $2^{k-1}$ 个；奇数类型的生成元总数至多
+\[
+ N\sum_{|S|\text{ 奇}}|S|=Nk2^{k-2}.
+\]
+若直接保留这些生成元作为状态，而不消去线性相关者，所有转移系数都可取非负整数，且仍满足上述状态数预算。故该预算具有实际程序来源。
+\end{proof}
+
+\subsection{全部切分秩的精确公式}
+
+\begin{theorem}[Wick 张量的精确切分秩]
+\label{l-thm-wick-rank}
+对每个 $A\subseteq[k]$，令 $j=\min\{|A|,k-|A|\}$，则
+\begin{equation}
+ \rank\Flat_A(W_{[k]})=\binom{N+j-1}{j}.
+ \label{l-wick-rank}
+\end{equation}
+\end{theorem}
+\begin{proof}
+交换两侧后可设 $|A|=j\le k-j$。在标准单项式基下，展开矩阵的条目为
+\[
+ M_{\mathbf a,\mathbf b}
+       =\E[g_{a_1}\cdots g_{a_j}g_{b_1}\cdots g_{b_{k-j}}].
+\]
+令 $\mathcal P_r$ 为 $N$ 个变量中 $r$ 次齐次多项式空间。行索引的有序词先映到对应的交换单项式，因此 $M$ 通过双线性配对
+\begin{equation}
+ B:\mathcal P_j\times\mathcal P_{k-j}\longrightarrow\C,
+       \qquad B(f,h)=\E[f(g)h(g)]
+ \label{l-wick-pairing}
+\end{equation}
+分解。两个有序词到齐次多项式空间的映射均满射，所以 $M$ 的秩等于该配对的秩，至多为 $\dim\mathcal P_j=\binom{N+j-1}{j}$。
+
+为证明左核为零，取非零 $f\in\mathcal P_j$，记 $\overline f$ 为只共轭系数的多项式，并取
+\[
+ h(x)=\overline f(x)\left(\sum_{a=1}^Nx_a^2\right)^{(k-2j)/2}
+       \in\mathcal P_{k-j}.
+\]
+由于 $k$ 为偶数，该指数为非负整数，且
+\begin{equation}
+ B(f,h)=\E\bigl[|f(g)|^2\|g\|^{k-2j}\bigr]>0.
+ \label{l-wick-positive}
+\end{equation}
+非零复多项式不可能在整个 $\R^N$ 上恒为零，故被积函数在某个不含原点的开集上严格为正；Gaussian 密度在该开集上为正。于是配对没有非零左核，上下界相等。
+\end{proof}
+
+在 $N=n^2$、$k=\Theta(\log n)$ 时，式\eqref{l-wick-budget} 为 $n^{O(1)}$。但任何平衡切分 $k/3\le|A|\le2k/3$ 都满足
+\begin{align}
+ \log_n\rank\Flat_A(W_{[k]})
+ &\ge\log_n\frac{N^j}{j!}
+ \ge2j-j\log_nj\notag\\
+ &\ge\bigl(2/3-o(1)\bigr)k.
+ \label{l-wick-parameter}
+\end{align}
+所以，哪怕所有平衡切分同时具有 $n^{\Omega(k)}$ 的秩，也可以存在多项式预算的同一个实际来源系统。
+
+\subsection{每一种固定读取顺序都昂贵}
+
+这里还可精确量化固定顺序与允许不同路径采用不同顺序的区别。所需秩刻画可视为 Nisan 固定词级数定理的组多线性形式 \cite{Nisan1991}，下面直接证明。对一个非零组多线性多项式 $p$，固定顺序后，任一 ordered ABP 在第 $j$ 层的宽度至少为相应前缀展开秩：在该层断开路径即得一个秩不超过层宽的乘积和。
+
+这些下界可以同时达到。令 $C_j$ 为将 $p$ 的后缀变量全部作线性收缩后所得的前缀系数空间，则
+\[
+ \dim C_j=\rank\Flat_{\{1,\ldots,j\}}(p),
+ \qquad C_j\subseteq\HH_j\otimes C_{j-1}.
+\]
+后一包含成立，因为任意 $c\in C_j$ 在 $X_j$ 的每个系数都属于 $C_{j-1}$。选取各 $C_j$ 的基即可得到逐层转移；端点为 $C_0=\C$、$C_k=\C p$。因此固定顺序的最小总状态数恰为全部前缀秩之和。
+
+由于 $W_{[k]}$ 在组置换下不变，每一种顺序都得到同一最小预算。对 $k=2m$，
+\begin{align}
+ \beta_{\mathrm{ord}}(W_{[k]})
+ &=2+2\sum_{j=1}^{m-1}\binom{N+j-1}{j}
+                  +\binom{N+m-1}{m}\notag\\
+ &=2\binom{N+m-1}{m-1}+\binom{N+m-1}{m}.
+ \label{l-wick-ordered}
+\end{align}
+最后一步使用 Pascal 恒等式逐项求和。在当前参数下，
+\begin{equation}
+ \beta_{\mathrm{ord}}(W_{[k]})\ge\frac{n^k}{(k/2)!},
+ \qquad \beta(W_{[k]})\le n^{O(1)}.
+ \label{l-wick-order-gap}
+\end{equation}
+因此不能把任意实际来源系统廉价规范化成某一个共同读取顺序。
+
+\subsection{对物理图像与图目标的限定}
+
+若完整坐标词 $(a_1,\ldots,a_k)$ 中颜色 $a$ 出现 $c_a$ 次，则
+\begin{equation}
+ [X_{1,a_1}\cdots X_{k,a_k}]W_{[k]}
+ =\begin{cases}
+   \prod_a(c_a-1)!!,&\text{全部 }c_a\text{ 为偶数},\\
+   0,&\text{否则},
+  \end{cases}
+ \label{l-wick-coefficients}
+\end{equation}
+其中 $(-1)!!=1$。这可由各坐标独立性和一维分部积分直接得到。
+
+本例的数学图像是：同一个 Gaussian 源的高阶响应由二阶协方差的递推闭合，因而高阶响应空间很大与生成状态很多是两个不同命题。它对所有配对求和，只记录颜色出现的偶数性；图张量要求预先指定的每个顶点内全部半边标签相同。两者的精确零系数集合不同。本节没有把 Gaussian 模拟算法迁移为图张量或 permanent 的算法，也没有反驳目标式（22）；它排除了仅以全部平衡切分的大秩替代共同生成成本的论证。

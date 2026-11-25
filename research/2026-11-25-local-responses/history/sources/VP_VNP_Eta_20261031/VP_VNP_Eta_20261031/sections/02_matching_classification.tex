@@ -1,0 +1,652 @@
+\section{The universal matching response and an exact parameterized classification}
+\label{sec:matching-classification}
+
+The marginal conditions defining $\HH_{n,k}$ prescribe a particular
+polynomial, rather than merely a collection of numerical derivative values.
+This polynomial is the generating polynomial of all small bipartite
+matchings. We first identify it, prove an exact auxiliary-state inequality,
+and then determine precisely what fixed-parameter tractability of $\eta$
+would mean. All arithmetic circuits in this section are nonuniform and have
+arbitrary complex constants.
+
+\subsection{Every completion generates the same matching polynomials}
+
+Let $J_n$ denote the $n\times n$ all-one matrix. For $0\le h\le n$, define
+the \emph{rook polynomial}
+\begin{equation}\label{eq:rook-definition}
+R_{n,h}(X)
+ =\sum_{\substack{I\subseteq[n],\ |I|=h\\
+                   \tau:I\hookrightarrow[n]}}
+     \prod_{i\in I}X_{i,\tau(i)}.
+\end{equation}
+Here $R_{n,0}=1$, and we set $R_{n,h}=0$ when $h>n$. Thus $R_{n,h}$
+is homogeneous of degree $h$ in $n^2$ variables. The sum ranges over
+\emph{all} choices of the $h$ rows and the $h$ columns. In particular,
+$R_{n,n}=\per_n$.
+
+\begin{theorem}[The universal response polynomial]\label{thm:rook-response}
+For every $g\in\HH_{n,k}$, every $0\le h\le k$, and every scalar $a$,
+\begin{equation}\label{eq:rook-response}
+ [t^h]g(aJ_n+tX)=a^{n-h}(n-h)!\,R_{n,h}(X).
+\end{equation}
+For $a\ne0$, all $R_{n,0},\ldots,R_{n,k}$ therefore have a shared
+arithmetic circuit of size
+\begin{equation}\label{eq:rook-joint-circuit}
+ O\bigl((k+1)^2(\size(g)+n^2)\bigr).
+\end{equation}
+No positivity, centrality, or sparsity assumption on the coefficients
+of $g$ is required.
+\end{theorem}
+\begin{proof}
+Write $g(X)=\sum_{\sigma\in S_n}w_\sigma\prod_iX_{i,\sigma(i)}$.
+Expanding one factor at a time gives
+\begin{align*}
+g(aJ_n+tX)
+ &=\sum_{\sigma\in S_n}w_\sigma
+       \prod_{i=1}^n(a+tX_{i,\sigma(i)})\\
+ &=\sum_{h=0}^n a^{n-h}t^h
+       \sum_{\substack{\tau:I\hookrightarrow[n]\\|I|=h}}
+       \left(\sum_{\sigma\supseteq\tau}w_\sigma\right)
+       \prod_{i\in I}X_{i,\tau(i)}.
+\end{align*}
+For $h\le k$, the inner coefficient is $(n-h)!$ by the defining
+marginal equation. This proves \eqref{eq:rook-response}, including its
+normalization.
+
+For the circuit statement, evaluate a circuit for $g$ over
+$\C[X][t]/(t^{k+1})$, replacing each input $X_{ij}$ by $a+tX_{ij}$.
+Represent every intermediate value by its $k+1$ coefficients. Addition
+is componentwise, and multiplication uses
+\[
+ (uv)_j=\sum_{i=0}^j u_i v_{j-i},\qquad 0\le j\le k.
+\]
+This requires $O((k+1)^2)$ scalar operations per multiplication gate,
+and $O(k+1)$ per addition gate. All output coefficients are obtained
+from the same computation. Division by the nonzero constants
+$a^{n-h}(n-h)!$ completes the construction.
+\end{proof}
+
+The word ``all'' in \eqref{eq:rook-definition} matters. The rectangular
+permanent with a \emph{fixed} set of $h$ rows has an
+$O(nh2^h)$ circuit. Indeed, if $D_j(S)$ records the sum of matchings
+using exactly the rows $S\subseteq[h]$ among the first $j$ columns,
+then
+\[
+D_j(S)=D_{j-1}(S)+\sum_{i\in S}X_{ij}D_{j-1}(S\setminus\{i\}),
+\quad D_0(\varnothing)=1.
+\]
+There are $2^h$ states per column. This is the fixed-parameter
+tractability of rectangular permanents recorded in
+\cite[Theorem~5.4]{BE2019}. The polynomial $R_{n,h}$ additionally sums
+over the selected rows; its parameterized complexity is different.
+
+\begin{proposition}[The top response determines its whole prefix]
+\label{prop:rook-prefix}
+Let $D_J=\sum_{i,j=1}^n\partial/\partial X_{ij}$. Then
+\begin{equation}\label{eq:rook-derivative}
+D_JR_{n,h}=(n-h+1)^2R_{n,h-1}\qquad(1\le h\le n).
+\end{equation}
+More generally, for $0\le h\le k\le n$,
+\begin{equation}\label{eq:rook-prefix}
+[t^{k-h}]R_{n,k}(X+tJ_n)
+ =\binom{n-h}{k-h}^{\!2}(k-h)!\,R_{n,h}(X).
+\end{equation}
+Consequently a circuit for $R_{n,k}$ computes the entire prefix
+$R_{n,0},\ldots,R_{n,k}$ with a joint overhead of
+$O((k+1)^2)$, apart from input preparation.
+\end{proposition}
+\begin{proof}
+Fix a matching of size $h-1$. To extend it by one edge, independently
+choose an unused row and an unused column; there are
+$(n-h+1)^2$ choices. This proves \eqref{eq:rook-derivative} by comparing
+the coefficient of its monomial after differentiation.
+
+For \eqref{eq:rook-prefix}, fix a matching of size $h$ whose edges
+supply the $X$ factors. Choose $k-h$ of the remaining $n-h$ rows,
+$k-h$ of the remaining $n-h$ columns, and a bijection between them.
+There are $\binom{n-h}{k-h}^2(k-h)!$ possibilities. These edges supply
+the $t$ factors. The circuit claim follows by the same truncated
+convolution construction as in Theorem~\ref{thm:rook-response}.
+\end{proof}
+
+One can also package the joint prefix in one polynomial,
+\[
+ \mathcal R_{n,k}(X,s)=R_{n,k}(X+sJ_n).
+\]
+Both substitutions $X\mapsto X+sJ_n$ and $s\mapsto0$ preserve the
+external origin, so the elementary auxiliary monotonicity gives
+\[
+ \nu(\mathcal R_{n,k})=\nu(R_{n,k}).
+\]
+Every coefficient of this package is a specified nonzero scalar
+multiple of a member of the prefix, by \eqref{eq:rook-prefix}. The
+joint circuit bound above accounts for actually extracting all those
+coefficients. Thus one canonical polynomial captures the prescribed
+joint responses up to polynomial overhead, without adding independent
+derivative ranks. A global completion must realize these responses
+inside a polynomial of the prescribed double multidegree.
+
+\subsection{The complete response class on a rank-one chart}
+
+There is a complementary local description. Work on the open set
+where all entries in the first row and first column are nonzero. Put
+\[
+ u_i=X_{i1},\qquad v_j=\frac{X_{1j}}{X_{11}},\qquad
+ Z_{ij}=\frac{X_{ij}}{u_iv_j}-1,\qquad
+ B=\prod_i u_i\prod_jv_j.
+\]
+Then $Z_{1j}=Z_{i1}=0$, and
+$X=\diag(u)(J_n+Z)\diag(v)$. On this chart the rank-one ideal is
+generated by the $Z_{ij}$ for $i,j>1$. Double multidegree gives the
+exact identity
+\[
+ g(X)=B\,g(J_n+Z)\qquad(g\in\D_n).
+\]
+Combining it with \eqref{eq:rook-response} yields, for every completion,
+\begin{equation}\label{eq:local-response-class}
+ g(X)\equiv
+ B\sum_{h=0}^k(n-h)!R_{n,h}(Z)
+ \pmod{(Z_{ij}:i,j>1)^{k+1}}.
+\end{equation}
+Conversely this congruence implies that every derivative of
+$g-\per_n$ of order at most $k$ vanishes on the rank-one points in
+the chart. These points are Zariski dense in the rank-one variety;
+the derivatives are polynomials, so they vanish on the entire
+variety. Thus \eqref{eq:local-response-class}, within $\D_n$, is
+another exact description of $\HH_{n,k}$.
+
+The formula lives in a localized ring and includes rational
+coordinates. It describes the class of the responses, but it does
+not by itself supply a cheap global polynomial representative in
+$\D_n$. The explicit construction and complexity classification
+below address that additional requirement.
+
+\subsection{An exact inequality for regular cubic auxiliary size}
+
+The next result addresses local regularity explicitly. A realization
+regular at the origin need not be regular over the particular matrix
+$J_n$. We use a nonzero scalar multiple of $J_n$ lying in its original
+regular neighborhood.
+
+\begin{theorem}[Matching response costs at most one state copy per order]
+\label{thm:rook-state-bound}
+Over $\C$, for $0\le h\le k\le n$,
+\begin{equation}\label{eq:rook-state-bound}
+\boxed{\qquad
+\nu(R_{n,h})\le(h+1)\eta(n,k).
+\qquad}
+\end{equation}
+In particular, the inequality holds for every completion, including
+ones with arbitrary signed or complex coefficients.
+\end{theorem}
+\begin{proof}
+Take any $g\in\HH_{n,k}$ and any $M$-auxiliary regular cubic
+realization $A(X,Y)$ of $g$ at $(0,y_0)$. The complex analytic
+implicit-function theorem supplies a neighborhood $U$ of $0$ and an
+analytic branch $y(X)$ such that
+\[
+A_Y(X,y(X))=0,\qquad
+\det A_{YY}(X,y(X))\ne0\quad(X\in U),
+\]
+after shrinking $U$. Its Taylor series is the unique formal branch
+in the definition of the realization. Hence the analytic function
+$A(X,y(X))$ equals $g(X)$ on $U$: their convergent Taylor series agree.
+
+Choose a nonzero scalar $a$ sufficiently small that $aJ_n\in U$.
+Put
+\[
+y_a=y(aJ_n),\qquad H_a=A_{YY}(aJ_n,y_a)\in\mathrm{GL}_M(\C).
+\]
+Introduce $(h+1)M$ auxiliary variables, grouped as
+$Y_0,\ldots,Y_h\in\C^M$, and define
+\begin{equation}\label{eq:rook-scalarized-action}
+Y(t)=\sum_{j=0}^hY_jt^j,
+\qquad
+\mathcal A_h(X,Y_0,\ldots,Y_h)
+ =[t^h]A(aJ_n+tX,Y(t)).
+\end{equation}
+Here $t$ is a bookkeeping variable eliminated by coefficient
+extraction. Every original external or auxiliary coordinate has been
+replaced by an affine or linear expression in $X,Y_0,\ldots,Y_h$
+with coefficients in $\C[t]$. Thus $\mathcal A_h$ has total degree
+at most three in its actual external and auxiliary variables.
+
+For $0\le j\le h$, differentiating coefficientwise gives
+\begin{equation}\label{eq:rook-scalarized-equations}
+\frac{\partial\mathcal A_h}{\partial Y_j}
+ =[t^{h-j}]A_Y(aJ_n+tX,Y(t)).
+\end{equation}
+Therefore its stationary equations impose exactly the coefficients
+through order $h$ of the original equation $A_Y=0$ modulo
+$t^{h+1}$.
+
+At $X=0$ choose $Y_0=y_a$ and $Y_j=0$ for $j>0$. This is stationary.
+At that point its auxiliary Hessian has blocks
+\[
+(\mathcal A_h)_{Y_iY_j}
+ =\begin{cases}
+ H_a,&i+j=h,\\
+ 0,&i+j\ne h.
+ \end{cases}
+\]
+It is the tensor product of $H_a$ and the $(h+1)\times(h+1)$
+anti-diagonal identity matrix, and is invertible. The stationary
+solution is the coefficient vector of
+$y(aJ_n+tX)\bmod t^{h+1}$, by
+\eqref{eq:rook-scalarized-equations} and uniqueness. The critical
+value of \eqref{eq:rook-scalarized-action} is consequently
+\[
+[t^h]g(aJ_n+tX)
+ =a^{n-h}(n-h)!R_{n,h}(X).
+\]
+The scalar is nonzero. Multiplying the action by its reciprocal
+preserves its auxiliary dimension and regularity. We have proved
+$\nu(R_{n,h})\le(h+1)M$. Minimize first over realizations and then
+over $g\in\HH_{n,k}$.
+\end{proof}
+
+This proof does not assume regular continuation to an arbitrary
+external basepoint. The use of a small nonzero $a$ is sufficient
+because the marginal response identity has the exact scaling in
+\eqref{eq:rook-response}.
+
+Combining Theorem~\ref{thm:rook-state-bound} with the cubic-to-circuit
+simulation gives an absolute constant $C_0$ such that
+\begin{equation}\label{eq:rook-quantitative-circuit}
+\size(R_{n,h})
+ \le C_0\bigl(n^2+(h+1)\eta(n,k)+1\bigr)^4(h+1)^2.
+\end{equation}
+Equivalently, with $u_+=\max\{u,0\}$,
+\begin{equation}\label{eq:eta-rook-lower-transfer}
+\eta(n,k)\ge\frac1{h+1}
+\left(
+ \left(\frac{\size(R_{n,h})}{C_0(h+1)^2}\right)^{1/4}
+ -n^2-1
+\right)_+.
+\end{equation}
+These are necessary constraints on \emph{every} common completion.
+They transfer an unrestricted matching-polynomial lower bound into
+an $\eta$ lower bound; they do not themselves supply that missing
+lower bound.
+
+\subsection{The parameterized complexity input}
+
+For clarity, a parameterized polynomial family $(p_{n,k})$ belongs to
+$\VFPT$ if its circuit size is bounded by
+\[
+\size(p_{n,k})\le f(k)n^C
+\]
+for a fixed constant $C$ and an arbitrary function $f$. The exponent
+of $n$ is independent of $k$. In the nonuniform convention of
+\cite[Definition~4.7 and its footnote]{BE2019}, $f$ need not be
+computable.
+
+The class $\VW[1]$ is generated, under fixed-parameter arithmetic
+substitutions, by bounded-weight Boolean sums of polynomial-size,
+constant-depth arithmetic circuits of \emph{weft one}: every
+input-to-output path crosses at most one unbounded-fan-in gate.
+The reductions used below may also be fixed-parameter arithmetic
+oracle reductions. The class $\VFPT$ is closed under these
+reductions \cite[Definition~4.16 and Lemma~4.17]{BE2019}.
+
+\begin{proposition}[Direct membership of the matching family]
+\label{prop:rook-vw-membership}
+The family $(R_{n,k})$ belongs to $\VW[1]$.
+\end{proposition}
+\begin{proof}
+Let $E=[n]\times[n]$, and let $\mathcal C$ be the unordered pairs
+of distinct edges sharing a row or a column. Introduce one Boolean
+summation variable $e_a$ for each $a\in E$. Define
+\[
+F_n(X,e)=
+\prod_{a\in E}(1-e_a+e_aX_a)
+\prod_{\{a,b\}\in\mathcal C}(1-e_ae_b).
+\]
+On a Boolean vector $e$ of weight $k$, the second product is one
+exactly when the selected edges form a matching, and is zero
+otherwise. The first product is the product of the selected edge
+variables. Therefore
+\[
+R_{n,k}(X)=
+\sum_{\substack{e\in\{0,1\}^{n^2}\\|e|=k}}F_n(X,e).
+\]
+There are $n^2$ factors of the first kind and $O(n^3)$ of the second.
+Each factor uses bounded-fan-in, constant-size arithmetic, and a
+single unbounded product multiplies all factors. This is a
+constant-depth, weft-one circuit of polynomial size. Its degree is
+also polynomially bounded in $n$, as required in the definition.
+\end{proof}
+
+\begin{theorem}[Literature input: parameterized matching hardness]
+\label{thm:rook-known-hardness}
+Over characteristic zero, the bipartite matching family
+$(R_{n,k})$ is $\VW[1]$-hard under fixed-parameter arithmetic oracle
+reductions. Consequently
+\[
+(R_{n,k})\in\VFPT
+\quad\Longleftrightarrow\quad
+\VFPT=\VW[1].
+\]
+The parameterized vertex-and-edge-weighted clique polynomial is
+also $\VW[1]$-complete.
+\end{theorem}
+
+The hardness statements are established results, rather than new
+claims of this report. Bl\"aser--Engels prove clique completeness
+and the bipartite matching reduction in
+\cite[Theorem~7.22 and Section~8.1, Lemmas~8.6--8.7]{BE2019}.
+The matching reduction is also recorded explicitly in the proof
+overview of \cite[Section~1.2]{Cur2021}. It passes through colored
+bipartite matchings and then uses coefficient extraction and
+inclusion-exclusion to remove colors. We use this theorem as an
+external input; the new response reduction and all transformations
+that follow are proved explicitly here.
+
+The vertex-weighted matching convention in the original reduction is
+also covered by the present edge-only polynomial: substituting
+$X_{ij}=E_{ij}U_iV_j$ in $R_{n,k}$ attaches exactly one weight to each
+matched endpoint. Thus the vertex weights do not require a different
+hardness assumption.
+
+\subsection{Cycle-type completions from parameterized clique circuits}
+
+The spectral construction in Theorem~\ref{thm:spectral-filter}
+produces a central signed rational completion $G_{n,k}\in\HH_{n,k}$
+whose supported permutations move at most
+\begin{equation}\label{eq:spectral-moved-budget}
+2D_k,\qquad D_k=\frac{k^3+2k}{3},
+\end{equation}
+points. Centrality means that two permutations of the same cycle
+type receive the same coefficient. We now show why this gives the
+converse implication in the parameterized classification. Merely
+enumerating its supported permutations would not give this
+converse: there can be $n^{O(k^3)}$ of them.
+
+Let $\mu$ be a partition of $r$ all of whose parts are at least two.
+For $r\le n$, define the cycle-type polynomial
+\begin{equation}\label{eq:cycle-type-polynomial}
+F_{n,\mu}(X)=
+\sum_{\substack{\sigma\in S_n\\
+\text{nontrivial cycle type of }\sigma\text{ is }\mu}}
+\prod_{i=1}^nX_{i,\sigma(i)}.
+\end{equation}
+For the empty partition put $F_{n,\varnothing}=\prod_iX_{ii}$;
+for $r>n$ put $F_{n,\mu}=0$.
+
+\begin{lemma}[Injective cycle patterns and clique circuits]
+\label{lem:cycle-clique}
+If $\VFPT=\VW[1]$, there are a function $b(r)$ and a constant $C$
+independent of $r$ such that every $F_{n,\mu}$ with $|\mu|=r$ has
+a division-free circuit of size at most $b(r)n^C$.
+\end{lemma}
+\begin{proof}
+Fix a fixed-point-free permutation $\pi$ of $[r]$ with cycle type
+$\mu$. Write $d_i=X_{ii}$. Consider first the rational polynomial
+expression
+\begin{equation}\label{eq:cycle-injective-sum}
+Q_{n,\pi}(X)=
+\sum_{\phi:[r]\hookrightarrow[n]}
+\prod_{a=1}^r
+\frac{X_{\phi(a),\phi(\pi(a))}}{d_{\phi(a)}}.
+\end{equation}
+If $m_\ell$ is the number of parts of size $\ell$ in $\mu$, set
+\begin{equation}\label{eq:cycle-centralizer}
+z_\mu=\prod_{\ell\ge2}\ell^{m_\ell}m_\ell!.
+\end{equation}
+This is the size of the centralizer of $\pi$: a commuting
+permutation may rotate each cycle and may permute cycles of equal
+length. Each permutation of $[n]$ with nontrivial cycle type $\mu$
+arises from exactly $z_\mu$ injections $\phi$, since two such
+injections have the same induced permutation precisely when their
+relative relabeling centralizes $\pi$. Therefore
+\begin{equation}\label{eq:cycle-global-product}
+F_{n,\mu}(X)=\frac{\prod_{i=1}^nd_i}{z_\mu}\,Q_{n,\pi}(X).
+\end{equation}
+Although \eqref{eq:cycle-injective-sum} uses inverses, the right side
+of \eqref{eq:cycle-global-product} is a polynomial: in each summand
+the denominator cancels the diagonal factors on the selected
+vertices.
+
+We next obtain \eqref{eq:cycle-injective-sum} by a clique
+substitution. Use $rn$ vertices labeled $(a,i)$, where
+$a\in[r]$ is a color and $i\in[n]$. Give vertex $(a,i)$ weight
+$d_i^{-1}$. Give every edge within one color weight zero. For
+$a<b$, give the edge between $(a,i)$ and $(b,j)$ weight zero if
+$i=j$, and otherwise give it weight
+\begin{equation}\label{eq:cycle-clique-edge}
+X_{ij}^{\mathbf 1[\pi(a)=b]}
+X_{ji}^{\mathbf 1[\pi(b)=a]}.
+\end{equation}
+Thus an edge weight is $1$, one variable, or a product of two
+variables. An $r$-clique selects at most one vertex of each color;
+as there are exactly $r$ colors, it selects exactly one of each.
+The zero weights for $i=j$ force the selected indices to be
+distinct. Its vertex and edge weights multiply to exactly the
+summand indexed by the resulting injection $\phi$ in
+\eqref{eq:cycle-injective-sum}. For a two-cycle, its single
+between-color edge supplies both directed variables, as required.
+
+Under $\VFPT=\VW[1]$, the weighted clique polynomial on $rn$
+vertices with parameter $r$ has a circuit of size $b_0(r)(rn)^{C_0}$,
+where $C_0$ does not depend on $r$. The substitutions above, followed
+by \eqref{eq:cycle-global-product}, give a rational circuit of size
+$b_1(r)n^{C_1}$. Its only nonconstant divisions are the inverses
+$d_i^{-1}$.
+
+We eliminate those divisions explicitly. Introduce a bookkeeping
+variable $t$ and replace every diagonal variable by
+\[
+d_i\longmapsto 1+t(d_i-1).
+\]
+In the ring truncated modulo $t^{n+1}$, replace each inverse by
+\begin{equation}\label{eq:cycle-inverse-series}
+\bigl(1+t(d_i-1)\bigr)^{-1}
+ =\sum_{j=0}^{n}(-1)^j(d_i-1)^jt^j
+ \pmod{t^{n+1}}.
+\end{equation}
+The powers for all $n$ input inverses take $O(n^2)$ operations.
+Every later rational-circuit gate is now evaluated on coefficient
+vectors of length $n+1$. A multiplication costs $O(n^2)$ scalar
+operations. The resulting output agrees, modulo $t^{n+1}$, with
+$F_{n,\mu}$ after the same substitution.
+
+Every monomial of $F_{n,\mu}$ has exactly $n-r$ diagonal factors,
+so this output is in fact a polynomial in $t$ of degree at most
+$n-r\le n$. There is no discarded tail. Summing its coefficients
+evaluates $t=1$ and recovers $F_{n,\mu}$ exactly. The total size is
+at most $b_2(r)n^{C_1+2}$. Enlarging $b_2(r)$ covers the finitely
+many partitions of $r$, while the exponent remains independent of
+$r$. The empty partition and $r>n$ cases have immediate circuits.
+\end{proof}
+
+The distinction between a short sampler and this construction is
+substantive. The proof evaluates an injective-pattern sum using a
+parameterized clique circuit. A short procedure for sampling a
+permutation, or for approximating its low moments, does not perform
+that sum.
+
+\subsection{Exact classification of fixed-parameter completion costs}
+
+\begin{theorem}[Parameterized completion-cost classification]
+\label{thm:eta-fpt-classification}
+The following statements are equivalent:
+\begin{enumerate}
+\item There are a function $f:\N\to\N$ and a constant $C$ such that
+\[
+\eta(n,k)\le f(k)n^C\qquad(0\le k\le n).
+\]
+\item The bipartite matching family $(R_{n,k})$ belongs to $\VFPT$.
+\item $\VFPT=\VW[1]$.
+\end{enumerate}
+The function $f$ is allowed to be noncomputable, as in the standard
+nonuniform definition of $\VFPT$.
+\end{theorem}
+\begin{proof}
+Suppose the first statement holds. Theorem~\ref{thm:rook-state-bound}
+gives
+\[
+\nu(R_{n,k})\le(k+1)f(k)n^C.
+\]
+The circuit simulation uses $n^2$ external variables and degree
+$k$, and yields
+\[
+\size(R_{n,k})
+ \le C_0\bigl(n^2+(k+1)f(k)n^C+1\bigr)^4(k+1)^2
+ \le f_1(k)n^{C_1}
+\]
+for a constant $C_1$ independent of $k$. Thus the matching family
+is in $\VFPT$. The equivalence of the second and third statements
+is Theorem~\ref{thm:rook-known-hardness}.
+
+Now assume $\VFPT=\VW[1]$. The redundant case $k=n$ reduces to
+$k=n-1$, since $\HH_{n,n}=\HH_{n,n-1}=\{\per_n\}$; a bound for
+the latter is absorbed into $f(n)$. For $k\le n-1$, by
+Theorem~\ref{thm:spectral-filter}, choose its central signed
+completion $G_{n,k}\in\HH_{n,k}$ supported on permutations moving
+at most $2D_k=2(k^3+2k)/3$ points. Since its weights are constant
+on conjugacy classes, it has the expansion
+\begin{equation}\label{eq:spectral-cycle-expansion}
+G_{n,k}(X)
+ =\sum_{\substack{\mu\text{ has parts }\ge2\\
+                   |\mu|\le\min\{n,2D_k\}}}
+      a_{n,k,\mu}F_{n,\mu}(X),
+\end{equation}
+including the empty partition. The coefficients
+$a_{n,k,\mu}\in\Q$ are scalar constants. Their values may depend
+on $n$ and $k$, which is permitted in the model.
+
+Lemma~\ref{lem:cycle-clique} gives circuits for each term with size
+$b(|\mu|)n^{C_2}$, for a common exponent $C_2$. There are only a
+function of $k$ many partitions appearing in
+\eqref{eq:spectral-cycle-expansion}, because $|\mu|\le2D_k$.
+Absorb their number, their parameter-dependent costs, and the
+scalar multiplications into a function $f_2(k)$. This gives
+\[
+\size(G_{n,k})\le f_2(k)n^{C_2}.
+\]
+The circuit-to-cubic KKT construction uses at most twice as many
+auxiliaries. Hence $\eta(n,k)\le2f_2(k)n^{C_2}$, establishing the
+first statement.
+\end{proof}
+
+This theorem closes the fixed-parameter classification of the
+completion problem, conditional only on the explicitly cited
+standard completeness theorem. It does not decide the common
+value of the two sides: neither a fixed-parameter construction of
+all completions nor an unrestricted superpolynomial lower bound is
+proved here.
+
+\subsection{Growing windows and the specific logarithmic window}
+
+\begin{theorem}[Any growing window supplies a parameterized collapse]
+\label{thm:eta-growing-window}
+Let $\kappa:\N\to\N$ be nondecreasing and unbounded, with
+$0\le\kappa(n)\le n$. If
+\[
+\eta(n,\kappa(n))\le Cn^c
+\]
+for all sufficiently large $n$, then $\VFPT=\VW[1]$.
+For the particular choice $\kappa(n)=\lceil\log_2 n\rceil$, the
+assumption supplies the quantitative circuit bound
+\begin{equation}\label{eq:log-window-rook-bound}
+\size(R_{N,h})\le 2^{O(h)}(N+1)^{O(1)}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $n_0$ absorb the finitely many exceptional $n$. For an arbitrary
+parameter $h$, define
+\[
+m(h)=\min\{m:\kappa(m)\ge h\}.
+\]
+This exists because $\kappa$ is unbounded. Given $N\ge h$, set
+\[
+n=\max\{N,m(h),n_0\}.
+\]
+Monotonicity ensures $h\le\kappa(n)$. Put an $N\times N$ variable
+matrix $X$ in the upper-left block of an $n\times n$ matrix
+$X^{\uparrow}$ and set every other entry of $X^{\uparrow}$ to zero.
+These are \emph{direction} entries; the response basepoint in
+Theorem~\ref{thm:rook-response} remains $aJ_n$. Then
+\[
+R_{n,h}(X^{\uparrow})=R_{N,h}(X),
+\]
+since any matching using an edge outside that block has zero
+monomial. The state inequality and this origin-preserving
+specialization give
+\[
+\nu(R_{N,h})\le(h+1)\eta(n,\kappa(n))
+               \le C(h+1)n^c.
+\]
+Its circuit simulation uses $N^2$ external variables and degree
+$h$, and therefore has size at most
+\[
+C_0\bigl(N^2+C(h+1)n^c+1\bigr)^4(h+1)^2
+ \le f(h)(N+1)^A
+\]
+for a fixed exponent $A$. Here the dependence on $m(h)$ and $n_0$
+is absorbed into $f(h)$. For $h>N$ the matching polynomial is zero.
+Thus the full matching family is in $\VFPT$, and
+Theorem~\ref{thm:rook-known-hardness} gives the claimed collapse.
+
+For the logarithmic window it suffices to choose
+$n=\max\{N,2^h,n_0\}$. The same displayed circuit bound is then
+at most $2^{O(h)}(N+1)^{O(1)}$, since all exponents are absolute
+constants and $(h+1)^{O(1)}$ is absorbed into $2^{O(h)}$.
+\end{proof}
+
+\begin{corollary}[Existence of some slowly growing cheap window]
+\label{cor:eta-slow-window}
+The equivalent conditions of Theorem~\ref{thm:eta-fpt-classification}
+hold if and only if there exists a nondecreasing unbounded function
+$\kappa(n)\le n$ for which $\eta(n,\kappa(n))$ is polynomially
+bounded in $n$. In this existence statement, $\kappa$ may be
+noncomputable.
+\end{corollary}
+\begin{proof}
+One direction is Theorem~\ref{thm:eta-growing-window}. Conversely,
+suppose $\eta(n,k)\le f(k)n^C$. Enlarge $f$ to the nondecreasing
+function
+\[
+F(k)=\max\{1,f(0),f(1),\ldots,f(k)\}.
+\]
+For all sufficiently large $n$, put
+\[
+\kappa(n)=\max\{k\le n:F(k)\le n\},
+\]
+and use $\kappa(n)=0$ when this set is empty. The function is
+nondecreasing. For every fixed $k$, all
+$n\ge\max\{k,F(k)\}$ have $\kappa(n)\ge k$, so it is unbounded.
+Whenever the defining set is nonempty,
+\[
+\eta(n,\kappa(n))
+ \le F(\kappa(n))n^C\le n^{C+1}.
+\]
+The finitely many small $n$ are immaterial. Since the original
+nonuniform function $f$ need not be computable, neither need this
+$\kappa$ be computable.
+\end{proof}
+
+There is no converse established here for the \emph{specified}
+window $\lceil\log_2 n\rceil$: a bound $f(k)n^C$ does not control
+$f(\lceil\log_2 n\rceil)$ by a polynomial in $n$. The slow-window
+diagonalization cannot be substituted for that missing quantitative
+control.
+
+Finally, these conclusions must be placed relative to the original
+VP/VNP problem. Bl\"aser--Engels already prove
+\begin{equation}\label{eq:vfpt-strong-hypothesis}
+\VFPT\ne\VW[1]\quad\Longrightarrow\quad\VP\ne\VNP
+\end{equation}
+in \cite[Theorem~6.4]{BE2019}. Thus assuming the left side to obtain
+a growing-window lower bound for $\eta$ assumes a conjecture already
+strong enough to separate VP from VNP. The contribution of the
+classification is a precise location of this completion problem:
+its shared responses contain the known parameterized matching
+problem, and a signed spectral completion proves the reverse
+fixed-parameter implication. The unresolved lower bound has not
+been eliminated by relabeling it.
+
+No consequence about uniform counting algorithms, bit complexity,
+or the counting exponential-time hypothesis is inferred from these
+nonuniform complex arithmetic circuits. Such consequences require
+additional uniformity and arithmetic-representation assumptions.

@@ -1,0 +1,746 @@
+\section{Graph contractions and mixed partitions}
+\label{sec:tensor}
+
+The matching polynomial contains a useful family of joint computations with a
+quantitatively controlled reduction.  The computations are contractions of
+edge-coloured pair interactions on a graph.  The reduction below uses only
+origin-preserving linear substitutions, scalar multiples, and sums, and costs
+\(2^{O(k)}\) copies when the graph has \(k\) edges.  This dependence matters:
+it is polynomial in the ambient dimension in the logarithmic window.
+
+The general relationship between matching, subgraph, and homomorphism
+polynomials is established in \cite{BE2019,CDM2017}; recent developments include
+\cite{DPS2026,DwivediEtAl2026}.  We give the required reduction in full rather
+than importing an unspecified fixed-parameter overhead.  We subsequently give
+a general circuit inequality for a balanced partition rank.  Its lower-bound
+evaluation remains open, and an explicit inexpensive counterexample explains
+why even all balanced flattening ranks do not evaluate it.
+
+\subsection{Edge-coloured contractions from matching polynomials}
+
+Let \(H=(U\sqcup V,E)\) be a bipartite multigraph without isolated vertices.
+Its \(k\geq1\) edges are individually labelled, including parallel edges.
+For each \(e=uv\in E\), introduce an independent \(n\times n\) variable matrix
+\(X^{(e)}\).  Define
+\begin{equation}
+ T_{H,n}(X)=
+ \sum_{\phi:U\sqcup V\longrightarrow[n]}
+ \prod_{e=uv\in E} X^{(e)}_{\phi(u),\phi(v)}.
+ \label{eq:coloured-contraction}
+\end{equation}
+Thus \(T_{H,n}\) is set-multilinear in the \(k\) edge-variable groups.  There
+is no injectivity condition on \(\phi\).  Write \(d_v=\deg_H(v)\), and put
+\begin{equation}
+ \gamma_H=\prod_{v\in U\sqcup V}(-1)^{d_v-1}(d_v-1)!,\qquad
+ B_H=2^{k-1}\prod_{v\in U\sqcup V}d_v.
+ \label{eq:hom-transfer-constants}
+\end{equation}
+All these constants are nonzero in characteristic zero.
+
+\begin{lemma}[Two elementary coefficient functionals]
+\label{lem:two-coeff-functionals}
+If \(F(z_1,\ldots,z_k)\) is homogeneous of degree \(k\), then
+\begin{equation}
+ [z_1\cdots z_k]F
+ =2^{1-k}\sum_{\substack{\epsilon\in\{-1,1\}^k\\\epsilon_1=1}}
+       \Bigl(\prod_{e=1}^k\epsilon_e\Bigr)F(\epsilon).
+ \label{eq:colour-polarization}
+\end{equation}
+If \(P(t)\) has degree at most \(d\geq1\) and \(P(0)=0\), then
+\begin{equation}
+ [t]P(t)=\sum_{q=1}^d\alpha_{d,q}P(q),\qquad
+ \alpha_{d,q}=\frac{(-1)^{q-1}}q\binom dq.
+ \label{eq:linear-coeff-evaluation}
+\end{equation}
+Both formulas hold when the coefficients belong to another polynomial ring.
+\end{lemma}
+
+\begin{proof}
+For a degree-\(k\) monomial \(z_1^{a_1}\cdots z_k^{a_k}\), averaging in
+\eqref{eq:colour-polarization} vanishes unless \(a_2,\ldots,a_k\) are odd.
+They are then all at least one.  Since their sum is at least \(k-1\), the
+total-degree constraint and parity force every \(a_e=1\).  This proves the
+first formula, including its normalization.
+
+For the second formula use Lagrange interpolation at \(0,1,\ldots,d\).
+For \(q\geq1\), the derivative at zero of its Lagrange basis polynomial is
+\[
+ \left.\frac{d}{dt}
+ \prod_{\substack{0\leq r\leq d\\r\ne q}}
+ \frac{t-r}{q-r}\right|_{t=0}
+ =\frac{(-1)^{q-1}}q\binom dq.
+\]
+The basis polynomial at zero contributes a multiple of \(P(0)=0\).
+\end{proof}
+
+\begin{theorem}[A singly exponential linear-projection reduction]
+\label{thm:hom-to-rook}
+The polynomial \(T_{H,n}\) is a scalar linear combination of \(B_H\)
+origin-preserving linear projections of \(R_{kn,k}\).  Consequently,
+\begin{equation}
+ \boxed{\quad \nu(T_{H,n})\leq B_H\,\nu(R_{kn,k}).\quad}
+ \label{eq:hom-rook-state}
+\end{equation}
+In particular,
+\begin{equation}
+ B_H\leq 2^{3k-|U|-|V|-1}\leq 2^{3k-1}.
+ \label{eq:B-H-bound}
+\end{equation}
+For ordinary division-free circuits, there is an absolute constant \(C\) such
+that
+\begin{equation}
+ \operatorname{size}(T_{H,n})
+ \leq C B_H\bigl(\operatorname{size}(R_{kn,k})+k^3n^2+1\bigr).
+ \label{eq:hom-rook-circuit}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For each \(v\in U\sqcup V\), choose an integer \(q_v\in\{1,\ldots,d_v\}\).
+Use rows indexed by triples \((u,i,a)\), with \(u\in U\), \(i\in[n]\), and
+\(a\in[d_u]\), and columns indexed by \((v,j,b)\), with \(v\in V\),
+\(j\in[n]\), and \(b\in[d_v]\).  There are exactly \(kn\) rows and \(kn\)
+columns.  For edge-colour variables \(z_e\), define a matrix by
+\begin{equation}
+ \mathcal X_{\mathbf q}(z,X)_{(u,i,a),(v,j,b)}
+ =\boldsymbol{1}_{a\leq q_u}\boldsymbol{1}_{b\leq q_v}
+   \sum_{\substack{e\in E\\e=uv}}z_eX^{(e)}_{ij}.
+ \label{eq:clone-matrix}
+\end{equation}
+Unused clone slots have zero incident weights.  Define
+\[
+ C_H(\mathbf q,X)
+   =[\prod_{e\in E}z_e]R_{kn,k}(\mathcal X_{\mathbf q}(z,X)).
+\]
+Taking this coefficient assigns every edge colour exactly once.  Each chosen
+edge therefore carries its own label, so there is no additional \(k!\)
+normalization.
+
+To calculate this coefficient, first assign a value in \([n]\) independently
+to each incidence \((v,e)\), and write that assignment as \(\psi(v,e)\).
+Let
+\[
+ m_{v,i}=|\{e\ni v:\psi(v,e)=i\}|,\qquad
+ (q)_a=q(q-1)\cdots(q-a+1),\quad(q)_0=1.
+\]
+For a fixed incidence assignment, the labels at \((v,i)\) must use distinct
+clones.  Their number of choices is \((q_v)_{m_{v,i}}\).  Therefore the
+integer-query function has the following polynomial extension in the
+formal variables \(q_v\), which we also denote by \(C_H\):
+\begin{equation}
+ C_H(\mathbf q,X)=
+ \sum_\psi
+ \left(\prod_{e=uv}X^{(e)}_{\psi(u,e),\psi(v,e)}\right)
+ \prod_v\prod_{i=1}^n(q_v)_{m_{v,i}}.
+ \label{eq:falling-factorial-hom}
+\end{equation}
+For each \(v\), this polynomial has degree at most \(d_v\) in \(q_v\) and
+is divisible by \(q_v\), because \(\sum_i m_{v,i}=d_v>0\).
+
+Every nonzero falling factorial \((q)_a\), \(a\geq1\), is divisible by
+\(q\).  Consequently, the coefficient of \(q_v\) in
+\(\prod_i(q_v)_{m_{v,i}}\) vanishes unless exactly one \(m_{v,i}\) is
+nonzero.  In that case it equals
+\[
+ [q_v](q_v)_{d_v}=(-1)^{d_v-1}(d_v-1)!.
+\]
+Thus extracting one power of each clone-count variable forces all the
+incidences at each vertex to use a common label.  Explicitly,
+\begin{equation}
+ [\prod_vq_v]C_H(\mathbf q,X)=\gamma_H T_{H,n}(X).
+ \label{eq:clone-coherence}
+\end{equation}
+Equations \eqref{eq:linear-coeff-evaluation} and
+\eqref{eq:colour-polarization} give the fully explicit identity
+\begin{align}
+ T_{H,n}(X)
+ &=\frac{2^{1-k}}{\gamma_H}
+   \sum_{\mathbf q\in\prod_v[d_v]}
+      \left(\prod_v\alpha_{d_v,q_v}\right)
+   \sum_{\substack{\epsilon\in\{-1,1\}^k\\\epsilon_1=1}}
+      \left(\prod_e\epsilon_e\right)
+      R_{kn,k}(\mathcal X_{\mathbf q}(\epsilon,X)).
+ \label{eq:full-hom-reduction}
+\end{align}
+Every matrix entry in each summand is a linear form in the original variables,
+with zero constant term.  Origin-preserving linear substitution does not
+increase \(\nu\); scalar multiplication and taking a direct sum of regular
+cubic potentials establish \eqref{eq:hom-rook-state}.
+
+The inequality \(d\leq2^{d-1}\) for integers \(d\geq1\), together with
+\(\sum_v d_v=2k\), gives \eqref{eq:B-H-bound}.  Finally, one can form a
+substituted matrix in at most \(O(k^3n^2)\) arithmetic operations, including
+parallel-edge sums.  Copying the circuit and adding the \(B_H\) outputs proves
+\eqref{eq:hom-rook-circuit}.
+\end{proof}
+
+\begin{remark}[What is being transferred]
+The expression \eqref{eq:full-hom-reduction} allows negative constants and
+shared computations inside every oracle circuit.  It gives a reduction in the
+unrestricted arithmetic model; it does not give a monotone reduction.  The
+mechanism is exact local consistency: the lowest clone-count coefficient
+converts distinct physical clones into one common logical label at a vertex.
+For \(k=O(\log n)\), its entire copying cost is polynomial in \(n\).
+\end{remark}
+
+\begin{corollary}[A direct route from clique to matching]
+\label{cor:direct-clique-rook}
+The weighted \(r\)-clique polynomial has a fixed-parameter circuit reduction
+to \(R_{N,k}\) with \(k=r(r-1)\), \(N=kn^2\), and at most
+\(2^{O(r^2)}\) oracle copies.  Together with the clique completeness theorem
+of \cite{BE2019}, this gives a direct proof of the matching hardness used
+here, without requiring the compressed matching-gadget argument in that
+paper's Section~8.1.
+\end{corollary}
+
+\begin{proof}
+Assume \(r\geq2\), and subdivide every edge of \(K_r\) once.  The resulting
+bipartite graph \(H\) has original vertices \(a\in[r]\) on one side,
+subdivision vertices \(\{a,b\}\) on the other, and \(k=r(r-1)\) incidence
+edges.  Apply Theorem~\ref{thm:hom-to-rook} with label-domain size \(n^2\).
+At original vertices, restrict the permitted labels to \([n]\); at each
+subdivision vertex encode a label as an ordered pair \((i,j)\in[n]^2\).
+For \(a<b\), substitute into its two incidence matrices
+\[
+ X^{(a,\{a,b\})}_{\ell,(i,j)}
+       =\boldsymbol{1}_{\ell=i}\,E_{ij},\qquad
+ X^{(b,\{a,b\})}_{\ell,(i,j)}
+       =\boldsymbol{1}_{\ell=j},
+\]
+with entries zero for original labels outside \([n]\), with
+\(E_{ij}=E_{ji}\), and with \(E_{ii}=0\).  For each original vertex select
+one incident edge and multiply its entries by the vertex variable
+\(W_\ell\).  This introduces only degree-two entries, implemented by a
+polynomial number of extra gates.
+
+The equality constraints determine every subdivision label uniquely from
+the labels of its two original neighbours.  The diagonal zeros force the
+\(r\) original labels to be pairwise distinct.  Therefore the specialized
+contraction is exactly
+\[
+ \sum_{\substack{i_1,\ldots,i_r\in[n]\\\text{pairwise distinct}}}
+        \prod_{a=1}^r W_{i_a}\prod_{a<b}E_{i_ai_b}
+ =r!\sum_{\substack{S\subseteq[n]\\|S|=r}}
+        \prod_{i\in S}W_i\prod_{\{i,j\}\subseteq S}E_{ij}.
+\]
+Divide by \(r!\).  The host size and query bound follow from
+Theorem~\ref{thm:hom-to-rook}.  This last substitution is a circuit reduction
+with constants and degree-two entries; no origin-preserving linear
+\(\nu\)-monotonicity is asserted for this particular corollary.
+\end{proof}
+
+\subsection{A balanced partition rank that bounds all circuits}
+
+Let \(f\) be set-multilinear in groups \(X^{(1)},\ldots,X^{(k)}\), where
+\(k\geq2\).  For \(S\subseteq[k]\), let \(\Pi_S p\) be the component of a
+polynomial \(p\) that has degree one in every group in \(S\) and degree zero
+in every other group.
+
+\begin{definition}[Balanced partition rank]
+\label{def:bpr}
+Write \(\operatorname{bpr}(f)\) for the minimum \(r\) for which
+\begin{equation}
+ f=\sum_{j=1}^r A_j(X^{(e)}:e\in S_j)
+                    B_j(X^{(e)}:e\notin S_j),\qquad
+ \frac{k}{3}\leq |S_j|\leq\frac{2k}{3},
+ \label{eq:bpr-definition}
+\end{equation}
+with \(A_j\) and \(B_j\) set-multilinear in their respective groups.  The
+sets \(S_j\) may differ from term to term.  The factors are otherwise
+arbitrary and their own computation costs are not charged in this definition.
+This is the partition rank associated with the family of all balanced
+bipartitions.
+\end{definition}
+
+\begin{lemma}[Set-multilinearization with explicit overhead]
+\label{lem:set-multilinearization}
+A circuit of size \(s\) computing a \(k\)-group set-multilinear polynomial
+can be converted into a syntactically set-multilinear circuit of size
+\(O(3^k s)\).
+\end{lemma}
+
+\begin{proof}
+At every gate retain all \(2^k\) components \(\Pi_S p\).  At an addition
+gate add equal components.  At a multiplication gate use
+\[
+ \Pi_S(pq)=\sum_{A\sqcup B=S}(\Pi_Ap)(\Pi_Bq).
+\]
+Across all \(S\), there are exactly \(3^k\) ordered pairs \((A,B)\) of
+disjoint subsets.  Every product uses disjoint groups.  Components with
+degree greater than one in a group can never contribute to the desired
+component later, since all degrees are nonnegative.  This establishes both
+correctness and the size bound, including circuits with cancellation.
+\end{proof}
+
+For a slightly stronger numerical inequality, let \(L(f)\) denote the
+number of essential multiplications in a shortest division-free multiplication
+sequence, with arbitrary scalar linear combinations free.  This is the
+multiplicative-complexity model used in \cite{BKW2026}.
+
+\begin{theorem}[Balanced frontier inequality]
+\label{thm:balanced-frontier}
+For every \(k\)-group set-multilinear \(f\),
+\begin{equation}
+ \boxed{\quad
+ \operatorname{bpr}(f)
+ \leq 2^k(k+1)^2 L(f)
+ \leq 2^k(k+1)^2\operatorname{size}(f).
+ \quad}
+ \label{eq:balanced-frontier}
+\end{equation}
+The inequality applies to circuits with arbitrary reuse and arbitrary field
+constants.  It is an explicit specialization of the usual homogeneous frontier
+principle, rather than a formula-only argument.
+\end{theorem}
+
+\begin{proof}
+Homogenize a multiplication sequence by retaining degrees \(0,\ldots,k\).
+For each original multiplication, the products of two retained components
+require at most \((k+1)^2\) essential multiplications.  Thus there is a
+homogeneous circuit with at most
+\(H\leq(k+1)^2L(f)\) essential multiplications, and no retained degree
+exceeds \(k\).  Scalar additions and multiplications can be inserted freely.
+
+Call a gate heavy if its homogeneous degree exceeds \(k/2\).  Let
+\(\mathcal F\) consist of heavy gates whose children are not heavy.  Such a
+gate is an essential product gate: an addition gate of positive homogeneous
+degree has children of that same degree.  The gates in \(\mathcal F\) have
+no heavy descendants, so none is a descendant of another.
+
+Replace each \(g\in\mathcal F\) by an independent variable \(z_g\) of
+weight \(\deg g\).  The output remains weighted homogeneous of degree
+\(k\).  Since every \(z_g\) has weight greater than \(k/2\), each output
+monomial contains at most one such variable, with exponent one.  Also, setting
+all \(z_g=0\) makes every heavy gate vanish, inductively through the circuit;
+the output therefore vanishes.  Consequently,
+\begin{equation}
+ f=\sum_{g\in\mathcal F}p_gq_g,
+ \qquad \deg q_g=k-\deg p_g,
+ \label{eq:heavy-frontier}
+\end{equation}
+where \(p_g\) is the original polynomial at \(g\).  This proof permits
+arbitrary fan-out: the weighted-degree statement itself forbids two frontier
+occurrences in an output monomial.
+
+If \(\deg p_g\leq2k/3\), the product in
+\eqref{eq:heavy-frontier} is already balanced.  Otherwise write
+\(p_g=a_gb_g\), where both children have degree at most \(k/2\).  The
+larger-degree child has degree greater than \(k/3\) and at most \(k/2\).
+Use that child as one factor and absorb the other child into \(q_g\).
+We have expressed \(f\) as at most \(|\mathcal F|\leq H\) products
+\(AB\) whose factor degrees lie between \(k/3\) and \(2k/3\).
+
+Finally, if \(\deg A=a\) and \(\deg B=k-a\), then
+\[
+ \Pi_{[k]}(AB)=
+    \sum_{\substack{S\subseteq[k]\\|S|=a}}
+           (\Pi_S A)(\Pi_{[k]\setminus S}B).
+\]
+There are at most \(2^k\) summands, all with balanced sets \(S\).
+Since \(\Pi_{[k]}f=f\), this proves
+\(\operatorname{bpr}(f)\leq2^k H\).  The comparison with ordinary size
+follows because every essential multiplication is a circuit gate.
+\end{proof}
+
+\begin{corollary}[An explicit joint-cost inequality]
+\label{cor:bpr-state-cost}
+There is an absolute constant \(C_1\), depending only on the circuit-to-state
+conventions of this report, such that
+\begin{equation}
+ \operatorname{bpr}(T_{H,n})
+ \leq C_1 2^k B_H(k+1)^4
+           \bigl((kn)^2+\nu(R_{kn,k})+1\bigr)^4.
+ \label{eq:bpr-state-cost}
+\end{equation}
+Equivalently, with \([a]_+=\max(a,0)\),
+\begin{equation}
+ \nu(R_{kn,k})\geq
+ \left[
+ \left(\frac{\operatorname{bpr}(T_{H,n})}
+ {C_1 2^k B_H(k+1)^4}\right)^{1/4}
+ -(kn)^2-1
+ \right]_+.
+ \label{eq:bpr-state-cost-inverted}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The regular cubic simulation gives
+\[
+ \operatorname{size}(R_{kn,k})\leq
+ C_0\bigl((kn)^2+\nu(R_{kn,k})+1\bigr)^4(k+1)^2.
+\]
+Combine this with \eqref{eq:hom-rook-circuit} and
+\eqref{eq:balanced-frontier}.  The linear-substitution and output-addition
+costs are bounded by the displayed polynomial after increasing its absolute
+constant.  Taking a fourth root gives the second assertion.
+\end{proof}
+
+The consequence in the logarithmic window is precise.  A superpolynomial
+lower bound for \(\operatorname{bpr}(T_{H,n})\), with \(|E(H)|=O(\log n)\),
+would imply a superpolynomial unrestricted state lower bound for the
+corresponding matching family.  The usual shift-and-coefficient identity
+then transfers it to the logarithmic diagonal \(Q_m\).  This implication
+does not yet give the required numerical lower bound for
+\(\operatorname{bpr}(T_{H,n})\).
+
+\subsection{Exact flattening ranks and their failure to bound mixed partitions}
+
+For a subset \(S\subseteq E(H)\), define its edge boundary in the vertex set
+by
+\[
+ \partial_H S=\{v:\text{some incident edge lies in }S
+                    \text{ and some incident edge lies in }E(H)\setminus S\}.
+\]
+Let \(\operatorname{Flat}_S(T_{H,n})\) be the coefficient matrix with the
+edge-variable groups in \(S\) indexing rows and the other groups indexing
+columns.
+
+\begin{proposition}[Exact cut rank]
+\label{prop:exact-graph-cut-rank}
+For every edge subset \(S\),
+\begin{equation}
+ \operatorname{rank}\operatorname{Flat}_S(T_{H,n})
+       =n^{|\partial_H S|}.
+ \label{eq:exact-graph-cut-rank}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The coefficient of an assignment of endpoint labels to all edges is one
+precisely when all endpoint labels incident with any fixed vertex agree.
+After permuting the endpoint coordinates within the row and column indices,
+the flattening is a tensor product of one matrix for each vertex.
+An internal vertex, with all incident edges on the same side, contributes a
+nonzero vector and hence rank one.  A boundary vertex contributes
+\[
+ \sum_{i=1}^n
+     e_i^{\otimes a_v}\bigl(e_i^{\otimes b_v}\bigr)^{\!\top},
+ \qquad a_v,b_v\geq1,
+\]
+which has rank \(n\), since the indicated vectors on either side are
+independent.  Matrix rank is multiplicative under tensor products, proving
+the formula.
+\end{proof}
+
+For example, suppose \(H\) is \(D\)-regular on \(v\) vertices and satisfies
+\(|E(A,A^c)|\geq\varepsilon|A|\) whenever \(|A|\leq v/2\).
+For \(k/3\leq|S|\leq2k/3\), let \(B=\partial_H S\), and let \(I_S,I_{S^c}\)
+be the vertices incident exclusively with their respective edge sets.
+Since \(k=Dv/2\), counting edge ends gives
+\[
+ |I_S|,|I_{S^c}|\geq v/3-|B|.
+\]
+If \(|B|\geq v/6\), a linear lower bound is immediate.  Otherwise both
+internal sets have size at least \(v/6\); choose the smaller, of size at most
+\(v/2\).  All its edges to its complement enter \(B\), so
+\(D|B|\geq\varepsilon v/6\).  In either case
+\begin{equation}
+ |\partial_H S|\geq
+ \min\left(\frac1{3D},\frac{\varepsilon}{3D^2}\right)k.
+ \label{eq:expander-edge-boundary}
+\end{equation}
+Thus such patterns have exponentially large ranks at every balanced cut.
+
+For a decomposition using one fixed cut \(S\),
+\eqref{eq:exact-graph-cut-rank} is a valid lower bound on its number of terms.
+In \eqref{eq:bpr-definition}, however, different summands use different
+cuts.  The following counterexample establishes that controlling every
+balanced flattening separately cannot bridge this distinction.
+
+\begin{theorem}[All balanced cut ranks can be large for an inexpensive sum]
+\label{thm:all-cuts-countermodel}
+For every even \(m\geq4\) and every integer \(q\geq2\), there is an
+\(m\)-group set-multilinear polynomial \(F_{m,q}\), with \(q\) variables per
+group and nonnegative integer coefficients, for which
+\begin{align}
+ \operatorname{bpr}(F_{m,q})&\leq m-1,\label{eq:counter-small-bpr}\\
+ \operatorname{size}_{+}(F_{m,q})&=O(m^2q),\label{eq:counter-small-circuit}\\
+ \operatorname{rank}\operatorname{Flat}_S(F_{m,q})
+ &\geq q^{\lceil |S|(m-|S|)/(m-1)\rceil}
+ \geq q^{2m/9}
+ \quad\left(m/3\leq|S|\leq2m/3\right).
+ \label{eq:counter-large-cuts}
+\end{align}
+Here \(\operatorname{size}_{+}\) denotes ordinary monotone circuit size,
+with nonnegative constants of unit arithmetic cost.  The construction uses
+\(m-1\) positive integer constants, each of bit length
+\(O(m\log(q+1))\).
+\end{theorem}
+
+\begin{proof}
+Partition the edges of \(K_m\) into \(m-1\) perfect matchings
+\(M_1,\ldots,M_{m-1}\).  An explicit construction uses the vertex set
+\(\{\infty\}\sqcup\mathbb Z_{m-1}\): for each residue \(r\), take
+\(\{\infty,r\}\) and the pairs \(\{r+j,r-j\}\),
+\(1\leq j\leq(m-2)/2\).  Every finite pair has unique midpoint because
+\(m-1\) is odd, proving that this is a partition.
+
+For each matching define
+\[
+ P_\ell=\prod_{\{a,b\}\in M_\ell}
+            \left(\sum_{i=1}^q x_i^{(a)}x_i^{(b)}\right),
+ \qquad
+ F_{m,q}=\sum_{\ell=1}^{m-1}c_\ell P_\ell,
+\]
+where the positive integer constants \(c_\ell\) will be selected below.
+Choose \(\lfloor m/4\rfloor\) pairs of any \(M_\ell\) for one factor,
+and the remaining pairs for the other.  The number of groups in the first
+factor is \(2\lfloor m/4\rfloor\), which lies between \(m/3\) and
+\(2m/3\).  Hence each \(P_\ell\) has balanced partition rank one.
+Their sum proves \eqref{eq:counter-small-bpr}, and computing all displayed
+inner products and their products costs \(O(m^2q)\) monotone gates.
+
+Fix a cut \(S\).  If \(r_\ell(S)\) matching pairs cross the cut, then
+\[
+ \operatorname{rank}\operatorname{Flat}_S(P_\ell)=q^{r_\ell(S)}:
+\]
+each crossing pair contributes an identity matrix of rank \(q\), and each
+internal pair contributes a vector.  Since the matchings partition
+\(E(K_m)\),
+\[
+ \sum_{\ell=1}^{m-1}r_\ell(S)=|S|(m-|S|).
+\]
+Some \(\ell=\ell(S)\) therefore has
+\(r_\ell(S)\geq\lceil|S|(m-|S|)/(m-1)\rceil\).
+Choose a nonzero minor of order \(q^{r_\ell(S)}\) in the flattening of
+\(P_\ell\).  The same minor of the flattening of
+\(\sum_j c_jP_j\) is a nonzero polynomial in \(c_1,\ldots,c_{m-1}\):
+its coefficient of \(c_\ell^{q^{r_\ell(S)}}\) is the chosen nonzero
+determinant.
+
+There are at most \(2^m\) cuts and each chosen minor has order at most
+\(q^{m/2}\).  The product of the nonzero minor polynomials is therefore a
+nonzero polynomial of total degree at most \(D=2^m q^{m/2}\).  A nonzero
+polynomial of total degree at most \(D\) cannot vanish on all of
+\(\{1,\ldots,D+1\}^{m-1}\): this follows by repeated univariate
+interpolation, since its degree in each variable is at most \(D\).
+Choose \(\mathbf c\) at a grid point where the product is nonzero.
+Every \(c_\ell\) is a positive integer with
+\(\log_2 c_\ell\leq m+(m/2)\log_2q+1\), and all the asserted ranks hold
+simultaneously.  For a balanced cut,
+\(|S|(m-|S|)\geq2m^2/9\), completing
+\eqref{eq:counter-large-cuts}.
+\end{proof}
+
+The selection of constants in this theorem is a nonuniform existence
+statement with a small bit-length bound; no efficient uniform search is
+claimed.  It is sufficient for calibration against the arithmetic model used
+by \(\nu\).  When \(m=\Theta(\log q)\), every balanced flattening has
+quasipolynomial rank, while the circuit is polynomial and the mixed-cut rank
+is only logarithmic.  Even nonnegativity of all coefficients does not
+repair a flattening-only argument.
+
+\subsection{What recent partition-rank bounds do and do not supply}
+
+The recent theorem of Brand--Kaski--Wang \cite[Theorem~2]{BKW2026} is a
+genuine unrestricted-circuit lower-bound mechanism.  In their notation, for
+a \(k\)-tensor \(f\), \(k\geq3\),
+\begin{equation}
+ R_{k-2,1,1}(f)\leq (k+1)^2k(k-1)L(f).
+ \label{eq:BKW-two-slice}
+\end{equation}
+Here each rank-one summand separates two singleton groups and the remaining
+\(k-2\) groups.  Their proof first homogenizes a multiplication sequence;
+the degree-two products persist as generators of the ideal containing every
+higher-degree output.  Set-multilinearization of these products then gives
+the \(k(k-1)\) factor.  This permits cancellation and sharing.
+
+There is nevertheless a numerical ceiling for this particular application.
+Each edge group of \(T_{H,n}\) has dimension \(n^2\).  Expanding in any
+two fixed edge groups shows
+\begin{equation}
+ R_{k-2,1,1}(T_{H,n})\leq n^4.
+ \label{eq:two-slice-ceiling}
+\end{equation}
+Indeed, write \(f=\sum_{a,b=1}^{n^2}x_a^{(1)}x_b^{(2)}f_{ab}\); every
+summand is of the permitted partition type.  The symmetric analogue also
+has a polynomial ceiling.  For any degree-\(k\) form \(p\) in \(N\)
+variables, Euler's identity gives
+\begin{equation}
+ p=\frac1{k(k-1)}\sum_{a,b=1}^N
+          x_ax_b\frac{\partial^2p}{\partial x_a\partial x_b}.
+ \label{eq:euler-two-slice}
+\end{equation}
+Thus its two-slice strength is at most \(N^2\), and for \(R_{n,k}\) this
+is at most \(n^4\).  No lower estimate for these particular ranks, however
+sharp, can itself be superpolynomial in \(n\).  Balanced partition rank
+avoids this two-singleton ceiling by requiring both blocks to contain a
+linear fraction of the groups.  Theorem~\ref{thm:all-cuts-countermodel}
+shows why this change also creates a real mixed-partition problem.
+
+The distinction between arithmetic cost and a tensor representation is also
+central to \cite{BrandEtAl2026}.  In particular, that paper's
+submultiplicativity implications show that small circuits for tensors cannot
+simply be assumed to remain small after arbitrary Kronecker recombinations.
+We use no such closure assumption here: every cost transfer has been written
+as an explicit circuit operation.
+
+\subsection{The exact remaining inequality and the symmetry caveat}
+
+A sufficiently strong estimate to seek is
+\begin{equation}
+ \operatorname{bpr}(T_{H_k,n})\geq
+       \frac{n^{c k}}{2^{O(k)}}
+ \qquad(k=\Theta(\log n)),
+ \label{eq:missing-bpr-lower}
+\end{equation}
+for an explicit bounded-degree bipartite pattern family with suitable
+expansion, and a fixed \(c>0\).  The weaker conclusion
+\(\operatorname{bpr}(T_{H_k,n})=n^{\omega(1)}\) would already suffice.
+Neither estimate is proved in this report.  The requirements are now
+concrete: the estimate must hold for arbitrary sums of balanced products
+using different edge cuts, with arbitrary complex coefficients.  It must
+use more of \(T_{H_k,n}\) than the list of the ranks in
+\eqref{eq:exact-graph-cut-rank}.  Applying
+\eqref{eq:bpr-state-cost-inverted} would then supply the missing numerical
+state lower bound, followed by the established transfer to \(\eta\).
+
+Symmetric arithmetic circuits offer another rigorous, but restricted, source
+of lower bounds.  The characterizations in
+\cite{DPS2026,DwivediEtAl2026} connect polynomial orbit size to homomorphism
+expansions of bounded treewidth.  The symmetry restriction is a restriction
+on the actual circuit, not just on its output polynomial.  Moreover, the
+independent row/column action \(S_n\times S_n\) and the simultaneous action
+of \(S_n\) must be distinguished: the determinant has the latter symmetry,
+not the former.  An arbitrary small regular cubic realization need not
+inherit either circuit symmetry.  Averaging a circuit over a symmetry group
+is a sum over group elements and can multiply the cost by the group order.
+No polynomial-cost symmetrization theorem is established here.  Consequently,
+the symmetric-circuit results cannot be inserted as unrestricted lower
+bounds for \(\nu(R_{n,k})\).
+
+\subsection{A weighted M\"obius expansion and a certified upper bound}
+\label{subsec:weighted-moebius}
+
+The homomorphism viewpoint also gives an upper calibration.  We spell out
+the weighted-polynomial transfer of the method in \cite{CDM2017}; no Boolean
+counting algorithm is silently identified with an arithmetic circuit.
+Let \(\Pi_k\) be the set of partitions of \([k]\), and define
+\[
+ \mu(\pi)=\prod_{B\in\pi}(-1)^{|B|-1}(|B|-1)!.
+\]
+For \(\pi,\sigma\in\Pi_k\), form the bipartite multigraph
+\(H_{\pi,\sigma}\) with one left vertex per block of \(\pi\), one right
+vertex per block of \(\sigma\), and an edge labelled \(a\in[k]\) between
+the two blocks containing \(a\).  Define its shared-matrix homomorphism
+polynomial by
+\[
+ \operatorname{Hom}_{H,n}(X)=
+       \sum_{\phi:V(H)\to[n]}\prod_{uv\in E(H)}X_{\phi(u),\phi(v)},
+\]
+with the ordered bipartition specifying row and column positions.
+
+\begin{proposition}[Weighted partition-lattice identity]
+\label{prop:weighted-moebius}
+Over characteristic zero,
+\begin{equation}
+ \boxed{\quad
+ R_{n,k}(X)=\frac1{k!}
+     \sum_{\pi,\sigma\in\Pi_k}
+          \mu(\pi)\mu(\sigma)
+          \operatorname{Hom}_{H_{\pi,\sigma},n}(X).
+ \quad}
+ \label{eq:weighted-moebius-rook}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For a map \(a:[k]\to[n]\), let \(\ker a\) be the partition into its
+fibres.  We claim
+\[
+ \boldsymbol{1}_{a\ \mathrm{injective}}
+       =\sum_{\pi\leq\ker a}\mu(\pi),
+\]
+where \(\leq\) denotes refinement.  The sum factors over the fibres
+\(C\) of \(a\).  On a fibre of size \(r\), its factor is
+\[
+ \sum_{\pi\in\Pi_r}
+       (-1)^{r-|\pi|}\prod_{B\in\pi}(|B|-1)!
+       =\sum_{\rho\in S_r}\operatorname{sgn}(\rho).
+\]
+The equality follows by partitioning permutations according to their cycle
+blocks: a block of size \(s\) supports \((s-1)!\) cycles.  The last sum
+is one for \(r=1\), and zero for \(r\geq2\), by pairing permutations
+using a fixed transposition.  This proves the indicator identity.
+
+An ordered list of \(k\) edges forms a matching exactly when its row map
+and column map are both injective, and every matching has \(k!\) orderings.
+Insert the two indicator identities into
+\[
+ k!R_{n,k}(X)=\sum_{a,b:[k]\to[n]}
+       \boldsymbol{1}_{a\ \mathrm{injective}}
+       \boldsymbol{1}_{b\ \mathrm{injective}}
+       \prod_{t=1}^k X_{a(t),b(t)}.
+\]
+Exchanging the finite sums gives \eqref{eq:weighted-moebius-rook}:
+requiring \(a\) to be constant on blocks of \(\pi\), and \(b\) on
+blocks of \(\sigma\), is precisely a homomorphism assignment for
+\(H_{\pi,\sigma}\).  Parallel edges correctly contribute repeated
+powers of the same matrix entry.
+\end{proof}
+
+\begin{proposition}[Ring-valued tree-decomposition evaluation]
+\label{prop:weighted-hom-dp}
+If the underlying simple graph of a bipartite multigraph \(H\) without
+isolated vertices and with \(k\) edges has treewidth \(w\), then
+\(\operatorname{Hom}_{H,n}(X)\) has a division-free arithmetic circuit of
+size \(k^{O(1)}n^{w+1}\).
+\end{proposition}
+
+\begin{proof}
+Use a rooted nice tree decomposition of width \(w\), with empty root and
+with each edge assigned to exactly one bag containing both endpoints.
+Such a decomposition can be obtained by inserting single-vertex
+introductions and removals between adjacent bags, making join nodes binary,
+and inserting an edge-introduction node for every underlying simple edge;
+the number of nodes is polynomial in \(k\).
+
+For a bag \(B_t\) and a label assignment \(\alpha:B_t\to[n]\), let
+\(D_t(\alpha)\) be the sum of the edge-weight products for all extensions
+to the vertices in the subtree, counting exactly the edges assigned there.
+At a vertex introduction, copy the child table entry with the new label
+forgotten.  At a vertex removal, sum the child entries over that vertex's
+\(n\) possible labels.  At the introduction of an underlying edge \(uv\)
+of multiplicity \(m_{uv}\), multiply by
+\(X_{\alpha(u),\alpha(v)}^{m_{uv}}\).  At a join with identical bags,
+multiply the two entries.  The two subtrees have disjoint internal vertex
+sets and disjoint assigned edge sets, so this product counts each extension
+once.  The empty-root entry is the desired polynomial.
+
+Each transition requires at most a polynomial in \(k\) times
+\(n^{w+1}\) operations: at a removal, the extra sum over one label is
+already included in the number of assignments to the larger child bag.
+Powers of entries can be precomputed in \(O(kn^2)\) operations.  All table
+operations are additions and multiplications in \(\mathbb Q[X]\), so
+unrolling them gives an arithmetic circuit with the stated size.
+\end{proof}
+
+Let \(\operatorname{tw}^{*}(k)\) be the maximum treewidth of a simple graph
+with at most \(k\) edges.  Since \(|\Pi_k|\leq k^k\), the last two
+propositions yield the unconditional bound
+\begin{equation}
+ \operatorname{size}(R_{n,k})
+    \leq k^{O(k)} n^{\operatorname{tw}^{*}(k)+1}.
+ \label{eq:rook-treewidth-upper}
+\end{equation}
+The external graph-theoretic estimate used here is
+\[
+ \operatorname{tw}^{*}(k)\leq\frac{13}{75}k+o(k).
+\]
+This is Scott--Sorkin's Corollary~21 in
+\emph{Linear-programming design and analysis of fast algorithms for Max
+2-CSP}, \emph{Discrete Optimization} 4 (2007), 260--287,
+\url{https://doi.org/10.1016/j.disopt.2007.08.001}, as stated and applied
+in \cite[Theorem~4.2 and Corollary~1.2]{CDM2017}.  The graph-theoretic proof
+of this constant is imported, not reproved here; the polynomial identity
+and the arithmetic dynamic program above have been proved explicitly.
+Consequently, for \(k=\lceil\log_2n\rceil\), one certified upper bound is
+\begin{equation}
+ \operatorname{size}(R_{n,k})
+ \leq 2^{(13/75+o(1))(\log_2 n)^2}.
+ \label{eq:rook-log-certified-upper}
+\end{equation}
+It remains quasipolynomial.  Neither this bound nor a uniform ETH-based
+lower bound on graph-counting algorithms supplies a lower bound for
+nonuniform arithmetic circuits with arbitrary complex constants.

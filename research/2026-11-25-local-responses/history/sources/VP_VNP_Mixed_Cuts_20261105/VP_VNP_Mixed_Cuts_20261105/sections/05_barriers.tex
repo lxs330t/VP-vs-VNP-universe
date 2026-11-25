@@ -1,0 +1,157 @@
+\section{哪些加强已经遇到明确障碍}\label{sec:barriers}
+
+\subsection{为什么对数个切分已经足以耗尽共同合并空间}
+设 $k=2^a$，把图边用 $a$ 位二进制串标记。
+对每一位取该位为 $1$ 的边集 $S_i$。
+每个 $S_i$ 恰含 $k/2$ 条边，因而都是平衡切分；任意两条不同的边至少在一个 $S_i$ 中被分开。
+故这 $a=\log_2 k$ 个切分的共同细分已经有 $g=k$ 个单元。
+
+如果一种证明先把边各方合并成固定单元，并要求每个原切分仍是这些单元的并，
+那么任何一个合并单元都必须包含在共同细分的一个单元内。
+在上述例子中，每个单元只能是一条边。
+随后只做单元内局部线性映射、并把部分单元缩并为标量，若输出是
+\[
+ \Delta_L=\sum_{i=1}^L|i\rangle^{\otimes t},\qquad t\ge2,
+\]
+则每个保留的输出方跨单方切分的矩阵秩等于 $L$。
+局部映射不增加这一矩阵秩，而对应输入方维数只有 $n^2$，所以
+\begin{equation}\label{eq:local-diagonal-ceiling}
+                              L\le n^2.
+\end{equation}
+这解释了第~\ref{sec:diversity} 节证明的具体失效位置：一旦实际切分能够逐边编码，
+一个共同的、大维数 GHZ 见证便不再有可用的局部空间。
+这里限制的是这套共同合并后局部限制的方法，并非断言任何可能的下界方法都受此上界约束。
+
+\subsection{一般 fragmentation 定理的参数损失}
+把 $2k$ 个 incidence 位置按顶点星分成分划 $P$，把允许边切分改写成这些位置的二分族 $\mathcal R$。
+Karam 的定理~\cite[Theorem 1.4]{KaramInterplay} 在 $P$ 不细于任何 $\mathcal R$ 中分划时给出
+\begin{equation}\label{eq:karam-bound}
+ \mathcal R\text{-rank}(\Delta_P)\ge n^{c(2k)},
+ \qquad c(d)=3^{-2^{d+1}}.
+\end{equation}
+连通性保证该假设成立：若一个非平凡边切分不分裂任何顶点星，图就会分成两个非空部分。
+但在 $k=\Theta(\log n)$ 时，式~\eqref{eq:karam-bound} 的指数趋于零。
+该定理识别了正确的切分族结构，却没有提供需要的增长率。
+
+对本图张量有更直接的统一多项式下界。对每条边施加
+\[
+           |a,b\rangle\longmapsto \delta_{ab}|a\rangle.
+\]
+保留下来的标号在每条边两端相等；图连通，所以所有顶点标号相等。
+输出是 $\Delta_n$。任意非平凡边切分仍是非平凡切分，附录~\ref{app:diagonal} 给出
+\begin{equation}\label{eq:unconditional-n}
+                        \bpr(T_{H,n})\ge n.
+\end{equation}
+这比直接代入一般 fragmentation 指数更好，但仍不能分离 VP 与 VNP。
+
+\subsection{同样项数下的统一范数归一化不成立}
+Denker 等人~\cite[Appendices A--B]{Denker2026} 讨论了多方分割秩中的正交化问题。
+三方的 slice 型分解可以正交化；四方已有不能保持指定项数和切分的例子。
+因此，不能把任意 $r$ 项混合切分分解当作 $r$ 个正交分量。
+
+更直接的几何障碍来自 Baily--Danelon~\cite[Theorem 4.11]{BailyDanelon2026}：
+即使只有四方并且仅使用平衡的 $2|2$ 切分，秩至多 $3$ 的集合也可以不闭合。
+下面记录其退化的代数形式，以便明确抵消发生在哪里。
+
+令 $x_i,y_i$ 属于第 $i$ 个变量组，$p_{ij}$ 是第 $i,j$ 两组上的双线性形式。
+写
+\[
+ a_{12}=x_1y_2-x_2y_1,\quad
+ a_{13}=x_3y_1-x_1y_3,\quad
+ a_{23}=x_2y_3-x_3y_2,
+ \qquad A_{ij}(t)=a_{ij}+tp_{ij}.
+\]
+有两条逐项可验的 syzygy：
+\[
+ x_3a_{12}+x_2a_{13}+x_1a_{23}=0,
+ \qquad y_3a_{12}+y_2a_{13}+y_1a_{23}=0.
+\]
+定义
+\begin{align*}
+ \Xi={}&a_{12}p_{34}+a_{13}p_{24}+a_{23}p_{14}\\
+ &+y_4(x_3p_{12}+x_2p_{13}+x_1p_{23})
+  +x_4(y_3p_{12}+y_2p_{13}+y_1p_{23}).
+\end{align*}
+对于 $t\ne0$，
+\begin{align}\label{eq:nonclosed-family}
+ \Xi_t={}& A_{12}(t)\left(p_{34}+\frac{x_3y_4+y_3x_4}{t}\right)\notag\\
+ &+ A_{13}(t)\left(p_{24}+\frac{x_2y_4+y_2x_4}{t}\right)\notag\\
+ &+ A_{23}(t)\left(p_{14}+\frac{x_1y_4+y_1x_4}{t}\right)\\
+ ={}&\Xi+t(p_{12}p_{34}+p_{13}p_{24}+p_{23}p_{14}).\notag
+\end{align}
+每一项均为 $2|2$ 平衡乘积；所有 $t^{-1}$ 项通过上述 syzygy 精确消去。
+该文证明可以在一个固定、足够大的有限维四方空间中选择这些形式，使 $\Xi$ 的普通分割秩等于 $4$。
+这是本报告引入的文献定理，而非仅从上面的代数展开推出的事实。
+
+\begin{proposition}\label{prop:no-same-r-normalization}
+不存在只依赖于项数 $r$、方数和各方维数的有限统一常数，
+能保证每个单位范数、平衡秩至多 $r$ 的张量，都可用\emph{同样至多 $r$ 项}分解，且归一化原子的系数绝对值之和有该常数上界。
+这在一个固定四方空间、$r=3$ 时就失败。
+\end{proposition}
+\begin{proof}
+归一化式~\eqref{eq:nonclosed-family}，得到 $\Psi_t\to\Psi_0$，其中前者平衡秩至多 $3$，后者普通分割秩为 $4$。
+若对所有 $t$ 都能写
+\[
+ \Psi_t=\sum_{j=1}^{3}c_{j,t}u_{j,t},\qquad
+ \|u_{j,t}\|=1,\quad u_{j,t}\text{ 是某个平衡切分的乘积},\quad
+ \sum_j|c_{j,t}|\le C,
+\]
+则有限个切分所对应的单位乘积张量集合是紧集，系数也属于紧集。
+取子列可使所有 $c_{j,t},u_{j,t}$ 同时收敛。
+极限仍给出 $\Psi_0$ 的至多 $3$ 项平衡分解，与普通分割秩为 $4$ 矛盾。
+\end{proof}
+
+这个命题\textbf{没有}否定允许增加项数后的范数控制。
+一般原子范数 $\gamma_{\calB}$ 的定义允许任意有限项数，固定维数中它对单位球当然有界。
+附录~\ref{app:regularization} 反而证明：只涉及两个切分时，可以增加项数来得到与局部维数无关的多项式范数上界。
+必须区分“保留原来 $r$ 项的系数界”和“用更多项实现的最优原子范数界”。
+
+\subsection{乘法型谱不变量的一项严格限制}
+令 $\mu$ 是定义在任意局部格式的 $k$ 方张量上的非负函数，
+对局部同构不变，且对逐方 Kronecker 乘积满足
+\[
+                    \mu(A\otimes_{\rm K}B)\le\mu(A)\mu(B).
+\]
+若还要求对\emph{每个}允许的平衡乘积原子 $a$ 有 $\mu(a)\le1$，那么当
+$D\le\lfloor2k/3\rfloor$ 时，
+\begin{equation}\label{eq:multiplicative-no-go}
+                              \mu(T_{H,n})\le1.
+\end{equation}
+证明很短：将式~\eqref{eq:ghz-product} 中每个顶点 GHZ 因子补上其余边方的一维因子。
+其非平凡支撑只有 $\deg(v)\le D$ 个边方，可以全部包含在某个平衡侧内，
+所以它本身是一个允许的平衡乘积。
+这些因子的逐方 Kronecker 乘积正是 $T_{H,n}$，逐次应用次乘性即可。
+
+因此，不能直接把一套对所有平衡原子归一化、又具有上述次乘性的渐近谱不变量，作为此目标的大值见证。
+Wigderson--Zuiddam 的张量网络谱和压缩理论~\cite{WigdersonZuiddam} 本身并没有被否定；
+这里失败的是将其乘法资源结构与“平衡乘积项数”直接等同的迁移。
+平衡乘积原子并不对逐方 Kronecker 乘法封闭。
+
+\subsection{普通分割秩与低阶奇异余维的上限}
+任取一条边 $e$，逐基展开即可写
+\[
+                 T_{H,n}=\sum_{a,b=1}^n|a,b\rangle_e\otimes W_{ab},
+\]
+所以普通分割秩至多 $n^2$。这些切分通常是 $1|(k-1)$，不在我们允许的平衡族内。
+因此不能把普通分割秩、analytic rank 或普通 strength 的界直接替换为 $\bpr$ 的界。
+
+对于任意边逐组一次多项式 $f$，令两个完整边变量组为零，则 $f$ 的所有一阶偏导都为零，
+因为一个一阶偏导至多移去其中一组。
+于是
+\[
+                         \codim\Sing(f)\le2n^2.
+\]
+更一般地，同时把 $t+1$ 个边变量组置零，则所有总阶数至多 $t$ 的偏导都为零，故相应共同零点簇的余维至多
+\begin{equation}\label{eq:jet-codim-ceiling}
+                            (t+1)n^2\qquad(0\le t<k).
+\end{equation}
+令 $\rk_S(f)$ 表示把 $f$ 写成正次数齐次因子乘积之和所需的最少项数。
+这采用该文的 Schmidt 秩约定；若将 strength 定义为项数减一，须相应平移。
+Kazhdan--Lampert--Polishchuk~\cite[Theorem 1.4]{KLP} 在特征零的齐次情形给出
+\[
+       \tfrac12\codim\Sing(f)\le\rk_S(f)
+       \le(\deg f-1)\codim\Sing(f).
+\]
+其生成式允许一次因子，不能保持平衡多重次数。
+在 $k=\Theta(\log n)$ 窗口，式~\eqref{eq:jet-codim-ceiling} 所控制的这类余维始终只是多项式量级。
+这不排除更细的几何不变量，但指出了直接使用这些余维的限度。

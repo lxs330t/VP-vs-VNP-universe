@@ -1,0 +1,27 @@
+[
+  {
+    "check": "check_source_quiver.py",
+    "passed": true,
+    "seconds": 0.364
+  },
+  {
+    "check": "check_source_graph.py",
+    "passed": true,
+    "seconds": 0.455
+  },
+  {
+    "check": "check_wick_sources.py",
+    "passed": true,
+    "seconds": 1.06
+  },
+  {
+    "check": "check_balanced_chains.py",
+    "passed": true,
+    "seconds": 0.617
+  },
+  {
+    "check": "check_dense_certificate.py",
+    "passed": true,
+    "execution": "separate exact invocation after adding dense-source lemma"
+  }
+]

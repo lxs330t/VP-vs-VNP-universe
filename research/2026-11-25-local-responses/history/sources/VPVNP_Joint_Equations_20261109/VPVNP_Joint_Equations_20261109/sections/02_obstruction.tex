@@ -1,0 +1,132 @@
+\section{共同方程的逐层双核消元}
+\label{sec:obstruction}
+
+\subsection{先纠正耦合发生的位置}
+固定全部节点因子 $u_S,h_S$。单个未知转移 $B_{S,e}$ 只出现在两个地方：节点 $S+e$ 的前向方程，以及节点 $S$ 的后向方程。因此，原来写作
+\[
+A_TC_T=Q_T,\quad C_T=C_T^0+K_TZ_T,\quad
+\mathcal L_{u,h}(Z)=b_{u,h}
+\]
+的剩余线性系统，按 $|S|\to|S|+1$ \emph{完全分块}。
+
+这不取消共同生成限制：同一条边的转移仍必须同时满足其两端。真正跨很多层的未知依赖存在于节点来源 $u_S,h_S$，以及它们必须来自同一个低预算候选的条件；固定来源后，$Z$ 本身没有跨层直接耦合。把这两种层次混在一起，会高估固定来源线性系统的约束强度。
+
+\subsection{不依赖基的入端、出端映射}
+固定层 $j$，记 $\mathcal L_j=\{S:|S|=j\}$、$\mathcal R_j=\{T:|T|=j+1\}$。所有空间都按原组位置嵌入 $\HH_E$。定义
+\begin{align}
+D_{S,T}&=\UU_S\otimes\HH_{T\setminus S}\otimes\WW_T\subseteq\HH_E,
+\qquad S\subset T,\ |T\setminus S|=1,\label{eq:D}\\
+\EE_j&=\bigoplus_{S\subset T}D_{S,T}.\label{eq:E-layer}
+\end{align}
+即使不同边子空间在 $\HH_E$ 中重合，$\EE_j$ 中仍保留它们各自的来源编号。
+
+对 $g=(g_{S,T})\in\EE_j$，设
+\begin{align}
+(A_jg)_T&=\sum_{S\subset T}g_{S,T},&
+(C_jg)_S&=\sum_{T\supset S}g_{S,T},\label{eq:AC}\\
+\sigma_jg&=\sum_{S\subset T}g_{S,T}.\label{eq:sigma}
+\end{align}
+两组需求为 $f^+=(F_T)_{T\in\mathcal R_j}$、$f^-=(F_S)_{S\in\mathcal L_j}$。
+共同方程就是
+\begin{equation}
+A_jg=f^+,\qquad C_jg=f^-.
+\label{eq:joint}
+\end{equation}
+此处边张量的坐标与 $B_{S,e}^a$ 一一对应，因为节点两侧因子是最小独立基。
+
+入端方程单独可解，等价于全部 $\UU_T\subseteq\im\mu_T^+$。证明：其左边在节点 $T$ 的空间为 $(\im\mu_T^+)\otimes\WW_T$，而 $F_T$ 在 $\WW_T$ 一侧满秩，因此属于该空间当且仅当前向最小支持包含成立。后向同理。
+
+令
+\begin{equation}
+K_j^+=\ker A_j,\qquad K_j^-=\ker C_j.
+\label{eq:two-kernels}
+\end{equation}
+它们是对所有入端、所有出端各自保持为零的关系，不仅是单边交空间。因 $\sigma_j$ 是 $A_j$ 或 $C_j$ 的全部分量之和，有 $K_j^++K_j^-\subseteq\ker\sigma_j$。
+
+\begin{theorem}[逐层相容障碍的准确位置]
+\label{thm:obstruction}
+假设该层前向、后向问题分别可解，且 $\sum_TF_T=\sum_SF_S$。任选
+\[
+A_jg^+=f^+,\qquad C_jg^-=f^-.
+\]
+则
+\begin{equation}
+\omega_j(F)=[g^+-g^-]\in
+\boxed{\OO_j=\ker\sigma_j/(K_j^++K_j^-)}
+\label{eq:obstruction-space}
+\end{equation}
+不依赖这两个解的选择。共同方程 \eqref{eq:joint} 可解，当且仅当 $\omega_j(F)=0$。
+\end{theorem}
+\begin{proof}
+层和相等给出 $\sigma_j(g^+-g^-)=0$。更换 $g^+$ 只增加 $K_j^+$ 中的向量，更换 $g^-$ 只增加 $K_j^-$ 中的向量，因此商类良定。
+
+若共同解 $g$ 存在，则
+\[
+g^+-g^-=(g^+-g)+(g-g^-)\in K_j^++K_j^-.
+\]
+反之，若 $g^+-g^-=a+b$，其中 $a\in K_j^+$、$b\in K_j^-$，取 $g=g^+-a=g^-+b$，即同时满足两式。
+\end{proof}
+
+\begin{remark}
+这一定理没有给出（29）的数值下界。它的用途是同时剔除两套局部关系，准确指出仍需控制的量。仅证明 $\dim\OO_j>0$ 不够：某个候选的具体类可能仍为零。第 \ref{sec:graph} 节还会给出同一来源配置中一零一非零的类。
+\end{remark}
+
+\subsection{剩余方程的准确秩与共同自由度}
+先取入端解 $g^+$，再令 $g=g^++a$，$a\in K_j^+$。后向问题化为
+\begin{equation}
+C_j|_{K_j^+}(a)=f^--C_jg^+.
+\label{eq:reduced-system}
+\end{equation}
+这就是原 $\mathcal L_{u,h}(Z)=b_{u,h}$ 的不依赖基版本。
+
+记 $c_j=\dim(K_j^+\cap K_j^-)$。秩零度定理立即给出
+\begin{align}
+\rank(C_j|_{K_j^+})&=\dim K_j^+-c_j,\label{eq:residual-rank}\\
+\dim\{g:\eqref{eq:joint}\}&=c_j\quad\text{若共同解存在},\label{eq:affine-dimension}\\
+\dim\OO_j&=\rank A_j+\rank C_j-\rank\sigma_j-\dim\EE_j+c_j.
+\label{eq:obstruction-dimension}
+\end{align}
+最后一式来自
+\[
+\dim(K_j^++K_j^-)
+=(\dim\EE_j-\rank A_j)+(\dim\EE_j-\rank C_j)-c_j.
+\]
+因此 $c_j$ 衡量保持所有节点不变的自由度，$\omega_j$ 衡量指定节点是否可实现；二者不应混为一个指标。
+
+利用右端或左端独立基，局部对象（30）与这两个核精确对应：
+\begin{equation}
+\dim K_j^+=\sum_{|T|=j+1}r_T\kappa_T^+,
+\qquad
+\dim K_j^-=\sum_{|S|=j}r_S\kappa_S^-.
+\label{eq:mu-kernel-dimension}
+\end{equation}
+上一轮共同核定理给出全局 $O(R^3)$ 的前向自由参数上界。本轮还保留原始参数界 $P\le NR^2$：当 $R\gg N$ 时，$R^3$ 并不优于 $NR^2$。准确成本应使用 \eqref{eq:mu-kernel-dimension}，必要时与 $P$ 取较小者。
+
+\subsection{对偶：旧完整证书与本轮消元的关系}
+固定一层，为每个左节点取线性泛函 $\varphi_S\in\HH_E^*$，为每个右节点取 $\psi_T\in\HH_E^*$。若
+\begin{equation}
+(\varphi_S-\psi_T)|_{D_{S,T}}=0
+\quad\text{对所有允许边},
+\label{eq:dual-edge}
+\end{equation}
+则任何共同流都满足
+\begin{equation}
+\sum_S\varphi_S(F_S)-\sum_T\psi_T(F_T)=0.
+\label{eq:dual-value}
+\end{equation}
+证明是把两端需求换成相同边流，逐边使用 \eqref{eq:dual-edge}。反过来，若共同方程不可解，有限维线性代数对矩阵 $g\mapsto(C_jg,A_jg)$ 的像取一个分离线性泛函，即得满足 \eqref{eq:dual-edge} 而 \eqref{eq:dual-value} 非零的证书。
+
+这个完整线性对偶在上一轮已经证明，本轮不把它作为新定理。新进展是：在前后分别可解后，证书恰在检测 \eqref{eq:obstruction-space} 的指定商类；下一节将证明，把一般势函数压缩为通常的割势函数，会丢失必要的信息。
+
+还可精确模掉只重复总层和的势函数。有限维空间中的消去子关系给出
+\begin{equation}
+\boxed{\OO_j^*\cong
+\frac{\im A_j^*\cap\im C_j^*}{\im\sigma_j^*}.}
+\label{eq:dual-quotient}
+\end{equation}
+证明是 $(K_j^++K_j^-)^\perp=\im A_j^*\cap\im C_j^*$，以及 $(\ker\sigma_j)^\perp=\im\sigma_j^*$。若 $w=A_j^*\psi=C_j^*\varphi$，则
+\[
+\langle w,\omega_j\rangle
+=\psi(f^+)-\varphi(f^-).
+\]
+因此本轮提取出的联合信息可以明确说成：一个边泛函必须既能由入端势拉回、又能由出端势拉回；这两种表达在指定节点配对上的值必须相同。模掉统一总和势以后剩下的，才是单侧生成和层和尚未记录的部分。

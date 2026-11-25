@@ -1,0 +1,48 @@
+{
+  "agreement_and_wings": {
+    "determinant": "s0*s1*(s0 - 1)*(s0 + 1)*(s1 - 1)*(s1 + 1)",
+    "initial": "s0*s1",
+    "defects": [
+      1,
+      1
+    ],
+    "witness": {
+      "permutation": [
+        2,
+        0,
+        1
+      ],
+      "powers": [
+        1,
+        1
+      ]
+    }
+  },
+  "three_way_kernel": {
+    "source_dimensions": [
+      2,
+      2,
+      2
+    ],
+    "pair_intersections": [
+      0,
+      0,
+      0
+    ],
+    "sum_dimension": 4,
+    "kernel_dimension": 2,
+    "polynomial": "(3*z_x*z_y + 3*z_x*z_z + 4*z_x + 3*z_y*z_z + 4*z_y + 4*z_z + 4)**2/16"
+  },
+  "target_and_symmetry": {
+    "copy_tensor_kernel": "s0*s1*s2 + 1",
+    "original_lift_states": 4,
+    "symmetrized_lift_states": 6,
+    "symmetric_first_matrix": "Matrix([[1/2, 3/2], [3/2, 1/2]])"
+  },
+  "restrictions_and_magnitude": {
+    "rank_before_restrictions": 1,
+    "rank_sum_after_three_bits": 8,
+    "rank_defect_for_nonzero_epsilon": 1,
+    "squared_defect_magnitude": "4*epsilon**2/(epsilon**2 + 1)**2"
+  }
+}

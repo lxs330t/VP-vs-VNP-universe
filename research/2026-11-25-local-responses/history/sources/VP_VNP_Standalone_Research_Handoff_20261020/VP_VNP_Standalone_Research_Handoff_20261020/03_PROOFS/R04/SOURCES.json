@@ -1,0 +1,139 @@
+{
+  "date": "2026-10-17",
+  "scope": "Focused cross-field primary-source search, not a claim of exhaustive coverage.",
+  "main_references": [
+    {
+      "key": "valiant",
+      "title": "Completeness classes in algebra",
+      "url": "https://sites.math.washington.edu/~billey/colombia/references/valiant.completeness.1979.pdf",
+      "use_and_location": "STOC 1979, pp. 249--261"
+    },
+    {
+      "key": "raz",
+      "title": "Elusive Functions and Lower Bounds for Arithmetic Circuits",
+      "url": "https://theoryofcomputing.org/articles/v006a007/",
+      "use_and_location": "Theory of Computing 6 (2010), 135--177. Propositions 2.8 and 3.2"
+    },
+    {
+      "key": "hankel",
+      "title": "Lower Bounds for Arithmetic Circuits via the Hankel Matrix",
+      "url": "https://doi.org/10.4230/LIPIcs.STACS.2020.24",
+      "use_and_location": "STACS 2020, Article 24"
+    },
+    {
+      "key": "bkw",
+      "title": "Partition Rank and Algebraic Circuit Lower Bounds",
+      "url": "https://arxiv.org/html/2607.02241v2",
+      "use_and_location": "arXiv:2607.02241v2 (2026)"
+    },
+    {
+      "key": "rswy",
+      "title": "Powers of binary forms and derived Hermite reciprocity",
+      "url": "https://arxiv.org/html/2602.15175v2",
+      "use_and_location": "arXiv:2602.15175v2 (2026), Theorems 1.1 and 1.4"
+    },
+    {
+      "key": "ac",
+      "title": "Brill--Gordan loci, transvectants and an analogue of the Foulkes conjecture",
+      "url": "https://arxiv.org/abs/math/0411110",
+      "use_and_location": "Adv. Math. 208 (2007), 491--520"
+    },
+    {
+      "key": "dip",
+      "title": "On geometric complexity theory: Multiplicity obstructions are stronger than occurrence obstructions",
+      "url": "https://arxiv.org/abs/1901.04576",
+      "use_and_location": "arXiv:1901.04576"
+    },
+    {
+      "key": "meta",
+      "title": "Algebraic Metacomplexity and Representation Theory",
+      "url": "https://doi.org/10.4230/LIPIcs.CCC.2025.26",
+      "use_and_location": "CCC 2025, Article 26"
+    },
+    {
+      "key": "reznick",
+      "title": "Sums of Even Powers of Real Linear Forms",
+      "url": "https://bookstore.ams.org/memo-96-463",
+      "use_and_location": "Memoirs AMS 96, no. 463 (1992)"
+    },
+    {
+      "key": "flavi",
+      "title": "Decompositions of powers of quadrics",
+      "url": "https://arxiv.org/abs/2411.03161",
+      "use_and_location": "arXiv:2411.03161v2"
+    },
+    {
+      "key": "howe",
+      "title": "Dual Pair Correspondence in Physics: Oscillator Realizations and Representations",
+      "url": "https://arxiv.org/abs/2006.07102",
+      "use_and_location": "JHEP 09 (2020), 020"
+    },
+    {
+      "key": "dlmf",
+      "title": "NIST Digital Library of Mathematical Functions, Section 18.8",
+      "url": "https://dlmf.nist.gov/18.8",
+      "use_and_location": "Classical orthogonal-polynomial differential equations"
+    },
+    {
+      "key": "tn",
+      "title": "Arithmetic circuit tensor networks, multivariable function representation, and high-dimensional integration",
+      "url": "https://arxiv.org/abs/2209.07410",
+      "use_and_location": "Phys. Rev. Research 5, 013156 (2023)"
+    },
+    {
+      "key": "scaling",
+      "title": "Kronecker scaling of tensors with applications to arithmetic circuits and algorithms",
+      "url": "https://arxiv.org/html/2504.05772v1",
+      "use_and_location": "arXiv:2504.05772v1"
+    },
+    {
+      "key": "sumset",
+      "title": "Arithmetic circuit lower bounds from sumset expansion",
+      "url": "https://eccc.weizmann.ac.il/report/2026/138/",
+      "use_and_location": "arXiv:2607.15848, ECCC TR26-138"
+    },
+    {
+      "key": "quadratics",
+      "title": "Partial Derivative Complexity of a Product of Linearly Independent Quadratics",
+      "url": "https://doi.org/10.4230/LIPIcs.ICALP.2026.152",
+      "use_and_location": "ICALP 2026, Article 152"
+    },
+    {
+      "key": "egow",
+      "title": "Barriers for Rank Methods in Arithmetic Complexity",
+      "url": "https://arxiv.org/abs/1710.09502",
+      "use_and_location": "arXiv:1710.09502; ITCS 2018"
+    },
+    {
+      "key": "succinct",
+      "title": "Succinct Hitting Sets and Barriers to Proving Algebraic Circuit Lower Bounds",
+      "url": "https://theoryofcomputing.org/articles/v014a018/",
+      "use_and_location": "Theory of Computing 14 (2018), Article 18"
+    },
+    {
+      "key": "natural",
+      "title": "On the Existence of Algebraic Natural Proofs",
+      "url": "https://arxiv.org/abs/2004.14147",
+      "use_and_location": "arXiv:2004.14147. See the precise unrestricted-class qualifications"
+    },
+    {
+      "key": "ips",
+      "title": "Circuit Complexity, Proof Complexity, and Polynomial Identity Testing: The Ideal Proof System",
+      "url": "https://arxiv.org/abs/1404.3820",
+      "use_and_location": "arXiv:1404.3820"
+    },
+    {
+      "key": "boundaries",
+      "title": "Boundaries of VP and VNP",
+      "url": "https://arxiv.org/abs/1605.02815",
+      "use_and_location": "arXiv:1605.02815"
+    },
+    {
+      "key": "bypass",
+      "title": "Low-Depth Arithmetic Circuit Lower Bounds: Bypassing Set-Multilinearization",
+      "url": "https://doi.org/10.4230/LIPIcs.ICALP.2023.12",
+      "use_and_location": "ICALP 2023, Article 12"
+    }
+  ],
+  "additional_source_locations": "Each branch report provides additional primary URLs and theorem locations."
+}

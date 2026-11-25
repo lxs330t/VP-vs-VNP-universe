@@ -1,0 +1,103 @@
+\section{廉价限制的正向含义与不可免费完成的标签拼接}
+\label{sec:normalization}
+
+\subsection{实际电路的粗标签正规化}
+给每个顶点指定粗化 $\pi_u:[n]\to[r_u]$，记 $R=\prod_ur_u$。对粗标签赋值 $\sigma\in\prod_u[r_u]$，令 $R_\sigma$ 删除与该赋值不相容的原变量。允许 $r_u=1$。若电路 $\cC$ 精确计算目标，定义真实电路
+\begin{equation}
+\cD_\pi(\cC)=\sum_{\sigma\in\prod_u[r_u]}R_\sigma\cC.
+\label{eq:coarsen}
+\end{equation}
+每个合法目标单项式恰在一个粗标签赋值中保留，故
+\begin{equation}
+\cD_\pi(\cC)=T_{H,n},\qquad |\cD_\pi|\le R(L+1).
+\label{eq:coarsenbudget}
+\end{equation}
+右侧是 $R$ 份原门图副本加 $R-1$ 个二输入加法门的预算。
+
+\begin{proposition}[正规化来源的真实包含关系]
+在每份副本中结构化传播零、删去因此为零的节点，并把单子加法链收缩为同类型别名；不引入 $0\cdot X$ 开关。构造选取各副本全部节点（包括原输入）均私有。选择继承的前沿规则后，
+\begin{equation}
+\cZ_S(\cD_\pi)\subseteq
+\Span\{R_\sigma z:\sigma,\ z\in\cZ_S(\cC)\}.
+\label{eq:source-normalize}
+\end{equation}
+特别地，若粗化只在至多 $t$ 个顶点各选择一个编码位，则
+\begin{equation}
+\cV_S^{[d]}(\cD_\pi)\subseteq\widehat{\cV}_S^{[d]}(\cC).
+\label{eq:librarymeaning}
+\end{equation}
+\end{proposition}
+\begin{proof}
+前向值由式 \eqref{eq:restrictreverse} 得到。保留节点间的反向响应同样为限制后的原响应：被结构化删除的路径，若通向一个保留端口，必在某次乘法的另一侧含零因子，因而对该端口的链式贡献为零；同类型加法别名收缩只将同一端口的路径贡献相加。为避免混淆，选每个保留节点的原代表，而不是把已删零输入当作新独立常数端口。
+
+跨副本没有内部连接；新顶层加法门的值是相应限制输出的和，其对副本内端口的响应为相应限制后的输出响应；对顶层加法端口的响应为标量。前沿展开先分到各副本，再沿继承的重子门走。原停止门若因加法别名移动，仅移到同类型节点；同一保留停止节点的乘数是相应限制后原前沿乘数之和。因此全部非空类型来源属于式 \eqref{eq:source-normalize} 的线性包，空类型常数也由单位来源吸收。
+
+在一位、至多 $t$ 顶点的情形，每个 $R_\sigma$ 属于当前允许限制族。将 $d$ 个来源的线性组合乘开，所有项仍是至多 $d$ 个不交类型增强来源的乘积，得到式 \eqref{eq:librarymeaning}。
+\end{proof}
+因此增强库不是抽象地任意添加向量；它确实容纳一批廉价粗标签正规化电路的真实来源。但粗标签一致不等于完整标签固定。
+
+\subsection{限制后仍是同一张图上的剩余标签问题}
+在一个粗标签块中，令 $A_u=\pi_u^{-1}(\sigma_u)$、$m_u=|A_u|$。若所有 $m_u>0$，直接重命名标签给出
+\begin{equation}
+R_\sigma T_{H,n}\cong T_{H,(m_u)_u}.
+\label{eq:residual}
+\end{equation}
+若某 $m_u=0$，目标为零。对于 $n=2^\ell$，在顶点 $u$ 固定 $b_u$ 个不同编码位，则 $m_u=n/2^{b_u}$。总比特数 $q=\sum_ub_u$ 的所有粗块份数为 $2^q$。故 $q=O(k)$ 时正规化只花 $n^{O(1)}$ 倍，而在每个顶点只固定常数个位时，块内仍是同一图、标签量 $n/2^{O(1)}$ 的目标。
+
+\begin{lemma}[受限图目标的精确切分秩]
+对非空允许集合 $A_u\subseteq[n]$，
+\begin{equation}
+\rank\Flat_S(T|_{A})=\prod_{u\in\partial_HS}|A_u|.
+\label{eq:residualrank}
+\end{equation}
+\end{lemma}
+\begin{proof}
+按边界完整标签 $\alpha\in\prod_{u\in\partial S}A_u$ 分块。有
+\[
+T|_A=\sum_\alpha v_{S,\alpha}\otimes v_{E\setminus S,\alpha},
+\]
+其中 $v_{S,\alpha}$ 对 $S$ 内部顶点的一切允许标签求和。每个向量非零；不同 $\alpha$ 在两侧都具有互不相交的坐标支撑。每块为一个非零秩一矩阵，不同块互不相交，故总秩恰为块数。
+\end{proof}
+在 $n=2^\ell$ 的标准完整编码下，比特限制的损失可精确记为
+\[
+\rank\Flat_S(T|_A)=n^{|\partial S|}\,2^{-\sum_{u\in\partial S}b_u}.
+\]
+在扩张边界上，仅花 $q=O(k)$ 个比特还留下 $n^{\Omega(k)}$ 的秩。这\emph{不是}一般电路下界，只说明廉价限制没有把剩余匹配问题变成常数大小。
+
+\subsection{通用拼接的确切费用与适用界限}
+若把两侧剩余标签块视为相互独立的形式输入，令
+\[
+M=\prod_{u\in Q}m_u,\qquad
+J(x,y)=\sum_{\alpha\in\prod_{u\in Q}[m_u]}x_\alpha y_\alpha.
+\]
+其双线性秩精确为
+\begin{equation}
+\boxed{\brank(J)=M.}
+\label{eq:joinrank}
+\end{equation}
+\begin{proof}
+若 $J=\sum_{i=1}^R(a_i^{\mathsf T}x)(b_i^{\mathsf T}y)$，比较 $x_\alpha y_\beta$ 系数得到 $I_M=\sum_i a_i b_i^{\mathsf T}$，故 $R\ge M$。逐坐标求乘积达到 $M$。
+\end{proof}
+在 $n=2^\ell$ 的标准完整编码下，若 $|Q|=t$、总计固定 $q$ 个比特，则
+\begin{equation}
+M=n^t2^{-\sum_{u\in Q}b_u}\ge n^t2^{-q}.
+\label{eq:residualcost}
+\end{equation}
+$q=O(k)=O(\log n)$ 时仍为 $n^{t-O(1)}$。把所有剩余块当作独立黑箱再统一匹配，不能支付所需的廉价预算。
+
+类似地，跨 $A|B$ 实施完整标签一致性的系数投影，对共同出现的 $r$ 个顶点有算子 Schmidt 秩 $n^r$：它是 $n^r$ 个两侧相互独立的正交标签投影之和。此结论限制的是\emph{对任意输入}有效的通用滤波器。实际门源可能高度相关，因此不能把式 \eqref{eq:joinrank} 或投影的算子秩直接拿作 $T$ 的一般电路下界。若有突破，必须具体利用这些相关性，而不只是说它们“来自同一电路”。
+
+\subsection{目标等于两套廉价星形条件的逐系数交}
+设 $H=U\sqcup W$ 为二分图，定义
+\begin{align}
+A_U&=\prod_{u\in U}\left(\sum_a\prod_{e=uw\ni u}\sum_bX^{(e)}_{a,b}\right),\\
+A_W&=\prod_{w\in W}\left(\sum_b\prod_{e=uw\ni w}\sum_aX^{(e)}_{a,b}\right).
+\end{align}
+二者都有 $O(kn^2)$ 大小的单调组多线性公式。前者恰检查全部左顶点的标签相等，后者恰检查全部右顶点的标签相等；合法系数均为 $1$。因此
+\begin{equation}
+\boxed{T_{H,n}=A_U\odot A_W.}
+\label{eq:hadamard}
+\end{equation}
+难点已经集中为两套交叉星形划分的共同兼容。逐系数乘积不是原模型的免费运算：Arvind--Joglekar--Srinivasan 的 Proposition 16 就把 permanent 写为两个廉价单调公式的 Hadamard 乘积 \cite{ajs}。文献中在共同可分结构下可高效组合的定理有额外的 compatibility 条件 \cite{atlas}，不能由“同一来源”自动推出。
+
+另有精确系数恒等式 $T_{H,ab}\cong T_{H,a}\boxtimes T_{H,b}$，其中 $\boxtimes$ 合并对应边的两个坐标模式。它来自完整标签 $(a,b)$ 的相等当且仅当两坐标分别相等。它\emph{不是}普通多项式乘法：后者产生 $2k$ 个变量组，而前者只有 $k$ 个独立的大变量组。多模式张量积的算术电路组合成本本身就是额外问题，不能视作免费 \cite{manymodes}。

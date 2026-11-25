@@ -1,0 +1,61 @@
+{
+  "all_checks_passed": true,
+  "band_cases": 1538,
+  "band_degree_range": [
+    3,
+    256
+  ],
+  "pivot_border_identities": [
+    {
+      "h": 2,
+      "residual_terms": 0,
+      "identity_terms": 1
+    },
+    {
+      "h": 3,
+      "residual_terms": 0,
+      "identity_terms": 6
+    },
+    {
+      "h": 4,
+      "residual_terms": 0,
+      "identity_terms": 36
+    }
+  ],
+  "nilpotent_checks": [
+    {
+      "degree": 3,
+      "monomials": 165,
+      "binomial_relations": 81,
+      "quotient_dimension": 88,
+      "target_monomial_is_zero": false
+    },
+    {
+      "degree": 6,
+      "monomials": 3003,
+      "binomial_relations": 4455,
+      "quotient_dimension": 384,
+      "target_monomial_is_zero": true
+    }
+  ],
+  "physical_gradient_projection": {
+    "ambient_degree": 5,
+    "slice_dimension": 2,
+    "projected_gradient_degree": 4,
+    "internal_states": 4,
+    "zero_fiber_length": 16,
+    "multihom_bound": 240,
+    "restricted_polynomial_is_zero": true,
+    "all_ambient_gradient_identities_exact": true
+  },
+  "asymptotically_matching_family_cases": 96,
+  "refuted_variants": {
+    "floor_log_d_internal_bands": "x^4: mu=1, proposed bound=2",
+    "shorten_band_upper_endpoint": "x^4 and t=3: U3=0",
+    "replace_kappa_over_two_by_kappa": "x^3+y^3: kappa=2, mu=1",
+    "rho_supermultiplicative": "x^8,y^8: rho factors=4, product=6",
+    "mu_supermultiplicative": "x^8,y^8: mu factors=2, product=3",
+    "critical_scheme_always_reduced": "per3 gradient ideal has nonzero square-zero m=aei"
+  },
+  "notes": "Finite checks audit exact identities; general theorems are proved in agents/adversarial5.md."
+}

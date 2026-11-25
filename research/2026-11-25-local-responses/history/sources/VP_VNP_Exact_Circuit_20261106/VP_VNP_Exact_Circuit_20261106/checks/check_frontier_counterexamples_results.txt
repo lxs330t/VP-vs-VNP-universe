@@ -1,0 +1,3 @@
+13 nonzero gates are semantically consistent; all 3 frontier terms are not.
+Frontier cancels the two illegal monomials exactly; full C4,n=3 target verified.
+Strassen C4 identity verified; selected illegal coefficient vector: [1, 0, 0, 0, -1, 0, 0]

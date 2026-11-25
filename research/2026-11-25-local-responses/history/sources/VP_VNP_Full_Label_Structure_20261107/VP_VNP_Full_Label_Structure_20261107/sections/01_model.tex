@@ -1,0 +1,88 @@
+\section{对象、量词及本轮与已有结果的关系}
+\label{sec:model}
+
+\subsection{图、系数空间与精确模型}
+令 $H=(V,E)$ 为无自环、无孤立点的有界度图，$v=|V|$、$k=|E|$、最大度数为 $\Delta$。目标应用中 $H$ 是指定的显式二分扩张图族，$\Delta=O(1)$、$v=\Theta(k)$、$k=\Theta(\log n)$。本轮的多数结构结论不要求二分性。固定每条边的端点顺序，并令
+\begin{equation}
+T_{H,n}(X)=\sum_{\phi:V\to[n]}\prod_{e=uw\in E}X^{(e)}_{\phi(u),\phi(w)}.
+\label{eq:target}
+\end{equation}
+每条边有独立的 $n^2$ 个变量；不同边即使端点相同，变量组也不同。
+
+对 $S\subseteq E$，记
+\[
+I(S)=\{(u,e):e\in S,\ u\in e\},\qquad
+\Omega_S=[n]^{I(S)},\qquad \HH_S=\C^{\Omega_S}.
+\]
+一个类型为 $S$ 的组多线性多项式，其系数向量属于 $\HH_S$。索引 $\lambda\in\Omega_S$ 给每个半边\emph{独立}标签；只有同一顶点全部相关半边的标签相等时才称为合法。边界记为
+\[
+\partial_HS=\{u:\exists e\in S,e'\notin S,\ u\in e\cap e'\}.
+\]
+平衡类型满足 $k/3\le |S|\le 2k/3$。
+
+电路在 $\C$ 上、二输入、无除法、允许任意复常数和 DAG 复用。每门有固定组类型：加法子门类型相同；乘法子门类型不交，并集为父类型。大小 $L$ 计入变量、常数和运算门。零多项式保留其类型。常数为允许输入，公式中出现 $n^{-a}$ 是常数乘法，不是除法门。
+
+对 $Q\subseteq\partial_HS$、$\alpha\in[n]^Q$，定义
+\begin{equation}
+\HH_{S,\alpha}=\{c\in\HH_S:c(\lambda)=0\text{，除非每个 }u\in Q
+\text{ 的所有 }S\text{ 半边标签均为 }\alpha_u\}.
+\label{eq:pureblock}
+\end{equation}
+这是完整标签的坐标子空间，不只是某些比特一致的空间。
+
+\subsection{来源库沿用的准确含义}
+对门 $g$，$f_g$ 为实际输出。对临时输出门 $u$ 和端口 $g$，$q_{u,g}$ 为所有 $g\to u$ 路径的链式乘数之和。它是把 $g$ 的输出视为独立端口后的反向响应；对空类型常数端口也保留此定义。固定 $u$，从 $q_{u,u}=1$ 出发按反向拓扑序执行
+\begin{align}
+w=a+b:&\quad q_{u,a}\mathrel{+}=q_{u,w},\quad q_{u,b}\mathrel{+}=q_{u,w},\label{eq:reverse-add}\\
+w=ab:&\quad q_{u,a}\mathrel{+}=q_{u,w}f_b,\quad
+q_{u,b}\mathrel{+}=q_{u,w}f_a.\label{eq:reverse-mult}
+\end{align}
+不可把它替换为只沿某一条路径的乘积。
+
+前沿采用原报告的重子门规则：在类型大小 $>2k/3$ 的乘法门，只沿较大类型子门继续展开，另一因子累计到乘数；遇到平衡门便停止。加法沿两侧展开。停止门的乘数 $h_g^{\rm fr}$ 沿同一截断 DAG 反向累计，得到
+\begin{equation}
+T_{H,n}=\sum_g f_gh_g^{\rm fr},\qquad k/3\le |I_g|\le 2k/3.
+\label{eq:frontier}
+\end{equation}
+若父类型大于 $2k/3$，较大子类型必大于 $k/3$，所以不会越过平衡窗口。重复到达同一停止门时须先相加其乘数。
+
+来源族为
+\begin{equation}
+\cZ=\{f_g\}\cup\{q_{u,g}\}\cup\{h_g^{\rm fr}\},
+\qquad |\cZ|\le L^2+2L.
+\label{eq:sources}
+\end{equation}
+计算所有 $u$ 的反向递推，加上前向电路和一份截断递推，有 $O(L^2)$ 的\emph{联合}门数预算；例如每个 $u$ 对至多 $2L$ 条入边至多一次乘法和一次累加，保守预算 $6L^2$ 可覆盖 $L\ge3$ 的情形。之后的维数计数只需式 \eqref{eq:sources}。
+
+设编码 $\operatorname{enc}:[n]\hookrightarrow\{0,1\}^{\ell}$，$\ell=\lceil\log_2n\rceil$。一个限制 $R_\rho$ 选择至多 $t$ 个顶点，在每个所选顶点指定\emph{一个}编码位及其值，删除不满足该条件的原边变量。令
+\begin{equation}
+B_{t,\ell}=\sum_{j=0}^{\min(t,v)}\binom vj(2\ell)^j,
+\qquad \widehat{\cZ}=\{R_\rho z:z\in\cZ\}.
+\label{eq:enhanced}
+\end{equation}
+$\widehat{\cV}_S^{[d]}$ 是至多 $d$ 个增强来源的乘积之线性包，要求因子非空类型、两两不交、并为 $S$。把空类型常数吸收到线性系数即可。所有来源的限制副本可联合计算，预算 $6B_{t,\ell}L^2$，并有
+\begin{equation}
+\sum_S\dim\widehat{\cV}_S^{[d]}
+\le \big(B_{t,\ell}(L^2+2L)+1\big)^d
+\le B_{t,\ell}^{d}(L+1)^{2d}.
+\label{eq:dimension}
+\end{equation}
+第一步把至多 $d$ 个来源的选择用补上单位元的有序 $d$ 元组覆盖；忽略类型不交条件只会增大计数。
+
+\subsection{本轮候选与此前反例}
+本轮检验的仍是：对每个固定 $C>0$，是否存在固定 $c_C>0$，使充分大 $n$ 时，任何精确计算目标且 $L\le n^C$ 的电路，取
+\[
+d=\lceil c_C\log k\rceil,\qquad t=\lceil(\log k)^2\rceil
+\]
+后满足
+\begin{equation}
+\Cov_{d,t}(\cC):=Pr_\phi\big[
+\exists\text{平衡 }S,\ Q\subseteq\partial_HS,\ |Q|=t:
+\widehat{\cV}_S^{[d]}\cap\HH_{S,\phi|_Q}\ne0\big]\ge\tfrac12.
+\label{eq:conjecture35}
+\end{equation}
+除编码长度外，$\log$ 底数固定为自然底；改变底数只改常数。
+
+已同步的上一轮包给出一个\emph{实际目标电路}：仅分析一个二元标签位时，全部门源维持低字符次数，原低阶来源无法产生纯标签方向；电路规模为 $n^{\Theta(k)}$，增强限制会消除此反例。本轮不把它误称为小规模反例。其他先前关于跨切分、Gram 与退化的结果在本报告只承担校准作用：固定切分秩、支持数和谱宽度，均不可直接换算为一般电路大小。本轮没有重新宣称未在当前材料中逐项核验的 Eta/Rook 完备性结论；分离后果仅依赖目标的直接 VNP 表示和组多线性编译。
+
+目标的 VNP 表示可直接由式 \eqref{eq:target} 构造：用 $v\ell=O(k\log n)$ 个布尔位编码 $\phi$，非法编码令验证项为零；用 $O(kn^2\ell)$ 大小验证电路选择各边变量并相乘。变量数 $kn^2$ 与次数 $k$ 均为 $n$ 的多项式。因此若本族具有一般算术电路超多项式下界，即得 $\VP\ne\VNP$。

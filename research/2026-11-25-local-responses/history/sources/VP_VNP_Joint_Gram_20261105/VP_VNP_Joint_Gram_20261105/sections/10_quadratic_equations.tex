@@ -1,0 +1,90 @@
+\section{全部平衡 Segre 分支没有共同二次消失式}
+\label{sec:balanced-union-no-quadrics}
+
+本节在特征零域上工作，主要取 $\mathbb C$。
+令 $k\ge4$，$\dim V_i\ge2$，$\mathcal H=\bigotimes_{i=1}^kV_i$，
+并对每个平衡切分 $S$ 定义乘积张量锥
+\[
+X_S=\{A\otimes B:A\in\mathcal H_S,
+\ B\in\mathcal H_{S^c}\},\qquad
+\mathcal B=\{S:k/3\le |S|\le2k/3\}.
+\]
+置 $X=\bigcup_{S\in\mathcal B}X_S$。
+记 $I(X)_2\subseteq\operatorname{Sym}^2(\mathcal H^*)$
+为在 $X$ 上恒等消失的齐次二次多项式空间。
+
+\begin{proposition}[无共同二次式]
+\label{prop:balanced-union-no-quadrics}
+\[
+\boxed{I(X)_2=\{0\}.}
+\]
+\end{proposition}
+\begin{proof}
+将 $\mathcal H^*\otimes\mathcal H^*$ 按各局部空间重新排列为
+$\bigotimes_i(V_i^*\otimes V_i^*)$。
+令 $\tau_i$ 交换两份 $V_i^*$；这些线性 involution 两两交换。
+总交换为 $\tau=\prod_i\tau_i$，其 $+1$ 特征空间正是
+$\operatorname{Sym}^2(\mathcal H^*)$。
+因此同时特征空间分解为
+\[
+\operatorname{Sym}^2(\mathcal H^*)
+=\bigoplus_{\substack{A\subseteq[k]\\|A|\text{ 偶}}}W_A,
+\qquad
+W_A=
+\left(\bigotimes_{i\in A}\Lambda^2 V_i^*\right)
+\otimes
+\left(\bigotimes_{i\notin A}\operatorname{Sym}^2 V_i^*\right).
+\]
+在 $W_A$ 上，$\tau_i$ 的特征值为 $-1$ 当且仅当 $i\in A$。
+
+对固定切分 $S$，令 $\tau_S=\prod_{i\in S}\tau_i$。
+在总交换为 $+1$ 的空间内，它的两个特征空间分别为
+\[
+\operatorname{Sym}^2(\mathcal H_S^*)
+\otimes\operatorname{Sym}^2(\mathcal H_{S^c}^*),
+\qquad
+\Lambda^2(\mathcal H_S^*)
+\otimes\Lambda^2(\mathcal H_{S^c}^*).
+\]
+后者在每个乘积 $A\otimes B$ 上消失。
+前者的二次多项式若也对所有 $A,B$ 消失，则由两侧分别极化必为零。
+故
+\[
+I(X_S)_2
+=\bigoplus_{\substack{|A|\text{ 偶}\\|A\cap S|\text{ 奇}}}W_A.
+\]
+由于这些分解使用同一组同时特征空间，
+$I(X)_2=\bigcap_{S\in\mathcal B}I(X_S)_2$
+只能含满足
+\[
+|A\cap S|\equiv1\pmod2
+\quad\text{对所有 }S\in\mathcal B
+\]
+的那些 $W_A$。
+
+在区间 $[\lceil k/3\rceil,\lfloor2k/3\rfloor]$ 内，
+可以选择一个偶数 $m$，且 $2\le m\le k-2$。
+对 $k=4$ 取 $m=2$；对 $k\ge5$，该区间至少包含两个连续整数，
+且全部位于 $[2,k-2]$。
+假设某个 $A$ 对所有 $m$ 元集合 $S$ 都满足上述奇交条件。
+任取不同的 $i,j$，选取
+$R\subseteq[k]\setminus\{i,j\}$、$|R|=m-1$。
+比较 $R\cup\{i\}$ 与 $R\cup\{j\}$ 得
+\[
+\mathbf1_{i\in A}=\mathbf1_{j\in A}\pmod2.
+\]
+所以 $A=\varnothing$ 或 $A=[k]$。
+但这两种情况下 $|A\cap S|$ 分别为 $0$ 或偶数 $m$，均不可能为奇数。
+没有任何共同特征空间留下，故 $I(X)_2=0$。
+\end{proof}
+
+\paragraph{适用范围。}
+本命题只说明：忘记切分标记、对全部平衡原子分支取并之后，
+不存在一个非零的共同齐次二次消失式。
+它不否定高次消失式、Hermitian 正性不等式或更高阶证书。
+固定一个切分仍有通常的二阶子式；
+保留每个槽位的切分标记、mixed-cut profile 或提升变量时，
+相应约束空间仍可含二次方程。
+此外，$I(X)$ 是生成原子集合的消失理想，
+应与某个给定目标张量的 apolar annihilator 理想区别，
+本命题并不声称后者的二次部分为零。

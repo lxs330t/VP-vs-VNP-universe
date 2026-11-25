@@ -1,0 +1,36 @@
+VP vs VNP：精确电路与图标签一致性
+2026-11-06
+
+请先阅读 VP_VNP_Exact_Circuit_Report_ZH.pdf。
+
+本轮已闭合：
+1. 一般电路齐次化后的真实前沿及全部反向上下文，联合门数至多 2(k+1)^2 s。
+2. 语法组多线性编译至多 2·3^k s；普通快速子集编译 O(k^2 2^k s)，二者不可混写。
+3. 任意已联合生成的平衡因子族，可增加 3r-1 个门成为真实前沿；定性来源不是额外障碍。
+4. 任意候选 F 精确等于 T_H,n，当且仅当 3k 个显式多项式恒等式及一个锚点成立。若已知 F 组多线性，仅需 2k 个。所有残差共同生成的门数明确给出。
+5. 同一 DAG 的一致性错误满足共同反向缺陷恒等式；投影后门值的生成成本仍未控制。
+6. 新反例：每个门局部标签一致，并不保证已有平衡前沿的每项全局一致。包括 13 门四环例及有界度图推广。
+7. 两个原边 read-once 公式的 Hadamard 交集恰为目标；半边系数同构也能保留所有系数而降低运算成本。
+8. Hessian 联合秩预算及显式图取点。它只给变量数阶，不是一般下界的新量级。
+
+尚未证明：一般电路的超多项式下界、一般平衡秩下界、低成本一致前沿正规化、VP≠VNP。
+第 9 节的正规化命题只是一个充分条件，不能当作结果使用。
+
+文件：
+- report.tex / preamble.tex / sections/：完整可重编译正文。
+- references.tex：原文出处及使用位置。
+- checks/：四个精确复算程序与结果；这些检查不代替普遍数学证明。
+- source_notes/：输入包来源清单与更长推导笔记。最终结论状态以主文为准。
+- result_status.json：已证、文献、旧结果和待证命题的区分。
+
+生成 PDF：安装 XeLaTeX、Noto Serif CJK SC、Noto Sans CJK SC、DejaVu Sans Mono；在本目录运行
+  xelatex -interaction=nonstopmode -halt-on-error report.tex
+  xelatex -interaction=nonstopmode -halt-on-error report.tex
+
+复算：Python 3；部分脚本需要 SymPy。
+  python3 checks/check_rook_graph_reduction.py
+  python3 checks/check_coefficients_and_defects.py
+  python3 checks/check_frontier_counterexamples.py
+  python3 checks/check_hessian.py
+
+本报告中的“本轮推导”指给出自含推导或针对本项目的核算，不声明文献首创或外部同行评审通过。

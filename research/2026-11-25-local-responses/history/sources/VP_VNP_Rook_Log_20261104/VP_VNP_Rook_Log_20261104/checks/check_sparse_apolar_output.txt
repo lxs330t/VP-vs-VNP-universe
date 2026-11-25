@@ -1,0 +1,4 @@
+PASS sparse same-degree example: n=6, k=3, q=1, blocks=36 <= 36.
+PASS positive integer weights in [1,37]; first-derivative rank=36 modulo 1000003; minor determinant=833539.
+The nonzero integer minor modulo the prime certifies rank 36 over Q and C, hence exactly the same degree <=1 apolar relations as R_6,3.
+Reproduction certificate saved to sparse_apolar_example.json.

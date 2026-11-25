@@ -1,0 +1,9 @@
+Exact rectangle maximum and integer maximizing cut: n=2,...,8 passed.
+Disjointness ranks mod 1000003: n=2,...,7, all a+b<=n passed.
+Row cut rank (4, 2, 2) = 6 passed.
+Row cut rank (6, 3, 3) = 14 passed.
+Row cut rank (5, 2, 2) = 7 passed.
+Row cut rank (6, 2, 3) = 8 passed.
+Row cut rank (8, 4, 4) = 46 passed.
+Two-output epsilon simulation of det_3 passed; epsilon = 1/9
+All-cut exact coefficient identity at n=3,k=2,a=1 passed.

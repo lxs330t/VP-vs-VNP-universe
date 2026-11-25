@@ -1,0 +1,54 @@
+RESEARCH STATUS — 4 November 2026
+
+PROVED IN THE REPORT, WITH FULL ARGUMENTS
+- Cubic-state / arithmetic-circuit simulations and regular Taylor extraction.
+- Logarithmic diagonal equivalence with singly exponential parameter bounds.
+- Exact derivative Hilbert equality with a cheap determinant coefficient.
+- Whole distinguished Lefschetz Jordan profile equality.
+- Fixed-order, same-degree sparse apolar calibration; bounded positive integers.
+- Exact sign-determinant quadrature lower bound with arbitrary complex weights.
+- Coefficientwise approximation upper bound and precision-sensitive rank bound.
+- Squared-input polynomial-cost equivalence.
+- Quantitative edge-coloured homomorphism-to-rook reduction.
+- Explicit clique subdivision reduction, with external clique completeness input.
+- All-circuit balanced frontier inequality.
+- Exact graph-cut ranks and the inexpensive all-balanced-cut countermodel.
+- Weighted partition-lattice identity and ring-valued treewidth evaluation.
+- Homogeneous epsilon-sensitive circuit simulation and state-cost inequality.
+- Largest support rectangle formula and polynomial support-cover calibration.
+- Exact row-cut rank and restricted row-contiguous ABP width lower bound.
+- Noncentral degree-3k-1 Jucys filter, with classical representation inputs.
+
+EXTERNAL THEOREM INPUTS, EXPLICITLY IDENTIFIED
+- Valiant permanent completeness (VNP membership).
+- Bläser–Engels parameterized clique completeness (class implication).
+- Scott–Sorkin treewidth constant, as stated in CDM2017 Theorem 4.2.
+- BKW2026 two-slice partition-rank inequality (also bounded by a direct ceiling).
+- Cavalar et al. 2025 expander-based monotone lower bound (calibration example).
+- Young branching and Jucys–Murphy content eigenvalues (completion appendix).
+Other cited classical structures used in main calculations are also proved
+at the needed elementary level, rather than imported as an unseen black box.
+
+RESTRICTED NUMERICAL LOWER BOUNDS
+- DQ(n,ceil(log2 n)) >= 2^((1/2+o(1))(log2 n)^2).
+- Row-contiguous ROABP width >= binom(n,floor(k/2)).
+Neither quantity is proved to lower-bound arbitrary cubic auxiliary size.
+The certified unrestricted circuit upper bound is asymptotically smaller
+than the displayed exact sign-quadrature count.
+
+OPEN / NOT PROVED
+- nu(R_{n,ceil(log2 n)}) = n^{omega(1)}.
+- Superpolynomial mixed balanced partition rank for the proposed graph tensors.
+- All-positive-epsilon monotone lower bound for a power plus matching perturbation.
+- A general cost-controlled common Gram factorization of nonlinear states.
+- Polynomial-cost symmetrization of arbitrary circuits.
+- Any VP versus VNP separation.
+- A converse from VFPT=VW[1] alone to polynomial logarithmic-diagonal cost.
+- A logarithmic reverse transfer making eta polynomial from Q polynomial.
+
+CHECKS AND REVIEW
+The general derivations were reviewed across independent analytical branches.
+Finite rational/integer/modular computations check normalizations and examples.
+These are not external peer review, a formal proof assistant verification,
+or an exhaustive literature novelty search.
+

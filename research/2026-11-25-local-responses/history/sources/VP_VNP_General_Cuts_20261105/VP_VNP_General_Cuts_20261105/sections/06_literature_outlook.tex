@@ -1,0 +1,122 @@
+\section{文献迁移、量化门槛与尚未闭合的一步}\label{sec:outlook}
+
+\subsection{文献查核的结果}
+
+本轮查阅的方向包括：不同分区生成的张量秩、代数去边界化、相对秩正规化、子空间框架及其势函数、量子态叠加的纠缠、一般原子范数，以及图同态多项式和多线性秩方法的近期界限。这里只列出实际影响证明取舍的文献结论。
+
+\begin{enumerate}
+\item \textbf{Karam 的分片技术。}不同分区秩之间确有统一的有限维关系，且可对恒等张量的乘积给出幂次下界。但固定阶数的统一性不等于 $k\sim\log n$ 所需的统一性；第 5 节已经追踪了具体迭代损失。稀疏坐标对偶也不自动是范数稳定的对偶。本文将这些事实用于审计迁移范围，未把它们当作一般情形的闭合。\cite{karam}
+
+\item \textbf{Bik--Draisma--Lampert--Ziegler 的去边界化。}普通 partition rank 可由 border partition rank 的多项式控制，但多项式依赖张量阶数，且重构允许任意非平凡切分。因子来自包含 $1/h$ 的局部化环；这并不同时提供平衡切分和系数范数控制。\cite{bik}
+
+\item \textbf{Lampert--Ziegler 的相对秩正规化。}其多项式正规化定理对固定次数控制输入数量；次数和 tower 高度进入递归定义的常数。作者也明确讨论改善该依赖的问题。不能将其直接替换成对增长的 $k$ 一致的 Hilbert 范数不等式。\cite{lampert}
+
+\item \textbf{Fusion frame 势函数。}投影和 $\mathsf S=\sum_iP_i$ 及 $\tr\mathsf S^2$ 是成熟的子空间框架工具。本文使用其简单的 Gram 恒等式，自行推出所需的阈值和缺陷不等式；并没有假设框架接近 tight 或有良好下框架界。\cite{fusion}
+
+\item \textbf{量子 partition rank 的归一化。}Denker 等人的广义 injective-norm 表示保留真实合成映射 $E$：归一化为 $\tr(E\sigma E^*)=1$，而不是无条件地令标签空间中 $\tr\sigma=1$。三方的正交化可补充控制；更一般的混合切分仍有缺口。这正是本报告允许增加原子数的原因之一。\cite{denker}
+
+\item \textbf{非闭性与固定项数。}Baily--Danelon 构造 partition-rank-three 的非闭现象。它排除某些坚持保留原项数的统一系数界，不能排除允许更多原子的 $\gamma_{\BB}$ 正规化。\cite{baily}
+
+\item \textbf{图结构结论的量词与撤稿核查。}Dwivedi--Pago--Seppelt 对一般同态多项式的某些非对称复杂性分类仍依赖参数化分离假设；不能用对称模型的无条件结论代替这里的任意复系数模型。\cite{dwivedi} 另一个必须更正的证据状态是：Kush 的 ECCC TR26-043 已在 2026 年 5 月 11 日的 Revision 1 发布\emph{撤稿说明}，承认 Lemma 4.1 所需的条件概率估计不成立，且全篇结果均依赖该引理。因此本报告不将其宣称的多线性 ABP 全秩构造或无条件障碍当作已证明结论。\cite{kush} 本文所有支撑、谱、反例和随机加权 flattening 定理均有独立证明，不依赖该撤回论断。
+\end{enumerate}
+
+这些文献帮助区分四种不同资源：分解项数、允许切分、系数总量和参数依赖。每一次迁移都必须同时核对这四项。
+
+\subsection{固定原子数量的正规化为何是过强目标}
+
+下面是非闭性带来的直接逻辑推论，而非对新原子范数猜想的反例。固定一个有限格式，并设某个允许原子族的 rank-$r$ 集合不闭。假如存在常数 $C$，使其中每个单位向量都能用\emph{至多同样的 $r$ 个}单位原子写成
+\[
+F=\sum_{j=1}^r c_ja_j,\qquad\sum_j|c_j|\le C,
+\]
+那么对任何收敛序列 $F_\ell\to F$，补零至 $r$ 项后，由单位原子集合和有界系数集合的紧性，可取子列使全部 $a_{j,\ell},c_{j,\ell}$ 同时收敛。极限仍是 $r$ 项分解，和非闭性矛盾。
+
+因此下一步的正规化必须允许改变表示或增加项数。本文的三配对切分定理已经按照这个要求表述；不能将其错误地改写成原来每项的系数都小。
+
+\subsection{一个可精确限定范围的代数推论}
+
+这一小节展示平衡参数化能怎样改善已有代数工具的指数，同时保留其真实局限。引用 \cite{bik} 的 Theorem 3.1、Corollary 3.3 及其按定义方程次数下降的论证，可使用如下黑箱：若一个由局部线性映射保持的闭张量族在格式 $(\C^N)^{\otimes k}$ 中不是全空间，则该族中每个张量的\emph{普通} partition rank 至多
+\begin{equation}\label{eq:algebraic-blackbox}
+\sum_{j=1}^{\lfloor k/2\rfloor}\binom kjN^{k-j}.
+\end{equation}
+这里考虑由有理系数参数化定义的族，满足该黑箱的定义域条件。
+
+设所有允许切分每侧至少有 $q$ 个 party，且 restricted border rank 至多 $r\ge1$。对于固定 $r$ 个切分，参数空间维数至多 $2rN^{k-q}$；切分模式只有有限多个。因此 $N^q>2r$ 时，其像的闭包并非全空间。选
+\[
+N=\lfloor(2r)^{1/q}\rfloor+1\le2(2r)^{1/q}.
+\]
+应用 \eqref{eq:algebraic-blackbox} 得
+\begin{align}\label{eq:deborder-scope}
+\pr(F)&\le2^kN^{k-1}
+\le2^{2k-1}(2r)^{(k-1)/q}.\nonumber\\
+q=\lceil k/3\rceil\quad&\Longrightarrow\quad
+\pr(F)\le2^{2k+2}r^3.
+\end{align}
+这是对既有重构工具的直接维数估计推论。输出仍是普通 partition rank；对本文图张量，单条边切分已给普通秩至多 $n^2$。因此 \eqref{eq:deborder-scope} 没有产生平衡项数下界，更没有系数范数结论。
+
+\subsection{支撑重叠的熵解释，以及它不能替代的第二步}
+
+固定一个基本 party $a$，两切分的不含 $a$ 的侧记为 $I,J$。令
+\[
+R=I\cap J,\quad A=I\setminus J,\quad C=J\setminus I,\quad
+D=\bar a\setminus(I\cup J).
+\]
+令 $P_I,P_J$ 是实际支撑投影，实际秩为 $p_I,p_J$。定义约化密度算子
+\[
+\sigma_I=\frac{\tr_A P_I}{p_I},\qquad
+\sigma_J=\frac{\tr_C P_J}{p_J}.
+\]
+精确部分迹公式可写成
+\begin{equation}\label{eq:entropy-overlap}
+\tr(\widehat P_I\widehat P_J)
+=\dim\HH_D\,p_Ip_J\tr(\sigma_I\sigma_J).
+\end{equation}
+若 $H_2(\sigma)=-\log\tr\sigma^2$，Hilbert--Schmidt Cauchy--Schwarz 给出
+\begin{equation}\label{eq:entropy-bound}
+\tr(\widehat P_I\widehat P_J)
+\le\dim\HH_D\,p_Ip_J
+\exp\left[-\frac{H_2(\sigma_I)+H_2(\sigma_J)}2\right].
+\end{equation}
+没有在此使用量子 rank entropy 的次模性。
+
+例如各基本 party 维数同为 $d$，两切分都恰好半半，则 $|D|=|R|-1$。如果两约化态都为 $I_R/d^{|R|}$，则
+\[
+\tr(\widehat P_I\widehat P_J)=p_Ip_J/d.
+\]
+因此自由坐标的个数不等于真实损失；交叠处约化支撑的集中与对齐同样关键。这是一个精确的结构解释，不是对任意分解的高熵假设。
+
+即使额外证明每个局部重叠预算都是 $\operatorname{poly}(r)$，逐 party 压缩仍可能只给 $L_a\le C r^c$。在 $g=k$ 个细块上，核心的矩阵核范数估计仍为
+\begin{equation}\label{eq:second-loss}
+\left(\prod_{a\in S}L_a\right)^{1/2}
+\le C^{|S|/2}r^{c|S|/2}
+=\exp(O(k))r^{\Theta(k)}.
+\end{equation}
+这种比较只会导出固定多项式下界。因此有两个独立缺口：控制无关自由体积；以及控制不同压缩支撑之间的\emph{联合}生成成本。任何后续证明都不能在第一步完成后省略第二步。
+
+\subsection{所需指数究竟多小}
+
+假设未来证明 \eqref{eq:desired-regularization}，并令 $b\ge\beta k$、$\beta>0$。对目标应用命题 \ref{prop:targetnorm}，有
+\begin{equation}\label{eq:quantitative-threshold}
+\log_n(r+1)\ge
+\frac{\beta k/2-\log C(k)/\log n}{a(k)}.
+\end{equation}
+若 $k=\Theta(\log n)$、$\log C(k)=o(k\log n)$、$a(k)=o(k)$，右侧趋于无穷。这就给出所需的 $r=n^{\omega(1)}$。特别地，
+\[
+C(k)=\exp(O(k\log k)),\quad a(k)=O(\log k)
+\quad\Longrightarrow\quad
+r\ge n^{\Omega(k/\log k)}.
+\]
+常数误差近似仅在分子中加入 $\log((1-\varepsilon)/(1+\varepsilon))/\log n$ 的可忽略项。
+
+\textbf{递归深度本身不决定这个门槛。}若 $R_{j+1}\le R_j^2$，即使只有 $\log_2k$ 层，最终仍是 $R_0^k$，不能用于 \eqref{eq:quantitative-threshold}。要得到 $r^{O(\log k)}$，需要例如每层只付出原始 $r$ 的固定幂，或有其他证明保证累积指数为 $o(k)$。不能把“对数层递归”直接等同于“足够的成本界”。
+
+\subsection{下一步应保留的具体对象}
+
+现在最值得保留的目标信息，是同一组原始切分支撑在所有小块 $U$ 上诱导的算子族
+\[
+\left\{\mathsf S_U,\ Q_U,\ R_{\bar U}\right\}_{|U|=\lfloor b/4\rfloor}.
+\]
+本轮已证明：若项数多项式，则每个这些 $U$ 的目标支撑都几乎完全落在 $\mathsf S_U$ 的小正谱中，且所需支撑维数为 $n^{\Omega(k)}$。这些算子来自同一组因子的部分迹，不能当作互不相关的自由变量。
+
+有分离意义的下一条定理，需要证明这种\emph{同时}发生的目标承载低谱不能仅靠少量低秩切分支撑与自由因子实现，或给出满足 \eqref{eq:quantitative-threshold} 的稳定共同正规化。第 5 节的局部模块引理提供了正确的基本操作，但新模块之间的近依赖和跨切分投影代价尚未闭合。
+
+这一次的推进是把一般多切分的共同约束做成了可证明、可量化的对象，并排除了几种容易造成假闭合的步骤。它尚未消除真正的共同生成成本难题。最终的评价应停在这个经过证明的边界。

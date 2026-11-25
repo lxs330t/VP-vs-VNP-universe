@@ -1,0 +1,9 @@
+{
+  "status": "all exact finite checks passed",
+  "graph_cumulant_instances": 100,
+  "prefix_valuation_instances": 5451,
+  "prefix_sharp_instances": 96,
+  "actual_polynomial_prefix_instances": 2000,
+  "determinant_cycle_instances": 30,
+  "scope": "finite sanity checks; not substitutes for the general proofs"
+}

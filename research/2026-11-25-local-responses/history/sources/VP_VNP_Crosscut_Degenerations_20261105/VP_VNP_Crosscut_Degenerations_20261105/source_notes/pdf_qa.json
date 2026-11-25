@@ -1,0 +1,23 @@
+{
+  "pages": 47,
+  "edge_text_flags": [],
+  "visual_review": "passed",
+  "reviewed_contact_sheets": [
+    "1–12",
+    "13–24",
+    "25–36",
+    "37–47"
+  ],
+  "detailed_review_pages": [
+    25,
+    33,
+    44,
+    45
+  ],
+  "compile_checks": {
+    "overfull_boxes": 0,
+    "undefined_references": 0,
+    "missing_glyphs": 0
+  },
+  "scope": "Visual inspection and formula layout verification; mathematical validity is supported by the proofs and stated finite checks."
+}

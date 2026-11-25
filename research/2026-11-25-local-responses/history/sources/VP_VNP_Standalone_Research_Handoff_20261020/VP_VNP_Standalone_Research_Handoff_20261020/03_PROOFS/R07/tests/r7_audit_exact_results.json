@@ -1,0 +1,641 @@
+{
+  "status": "all exact audit checks passed",
+  "rank_scope": "Finite-field ranks corroborate independent characteristic-zero proofs.",
+  "apolar_blockdet4": {
+    "field_prime": 1000003,
+    "quadratic_generator_count": 18,
+    "linear_relation_dimension": 32,
+    "all_degree4_relation_dimension": 319,
+    "degree4_relations_generated_by_linear_rank": 238,
+    "new_quadratic_first_relations": 81,
+    "permanent4_new_quadratic_first_relations": 12
+  },
+  "cubic_action_hessian": [
+    {
+      "m": 1,
+      "sample": 0,
+      "det": -1
+    },
+    {
+      "m": 1,
+      "sample": 1,
+      "det": -1
+    },
+    {
+      "m": 1,
+      "sample": 2,
+      "det": -1
+    },
+    {
+      "m": 2,
+      "sample": 0,
+      "det": 1
+    },
+    {
+      "m": 2,
+      "sample": 1,
+      "det": 1
+    },
+    {
+      "m": 2,
+      "sample": 2,
+      "det": 1
+    },
+    {
+      "m": 3,
+      "sample": 0,
+      "det": -1
+    },
+    {
+      "m": 3,
+      "sample": 1,
+      "det": -1
+    },
+    {
+      "m": 3,
+      "sample": 2,
+      "det": -1
+    },
+    {
+      "m": 4,
+      "sample": 0,
+      "det": 1
+    },
+    {
+      "m": 4,
+      "sample": 1,
+      "det": 1
+    },
+    {
+      "m": 4,
+      "sample": 2,
+      "det": 1
+    },
+    {
+      "m": 5,
+      "sample": 0,
+      "det": -1
+    },
+    {
+      "m": 5,
+      "sample": 1,
+      "det": -1
+    },
+    {
+      "m": 5,
+      "sample": 2,
+      "det": -1
+    },
+    {
+      "m": 6,
+      "sample": 0,
+      "det": 1
+    },
+    {
+      "m": 6,
+      "sample": 1,
+      "det": 1
+    },
+    {
+      "m": 6,
+      "sample": 2,
+      "det": 1
+    }
+  ],
+  "formal_newton": {
+    "precision": 16,
+    "residual_orders": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      17
+    ],
+    "branch_coefficients": [
+      "0",
+      "1",
+      "1",
+      "2",
+      "5",
+      "14",
+      "42",
+      "132",
+      "429",
+      "1430",
+      "4862",
+      "16796",
+      "58786",
+      "208012",
+      "742900",
+      "2674440",
+      "9694845"
+    ],
+    "critical_value_coefficients": [
+      "0",
+      "0",
+      "-1/2",
+      "-1/3",
+      "-1/2",
+      "-1",
+      "-7/3",
+      "-6",
+      "-33/2",
+      "-143/3",
+      "-143",
+      "-442",
+      "-4199/3",
+      "-4522",
+      "-14858",
+      "-148580/3",
+      "-334305/2"
+    ]
+  },
+  "syzygy_counts": [
+    {
+      "n": 4,
+      "blockdet_beta24": 81,
+      "permanent_beta24": 12
+    },
+    {
+      "n": 5,
+      "blockdet_beta24": 324,
+      "permanent_beta24": 100
+    },
+    {
+      "n": 6,
+      "blockdet_beta24": 1296,
+      "permanent_beta24": 450
+    },
+    {
+      "n": 7,
+      "blockdet_beta24": 3600,
+      "permanent_beta24": 1470
+    },
+    {
+      "n": 8,
+      "blockdet_beta24": 10000,
+      "permanent_beta24": 3920
+    },
+    {
+      "n": 9,
+      "blockdet_beta24": 22500,
+      "permanent_beta24": 9072
+    },
+    {
+      "n": 10,
+      "blockdet_beta24": 50625,
+      "permanent_beta24": 18900
+    },
+    {
+      "n": 11,
+      "blockdet_beta24": 99225,
+      "permanent_beta24": 36300
+    },
+    {
+      "n": 12,
+      "blockdet_beta24": 194481,
+      "permanent_beta24": 65340
+    },
+    {
+      "n": 13,
+      "blockdet_beta24": 345744,
+      "permanent_beta24": 111540
+    },
+    {
+      "n": 14,
+      "blockdet_beta24": 614656,
+      "permanent_beta24": 182182
+    },
+    {
+      "n": 15,
+      "blockdet_beta24": 1016064,
+      "permanent_beta24": 286650
+    },
+    {
+      "n": 16,
+      "blockdet_beta24": 1679616,
+      "permanent_beta24": 436800
+    },
+    {
+      "n": 17,
+      "blockdet_beta24": 2624400,
+      "permanent_beta24": 647360
+    },
+    {
+      "n": 18,
+      "blockdet_beta24": 4100625,
+      "permanent_beta24": 936360
+    },
+    {
+      "n": 19,
+      "blockdet_beta24": 6125625,
+      "permanent_beta24": 1325592
+    },
+    {
+      "n": 20,
+      "blockdet_beta24": 9150625,
+      "permanent_beta24": 1841100
+    },
+    {
+      "n": 21,
+      "blockdet_beta24": 13176900,
+      "permanent_beta24": 2513700
+    },
+    {
+      "n": 22,
+      "blockdet_beta24": 18974736,
+      "permanent_beta24": 3379530
+    },
+    {
+      "n": 23,
+      "blockdet_beta24": 26501904,
+      "permanent_beta24": 4480630
+    },
+    {
+      "n": 24,
+      "blockdet_beta24": 37015056,
+      "permanent_beta24": 5865552
+    },
+    {
+      "n": 25,
+      "blockdet_beta24": 50381604,
+      "permanent_beta24": 7590000
+    },
+    {
+      "n": 26,
+      "blockdet_beta24": 68574961,
+      "permanent_beta24": 9717500
+    },
+    {
+      "n": 27,
+      "blockdet_beta24": 91298025,
+      "permanent_beta24": 12320100
+    },
+    {
+      "n": 28,
+      "blockdet_beta24": 121550625,
+      "permanent_beta24": 15479100
+    },
+    {
+      "n": 29,
+      "blockdet_beta24": 158760000,
+      "permanent_beta24": 19285812
+    },
+    {
+      "n": 30,
+      "blockdet_beta24": 207360000,
+      "permanent_beta24": 23842350
+    },
+    {
+      "n": 31,
+      "blockdet_beta24": 266342400,
+      "permanent_beta24": 29262450
+    },
+    {
+      "n": 32,
+      "blockdet_beta24": 342102016,
+      "permanent_beta24": 35672320
+    },
+    {
+      "n": 33,
+      "blockdet_beta24": 432972864,
+      "permanent_beta24": 43211520
+    },
+    {
+      "n": 34,
+      "blockdet_beta24": 547981281,
+      "permanent_beta24": 52033872
+    },
+    {
+      "n": 35,
+      "blockdet_beta24": 684502569,
+      "permanent_beta24": 62308400
+    },
+    {
+      "n": 36,
+      "blockdet_beta24": 855036081,
+      "permanent_beta24": 74220300
+    },
+    {
+      "n": 37,
+      "blockdet_beta24": 1055600100,
+      "permanent_beta24": 87971940
+    },
+    {
+      "n": 38,
+      "blockdet_beta24": 1303210000,
+      "permanent_beta24": 103783890
+    },
+    {
+      "n": 39,
+      "blockdet_beta24": 1592010000,
+      "permanent_beta24": 121895982
+    },
+    {
+      "n": 40,
+      "blockdet_beta24": 1944810000,
+      "permanent_beta24": 142568400
+    },
+    {
+      "n": 41,
+      "blockdet_beta24": 2353220100,
+      "permanent_beta24": 166082800
+    },
+    {
+      "n": 42,
+      "blockdet_beta24": 2847396321,
+      "permanent_beta24": 192743460
+    },
+    {
+      "n": 43,
+      "blockdet_beta24": 3415584249,
+      "permanent_beta24": 222878460
+    },
+    {
+      "n": 44,
+      "blockdet_beta24": 4097152081,
+      "permanent_beta24": 256840892
+    },
+    {
+      "n": 45,
+      "blockdet_beta24": 4875949584,
+      "permanent_beta24": 295010100
+    },
+    {
+      "n": 46,
+      "blockdet_beta24": 5802782976,
+      "permanent_beta24": 337792950
+    },
+    {
+      "n": 47,
+      "blockdet_beta24": 6855840000,
+      "permanent_beta24": 385625130
+    },
+    {
+      "n": 48,
+      "blockdet_beta24": 8100000000,
+      "permanent_beta24": 438972480
+    },
+    {
+      "n": 49,
+      "blockdet_beta24": 9506250000,
+      "permanent_beta24": 498332352
+    },
+    {
+      "n": 50,
+      "blockdet_beta24": 11156640625,
+      "permanent_beta24": 564235000
+    },
+    {
+      "n": 51,
+      "blockdet_beta24": 13013105625,
+      "permanent_beta24": 637245000
+    },
+    {
+      "n": 52,
+      "blockdet_beta24": 15178486401,
+      "permanent_beta24": 717962700
+    },
+    {
+      "n": 53,
+      "blockdet_beta24": 17603451684,
+      "permanent_beta24": 807025700
+    },
+    {
+      "n": 54,
+      "blockdet_beta24": 20415837456,
+      "permanent_beta24": 905110362
+    },
+    {
+      "n": 55,
+      "blockdet_beta24": 23552427024,
+      "permanent_beta24": 1012933350
+    },
+    {
+      "n": 56,
+      "blockdet_beta24": 27170906896,
+      "permanent_beta24": 1131253200
+    },
+    {
+      "n": 57,
+      "blockdet_beta24": 31191092100,
+      "permanent_beta24": 1260871920
+    },
+    {
+      "n": 58,
+      "blockdet_beta24": 35806100625,
+      "permanent_beta24": 1402636620
+    },
+    {
+      "n": 59,
+      "blockdet_beta24": 40915175625,
+      "permanent_beta24": 1557441172
+    },
+    {
+      "n": 60,
+      "blockdet_beta24": 46753250625,
+      "permanent_beta24": 1726227900
+    },
+    {
+      "n": 61,
+      "blockdet_beta24": 53194809600,
+      "permanent_beta24": 1909989300
+    },
+    {
+      "n": 62,
+      "blockdet_beta24": 60523872256,
+      "permanent_beta24": 2109769790
+    },
+    {
+      "n": 63,
+      "blockdet_beta24": 68585324544,
+      "permanent_beta24": 2326667490
+    },
+    {
+      "n": 64,
+      "blockdet_beta24": 77720518656,
+      "permanent_beta24": 2561836032
+    },
+    {
+      "n": 65,
+      "blockdet_beta24": 87739179264,
+      "permanent_beta24": 2816486400
+    },
+    {
+      "n": 66,
+      "blockdet_beta24": 99049307841,
+      "permanent_beta24": 3091888800
+    },
+    {
+      "n": 67,
+      "blockdet_beta24": 111419102025,
+      "permanent_beta24": 3389374560
+    },
+    {
+      "n": 68,
+      "blockdet_beta24": 125333700625,
+      "permanent_beta24": 3710338060
+    },
+    {
+      "n": 69,
+      "blockdet_beta24": 140512522500,
+      "permanent_beta24": 4056238692
+    },
+    {
+      "n": 70,
+      "blockdet_beta24": 157529610000,
+      "permanent_beta24": 4428602850
+    },
+    {
+      "n": 71,
+      "blockdet_beta24": 176047376400,
+      "permanent_beta24": 4829025950
+    },
+    {
+      "n": 72,
+      "blockdet_beta24": 196741925136,
+      "permanent_beta24": 5259174480
+    },
+    {
+      "n": 73,
+      "blockdet_beta24": 219209367204,
+      "permanent_beta24": 5720788080
+    },
+    {
+      "n": 74,
+      "blockdet_beta24": 244242535681,
+      "permanent_beta24": 6215681652
+    },
+    {
+      "n": 75,
+      "blockdet_beta24": 271360771929,
+      "permanent_beta24": 6745747500
+    },
+    {
+      "n": 76,
+      "blockdet_beta24": 301489944561,
+      "permanent_beta24": 7312957500
+    },
+    {
+      "n": 77,
+      "blockdet_beta24": 334060880400,
+      "permanent_beta24": 7919365300
+    },
+    {
+      "n": 78,
+      "blockdet_beta24": 370150560000,
+      "permanent_beta24": 8567108550
+    },
+    {
+      "n": 79,
+      "blockdet_beta24": 409088160000,
+      "permanent_beta24": 9258411162
+    },
+    {
+      "n": 80,
+      "blockdet_beta24": 452121760000,
+      "permanent_beta24": 9995585600
+    },
+    {
+      "n": 81,
+      "blockdet_beta24": 498464240400,
+      "permanent_beta24": 10781035200
+    },
+    {
+      "n": 82,
+      "blockdet_beta24": 549556825041,
+      "permanent_beta24": 11617256520
+    },
+    {
+      "n": 83,
+      "blockdet_beta24": 604479815289,
+      "permanent_beta24": 12506841720
+    },
+    {
+      "n": 84,
+      "blockdet_beta24": 664891837281,
+      "permanent_beta24": 13452480972
+    },
+    {
+      "n": 85,
+      "blockdet_beta24": 729722560644,
+      "permanent_beta24": 14456964900
+    },
+    {
+      "n": 86,
+      "blockdet_beta24": 800874647056,
+      "permanent_beta24": 15523187050
+    },
+    {
+      "n": 87,
+      "blockdet_beta24": 877107171600,
+      "permanent_beta24": 16654146390
+    },
+    {
+      "n": 88,
+      "blockdet_beta24": 960596010000,
+      "permanent_beta24": 17852949840
+    },
+    {
+      "n": 89,
+      "blockdet_beta24": 1049907622500,
+      "permanent_beta24": 19122814832
+    },
+    {
+      "n": 90,
+      "blockdet_beta24": 1147523000625,
+      "permanent_beta24": 20467071900
+    },
+    {
+      "n": 91,
+      "blockdet_beta24": 1251791757225,
+      "permanent_beta24": 21889167300
+    },
+    {
+      "n": 92,
+      "blockdet_beta24": 1365534810721,
+      "permanent_beta24": 23392665660
+    },
+    {
+      "n": 93,
+      "blockdet_beta24": 1486858319424,
+      "permanent_beta24": 24981252660
+    },
+    {
+      "n": 94,
+      "blockdet_beta24": 1618961043456,
+      "permanent_beta24": 26658737742
+    },
+    {
+      "n": 95,
+      "blockdet_beta24": 1759676534784,
+      "permanent_beta24": 28429056850
+    },
+    {
+      "n": 96,
+      "blockdet_beta24": 1912622616576,
+      "permanent_beta24": 30296275200
+    },
+    {
+      "n": 97,
+      "blockdet_beta24": 2075328360000,
+      "permanent_beta24": 32264590080
+    },
+    {
+      "n": 98,
+      "blockdet_beta24": 2251875390625,
+      "permanent_beta24": 34338333680
+    },
+    {
+      "n": 99,
+      "blockdet_beta24": 2439453515625,
+      "permanent_beta24": 36521975952
+    },
+    {
+      "n": 100,
+      "blockdet_beta24": 2642656640625,
+      "permanent_beta24": 38820127500
+    }
+  ]
+}

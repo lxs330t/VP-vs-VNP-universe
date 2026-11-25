@@ -1,0 +1,128 @@
+\section{合法投影与对称化的准确成本}
+\label{sec:symmetry}
+\subsection{次数为1的变形可以包含很大的跨切分算子}
+令 $P_H$ 是系数空间上的对角投影：保留全部合法标准坐标，删除全部非法坐标。
+固定 $S\mid S^c$，写 $Q=\partial_HS$、$b=|Q|$、$r=n^b$。
+对 $\alpha\in[n]^Q$，令 $A_\alpha\in\End(\HH_S)$ 为如下对角投影：在每个顶点令 $S$ 侧半边标签内部相等，并在边界处固定为 $\alpha$。在补侧同样定义 $B_\alpha$。
+于是
+\begin{equation}
+ P_H=\sum_{\alpha\in[n]^Q} A_\alpha\otimes B_\alpha.
+ \label{eq:legal-projector}
+\end{equation}
+每个投影非零，同侧不同投影的支撑不交，所以两族都线性独立。
+由此得到
+\begin{equation}
+ \boxed{\OSR_{S\mid S^c}(P_H)=n^b.}
+ \label{eq:projector-osr}
+\end{equation}
+这里 $\OSR$ 是把算子视为 $\End(\HH_S)\otimes\End(\HH_{S^c})$ 中张量的 Schmidt 秩。
+证明不依赖正系数假设：在这两组独立基中，系数矩阵就是 $r$ 阶单位矩阵。
+
+考虑参数次数只有1的族
+\[
+ D(z)=P_H+z(I-P_H)=zI+(1-z)P_H.
+\]
+它在 $z=1$ 为恒等，在 $z=0$ 精确保留合法坐标。
+但是低参数次数没有限制其跨切分复杂度。
+具体地，$I_S\in\Span\{A_\alpha\}$ 当且仅当 $S$ 是匹配；若某顶点有两个 $S$ 半边，取它们不同标签的坐标，就落在所有 $A_\alpha$ 支撑之外。
+若 $S$ 是匹配，恰有 $I_S=\sum_\alpha A_\alpha$。补侧同理。
+
+假设 $r\ge2$，用这两族及必要时增加的恒等算子为基，可直接算出：
+\begin{itemize}
+\item 两侧都不是匹配时，系数矩阵为 $\diag((1-z)I_r,z)$，故一般 $z$ 的秩为 $r+1$；$z=0$ 时为 $r$，$z=1$ 时为1。
+\item 恰一侧是匹配时，矩阵为 $[(1-z)I_r\ ;\ z\mathbf1^{\mathsf T}]$ 或其转置；除 $z=1$ 外秩为 $r$。
+\item 两侧都是匹配时，矩阵为 $(1-z)I_r+z\mathbf1\mathbf1^{\mathsf T}$，特征值为 $1-z$（重数 $r-1$）及 $1+(r-1)z$。除 $z=1$ 和 $z=-1/(r-1)$ 外秩为 $r$；两个特殊值分别给秩1和 $r-1$。
+\end{itemize}
+这只是精确算子秩结论，不能直接推出一般算术电路下界。
+
+一个真正廉价的输入是
+\[
+ f(X)=\prod_{e\in E}\left(\sum_{a,b}X^{(e)}_{a,b}\right).
+\]
+它有 $O(kn^2)$ 门电路且每个切分秩均为1，但
+\begin{equation}
+ P_H f=T_{H,n}.
+ \label{eq:projection-creates-target}
+\end{equation}
+所以不能因为 $D(z)$ 的参数次数低，就免费把它作用于原电路。
+若令 $g_\alpha=A_\alpha f_S$、$h_\alpha=B_\alpha f_{S^c}$，则 $P_H$ 在
+$\Span\{g_\alpha\otimes h_\beta\}_{\alpha,\beta}$ 上恰选中 $\alpha=\beta$，从而
+\[
+ \det D(z)|_{\Span\{g_\alpha\otimes h_\beta\}}=z^{r^2-r}.
+\]
+高消失阶来自 $r^2$ 维响应空间；它没有违反上一节的行列式次数预算。
+
+\subsection{目标正是廉价单项式的共同顶点平均}
+令 $G=\prod_{v\in V}\mathfrak S_n$ 同时置换每个顶点全部关联半边的标签。
+记其在 $\HH_S$ 上的 Reynolds 投影为
+\[
+ \mathcal R_S=|G|^{-1}\sum_{g\in G}g_S.
+\]
+设 $V(S)$ 是 $S$ 触及的顶点集，$H[S]=(V(S),S)$ 不保留孤立顶点，$m_S=\prod_{e\in S}X^{(e)}_{1,1}$。
+则
+\begin{equation}
+ \mathcal R_Sm_S=n^{-|V(S)|}T_{H[S],n}.
+ \label{eq:reynolds-target}
+\end{equation}
+证明是：各 $g_v(1)$ 独立均匀取 $[n]$，每个顶点赋值概率为 $n^{-|V(S)|}$。
+特别，$m_E$ 只需 $k+1$ 个来源状态，而其共同平均直接给出目标的标量倍数。
+不变输出并不自动使其生成程序廉价对称。
+
+\begin{proposition}[取轨道包保持递推，却可能付出 $n^{\Omega(k)}$ 维数]
+定义 $\widehat\UU_S=\Span\{g_Su:g\in G,u\in\UU_S\}$。
+若原来源满足前向包含，新来源也满足。
+但对一维来源 $\C m_S$，
+\[
+ \dim\widehat\UU_S=n^{|V(S)|}\ge n^{2|S|/\Delta},
+\]
+其中 $\Delta$ 是最大度。
+\end{proposition}
+\begin{proof}
+群作用保留每个边空间，且与张量乘法相容，故
+$g_T\UU_T\subseteq\sum_{e\in T}\HH_e\otimes\widehat\UU_{T-e}$。
+而 $m_S$ 的轨道恰为全部不同合法单项式，这些单项式线性独立；最后由 $2|S|\le\Delta|V(S)|$ 得不等式。
+\end{proof}
+这里的廉价输入端点是单项式而非 $T_{H,n}$，所以这是规范化操作的成本反例，不是式（28）的反例。
+
+\subsection{只投影来源不增加维数，但会破坏前向包含}
+另一种尝试是 $\UU'_S=\mathcal R_S\UU_S$，确有 $\dim\UU'_S\le\dim\UU_S$。
+以下两边例子直接显示递推失败。
+取相邻边 $e=uv,f=uw$，记
+\[
+ u_e=n^{-2}\sum_{a,b}X^{(e)}_{a,b},\quad
+ u_f=n^{-2}\sum_{a,c}X^{(f)}_{a,c},\quad
+ q=n^{-3}\sum_{a,b,c}X^{(e)}_{a,b}X^{(f)}_{a,c}.
+\]
+它们分别是两个单边单项式及其乘积的共同平均。
+定义系数泛函
+\begin{align*}
+ \ell={}&[X^{(e)}_{1,1}X^{(f)}_{1,1}]
+ -[X^{(e)}_{1,1}X^{(f)}_{2,1}]\\
+ &-[X^{(e)}_{2,1}X^{(f)}_{1,1}]
+ +[X^{(e)}_{2,1}X^{(f)}_{2,1}].
+\end{align*}
+对于任意 $a\in\HH_e$，两项 $f$ 系数相同，所以 $\ell(au_f)=0$；同理 $\ell(u_eb)=0$。
+但 $q$ 在两个相等标签坐标的系数均为 $n^{-3}$，另两项为0，故
+\begin{equation}
+ \ell(q)=2n^{-3}\ne0,\qquad
+ q\notin\HH_e\otimes\C u_f+\C u_e\otimes\HH_f.
+ \label{eq:reynolds-fails-recursion}
+\end{equation}
+原单项式来源显然可行，投影后却出现了式（22）的真实证书。
+共同平均在共享顶点处产生相关性，分别平均的前驱无法通过一侧线性转移恢复它。
+
+\subsection{不变描述的维数与生成成本是不同量}
+重新排列半边因子，
+\[
+ \HH_S\cong\bigotimes_{v\in V(S)}(\C^n)^{\otimes d_v(S)}.
+\]
+$\mathfrak S_n$ 在 $d$ 个标签位置上的轨道由相等关系的集合分划分类。
+若 $n\ge\Delta$，每个分划都能实现，于是
+\begin{equation}
+ \dim\HH_S^G=\prod_{v\in V(S)}B_{d_v(S)}
+ \le B_\Delta^{|V(S)|}=\exp(O_\Delta(k)),
+ \label{eq:invariant-dimension}
+\end{equation}
+其中 $B_j$ 是 Bell 数。虽然这个描述维数在当前参数下是多项式，
+式\eqref{eq:reynolds-target}说明其中一个不变方向本身就能承载整个目标。
+因此维数小不能代替对投影实现或来源递推的成本分析。

@@ -1,0 +1,346 @@
+\section{两种切分的无维数正规化：允许增加项数以后能证明什么}
+\label{sec:regularization}
+\label{app:regularization}
+
+前面的非闭性现象排除了一个过强要求：不能保证每个最短分解在保持原项数时具有统一有界的系数。
+但这并未排除允许增加项数后的范数控制。
+本节直接重建两条无维数的正规化不等式。
+它们不假设原分解正交，也不假设原系数有界；新分解只使用原有两种切分。
+这里的论证与常数均在下文证明，不能理解为文献 \cite{Denker2026} 已经证明了这些结论。
+
+\subsection{任意两种切分：共同小空间与范数控制}
+
+设 $P=S|S^c$、$Q=R|R^c$ 是任意两种二分。
+将参与方按照这两个二分的交集归成四组
+\begin{equation}
+ I_1=S\cap R,\quad I_2=S\cap R^c,\quad
+ I_3=S^c\cap R,\quad I_4=S^c\cap R^c.
+ \label{eq:four-blocks}
+\end{equation}
+空交集对应一维 Hilbert 空间。
+以 $\mathcal H_i$ 表示第 $i$ 组的空间，则 $P=12|34$、$Q=13|24$。
+在四组上分别施加局部线性映射，仍然是对 $P$、$Q$ 都局部的操作。
+这是本节能够同时保留两种切分的原因。
+
+\begin{lemma}[两个低秩支撑的稳健压缩]
+\label{lem:two-support-compression}
+设 $T=X+Y$，且
+\[
+ \rk\Flat_{12|34}(X)\le p,
+ \qquad \rk\Flat_{13|24}(Y)\le s,
+ \qquad p,s\ge1.
+\]
+则对每个 $i\in\{1,2,3,4\}$，存在 $\mathcal H_i$ 上秩至多 $2ps$ 的正交投影 $\Pi_i$，使得
+\begin{equation}
+ \|(I-\Pi_i)X\|_2\le\sqrt2\,\|T\|_2.
+ \label{eq:one-block-compression}
+\end{equation}
+这里 $\Pi_i$ 在其他三个空间上按恒等算子延拓。
+\end{lemma}
+
+\begin{proof}
+先处理 $i=1$。
+由 $X$ 的 $12|34$ 秩界，可在 $\mathcal H_3\otimes\mathcal H_4$ 上选取秩至多 $p$ 的正交投影 $P_{34}$，满足
+\[
+ (I_{12}\otimes P_{34})X=X.
+\]
+同理由 $Y$ 的 $13|24$ 秩界，可在 $\mathcal H_2\otimes\mathcal H_4$ 上选取秩至多 $s$ 的正交投影 $Q_{24}$，满足
+\[
+ (I_{13}\otimes Q_{24})Y=Y.
+\]
+在 $\mathcal H_2\otimes\mathcal H_3\otimes\mathcal H_4$ 上适当延拓这两个投影，记为 $\widehat P$、$\widehat Q$，并定义
+\[
+ K=\widehat P\widehat Q\widehat P.
+\]
+作用于四方张量时，默认在第 $1$ 组上补恒等算子；下式的 $\tr K$ 只在 $234$ 空间取迹。
+于是 $0\preceq K\preceq I$，并且
+\begin{align}
+ \tr K
+ &=\tr(\widehat P\widehat Q)
+   =\tr_{\mathcal H_4}\!\left[
+       (\tr_{\mathcal H_3}P_{34})
+       (\tr_{\mathcal H_2}Q_{24})\right]
+       \notag\\
+ &\le (\tr P_{34})(\tr Q_{24})\le ps.
+ \label{eq:overlap-projector-trace}
+\end{align}
+最后一步使用正半定算子 $A,B$ 的初等不等式
+$\tr(AB)\le(\tr A)(\tr B)$；例如由 $B\preceq(\tr B)I$ 即得。
+
+因为 $\widehat P X=X$、$\widehat QY=Y$，有
+\begin{align}
+ \langle X,(I-K)X\rangle
+  &=\langle X,(I-\widehat Q)X\rangle
+    =\|(I-\widehat Q)X\|_2^2\notag\\
+  &=\|(I-\widehat Q)T\|_2^2
+    \le\|T\|_2^2.
+ \label{eq:high-overlap-K}
+\end{align}
+令 $R_1$ 是 $K$ 对应特征值至少 $1/2$ 的谱投影。
+式 \eqref{eq:overlap-projector-trace} 给出 $\rk R_1\le2ps$，而算子不等式
+\[
+ I-R_1\preceq2(I-K)
+\]
+与 \eqref{eq:high-overlap-K} 给出
+\begin{equation}
+ \|X-(I_1\otimes R_1)X\|_2^2\le2\|T\|_2^2.
+ \label{eq:complement-low-rank}
+\end{equation}
+张量 $(I_1\otimes R_1)X$ 沿 $1|234$ 的 Schmidt 秩至多 $2ps$。
+因此 $X$ 在该切分的最佳秩 $2ps$ 截断误差也至多 $\sqrt2\|T\|_2$。
+取其左 Schmidt 支撑上的投影为 $\Pi_1$，便得到 \eqref{eq:one-block-compression}。
+
+另外三组完全同理，但所用支撑需要明确列出：
+对 $i=2$ 使用 $X$ 的 $34$ 支撑和 $Y$ 的 $13$ 支撑；
+对 $i=3$ 使用 $X$ 的 $12$ 支撑和 $Y$ 的 $24$ 支撑；
+对 $i=4$ 使用 $X$ 的 $12$ 支撑和 $Y$ 的 $13$ 支撑。
+每次两个支撑在剩余三组中的一组重叠，故同样有迹界 $ps$。
+\end{proof}
+
+\begin{theorem}[任意两种切分的无维数原子范数界]
+\label{thm:two-cut-regularization}
+在引理 \ref{lem:two-support-compression} 的条件下，
+\begin{equation}
+ \boxed{
+ \gamma_{\{P,Q\}}(T)
+ \le\left(2ps+4\sqrt p+(4+\sqrt2)\sqrt s\right)\|T\|_2.}
+ \label{eq:two-cut-atomic-bound}
+\end{equation}
+也可以交换 $p,s$ 后取较小的常数。
+此外存在至多 $4p^2s^2+2p+2s$ 项的分解，实现上述系数绝对值和的上界。
+特别地，如果 $T$ 有一个共 $r$ 项、只使用 $P,Q$ 两种切分的分解，则
+\begin{equation}
+ \boxed{\gamma_{\{P,Q\}}(T)\le4r^2\|T\|_2.}
+ \label{eq:two-cut-crude-bound}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+令 $\Pi=\Pi_1\otimes\Pi_2\otimes\Pi_3\otimes\Pi_4$。
+四个局部投影彼此对易，故
+\[
+ I-\Pi\preceq\sum_{i=1}^4(I-\Pi_i).
+\]
+结合引理得到
+\begin{equation}
+ \|X-\Pi X\|_2^2\le8\|T\|_2^2.
+ \label{eq:joint-core-error}
+\end{equation}
+将 $T$ 写成
+\begin{equation}
+ T=(X-\Pi X)+(Y-\Pi Y)+\Pi T.
+ \label{eq:core-tail-split}
+\end{equation}
+记三项依次为 $X_1,Y_1,T_0$。
+因为 $\Pi$ 对 $P$、$Q$ 都是局部的，
+\[
+ \rk\Flat_P(X_1)\le2p,
+ \qquad \rk\Flat_Q(Y_1)\le2s.
+\]
+同时
+\[
+ \|X_1\|_2\le2\sqrt2\|T\|_2,
+ \qquad
+ \|Y_1\|_2
+ =\|(I-\Pi)T-X_1\|_2
+ \le(1+2\sqrt2)\|T\|_2.
+\]
+在一条固定切分上，核范数至多是秩的平方根乘以 Hilbert--Schmidt 范数，因此
+\begin{align*}
+ \gamma_{\{P,Q\}}(X_1)
+  &\le\sqrt{2p}\,\|X_1\|_2
+    \le4\sqrt p\,\|T\|_2,\\
+ \gamma_{\{P,Q\}}(Y_1)
+  &\le\sqrt{2s}\,\|Y_1\|_2
+    \le(4+\sqrt2)\sqrt s\,\|T\|_2.
+\end{align*}
+
+剩下的 $T_0$ 在四组的每一组上都只使用至多 $2ps$ 维空间。
+所以沿 $12|34$ 的矩阵秩至多 $(2ps)^2$，并且 $\|T_0\|_2\le\|T\|_2$。
+再次用核范数界得到
+\[
+ \gamma_{\{P,Q\}}(T_0)\le2ps\,\|T\|_2.
+\]
+对 \eqref{eq:core-tail-split} 的三项分别作 Schmidt 展开，便得到
+\eqref{eq:two-cut-atomic-bound} 及所声称的项数。
+
+对于一个 $r$ 项的原分解，按切分将项合并为 $X$、$Y$。
+若两类都非空，可取 $p,s\ge1$ 且 $p+s\le r$。
+利用
+\[
+ 2ps\le\frac{r^2}{2},
+ \qquad 4\sqrt p+(4+\sqrt2)\sqrt s\le6(p+s)\le6r,
+\]
+以及 $r\ge2$，即可将常数粗略放大到 $4r^2$。
+若原分解只使用一种切分，直接由矩阵核范数界得到
+$\gamma(T)\le\sqrt r\|T\|_2$，当然也满足 \eqref{eq:two-cut-crude-bound}。
+\end{proof}
+
+\begin{remark}[与四方 Schmidt 秩不等式的关系]
+Cadney--Huber--Linden--Winter 证明，对于同一个四方纯态，
+其约化态的秩满足 $r_1\le r_{12}r_{13}$\cite{Cadney2014}。
+上述支撑迹计算在 $T=0$、即 $Y=-X$ 时，也能恢复这一乘积界：
+此时 $KX=X$，可以选取 $K$ 的 $1$ 特征空间，维数至多 $ps$，而不需要阈值 $1/2$。
+本节额外保留了 $T=X+Y\ne0$ 的残差范数，进而控制正规化分解的系数和；
+这一稳健范数结论由本节直接证明，没有从该文的秩不等式直接引入。
+\end{remark}
+
+\begin{corollary}[两种切分允许任意抵消时的图张量下界]
+\label{cor:two-cut-norm-lower}
+若 $\Psi$ 有一个只使用两种允许切分的 $r$ 项分解，则
+\begin{equation}
+ \boxed{r\ge\frac12 B^{1/4}=\frac12 n^{b/4}.}
+ \label{eq:two-cut-norm-lower}
+\end{equation}
+若存在同样切分类型的近似 $T'$，满足
+$\|T'-\Psi\|_2\le\eps<1$，则
+\begin{equation}
+ r\ge\frac12\sqrt{\frac{1-\eps}{1+\eps}}\,B^{1/4}.
+ \label{eq:two-cut-norm-approx-lower}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+精确情形由 $\sqrt B=\gamma_{\calB}(\Psi)
+\le\gamma_{\{P,Q\}}(\Psi)\le4r^2$ 得到。
+近似情形由定理 \ref{thm:exact-atomic} 的误差版本以及
+$\|T'\|_2\le1+\eps$ 得到
+\[
+ (1-\eps)\sqrt B
+   \le\gamma_{\calB}(T')
+   \le4r^2(1+\eps).
+\]
+\end{proof}
+
+这一论证没有借助图的展开性，直到最后才代入 $b\ge ck$。
+它解释了为什么固定两种切分的全部抵消确实可以控制：
+发生大幅抵消的两组张量可以同时压缩到四个交集组上的小空间，
+而空间外的部分具有受输出范数控制的能量。
+第三种切分可能横跨这些交集组，使上述投影不再保持其秩。
+即使第三种切分恰为 $14|23$、仍保留这四组，余下两类项之和也不再自动具有单一 $Q$ 切分的小秩支撑。
+此时不能直接得到式~\eqref{eq:high-overlap-K} 所需的 $\widehat QY=Y$。
+所以，既要处理共同局部性，也要处理混合残差的支撑，不能机械迭代本证明。
+
+\subsection{一个例外项：项数平方根级的范数界}
+
+任意两种切分的结果可以进一步改进一个特别重要的情况：除了一个项以外，其余项都使用同一个切分。
+
+\begin{proposition}[一个 $P$ 乘积项与 $Q$ 秩 $s$]
+\label{prop:one-exception-regularization}
+设 $X$ 沿 $P$ 是一个乘积张量，$\rk\Flat_Q(Y)\le s$，$s\ge1$，且 $T=X+Y$。
+则
+\begin{equation}
+ \boxed{
+ \gamma_{\{P,Q\}}(T)
+   \le\bigl(\sqrt{s+1}+2\sqrt{2s}\bigr)\|T\|_2.}
+ \label{eq:one-exception-atomic}
+\end{equation}
+存在至多 $s+1$ 个 $P$ 乘积项和 $2s$ 个 $Q$ 乘积项，实现该界。
+换言之，即使原来的 $s+1$ 项分解系数极不稳定，至多 $3s+1$ 项足以达到这个范数控制。
+\end{proposition}
+
+\begin{proof}
+继续使用 \eqref{eq:four-blocks} 的四组空间。
+写 $X=u_{12}\otimes v_{34}$，所有标量系数均可吸收到 $u$ 或 $v$ 中。
+对两因子分别作 Schmidt 分解：
+\[
+ u_{12}=\sum_i\alpha_i a_i\otimes b_i,
+ \qquad
+ v_{34}=\sum_j\beta_j c_j\otimes d_j,
+ \qquad \alpha_i,\beta_j\ge0.
+\]
+各组向量分别正交归一。
+重新按 $Q=13|24$ 合并后，得到一个明确的 Schmidt 分解
+\begin{equation}
+ X=\sum_{i,j}\alpha_i\beta_j
+      (a_i\otimes c_j)\otimes(b_i\otimes d_j).
+ \label{eq:kronecker-schmidt}
+\end{equation}
+其 Schmidt 系数为所有 $\alpha_i\beta_j$。
+取其中最大的 $s$ 个系数对应项之和为 $Z$；若总项数不足 $s$ 则全部保留。
+即使某些系数相等，仍可在 \eqref{eq:kronecker-schmidt} 给定的乘积奇异向量基中任取所需个数；
+这仍是最优秩 $s$ 截断，无须在简并奇异空间中选取纠缠的基向量。
+
+Eckart--Young 定理给出
+\[
+ \|X-Z\|_2
+   =\min_{\rk\Flat_Q(W)\le s}\|X-W\|_2
+   \le\|X-(-Y)\|_2=\|T\|_2.
+\]
+关键在于 \eqref{eq:kronecker-schmidt} 的每个保留项不仅沿 $Q$ 可分离，
+而且在四组上完全可分离，故也沿 $P$ 可分离。
+于是
+\[
+ \rk\Flat_P(Z)\le s,
+ \qquad \rk\Flat_Q(Z)\le s.
+\]
+令
+\[
+ R_0=X-Z,\qquad U_0=Y+Z.
+\]
+则 $T=R_0+U_0$，并且
+\begin{align*}
+ \rk\Flat_P(R_0)&\le s+1,&
+ \|R_0\|_2&\le\|T\|_2,\\
+ \rk\Flat_Q(U_0)&\le2s,&
+ \|U_0\|_2&\le\|T\|_2+\|R_0\|_2\le2\|T\|_2.
+\end{align*}
+分别在 $P$、$Q$ 上作 Schmidt 展开并对奇异值使用 Cauchy--Schwarz，不等式立即成立。
+这里没有声称 $R_0$ 与 $U_0$ 互相正交。
+\end{proof}
+
+\begin{corollary}[一个例外切分项的近最小切分下界]
+\label{cor:one-exception-lower}
+若 $\Psi$ 的 $r$ 项分解中，除一个项以外的所有项都使用同一个切分，则
+\begin{equation}
+ \boxed{r\ge\frac{B}{(1+2\sqrt2)^2}.}
+ \label{eq:one-exception-lower}
+\end{equation}
+若只要求相同类型的分解近似 $\Psi$，且 Hilbert--Schmidt 误差至多 $\eps<1$，则
+\begin{equation}
+ r\ge\left(\frac{1-\eps}{1+\eps}\right)^2
+            \frac{B}{(1+2\sqrt2)^2}.
+ \label{eq:one-exception-approx-lower}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+令 $s=r-1$。对于 $r\ge2$，命题给出
+\[
+ \gamma_{\{P,Q\}}(T)
+ \le\bigl(\sqrt r+2\sqrt{2(r-1)}\bigr)\|T\|_2
+ \le(1+2\sqrt2)\sqrt r\,\|T\|_2.
+\]
+精确情形代入 $T=\Psi$ 和 $\gamma_{\calB}(\Psi)=\sqrt B$ 即得。
+近似情形再用
+$\gamma_{\calB}(T)\ge(1-\eps)\sqrt B$、$\|T\|_2\le1+\eps$。
+若只出现一种切分或只有一项，直接应用固定切分的谱界即可覆盖相应端点。
+\end{proof}
+
+\subsection{本节完成的部分与仍然缺少的统一不等式}
+
+本节证明了以下两个不同强度的结论。
+任意两种切分之间，允许增加项数可把原子范数控制为 $O(r^2)\|T\|_2$；
+若其中一种切分只出现一个项，则可改进为 $O(\sqrt r)\|T\|_2$。
+二者均允许任意复系数和任意严重的原始抵消。
+它们说明，不能保持原项数正交化，并不等于完全不能正规化。
+
+但对于不限制不同切分数的分解，本节没有证明
+\begin{equation}
+ \gamma_{\calB}(T)\le F(k,r)\|T\|_2
+ \qquad\text{只要 }\bpr_{\calB}(T)\le r
+ \label{eq:unresolved-norm-rank}
+\end{equation}
+具有足够好的 $F$。
+若能证明
+\[
+ F(k,r)\le2^{O(k)}r^{O(1)},
+\]
+则结合精确原子范数 $n^{\Omega(k)}$，在 $k=\Theta(\log n)$ 的窗口便可得到所需的超多项式项数下界。
+相反，若只能证明 $F(k,r)=r^{O(k)}$，一般只能得到固定多项式级的下界。
+这一区别不能藏在 ``常数依赖于张量阶数'' 的记号里。
+
+三个或更多切分已超出了本节的小空间论证：
+除了投影可能提高其他切分上各项的秩，混合残差本身也缺少所需的单一低秩支撑。
+寻找一个同时控制这两项损失的机制，或证明针对本题图张量的更强正规化，
+仍然是未完成的一步。

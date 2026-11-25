@@ -1,0 +1,84 @@
+\section{原参数后果、底层图像与准确剩余问题}\label{sec:parameters}
+
+\subsection{一般分离的参数门槛没有被降低}
+
+由 \eqref{eq:compile} 和 \eqref{eq:balance}，若证明对每个精确提升都有
+\[
+\rR(q)\ge n^{g(k)},
+\]
+则
+\begin{equation}\label{eq:finalbudget}
+\log_n(L+1)\ge\frac{g(k)}{A\log(k+1)},\qquad
+\log_n(s+1)\ge\frac{g(k)}{A\log(k+1)}-O\!\left(\frac{k}{\log n}\right).
+\end{equation}
+在 $k=\Theta(\log n)$ 时，最后一项为 $O(1)$。因此
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+全部提升的目标端下界 & 一般电路后果\\\midrule
+$n^{c\log k}$ & 仅固定幂下界\\
+$n^{\omega(\log k)}$ & 超多项式下界\\
+$n^{c(\log k)^2}$ & $s\ge n^{\Omega(\log\log n)}$\\
+$n^{ck}$ & $s\ge n^{\Omega(\log n/\log\log n)}$\\\bottomrule
+\end{tabular}
+\end{center}
+本轮已证的 $\Path_H(n)$ 和 $\Path_H(n-1)$ 下界只适用于明确列出的提升子类，尚不能代入这张表的“全部提升”量词。
+
+\paragraph{VNP 归属的直接核对。}
+对每个顶点使用 $\ell=\lceil\log_2n\rceil$ 个布尔见证位编码标签。对 $a\in[n]$，令 $I_a(y_u)$ 为相应位串的乘积指示多项式；当编码越界时所有 $I_a$ 为零。取
+\[
+F(X,y)=\prod_{e=uv}\left(\sum_{a,b\in[n]}I_a(y_u)I_b(y_v)X^{(e)}_{a,b}\right).
+\]
+它有 $O(kn^2\log n)$ 门电路；对所有布尔见证求和恰好得到 $T$。变量数 $kn^2$ 和总次数均多项式有界，且见证数 $|V|\ell=O(\log^2n)$。故以上一般超多项式下界确实足以推出 $\VP\ne\VNP$，无需依赖早先 Eta 或 Rook 的其他分类断言。
+
+\subsection{本轮真正多出的内容}
+
+第一，合法词之间的混合顺序没有额外状态优势。定理 \ref{thm:legal} 算出准确最优值，不只证明一次平衡切分的粗略下界。
+
+第二，中心化是有双向精确成本的目标规范化。三价局部标签关联在去常数模后只有一个不变方向；定理 \ref{thm:invariant} 因而把\emph{标签不变但允许非法系数}的全部提升也完全算清。
+
+第三，一般表示要利用的自由度已被精确定位为 \eqref{eq:canonicalfiber} 中跨顺序的非不变零修正。它们不能被免费平均、线性模掉或顺序平坦化。
+
+第四，实际小状态图给出 \eqref{eq:defectflow} 与 \eqref{eq:cube}，联合成本分别为 $O(n^2R^2)$ 与 $O(n^2R^2+R^3)$。所以我们不缺形式上的共同约束；缺的是把这些约束与特定目标系数结合后得到数值增长的论证。
+
+\subsection{一个可以直接检验、没有附加充分条件的终局系统}
+
+现在可以把核心问题完整写为一个有限矩阵可实现性问题。固定三正则扩张图 $H$，对每个类型指定非负整数 $\rho_S$，两端为 $1$。未知量为同一组矩阵
+\[
+A_{S,e}(a,b)\in\C^{\rho_{S+e}\times\rho_S}.
+\]
+可以无损要求 \eqref{eq:transcenter}。目标条件为：对每个完整半边标签 $\lambda$，
+\begin{equation}\label{eq:exactsystem}
+\begin{aligned}
+&\sum_{\pi\in\Sym(E)}
+\ell A_{S_{k-1}(\pi),\pi_k}(\lambda_{\pi_k})\cdots
+A_{\varnothing,\pi_1}(\lambda_{\pi_1})\xi\\
+&\qquad=\prod_{u\in V}
+D_{3,n}(\lambda_{u,e_1},\lambda_{u,e_2},\lambda_{u,e_3}).
+\end{aligned}
+\end{equation}
+这里 $e_1,e_2,e_3$ 是 $u$ 的三条关联边。源、汇可归一化为标量 $1$。
+
+\textbf{仍待证明的正是：}是否存在绝对 $c>0$，使对指定扩张图族、充分大的 $n$ 以及 $k=\Theta(\log n)$，当
+\[
+\sum_S\rho_S<n^{c(\log k)^2}
+\]
+时，系统 \eqref{eq:exactsystem} 无复数解。这个表述与所需共同状态下界等价；它不是已被简化解决的新猜想，也不声称可以高效判定。
+
+本轮使该系统有了更有用的目标分解：对每个 $S$，
+\[
+M_S(q)=C_S\otimes\Flat_S(\mathbf T^\circ)+Z_S,
+\]
+其中各 $Z_S$ 来自\emph{同一族} $z_\pi$，而 $z_\pi$ 又来自同一组 $A$。对称部分已具有精确路径成本。需要研究的是：$Z_S$ 如何同时降低全部这些矩阵的秩，而在所有延续映射与完整输出系数条件下保持相容。单独给每个 $S$ 选择一个低秩完成，不会回答这个问题。
+
+\subsection{最有用的底层图像}
+
+按顶点分组时，目标只是若干局部复制张量，中心化后变成纯三阶标签关联 $D_{3,n}$；按边分组时，每个外部输入矩阵很简单，但它同时连接两个顶点。顺序路径必须在切口保存未完成的标签关联。若不允许非法词，保存成本被精确算为 $\Path_H(n)$；若逐顺序保留标签对称性，中心化后的成本为 $\Path_H(n-1)$。
+
+一般小电路可能做的事情，是以带符号、依赖历史且破坏逐顺序标签对称性的内部量，替代逐个保存边界标签。最后所有非目标部分必须共同抵消。式 \eqref{eq:defectflow} 描述了这种历史差异如何在同一图上传播；\eqref{eq:cube} 描述其局部相容性。第 7 节的廉价配对家族又证明，历史依赖本身确实是一项有用资源，不能先假定可消除。
+
+这给出明确的研究取舍：继续分析真实矩阵的共同数值内容和跨顺序非不变修正，不再以纯标签覆盖、平坦化、小轨道或独立切分完成作为未经生成论证的默认假设。最终缺口依然是决定性的下界机制，而非一个已知框架中的例行技术步骤。
+
+\subsection{有限复算与可复现范围}
+
+附带脚本使用有理数与代数数精确算术，检查：中心化恢复在若干小 $n$ 下逐系数成立；局部 Gram 和重排矩阵秩；配对例的两种总秩；一个标签相关顺序分配的合法提升满足路径预算；随机整数共同转移满足缺陷流与三维立方体恒等式。所有一般结论的证明已在正文给出。脚本不能验证渐近下界，也没有被用作一般分离的证据。

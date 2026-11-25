@@ -1,0 +1,389 @@
+\section{全部固定大小删块测试的同源假阳性}
+\label{sec:false-positive}
+
+本节把“所有删块数据来自同一组原始因子”的约束单独检验到底。下面的例子对每个固定大小的 $U$，同时满足精确值域包含、任意小正谱和目标对齐；原始因子确实是同一组张量的真实双侧 Schmidt 支撑，分解还可以做到最小、局部满秩、切分互异且每项切分唯一。然而，给定这些根时，任何全局定向的柱形空间和都与目标正交。
+这是一条关于\emph{固定同一组根的局部可行性}的反例，不声称目标本身没有其他廉价分解。例中的目标均缺少 \eqref{eq:boundary-expansion} 的均匀扩张性质，因此不构成一般式 (52) 的反例。
+
+\subsection{主构造及其精确量词}
+
+本节暂以 $[k]$ 标记各个 party。对每个无向切分和每个删块 $U$，若切分两侧与 $U$ 的交大小相等，预先固定一个任意的选侧规则。该规则可依赖切分和 $U$；构造完成后保持不变。奇数 $|U|$ 时不需要这项约定。
+
+\begin{theorem}[全部固定大小删块测试的同源假阳性]
+\label{thm:all-u-false-positive}
+设 $k\ge128$ 为偶数，$4\le u\le k/4$ 为整数，并令
+\[
+a=\lfloor u/2\rfloor,\qquad m=2\binom{k}{u},\qquad N\ge m+2.
+\]
+对每个 $\varepsilon>0$，存在
+\[
+X_i\in(\C^N)^{\otimes k},\qquad
+F=\sum_{i=1}^mX_i,\qquad
+\psi=\ket0^{\otimes k},
+\]
+以及 $m$ 个互异的无向切分 $I_i\mid I_i^c$，使以下各项同时成立。
+\begin{enumerate}
+\item $|I_i|=k/2$，且 $X_i$ 在该切分上秩为一。除交换两侧外，这是 $X_i$ 唯一的非平凡秩一切分。
+\item 该分解的项数最小：
+\[
+\pr(F)=\bpr_{\mathcal B}(F)=m.
+\]
+每个单方展平的矩阵秩均为 $N$，即 $F$ 使用了全部局部维数。
+\item 对任意定向 $J_i\in\{I_i,I_i^c\}$，若 $A_{i,J_i}$ 是 $X_i$ 在 $J_i$ 侧的真实 Schmidt 支撑，则
+\begin{equation}\label{eq:fp-global-orthogonality}
+\psi\perp\sum_{i=1}^m
+A_{i,J_i}\otimes\HH_{J_i^c}.
+\end{equation}
+\item 对每个 $|U|=u$，逐项选择与 $U$ 交集较少的一侧，必要时使用预定选侧规则，再按 \eqref{eq:sum-support-definition} 从真实支撑构造 $\mathsf S_U,Q_U,E_{U,\tau}$。则
+\begin{align}
+Q_U\ket{0_{\bar U}}&=\ket{0_{\bar U}},
+\label{eq:fp-local-range}\\
+\bra{0_{\bar U}}\mathsf S_U\ket{0_{\bar U}}
+&\le\frac{m\varepsilon^2}{1+\varepsilon^2},
+\label{eq:fp-local-energy}\\
+\bra{0_{\bar U}}E_{U,\tau}\ket{0_{\bar U}}
+&\ge1-\frac{m\varepsilon^2}{(1+\varepsilon^2)\tau}
+\qquad(\tau>0).
+\label{eq:fp-low-spectrum}
+\end{align}
+\end{enumerate}
+特别地，取 $\varepsilon^2=\tau^2/m$，则全部 $|U|=u$ 的低正谱目标占据均至少为 $1-\tau$。
+\end{theorem}
+
+下面分步给出构造和证明。计数、支撑计算和最小性分别承担不同任务；其中最小性是候选张量 $F$ 的性质，而非目标 $\psi$ 的复杂性下界。
+
+\subsection{切分配置与真实秩一根}
+
+\begin{lemma}[给每个删块分配两个互异切分]
+\label{lem:fp-distinct-cuts}
+在定理 \ref{thm:all-u-false-positive} 的参数范围内，可为每个 $|U|=u$ 选择 $c_U\notin U$，并为每个 $\sigma\in\{+1,-1\}$ 选择切分
+$I_{U,\sigma}\mid I_{U,\sigma}^c$，使全部 $m$ 个无向切分互异，且
+\begin{equation}\label{eq:fp-cut-requirements}
+|I_{U,\sigma}|=k/2,\qquad
+|I_{U,\sigma}\cap U|=a,\qquad
+c_U\in I_{U,\sigma}.
+\end{equation}
+若 $u$ 为偶数，$I_{U,\sigma}$ 还是预定规则所选的一侧。
+\end{lemma}
+\begin{proof}
+先设 $u=2a+1$ 为奇数。任取 $c_U\notin U$。满足 \eqref{eq:fp-cut-requirements} 的定向侧数量为
+\[
+N_U=\binom{2a+1}{a}
+\binom{k-2a-2}{(k-2a-2)/2}
+\ge\frac{2^{k-1}}{(u+1)(k-u)}.
+\]
+这里使用二项式系数最大项至少为其总和除以项数；第二个二项式系数正是中心项。补侧与 $U$ 的交大小为 $a+1$，因此没有把同一个无向切分重复计数。
+
+若 $u=2a$ 为偶数，与 $U$ 等交的平衡无向切分共有
+\[
+B_U=\frac12\binom{u}{u/2}\binom{k-u}{(k-u)/2}.
+\]
+按预定规则逐个选侧。每个选侧恰好包含 $(k-u)/2$ 个 $U$ 外的位置，故对 $c\notin U$ 求平均，至少有一个 $c_U$ 被 $B_U/2$ 个选侧包含。而
+\[
+\frac{B_U}{2}
+\ge\frac{2^{k-2}}{(u+1)(k-u+1)}.
+\]
+所以两种奇偶情形中，每个 $U$ 都有至少
+$2^{k-2}/(k+1)^2$ 个可用无向切分。
+
+记二元熵为
+$H_2(x)=-x\log_2x-(1-x)\log_2(1-x)$。由于 $u/k\le1/4$，
+\[
+m=2\binom{k}{u}
+\le2^{1+kH_2(1/4)}
+<2^{1+0.812k}
+<\frac{2^{k-2}}{(k+1)^2}
+\qquad(k\ge128).
+\]
+最后一式等价于
+$0.188k-3-2\log_2(k+1)>0$；它在 $k=128$ 成立，且此后递增。依次为每个 $(U,\sigma)$ 选择一个尚未使用的切分即可：全部配置结束前，已用切分总数始终小于 $m$。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:all-u-false-positive} 的构造与支撑计算]
+把局部标准基标记为 $0,1,\ldots,N-1$。将高标签集合
+$\{2,\ldots,N-1\}$ 分成 $m$ 个互不相交的非空集合 $C_i$。
+用 $i=(U_i,\sigma_i)$ 标记每项，并置
+\[
+I_i=I_{U_i,\sigma_i},\qquad
+K_i=I_i\cap U_i,\qquad c_i=c_{U_i}.
+\]
+其中 $K_i$ 是固定激发所在的位置集合，$|K_i|=a$。
+对位置集合 $J$ 定义未归一化 Dicke 张量
+\[
+D_{J,t}=\sum_{\substack{B\subseteq J\\|B|=t}}
+\ket{1_B0_{J\setminus B}}.
+\]
+现在令
+\begin{align}
+\xi_i(\varepsilon)
+&=\ket{1_{K_i}}\otimes
+\bigl(\ket1+\sigma_i\varepsilon\ket0\bigr)_{c_i}
+\otimes\ket{0_{I_i\setminus(K_i\cup\{c_i\})}},
+\nonumber\\
+\alpha_i(\varepsilon)
+&=\xi_i(\varepsilon)+
+\sum_{\ell\in C_i}\ket{\ell}^{\otimes I_i},
+\label{eq:fp-roots-alpha}\\
+\beta_i
+&=D_{I_i^c,a+1}+
+\sum_{\ell\in C_i}\ket{\ell}^{\otimes I_i^c},
+\qquad
+X_i=\alpha_i(\varepsilon)\otimes\beta_i.
+\label{eq:fp-roots-beta}
+\end{align}
+张量因子按原位置重新排序。所有向量均非零，故 $X_i$ 在原切分的矩阵秩恰为一，其双侧真实 Schmidt 支撑就是
+$\operatorname{span}\{\alpha_i\}$ 和 $\operatorname{span}\{\beta_i\}$。
+取支撑投影时使用归一化向量；上述未归一化写法不改变任何支撑。
+
+由于 $a\ge2$，$\alpha_i$ 的二元标签部分保留 $a$ 个固定激发；$\beta_i$ 的二元标签部分有 $a+1$ 个激发。高标签部分也不含真空。因此
+\[
+\langle0_{I_i}|\alpha_i\rangle
+=\langle0_{I_i^c}|\beta_i\rangle=0,
+\]
+这立即给出所有定向下的 \eqref{eq:fp-global-orthogonality}。
+
+\subsection{全部删块的支撑与小正谱计算}
+
+固定任意 $|U|=u$。对第 $i$ 项，令 $J_i(U)$ 为按规则选出的较少交侧，并记
+\[
+W_i=U\cap J_i(U),\qquad V_i=J_i(U)\setminus U.
+\]
+不论奇偶，总有 $|W_i|\le a$。对真实单侧支撑取部分迹时，分以下三种情形。
+
+若 $J_i(U)=I_i^c$，$\beta_i$ 的每个标准基分量在整侧至少有 $a+1$ 个非零标签。删除至多 $a$ 个位置，剩余分量不可能是真空。因此派生支撑与 $\ket{0_{V_i}}$ 正交。
+
+若 $J_i(U)=I_i$ 且 $K_i\not\subseteq W_i$，至少一个固定激发仍然存在于 $V_i$；高标签分量亦与真空正交。因此目标重叠仍为零。
+
+最后，若 $J_i(U)=I_i$ 且 $K_i\subseteq W_i$，由 $|K_i|=a\ge|W_i|$ 可知 $W_i=K_i$。此时 $c_i\notin W_i$，定义
+\[
+g_i=\bigl(\ket1+\sigma_i\varepsilon\ket0\bigr)_{c_i}
+\otimes\ket{0_{V_i\setminus\{c_i\}}}.
+\]
+被删位置的二元标签为 $\ket1^{\otimes K_i}$，与所有高标签
+$\ket{\ell}^{\otimes K_i}$ 正交；不同高标签之间也正交。于是直接计算部分迹得到
+\begin{equation}\label{eq:fp-true-reduced-support}
+\ran\tr_{K_i}\proj{\alpha_i}
+=\operatorname{span}\{g_i\}
+\mathbin{\oplus}
+\operatorname{span}\{\ket{\ell}^{\otimes V_i}:\ell\in C_i\}.
+\end{equation}
+这里 $\proj{\alpha_i}$ 表示未归一化外积；若先归一化再取部分迹，支撑完全相同。式中各直和分量正交，所以
+\[
+\langle0_{V_i}|P_i^{(U)}|0_{V_i}\rangle
+=\frac{|\langle0_{V_i}|g_i\rangle|^2}{\|g_i\|^2}
+=\frac{\varepsilon^2}{1+\varepsilon^2}.
+\]
+在 $\HH_{\bar U}$ 上作恒等扩张不改变真空期望值。三种情形合起来给出精确的逐项结论
+\begin{equation}\label{eq:fp-each-root-energy}
+\bra{0_{\bar U}}\widehat P_i^{(U)}\ket{0_{\bar U}}
+\in\left\{0,\frac{\varepsilon^2}{1+\varepsilon^2}\right\}.
+\end{equation}
+这也证明 \eqref{eq:fp-local-energy}，并非只检查了专门为当前 $U$ 设计的两项。
+
+再看当前 $U$ 对应的两项 $i=(U,+1)$ 和 $j=(U,-1)$。
+奇数 $u$ 时，其指定侧与 $U$ 的交为 $a$，补侧为 $a+1$；偶数 $u$ 时，由引理 \ref{lem:fp-distinct-cuts} 保证预定规则选择指定侧。因此它们确实同时落在上述第三种情形。两项的恒等扩张支撑分别包含
+\[
+h_+=\ket{1_{c_U}0_{\bar U\setminus\{c_U\}}}
++\varepsilon\ket{0_{\bar U}},
+\qquad
+h_-=\ket{1_{c_U}0_{\bar U\setminus\{c_U\}}}
+-\varepsilon\ket{0_{\bar U}}.
+\]
+由于 $\varepsilon>0$，
+$\ket{0_{\bar U}}=(h_+-h_-)/(2\varepsilon)$
+属于两支撑之和，故 \eqref{eq:fp-local-range} 成立。
+所有 $U$ 的结论使用的都是 \eqref{eq:fp-roots-alpha}--\eqref{eq:fp-roots-beta} 中同一组原始张量。
+
+最后，
+\[
+Q_U=E_{U,\tau}+\one_{[\tau,\infty)}(\mathsf S_U),
+\qquad
+\mathsf S_U\ge\tau\one_{[\tau,\infty)}(\mathsf S_U).
+\]
+对真空取期望，并使用 \eqref{eq:fp-local-range} 和
+\eqref{eq:fp-local-energy}，即得 \eqref{eq:fp-low-spectrum}。
+低正谱窗口排除了零特征值；目标没有借助核空间通过测试。
+\end{proof}
+
+\subsection{最小性、唯一切分与局部满秩}
+
+为使最小性完全可核查，先列出所用的经典事实及短证。
+
+\begin{lemma}[对角张量的 partition rank；Naslund \cite{Naslund2020}]
+\label{lem:fp-diagonal-rank}
+对 $d\ge2$ 及非零复数 $c_1,\ldots,c_M$，
+\[
+D=\sum_{j=1}^M c_j\ket j^{\otimes d}
+\quad\Longrightarrow\quad
+\pr(D)=M.
+\]
+这里允许全部非平凡切分。
+\end{lemma}
+\begin{proof}
+对阶数 $d$ 归纳；$d=2$ 是矩阵秩。若有 $r<M$ 项的分解，将每项按较小侧定向。若没有单位置因子，在任意一个位置用全一线性泛函收缩，每项仍沿一个非平凡切分分解，而对角张量仍有 $M$ 个非零项，与归纳假设矛盾。
+
+否则选一个出现单位置因子的位置 $j$，设此类项有 $t$ 个。它们的一维位置因子在 $(\C^M)^*$ 中的共同零化空间 $V$ 满足 $\dim V\ge M-t$。取 $V$ 中支撑最大的向量 $v$，则
+$|\supp v|\ge\dim V$：若不然，$V$ 中存在非零向量在 $\supp v$ 上全为零，加到 $v$ 后扩大其支撑，矛盾。
+在位置 $j$ 用 $v$ 收缩，上述 $t$ 项被消掉；其余至多 $r-t$ 个非零项仍沿非平凡切分分解。所得对角张量至少有 $M-t$ 个非零对角项，归纳假设给出
+$M-t\le r-t$，再次矛盾。上界由显示的 $M$ 项分解得到。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:all-u-false-positive} 的最小性与正规性条件]
+对每个 $i$ 选 $\ell_i\in C_i$，并在每个 party 使用同一个局部线性映射
+\[
+L\ket{\ell_i}=\ket i,\qquad
+L\ket x=0\quad(x\notin\{\ell_1,\ldots,\ell_m\}).
+\]
+互不相交的高标签集合保证
+\[
+L^{\otimes k}F=\sum_{i=1}^m\ket i^{\otimes k}.
+\]
+独立局部线性映射不会增加任何指定切分上的乘积项数，因此
+\[
+m\le\pr(F)\le\bpr_{\mathcal B}(F)\le m.
+\]
+第一式使用引理 \ref{lem:fp-diagonal-rank}，最后一式使用原来的 $m$ 个平衡项。这证明严格最小性。
+
+对 $\alpha_i$ 或 $\beta_i$ 的任意非平凡内部切分，其非零二元标签扇区与任意一个高标签扇区在两侧都具有正交支撑，故该展平的秩至少为二。对 $X_i=\alpha_i\otimes\beta_i$ 的任意全局切分，矩阵秩等于两个相应内部展平秩之积。若结果为一，就不能切开 $I_i$ 或 $I_i^c$ 中任何一个完整块。除空切分外，只剩原来的 $I_i\mid I_i^c$，从而切分唯一。
+
+最后验证局部满秩。固定位置 $e$。
+对每个高标签 $\ell\in C_i$，在其他所有位置收缩到 $\bra\ell$。不同项因高标签不交而被消掉；由于原切分两侧至少各有两个位置，剩余向量恰为 $\ket\ell_e$ 的非零倍数。
+如果某项满足 $e\in I_i^c$，先在整个 $I_i$ 收缩到 $\bra{\ell_i}^{\otimes I_i}$，隔离出 $\beta_i$。在 $I_i^c\setminus\{e\}$ 分别选择重量为 $a+1$ 和 $a$ 的二元基串，就分别得到 $\ket0_e$ 和 $\ket1_e$；这些串存在，因为
+$0<a+1<k/2$。
+
+余下情形是 $e$ 属于全部 $I_i$。选择一个含 $e$ 的源删块 $U_i$，则 $e\in K_i$；先用补侧高标签隔离该项，再对其余位置作适当二元收缩，得到 $\ket1_e$。另选一个不含 $e$ 的源删块 $U_j$。此时 $e$ 不是锚点；同样隔离该项后，得到 $\ket0_e$，或者当 $e=c_j$ 时得到
+$\ket1_e+\sigma_j\varepsilon\ket0_e$。因 $\varepsilon>0$，这些向量与已得的 $\ket1_e$ 张成 $\ket0_e$。故全部 $N$ 个局部标准方向都在该单方展平的像中，秩为 $N$。
+这完成定理 \ref{thm:all-u-false-positive} 的证明。
+\end{proof}
+
+在实际参数窗口中可取 $n=2^k$ 和 $N=n^2$。此时
+\[
+k=\log_2n,\qquad
+m\le2n^{H_2(1/4)},\qquad N\ge m+2.
+\]
+全部固定大小删块的数量本身仅为 $2^{O(k)}=\operatorname{poly}(n)$；为每个测试配置一对根，不会自动超出多项式预算。上面的目标是乘积态，边缘秩为一，因此下一步还要检验高秩平坦边缘是否会独立排除这种机制。
+
+\subsection{保留原切分秩的 EPR 扩展}
+
+高秩平坦边缘可以在相当大的范围内加入，而无需增加每个原始项的切分秩。必须同时记录其失败范围。
+
+\begin{theorem}[绝大多数删块上具有高秩平坦边缘的假阳性]
+\label{thm:fp-epr-extension}
+设 $k\ge512$ 且 $4\mid k$，$u$ 为奇数，$5\le u\le k/100$。令
+$a=(u-1)/2$、$m=2\binom{k}{u}$ 和 $n=2^k$。
+把 $k$ 个 party 两两配对，每个局部空间分成两个维数为 $n$ 的因子，分别称为标记因子和附加因子。存在 $m$ 项分解 $F'$，其原切分秩均为一，原切分互异、平衡且各自唯一，并满足
+\[
+\pr(F')=\bpr_{\mathcal B}(F')=m,\qquad
+\rank_e(F')=n^2\quad(e\in[k]).
+\]
+令 $\omega$ 是附加因子上所有配对的归一化 $\mathrm{EPR}_n$ 态之积，并取目标
+\[
+\psi'=\ket0_{\text{标记}}^{\otimes k}\otimes\omega.
+\]
+若 $s(U)$ 为被 $U$ 切开的配对数，则
+\begin{equation}\label{eq:fp-epr-flat}
+\rho'_{\bar U}=\frac{R'_{\bar U}}{n^{s(U)}},
+\qquad \rank R'_{\bar U}=n^{s(U)}.
+\end{equation}
+所有 $|U|=u$ 均满足
+\begin{align}
+R'_{\bar U}&\le Q'_U,\qquad
+\tr(\rho'_{\bar U}\mathsf S'_U)
+\le\frac{m\varepsilon^2}{1+\varepsilon^2},
+\label{eq:fp-epr-tests}\\
+\tr(\rho'_{\bar U}E'_{U,\tau})
+&\ge1-\frac{m\varepsilon^2}{(1+\varepsilon^2)\tau},
+\nonumber\\
+\rank E'_{U,\tau}
+&\ge n^{s(U)}
+\left(1-\frac{m\varepsilon^2}{(1+\varepsilon^2)\tau}\right)_+.
+\label{eq:fp-epr-multiplicity}
+\end{align}
+同时，目标仍与任意全局定向的原始柱形空间和正交。
+\end{theorem}
+\begin{proof}
+首先将引理 \ref{lem:fp-distinct-cuts} 中的可选切分限制为完整配对的并。令 $p=k/2$ 为配对数，平衡侧要包含 $p/2$ 个完整配对。固定一个大小为 $u$ 的 $U$，设它完整包含 $D$ 对，另与 $Q$ 对各交一个位置，则
+\[
+2D+Q=2a+1,\qquad Q\ge1.
+\]
+可从这些有交的配对中选出总 $U$ 重量恰为 $a$ 的一组：选
+\[
+x=\min\{D,\lfloor a/2\rfloor\}
+\quad\text{个双交配对},\qquad
+y=a-2x
+\quad\text{个单交配对}.
+\]
+若 $x=\lfloor a/2\rfloor$，则 $y\in\{0,1\}\le Q$；否则 $x=D$，且
+$0\le y=a-2D\le2a+1-2D=Q$。所以这一步总能完成。
+
+固定所有有交配对的选入或排除状态；再选一个与 $U$ 不交的配对，指定其中一位置为 $c_U$，并强制整个配对选入。这样的配对存在，因为有交配对数不超过 $u<p$。至多固定了
+$h\le u+1$ 个配对的状态。
+在均匀随机的 $p/2$ 元配对子集中，依次指定这些状态时，每一步的条件概率均至少为 $1/4$：经过 $j<h\le p/4$ 次指定后，可选入和可排除的剩余名额都至少为 $p/2-j$，而剩余总数至多为 $p$。
+因此完成指定的平衡侧数至少为
+\begin{equation}\label{eq:fp-pair-preserving-count}
+\binom p{p/2}4^{-h}
+\ge\frac{2^{p-2(u+1)}}{p+1}
+\ge\frac{2^{0.48k-2}}{k/2+1}.
+\end{equation}
+另一方面，
+$m\le2^{1+kH_2(0.01)}<2^{1+0.081k}$。
+对 $k\ge512$，\eqref{eq:fp-pair-preserving-count} 严格大于 $m$，故仍可贪心分配全部 $m$ 个互异切分。补侧的 $U$ 重量为 $a+1$，不会重复计算同一无向切分。这里保留奇数 $u$：若 $u$ 为偶数且 $U$ 完全由整对组成，所需的一半 $U$ 重量可能为奇数，不能总由整对实现。
+
+在标记因子上使用前面的构造，局部维数取为 $n$；上述参数保证 $n\ge m+2$。记所得向量为 $\alpha_i,\beta_i,X_i^{\text{标记}}$ 和
+$F_{\text{标记}}$。因为所有原切分均保持完整配对，
+$\omega=\omega_{I_i}\otimes\omega_{I_i^c}$，于是
+\[
+X'_i=X_i^{\text{标记}}\otimes\omega
+=\bigl(\alpha_i\otimes\omega_{I_i}\bigr)
+\otimes\bigl(\beta_i\otimes\omega_{I_i^c}\bigr),
+\qquad
+F'=F_{\text{标记}}\otimes\omega.
+\]
+每项在指定切分上的秩仍恰为一。其他切分上的矩阵秩至少为相应标记部分的秩，故切分唯一性保持。
+在全部附加坐标收缩到 $\bra0$，得到 $F_{\text{标记}}$ 的非零标量倍数；再作前面的对角限制，证明 $\pr(F')\ge m$。显示的平衡分解给出反向界。
+单方展平秩在标记与附加因子之间相乘，分别为 $n$ 和 $n$，故总秩为 $n^2$。全局柱形空间对目标的正交性由标记部分的零重叠保持。
+
+每个被 $U$ 切开的 EPR 对贡献一个剩余的 $I_n/n$ 因子，完整剩余的对贡献纯态，完整删除的对贡献标量一，因此得到 \eqref{eq:fp-epr-flat}。
+对任一选侧 $J_i$，该侧的原根是标记根与 $\omega_{J_i}$ 的张量积，删除后的支撑也相应分解。由于 $J_i$ 是完整配对的并，目标附加边缘支撑分解为
+\[
+R^{\text{附加}}_{\bar U}
+=R^{\text{附加}}_{J_i\setminus U}
+\otimes R^{\text{附加}}_{J_i^c\setminus U}.
+\]
+第一个因子正是该原根附加部分的派生支撑。将其恒等扩张后，对目标附加边缘的期望值为一。因此每个完整派生投影的目标期望值仍为 \eqref{eq:fp-each-root-energy} 中的零或
+$\varepsilon^2/(1+\varepsilon^2)$，能量界没有隐含的原秩开销。
+
+固定 $U$，取它对应的正负两项。对每个
+$v\in\ran R^{\text{附加}}_{\bar U}$，这两项的完整扩张支撑分别包含
+$h_+\otimes v$ 和 $h_-\otimes v$。相减得到
+$\ket{0_{\bar U}}\otimes v$，于是整个目标边缘支撑都包含在 $\ran Q'_U$ 中。这证明 \eqref{eq:fp-epr-tests}。谱占据界与前面相同；再利用
+$\rho'_{\bar U}=R'_{\bar U}/n^{s(U)}$ 和
+$\tr(R'_{\bar U}E'_{U,\tau})\le\rank E'_{U,\tau}$，
+即得 \eqref{eq:fp-epr-multiplicity}。
+\end{proof}
+
+这一扩展在多少个删块上具有高谱重数，可以直接计算。对均匀随机的 $u$ 元集合 $U$，令 $T(U)$ 为完整包含在 $U$ 中的配对数，则
+\[
+\mathbb E T(U)=\frac{u(u-1)}{2(k-1)},\qquad
+s(U)=u-2T(U).
+\]
+Markov 不等式给出
+\begin{equation}\label{eq:fp-many-high-marginals}
+\Pr\{s(U)<u/2\}
+\le\Pr\{T(U)>u/4\}
+\le\frac{2(u-1)}{k-1}<0.02.
+\end{equation}
+取最大的奇数 $u\le k/100$，则 $u\ge k/200$。故超过 $98\%$ 的删块满足
+$s(U)\ge k/400$。令 $\varepsilon^2=\tau^2/m$，在这些删块上同时有
+\[
+\tr(\rho'_{\bar U}E'_{U,\tau})\ge1-\tau,\qquad
+\rank E'_{U,\tau}\ge(1-\tau)n^{k/400}.
+\]
+可以选 $\tau=n^{-ck}$，其中 $c>0$ 为任意常数。
+
+\subsection{反例准确排除什么}
+
+取 $U$ 为若干整对再加一个单独位置，就有 $s(U)=1$；而所有配置的原平衡切分都不切开任何 EPR 对，其目标边界为零。目标 $\psi'$ 自身在这些切分上就是乘积态，故其平衡 partition rank 为一。
+由 \eqref{eq:ghz-factorization} 可见，$\psi'$ 在标记因子上作局部酉变换后，恰是不交两边路径的图张量：每条路径的度二中心给出一对 EPR，两个度一端点给出局部纯态。它符合局部维数 $n^2$ 的图格式，却不具有均匀扩张性。
+
+因此，本节严格排除了如下不带目标结构的推断：仅凭相同原始根、全部固定大小删块、目标对齐的小正谱，再加上最小分解、局部满秩、唯一且互异的切分，就可以恢复\emph{这些根}的全局可行性。高秩平坦边缘在绝大多数删块上同时成立，也不足以独立完成这一步。
+本节没有给出满足 \eqref{eq:boundary-expansion} 的图目标上的相应假阳性。要继续一般式 (52)，仍须证明均匀图结构如何阻止在多项式根预算内给各个删块分别配置恢复任务，并恢复原始共同系数的兼容性。

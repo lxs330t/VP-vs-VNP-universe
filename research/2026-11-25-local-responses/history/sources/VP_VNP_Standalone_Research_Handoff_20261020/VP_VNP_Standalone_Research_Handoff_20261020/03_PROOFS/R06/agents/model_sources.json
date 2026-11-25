@@ -1,0 +1,99 @@
+[
+  {
+    "authors": [
+      "Ran Raz"
+    ],
+    "title": "Elusive Functions and Lower Bounds for Arithmetic Circuits",
+    "year": 2010,
+    "url": "https://theoryofcomputing.org/articles/v006a007/v006a007.pdf",
+    "scope": "Universal coefficient-map precedent: Propositions 2.8 and 3.1–3.3. No general lower bound imported.",
+    "refs": [
+      "turn444view0",
+      "turn445view2",
+      "turn445view3"
+    ]
+  },
+  {
+    "authors": [
+      "Christian Bär"
+    ],
+    "title": "The Faddeev–LeVerrier algorithm and the Pfaffian",
+    "year": 2020,
+    "url": "https://arxiv.org/pdf/2008.04247",
+    "scope": "Section 2, equations (4)–(6): classical determinant trace recursion; reconstructed with all grades.",
+    "refs": [
+      "turn445view0",
+      "turn447view0"
+    ]
+  },
+  {
+    "authors": [
+      "Fredrik Johansson"
+    ],
+    "title": "On a fast and nearly division-free algorithm for the characteristic polynomial",
+    "year": 2020,
+    "url": "https://arxiv.org/pdf/2011.12573",
+    "scope": "Algorithm 1: classical FLV recurrence, divisions only by fixed small integers.",
+    "refs": [
+      "turn445view1",
+      "turn447view1"
+    ]
+  },
+  {
+    "authors": [
+      "Nathanaël Fijalkow",
+      "Guillaume Lagarde",
+      "Pierre Ohlmann",
+      "Olivier Serre"
+    ],
+    "title": "Lower Bounds for Arithmetic Circuits via the Hankel Matrix",
+    "year": 2020,
+    "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.STACS.2020.24",
+    "scope": "Nonassociative/parse-tree/Hankel predecessor. Proven lower bounds retain restricted parse-tree regimes.",
+    "refs": [
+      "turn444view1",
+      "turn445view4",
+      "turn447view2"
+    ]
+  },
+  {
+    "authors": [
+      "L. G. Valiant"
+    ],
+    "title": "Completeness Classes in Algebra",
+    "year": 1979,
+    "url": "https://sites.math.washington.edu/~billey/colombia/references/valiant.completeness.1979.pdf",
+    "doi": "10.1145/800135.804419",
+    "scope": "Classical VNP predecessor; current report explicitly proves Boolean-sum membership.",
+    "refs": [
+      "turn452view1",
+      "turn448search0"
+    ]
+  },
+  {
+    "authors": [
+      "Guillaume Rabusseau",
+      "Borja Balle",
+      "Shay B. Cohen"
+    ],
+    "title": "Low-Rank Approximation of Weighted Tree Automata",
+    "year": 2016,
+    "url": "https://proceedings.mlr.press/v51/rabusseau16.pdf",
+    "scope": "Minimal-realization/Hankel-rank conceptual comparison only. No approximation theorem imported.",
+    "refs": [
+      "turn452view0"
+    ]
+  },
+  {
+    "authors": [
+      "Anand Kumar Narayanan"
+    ],
+    "title": "Arithmetic circuit lower bounds from sumset expansion",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2607.15848",
+    "scope": "Located; detailed bounds delegated to other branches. No theorem imported by branch A.",
+    "refs": [
+      "turn424academia25"
+    ]
+  }
+]

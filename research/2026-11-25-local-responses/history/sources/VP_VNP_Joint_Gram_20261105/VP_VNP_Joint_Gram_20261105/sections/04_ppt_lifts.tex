@@ -1,0 +1,329 @@
+\section{共同系数提升中的 PPT 核填充障碍}
+\label{sec:ppt-kernel-filling}
+
+本节研究一种自然的量子松弛。结论只针对下面精确定义的一级 PPT 可行域；不声称所有正映射、所有对称扩展层级或所有高阶多项式证书均失效。我们给出自含的构造与证明，不预断这一补充定理的文献新颖性。
+
+\subsection{文献接口及准确的提升空间}
+
+Denker--Septembre--Krebs--G\"uhne \cite{Denker},
+\emph{Quantifying the dimensionality of multiparticle entanglement via partition rank},
+arXiv:2608.23399v1 (2026-08-24), Eq.~(7) 与 Appendix~B,
+把分解重写为一个双线性提升映射的像，并使用真实输出范数作为归一化。
+其 Appendix~B, Eqs.~(B12)--(B17) 的 PPT 松弛还加入提升空间中的迹约束。
+该迹约束在三方或 slice 分解中由正交正规化保证；文中明确保留一般多方 partition 分解的相应规范化问题。
+原文为 \url{https://arxiv.org/pdf/2608.23399}。
+本节证明：若去掉这项迹预算，只保留真实输出归一化，则 PPT 松弛并非只是可能较松，而是对任意目标都恰好等于平凡值 $1$。
+
+设物理空间 $\mathcal H$ 的维数为 $N$。固定两个分解槽位
+\[
+\mathcal S_i\otimes\mathcal L_i\xrightarrow{\ U_i\ }\mathcal H,
+\qquad i=1,2,
+\]
+其中 $U_i$ 为酉同构，$d_i=\dim\mathcal S_i$、$e_i=\dim\mathcal L_i$，故 $d_ie_i=N$。
+对原始张量切分 $I_i\mid I_i^c$，$\mathcal S_i=\mathcal H_{I_i}$、$\mathcal L_i=\mathcal H_{I_i^c}$，$U_i$ 只是把张量腿恢复为原顺序。两个切分可以相同，也可以不同。
+
+令
+\[
+\mathcal S=\mathcal S_1\oplus\mathcal S_2,
+\qquad
+\mathcal L=\mathcal L_1\oplus\mathcal L_2,
+\qquad
+\mathcal K_{ij}=\mathcal S_i\otimes\mathcal L_j.
+\]
+定义合成映射 $E:\mathcal S\otimes\mathcal L\to\mathcal H$：
+\[
+E|_{\mathcal K_{ii}}=U_i,
+\qquad
+E|_{\mathcal K_{ij}}=0\quad(i\ne j).
+\]
+因此
+\[
+E\bigl((x_1\oplus x_2)\otimes(y_1\oplus y_2)\bigr)
+=U_1(x_1\otimes y_1)+U_2(x_2\otimes y_2).
+\]
+它精确生成两个指定切分的乘积项之和；非匹配槽位只是提升引入的冗余。
+以下 $\Gamma=\operatorname{id}_{\mathcal S}\otimes\mathrm T_{\mathcal L}$ 是对第二个提升因子、在固定直和标准基中的偏转置。
+
+给定单位目标 $\psi\in\mathcal H$，考虑
+\begin{equation}\label{eq:ppt-unbudgeted-program}
+\sup_{\sigma}\ \langle\psi,E\sigma E^*\psi\rangle,
+\qquad
+\sigma\succeq0,\quad \sigma^\Gamma\succeq0,
+\quad \operatorname{Tr}(E\sigma E^*)=1.
+\end{equation}
+没有加入 $\operatorname{Tr}\sigma$ 的额外上界。
+
+\subsection{两槽位核填充定理}
+
+\begin{theorem}[无提升迹预算的 PPT 松弛恒为 $1$]\label{thm:ppt-kernel-filling}
+对任意上述两槽位映射 $E$ 和任意单位目标 $\psi$，存在有限迹算子 $\sigma\succeq0$，使
+\[
+\sigma^\Gamma\succeq0,
+\qquad
+E\sigma E^*=|\psi\rangle\langle\psi|.
+\]
+因此式 \eqref{eq:ppt-unbudgeted-program} 的最优值恰好等于 $1$，且达到。
+增加其他槽位不改变这个结论：将此构造嵌入任意两个槽位、其余坐标补零即可。
+\end{theorem}
+
+\begin{proof}
+置 $W=U_1^*U_2:\mathcal K_{22}\to\mathcal K_{11}$；它是酉同构。
+令 $R(W):\mathcal K_{21}\to\mathcal K_{12}$ 为重排矩阵
+\begin{equation}\label{eq:ppt-reshuffle-convention}
+R(W)_{s_1l_2;s_2l_1}=W_{s_1l_1;s_2l_2},
+\qquad
+\lambda=\|R(W)\|_{\mathrm{op}}.
+\end{equation}
+在 $\mathcal K_{11}\oplus\mathcal K_{22}$ 上定义
+\[
+K_{\mathrm{diag}}=
+\begin{pmatrix}I&-W\\-W^*&I\end{pmatrix},
+\]
+并在其余两个槽位取零。
+对任意 $x\in\mathcal K_{11}$、$y\in\mathcal K_{22}$，
+\[
+\left\langle(x,y),K_{\mathrm{diag}}(x,y)\right\rangle
+=\|x-Wy\|^2\ge0.
+\]
+同时，由 $U_1W=U_2$，
+\[
+E K_{\mathrm{diag}} E^*
+=2I-U_1WU_2^*-U_2W^*U_1^*=0.
+\]
+置
+\begin{equation}\label{eq:ppt-kernel-K}
+K=K_{\mathrm{diag}}+\lambda(P_{12}+P_{21}),
+\end{equation}
+其中 $P_{ij}$ 是 $\mathcal K_{ij}$ 上的恒等投影。故
+\[
+K\succeq0,\qquad EKE^*=0.
+\]
+注意偏转置把匹配槽位之间的交叉块转移到非匹配槽位之间。按
+$(\mathcal K_{11},\mathcal K_{22})\oplus(\mathcal K_{12},\mathcal K_{21})$ 排列，
+\begin{equation}\label{eq:ppt-K-partial-transpose}
+K^\Gamma
+=I_{11}\oplus I_{22}\oplus
+\begin{pmatrix}
+\lambda I_{12}&-R(W)\\
+-R(W)^*&\lambda I_{21}
+\end{pmatrix}\succeq0.
+\end{equation}
+最后一个块的正性由 $\lambda=\|R(W)\|_{\mathrm{op}}$ 和 Cauchy--Schwarz 不等式直接得到。
+
+令 $v=U_1^*\psi\in\mathcal K_{11}$，$\rho=|v\rangle\langle v|$。
+把 $v$ 在 $\mathcal S_1\mid\mathcal L_1$ 上的 Schmidt 系数按降序记为 $s_1\ge s_2\ge\cdots$，不足两项时令 $s_2=0$，并取
+\[
+t=s_1s_2\le\tfrac12.
+\]
+$\rho^\Gamma$ 仍完全支撑在 $\mathcal K_{11}$ 上，其特征值为 $s_a^2$ 与 $\pm s_as_b$，故
+\[
+\rho^\Gamma+tI_{11}\succeq0.
+\]
+于是
+\begin{equation}\label{eq:ppt-feasible-completion}
+\boxed{\sigma=\rho+tK}
+\end{equation}
+满足 $\sigma\succeq0$、$\sigma^\Gamma\succeq0$，且
+\[
+E\sigma E^*=E\rho E^*=|\psi\rangle\langle\psi|.
+\]
+这使目标值达到 $1$。反向上界来自 $E\sigma E^*\succeq0$、其迹为 $1$，以及 $|\psi\rangle\langle\psi|\preceq I$。
+\end{proof}
+
+\paragraph{为何该构造符合所述松弛。}
+$\sigma$ 是整个直和提升空间上的 PSD--PPT 算子，使用了真实合成映射 $E$ 的同一输出归一化。它正好满足 Denker 等 Appendix~B 的 PSD、PPT 与输出归一化三类条件；它\emph{没有}声称满足该文另外加入的提升迹预算，也不声称是可分算子。若另有合法且更强的支撑、矩或多拷贝兼容性约束，本定理不能不经检查地用于那些不同的松弛。
+
+\subsection{四交块公式及完整的迹代价}
+
+上述构造的提升迹为
+\begin{equation}\label{eq:ppt-completion-trace}
+\boxed{
+\operatorname{Tr}\sigma
+=1+t\bigl[2N+\lambda(d_1e_2+d_2e_1)\bigr].
+}
+\end{equation}
+因为重排不改变 Frobenius 范数且 $W$ 为 $N$ 维酉矩阵，
+\[
+\lambda\le\|R(W)\|_{\mathrm F}=\sqrt N.
+\]
+因此全部代价是有限且显式的，但一般远大于槽位数。
+
+对真实张量切分 $I_1,I_2$，定义四交块
+\[
+A=I_1\cap I_2,\quad B=I_1\setminus I_2,\quad
+C=I_2\setminus I_1,\quad D=(I_1\cup I_2)^c,
+\]
+并令 $a,b,c,d$ 分别为这些块的 Hilbert 空间维数，空块维数为 $1$。
+则 $\mathcal S_1=\mathcal H_A\otimes\mathcal H_B$、
+$\mathcal L_1=\mathcal H_C\otimes\mathcal H_D$，第二个切分交换中间的 $B,C$。
+逐坐标检查式 \eqref{eq:ppt-reshuffle-convention} 给出
+\begin{equation}\label{eq:ppt-cut-reshuffle}
+R(W)\cong
+I_A\otimes|\Omega_B\rangle\langle\Omega_C|\otimes I_D,
+\qquad
+|\Omega_B\rangle=\sum_{j=1}^b|jj\rangle.
+\end{equation}
+所以
+\[
+\boxed{\lambda=\sqrt{bc}.}
+\]
+每个原始 party 维数为 $n^2$ 时，这变成
+\[
+\lambda=n^{|I_1\triangle I_2|},\quad
+N=n^{2k},\quad
+d_1e_2=n^{2(k+|I_1|-|I_2|)},\quad
+d_2e_1=n^{2(k-|I_1|+|I_2|)}.
+\]
+若目标是图态 $\Psi$，其在 $I_1$ 上的非零 Schmidt 系数平坦，秩为 $D_1=n^{b_H(I_1)}$。当 $D_1\ge2$ 时 $t=D_1^{-1}$；若 $D_1=1$ 则直接取 $t=0$。
+这里的巨大迹代价不能被解释为目标有小项数分解；它只是表明没有迹预算的 PSD--PPT 可行域允许核中的无成本填充。
+
+\subsection{加入迹预算以后真正能够收费的量}
+
+现允许任意有限个槽位 $i$，每个 $U_i:\mathcal S_i\otimes\mathcal L_i\to\mathcal H$ 对应原始切分，仍以 $E$ 表示匹配槽位相加、非匹配槽位归零的提升。
+令 $u=E^*\psi$，并定义
+\[
+\eta=\max_i\left\|\operatorname{tr}_{\mathcal L_i}
+|U_i^*\psi\rangle\langle U_i^*\psi|\right\|_{\mathrm{op}}.
+\]
+由于 $u$ 的系数矩阵在槽位上为块对角，它相对于 $\mathcal S\mid\mathcal L$ 的最大 Schmidt 系数平方恰为 $\eta$。
+纯向量外积的偏转置最大特征值等于其最大 Schmidt 系数平方，即
+\[
+\lambda_{\max}\bigl((|u\rangle\langle u|)^\Gamma\bigr)=\eta.
+\]
+因而对任意 PPT 算子 $\sigma$，
+\begin{align}
+\langle\psi,E\sigma E^*\psi\rangle
+&=\operatorname{Tr}(|u\rangle\langle u|\sigma)\notag\\
+&=\operatorname{Tr}\bigl((|u\rangle\langle u|)^\Gamma\sigma^\Gamma\bigr)
+\le\eta\operatorname{Tr}\sigma.
+\label{eq:ppt-trace-fidelity}
+\end{align}
+对图目标及允许平衡切分，$\eta\le n^{-b}$，所以
+\begin{equation}\label{eq:ppt-graph-trace-cost}
+\boxed{
+\langle\Psi,E\sigma E^*\Psi\rangle\le n^{-b}\operatorname{Tr}\sigma,
+\qquad
+E\sigma E^*=|\Psi\rangle\langle\Psi|
+\Longrightarrow\operatorname{Tr}\sigma\ge n^b.
+}
+\end{equation}
+因此，若某个独立证明能够把真实 $r$ 项分解正规化为 $\operatorname{Tr}\sigma\le C(k)r^{a(k)}$，才会得到需要的下界。把这个迹预算直接加入松弛，而没有证明它对全部真实分解有效，会把尚未解决的核心假设放进可行域中。
+
+\paragraph{迹预算与原子范数的准确关系。}
+对一个固定分解 $F=\sum_i U_i(a_i\otimes b_i)$，用纯乘积提升 $\sigma=|x\otimes y\rangle\langle x\otimes y|$，其中 $x=\oplus_i a_i$、$y=\oplus_i b_i$，有
+\[
+\operatorname{Tr}\sigma
+=\left(\sum_i\|a_i\|^2\right)
+\left(\sum_i\|b_i\|^2\right).
+\]
+对各项作不改变输出的重标度 $a_i\mapsto t_i a_i$、$b_i\mapsto t_i^{-1}b_i$，Cauchy--Schwarz 给出准确最小值
+\begin{equation}\label{eq:ppt-trace-atomic-cost}
+\boxed{
+\inf_{t_i>0}\operatorname{Tr}\sigma
+=\left(\sum_i\|a_i\|\,\|b_i\|\right)^2.
+}
+\end{equation}
+对非零项，取 $t_i^2=\|b_i\|/\|a_i\|$ 即达到。故低提升迹并不是另一个免费的归一化约定；它正是对共同抵消之后原子范数的成本控制。
+
+\subsection{可分精确纯输出的最小迹就是保持槽位数的系数成本}
+
+为避免把无限项数原子范数与原始项数预算混同，先固定槽位切分序列
+$\boldsymbol I=(I_1,\ldots,I_r)$，允许重复切分。
+令 $E_{\boldsymbol I}$ 为前面定义的 $r$ 槽位合成映射，并定义
+\[
+\gamma_{\boldsymbol I}(F)=
+\inf\left\{
+\sum_{i=1}^r\|a_i\|\,\|b_i\|:
+F=\sum_{i=1}^rU_i(a_i\otimes b_i)
+\right\},
+\]
+允许零项；如果不存在分解，下确界为 $+\infty$。
+称 $\sigma$ 可分，是指它可写成有限个正乘积外积之和
+\[
+\sigma=\sum_\alpha
+|x_\alpha\otimes y_\alpha\rangle
+\langle x_\alpha\otimes y_\alpha|,
+\qquad x_\alpha\in\mathcal S,\quad y_\alpha\in\mathcal L.
+\]
+
+\begin{theorem}[精确纯输出的可分提升成本]
+\label{thm:separable-lift-restricted-atomic-cost}
+对每个非零 $F$，有以下扩展实数恒等式：
+\begin{equation}\label{eq:separable-lift-restricted-atomic-cost}
+\boxed{
+\inf_{\substack{\sigma\ \text{可分}\\
+E_{\boldsymbol I}\sigma E_{\boldsymbol I}^*=|F\rangle\langle F|}}
+\operatorname{Tr}\sigma
+=\gamma_{\boldsymbol I}(F)^2.
+}
+\end{equation}
+若允许所有 $r$ 槽位切分序列，左边再对 $\boldsymbol I$ 取下确界，
+准确得到保持至多 $r$ 项预算的
+\[
+\gamma_{\le r}(F)^2
+=\left(\inf_{\boldsymbol I}\gamma_{\boldsymbol I}(F)\right)^2.
+\]
+\end{theorem}
+
+\begin{proof}
+设 $\sigma=\sum_\alpha|w_\alpha\rangle\langle w_\alpha|$ 是可分提升，
+$w_\alpha=x_\alpha\otimes y_\alpha$。
+输出为秩一正算子意味着
+\[
+E_{\boldsymbol I}w_\alpha=c_\alpha F,
+\qquad \sum_\alpha|c_\alpha|^2=1.
+\]
+确实，将输出投影到 $F^\perp$，得到一组非负数的和为零，
+从而每个输出均与 $F$ 共线；再比较 $|F\rangle\langle F|$ 的系数。
+写 $x_\alpha=\oplus_i x_{\alpha i}$、
+$y_\alpha=\oplus_i y_{\alpha i}$。每个非零 $c_\alpha$ 对应一个
+沿相同 $r$ 个原始切分的真实分解，且 Cauchy--Schwarz 给出
+\[
+|c_\alpha|\gamma_{\boldsymbol I}(F)
+\le\sum_i\|x_{\alpha i}\|\,\|y_{\alpha i}\|
+\le\|x_\alpha\|\,\|y_\alpha\|
+=\|w_\alpha\|.
+\]
+平方后求和，便有
+\[
+\operatorname{Tr}\sigma
+=\sum_\alpha\|w_\alpha\|^2
+\ge\gamma_{\boldsymbol I}(F)^2
+\sum_\alpha|c_\alpha|^2
+=\gamma_{\boldsymbol I}(F)^2.
+\]
+若不存在对应分解，则任何可分精确输出也不可能存在，两个下确界均为 $+\infty$。
+反向不等式由任意逼近 $\gamma_{\boldsymbol I}(F)$ 的分解及
+式 \eqref{eq:ppt-trace-atomic-cost} 的逐项重标度实现；所用提升本身就是一个纯乘积外积。
+\end{proof}
+
+\paragraph{它与一级 PPT 松弛的连接。}
+无迹预算时，PPT 核填充可以让任意目标达到精确纯输出；
+保留可分性时，即使允许混合提升，最优迹仍准确等于原有槽位预算下的系数成本平方。
+混合化并不能绕过共同系数发散。
+因此若要用迹预算获得原始项数下界，需要证明的是
+$\gamma_{\le r}(F)^2$ 对真实候选分解的合法控制，不能把它替换成不计项数的原子范数。
+
+\subsection{对偶结论：一级可分解见证不能给出非平凡界}
+
+\begin{corollary}[非平凡目标见证必非可分解]\label{cor:ppt-indecomposable-required}
+只要至少存在两个完整分解槽位，对任意 $\tau<1$，算子
+\[
+W_\tau=\tau E^*E-|E^*\psi\rangle\langle E^*\psi|
+\]
+不可能写成
+\[
+W_\tau=P+Q^\Gamma,
+\qquad P,Q\succeq0.
+\]
+\end{corollary}
+\begin{proof}
+取定理 \ref{thm:ppt-kernel-filling} 中的 $\sigma$。若有上述表示，则
+\[
+\operatorname{Tr}(W_\tau\sigma)
+=\operatorname{Tr}(P\sigma)+\operatorname{Tr}(Q\sigma^\Gamma)\ge0.
+\]
+但由精确输出与归一化，左边恰为 $\tau-1<0$，矛盾。
+\end{proof}
+
+若某个 $\tau<1$ 确实是指定 $r$ 项分解的重叠上界，则 $W_\tau$ 对所有乘积提升向量非负；本推论说明它仍不能由上述一级可分解正算子证书证明。必须另证合法的提升迹预算，或研究更强的非可分解正映射、高阶系数兼容性等工具。本节不对这些更强工具作不可行性断言。

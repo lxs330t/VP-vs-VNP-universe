@@ -1,0 +1,97 @@
+\section{覆盖计数、准确量词与真正剩下的检验}
+\label{sec:parameters}
+
+\subsection{计数推论严格成立}
+固定 $S,Q$，不同 $\alpha\in[n]^Q$ 的坐标块互不相交。若其中 $N_{S,Q}$ 个块与 $\widehat{\cV}_S^{[d]}$ 非零相交，每块选一个非零向量便得到线性无关族，故
+\[
+N_{S,Q}\le\dim\widehat{\cV}_S^{[d]}.
+\]
+每个 $\alpha$ 被均匀完整赋值命中的概率为 $n^{-t}$，对 $S,Q$ 作并集界可得
+\begin{equation}
+\boxed{\Cov_{d,t}(\cC)\le
+\binom vt n^{-t}B_{t,\ell}^{d}(L+1)^{2d}.}
+\label{eq:count}
+\end{equation}
+这里按切分选不同 $Q$ 完全允许；$\binom vt$ 是每个 $S$ 的统一上界，不需要再乘一次 $2^k$，因为来源维数已经对 $S$ 求和。
+
+如果某电路确实满足覆盖至少 $1/2$，则
+\begin{equation}
+\log_n(L+1)\ge
+\frac{t}{2d}-\frac{\log B_{t,\ell}}{2\log n}
+-\frac{\log(2\binom vt)}{2d\log n}.
+\label{eq:coveragecost}
+\end{equation}
+在 $v=O(k)$、$\ell=\Theta(k)$、$k=\Theta(\log n)$、$t=\Theta(\log^2k)$、$d=\Theta(\log k)$ 下，
+\[
+\log B_{t,\ell}=O(t\log(v\ell))=O(\log^3k),
+\qquad d\log B_{t,\ell}=O(\log^4k).
+\]
+这些确实小于主项 $t\log n=\Theta(k\log^2k)$。且 $t=o(k)$，故充分大时扩张图的每个平衡边界都容纳至少 $t$ 个顶点。对固定 $d=\lceil c\log k\rceil$，式 \eqref{eq:coveragecost} 给
+\begin{equation}
+\log_n(L+1)\ge\left(\frac1{2c}+o(1)\right)\log k.
+\label{eq:fixedc}
+\end{equation}
+因此此前的覆盖计数没有被编码位扩张的成本吃掉。
+
+\subsection{规模敏感命题的逻辑强度必须如实表达}
+令 $s_{\rm sml}(n)$ 为精确计算目标的最小组多线性电路大小。候选式 \eqref{eq:conjecture35} 的量词是
+\begin{equation}
+\forall C>0\ \exists c_C>0,N_C\ \forall n\ge N_C\ \forall\cC:
+\quad L\le n^C,\ \cC=T\ \Longrightarrow\ \Cov_{d,t}(\cC)\ge\tfrac12.
+\label{eq:quantifiers}
+\end{equation}
+它与本特定图张量族的下列最终下界\emph{逻辑等价}：
+\begin{equation}
+\boxed{\forall C>0\ \exists N_C'\ \forall n\ge N_C':
+\quad s_{\rm sml}(n)>n^C.}
+\label{eq:equivalenthardness}
+\end{equation}
+\begin{proof}
+固定 $C,c_C$，若 $L\le n^C$，由式 \eqref{eq:count}，
+\begin{align*}
+\log\Cov_{d,t}(\cC)
+&\le -t\log n+2d\log(L+1)+d\log B_{t,\ell}+\log\binom vt\\
+&\le -\Theta(k\log^2k)+O_C(k\log k)+O_C(\log^4k)
+\longrightarrow-\infty.
+\end{align*}
+充分大时计数必给覆盖小于 $1/2$。因此式 \eqref{eq:quantifiers} 迫使这类电路不存在，得到式 \eqref{eq:equivalenthardness}。反过来，若最终没有大小 $n^C$ 的精确电路，覆盖断言对该范围为空真，任选 $c_C$ 都满足。
+\end{proof}
+这个等价不使覆盖方案失去研究意义；它说明\textbf{给命题加上小规模前提后，并未获得一个已知比目标更容易的必要性质。} 要产生实质推进，必须证明门图在秩缺陷或共同恢复关系上的新约束，不能仅反复把最终困难改写成又一个覆盖断言。
+
+另一个量词区别是：式 \eqref{eq:quantifiers} 只排除每个固定多项式规模，并不自动推出对全部 $n$ 有统一常数 $a>0$ 的
+\[
+s_{\rm sml}(n)\ge n^{a\log k}.
+\]
+例如假想复杂度 $n^{\sqrt{\log k}}$ 已满足式 \eqref{eq:equivalenthardness}，但不满足上述统一界。若要从覆盖计数得到统一的 $n^{\Omega(\log k)}$，需要覆盖性质对至少一个 $n^{a\log k}$ 级规模窗口有效，并且 $d$ 的常数统一可控。对当前候选，不应把每个固定 $C$ 内的反证界式 \eqref{eq:fixedc} 误报为全球统一数值下界。
+
+\subsection{回到一般电路的准确损失}
+任意一般电路的每门 $p$ 可编译出各组多线性分量 $[p]_S$。加法逐分量进行；乘法严格满足
+\begin{equation}
+[pq]_S=\sum_{A\sqcup B=S}[p]_A[q]_B.
+\label{eq:compile}
+\end{equation}
+对所有 $S$，乘法项总数为
+\[
+\sum_{S\subseteq E}2^{|S|}=3^k.
+\]
+乘法门与累加门合计至多 $2\cdot3^k$，加法门的 $2^k$ 分量预算更小。把类型零常数的公共开销计入，可取
+\begin{equation}
+L\le2\cdot3^k(s+1).
+\label{eq:compiler}
+\end{equation}
+不需要假定中间门本来多线性；无除法确保更高组次数无法降回目标分量。
+
+当 $k\le b\log n$，$3^k\le n^{b\log3}$。因此式 \eqref{eq:equivalenthardness} 若成立，同样排除任意固定多项式大小的一般电路；结合目标属于 VNP 即得 $\VP\ne\VNP$。\textbf{本轮并未证明式 \eqref{eq:equivalenthardness}。}
+
+\subsection{剩余缺口的直接检验形式}
+无需再提出一条更宽泛的充分猜想。原候选现在已有准确的矩阵接口：从实际门图按定义生成 $M_S$，要证明
+\begin{equation}
+\Pr_\phi\left[\exists S,Q:\ |Q|=t,\quad
+\rank M_S>\rank M_S|_{\Omega_S\setminus B_{S,Q,\phi|_Q}}\right]\ge\tfrac12.
+\label{eq:remainingrank}
+\end{equation}
+若该事件不发生，所有相应块都有式 \eqref{eq:commonrecovery} 的共同块外恢复证书。第\ref{sec:calibration}节展示了此类证书如何在真实小电路里产生；式 \eqref{eq:allweighted} 则写出了目标特有、校准对象违反的联立系数方程。
+
+因此可直接检查的核心问题是：\emph{小规模真实 DAG 的全部加乘与反向递推、全部合法系数等于 $1$、全部非法系数等于 $0$，能否与多数纯标签块的共同块外恢复证书同时成立？} 目前没有证明其不能成立，也没有构造满足目标且规模多项式的例子。式 \eqref{eq:remainingrank} 不是本轮新下界，而是明确标记仍待证明的唯一覆盖步骤。
+
+本轮实际排除的捷径已经具体化：仅合法点会落入廉价商代数；仅字符宽度由 branchwidth 精确分类却有廉价乘积达到；仅频率支持会被跨切分零电路欺骗；把完整一致性投影当通用操作要付 $n^{t-O(1)}$；每半边仅一位的增强限制不能自行补齐所有剩余标签。继续研究时必须在\emph{加权非法零系数方程与共同恢复证书}之间建立新联系，而非再对这些已被校准的单独统计优化常数。

@@ -1,0 +1,14 @@
+{
+  "pages": 11,
+  "compile_warnings": [],
+  "all_pages_rendered": true,
+  "all_page_contact_sheets_visually_reviewed": true,
+  "full_resolution_pages_reviewed": [
+    7,
+    10
+  ],
+  "layout_issues_observed": [],
+  "finite_exact_checks_passed": true,
+  "formal_lean_rebuild_performed": false,
+  "universal_source_lower_bound_proved": false
+}

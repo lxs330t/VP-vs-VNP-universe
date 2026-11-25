@@ -1,0 +1,88 @@
+\section{参数后果、尚未完成的命题与研究重心}
+\label{sec:consequences}
+
+\subsection{一般电路的编译方向与损失}
+沿用已核对的编译链
+\begin{equation}
+L\le2\cdot3^k(s+1),\qquad
+\beta(p)\le(L+1)^{A\log(k+1)},
+\label{eq:compile}
+\end{equation}
+其中 $s$ 是一般算术电路大小，$L$ 是编译后的组多线性电路大小，$A$ 为绝对常数。第一步逐门保存全部组多线性分量；乘法门的总不交分拆数是
+\[
+\sum_{S\subseteq E}2^{|S|}=3^k.
+\]
+第二步是齐次乘法前沿的平衡展开及公式到 ABP 的转换，使用标准平衡化思想 \cite{VSBR}。它的指数依赖为 $O(\log k)$；本轮并未把它改进为常数，也未把不同读取顺序视为免费等同。
+
+若将来对所有精确程序证明 $\beta(T_{H,n})\ge n^{g(k)}$，则
+\[
+n^{g(k)}
+\le\bigl(3\cdot3^k(s+1)\bigr)^{A\log(k+1)}.
+\]
+取 $\log_n$ 得
+\begin{equation}
+\boxed{\log_n(s+1)\ge
+\frac{g(k)}{A\log(k+1)}
+-\frac{k\log3+\log3}{\log n}.}
+\label{eq:final-parameter}
+\end{equation}
+在 $k=\Theta(\log n)$ 时，第二项为 $O(1)$。因此仍有
+\begin{center}
+\begin{tabular}{p{0.40\textwidth}p{0.49\textwidth}}
+\toprule
+对全部相容流成立的下界 & 一般电路后果\\\midrule
+$\beta\ge n^{c\log k}$ & 只有固定幂量级，不能据此分离\\
+$\beta\ge n^{\omega(\log k)}$ & 排除所有固定多项式规模\\
+$\beta\ge n^{c(\log k)^2}$ & $s\ge n^{\Omega(\log\log n)}$\\
+$\beta\ge n^{ck}$ & $s\ge n^{\Omega(\log n/\log\log n)}$\\\bottomrule
+\end{tabular}
+\end{center}
+本轮没有得到表中足以分离的全称目标端数值下界。高阶图障碍族的来源本身已为 $n^{\Omega(k)}$；四组投影反例的输出又不是图目标；二者均不能代入这张表。
+
+\subsection{最关键的已证推进及其范围}
+\textbf{第一，后向相容完成没有额外状态代价。}
+定理 \ref{thm:forward} 与推论 \ref{cor:completion} 表明，全部前向来源一旦实际生成终点，已经有同预算计算。共同响应的限制仍然真实，但在允许重新选择全部配对的最优化中，不能只靠某个坏配对的 $\omega$ 额外收费。推论 \ref{cor:repair} 更给出线性于 $R$ 的相容修正预算。
+
+\textbf{第二，候选检查的可靠性需要联合信息。}
+限制后重取最小来源可能制造假失败；即使所有节点秩及各条边空间均被单射保留，投影也仍可能消掉真障碍。这两者是不同机制。多个限制各自存在解，不等于它们来自同一套原解。
+
+\textbf{第三，精确共同退化不能由节点有界性控制。}
+第 \ref{sec:degenerations} 节中节点输出固定、节点秩固定，所有节点本身有限收敛；任何共同边流却必须发散。没有证明紧化或闭性前，不能从极限节点直接继承精确实现。
+
+\textbf{第四，高阶标签响应可以被准确分解，但阶数本身不是成本。}
+第 \ref{sec:graph-high-order} 节将完整标签函数嵌入同源障碍，得到纯高阶信号对所有真子集边缘的盲性。它同时有单个完整系数证书。Möbius/Fourier 分解有助于定位信号，却不自动给出其共同生成成本。
+
+\subsection{保留（29）、（30）、（24）后的准确剩余问题}
+目标仍为：存在绝对常数 $c>0$ 与 $n_0$，使指定族在所有 $n\ge n_0$ 时满足（29）。
+根据定理 \ref{thm:forward}，它也可以写成一个没有新假设的局部证书命题。
+
+\begin{quote}
+对任意子空间族 $\UU_S\subseteq\HH_S$，若
+$\UU_\varnothing=\C,\UU_E=\C T_{H,n}$ 且
+$\sum_S\dim\UU_S<n^{c(\log k)^2}$，则存在非空类型 $T$、某个 $u\in\UU_T$ 及泛函 $\ell_T\in\HH_T^*$，使
+\begin{equation}
+\ell_T(\HH_e\otimes\UU_{T-e})=0\quad(e\in T),
+\qquad \ell_T(u)\ne0.
+\label{eq:remaining-source-witness}
+\end{equation}
+\end{quote}
+这里的等价性是有限维线性代数：若 $\UU_T$ 不包含于 $\im\mu_T^+$，取不在该像中的 $u$，再取一个湮灭该像却不湮灭 $u$ 的泛函。反过来，该泛函直接证伪包含。找到 \eqref{eq:remaining-source-witness} 的全称构造或独立成本不等式，才会给出数值下界；仅写出这个等价式并非完成证明。
+
+（24）继续保留为指定节点数据的完整判据。若选择从它进攻，应从某套前向展开 $B$ 所诱导的实际
+$h^B,F^B$ 出发，或证明任何潜在低预算来源都无法获得这样的完成。不得随意选择一个不相容的配对，再将其失败归因于前向来源本身。
+
+第 \ref{subsec:affine-completion} 节提供了一个确有来源的约束：在全局最小来源上，整个前向仿射展开族都必须后向可观测。将图的合法与非法系数条件用于这套明确多项式响应族，是一种可检验的分析入口。它没有预设覆盖、正性、固定深度或标签正规形，然而扩张性尚未被转化成排除该响应族的数值不等式。
+
+\subsection{何时算作下一次具有分离意义的进展}
+本轮不能以增加障碍空间维数、提出更多表示，或者再构造一个坏配对来衡量分离进度。真正需要的是以下任一项的\emph{实际证明}：
+\begin{enumerate}
+\item 一个适用于全部前向来源族的量，能沿 \eqref{eq:forward-family} 给出预算上界，并在图目标上达到 $n^{\omega(\log k)}$；它必须保留 determinant 等廉价族。
+\item 一个从实际最小来源展开族推出的、与图的全部标签相等条件冲突的定理，具有已算清的 $R,k,n$ 损失。
+\item 一种利用限制或 minor 的证书迁移，其保真性针对共同来源关系，而非仅针对各节点秩；且损失不足以吞掉 \eqref{eq:final-parameter} 的优势。
+\end{enumerate}
+这些是验收条件，不是本轮已经证明的新充分条件。现有结论的作用是排除混淆量词和丢失信息的捷径。
+
+\subsection{本轮原文核对与归属}
+重点读了：Nisan 的有序秩刻画；Chien--Sinclair 的恒等式纤维；Kiefer 等的前后空间最小化；Ghrist--Hiraoka 的固定网络延拓；Maszczyk 的分配格条件；O'Donnell 的积空间正交分解；AKK 的 socket-tree 下界；DPS 的 colourful minor 与参数化网格论证；CKSS 的次数与顺序数窗口；ABP 边界复杂度的模型区分。原文链接、定理号与版本列于文后。
+
+近期搜索中出现的 Kush \emph{An Unconditional Barrier for Proving Multilinear Algebraic Branching Program Lower Bounds} 已由作者撤回，作者说明 Lemma 4.1 的条件概率步骤有缺口，影响全文结果 \cite{KushWithdrawal}。本报告没有使用其宣称的屏障。其他未在模型和参数上完成迁移的新结果，也未作为无条件黑箱。

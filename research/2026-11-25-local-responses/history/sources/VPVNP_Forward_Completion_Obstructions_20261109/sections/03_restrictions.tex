@@ -1,0 +1,236 @@
+\section{物理限制能保留什么，不能保留什么}
+\label{sec:restrictions}
+
+固定候选的障碍可以线性核查，但如何把它限制到少量标签之后再拉回，必须保留来源信息。本节证明两种不同的失败：重取最小来源可以制造假失败；即使全部节点秩与每条关键边的信息均被保留，真实共同障碍也可能消失。
+
+\subsection{继承来源与重新取最小来源}
+设 $P=\bigotimes_{e\in E}P_e$ 为逐组线性限制，限制后物理空间取为 $\HH'_e=P_e\HH_e$。令 $F'_S=PF_S$。其最小支持只保证
+\begin{equation}
+\UU'_S\subseteq P_S\UU_S,\qquad
+\WW'_S\subseteq P_{E\setminus S}\WW_S.
+\label{eq:rst-min-images}
+\end{equation}
+原边空间的直接像为
+\begin{equation}
+\overline D_{S,T}
+=P_S\UU_S\otimes\HH'_{T\setminus S}
+ \otimes P_{E\setminus T}\WW_T.
+\label{eq:rst-inherited}
+\end{equation}
+它可能严格大于从 $F'$ 重取最小来源得到的 $D'_{S,T}$。
+
+\begin{proposition}[继承来源的自然性]
+\label{prop:rst-natural}
+对限制后的边使用 \eqref{eq:rst-inherited} 时，物理投影将共同流映为共同流，并诱导
+\[
+\OO_j\longrightarrow\overline\OO_j,
+\qquad \omega_j(F)\longmapsto\overline\omega_j(PF).
+\]
+投影模型的不相容证书可以逐节点与 $P$ 复合，拉回原模型。若所有节点满足
+\begin{equation}
+\rank\Flat_S(PF_S)=\rank\Flat_S(F_S)=r_S,
+\label{eq:rst-rank-preserved}
+\end{equation}
+则 $D'_{S,T}=\overline D_{S,T}$，上述结论直接适用于最小来源模型。
+\end{proposition}
+\begin{proof}
+投影与所有入端和、出端和、总和交换，故将 $\ker A_j,\ker C_j,\ker\sigma_j$ 分别映入对应核，取商即得诱导映射。共同解与对偶拉回可直接代入验证。
+
+若 \eqref{eq:rst-rank-preserved} 成立，$\UU'_S,\WW'_S$ 的维数均为 $r_S$，而右侧两个像空间的维数至多为 $r_S$。由 \eqref{eq:rst-min-images} 得到两处等号，代入边空间即得结论。这里不声称障碍上的诱导映射为单射。
+\end{proof}
+
+固定线性网络的全局延拓由核、余核或连接态射控制，这与 Ghrist--Hiraoka 的 Theorem 7 和 Proposition 10 相符 \cite{GH}。但最小支持随需求重新计算，并非一个固定线性网络上的限制态射，不能自动套用自然性。
+
+\begin{example}[坐标删除后重取来源可以制造假失败]
+\label{ex:rst-false-failure}
+取三组 $x,y,z$，令
+\[
+p=x_0(y_0+y_1)z_0-x_1(y_0-y_1)z_0,
+\]
+并设
+\begin{align*}
+F_x&=p,& F_{xy}&=x_0(y_0+y_1)z_0,&
+F_{xz}&=-x_1(y_0-y_1)z_0.
+\end{align*}
+两端节点为 $p$，其他真节点零。沿 $x\to xy$、$x\to xz$ 发送相应二组节点张量，再汇入端点，就得到原最小来源上的相容流。$F_x$ 的原生秩为 $2$，两个非零二组节点的原生秩为 $1$。
+
+删除坐标 $y_1$ 后，
+\[
+F'_x=(x_0-x_1)y_0z_0,\quad \UU'_x=\C(x_0-x_1),\quad
+F'_{xy}=x_0y_0z_0.
+\]
+节点 $xy$ 只有一个非零前驱 $x$，但
+\[
+F'_{xy}\notin\UU'_x\otimes\HH'_y\otimes\WW'_{xy}.
+\]
+所以重新取最小来源后的指定节点族连前向局部生成都失败。继承原二维来源时没有失败。投影后的输出仍有廉价实际程序；压缩它一般会改变指定节点张量，故这与总体成本 $\beta$ 的限制单调性不冲突。
+\end{example}
+
+\subsection{显式四组族与真实最小来源}
+令 $M\ge3$、$m=M-1$。前三组 $X,Y,Z$ 维数为 $m$，第四组 $W$ 维数为 $M$，记 $V_0=X\otimes Y\otimes Z$。第四组基为 $w_1,\ldots,w_M$，定义线性泛函与超平面
+\begin{align}
+a&=(1,\ldots,1),&b&=(1,2,\ldots,M),&q&=a+b,\\
+J_1&=\ker a,&J_2&=\ker b,&J_3&=\ker q.
+\label{eq:rst-hyperplanes}
+\end{align}
+三个超平面的基分别取
+\begin{equation}
+j_i=w_i-w_M,\quad
+\ell_i=Mw_i-iw_M,\quad
+v_i=(M+1)w_i-(i+1)w_M\quad(1\le i\le m).
+\label{eq:rst-three-bases}
+\end{equation}
+令
+\begin{align}
+R_1&=\sum_{r,i=1}^m x_ry_i z_rj_i,\\
+R_2&=\sum_{r,i=1}^m x_ry_rz_i\ell_i,&
+R_3&=\sum_{r,i=1}^m x_ry_rz_i v_i,\\
+p&=R_1+R_2+R_3.
+\label{eq:rst-tensors}
+\end{align}
+取节点
+\begin{align}
+F_x=F_y=F_z&=p/3,&F_w&=0,\\
+F_{xy}&=R_1,&F_{yz}&=R_2,&F_{xz}&=R_3,\\
+F_{xyw}&=R_1,&F_{yzw}&=R_2,&F_{xzw}&=R_3.
+\label{eq:rst-nodes}
+\end{align}
+其他真节点为零，两个端点为 $p$。每层之和均为 $p$。
+
+\begin{lemma}[节点秩与来源的显式计算]
+\label{lem:rst-ranks}
+上述三个非零单组节点的原生秩均为 $m$，三个二组节点均为 $m^2$，三个三组节点均为 $m$。总节点秩为
+\begin{equation}
+R=3m^2+6m+2.
+\label{eq:rst-budget}
+\end{equation}
+关键层真实边空间精确为
+\begin{align}
+D_{x,xy}=D_{y,xy}&=V_0\otimes J_1,\\
+D_{y,yz}=D_{z,yz}&=V_0\otimes J_2,\\
+D_{x,xz}=D_{z,xz}&=V_0\otimes J_3.
+\label{eq:rst-actual-D}
+\end{align}
+\end{lemma}
+\begin{proof}
+$R_1$ 在 $xy|zw$ 展开中，将 $m^2$ 个基方向 $x_ry_i$ 配到独立的 $z_rj_i$，所以原生秩为 $m^2$，且 $\WW_{xy}=Z\otimes J_1$。同理
+\[
+\WW_{yz}=X\otimes J_2,\qquad \WW_{xz}=Y\otimes J_3.
+\]
+三组节点在剩余单组上的秩都是 $m$。
+
+为同时证明单组节点满秩与后面的投影性质，逐个检查第四组坐标切片。对 $1\le i\le m$，
+\begin{equation}
+p_i:=[w_i]p
+=\sum_r x_ry_i z_r+(2M+1)\sum_r x_ry_rz_i.
+\label{eq:rst-slice-i}
+\end{equation}
+其 $x$ 行为 $y_i z_r+(2M+1)y_rz_i$，这些行独立；$r=i$ 的系数为 $2M+2\ne0$。对 $y$，除第 $i$ 行外是非零的独立方向 $x_rz_i$，第 $i$ 行含 $\sum_rx_rz_r$，故满秩。$z$ 同理。
+
+最后坐标为
+\begin{equation}
+p_M=-\sum_{r,i}x_ry_i z_r-\sum_{r,i}(2i+1)x_ry_rz_i.
+\label{eq:rst-slice-last}
+\end{equation}
+若 $x$ 行存在关系，其 $y_rz_r$ 坐标迫使第 $r$ 个关系系数乘以 $2r+2$ 为零。对 $y$ 行关系，查看 $x_rz_i$（$r\ne i$）；对 $z$ 行关系，查看 $x_ry_i$（$r\ne i$），同样迫使全部系数为零。这里使用 $m\ge2$。
+
+因此每个单独第四组坐标切片的三种单组展开都满秩，特别有 $\UU_x=X,\UU_y=Y,\UU_z=Z$。结合已算出的后向最小来源得到 \eqref{eq:rst-actual-D}。逐节点相加得 \eqref{eq:rst-budget}。
+\end{proof}
+
+\subsection{六边形的完整消元与真实障碍}
+先允许一般左需求 $L_x,L_y,L_z$、右需求 $R_1,R_2,R_3$，满足层和相等及 $R_i\in V_0\otimes J_i$。将边 $x\to xy$ 的流记作 $A$；其余五边由守恒强制为
+\begin{align}
+g_{y,xy}&=R_1-A,&g_{y,yz}&=A+L_y-R_1,\\
+g_{x,xz}&=L_x-A,&g_{z,yz}&=R_2-A-L_y+R_1,\\
+g_{z,xz}&=R_3-L_x+A.
+\label{eq:rst-six-eliminate}
+\end{align}
+各边属于 \eqref{eq:rst-actual-D}，当且仅当
+\begin{equation}
+a(A)=0,\quad b(A)=b(R_1-L_y),\quad q(A)=q(L_x).
+\label{eq:rst-three-normal-equations}
+\end{equation}
+这里泛函只作用于第四组，结果位于 $V_0$。因 $q=a+b$，共同解存在准确等价于
+\begin{equation}
+D:=q(L_x)+b(L_y)-b(R_1)=0.
+\label{eq:rst-vector-obstruction}
+\end{equation}
+必要性由前三式相加得到；充分性来自 $a,b$ 独立，故可逐个 $V_0$ 系数解前两式，第三式自动成立。
+
+对 \eqref{eq:rst-nodes}，$L_x=L_y=L_z=p/3$，直接有 $a(R_2)=a(R_3)$，所以
+\begin{equation}
+D=\frac{(a+2b)p-3b(R_1)}3
+=\frac13\sum_{r,i}(M-i)x_ry_i z_r\ne0.
+\label{eq:rst-explicit-D}
+\end{equation}
+对任意检测 $D$ 的 $\rho\in V_0^*$，完整势函数为
+\begin{align}
+\varphi_x&=\rho\otimes q,&\varphi_y&=\rho\otimes b,&\varphi_z&=0,\\
+\psi_{xy}&=\rho\otimes b,&\psi_{yz}&=0,&\psi_{xz}&=0.
+\label{eq:rst-dual}
+\end{align}
+六条边上的势差分别为 $\rho\otimes a,0,\rho\otimes b,0,\rho\otimes q,0$，准确湮灭完整允许空间；配对值为 $\rho(D)\ne0$。
+
+所有单侧生成仍成立：每个右需求本就在对应 $V_0\otimes J_i$ 中，每个左端两条超平面之和都是整个 $V_0\otimes W$。其余层沿 \eqref{eq:rst-nodes} 给出的节点发送需求即可。全部通常向量割也成立：跨至少两种右端颜色的割，其边空间之和已经是全空间；只跨一种颜色的非平凡割隔离相应右端，其需求属于对应超平面。这个非分配关系与子空间格同调的基本机制一致 \cite{Maszczyk}，但本节结论已由方程直接证明。
+
+完整消元还给出 $\dim\OO_1=m^3$。作为核算，
+\begin{gather}
+\dim\EE_1=6m^4,\quad \rank A_1=3m^4,\quad
+\rank C_1=3m^3M,\quad\rank\sigma_1=m^3M,\\
+\dim(K_1^+\cap K_1^-)=m^3(M-2).
+\label{eq:rst-O-dimension}
+\end{gather}
+代入双核维数公式得到同样结果。指定类在这个识别下正是 \eqref{eq:rst-explicit-D}。
+
+\begin{theorem}[每个真坐标投影都能抹掉共同障碍]
+\label{thm:rst-invisible}
+对上述显式节点族及任意非空真子集 $I\subsetneq[M]$，只保留第四组 $I$ 坐标，然后重新取节点最小支持，所得候选均相容。若只删除一个坐标，则所有节点原生秩保持，关键层每条允许边上的投影都是单射，而原非零障碍仍变为零。
+\end{theorem}
+\begin{proof}
+$a,b,q$ 的所有坐标均非零，所以
+\[
+P_IJ_1=P_IJ_2=P_IJ_3=\C^I.
+\]
+指定保留坐标之后，只需利用一个被删除坐标解唯一的超平面方程。三个右节点原先对 $H_{\rm remaining}\otimes J_i$ 满秩，故投影后对其像仍满秩；其最小后向支持分别为 $Z\otimes\C^I,X\otimes\C^I,Y\otimes\C^I$。由引理 \ref{lem:rst-ranks} 的逐坐标满秩证明，三个左节点的最小前向支持仍是 $X,Y,Z$。
+
+六条关键边的空间因此全部为 $V_0\otimes\C^I$。连通图上的向量需求只要总和为零，就可在生成树上消叶求流；层和正满足这一条件。其他层仍沿原指定连接发送需求，故全候选相容。
+
+删除一个坐标时，三个 $J_i$ 的投影均为同构。右节点秩仍为 $m^2$，单组及三组节点秩仍为 $m$；每条关键边的投影是 $\operatorname{id}_{V_0}\otimes P_I|_{J_i}$，也为单射。
+\end{proof}
+
+因此丢失的是不同来源之间的联合关系，而非单个节点秩或单条边的信息。取 $M>t$，检验第四组所有至多 $t$ 坐标的投影仍无法检测本障碍；各投影中的共同解并不来自一套原解。这不排除保留共同未知量的联合观察，也不排除在每个节点全部关联边空间之和上忠实的观察。
+
+\begin{proposition}[什么样的投影确实保留共同可解性]
+对固定层使用继承边空间。若物理线性映射 $P$ 在每个节点 $v$ 的空间
+\[
+\Span\{F_v\}+\sum_{\text{关联于 }v\text{ 的边 }a}D_a
+\]
+上都是单射，则投影前后共同方程同时可解或同时不可解。
+\end{proposition}
+\begin{proof}
+原解投影即可得新解。反过来，从每个投影边空间 $PD_a$ 中的解分量任取一个原像 $g_a\in D_a$。每个节点的守恒残差属于所述空间，且其投影为零；单射性迫使每个残差本身为零。于是这些原像就是共同原解。
+\end{proof}
+这里必须保留节点处\emph{所有关联来源之和}的关系。定理 \ref{thm:rst-invisible} 只保留各条边自身，恰好未满足这项条件。这一充分条件是固定线性系统的保真判据，不是已经证明廉价可达的图目标正规形。
+
+\subsection{同一坏配对可被廉价重新配对}
+本节的非零障碍并不表示 $p$ 难算。事实上只需改三个单组节点：
+\[
+\widetilde F_x=0,\qquad
+\widetilde F_y=R_1,\qquad
+\widetilde F_z=R_2+R_3,
+\]
+其余全部节点保持。中层仅在 $y\to xy,z\to yz,z\to xz$ 上分别发送
+$R_1,R_2,R_3$，其余边为零；相邻层继续沿原链发送。这些边张量均落在新节点的最小两侧支持中。新的 $y,z$ 单组秩为 $m$，所以
+\[
+\widetilde R=3m^2+5m+2<R.
+\]
+三个非零修正分别是 $p/3,p/3-R_1,p/3-(R_2+R_3)$，在各自原生单组切分上的秩均为 $m$；可用前面的任意 $w_i$ 切片核查。因此修正总秩为 $3m$，每层和为零。
+这给出推论 \ref{cor:completion} 的显式实例：先前 $\omega\ne0$ 否定了指定配对，同一个输出却有更低预算的相容配对。
+
+\subsection{等组维数填充}
+若要求每组维数同为 $N=n^2$，可取 $M=N,m=N-1$ 并填充前三组。新增物理坐标不出现在需求中；将任何候选共同解投影回已用坐标，就恢复原共同方程，因此不相容性不变。原相容解同样可嵌入，势函数在新增坐标上置零。此时
+\begin{equation}
+R=3N^2-1=3n^4-1.
+\label{eq:rst-equal-padding}
+\end{equation}
+输出仍是本节显式廉价的 $p$，不是扩张图张量。故此定理校准一般证明步骤，不反驳图目标（24）。

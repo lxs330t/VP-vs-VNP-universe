@@ -1,0 +1,35 @@
+Primary sources read for the 2026-11-08 AA transfer report
+
+1. David Turturean (PSI), A proof of the Aaronson-Ambainis conjecture (2026).
+https://github.com/physical-superintelligence/aaronson-ambainis
+Pinned commit: 2a6ceaef872ae993708950f951989134084b851a
+Paper: paper/aaronson_ambainis_paper.pdf (60 pages in the inspected version)
+Statements: AaronsonAmbainis/Conjecture.lean
+Final theorem declarations: AaronsonAmbainis/Main.lean
+Boundary records: notes/AXIOM_AUDIT.md, notes/VERIFICATION.md,
+notes/PAPER_TO_LEAN.md
+
+2. Aaronson and Ambainis, The Need for Structure in Quantum Speedups.
+https://arxiv.org/pdf/0911.0996v3
+
+3. Lovett and Zhang, Fractional Certificates for Bounded Functions, ITCS 2023.
+https://drops.dagstuhl.de/opus/volltexte/2023/17587/pdf/LIPIcs-ITCS-2023-84.pdf
+
+4. Agarwal and Ben-David, Oracle Separations for the Quantum-Classical Polynomial Hierarchy.
+https://arxiv.org/html/2410.19062v2
+
+5. Lyons, Determinantal Probability Measures.
+https://rdlyons.pages.iu.edu/pdf/bases.pdf
+
+6. Branden, Obstructions to Determinantal Representability.
+https://arxiv.org/pdf/1004.1382
+
+7. Rouze, Wirth and Zhang, Quantum Talagrand, KKL and Friedgut's Theorems
+and the Learnability of Quantum Boolean Functions.
+https://arxiv.org/pdf/2209.07279
+
+8. Reimer, Proof of the Van den Berg-Kesten Conjecture.
+https://doi.org/10.1017/S0963548399004113
+The transfer report uses the self-contained strengthened mechanism in source 1.
+
+The report does not redistribute any third-party paper.

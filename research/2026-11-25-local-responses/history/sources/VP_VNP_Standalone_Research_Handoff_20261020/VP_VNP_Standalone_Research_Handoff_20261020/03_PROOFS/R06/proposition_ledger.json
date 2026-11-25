@@ -1,0 +1,134 @@
+{
+  "date": "2026-10-19",
+  "field": "C, characteristic zero",
+  "overall_status": "No VP/VNP separation and no new asymptotic lower bound claimed",
+  "review": "Five complementary derivation branches with internal independent audit; not external peer review or formal verification",
+  "statements": [
+    {
+      "id": "R6-01",
+      "title": "Actual profiles and circuit transfer",
+      "status": "proved",
+      "hypotheses": "C; division-free circuits; physical d>=3",
+      "conclusion": "mu(H_d P)<= (d-2) MC(P), uniform polynomial lift in target parameters",
+      "proof_location": "main.tex Section 2; agents/model.md",
+      "limitation": "No lower bound supplied; state slots are not individual multiplication gates"
+    },
+    {
+      "id": "R6-02",
+      "title": "All-profile pullback rank criterion",
+      "status": "proved conditional theorem",
+      "hypotheses": "Finite all-profile family; irreducible target",
+      "conclusion": "Strict target rank gap excludes full image closure",
+      "proof_location": "main.tex Section 3; agents/audit.md",
+      "limitation": "Gap itself not established asymptotically; certificate product may be enormous"
+    },
+    {
+      "id": "R6-03",
+      "title": "Weighted target does not bypass permanent hardness",
+      "status": "proved",
+      "hypotheses": "Diagonal physical substitutions; includes invertible dense torus",
+      "conclusion": "A fixed profile realizing permanent lifts its entire weighted family",
+      "proof_location": "main.tex Section 3; agents/model.md",
+      "limitation": "Weighted family is not an easier VNP candidate"
+    },
+    {
+      "id": "R6-04",
+      "title": "Unconditional coefficient-degree saturation",
+      "status": "proved",
+      "hypotheses": "d>=3,k>=1; one addition-chain profile",
+      "conclusion": "s>=k(ell(d)-1) saturates all tests through degree k",
+      "proof_location": "main.tex Section 4; agents/saturation.md",
+      "limitation": "Not a no-go for high-degree equations or all representation-aware methods"
+    },
+    {
+      "id": "R6-05",
+      "title": "Quartic square strengthening",
+      "status": "proved",
+      "hypotheses": "All N; arbitrary quadratic q",
+      "conclusion": "s quadratic states saturate coefficient degrees <=2s",
+      "proof_location": "main.tex Section 5; agents/saturation.md",
+      "limitation": "Independent binary calculation plus two-row representation argument"
+    },
+    {
+      "id": "R6-06",
+      "title": "Even-degree quadratic-power strengthening",
+      "status": "theorem-dependent extension",
+      "hypotheses": "d=2m>=4; RSWY Theorem 1.4 at b=2",
+      "conclusion": "r ell(m) states saturate coefficient degrees <=2r",
+      "proof_location": "main.tex Section 5; source rswy",
+      "limitation": "Imports the binary theorem; does not prove arbitrary higher-degree N-variable injectivity"
+    },
+    {
+      "id": "R6-07",
+      "title": "All-order matching-only obstruction",
+      "status": "proved",
+      "hypotheses": "n>=2;s>=n-2; every coherent matching-coordinate test",
+      "conclusion": "Easy row-product duplicates every observed target coefficient function",
+      "proof_location": "main.tex Section 6; agents/toric.md",
+      "limitation": "Does not compute permanent because unwanted output coefficients are nonzero"
+    },
+    {
+      "id": "R6-08",
+      "title": "Sign blindness and full Gram equivalence",
+      "status": "proved",
+      "hypotheses": "Coefficient-monomial tests; or full degree-k Fischer Gram operators",
+      "conclusion": "Monomial ranks equal; Gram operators unitarily conjugate",
+      "proof_location": "main.tex Section 7; agents/toric.md",
+      "limitation": "Physical representation-block orientations and noninvariant coherent restrictions can differ"
+    },
+    {
+      "id": "R6-09",
+      "title": "Output support radical quotient",
+      "status": "proved equivalence",
+      "hypotheses": "C; final output constraints only",
+      "conclusion": "F pullback in sqrt(J_bad) iff vanishing on exact supported outputs",
+      "proof_location": "main.tex Section 8; agents/audit.md",
+      "limitation": "Only closure(imPhi intersect S), not closure(imPhi) intersect S, without extra proof"
+    },
+    {
+      "id": "R6-10",
+      "title": "Conditional coefficient-degree saturation",
+      "status": "proved",
+      "hypotheses": "d>=3,k>=1; arbitrary allowed monomial support",
+      "conclusion": "s>=k(d-2) saturates all conditional tests through degree k",
+      "proof_location": "main.tex Section 8; agents/model.md; agents/audit.md Section 13",
+      "limitation": "Single fixed profile includes all k-sparse supported outputs; not the unconditional Waring threshold"
+    },
+    {
+      "id": "R6-11",
+      "title": "Complete matching-supported cubic model",
+      "status": "proved finite calibration",
+      "hypotheses": "n=3; all profiles and arbitrary internal cancellations",
+      "conclusion": "mu(p)=max(active even,active odd); per3=det3=3",
+      "proof_location": "main.tex Sections 9-10; agents/toric.md",
+      "limitation": "No asymptotic lower-bound improvement; slice-strength technique has literature precedent"
+    },
+    {
+      "id": "R6-12",
+      "title": "Failure of naive torus reduction for higher states",
+      "status": "proved counterexample",
+      "hypotheses": "Actual torus orbit U2(t); target line x^2 z^2",
+      "conclusion": "Multiplication image rank drops 6 to5; compatibility lost",
+      "proof_location": "main.tex Section 11; agents/audit.md",
+      "limitation": "Does not prove every possible compactification fails"
+    },
+    {
+      "id": "R6-13",
+      "title": "Determinant state control",
+      "status": "proved classical reconstruction",
+      "hypotheses": "n>=2; every weighting T",
+      "conclusion": "mu(det(T entrywise X))<= (n-2)n^2",
+      "proof_location": "main.tex Section 12; agents/model.md",
+      "limitation": "Faddeev-LeVerrier recurrence is classical; no new determinant algorithm"
+    },
+    {
+      "id": "R6-14",
+      "title": "Scalable conditional separating identities",
+      "status": "OPEN",
+      "hypotheses": "For every budget exponent C and arbitrarily large n; ALL profiles",
+      "conclusion": "Desired radical witness nonzero on weighted permanent",
+      "proof_location": "main.tex Section 13; NEXT_ROUND_CONTRACT.txt",
+      "limitation": "Would imply VP!=VNP if proved; not proved in this round"
+    }
+  ]
+}

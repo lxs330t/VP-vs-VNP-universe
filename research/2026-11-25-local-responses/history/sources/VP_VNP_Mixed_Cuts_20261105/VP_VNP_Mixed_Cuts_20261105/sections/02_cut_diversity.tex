@@ -1,0 +1,503 @@
+\section{共同细分与切分多样性：一个可以闭合的联合下界}
+\label{sec:cut-diversity}
+\label{sec:diversity}
+
+本节允许各项使用不同切分，也允许任意复系数。我们得到的约束不只针对某一个展平矩阵，而是同时处理一个切分族。代价是：下界依赖这些切分的共同细分有多少个非空单元。这个参数既带来一个严格的部分结论，也准确标出了本方法尚未覆盖的范围。
+
+以下设 \(k=|E(H)|\)、\(D\ge2\) 为最大度上界，并使用前节的扩张假设
+\begin{equation}
+ |\partial_H S|\ge h\min\{|S|,k-|S|\}
+ \qquad(\varnothing\ne S\subsetneq E(H)).
+ \label{eq:cd-expansion}
+\end{equation}
+这里需要对所有尺度的边集合成立的扩张性质，而不只是对平衡边集合成立的性质。
+
+\subsection{主结论：共同单元数乘以秩指数必须增长}
+
+考虑一个具体分解
+\begin{equation}
+ T_{H,n}=\sum_{j=1}^{r} A_j(X^{S_j})B_j(X^{S_j^c}),
+ \qquad k/3\le |S_j|\le2k/3.
+ \label{eq:cd-decomposition}
+\end{equation}
+将无序切分 \(S\mid S^c\) 与 \(S^c\mid S\) 视为同一个切分。设分解实际使用了 \(m\) 个不同切分。给它们各选一个方向，记为 \(S^{(1)},\ldots,S^{(m)}\)。在边集合上定义
+\[
+ e\sim f
+ \quad\Longleftrightarrow\quad
+ \one_{e\in S^{(\ell)}}=\one_{f\in S^{(\ell)}}
+ \quad\text{对每个 }\ell\in[m].
+\]
+其非空等价类记为
+\[
+ E(H)=C_1\sqcup\cdots\sqcup C_g.
+\]
+这些类就是全部切分的共同细分单元。每条边只有一个 \(m\) 位成员编码，故
+\begin{equation}
+ 2\le g\le\min\{k,2^m\}.
+ \label{eq:cd-cell-count}
+\end{equation}
+每一个 \(S_j\) 都是若干完整单元的并。
+
+\begin{theorem}[共同细分下界]
+\label{thm:cd-main}
+在上述条件下，令
+\[
+ q=\left\lfloor n^{\,1/[2(D-1)]}\right\rfloor.
+\]
+则任意分解 \eqref{eq:cd-decomposition} 都满足
+\begin{equation}
+ \boxed{\quad r\ge q^{\,\lceil hk/(3g)\rceil}.\quad}
+ \label{eq:cd-exact}
+\end{equation}
+特别地，当 \(n\ge2^{4(D-1)}\) 时，
+\begin{equation}
+ \boxed{\quad
+ g\log_n r\ge \frac{hk}{12(D-1)},\qquad
+ r\ge n^{\,hk/[12(D-1)2^m]}.
+ \quad}
+ \label{eq:cd-clean}
+\end{equation}
+\end{theorem}
+
+这个结论不要求不同项线性独立，不要求最小分解唯一，也不限制项的范数。下面先证明一个更一般的终端连通性定理，再推出此结果。
+
+\subsection{把同一切分族允许合并的边组成一个参与方}
+
+将 \(X^e\) 的 \(n^2\) 个系数坐标看作一个边参与方。其空间可分解为两个关联腿：
+\[
+ \C^{n^2}_e=\C^n_{(u,e)}\otimes\C^n_{(v,e)}
+ \qquad(e=uv).
+\]
+图张量的系数张量可以精确写为
+\begin{equation}
+ T_{H,n}
+ =
+ \bigotimes_{v\in V(H)}
+ \left(\sum_{a=1}^{n}\ \bigotimes_{e\ni v} e_a^{(v,e)}\right).
+ \label{eq:cd-star-factorization}
+\end{equation}
+这里的等号包含张量因子的重排；原来的参与方仍然是每条边的两个腿。
+
+现将同一单元 \(C_i\) 中的边参与方合为一个单元参与方。因为每个切分都是完整单元的并，任何分别作用在这些单元上的线性映射，都同时保持 \eqref{eq:cd-decomposition} 中每一项的二分乘积结构。
+
+定义一个以 \([g]\) 为顶点集的多重超图 \(\mathcal H\)。每个原图顶点 \(v\) 贡献一个带有标签 \(v\) 的超边
+\begin{equation}
+ J_v=\{i\in[g]:\text{有一条 }C_i\text{ 中的边与 }v\text{ 关联}\}.
+ \label{eq:cd-hyperedge}
+\end{equation}
+相同顶点集的超边仍分别保留，因此割中超边的数目按原顶点计数。显然 \(|J_v|\le D\)。
+
+同一星在一个单元中可能出现多个腿。这不造成额外开销：在该单元内部施加线性映射
+\[
+ e_{a_1}\otimes\cdots\otimes e_{a_t}
+ \longmapsto
+ \begin{cases}
+ e_a,&a_1=\cdots=a_t=a,\\
+ 0,&\text{否则},
+ \end{cases}
+\]
+就把它们压成一个腿。由 \eqref{eq:cd-star-factorization}，每个星因此恰好变为
+\begin{equation}
+ \GHZ_n(J_v)=\sum_{a=1}^{n}\bigotimes_{i\in J_v}e_a.
+ \label{eq:cd-ghz-star}
+\end{equation}
+不同星在单元内部使用不同的张量因子，所以这些映射可以独立进行。
+
+选择一个终端单元集合 \(W\subseteq[g]\)，要求 \(|W|\ge2\)，并且
+\begin{equation}
+ \text{每个 }S_j\mid S_j^c
+ \text{ 的两侧都含有至少一个 }W\text{ 中的单元}.
+ \label{eq:cd-terminal-separation}
+\end{equation}
+其余单元称为辅助单元。定义终端超边连通度
+\begin{equation}
+ \lambda_W=
+ \min_{\substack{U\subseteq[g]\\
+                  U\cap W\ne\varnothing,\ W\setminus U\ne\varnothing}}
+ \bigl|\{v:J_v\cap U\ne\varnothing,\ J_v\setminus U\ne\varnothing\}\bigr|.
+ \label{eq:cd-lambda}
+\end{equation}
+这是一个整数。若 \(C_U=\bigcup_{i\in U}C_i\)，被最小化的数量正是
+\begin{equation}
+ |\delta_{\mathcal H}(U)|=|\partial_H C_U|.
+ \label{eq:cd-hypergraph-cut}
+\end{equation}
+式 \eqref{eq:cd-lambda} 不要求割把所有辅助单元放在某一侧；它已经允许辅助单元任意分布。
+
+\begin{theorem}[终端连通性下界]
+\label{thm:cd-terminal}
+假设一个边参与方分解的所有切分都是单元 \(C_1,\ldots,C_g\) 的并，且 \(W\) 满足 \eqref{eq:cd-terminal-separation}。则
+\begin{equation}
+ \boxed{\quad
+ r\ge
+ \left\lfloor n^{\,1/[2(D-1)]}\right\rfloor^{\lambda_W}.
+ \quad}
+ \label{eq:cd-terminal-bound}
+\end{equation}
+此处不需要扩张假设；扩张只在随后估计 \(\lambda_W\) 时使用。
+\end{theorem}
+
+\subsection{需要的图论定理及其适用条件}
+
+我们使用下述精确的整数打包结论。它不涉及大 \(n\) 极限。
+
+\begin{lemma}[Euler 图中的森林打包，Chekuri--Shepherd]
+\label{lem:cd-forest-packing}
+设 \(G\) 是每个顶点度数均为偶数的无向多重图，\(p\) 为正整数。给定若干顶点对 \((s_i,t_i)\)，若每对的边连通度均至少为 \(2p\)，则存在 \(p\) 个两两边不交的森林，使每一个森林都连接每一对 \((s_i,t_i)\)。
+\end{lemma}
+
+这正是 \cite[Lemma 1.3]{ChekuriShepherd}。我们只需其单一终端集合的情形。固定 \(w_0\in W\)，指定顶点对为
+\[
+ (w_0,w),\qquad w\in W\setminus\{w_0\}.
+\]
+那么每个所得森林都有一个包含整个 \(W\) 的树分支。
+
+为说明这里为什么没有漏掉辅助顶点或奇偶性条件，下面给出该情形的推导，所用的两个标准定理也在同一原始论文中精确陈述。
+
+\begin{enumerate}
+ \item \textbf{Mader 分裂定理。}
+ 若无向多重图中的顶点 \(x\) 具有正偶数度，且不与桥关联，则可选择两条关联边 \(xu,xv\)，将它们替换为 \(uv\)，同时保持所有不含 \(x\) 的顶点对的边连通度。重复这一操作可以消去 \(x\)。
+ \item \textbf{Nash--Williams--Tutte 树打包定理。}
+ 无向多重图含有 \(p\) 棵边不交生成树，当且仅当对每一个划分为 \(t\) 个非空块的顶点划分，块间边数至少为 \(p(t-1)\)。
+\end{enumerate}
+
+在 Euler 多重图中，每一个非平凡连通分支都没有桥。因此可在辅助顶点上反复进行 Mader 分裂。每次分裂保持其余顶点的度数，删除形成的环只改变偶数度数，所以可以继续消去辅助顶点。只保留包含终端的分支后，得到一个仅以终端为顶点、最小割至少为 \(2p\) 的多重图。
+
+对它的任意 \(t\) 块划分，各块割的总和至少为 \(2pt\)。每条块间边计数两次，故块间边数至少为
+\[
+ pt\ge p(t-1).
+\]
+树打包定理于是给出 \(p\) 棵边不交生成树。逆向展开每次分裂，把新边换回原来的两条边，各新边所代表的原图边集互不相交。因此得到 \(p\) 个边不交、各自连接全部终端的子图；删去多余边即可得到所需的树。这解释了引理在本节所用情形中的完整传递。
+
+\subsection{把每个有限维星张量变为独立的 EPR 边}
+
+令
+\begin{equation}
+ a=D-1,\qquad q=\lfloor n^{1/(2a)}\rfloor.
+ \label{eq:cd-q}
+\end{equation}
+对于一个含有 \(s_v=|J_v|\ge2\) 个不同单元的星，选择以 \(J_v\) 为顶点集的任意树 \(K_v\)。把每条树边复制一次；复制后的带标签边多重集记为 \(F_v\)。于是
+\begin{equation}
+ |F_v|=2(s_v-1)\le2a,\qquad q^{|F_v|}\le n.
+ \label{eq:cd-star-capacity}
+\end{equation}
+
+选定一个单射
+\[
+ \operatorname{enc}_v:[q]^{F_v}\hookrightarrow[n].
+\]
+这相当于把保留的星标签写成 \(|F_v|\) 个独立的 \(q\) 进制数字。在单元 \(i\in J_v\) 上定义线性映射
+\begin{align}
+ L_{v,i}e_{\operatorname{enc}_v(z)}
+ &=\bigotimes_{\substack{f\in F_v\\i\in f}}e_{z_f},
+ &&z=(z_f)_{f\in F_v}, \label{eq:cd-digit-map}\\
+ L_{v,i}e_b&=0,
+ &&b\notin\operatorname{im}(\operatorname{enc}_v). \nonumber
+\end{align}
+直接展开可得
+\begin{align}
+ \left(\bigotimes_{i\in J_v}L_{v,i}\right)\GHZ_n(J_v)
+ &=\sum_{z\in[q]^{F_v}}
+   \bigotimes_{i\in J_v}\bigotimes_{\substack{f\in F_v\\i\in f}}e_{z_f}
+ \nonumber\\
+ &=\bigotimes_{f=ij\in F_v}
+   \left(\sum_{z_f=1}^{q}e_{z_f}^{(i)}\otimes e_{z_f}^{(j)}\right).
+ \label{eq:cd-ghz-epr}
+\end{align}
+右侧恰好是 \(F_v\) 各边上独立的 \(\EPR_q\) 张量的乘积。
+
+这里有一个必要的资源核算：来自同一个原星的两条 EPR 边，使用不同的数字 \(z_f\)。因此后来不同树即使经过同一个原顶点，也不会重复使用同一自由标签。式 \eqref{eq:cd-star-capacity} 已经为全部这些独立数字支付了维数。
+
+把所有星的倍增树合并，得到以单元为顶点的多重图 \(G\)。单元内的孤立星因子可用坐标投影映到 \(1\)。由各树的边都被复制两次，\(G\) 的所有度数为偶数。
+
+若超边 \(J_v\) 跨过 \(U\mid U^c\)，树 \(K_v\) 至少有一条边跨过此割；倍增后至少有两条。因此对每个单元割，
+\begin{equation}
+ |\delta_G(U)|\ge2|\delta_{\mathcal H}(U)|.
+ \label{eq:cd-double-cut}
+\end{equation}
+特别地，每一个分离终端的割至少有 \(2\lambda_W\) 条图边。终端之间的边连通度因而至少为 \(2\lambda_W\)。
+
+\subsection{同时恢复一个大对角张量}
+
+\begin{proof}[定理 \ref{thm:cd-terminal} 的证明]
+若 \(\lambda_W=0\) 或 \(q=1\)，所述界仅为 \(r\ge1\)，由目标张量非零即得。以下设 \(\lambda_W\ge1\) 且 \(q\ge2\)。
+
+对上节得到的 Euler 多重图 \(G\)，应用引理 \ref{lem:cd-forest-packing}，得到 \(\lambda_W\) 个边不交的树
+\[
+ F_1,\ldots,F_{\lambda_W},
+\]
+每棵都包含所有终端。它们可以共享辅助顶点，但不能共享 EPR 边。
+
+固定其中一棵树 \(F_\ell\)。在每个参与该树的单元上，施加“所有关联边标签相等”的线性条件。在终端 \(i\in W\) 上保留共同标签：
+\begin{equation}
+ M_{\ell,i}\left(\bigotimes_{f\ni i}e_{z_f}\right)
+ =
+ \begin{cases}
+ e_z,&\text{所有 }z_f=z,\\
+ 0,&\text{否则}.
+ \end{cases}
+ \label{eq:cd-tree-terminal-map}
+\end{equation}
+在该树的辅助单元上使用同一相等条件，但把满足条件的基向量映到标量 \(1\)。
+
+由于树连通，所有保留下来的边标签必然相等。反过来，每个 \(z\in[q]\) 给出一个且仅一个满足条件的边标签赋值。因此这棵树的 EPR 张量被精确映为
+\begin{equation}
+ \GHZ_q(W)=\sum_{z=1}^{q}\bigotimes_{i\in W}e_z.
+ \label{eq:cd-tree-ghz}
+\end{equation}
+不存在额外的赋值数因子。
+
+各棵树使用边不交的 EPR 因子，所以可同时独立施加这些映射。未使用的 EPR 边在两端投影到标签 \(1\)。在每个终端处，把 \(\lambda_W\) 个输出标签组成一个标签，便得到
+\begin{equation}
+ T_{H,n}\ \longrightarrow\
+ \bigotimes_{\ell=1}^{\lambda_W}\GHZ_q(W)
+ =
+ \GHZ_{q^{\lambda_W}}(W).
+ \label{eq:cd-final-restriction}
+\end{equation}
+箭头中的每一步都是单元参与方上的局部线性映射，允许辅助单元最终映到一维空间。
+
+对原分解 \eqref{eq:cd-decomposition} 施加同一映射。因为每项的切分都是完整单元的并，输出仍然是该项对应终端切分上的二分乘积。条件 \eqref{eq:cd-terminal-separation} 保证两侧均有终端，故切分非平凡。零项可以删去。因此
+\[
+ \pr\bigl(\GHZ_{q^{\lambda_W}}(W)\bigr)\le r.
+\]
+Naslund 的对角张量引理给出
+\[
+ \pr(\GHZ_N(W))=N\qquad(|W|\ge2),
+\]
+见 \cite{Naslund}；该引理适用于任意域。代入 \(N=q^{\lambda_W}\) 即得 \eqref{eq:cd-terminal-bound}。
+\end{proof}
+
+上述证明不依赖系数正性。局部映射作用于整个等式，而不是逐项估计系数大小，因此复数抵消不会破坏这一传递。
+
+\subsection{利用扩张选择终端，并读出参数范围}
+
+\begin{proof}[定理 \ref{thm:cd-main} 的证明]
+选择大单元作为终端：
+\begin{equation}
+ W=\{i\in[g]:|C_i|\ge k/(3g)\}.
+ \label{eq:cd-large-terminals}
+\end{equation}
+若某个平衡侧 \(S_j\) 不包含终端，它的每个单元都严格小于 \(k/(3g)\)，总大小就严格小于 \(k/3\)，矛盾。对补侧同理。因此 \(W\) 满足 \eqref{eq:cd-terminal-separation}，特别地 \(|W|\ge2\)。
+
+任何分离终端的单元割 \(U\mid U^c\)，在原边集合的两侧都包含一个至少有 \(k/(3g)\) 条边的终端单元。由 \eqref{eq:cd-expansion} 和 \eqref{eq:cd-hypergraph-cut}，
+\[
+ |\delta_{\mathcal H}(U)|
+ =|\partial_H C_U|
+ \ge h\min\{|C_U|,k-|C_U|\}
+ \ge \frac{hk}{3g}.
+\]
+于是
+\begin{equation}
+ \lambda_W\ge\left\lceil\frac{hk}{3g}\right\rceil.
+ \label{eq:cd-lambda-expansion}
+\end{equation}
+定理 \ref{thm:cd-terminal} 立即给出 \eqref{eq:cd-exact}。
+
+最后，若 \(n\ge2^{4(D-1)}\)，令 \(x=n^{1/[2(D-1)]}\ge4\)。有
+\[
+ q=\lfloor x\rfloor\ge x/2\ge\sqrt{x}
+ =n^{1/[4(D-1)]}.
+\]
+代回 \eqref{eq:cd-exact}，再使用 \(g\le2^m\)，得到 \eqref{eq:cd-clean}。
+\end{proof}
+
+更精确的、对 \(k\) 一致的渐近版本是
+\begin{equation}
+ \log_n r
+ \ge\frac{hk}{3g}
+ \left(\frac{1}{2(D-1)}-\frac{\log2}{\log n}\right).
+ \label{eq:cd-asymptotic}
+\end{equation}
+因此对固定 \(D\)，式 \eqref{eq:cd-clean} 中的常数 \(12\) 可以渐近改为 \(6+o(1)\)。关键之处是这里没有先固定 \(k\) 再令 \(n\to\infty\) 的量词交换：所有有限维映射已经显式构造，\(k=\Theta(\log n)\) 可以直接代入。
+
+\begin{corollary}[少量切分的超多项式下界]
+\label{cor:cd-few-cuts}
+固定 \(D,h>0\)。若某分解使用的不同切分数满足
+\[
+ m\le(1-\varepsilon)\log_2 k
+ \qquad(0<\varepsilon<1),
+\]
+则对充分大的 \(n\)，
+\[
+ r\ge n^{\,h k^\varepsilon/[12(D-1)]}.
+\]
+当 \(k=\Theta(\log n)\) 时，这是 \(n^{\omega(1)}\) 下界。
+
+反过来，若 \(r\le n^C\)，则必须有
+\begin{equation}
+ g\ge\frac{hk}{12(D-1)C},
+ \qquad
+ m\ge \log_2 k-\log_2\frac{12(D-1)C}{h}.
+ \label{eq:cd-diversity-necessary}
+\end{equation}
+\end{corollary}
+
+这里约束的是实际出现的切分，而非预先允许使用的全集。即使 \(m\) 很大，只要共同细分仍较粗，关于 \(g\) 的结论依然有效。
+
+\subsection{从精确共同细分推广到切分的近似覆盖}
+
+现在允许某些切分穿过单元内部。这个误差可以逐项精确计费。
+
+\begin{lemma}[搬移边参与方的代价]
+\label{lem:cd-cut-change}
+若一个张量项在 \(S\mid S^c\) 上为二分乘积，则对任意另一切分 \(T\mid T^c\)，它可以写成至多
+\[
+ n^{2|S\triangle T|}
+\]
+个 \(T\mid T^c\) 上的二分乘积。
+\end{lemma}
+
+\begin{proof}
+记 \(d=n^2\)、\(U=S\setminus T\)、\(V=T\setminus S\)。沿要搬到另一侧的边参与方展开标准基：
+\[
+ A(X^S)=\sum_{\alpha\in[d]^U}
+ A_\alpha(X^{S\cap T})\,e_\alpha(X^U),
+\]
+\[
+ B(X^{S^c})=\sum_{\beta\in[d]^V}
+ e_\beta(X^V)\,B_\beta(X^{S^c\cap T^c}).
+\]
+于是
+\[
+ AB=\sum_{\alpha,\beta}
+ \underbrace{A_\alpha e_\beta}_{T\text{ 侧}}
+ \underbrace{e_\alpha B_\beta}_{T^c\text{ 侧}}.
+\]
+项数至多为
+\[
+ d^{|U|+|V|}=n^{2|S\triangle T|}.
+\]
+这里也可以选择 \(T^c\) 作为方向，从而对无序切分取两个方向中的较小距离。
+\end{proof}
+
+给定任意非空单元划分
+\[
+ \mathcal C=\{C_1,\ldots,C_g\}
+ \quad\text{且}\quad g\ge2,
+\]
+定义其平衡单元并族
+\[
+ \mathcal B(\mathcal C)=
+ \left\{
+ \bigcup_{i\in I}C_i:
+ k/3\le\left|\bigcup_{i\in I}C_i\right|\le2k/3
+ \right\}.
+\]
+以下要求 \(\mathcal B(\mathcal C)\ne\varnothing\)。由于它对取补封闭，可以直接定义
+\begin{equation}
+ \delta_j(\mathcal C)
+ =\min_{T\in\mathcal B(\mathcal C)}|S_j\triangle T|.
+ \label{eq:cd-distance}
+\end{equation}
+这个量允许为每一项选择不同的最近单元并。
+
+\begin{theorem}[带有切分误差的联合不等式]
+\label{thm:cd-profile}
+对任意分解 \eqref{eq:cd-decomposition} 和任意上述单元划分 \(\mathcal C\)，有
+\begin{equation}
+ \boxed{\quad
+ \sum_{j=1}^{r}n^{2\delta_j(\mathcal C)}
+ \ge q^{\,\lceil hk/(3g)\rceil}.
+ \quad}
+ \label{eq:cd-profile-exact}
+\end{equation}
+在 \(n\ge2^{4(D-1)}\) 时，特别有
+\begin{equation}
+ \boxed{\quad
+ \sum_{j=1}^{r}n^{2\delta_j(\mathcal C)}
+ \ge n^{\,hk/[12(D-1)g]}.
+ \quad}
+ \label{eq:cd-profile-clean}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+为每个 \(j\) 选择达到 \eqref{eq:cd-distance} 的平衡单元并 \(T_j\)。根据引理 \ref{lem:cd-cut-change}，将第 \(j\) 项展开成至多 \(n^{2\delta_j(\mathcal C)}\) 个 \(T_j\)-乘积。展开后的总项数至多为左侧之和，所有切分都保持完整单元。
+
+再次选择 \eqref{eq:cd-large-terminals} 的大单元作为终端。每个平衡单元并都分离终端，且 \eqref{eq:cd-lambda-expansion} 的证明只依赖单元大小和扩张，不要求 \(\mathcal C\) 恰好是全部切分的最粗共同细分。应用定理 \ref{thm:cd-terminal}，得到展开后的项数至少为右侧，从而证明结论。
+\end{proof}
+
+一个便于使用的版本是：先选 \(m\) 个平衡参考切分 \(T_1,\ldots,T_m\)，以其共同细分作为 \(\mathcal C\)，于是 \(g\le2^m\)。定义到这些无序参考切分的距离
+\[
+ d_j=\min_{\ell\in[m]}
+ \min\{|S_j\triangle T_\ell|,\ |S_j\triangle T_\ell^c|\}.
+\]
+显然 \(\delta_j(\mathcal C)\le d_j\)，所以
+\begin{equation}
+ \sum_{j=1}^{r}n^{2d_j}
+ \ge n^{\,hk/[12(D-1)g]}.
+ \label{eq:cd-reference-profile}
+\end{equation}
+若所有 \(d_j\le d\)，便有
+\begin{equation}
+ \boxed{\quad
+ r\ge
+ n^{\,hk/[12(D-1)g]-2d}
+ \ge
+ n^{\,hk/[12(D-1)2^m]-2d}.
+ \quad}
+ \label{eq:cd-cover-radius}
+\end{equation}
+当右侧指数为正且趋于无穷时，这给出超多项式下界。它把“只能使用少数切分”的结论扩展为“全部切分都可以被少数参考切分近似覆盖”的结论，并明确支付偏离参考切分的代价。对任意复系数分解，式 \eqref{eq:cd-profile-exact} 作为一条联合不等式仍然有效。
+
+\subsection{为什么这还不能推出不受限制的式（52）}
+
+取 \(k=2^s\)，用二进制串 \(b\in\{0,1\}^s\) 给边参与方编号，并取
+\begin{equation}
+ S_t=\{b:b_t=1\},\qquad 1\le t\le s.
+ \label{eq:cd-binary-cuts}
+\end{equation}
+每个切分恰好把 \(k\) 条边平分，但其共同细分已经把每一条边单独区分。因此
+\[
+ m=\log_2 k,\qquad g=k.
+\]
+这一构造只是一个合法切分族，没有给出目标图张量的短分解。它说明式 \eqref{eq:cd-diversity-necessary} 所要求的切分多样性，在组合上只需约 \(\log_2 k\) 个切分就可以达到；目前没有理由断言一个多项式长度分解不能使用这样的切分族。
+
+进一步，若一个固定的分组要求保持 \eqref{eq:cd-binary-cuts} 中所有切分为完整组的并，那么每个组只能包含一条边。对这类共同兼容分组上的局部线性映射，即使允许收缩一些辅助参与方，输出的大对角张量
+\[
+ \GHZ_N(W),\qquad |W|\ge2,
+\]
+也满足
+\begin{equation}
+ \boxed{N\le n^2.}
+ \label{eq:cd-diagonal-ceiling}
+\end{equation}
+证明很直接：选任一保留终端边 \(e\)。原张量在 \(e\mid E\setminus\{e\}\) 上的展平秩至多为该边空间维数 \(n^2\)。终端上的线性映射，以及补侧所有映射和辅助收缩，都不能增加此矩阵秩；而目标对角张量在此割上的秩等于 \(N\)。即使把输出终端空间形式上设得更大，其局部映射的像仍至多是 \(n^2\) 维。
+
+因此，本节闭合的是一个带有共同细分参数或切分覆盖参数的下界。要得到完全不受限制的式（52），还需要处理 \(g=\Theta(k)\) 且切分不能被有效近似覆盖的情形。式 \eqref{eq:cd-diagonal-ceiling} 限制的是这里的共同分组与单个对角限制机制，并不排除别的联合不变量。
+
+\subsection{一个不调用森林打包的初级版本}
+
+为了把引入图论工具前后的收益分开，最后给出一个较短的替代论证。
+
+\begin{proposition}[星不交打包版本]
+\label{prop:cd-elementary}
+在定理 \ref{thm:cd-terminal} 的条件下，
+\begin{equation}
+ r\ge n^{\,\lceil\lambda_W/(g-1)\rceil}.
+ \label{eq:cd-elementary}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+只要终端仍在超图的同一连通分支中，就能选择一个连接全部终端的连通超边子族，使用至多 \(g-1\) 条超边。一个构造方法是从一个终端开始，沿超边逐步扩张已到达的顶点集合；每次选取的超边至少带来一个新顶点，所以最多需要 \(g-1\) 步。到达全部终端后即可停止。
+
+反复选择这样的子族并删去所用超边。若已经删去了
+\[
+ t(g-1)<\lambda_W
+\]
+条超边，终端就不可能被分离：否则一个原本至少有 \(\lambda_W\) 条跨越超边的终端割，已经被删空，矛盾。因此至少可以选出
+\[
+ p=\left\lceil\frac{\lambda_W}{g-1}\right\rceil
+\]
+个超边两两不交、各自连接全部终端的子族。
+
+直接在每个子族的星张量 \(\GHZ_n(J_v)\) 上使用相等标签映射。连通性使该子族的全部星标签相等；终端保留标签，辅助单元收缩，输出 \(\GHZ_n(W)\)。因为各子族使用不同的原星，\(p\) 次操作独立，输出为 \(\GHZ_{n^p}(W)\)。再次应用对角张量的分割秩结论，即得 \eqref{eq:cd-elementary}。
+\end{proof}
+
+结合扩张，这个初级版本给出
+\[
+ r\ge n^{\,\lceil hk/[3g(g-1)]\rceil}.
+\]
+它在 \(g\) 很小时可能比 \eqref{eq:cd-exact} 的常数更好；但随 \(g\) 增长，它损失了额外的一个 \(g\)。倍增树编码与 Euler 森林打包正是用固定的维数损失 \(2(D-1)\) 换掉了这个随切分细化增长的损失。因此阈值由初级版本的约 \(\tfrac12\log_2 k\)，推进到主结论的约 \(\log_2 k\)。

@@ -1,0 +1,445 @@
+\section{交换输出的语义压缩与相容张量流}
+\label{sec:compatible-flows}
+
+本节从一套实际转移出发，证明一种不增加状态数的正规形，并给出其精确的张量刻画。所有等式都在完整系数空间中成立，包含输出应当为零的非法系数。我们不要求中间项非负，不要求不同读取顺序相同，也不限制复常数的大小。
+
+\subsection{对象、状态与量词}
+
+令 \(E\) 是大小为 \(k\geq1\) 的变量组集合，第 \(e\) 组的一次齐次空间为 \(\HH_e\)，并记
+\[
+ \HH_S=\bigotimes_{e\in S}\HH_e,\qquad
+ \HH_\varnothing=\C,\qquad
+ N=\max_{e\in E}\dim\HH_e.
+\]
+张量因子的排列由固定的组编号约定。固定一个非零输出 \(p\in\HH_E\)。
+
+一个按已读组集合分类的代数分支程序，在每个 \(S\subseteq E\) 具有有限维状态空间 \(V_S\)，并具有转移
+\[
+ B_{S,e}(X_e):V_S\longrightarrow V_{S\cup\{e\}},
+ \qquad e\notin S,
+ \tag{CF1}
+\]
+其矩阵元素是第 \(e\) 组变量的线性形式。允许 \(V_S=0\)，但规定
+\[
+ V_\varnothing=V_E=\C,\qquad
+ \rho_S=\dim V_S,\qquad R=\sum_{S\subseteq E}\rho_S.
+\]
+下文简写 \(S+e=S\cup\{e\}\)。
+
+将所有到达某状态的读取顺序相加，得到交换的前向列向量 \(u_S\)；将所有离开该状态的剩余顺序相加，得到后向行向量 \(h_S\)。它们满足
+\begin{align}
+ u_\varnothing&=1,&
+ u_S&=\sum_{e\in S}B_{S-e,e}u_{S-e}, \label{eq:cf-forward}\\
+ h_E&=1,&
+ h_S&=\sum_{e\notin S}h_{S+e}B_{S,e}. \label{eq:cf-backward}
+\end{align}
+于是 \(u_S\in V_S\otimes\HH_S\)，而 \(h_S\) 是取值于 \(\HH_{E\setminus S}\) 的线性泛函。输出为
+\[
+ p=u_E=h_\varnothing.
+\]
+
+同一程序也计算一个非交换多项式 \(q\)，其中每个词恰好读取每个变量组一次，且 \(\comm(q)=p\)。记 \(\rR(q)\) 为各次齐次非交换 Hankel 矩阵秩之和，等价地，记为固定 \(q\) 的最小分类状态总数。本文所需的输出量是
+\[
+ \beta(p)=
+ \min\{\rR(q):q\text{ 每组恰读一次，且 }\comm(q)=p\}.
+ \tag{CF2}
+\]
+固定任意读取顺序便得到一个有限表示，因此这个取非负整数值的最小化问题非空。以下压缩保持 \(p\)，不必保持原提升 \(q\)。
+
+\subsection{不可观测核不必转移不变，但仍可同时压缩}
+
+\begin{lemma}[后向语义压缩]
+\label{lem:cf-backward-compression}
+对每个 \(S\)，定义
+\[
+ \mathcal N_S=\{v\in V_S:h_Sv=0\}.
+\]
+存在一个计算同一交换输出 \(p\) 的分类分支程序，其类型 \(S\) 的状态维数为
+\[
+ \dim V_S-\dim\mathcal N_S.
+\]
+不需要假设各 \(\mathcal N_S\) 在单独字母转移下保持不变。
+\end{lemma}
+
+\begin{proof}
+取商映射及其线性截面
+\[
+ \pi_S:V_S\longrightarrow W_S=V_S/\mathcal N_S,
+ \qquad
+ \sigma_S:W_S\longrightarrow V_S,
+ \qquad
+ \pi_S\sigma_S=I_{W_S}.
+\]
+因为 \(v-\sigma_S\pi_Sv\in\mathcal N_S\)，有
+\[
+ h_S\sigma_S\pi_S=h_S.
+ \tag{CF3}
+\]
+源汇处的核均为零：\(h_\varnothing=p\ne0\)，而 \(h_E=1\)。因此可在源汇处取 \(\pi=\sigma=I\)。
+
+定义新转移和候选后向响应
+\[
+ \overline B_{S,e}
+   =\pi_{S+e}B_{S,e}\sigma_S,
+ \qquad
+ \overline h_S=h_S\sigma_S.
+ \tag{CF4}
+\]
+由 \((\mathrm{CF3})\)，
+\begin{align*}
+ \sum_{e\notin S}\overline h_{S+e}\overline B_{S,e}
+ &=
+ \sum_{e\notin S}
+ h_{S+e}\sigma_{S+e}\pi_{S+e}B_{S,e}\sigma_S\\
+ &=
+ \sum_{e\notin S}h_{S+e}B_{S,e}\sigma_S\\
+ &=h_S\sigma_S=\overline h_S.
+\end{align*}
+它们具有相同的汇端条件，故确为新程序的后向响应；源端响应仍为 \(p\)。
+\end{proof}
+
+\begin{example}[为什么这不是普通的不变子空间商]
+\label{ex:cf-noninvariant}
+考虑三组各含一个变量的提升
+\[
+ q=xyz-xzy+yxz,\qquad \comm(q)=xyz.
+\]
+读完前缀 \(x\) 后的词残差为 \(yz-zy\)，其交换后向响应为零。然而继续固定读取 \(y\)，得到非零残差 \(z\)。因此不可观测核一般不由各个字母转移保持。引理 \ref{lem:cf-backward-compression} 之所以成立，是因为它同时修改所有转移，并保持全部剩余顺序相加后的响应；它不声称保持原来的每个词系数。
+\end{example}
+
+\begin{lemma}[前向语义压缩]
+\label{lem:cf-forward-compression}
+设 \(W_S^+\subseteq V_S\) 为 \(u_S\) 的全部系数向量所张成的空间。存在计算同一交换输出 \(p\) 的分类程序，其类型 \(S\) 的状态空间为 \(W_S^+\)。
+\end{lemma}
+
+\begin{proof}
+取包含映射 \(\iota_S:W_S^+\hookrightarrow V_S\) 及左逆 \(\theta_S:V_S\to W_S^+\)，所以
+\[
+ \iota_S\theta_Su_S=u_S.
+\]
+把转移替换为
+\[
+ B'_{S,e}=\theta_{S+e}B_{S,e}\iota_S.
+ \tag{CF5}
+\]
+按 \(|S|\) 归纳：
+\begin{align*}
+ u'_S
+ &=\sum_{e\in S}
+ \theta_SB_{S-e,e}\iota_{S-e}u'_{S-e}\\
+ &=\theta_S\sum_{e\in S}
+ B_{S-e,e}\iota_{S-e}\theta_{S-e}u_{S-e}\\
+ &=\theta_Su_S.
+\end{align*}
+源汇处因 \(p\ne0\) 仍为一维，故汇端输出不变。
+\end{proof}
+
+\begin{theorem}[双向饱和正规形]
+\label{thm:cf-saturated}
+任意计算非零 \(p\) 的 \(R\) 状态分类程序，都可替换为不超过 \(R\) 状态的另一程序，同时满足：
+\begin{enumerate}
+ \item \(u_S\) 的系数向量张成整个 \(V_S\)；
+ \item \(h_S\) 的各坐标多项式线性无关。
+\end{enumerate}
+对该程序定义节点张量
+\[
+ F_S=h_Su_S\in\HH_E.
+ \tag{CF6}
+\]
+则同时有
+\[
+ \boxed{\rank\Flat_S(F_S)=\rho_S}
+ \qquad(S\subseteq E),
+ \tag{CF7}
+\]
+以及每层恒等式
+\[
+ \boxed{\sum_{|S|=j}F_S=p}
+ \qquad(0\le j\le k).
+ \tag{CF8}
+\]
+其非交换提升 \(q'\) 的总 Hankel 秩恰为
+\[
+ \rR(q')=\sum_S\rho_S
+          =\sum_S\rank\Flat_S(F_S).
+ \tag{CF9}
+\]
+\end{theorem}
+
+\begin{proof}
+交替使用引理 \ref{lem:cf-backward-compression} 与 \ref{lem:cf-forward-compression}。只在有非零核或真前向子空间时执行非平凡压缩；每次都使整数 \(\sum_S\rho_S\) 至少减一。因此至多经过 \(R\) 次维数下降后，两项条件同时成立。每一步都保持交换输出。
+
+固定 \(S\)。以坐标多项式的系数列构成矩阵
+\[
+ A_S\in\C^{\dim\HH_S\times\rho_S},
+ \qquad
+ C_S\in\C^{\dim\HH_{E\setminus S}\times\rho_S},
+\]
+分别对应 \(u_S\) 与 \(h_S\)。第一项条件等价于 \(A_S\) 满列秩，第二项条件等价于 \(C_S\) 满列秩。因为两侧变量组不交，
+\[
+ \Flat_S(F_S)=A_SC_S^{\mathsf T}.
+ \tag{CF10}
+\]
+左因子单射，右因子满射，故乘积秩恰为 \(\rho_S\)。这里使用代数转置，不涉及复共轭或正定性。
+
+层恒等式可直接由共同递推推出：
+\begin{align*}
+ \sum_{|S|=j}h_Su_S
+ &=
+ \sum_{\substack{|S|=j\\e\notin S}}
+ h_{S+e}B_{S,e}u_S\\
+ &=
+ \sum_{|T|=j+1}
+ h_T\left(\sum_{e\in T}B_{T-e,e}u_{T-e}\right)\\
+ &=\sum_{|T|=j+1}h_Tu_T.
+\end{align*}
+两端层均为 \(p\)，所以所有层都等于 \(p\)。
+
+最后，交换前缀的每个系数向量是相应有序词前缀状态向量之和。因此交换前向满张成蕴含词前向可达。交换后向的系数泛函同样是词后向泛函之和，所以交换后向无核蕴含词后向可观测。在每个次数层上，词 Hankel 矩阵分解为后向观测矩阵乘以前向可达矩阵；前者单射、后者满射，其秩便是该层的状态维数。不同组类型处在不同块中，故逐层相加得到 \((\mathrm{CF9})\)。
+\end{proof}
+
+\begin{remark}[成本及算法边界]
+\label{rem:cf-cost}
+所有转移线性形式以及全部前向、后向响应，具有联合标量门预算
+\[
+ O\!\left(N\sum_{S,e\notin S}\rho_S\rho_{S+e}\right)
+ \le O(NR^2).
+ \tag{CF11}
+\]
+新的基变换系数属于非一致模型允许的复常数。该正规形定理是精确存在性结论：给出稠密系数表时，可用线性代数求出所需空间；这里没有假设从简洁算术电路确定性地识别所有多项式线性关系是免费或已知多项式时间的。此外，双向饱和并不等于在所有提升中全局最小；第 \ref{subsec:rank-local-not-global} 小节给出明确例子。
+\end{remark}
+
+\subsection{支持相容的张量流及其精确重构}
+
+对 \(F_S\in\HH_S\otimes\HH_{E\setminus S}\)，定义其最小两侧支持
+\[
+ \mathcal U_S
+ =\Span\{(I\otimes\lambda)F_S:
+             \lambda\in\HH_{E\setminus S}^{*}\}
+ \subseteq\HH_S,
+\]
+\[
+ \mathcal W_S
+ =\Span\{(\mu\otimes I)F_S:
+             \mu\in\HH_S^{*}\}
+ \subseteq\HH_{E\setminus S}.
+ \tag{CF12}
+\]
+它们具有共同维数
+\[
+ r_S=\rank\Flat_S(F_S).
+ \tag{CF13}
+\]
+当 \(F_S=0\) 时，约定两空间均为零。
+
+称节点张量 \(F_S\) 与边张量 \(G_{S,e}\in\HH_E\) 构成 \emph{相容张量流}，如果
+\[
+ F_\varnothing=F_E=p,
+ \tag{CF14}
+\]
+\begin{align}
+ \sum_{e\notin S}G_{S,e}&=F_S
+      &&(S\ne E), \label{eq:cf-outflow}\\
+ \sum_{e\in S}G_{S-e,e}&=F_S
+      &&(S\ne\varnothing), \label{eq:cf-inflow}
+\end{align}
+且对每条边成立
+\[
+ \boxed{
+ G_{S,e}\in
+ \mathcal U_S\otimes\HH_e\otimes\mathcal W_{S+e}.
+ }
+ \tag{CF15}
+\]
+式 \((\mathrm{CF15})\) 的因子按照原变量组的位置嵌入 \(\HH_E\)。两端的空间必须由节点 \(F_S,F_{S+e}\) 本身提取，不能另选较大的辅助支持。
+
+\begin{theorem}[精确相容流刻画]
+\label{thm:cf-characterization}
+对任意非零 \(p\in\HH_E\)，
+\[
+ \boxed{
+ \beta(p)=
+ \min_{\text{\(p\) 的相容张量流}}
+ \sum_{S\subseteq E}\rank\Flat_S(F_S).
+ }
+ \tag{CF16}
+\]
+更具体地，从具有总节点秩 \(R_F=\sum_Sr_S\) 的相容流，可以重构一套共同转移，使同一个矩阵 \(B_{S,e}\) 同时满足前向与后向递推；所得程序具有恰好 \(R_F\) 个状态，联合标量门预算为 \(O(NR_F^2)\)。
+\end{theorem}
+
+\begin{proof}
+先从任意提升 \(q\) 的最小分类表示出发，使用定理 \ref{thm:cf-saturated}。定义
+\[
+ F_S=h_Su_S,\qquad
+ G_{S,e}=h_{S+e}B_{S,e}u_S.
+ \tag{CF17}
+\]
+两条共同递推分别给出出流与入流守恒。双向饱和保证 \(\mathcal U_S\) 恰为 \(u_S\) 各坐标的张成空间，\(\mathcal W_S\) 恰为 \(h_S\) 各坐标的张成空间。故 \((\mathrm{CF15})\) 成立，总节点秩不超过原来的 \(\rR(q)\)。
+
+反过来，设给定一个相容流。对每个非零节点选满秩因子分解
+\[
+ F_S=\sum_{i=1}^{r_S}u_{S,i}h_{S,i},
+ \tag{CF18}
+\]
+其中两族分别是 \(\mathcal U_S,\mathcal W_S\) 的基。在源汇处取
+\[
+ u_\varnothing=1,\quad h_\varnothing=p,
+ \qquad u_E=p,\quad h_E=1.
+\]
+零节点对应零维状态。
+
+由 \((\mathrm{CF15})\)，存在唯一的线性形式矩阵 \(B_{S,e}\)，使
+\[
+ G_{S,e}
+   =\sum_{i=1}^{r_S}\sum_{j=1}^{r_{S+e}}
+       u_{S,i}(B_{S,e})_{ji}h_{S+e,j}.
+ \tag{CF19}
+\]
+唯一性来自 \(\{u_{S,i}\}\)、第 \(e\) 组的一组基、\(\{h_{S+e,j}\}\) 在三组不交变量上的张量积线性无关。
+
+将 \((\mathrm{CF19})\) 代入出流守恒。对 \(\HH_S\) 施加 \(\{u_{S,i}\}\) 的对偶泛函，逐坐标得到
+\[
+ h_S=\sum_{e\notin S}h_{S+e}B_{S,e}.
+ \tag{CF20}
+\]
+将同一式代入入流守恒，并在互补组上施加 \(\{h_{S,i}\}\) 的对偶泛函，得到
+\[
+ u_S=\sum_{e\in S}B_{S-e,e}u_{S-e}.
+ \tag{CF21}
+\]
+因此不是分别构造两套无关的响应，而是同一组 \(B_{S,e}\) 同时满足两条递推。它们定义一个真实分类程序，源汇条件保证其输出为 \(p\)。所选基保证双向饱和，故其词提升的总 Hankel 秩恰为 \(R_F\)。这与正向构造合起来证明最小值等式。
+
+每条边有至多 \(N r_Sr_{S+e}\) 个线性形式系数，所以所有转移与响应的联合标量门数为
+\[
+ O\!\left(N\sum_{S,e\notin S}r_Sr_{S+e}\right)
+ \le O(NR_F^2).
+ \qedhere
+\]
+\end{proof}
+
+\subsection{为什么守恒本身空洞，而两端支持约束并不空洞}
+
+\begin{lemma}[独立层分解总能满足形式上的流守恒]
+\label{lem:cf-conservation-alone}
+任意给定节点张量，若每层均满足
+\[
+ \sum_{|S|=j}F_S=p,
+\]
+则可以找到边张量满足全部入流、出流守恒。这里不要求支持条件 \((\mathrm{CF15})\)。
+\end{lemma}
+
+\begin{proof}
+固定相邻的第 \(j\) 层和第 \(j+1\) 层。以 \(j\) 元子集和 \(j+1\) 元子集为两侧顶点，包含关系为边，所得二分图连通：任意两个 \(j\) 元子集可通过逐次交换一个元素连接，相邻两者有共同的 \(j+1\) 元超集；端点层的情形是星形图。
+
+两侧待实现的张量边际分别为该层的 \(F_S\)，总和同为 \(p\)。在任意生成树上，逐次删除叶子，把该叶子的剩余边际赋给其唯一关联边，再从邻点的剩余边际中减去这项。最后一个边际因两侧总和相同而满足。这一操作在复向量空间中成立，不要求非负。对每对相邻层独立执行即可。
+\end{proof}
+
+因此，真实共同来源新增的内容是：
+\[
+ \text{流守恒}
+ \quad+\quad
+ \text{每条边同时属于两个端点实际支持确定的空间}.
+ \tag{CF22}
+\]
+
+\begin{example}[所有类型非零、原生秩均为一的伪前沿]
+\label{ex:cf-rank-one-frontier}
+取三组二维变量，并令
+\[
+ p=x_0y_0z_0.
+\]
+一级节点取
+\begin{align*}
+ F_x&=x_0y_1z_1,\\
+ F_y&=y_1(-x_0z_1+x_1z_0),\\
+ F_z&=z_0(x_0y_0-x_1y_1).
+\end{align*}
+它们均非零，在各自原生切分上的秩均为一，且总和为 \(p\)。二级节点取
+\[
+ F_{xy}=F_{xz}=F_{yz}=p/3.
+\]
+它们同样全部非零、原生秩为一且总和为 \(p\)。再令源汇节点均为 \(p\)，所得全部节点的原生秩之和为 \(8\)。
+
+这些节点不能组成相容流。在节点 \(S=\{x\}\)，
+\[
+ \mathcal U_x=\Span\{x_0\},\qquad
+ \mathcal W_{xy}=\Span\{z_0\},\qquad
+ \mathcal W_{xz}=\Span\{y_0\}.
+\]
+因此支持条件强制
+\[
+ G_{x,y}+G_{x,z}
+ \in
+ \Span\{x_0\}\otimes
+ \bigl(\HH_y\otimes\Span\{z_0\}
+       +\Span\{y_0\}\otimes\HH_z\bigr).
+\]
+这个空间中每个张量的 \(x_0y_1z_1\) 系数都是零，而 \(F_x\) 的该系数为一，违反出流守恒。所以失败来自实际系数支持不相容，不是由于某个类型缺失、节点为零或无路径可达。
+\end{example}
+
+\subsection{固定节点后的线性可行性及完整对偶}
+
+固定全部节点 \(F_S\) 及其满秩因子分解以后，未知量只是 \((B_{S,e})_{ji}\) 的线性形式系数，总数至多
+\[
+ N\sum_{S,e\notin S}r_Sr_{S+e}\le NR_F^2.
+ \tag{CF23}
+\]
+前后两组守恒均为这些未知量的线性方程。因此固定节点后的相容性是一个有限线性可行性问题。其稠密系数方程数可能极大；这个观察既不提供目标节点的搜索算法，也不提供确定性多项式恒等式检验算法。
+
+为写出准确的对偶条件，记
+\[
+ \mathcal L_{S,e}
+ =\mathcal U_S\otimes\HH_e\otimes\mathcal W_{S+e}
+ \subseteq\HH_E.
+ \tag{CF24}
+\]
+
+\begin{proposition}[固定节点的完整线性对偶证书]
+\label{prop:cf-dual}
+设给定节点满足 \(F_\varnothing=F_E=p\)，并规定 \(a_E=0\)、\(b_\varnothing=0\)。固定节点 \(F_S\) 可扩充为相容流，当且仅当对任意
+\[
+ a_S\in\HH_E^*\quad(S\ne E),\qquad
+ b_S\in\HH_E^*\quad(S\ne\varnothing),
+\]
+下述蕴含成立：
+\[
+ \left.
+ (a_S+b_{S+e})\right|_{\mathcal L_{S,e}}=0
+ \quad\text{对每条边}
+ \quad\Longrightarrow\quad
+ \sum_{S\subseteq E}(a_S+b_S)(F_S)=0.
+ \tag{CF25}
+\]
+这里使用代数对偶，不涉及正性、范数或复共轭。
+\end{proposition}
+
+\begin{proof}
+必要性可将 \(F_S\) 分别代入出流、入流守恒后按边重组：
+\[
+ \sum_S(a_S+b_S)(F_S)
+ =
+ \sum_{S,e\notin S}
+ (a_S+b_{S+e})(G_{S,e})=0.
+\]
+
+为证充分性，令
+\[
+ D:\bigoplus_{S,e\notin S}\mathcal L_{S,e}
+ \longrightarrow
+ \left(\bigoplus_{S\ne E}\HH_E\right)
+ \oplus
+ \left(\bigoplus_{S\ne\varnothing}\HH_E\right)
+\]
+把边流送到全部出流边际和入流边际。所需的右端向量是在两份对应位置上分别放置 \(F_S\)。对偶映射 \(D^*\) 在边 \((S,e)\) 上恰为 \((a_S+b_{S+e})|_{\mathcal L_{S,e}}\)。式 \((\mathrm{CF25})\) 因而说明右端向量湮灭 \(\ker D^*\)。有限维线性代数给出
+\[
+ \operatorname{im}D=(\ker D^*)^\perp,
+\]
+故右端向量属于 \(\operatorname{im}D\)，所需边流存在。
+\end{proof}
+
+例 \ref{ex:cf-rank-one-frontier} 的反证就是这个对偶的一个稀疏证书：仅令 \(a_x\) 提取 \(x_0y_1z_1\) 的系数，其余泛函为零。它湮灭全部关联允许边空间，却在右端给出 \(1\)。
+
+\begin{remark}[本节结论的确切边界]
+相容流定理保留了真实状态复用、全部复系数抵消以及合法和非法系数条件。它指出独立前沿之外确实存在逐边可检验的联合约束。然而，要证明扩张图下界，仍须排除所有总节点秩较小的相容流；本节没有证明这样的数值排除。固定节点后的线性对偶，也不自动提供适用于所有未知低秩节点的统一低成本证书。
+\end{remark}
+

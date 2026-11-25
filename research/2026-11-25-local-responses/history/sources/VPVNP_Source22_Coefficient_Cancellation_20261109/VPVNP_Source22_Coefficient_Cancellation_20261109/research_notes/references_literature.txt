@@ -1,0 +1,56 @@
+书目核验日期：2026-11-09。以下五个 keys 与 06_wick.tex、07_literature_interfaces.tex 一致。
+
+Isserlis1918
+Leon Isserlis.
+On a Formula for the Product-Moment Coefficient of Any Order of a Normal Frequency Distribution in Any Number of Variables.
+Biometrika 12(1–2), 134–139 (November 1918).
+DOI: 10.1093/biomet/12.1-2.134
+Official: https://academic.oup.com/biomet/article-abstract/12/1-2/134/193428
+Used for: classical Gaussian pairings identity. 本轮自含证明不用该原文的归纳细节。
+
+MuntheKaas2025
+Hans Z. Munthe-Kaas, Olivier Verdier, Gilles Vilmart.
+A short proof of Isserlis' theorem.
+arXiv:2503.01588v2 [math.PR], 7 March 2025 (v1: 3 March 2025), 4 pp.
+DOI: 10.48550/arXiv.2503.01588
+Author PDF: https://www.unige.ch/~vilmart/paper_isserlis.pdf
+Version: https://arxiv.org/abs/2503.01588v2
+定位：Theorem 1 为 Isserlis；Theorem 2 为正交不变张量定理；Theorem 3 说明一般各向同性矩的统一配对系数。本文仅使用 Theorem 1 与其 invariant-tensor 证明视角；我们的切分秩/来源预算并非文献原定理。
+
+CKSS2024
+Prerona Chatterjee, Deepanshu Kush, Shubhangi Saraf, Amir Shpilka.
+Lower Bounds for Set-Multilinear Branching Programs.
+39th Computational Complexity Conference (CCC 2024), LIPIcs 300, 20:1–20:20.
+DOI: 10.4230/LIPIcs.CCC.2024.20
+Official: https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CCC.2024.20
+Author full text used for theorem numbering: https://arxiv.org/html/2312.15874v3
+Later journal version: SIAM Journal on Computing 55(5), 939–976 (2026).
+Journal DOI: 10.1137/24M1721219
+定位：作者稿 Lemma 3.1（t>exp(d/96) 或 t s^q≥n^{sqrt(dq)/20}, 12ln(2t sqrt d)≤q≤d/4）；Theorem 1.9、Section 5（ordered/unordered separation）。不要将其 F_{n,d} 直接视为 T_H,n。
+
+Kush2026
+Deepanshu Kush.
+On the Tension Between Full-Rankness and Self-Reducibility for Set-Multilinear Polynomials.
+51st International Symposium on Mathematical Foundations of Computer Science (MFCS 2026), LIPIcs 386, 69:1–69:17 (21 August 2026).
+DOI: 10.4230/LIPIcs.MFCS.2026.69
+Official: https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.MFCS.2026.69
+PDF: https://drops.dagstuhl.de/storage/00lipics/lipics-vol386-mfcs2026/LIPIcs.MFCS.2026.69/LIPIcs.MFCS.2026.69.pdf
+定位：Definition 2 全部项共同固定 S；Proposition 11 固定 S 的最小 width=flattening rank；Lemma 13 rank imbalance；Theorem 14 fixed-cut full-rank；Theorem 15 robust finite-d wording；Appendix A.3 pp.69:14–69:15。
+重要限制：本轮给出 Theorem 15 按字面有限-d量词的 d=4 反例，以及补充充分大 d 后的自含 hypergeometric 小球修复。这不是撤稿的 arXiv:2604.00746，也不依赖那篇撤稿结果。
+
+BDS2025
+C. S. Bhargav, Prateek Dwivedi, Nitin Saxena.
+Lower bounds for the sum of small-size algebraic branching programs.
+Theoretical Computer Science 1041, 115214 (2025), 11 pp.; available online 1 April 2025.
+DOI: 10.1016/j.tcs.2025.115214
+Author final PDF: https://bhargavcs.github.io/files/sum-abp-lb.pdf
+Alternative author final PDF: https://www.prateekdwivedi.in/papers/smABP-lowerbounds-fullversion.pdf
+定位：Theorem 1.3 d=O(log n/log log n)；Theorem 1.4 exp(kd log d)=poly(n)；Lemma 2.1 / Proposition 2.3 保留各排列产生 d!；proof Lemma 2.1 p.6。其结论为 VBP≠VNP 条件升级，不能误写 VP≠VNP。
+
+可用于主控最终引用的已打开网页（主控仍需自行 open）:
+turn1114view0 = Munthe-Kaas author PDF
+turn1116view1 = Munthe-Kaas arXiv metadata
+turn1114view2 / turn1115view1 = CKSS author fulltext / Lemma3.1
+turn1114view1 / turn1115view2 = BDS author final PDF / exact theorems
+turn1116view0 = Kush MFCS official metadata
+turn1113search2 = Isserlis official publisher record

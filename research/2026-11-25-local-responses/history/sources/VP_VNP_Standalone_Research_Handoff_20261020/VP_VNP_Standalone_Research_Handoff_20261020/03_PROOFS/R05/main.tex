@@ -1,0 +1,630 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs,booktabs,array,enumitem,longtable}
+\usepackage[table]{xcolor}
+\usepackage{microtype,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[colorlinks=true,linkcolor=teal!60!black,urlcolor=teal!60!black,citecolor=teal!60!black]{hyperref}
+\hypersetup{pdftitle={Shared states and gradient geometry},pdfsubject={VP-VNP FRO Round 5: quantitative bridges, proofs, and exact limitations}}
+\definecolor{ink}{HTML}{17334A}\definecolor{accent}{HTML}{087E8B}\definecolor{pale}{HTML}{EFF6F7}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textsf{FRO / VP--VNP research}}
+\fancyhead[R]{\small\textsf{Round 5 / 17 October 2026}}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlist{nosep,leftmargin=17pt}\renewcommand{\arraystretch}{1.13}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\MC}{\operatorname{MC}}\newcommand{\HMC}{\operatorname{HMC}}
+\newcommand{\Ldiv}{L_{\mathrm{div}}}\newcommand{\Crit}{\operatorname{Crit}}
+\newcommand{\per}{\operatorname{per}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\Span}{\operatorname{span}}
+\newcommand{\codim}{\operatorname{codim}}\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\pos}[1]{\left[#1\right]_+}\newcommand{\ee}{\mathrm e}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} Shared states and gradient geometry}\\[5pt]
+{\large Quantitative forward--adjoint bounds, permanent slices, and their ceilings}\\[4pt]
+{\small A fifth concentrated function--representation--operator research round}
+\end{center}
+\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{Status.} This report proves quantitative bridges from shared quadratic state realizations to gradient-fiber degree, with independent internal audits. It reconstructs attributed permanent geometry and derives corresponding polynomial lower bounds. It does not prove $\mathrm{VP}\ne\mathrm{VNP}$. The principal counting mechanism is classical multihomogeneous/Lagrange geometry; no priority claim is made for its circuit application or constant refinements. A stronger smooth-slice corollary is explicitly separated by its imported theorem dependency.}}
+
+\section{Objects, results, and the unresolved goal}
+Work over $\C$, in characteristic zero. All logarithms are base two unless written $\ln$. Let $p(z)$ be a nonzero homogeneous polynomial of degree $d\ge2$ in $N$ physical coordinates. Write $E(p)$ for its essential-variable dimension and $W_e=\Sym^e\C^N$. A coherent state tuple consists of jointly chosen spaces
+\begin{equation}\label{eq:states}
+U_1\subseteq W_1,\quad U_d=\C p,\qquad
+U_e\subseteq\sum_{a+b=e}\Span(U_aU_b).
+\end{equation}
+Repeated occurrences always refer to the same state space and the same coefficients. Define
+\[
+\rho(p)=\min\sum_{e=1}^d\dim U_e,\qquad
+\mu(p)=\rho(p)-E(p)-1=\min\sum_{e=2}^{d-1}\dim U_e.
+\]
+The last minimum may fix $U_1$ to the essential-variable space. Round 4 identifies $\rho$ with the minimum tree/context Hankel rank over \emph{all} nonassociative lifts. The underlying Hankel approach has established antecedents \cite{hankel}. The present report uses that identification as a baseline, not as a new lower bound.
+
+The main closed quantitative statement is this. If
+\[
+H(x)=R\nabla_zp(B+Vx):\C^D\longrightarrow\C^D
+\]
+has $D\ge1$, is homogeneous of common degree $\delta\ge1$, and satisfies $H^{-1}(0)=\{0\}$, then
+\begin{equation}\label{eq:headline}
+\boxed{\delta^D\le2^{\mu(p)}\binom{\mu(p)+D}{D}.}
+\end{equation}
+The physical gradient is taken before restriction; $R$ need not equal $V^{\mathsf T}$. The proof counts actual forward and adjoint states, retaining sharing and cancellation. The same argument applies directly to an ordinary division-free circuit with $m$ active products, with $\mu$ replaced by $m-1$. A separate full-gradient-graph argument covers valid division:
+\begin{equation}\label{eq:rationalheadline}
+\boxed{\deg\Gamma_p\le2^m\binom{m+N}{N},\qquad
+\Gamma_p=\{(z,\nabla p(z)):z\in\C^N\}.}
+\end{equation}
+
+Using the matching-minor slice of Guo \cite{guo}, whose geometry is reconstructed below, these imply
+\begin{equation}\label{eq:perheadline}
+\boxed{\liminf_{n\to\infty}
+\frac{\mu(\per_n)}{n^2\log\log n}\ge\frac14,\qquad
+\liminf_{n\to\infty}
+\frac{\Ldiv(\per_n)}{n^2\log\log n}\ge\frac14.}
+\end{equation}
+Here $\Ldiv$ counts nonscalar multiplications and valid divisions, with affine/scalar operations free. The $n^2\log\log n$ order is existing literature; the displayed constant follows from this report's sharper state/graph counting argument. Novelty and comparison with every prior constant have not been established. These statements are polynomial lower bounds, not a VP/VNP separation.
+
+\begin{center}\small
+\begin{tabular}{L{.19\linewidth}L{.72\linewidth}}\toprule
+Symbol & Meaning\\\midrule
+$n;\ N=n^2$ & Permanent order; number of matrix-entry variables.\\
+$d;\ a$ & Physical degree; matching-minor/block degree (kept distinct).\\
+$\mu;\ s;\ m$ & Optimal internal graded-state count; a chosen quadratic realization's register count; arithmetic cost.\\
+$D;\delta$ & Gradient-slice input/output dimension and homogeneous degree. Neither is coefficient/copy degree.\\
+$\kappa(p)$ & Affine codimension of the critical locus $V(\nabla p)$.\\
+$\nu(D,\delta)$ & Smallest $s\ge0$ with $\delta^D\le2^s\binom{s+D}{D}$.\\
+$y;\lambda$ & Forward internal coordinates; adjoint (dual) coordinates.\\
+$\Phi_{\mathbf r,A}$ & Actual coefficient pullback for a width profile and coefficient degree $A$.\\\bottomrule
+\end{tabular}
+\end{center}
+The ultimate missing statement remains: for every fixed $c>0$, arbitrarily large $n$ satisfy $\rho(\per_n)>n^c$. Section~\ref{sec:ceiling} proves why the scalar gradient-degree route just closed cannot supply this by itself.
+
+\section{Cost comparisons and quadratic state realizations}\label{sec:cost}
+$\MC$ counts nonscalar products in a multiplication sequence with arbitrary affine combinations of inputs and earlier products. $\HMC$ restricts registers and operands to homogeneous polynomials. For a homogeneous target,
+\[
+\MC(p)\le\HMC(p)\le\binom d2\MC(p),\qquad \HMC(p)\le\rho(p)^2.
+\]
+The homogenization factor counts positive ordered degree pairs $a+b\le d$; constant terms cost no products. This is total-degree homogenization, not free set-multilinearization.
+
+\begin{proposition}[A useful sharper comparison]\label{prop:cost}
+For every nonzero homogeneous target of degree at least two,
+\[
+\rho(p)\le E(p)+\HMC(p),\qquad \HMC(p)\ge\mu(p)+1.
+\]
+\end{proposition}
+\begin{proof}
+Project all input linear forms onto the essential-variable space while fixing $p$. In a degree-sorted homogeneous circuit take, for each $e\ge2$, the span of its product registers of degree $e$. Its generators satisfy \eqref{eq:states}; replace the top-degree span by $\C p$ and delete gates above degree $d$. These spaces have total noninput dimension at most the product count. Thus $\rho\le E+\HMC$, which gives the second inequality. This comparison was already present in Round 4's target branch and is made explicit here.
+\end{proof}
+
+\begin{lemma}[Triangular quadratic realization]\label{lem:quad}
+An admissible tuple with $s$ internal basis states has a realization
+\begin{equation}\label{eq:quad}
+y_j(z)=Q_j(z,y_{<j}(z)),\quad 1\le j\le s,\qquad
+p(z)=Q_0(z,y(z)),
+\end{equation}
+where each formal $Q_j,Q_0$ has ordinary total degree at most two. Conversely this assertion is used only in the forward direction; arbitrary quadratic registers need not respect the original grading.
+\end{lemma}
+\begin{proof}
+Choose bases of the internal $U_e$ and order them by increasing degree. A degree-one state is a linear form in $z$. Every higher basis state is a fixed linear combination of products of two earlier states or input linear forms. Substitute these linear forms to obtain a quadratic polynomial in the physical coordinates and earlier state symbols. The output has the same form. Multiple states in one degree depend only on lower degrees. Dense sums of products are not counted as single multiplication gates; the lemma concerns state coordinates.
+\end{proof}
+
+For reference, an explicit upper conversion is
+\begin{equation}\label{eq:uppercost}
+\HMC(p)\le\sum_{j=0}^{\mu(p)}\ceil{\frac{E(p)+j}{2}}
+=\floor{\frac{(E+\mu+1)^2}{4}}-\floor{\frac{E^2}{4}}.
+\end{equation}
+Indeed a weighted homogeneous quadratic expression in $q$ available coordinates splits into complementary-grade bilinear blocks and same-grade quadratic blocks. Rank factorization costs at most half the total participating coordinates, rounded up: opposite grades cost at most the smaller dimension; a rank-$r$ symmetric block over $\C$ costs $\ceil{r/2}$ products by pairing squares. Summing over internal states and the output proves \eqref{eq:uppercost}. It also explains why free state coordinates and product-gate counts are not exactly identical.
+
+\section{The forward--adjoint gradient-fiber theorem}\label{sec:bridge}
+\begin{lemma}[The isolated multihomogeneous count]\label{lem:bezout}
+In $\mathbb A^u\times\mathbb A^v$, let $u+v$ equations have bidegrees at most $(a_i,b_i)$. Their distinct isolated nonsingular common zeros number at most
+\[
+[S^uT^v]\prod_i(a_iS+b_iT).
+\]
+Components at infinity or other positive-dimensional components do not invalidate this bound.
+\end{lemma}
+\begin{proof}
+Bihomogenize each equation to a section of $\mathcal O(a_i,b_i)$ on $\mathbb P^u\times\mathbb P^v$. Perturb by general sections of the same bundles. For general data the proper intersection has the displayed top intersection number, since the Chow ring has $S^{u+1}=T^{v+1}=0$. Each isolated nonsingular affine zero of the unperturbed system persists as a distinct nearby zero by the implicit function theorem. Thus their number cannot exceed the general count. This suffices for every use below; an intersection-multiplicity version also holds. Classical bihomogeneous and Lagrange-system degree estimates are discussed in \cite{bezout,nie}.
+\end{proof}
+
+\begin{theorem}[Actual shared-state gradient fibers]\label{thm:bridge}
+Suppose \eqref{eq:quad} has $s$ internal quadratic states. Let $D\ge1$, $B\in\C^N$, $V:\C^D\to\C^N$, and $R:\C^N\to\C^D$. If
+\[
+R\nabla_zp(B+Vx)=c
+\]
+has $M$ distinct isolated nonsingular solutions, then
+\begin{equation}\label{eq:count}
+M\le2^s\binom{s+D}{D}.
+\end{equation}
+In particular, if this projected gradient is homogeneous of degree $\delta\ge1$ and has zero fiber $\{0\}$, then \eqref{eq:headline} holds for homogeneous $p$.
+\end{theorem}
+\begin{proof}
+Introduce independent adjoints $\lambda_1,\ldots,\lambda_s$ and the reverse equations
+\begin{equation}\label{eq:adjoint}
+\lambda_j=\partial_{y_j}Q_0+
+\sum_{k>j}\lambda_k\partial_{y_j}Q_k,
+\qquad j=s,s-1,\ldots,1.
+\end{equation}
+After substituting forward states, these determine a unique polynomial $\lambda(z)$ by reverse induction. Expanding the chain rule, starting at the last state, gives
+\begin{equation}\label{eq:gradient}
+\nabla_zp=\partial_zQ_0+\sum_{j=1}^s\lambda_j\partial_zQ_j.
+\end{equation}
+All partial derivatives on the right treat $z,y$ as independent. Only afterwards put $z=B+Vx$ and substitute states. This ordering accommodates arbitrary $R$, not only $V^{\mathsf T}$.
+
+The square lifted system consists of $s$ forward equations $y_j-Q_j=0$, $s$ equations \eqref{eq:adjoint}, and $D$ equations obtained by applying $R$ to \eqref{eq:gradient} and setting the result to $c$. Triangular elimination of $y$, then reverse triangular elimination of $\lambda$, identifies its affine solution scheme with the original gradient fiber. At a nonsingular isolated input solution the lifted point is unique and nonsingular: the eliminated blocks have diagonal ones, and the remaining Jacobian is the input fiber Jacobian.
+
+Group coordinates into $X=(x,y)$, with $D+s$ entries, and $\Lambda=\lambda$, with $s$ entries. Forward equations have bidegree at most $(2,0)$. All reverse equations and all output equations have bidegree at most $(1,1)$, because a derivative of a quadratic is affine-linear and adjoints occur linearly. Lemma~\ref{lem:bezout} yields
+\[
+M\le[S^{D+s}T^s](2S)^s(S+T)^{s+D}
+=2^s\binom{s+D}{D}.
+\]
+Lower-degree terms are padded by the two projective homogenizing coordinates. No genericity is asserted for the actual state coefficients.
+
+If $H$ is homogeneous of degree $\delta$ and $H^{-1}(0)=\{0\}$, its $D$ coordinates form a homogeneous system of parameters in $\C[x_1,\ldots,x_D]$, hence a regular sequence. The quotient Hilbert series is
+\[
+\frac{(1-t^\delta)^D}{(1-t)^D},\qquad
+\dim_\C\C[x]/(H)=\delta^D.
+\]
+Homogeneous lifts of a quotient basis generate $\C[x]$ over $\C[H]$ by degree induction. The $H_i$ are algebraically independent by finiteness and dimension, and comparison of Hilbert series makes this generating free module map an isomorphism. Thus $H$ is finite flat of degree $\delta^D$. Characteristic zero implies that a general fiber has exactly $\delta^D$ distinct nonsingular points. Apply \eqref{eq:count} and minimize $s=\mu(p)$.
+\end{proof}
+
+The condition on the zero fiber cannot be replaced by generic finiteness alone. For $H(x,y)=(x^2,xy)$, the generic fiber has size two, not $2^2$; the zero fiber contains the line $x=0$.
+
+\begin{corollary}[Exact and analytic inverses]\label{cor:inverse}
+Define
+\[
+\nu(D,\delta)=\min\left\{s\in\mathbb Z_{\ge0}:\delta^D\le2^s\binom{s+D}{D}\right\}.
+\]
+Then $\mu(p)\ge\nu(D,\delta)$. With $L=\log\delta$,
+\begin{equation}\label{eq:inverse}
+\nu(D,\delta)\ge D\pos{L-\log(1+L)-\log\ee}.
+\end{equation}
+In particular $\nu(D,\delta)=(1+o_{\delta\to\infty}(1))D\log\delta$, uniformly for $D\ge1$.
+\end{corollary}
+\begin{proof}
+The exact capacity is increasing with $s$. For $\tau=s/D$, the estimate $\binom{s+D}{D}\le[\ee(1+\tau)]^D$ gives
+\[
+L\le\tau+\log(1+\tau)+\log\ee.
+\]
+If $\tau\ge L$, \eqref{eq:inverse} follows; otherwise replace $\tau$ inside the logarithm by $L$. Conversely $s=\ceil{D\log\delta}$ already meets the capacity inequality. These two bounds prove the asymptotic. A sharper entropy form is $L\le\tau+(1+\tau)\log(1+\tau)-\tau\log\tau$, with $0\log0=0$.
+\end{proof}
+
+\section{General circuits and valid division}\label{sec:rational}
+\begin{corollary}[Direct ordinary multiplication bound]\label{cor:mc}
+Assume $H(x)=R\nabla p(B+Vx)$ is homogeneous of common degree $\delta\ge1$ and $H^{-1}(0)=\{0\}$. A nonaffine target then satisfies
+\[
+\MC(p)\ge1+\nu(D,\delta).
+\]
+No homogeneous-intermediate assumption is used.
+\end{corollary}
+\begin{proof}
+For an active multiplication sequence write $g_j=A_j(z,g_{<j})B_j(z,g_{<j})$ and the final output as an affine form in $z,g$. Remove trailing unused gates, so its coefficient of $g_m$ is nonzero. Substitute the last product into that output. The remaining $m-1$ registers are triangular quadratics and the resulting output is quadratic. Apply Theorem~\ref{thm:bridge} with $s=m-1$. All arbitrary affine operands, reuse, and nonhomogeneous cancellation remain intact.
+\end{proof}
+
+Specializing a rational circuit directly to $B+Vx$ is unsafe: all its denominators may vanish there. The next argument bounds the closed ambient gradient graph first.
+
+\begin{theorem}[A valid-division graph bound]\label{thm:rational}
+Let a valid rational program compute a polynomial $p\in\C[z_1,\ldots,z_N]$ with $m$ nonscalar multiplications/divisions, and free affine/scalar operations. Then
+\[
+\deg\Gamma_p\le2^m\binom{m+N}{N}.
+\]
+Consequently every finite homogeneous gradient slice of dimension $D$ and degree $\delta$ with origin-only zero fiber satisfies
+\begin{equation}\label{eq:validslice}
+\delta^D\le2^m\binom{m+N}{N}.
+\end{equation}
+The binomial contains the ambient dimension $N$, not the slice dimension $D$.
+\end{theorem}
+\begin{proof}
+Use one register $y_j$ per charged gate and encode it by
+\[
+C_j=y_j-A_jB_j=0\quad\hbox{or}\quad C_j=y_jB_j-A_j=0,
+\]
+where $A_j,B_j$ are affine-linear in physical inputs and earlier registers. The final output $o(z,y)$ is affine-linear. There is a nonempty principal open $\Omega\subset\mathbb A^N$ where every intermediate denominator is defined and nonzero. On its forward graph, $C_y$ is lower triangular with diagonal $1$ at products and $B_j\ne0$ at divisions. It is invertible.
+
+Introduce adjoints and gradient coordinates by
+\begin{equation}\label{eq:rationaladj}
+C_y^{\mathsf T}\lambda=o_y,\qquad
+w=o_z-C_z^{\mathsf T}\lambda.
+\end{equation}
+Implicit differentiation of $C(z,y(z))=0$ gives $y_z=-C_y^{-1}C_z$, and hence $w=\nabla p(z)$. Each point over $\Omega$ has a unique forward and adjoint lift, locally isomorphic to the polynomial gradient graph.
+
+Because $p$ is polynomial, $\Gamma_p$ is closed and isomorphic to $\mathbb A^N$. Its bad part over $\mathbb A^N\setminus\Omega$ has dimension at most $N-1$; its projective boundary also has dimension at most $N-1$. A general codimension-$N$ affine linear section therefore avoids both and meets $\Gamma_p$ in $\deg\Gamma_p$ distinct transverse points. Each lifts to a unique isolated nonsingular point of the register-adjoint system. Extra components on poles elsewhere are irrelevant to this isolated count.
+
+Group $X=(z,y)$, of dimension $N+m$, and $\Lambda=\lambda$, of dimension $m$. There are $m$ forward equations of bidegree at most $(2,0)$, $m$ adjoint equations of bidegree at most $(1,1)$, and $N$ section equations in $(z,w)$ which, after \eqref{eq:rationaladj}, have bidegree at most $(1,1)$. Thus
+\[
+\deg\Gamma_p\le[S^{N+m}T^m](2S)^m(S+T)^{m+N}
+=2^m\binom{m+N}{N}.
+\]
+
+For the lower bound, origin-only homogeneity gives a general slice fiber of $\delta^D$ distinct points as before. It is a finite affine linear section of $\Gamma_p$:
+\[
+z\in B+\im V,\qquad Rw=c.
+\]
+The zero-fiber condition forces $V$ injective and $R$ surjective: $Vx=0$ implies $H(x)=0$, and the finite dominant $H$ factors through $R$. Thus this section has the correct codimension $N$. The isolated-point form of linear-section B\'ezout gives $\delta^D\le\deg\Gamma_p$. This section is taken on the closed graph, so it may include inputs where the original rational program has poles.
+\end{proof}
+
+\textbf{Prior-work boundary.} Reverse differentiation and degree lower bounds are classical. Guo \cite{guo} uses $\deg\Gamma_p\le2^{3m}$ via Baur--Strassen and Strassen. The bihomogeneous number above is the same Lagrange/optimization-degree mechanism appearing in \cite{nie,bezout}; in quadratic constrained optimization the number $2^q\binom{n}{q}$ is classical. Our proof specifies an actual shared-register graph and its valid-domain handling. It should not be presented as the discovery of multihomogeneous B\'ezout or reverse differentiation.
+
+\section{Critical codimension and multiscale state cuts}\label{sec:bands}
+Write $\kappa(p)=\codim\Crit(p)$ in the ambient affine space. The following elementary cuts were the initial common candidate of this round; the graph theorem subsequently strengthened their asymptotic coefficient.
+
+\begin{proposition}[Band ideals and a logarithmic cost]\label{prop:bands}
+For every $t\ge2$ with $2t-2<d$, put $r_t=\sum_{e=t}^{2t-2}\dim U_e$. Then
+\[
+r_t\ge\ceil{\kappa(p)/2},\qquad
+\boxed{\mu(p)\ge\ceil{\kappa(p)/2}\floor{\log(d-1)}.}
+\]
+More precisely $r_t$ is at least the minimum number of products $q_ig_i$ representing $p$ with $\deg q_i\in[t,2t-2]$.
+\end{proposition}
+\begin{proof}
+Let $I_t$ be the homogeneous ideal generated by a basis of every $U_e$ in that band. Every $U_e$ with $e\ge t$ is contained in $I_t$: this is immediate in the band; if $e\ge2t-1$, every split $a+b=e$ has a child of degree at least $t$, and induction applies. In particular
+\[
+p=\sum_{i=1}^{r_t}q_ig_i,
+\quad \deg q_i\in[t,2t-2],\quad \deg g_i=d-\deg q_i>0.
+\]
+The common zero locus of all $q_i,g_i$ lies in $\Crit(p)$ by differentiation. It contains the origin and has codimension at most $2r_t$ by the height theorem. Thus $\kappa\le2r_t$. The bands $[2^j+1,2^{j+1}]$ for $0\le j<\floor{\log(d-1)}$ are disjoint internal grades. Summation proves the bound. The displayed product expression proves the degree-restricted-strength assertion. The basic singular-locus strength principle is classical; related layer sums for ABPs are in \cite{ggil}, without an automatic same-cost transfer to general circuits.
+\end{proof}
+
+\begin{proposition}[An ideal-square bound]\label{prop:square}
+For every homogeneous $p$ of degree $d\ge4$, $\mu(p)\ge\kappa(p)$.
+\end{proposition}
+\begin{proof}
+Let $I$ be generated by all states of degrees $2,\ldots,d-2$. Coherence gives $U_{d-1}\subset I$, since $d-1\ge3$ and each product split has a child of degree at least two. The output can be written as a sum of products with both factors of degree at least two, plus $\sum_i L_ic_i$ with $c_i$ a basis of $U_{d-1}$. Set $J=I+(L_i)_i$. Every term lies in $J^2$. There are at most $\mu$ generators of $J$, and $p\in J^2$ implies $V(J)\subset\Crit(p)$. Positive-degree generators make $J$ proper. Height gives $\kappa\le\mu$. The cubic exception is essential: smooth Fermat cubics have $\mu=\ceil{N/2}$.
+\end{proof}
+
+\begin{proposition}[A native gradient slice]\label{prop:kappaslice}
+Every homogeneous $p$ of degree $d\ge2$ has a homogeneous projected-gradient slice of dimension $\kappa(p)$ and degree $d-1$, with zero fiber $\{0\}$. Consequently
+\begin{equation}\label{eq:kappagrad}
+\mu(p)\ge\nu(\kappa(p),d-1).
+\end{equation}
+\end{proposition}
+\begin{proof}
+A general projective $(\kappa-1)$-plane avoids $\mathbb P(\Crit p)$: their dimension sum is $N-2$. Let $V:\C^\kappa\hookrightarrow\C^N$ describe such a plane. Then $g(x)=\nabla p(Vx)$ has no nonzero common zero. In the space of $\kappa\times N$ matrices $R$, the incidence $\{(R,[x]):Rg(x)=0\}$ has dimension at most $\kappa N-1$, since for fixed $[x]$ its $\kappa$ conditions are independent. Projection is closed because projective space is proper. A general $R$ avoids it, so $R\nabla p(Vx)$ has only the origin over zero. Apply Theorem~\ref{thm:bridge}. This is the finite-gradient-slice argument used in \cite{guo}, stated here with the exact state-cost consequence.
+\end{proof}
+
+\section{Permanent geometry: an attributed reconstructed input}\label{sec:xie}
+For row/column sizes $u,v$, let $V_h(u,v)$ be the zero locus of all $h\times h$ permanents. We use the following existing dimension theorem \cite{xie}, reconstructing its dimension branch, not claiming a new proof of its stronger reducedness assertions.
+\begin{theorem}[Xie, proper subpermanent dimensions]\label{thm:xie}
+Over $\C$, if $1\le h\le\min(u,v)$ and $h<\max(u,v)$, then
+\[
+\dim V_h(u,v)=\max(u,v)(h-1).
+\]
+In particular $\kappa(\per_n)=2n$ for $n\ge2$.
+\end{theorem}
+\begin{proof}[Reconstruction of the dimension argument]
+Highest-degree parts in a chosen variable block cannot decrease the zero-locus dimension. To see this, scale those variables by a parameter $\varepsilon$, take the closure of the scaled variety, and set $\varepsilon=0$. The nonempty special fiber has dimension at least that of the original component by the principal ideal theorem, and lies in the zero set of the highest parts. Variables of weight zero are unchanged.
+
+On a nonzero-entry chart of a square $n\times n$ matrix, normalize the pivot to one and write
+\[
+X=\begin{pmatrix}Y&u\\v^{\mathsf T}&1\end{pmatrix}.
+\]
+The chart is $\mathbb G_m$ times this normalized chart. Put $p_{A,B}=\per Y[A,B]$. Adjoining the pivot to equal-size sets gives
+\[
+P_{A,B}=p_{A,B}+\sum_{i\in A,j\in B}u_iv_jp_{A\setminus i,B\setminus j}.
+\]
+For $|A|=h-1,|B|=h$, let $R_{A,B}$ be the permanent using the pivot row and not its column. Expansion gives the cubic border relation
+\begin{equation}\label{eq:cubic}
+\sum_{j\in B}v_jP_{A,B\setminus j}-R_{A,B}
+=2\sum_{i\in A,\{j,\ell\}\subset B}
+u_iv_jv_\ell p_{A\setminus i,B\setminus\{j,\ell\}}.
+\end{equation}
+The factor two comes from the two orders of $j,\ell$; there is a transposed relation. This explains the characteristic-two exclusion in the external theorem.
+
+Induct simultaneously on $n$ for all $h<n$. Write $m=n-1$, $r=h-2$, $k=n-h+1=m-r\ge2$. Give $Y$ weight one and the border weight zero. Highest parts of the pivot permanents put $Y$ in $V_{h-1}(m,m)$; retain also the homogeneous cubic-border sums in \eqref{eq:cubic}. On the open base where some $r$-permanent $c=p_{R,T}$ is nonzero (take $c=1$ if $r=0$), fix the $2r$ border coordinates indexed by $R,T$. The remaining $k+k$ coordinates have highest equations
+\[
+c\,u_iv_jv_\ell=0\ (j\ne\ell),\qquad
+c\,u_iu_{i'}v_j=0\ (i\ne i').
+\]
+Their zero locus has dimension $k$: either one whole border vector vanishes, or both have support at most one, giving pieces of dimension at most two. A second highest-part comparison bounds this border fiber by $2r+k=2m-k$.
+
+The base has codimension $mk$ by induction, so this open part has codimension at least $mk+k=nk$. The remaining base $V_{h-2}(m,m)$ has codimension $m(k+1)$, which suffices even with all border coordinates free because $m(k+1)-nk=h-2\ge0$. For $h=2$ that remaining case is absent. Restoring the pivot coordinate gives dimension at most $n^2-nk=n(h-1)$. Matrices supported on $h-1$ rows attain equality. The $h=1$ case starts the induction. For a rectangle with $u\le v$, append zero rows and embed into the square $v\times v$ case; the same support subspace gives equality. Finally the first derivatives of $\per_n$ comprise all $(n-1)$-permanents, so the critical codimension is $2n$.
+\end{proof}
+
+This yields $\mu(\per_n)\ge n\floor{\log(n-1)}$ and $\mu(\per_n)\ge\nu(2n,n-1)$, before the stronger affine block slice is used. Ordinary strength equals $n$: the lower bound is $\kappa/2$, and first-row expansion has $n$ products. These are attributed consequences of the external dimension theorem.
+
+\section{The matching-minor affine gradient slice}\label{sec:block}
+This section reconstructs the geometric input in Guo \cite[Sections 3--5]{guo}; its block construction is explicitly credited there to the earlier \emph{Ten Advances} manuscript. We use neither its separate smooth-slice formal development nor a border-determinantal-complexity lower bound in this section.
+
+For a $t\times s$ variable matrix $X$, define the size-$a$ matching sum
+\[
+M_{t,s,a}(X)=\sum_{|I|=|J|=a}\per X[I,J],\qquad
+3\le a\le\min(t,s).
+\]
+Set
+\begin{equation}\label{eq:budget}
+R_{t,a}=\sum_{h=1}^{a-1}\min\left\{\binom th,\binom t{a-h}\right\}.
+\end{equation}
+
+\begin{lemma}[Matching-minor critical dimension]\label{lem:matching}
+\[
+\dim\Crit(M_{t,s,a})\le R_{t,a}+s(a-2).
+\]
+\end{lemma}
+\begin{proof}
+Fix column $c$ and put $u_i=x_{ic}$. For a row-deletion set $S$, splitting matchings by use of this column gives
+\[
+F_{\ell,S}=G_{\ell,S}+\sum_{j\notin S}u_jG_{\ell-1,S\cup j},
+\]
+where $F$ uses all columns and $G$ omits $c$. Set $u_J=\prod_{j\in J}u_j$, $M_0=1$, and $M_\ell=0$ at impossible matching sizes. Inverting the nilpotent second operator gives, with $q=a-1$,
+\begin{equation}\label{eq:matchingder}
+\partial_{ic}M_{t,s,a}=
+\sum_{r=0}^q(-1)^rr!
+\sum_{\substack{J\subset[t]\setminus i\\|J|=r}}
+u_JM_{q-r}(X_{\widehat{\{i\}\cup J}}).
+\end{equation}
+The last term is $(-1)^qq!e_q(u_{[t]\setminus i})$. At deletion size $h<a$, the shared coefficients $A_S=M_{a-h}(X_{\widehat S})$ are linear images of row-set matching weights $w_I$:
+\[
+A_S=\sum_{I\cap S=\varnothing}w_I,\qquad |S|=h,\ |I|=a-h.
+\]
+Their joint vector therefore lies in a space of dimension at most $\min\{\binom th,\binom t{a-h}\}$. Introduce coordinates $z$ for each such vector space, common to all columns, and impose the reconstructed derivative equations \eqref{eq:matchingder} in independent column vectors $u^{(c)}$ and $z$. The resulting incidence ring surjects onto the actual critical-locus ring.
+
+Adjoin parameters $y_{c,j}=e_j(u^{(c)})$, $1\le j<q$. Filter by column-variable degree, with parameters degree zero. The derivative equations express $e_q(u_{[t]\setminus i})$ in smaller filtered degree. Since
+\[
+\sum_i e_q(u_{[t]\setminus i})=(t-q)e_q(u),\qquad
+e_q(u_{[t]\setminus i})=\sum_{j=0}^q(-u_i)^j e_{q-j}(u),
+\]
+and $t-q\ne0$, first reduce $e_q(u)$ and then each $u_i^q$ to filtered degree at most $q-1$. Repeated total-degree reduction spans the incidence ring by monomials with each column-variable exponent $<q$, over the parameter ring $\C[z,y_{c,j}]$. It is finite over that ring, whose dimension is at most $R_{t,a}+s(q-1)$. Quotients cannot increase dimension, proving the claim. The independent-vector parameter relaxation is an upper bound; no false algebraic independence of actual deletion vectors is assumed.
+\end{proof}
+
+\begin{lemma}[Root-of-unity block selector]\label{lem:selector}
+Let $b\ge1$, $r=bt$, and $n=r+s-a$. There is an affine matrix map $X\mapsto\mathcal B(X)\in\operatorname{Mat}_n$, in $b$ disjoint $t\times s$ blocks, such that
+\[
+\per\mathcal B(X)=c\sum_{h=1}^b\lambda_hM_{t,s,a}(X^{(h)}),
+\qquad c\lambda_h\ne0.
+\]
+\end{lemma}
+\begin{proof}
+Partition the $r$ upper rows into blocks $R_h$ of size $t$. Make a constant $r\times(r-a)$ matrix $U$ with $t-a$ copies of each block-indicator column and, for every $2\le h\le b$, the $a$ columns
+\[
+\mathbf1_{R_1\cup\cdots\cup R_{h-1}}+2\zeta^j\mathbf1_{R_h},\qquad 0\le j<a,
+\]
+where $\zeta$ is a primitive $a$th root. Set $\theta=(-1)^{a+1}2^a$ and
+\[
+\mathcal B(X)=\begin{pmatrix}X&U\\\mathbf1&0\end{pmatrix},
+\]
+with $s-a$ lower rows. In the square-zero algebra $\C[z_1,\ldots,z_r]/(z_i^2)$ put $y_h=\sum_{i\in R_h}z_i$ and $Y_h=\sum_{g\le h}y_g$. The product of column forms of $U$ is
+\[
+\left(\prod_h y_h^{t-a}\right)\prod_{h=2}^b(Y_{h-1}^a+\theta y_h^a)
+=\sum_h\lambda_h y_h^{t-a}\prod_{g\ne h}y_g^t,
+\]
+where $\lambda_1=\theta^{b-1}$ and $\lambda_h=\theta^{b-h}(1+\theta)^{h-2}$ for $h\ge2$. For the induction, if a previous block is filled to power $t$, any further factor containing its variable vanishes; only the previously deficient block can receive the next $a$ powers. At step $h$, each old coefficient is multiplied by $\theta$, while the new deficient-block coefficient is the sum of the preceding coefficients. That sum equals $(1+\theta)^{h-2}$, proving the formula. Both $\theta$ and $1+\theta$ are nonzero.
+
+Square-zero coefficients of products of column forms are permanents. Thus a maximal minor of $U$ vanishes unless its $a$ omitted rows lie in one block; in that case its value is $\lambda_h(t-a)!(t!)^{b-1}$. Expansion along the lower all-ones rows now gives the matching sums, with $c=(s-a)!(t-a)!(t!)^{b-1}$.
+\end{proof}
+
+\begin{theorem}[An explicit family of admissible gradient slices]\label{thm:block}
+Let $n=bt+s-a$ and
+\begin{equation}\label{eq:Dblock}
+D=b\{s(t-a+2)-R_{t,a}\}>0,\qquad \delta=a-1.
+\end{equation}
+Then $\per_n$ admits an affine projected-gradient slice of dimension $D$, degree $\delta$, with zero fiber $\{0\}$.
+\end{theorem}
+\begin{proof}
+The block polynomial $P=\per\mathcal B(X)$ has $bts$ variables and a critical locus of dimension at most $b\{R_{t,a}+s(a-2)\}$, since its nonzero-weight summands are in disjoint variables. Proposition~\ref{prop:kappaslice}'s projective-avoidance proof applies to any dimension up to the critical codimension, giving linear $W,Q$ with $Q\nabla P(Wx)$ origin-only. Write $\mathcal B(X)=B+TX$. The chain rule gives
+\[
+Q\nabla P(Wx)=QT^{\mathsf T}\nabla\per_n(B+TWx).
+\]
+This is the required full physical gradient slice. Affine monotonicity of the homogeneous state invariant is not assumed or needed.
+\end{proof}
+
+\section{Quantitative permanent consequences and comparison}\label{sec:perconsequences}
+Theorem~\ref{thm:block} combined with the forward--adjoint theorem gives the exact finite-parameter inequalities
+\begin{equation}\label{eq:perfinite}
+(a-1)^D\le2^{\mu(\per_n)}\binom{\mu(\per_n)+D}{D},\qquad
+(a-1)^D\le2^m\binom{m+n^2}{n^2}
+\end{equation}
+for every valid rational permanent program of cost $m$. Division-free cost satisfies the stronger direct $(m-1,D)$ version.
+
+For sufficiently large $n$, set
+\[
+\ell=\log n,\quad\lambda=\log\ell,\quad
+t=\floor{\ell-4\lambda},\quad a=\floor{t/\lambda},\quad
+b=\floor{n/(2t)},\quad s=n-bt+a.
+\]
+Then $bt=n/2+O(t)$, $s=n/2+O(t+a)$, and $bts=(1/4+o(1))n^2$. Since $R_{t,a}\le2^t-1\le n/\ell^4$,
+\[
+\frac{b\{R_{t,a}+s(a-2)\}}{bts}
+\le\frac{2}{t\ell^4}+\frac1\lambda=o(1).
+\]
+Thus
+\begin{equation}\label{eq:asymblock}
+D=(1/4-o(1))n^2,\qquad
+\log\delta=\lambda-\log\lambda+o(1)=(1-o(1))\log\log n.
+\end{equation}
+Corollary~\ref{cor:inverse} immediately proves the $\mu$ liminf in \eqref{eq:perheadline}. It also proves the same leading constant for ordinary $\MC$ directly, not by dividing an $\HMC$ bound by $\binom n2$.
+
+For valid division put $N=n^2$, $L_n=\log\log n$. If $m>NL_n$, the desired asymptotic lower bound is immediate. Otherwise
+\[
+\log\binom{m+N}{N}\le N\log\{\ee(1+m/N)\}=O(N\log L_n)=o(NL_n).
+\]
+Taking logarithms of \eqref{eq:perfinite} and using \eqref{eq:asymblock} yields
+\[
+m\ge D\log\delta-o(NL_n)=(1/4-o(1))n^2\log\log n.
+\]
+This proves the valid-division liminf with the stated cost model. Since $E(\per_n)=n^2$,
+\[
+\rho(\per_n)=n^2+1+\mu(\per_n)
+\ge n^2+1+(1/4-o(1))n^2\log\log n.
+\]
+
+\textbf{Comparison.} Guo's classical criterion gives $m\ge(D/3)\log\delta$, hence leading $1/12$ on the same block family. The leading $1/4$ here comes from the multihomogeneous state-adjoint count. This is an independently checked derivation of a constant refinement, not a claim of a new order of growth or a separation. Stronger $n^2\log n$ statements already appear in Guo's version 2 with distinct smooth-slice inputs; those inputs are treated separately below.
+
+The exact inverse $\nu(D,\delta)$ and the rational inequality in \eqref{eq:perfinite} can be evaluated with integers. Their numerical values at modest $n$ should be compared with the elementary input/Hessian baseline, rather than advertised as an improvement at every finite size.
+
+\section{A stronger imported smooth-slice corollary}\label{sec:imported}
+This section is an explicitly attributed theorem-dependent extension, not part of the fully reconstructed matching-minor route. The source audit is in \texttt{agents/smooth\_slice5.md}. Its frozen theorem statements, proof terms and composition have been inspected; a full Lean build and complete imported proof closure are not claimed here.
+
+\textbf{Imported small-slice statement.} For $\kappa\ge128$, put
+\[
+q=\floor{(\kappa-1)/3},\quad r=\kappa-2q,\quad
+D=\floor{\binom{q+2}{2}/18}.
+\]
+The smaller formal-source slice discussed in Guo \cite[Section 6.1]{guo} gives, for $n\ge11\kappa-2q$, an affine map $\Phi:\C^D\to\operatorname{Mat}_n$ such that $\per_n\circ\Phi$ is a nonzero homogeneous degree-$r$ form with critical locus $\{0\}$. This is distinct from the larger printed Proposition 7.3.
+
+Taking $\kappa=\floor{3(n-2)/31}$ gives $D/n^2\to1/34596$ and $(r-1)/n\to1/31$. Applying the already proved state and rational graph bounds gives, \emph{under this imported slice theorem},
+\begin{equation}\label{eq:imported}
+\liminf\frac{\mu(\per_n)}{n^2\log n}\ge\frac1{34596},\qquad
+\liminf\frac{\Ldiv(\per_n)}{n^2\log n}\ge\frac1{34596}.
+\end{equation}
+For the rational bound, the binomial error is $O(n^2\log\log n)=o(n^2\log n)$ when $m=O(n^2\log n)$; larger $m$ is immediate. No theorem about border determinantal complexity has been silently transferred to circuit complexity: the precise imported input is the smooth affine slice, followed by this report's circuit theorem.
+
+The larger printed slice, with dimension asymptotic to $\kappa^2/100$, would analogously give leading $9/96100$ using $\kappa\sim3n/31$. That numerical consequence remains conditional on the separate printed slice proposition and is not used elsewhere. It is recorded only to prevent conflating the two source assumptions.
+
+\section{Controls and exact counterexamples}\label{sec:controls}
+\subsection{Independent powers versus a reused radial state}
+For the Fermat form $F_{N,d}=\sum_{i=1}^N x_i^d$, the full gradient has isolated zero and degree $d-1$, so
+\[
+\mu(F_{N,d})\ge\nu(N,d-1)
+\ge N\pos{\log(d-1)-\log(1+\log(d-1))-\log\ee}.
+\]
+An addition chain for $d$ gives $N$ states at each internal chain degree and a single summed output, hence $\mu(F_{N,d})\le N(\ell(d)-1)$. For $d=2^h$ this becomes
+\[
+N\{h-\log h-O(1)\}\le\mu(F_{N,2^h})\le N(h-1),
+\quad\mu(F_{N,2^h})=(1+o_h(1))Nh
+\]
+uniformly in $N$. The bound quantifies why arbitrary mixed shared states cannot asymptotically remove all independent power-chain costs.
+
+For $q_N=\sum_i x_i^2$, Round 4 gives $\mu(q_N^{2^h})=h$. For any exponent $a\ge2$,
+\[
+\nabla q_N^a=2a q_N^{a-1}z,\qquad\Crit(q_N^a)=V(q_N).
+\]
+Over $\C$ this hypersurface has nonzero isotropic points when $N\ge2$. Any affine projected gradient slice of degree $>1$ in $D\ge2$ variables contains the zero locus of the nonconstant pulled-back $q_N$, so cannot have zero fiber only the origin. If that pullback is constant, the projected gradient is at most affine-linear. Large Gaussian/catalecticant ranks therefore do not violate the theorem. The real-only observation $q_N(x)=0\Rightarrow x=0$ would be an invalid substitute for the required complex condition.
+
+\subsection{Ambient differentiation and circuit poles}
+Let $p(z,x)=\sum_{i=1}^s z_ix_i^a$. On the slice $z=0$, the restricted polynomial is identically zero, but projecting the ambient gradient onto the $z$ coordinates gives $(x_i^a)_i$, with finite degree $a^s$. This tests the necessity of the order ``differentiate first, restrict second.''
+
+A valid rational program may compute $x^3$ as $(z x^3)/z$. It is undefined on the slice $z=0$, although the resulting polynomial gradient is defined there. Theorem~\ref{thm:rational} handles this by bounding the ambient closed graph on a generic pole-free section first. Replacing $N$ by $D$ in its count without another argument would discard this distinction.
+
+For determinant with $n\ge2$, the full affine gradient is the adjugate map up to transpose and has generic degree $n-1$: for invertible $W$, $\operatorname{adj}Z=W$ implies $Z=tW^{-1}$ and $t^{n-1}=\det W$. Thus a large ambient variable count or derivative-space dimension alone does not force large gradient-fiber degree. We do not assert that all mixed slices of determinant have this small degree.
+
+\subsection{Permanent jets: exact generator counts and reduced components}
+For $2\le k\le n$, let $\sigma_k(\per_n)$ be the least number of homogeneous generators of a proper ideal $J$ with $\per_n\in J^k$. Then
+\begin{equation}\label{eq:sigmak}
+\boxed{\sigma_k(\per_n)=kn.}
+\end{equation}
+Indeed all derivatives of order $k-1$ lie in $J$. They comprise all $(n-k+1)$-permanents, whose common zero locus has codimension $kn$ by Theorem~\ref{thm:xie}; height forces at least $kn$ generators. Conversely the entries of any chosen $k$ rows generate an ideal with $kn$ generators, and every permanent monomial lies in its $k$th power. The case $k=1$ is excluded: a principal ideal already contains $\per_n$.
+
+At the point with those $k$ rows zero and all other entries one, the order-$(k-1)$ derivative ideal is generically the reduced row ideal. To see this, differentiate once in each of $k-1$ zero rows, using distinct columns. Write $Y$ for the other $n-k$ rows. For a remaining zero row $i$, the derivative is exactly linear in that row, namely $\sum_{j\notin S}u_{ij}\per(Y_{\widehat{S\cup\{j\}}})$. At the chosen point this is
+\[
+(n-k)!\sum_{j\notin S}u_{ij},\qquad |S|=k-1.
+\]
+These complement-incidence vectors span $\C^n$: pairwise differences span $e_a-e_b$, and any vector has nonzero coordinate sum $n-k+1$. Choose $n$ independent forms for each zero row. Their coefficient matrix remains invertible on an open chart of the other rows, proving equality with the row ideal by localization. Thus local thickness can be one at every jet order. For $k=2$ the transverse Hessian is $(n-2)!\left(\begin{smallmatrix}0&J-I\\J-I&0\end{smallmatrix}\right)$, of rank $2n$.
+
+This does not imply that the full gradient ideal is radical. For $\per_3$ with variables arranged as $\left(\begin{smallmatrix}a&b&c\\d&e&f\\g&h&i\end{smallmatrix}\right)$, let $I$ be the nine $2\times2$ permanents and $m=aei$. Modulo $I$, both $bfg$ and $cdh$ equal $m$, while
+\[
+m^2=(ae)(ei)(ai)\equiv-(bd)(fh)(cg)=-(bfg)(cdh)\equiv-m^2.
+\]
+Thus $m^2=0$. But $m\notin I$: the degree-three functional assigning $\operatorname{sgn}\pi$ to each transversal monomial and zero to all others annihilates every quadratic permanent times a linear form, and takes value one on $m$. This exact nilpotent is a warning to retain scheme length when counting a zero fiber.
+
+\section{Joint profile information and its limitation}\label{sec:profile}
+There is a refinement beyond separate band marginals. For a degree support $A=\{e:\dim U_e>0\}$ and an internal subset $S\subset A\setminus\{1,d\}$, let $I_S$ be generated by states in those degrees. Define
+\[
+v_S(1)=0,\quad
+v_S(e)=\max\left\{\mathbf1_{e\in S},\ 
+\min_{\substack{a+b=e\\a,b\in A}}(v_S(a)+v_S(b))\right\}.
+\]
+A nonzero admissible grade has a valid lower split. Induction using the coherent inclusions shows $U_e\subset I_S^{v_S(e)}$: product sums give the minimum valuation, and membership in the generator ideal gives the other bound. If $v_S(d)\ge k\ge2$, \eqref{eq:sigmak} forces, for permanent,
+\begin{equation}\label{eq:jetprofile}
+\sum_{e\in S}\dim U_e\ge kn.
+\end{equation}
+For example, for even $n\ge4$, if the noninput support is even, every degree-$n$ output is a homogeneous degree-$n/2$ polynomial in the common quadratic states. Then $\dim U_2\ge n^2/2$. More generally $\per_n=P(q_1,\ldots,q_r)$ with all $q_i$ of degree $b$ and $P$ homogeneous of degree $k=n/b\ge2$ implies $r\ge nk=n^2/b$.
+
+These inequalities do not certify superpolynomial cost even if all $S,k$ are used. With full degree support, the split $e=1+(e-1)$ ensures $v_S(e)\le1$ for every internal $S$. Thus all higher-adic tests are vacuous on that support. The numerical profile $r_1=n^2$, $r_e=n$ for $2\le e<n$, $r_n=1$ satisfies every codimension-based band inequality and, for $n\ge4$, the ideal-square bound. Its total width is $2n^2-2n+1$. This is a feasible profile of a necessary-condition relaxation, \emph{not} an actual realization of permanent. It does not assert feasibility of actual degree-band strength bounds, which may be stronger. Controlling the actual joint maps remains essential.
+
+\section{The function--representation--operator interpretation}\label{sec:fro}
+The new bridge extends the original paradigm from positive moment ranks to an actual differential graph. Its objects are:
+\begin{center}\small
+\begin{tabular}{L{.18\linewidth}L{.73\linewidth}}\toprule
+Function data & The target $p$, its actual coordinate functions $y(z)$, and projected full gradient $R\nabla p(B+Vx)$.\\
+Representation & Physical $GL_N$ changes of variables; state-basis groups $\prod_eGL(U_e)$, acting contragrediently on adjoints.\\
+Operator & The actual Jacobian and its adjoint resolvent, not a generic map with the same character.\\
+Cost & Number of shared internal coordinates in a quadratic graph presentation; arithmetic gates require the separately proved conversions.\\\bottomrule
+\end{tabular}
+\end{center}
+For the polynomial realization, let $J=\partial_yQ$ (strictly lower triangular), $P=\partial_zQ$, and let $q_y,q_z$ be the output partial gradients. Then
+\begin{equation}\label{eq:operator}
+\lambda=(I-J^{\mathsf T})^{-1}q_y,
+\qquad\nabla p=q_z+P^{\mathsf T}(I-J^{\mathsf T})^{-1}q_y.
+\end{equation}
+The inverse is a finite sum $\sum_{a=0}^{s-1}(J^{\mathsf T})^a$. Each summand traverses actual shared paths; coefficients and cancellations are retained. A state basis change $y'=Sy$ transforms adjoints by $\lambda'=S^{-\mathsf T}\lambda$, preserving the cotangent pairing. Physical coordinate changes act on gradients contragrediently. The graph and its counting degree are invariant statements.
+
+In the homogeneous origin-only setting of Theorem~\ref{thm:bridge}, the coordinate algebra of every fiber
+\[
+A_c=\C[x]/(H-c)
+\]
+has dimension $\delta^D$ by finite flatness. Multiplication by $g\in A_c$ is a concrete linear operator on $A_c$, and $g\mapsto M_g$ is an injective algebra map because $M_g1=g$. Thus the function algebra has an exact operator realization; it need not be semisimple on the zero fiber. This is why nilpotents and compatible multiplication relations contain information lost by simply counting distinct outcomes or isotypic dimensions.
+
+The compatible ideal-band decomposition also has a precise Clifford/Koszul realization. If $p=\sum_iq_ig_i$, put on $\Lambda^\bullet\C^r$
+\[
+\mathcal D=\sum_i(q_i\varepsilon_i+g_i\iota_i).
+\]
+The anticommutation identities $\varepsilon_i\iota_j+\iota_j\varepsilon_i=\delta_{ij}$ give $\mathcal D^2=pI$. This is a matrix factorization retaining actual coefficient maps. Unrestricted factorization rank alone is insufficient: Euler already gives a length-$N$ product expression for every form. Degree bands, shared transitions and actual chain maps must remain in the model. Connections to Ulrich/matrix-factorization complexity \cite{ulrich} are antecedents, not a lower-bound conclusion from the displayed identity alone.
+
+\subsection{Controlled specialization and border scope}
+\begin{proposition}[Gradient-graph degree under specialization]\label{prop:border}
+Fix $N$ and a bounded polynomial output degree. In a coefficientwise algebraic specialization $p_\varepsilon\to p_0$,
+\[
+\deg\Gamma_{p_0}\le\deg\Gamma_{p_{\mathrm{generic}}}.
+\]
+Consequently the graph-degree bound of Theorem~\ref{thm:rational} holds on the coefficient-space closure of the fixed-cost valid-division class, at bounded output degree.
+\end{proposition}
+\begin{proof}
+It suffices to work over the DVR $A=\C[[\varepsilon]]$, after a finite parameter extension if necessary. The affine graph ring is $\mathfrak R=A[z,w]/(w-\nabla p_\varepsilon)\simeq A[z]$. Filter it by degree in the displayed graph coordinates. Its Rees algebra $\bigoplus_{j\ge0}F_j\mathfrak R\,s^j$ is a finitely generated graded subalgebra of $A[z,s]$, generated in degree one by $s,z_is,w_is$. It is $A$-torsion-free, hence flat over the DVR. Its Proj is a flat projective graph closure. The $s\ne0$ chart is exactly the affine graph over $A$, so the special projective fiber contains the projective closure of $\Gamma_{p_0}$ as an $N$-dimensional component of positive multiplicity. Flatness preserves the Hilbert polynomial and total top-dimensional degree. Therefore its degree cannot be smaller than that component's degree.
+
+At fixed cost and bounded output degree, the circuit-output class is constructible: finitely many operation patterns have finitely many scalar parameters; nonzero denominator-polynomial conditions are open coefficient conditions, and clearing denominators equates finitely many polynomial coefficients. A boundary point can be approached along an algebraic curve with generic point in this class, and a finite extension lifts generic circuit parameters if needed. Apply the generic graph bound and the specialization inequality.
+\end{proof}
+This gives a border extension of the degree obstruction, with no explicit coefficient-equation degree. The conic output class then has an existential homogeneous separating equation whenever this obstruction excludes a target. It does not construct an efficiently usable equation, a particular Schur block, or a superpolynomial lower bound.
+
+\section{Precisely what remains open}\label{sec:ceiling}
+\begin{proposition}[Ceiling of the single-gradient-degree certificate]
+For polynomial degree $d$ in $N$ physical variables, every origin-only homogeneous affine projected-gradient slice has $D\le N$ and $\delta\le d-1$. Therefore
+\[
+\nu(D,\delta)\le\ceil{D\log\delta}\le\ceil{N\log(d-1)}.
+\]
+The scalar certificate of Theorem~\ref{thm:bridge}, even optimized over all such slices, can yield at most $O(N\log d)$ as its lower-bound value. It alone cannot give superpolynomial lower bounds when $N,d$ are polynomial in the family parameter.
+\end{proposition}
+\begin{proof}
+If $Vx=0$, then $H(x)=H(0)=0$, so origin-only implies injectivity of $V$. Affine substitution and linear projection do not increase the gradient degree. Finally $s=\ceil{D\log\delta}$ makes $2^s\ge\delta^D$, already satisfying the necessary capacity inequality.
+\end{proof}
+This is a ceiling for this proof mechanism, not an upper bound on actual circuit complexity. Likewise the block construction in Section~\ref{sec:block} has its own smaller ceiling: positivity requires $R_{t,a}<s(t-a+2)\le tn\le n^2$, while $R_{t,a}\ge\binom{t}{\floor{a/2}}\ge2^a/(a+1)$. Thus $a=O(\log n)$, $D\le(1/4+o(1))n^2$, and this block family gives only $n^2\log\log n$ order through the scalar count. An imported degree-$\Theta(n)$ slice can reach $n^2\log n$, still polynomial.
+
+Nor can one amplify by multiplying disjoint copies without a new theorem. For $p_h=x^{2^h}$ and $q_h=y^{2^h}$,
+\[
+\rho(p_h)=\rho(q_h)=h+1,\qquad
+\rho(p_hq_h)=h+3,
+\]
+because the product is $(xy)^{2^h}$ and the degree/essential-variable lower bound matches its shared construction. Thus $\mu(p_hq_h)=h$ versus $\mu(p_h)=\mu(q_h)=h-1$; even naive additivity fails for $h\ge3$.
+
+The remaining proof obligations are now sharper:
+\begin{enumerate}
+\item Find an obstruction to \emph{actual joint state realizations} that is stronger than scalar gradient degree, unweighted ideal powers and separate profile codimensions.
+\item Prove its circuit-side bound uniformly in growing degree, state budget and analysis order, retaining all lifts and cancellations.
+\item Prove permanent violates the same bound at a growing effective exponent; evaluate determinant, IMM and cheap radial powers at certified budgets.
+\item If using coefficient equations, intersect actual kernels over every legal profile. A common equation separates a closure; an exact fiber-emptiness proof is a distinct route.
+\end{enumerate}
+For a candidate $T_k(p)\le C(N,d,k)(\MC(p)+1)^{b(k)}$ and target lower bound $T_k(\per_n)\ge n^{a(k)}$, the useful exponent is $(a(k)-\log_nC)/b(k)$. It must grow without bound to reach VP/VNP. Large target rank alone does not ensure this.
+
+\section{Literature scope, verification, and handoff}
+The search included arithmetic lower bounds, strength/ABPs, permanental varieties, elimination theory, constrained optimization, automatic differentiation, conormal geometry, matrix factorizations and formalized geometry. Primary-source provenance is recorded in \texttt{SOURCES.tsv}; detailed independent derivations are in \texttt{agents/}. The foundational dependencies are standard dimension theory, regular sequences, characteristic-zero separability and multihomogeneous isolated-point B\'ezout. Proof reconstruction and finite regression checks do not establish priority or external peer validation.
+
+\begin{center}\small
+\begin{tabular}{L{.25\linewidth}L{.38\linewidth}L{.27\linewidth}}\toprule
+Primary source & Transfer used & Boundary\\\midrule
+Fijalkow et al. \cite{hankel} & Tree/context Hankel state language & All compatible lifts required.\\
+Gesmundo et al. \cite{ggil} & Degree-restricted strength, singular loci & ABP layer sum is not a general circuit theorem.\\
+Nie--Ranestad \cite{nie}; Safey El Din--Tr\'ebuchet \cite{bezout} & Lagrange systems, bihomogeneous degree counts & Actual graph lift and isolated points verified here.\\
+Xie \cite{xie}; BCMV \cite{bcmv} & Proper subpermanent dimensions & Only needed dimension branch reconstructed.\\
+Guo \cite{guo} & Matching-minor slice, classical criterion & Existing $n^2\log\log n$ order; separate stronger inputs.\\
+Frozen smooth-slice formal source & Degree-$\Theta(n)$ affine section & Theorem-dependent extension; no full build claim.\\\bottomrule
+\end{tabular}
+\end{center}
+
+The package includes six branch reports, independently written exact scripts and their JSON results, this \LaTeX{} source, source/dependency and claim ledgers, a Chinese reading guide, and the preceding research package. The regressions test identities, reverse differentiation, genuinely shared transitions, projected ambient gradients, cancelled poles, bihomogeneous coefficients, finite-module recurrences, root-of-unity minors, nilpotents and explicit counterexamples. General theorems are supported by the symbolic arguments above, not extrapolated from tested sizes.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

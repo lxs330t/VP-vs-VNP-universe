@@ -1,0 +1,319 @@
+\section{有限阶理想信息的定量障碍：廉价提升与精确模型的距离}
+\label{lift:sec}
+
+本节给出一个本轮可完整证明的障碍定理。对每个可变阶数 $r$，我们构造一个真实的小组多线性电路，其输出与 $T_{H,n}$ 模不一致理想的 $r$ 次幂同余，全部合法系数仍为 $1$，却通常不等于目标。由此可严格排除一种放宽：只保留有限阶理想信息，就希望得到超对数数量的固定标签。
+
+这个结论不反驳精确输出 $F=T_{H,n}$ 时的重组命题。下面始终区分普通多项式环中的理想、组平方零商中的理想，以及一个理想成员证书本身的电路成本。
+
+\subsection{普通环、不一致理想与坏顶点}
+
+设 $H=(U\sqcup W,E)$ 无孤立顶点，$k=|E|$、$m=|V|$，$n\ge2$。记
+\[
+R=\C[X^{(e)}_{ab}:e\in E,\ a,b\in[n]].
+\]
+对同一顶点 $v$ 关联的不同边 $e,f$，若两个变量在 $v$ 处使用不同标签，称其乘积为一个坏二次单项式。定义
+\begin{equation}
+J_H=
+\left\langle
+X^{(e)}_{\alpha}X^{(f)}_{\beta}:
+e\ne f,\ e,f\ni v,\ \alpha(v)\ne\beta(v)
+\right\rangle\subseteq R.
+\label{lift:ordinary-ideal}
+\end{equation}
+另令 $J_{\rm grp}$ 由同一边变量组内任意两个变量的乘积生成，设
+\[
+\mathcal A=R/J_{\rm grp}=\bigoplus_{S\subseteq E}\HH_S,
+\qquad I_H=(J_H+J_{\rm grp})/J_{\rm grp}.
+\]
+本节先证明普通环中的 $J_H^r$ 归属，再传到 $\mathcal A$ 中的 $I_H^r$，不将二者的定义混用。
+
+对完整 incidence 标签 $\lambda$，记
+\[
+M_\lambda=\prod_{e=uv}X^{(e)}_{\lambda(u,e),\lambda(v,e)}.
+\]
+若 $v$ 的全部关联标签并非相同，则称 $v$ 为该单项式的坏顶点；记坏顶点数为 $b(\lambda)$。于是
+\[
+T=T_{H,n}=\sum_{b(\lambda)=0}M_\lambda.
+\]
+令 $P_v$ 为 $\HH_E$ 上的系数投影：保留顶点 $v$ 一致的单项式，删除其余单项式。所有 $P_v$ 在单项式基上对角，故两两交换。置
+\[
+B_v=\Id-P_v,\qquad P_K=\prod_{v\in K}P_v\quad(K\subseteq V),
+\]
+并定义
+\begin{equation}
+U_0=\prod_{e\in E}\left(\sum_{a,b=1}^nX^{(e)}_{ab}\right).
+\label{lift:free-output}
+\end{equation}
+$U_0$ 的全部完整组多线性系数为 $1$，有 $kn^2-1$ 门的 read-once 公式，而且 $P_VU_0=T$。
+
+\subsection{主定理：可变阶数的显式提升}
+
+\begin{theorem}[全部系数与统一电路预算]
+\label{lift:main}
+设 $r\ge1$、$q=2r-2<m$，定义
+\begin{equation}
+F_r=
+\sum_{\substack{J\subseteq V\\|J|\le q}}
+(-1)^{|J|}\left(\prod_{v\in J}B_v\right)U_0.
+\label{lift:truncation}
+\end{equation}
+则 $F_r\in\HH_E$，全部合法系数为 $1$。对 $b=b(\lambda)\ge1$，
+\begin{equation}
+[M_\lambda]F_r=
+\begin{cases}
+0,&1\le b\le q,\\
+\displaystyle\binom{b-1}{q},&b\ge q+1.
+\end{cases}
+\label{lift:coefficients}
+\end{equation}
+并且
+\begin{equation}
+\boxed{F_r-T\in J_H^r,\qquad F_r\equiv T\pmod{I_H^r}.}
+\label{lift:ideal-power}
+\end{equation}
+$F_r$ 有语法组多线性电路，其门数满足
+\begin{equation}
+\boxed{
+L_r\le2kn^2+(k+2)\sum_{j=0}^{q}\binom mj n^j
+\le2kn^2+(k+2)(q+1)(mn)^q.
+}
+\label{lift:gate-budget}
+\end{equation}
+该预算的常数不依赖于 $r$。若每个顶点的度至少为二，则 $F_r\ne T$；特别适用于显式三正则二分扩张图族。
+\end{theorem}
+
+\begin{proof}[系数公式的证明]
+$B_v$ 在 $M_\lambda$ 上的特征值为 $1$（$v$ 坏）或 $0$（$v$ 好）。故
+\begin{equation}
+[M_\lambda]F_r
+=\sum_{j=0}^{\min(q,b)}(-1)^j\binom bj.
+\label{lift:coefficient-sum}
+\end{equation}
+$b=0$ 时，该和为 $1$。对 $b\ge1$，由 Pascal 恒等式逐项消去，
+\[
+\sum_{j=0}^{q}(-1)^j\binom bj
+=(-1)^q\binom{b-1}{q},
+\]
+其中超出范围的二项式系数按零处理。$q=2r-2$ 为偶数，因此得到式 \eqref{lift:coefficients}。这也表明 $F_r$ 的输出系数全部非负；其电路构造仍允许带符号求和。
+\end{proof}
+
+\begin{proof}[理想幂归属的证明]
+若 $M_\lambda$ 在 $F_r-T$ 中的系数非零，则
+\[
+b(\lambda)\ge q+1=2r-1.
+\]
+坏顶点分布于两个二分侧，至少一侧含有 $r$ 个不同坏顶点 $v_1,\ldots,v_r$。对每个 $v_i$，选两条标签不同的关联边 $e_i,f_i$，则
+\[
+m_i=X^{(e_i)}_{\lambda|e_i}X^{(f_i)}_{\lambda|f_i}\in J_H.
+\]
+同一二分侧的不同顶点不共享边，所以这些坏二次因子使用 $2r$ 个不同边组，并满足
+\[
+m_1\cdots m_r\mid M_\lambda.
+\]
+因此 $M_\lambda\in J_H^r$。对全部误差单项式求和，得到普通环中的第一条归属。所选因子支持互不相交，在组平方零商中仍非零，传入 $I_H^r$ 即得第二条结论。
+\end{proof}
+
+\begin{proof}[非等同性的证明]
+若最小度至少为二，在每个顶点独立选一条 incidence 标签为 $1$、另一条为 $2$，其他 incidence 任意。每条原边的两个端点标签原本独立，因此这些选择能够共同定义一个完整单项式 $M_*$。它的全部 $m$ 个顶点都坏，于是
+\begin{equation}
+[M_*]F_r=\binom{m-1}{2r-2}>0,
+\qquad [M_*]T=0.
+\label{lift:explicit-error}
+\end{equation}
+所以 $F_r\ne T$。若允许度一顶点，非等同性只需改用条件
+$q<|\{v:d_v\ge2\}|$；前面的系数公式、理想归属和门数界仍成立。
+\end{proof}
+
+\subsection{实际生成投影项：没有免费投影的门数证明}
+
+式 \eqref{lift:truncation} 先作为系数算子公式定义输出；现在把它编译成普通算术电路。展开 $B_v=\Id-P_v$ 并合并相同的 $P_K$。对 $j=|K|\le q$，合并系数为
+\begin{align}
+c_{q,j}
+&=\sum_{\ell=j}^{q}(-1)^{\ell+j}\binom{m-j}{\ell-j}\notag\\
+&=(-1)^{q-j}\binom{m-j-1}{q-j}.
+\label{lift:combined-coefficients}
+\end{align}
+因此
+\begin{equation}
+F_r=\sum_{\substack{K\subseteq V\\|K|\le q}}
+c_{q,|K|}\,P_KU_0.
+\label{lift:combined-circuit}
+\end{equation}
+
+给定标签赋值 $\alpha:K\to[n]$，对边 $e=uv$（$u\in U,v\in W$）定义
+\begin{equation}
+L_{e,\alpha}=
+\begin{cases}
+\displaystyle\sum_{a,b}X^{(e)}_{ab},&u,v\notin K,\\
+\displaystyle\sum_bX^{(e)}_{\alpha(u),b},&u\in K,\ v\notin K,\\
+\displaystyle\sum_aX^{(e)}_{a,\alpha(v)},&u\notin K,\ v\in K,\\
+X^{(e)}_{\alpha(u),\alpha(v)},&u,v\in K.
+\end{cases}
+\label{lift:restricted-edge}
+\end{equation}
+直接展开得到
+\begin{equation}
+P_KU_0=\sum_{\alpha:K\to[n]}\prod_{e\in E}L_{e,\alpha}.
+\label{lift:projection-circuit}
+\end{equation}
+每个在 $K$ 一致的单项式只对应一个 $\alpha$，所以系数恰为 $1$，没有额外归一化或重复计数。
+
+全部边行和、列和、总和可以共享预计算。每边行和用 $n(n-1)$ 门，列和用 $n(n-1)$ 门，再由行和形成总和用 $n-1$ 门，总数小于 $2kn^2$。当 $|K|=j$ 时，式 \eqref{lift:projection-circuit} 的每个乘积用 $k-1$ 门，$n^j$ 项求和用 $n^j-1$ 门，合计
+\[
+(k-1)n^j+(n^j-1)=kn^j-1.
+\]
+最后为每个 $K$ 乘一个允许的复常数并求和，每项额外两门的预算足够。这证明了式 \eqref{lift:gate-budget}。所有乘法都使用不交边组，故构造确实是语法组多线性的。
+
+在 $2R-2<m$ 时，如果要同时生成 $F_1,\ldots,F_R$，可以共享全部 $|K|\le2R-2$ 的投影项，得到
+\begin{equation}
+L_{\rm joint}\le
+2kn^2+(k+2R)\sum_{j=0}^{2R-2}\binom mj n^j.
+\label{lift:joint-budget}
+\end{equation}
+因此，无论单个输出还是联合输出，这里都没有把投影或高阶响应作为免费资源。
+
+\subsection{理想阶等于冲突图的匹配数，且截断阈值锋利}
+
+对固定完整单项式 $M_\lambda$，构造冲突图 $G_\lambda$：它的顶点为原边组 $E$；若 $e,f$ 在共同顶点使用不同标签，则连接 $e,f$。
+
+\begin{lemma}[单项式的精确理想阶]
+\label{lift:matching-order}
+令 $\operatorname{match}(G_\lambda)$ 为普通图最大匹配数，则
+\begin{equation}
+\operatorname{ord}_{J_H}(M_\lambda)
+:=\max\{a\ge0:M_\lambda\in J_H^a\}
+=\operatorname{match}(G_\lambda).
+\label{lift:matching-equality}
+\end{equation}
+\end{lemma}
+\begin{proof}
+$J_H^a$ 由 $a$ 个坏二次生成元的乘积生成。一个单项式属于单项式理想，当且仅当它被某个生成元整除。由于 $M_\lambda$ 对每条原边只取一个变量，$a$ 个坏二次生成元的乘积能够整除它，当且仅当这些生成元使用互不相交的边组；这正是 $G_\lambda$ 中的 $a$ 条匹配边。
+\end{proof}
+
+\begin{proposition}[坏顶点截断中常数二的锋利性]
+\label{lift:sharpness}
+设 $H$ 为三正则二分图，$r\ge2$ 且 $2r-2<m$。存在一个完整单项式，坏顶点数恰为 $2r-2$，但理想阶恰为 $r-1$。因此将式 \eqref{lift:truncation} 改为截断到任意 $q\le2r-3$，不能一般保证误差属于 $J_H^r$。
+\end{proposition}
+\begin{proof}
+取一个完美匹配，从中选 $r-1$ 条边。把这些选中边的两个端点标签都设为 $2$，其他 incidence 标签都为 $1$。恰有这些边的 $2r-2$ 个端点为坏顶点。每个坏二次因子都必须使用至少一条选中边，故冲突图匹配数至多 $r-1$。
+
+反过来，对每条选中边，取它的左端点及该点的一条非匹配邻边，组成一个冲突对。不同左端点给出的边组互不相交，所以得到 $r-1$ 条不交冲突边。由引理 \ref{lift:matching-order}，该单项式的理想阶恰为 $r-1$。
+
+若截断参数 $q\le2r-3$，该单项式在截断输出中的系数为
+\[
+(-1)^q\binom{2r-3}{q}\ne0,
+\]
+而它不属于 $J_H^r$，故误差不在该理想幂中。这一锋利性仅针对按坏顶点数的这套交替截断，不断言所有构造都必须使用相同次数。
+\end{proof}
+
+\subsection{代回对数窗口：有限阶放宽最多支持多少固定标签}
+
+本节只需要如下覆盖事实。假设
+\[
+Q=\sum_{i=1}^{R}A_iB_i,\qquad Q-T\in J_H,
+\]
+且每项的合法支持都落入某个固定了至少 $t$ 个顶点\emph{具体标签}的 cylinder。则
+\begin{equation}
+R\ge n^t.
+\label{lift:cover}
+\end{equation}
+一项最多覆盖 $n^{m-t}$ 个合法赋值，而 $Q$ 的全部 $n^m$ 个合法系数都为 $1$，因此所有合法赋值必须被覆盖。复系数抵消不会创造支持之外的单项式。
+
+这个计数只用合法支持固定标签，不需要两侧全部单项式都强固定，也不需要对其余非法系数作限制。若某一侧因子已经固定这些标签，也足够。仅要求合法部分本身一致则没有新内容，因为合法单项式按定义已经一致。
+
+\begin{theorem}[有限理想阶放宽的定量上限]
+\label{lift:finite-order-obstruction}
+考虑最小度至少二的二分图族，$k=\Theta(\log n)$。设 $r=r(k)\ge1$，且 $2r-2<m$。假设对每个有 $L$ 门组多线性电路、满足
+\[
+F-T\in J_H^{r(k)}
+\]
+的输出，都能构造一个模 $J_H$ 与 $T$ 同余的输出 $Q$，写成至多
+\begin{equation}
+R\le\exp\bigl(Ak\log(k+2)\bigr)
+L^{B\log(k+2)}
+\label{lift:claimed-normalization}
+\end{equation}
+项，其中每项的合法支持固定至少 $t=t(k)$ 个顶点标签，$A,B$ 为与 $k,n,r$ 无关的常数。则必有
+\begin{equation}
+\boxed{t(k)=O\bigl((r(k)+1)\log(k+2)\bigr).}
+\label{lift:pin-order-tradeoff}
+\end{equation}
+结论同样适用于要求平衡乘积、双侧共同固定标签的更强输出形式。
+\end{theorem}
+
+\begin{proof}
+将定理 \ref{lift:main} 的实际电路 $F_r$ 代入假设。由式 \eqref{lift:cover} 和 \eqref{lift:claimed-normalization}，
+\begin{equation}
+t\le
+A\frac{k\log(k+2)}{\log n}
++B\log(k+2)\log_nL_r.
+\label{lift:exact-parameter-inequality}
+\end{equation}
+无孤立顶点给出 $m\le2k$，并且 $q=2r-2<m\le2k$。式 \eqref{lift:gate-budget} 因而给出统一于可变 $r$ 的界
+\begin{equation}
+\log_nL_r
+\le2r+\frac{O(r\log(k+2))}{\log n}+O(1).
+\label{lift:log-budget}
+\end{equation}
+例如，分别对 $2kn^2$ 和 $(k+2)(q+1)(mn)^q$ 取对数，再使用
+$\log(a+b)\le\log2+\max\{\log a,\log b\}$，即可得到该式；隐常数不依赖于 $r$。
+
+由于 $k=\Theta(\log n)$，把式 \eqref{lift:log-budget} 代回式 \eqref{lift:exact-parameter-inequality} 得
+\[
+t=O((r+1)\log(k+2)),
+\]
+即所需结论。
+\end{proof}
+
+\begin{corollary}[两个目标尺度所需的理想阶]
+\label{lift:thresholds}
+在定理 \ref{lift:finite-order-obstruction} 的放宽模型中：
+\begin{enumerate}
+\item 固定 $r$ 不能支持 $t=\omega(\log k)$ 的该类正规化；
+\item 若要求 $t=\gamma k$，$\gamma>0$ 固定，则必须有 $r=\Omega(k/\log k)$；
+\item 若要求 $t=\Theta((\log k)^2)$，则必须有 $r=\Omega(\log k)$。
+\end{enumerate}
+\end{corollary}
+
+这些是对\emph{只以有限阶同余替代目标精确等式}的放宽命题的限制。它们没有证明原精确命题的任意方法都必须显式展开到这些阶数。原命题知道 $F=T$，比任意固定阶同余更强。
+
+\subsection{精确提升、成员证书与商代数的区别}
+
+定理 \ref{lift:main} 没有附赠 $F_r-T\in J_H^r$ 的小普通电路成员证书。若额外知道
+\[
+F_r-T=\sum_i a_i g_i,
+\]
+且右边所有系数、生成元乘积和求和都能用小普通电路共同生成，就能从小 $F_r$ 恢复小 $T$。这是另一项资源，不能由理想归属本身得到。本节的反例只使用已经明确给出的普通电路，以及经过证明的理想幂同余。
+
+作为终点校准，$J_H^r$ 的非零单项式次数至少为 $2r$。所以对次数恰为 $k$ 的输出，
+\begin{equation}
+r>k/2,\quad F-T\in J_H^r
+\quad\Longrightarrow\quad F=T.
+\label{lift:exact-endpoint}
+\end{equation}
+这说明 $O(k)$ 阶的形式信息足以恢复精确条件，没有给出低成本处理这些信息的方法。
+
+商代数也可具体表示。令
+\[
+D=\operatorname{Fun}([n]^V,\C),\qquad
+Z=\C[z_e:e\in E]/(z_e^2:e\in E),
+\]
+$e_{v,a}\in D$ 为标签指标幂等元。定义代数同态
+\begin{equation}
+\theta:R\longrightarrow D\otimes Z,
+\qquad X^{(e=uv)}_{ab}\longmapsto z_e e_{u,a}e_{v,b}.
+\label{lift:quotient-map}
+\end{equation}
+其核恰为 $J_{\rm grp}+J_H$。一方面，这些生成元均映为零；另一方面，商的标准单项式由
+$(S,\phi:V(S)\to[n])$ 参数化，其像为 $z_S$ 乘标签 cylinder 的指标函数。固定 $S$ 时这些指标函数非零且支撑互不相交；不同 $S$ 由独立的 $z_S$ 分开，故它们线性独立。
+
+特别地，
+\begin{equation}
+\theta(U_0)=\theta(T)=z_E\cdot1.
+\label{lift:quotient-easy}
+\end{equation}
+在商中，廉价的自由标签乘积和目标完全相同。本节的提升定理进一步表明：保存有限阶乃至缓慢增长阶的理想邻域，也仍可能由廉价的非精确输出实现。因此，要控制真实电路的跨切分重组，必须使用精确普通环输出中仍未被这些放宽记录下来的信息。
+
+\subsection{精确复算范围}
+
+附包程序在 $K_{3,3},n=2$ 上枚举全部 $4^9=262144$ 个完整 incidence 单项式，核对 $r=1,2,3$ 的系数公式，并对每个非零误差单项式构造相应的 $r$ 个边组不交坏二次因子。它还在含正负整数的输入上，比较单项式枚举求值与式 \eqref{lift:combined-circuit}--\eqref{lift:projection-circuit} 的独立电路求值。所有检查使用精确整数运算。普遍结论仍由本节证明给出，有限复算不替代证明。

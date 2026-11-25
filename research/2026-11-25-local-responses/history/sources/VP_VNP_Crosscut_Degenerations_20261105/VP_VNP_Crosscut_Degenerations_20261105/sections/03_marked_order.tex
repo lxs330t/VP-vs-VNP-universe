@@ -1,0 +1,690 @@
+\section{任意跨切分共同退化的交换代数正规形}
+\label{sec:marked-order-algebra}
+
+本节给出所有真实跨切分退化都必须满足的共同结构。
+它保留原切分和真实维数预算，但本身尚不是一般下界。
+核心区别是：一般纤维中的切分投影算子是两两正交的幂等元，
+这些投影在极限总空间的正则基中可能有极点；
+保留下来的正则线性组合构成一个小交换代数，
+而切分标记可能在其幂零方向中合并。
+
+\subsection{记号与精确的退化对象}
+
+令 $\mathcal H$ 为有限维复向量空间，并固定允许的原始切分
+$S_1,\ldots,S_m$。
+切分 $S_s$ 对应矩阵型张量分解
+$\mathcal H=\mathcal H_{S_s}\otimes\mathcal H_{S_s^c}$。
+令
+\[
+R=\mathbb C[[t]],\qquad F=\mathbb C((t)),\qquad
+\mathcal H_R=\mathcal H\otimes_{\mathbb C}R.
+\]
+假设一个带标记的真实退化，在一般纤维中给出
+\[
+V=\bigoplus_{s=1}^m V_s\subseteq\mathcal H\otimes F,
+\qquad \dim_F V_s=r_s>0,\qquad r=\sum_s r_s.
+\tag{M1}
+\]
+每个 $V_s$ 由 $r_s$ 个在切分 $S_s$ 上秩一的向量张成。
+因此 $V_s$ 的\emph{每个}向量在该切分上的矩阵秩至多 $r_s$。
+一般纤维的总和为直和：这是原来的 $r$ 个原子线性无关的结果，
+并非对特殊纤维额外作出的独立性假设。
+
+定义饱和格及各子集格
+\[
+\Lambda=V\cap\mathcal H_R,\qquad
+V_C=\bigoplus_{s\in C}V_s,\qquad
+L_C=\Lambda\cap V_C\quad(C\subseteq[m]).
+\tag{M2}
+\]
+约定 $L_\varnothing=0$，$L_{[m]}=\Lambda$，并写
+$L_s=L_{\{s\}}$、$r_C=\sum_{s\in C}r_s$。
+所有这些格均为有限自由 $R$-模，且 $L_C$ 在 $\Lambda$ 中饱和：
+若 $tx\in L_C$、$x\in\Lambda$，则 $x\in V_C$，故 $x\in L_C$。
+所以约化后有真正的子空间包含
+\[
+W=\Lambda/t\Lambda\subseteq\mathcal H,\qquad
+W_C=L_C/tL_C\subseteq W,\qquad
+\dim W=r,\quad\dim W_C=r_C.
+\tag{M3}
+\]
+这里 $W_C\cap W_D$ 可能严格大于 $W_{C\cap D}$。
+特别地，不同 $W_s$ 可以相交甚至重合。
+
+令 $D_s\in\operatorname{End}_F(V)$ 为直和 (M1) 的投影：
+\[
+D_sD_u=\delta_{su}D_s,\qquad \sum_sD_s=1.
+\tag{M4}
+\]
+这些 $D_s$ 通常不属于 $\operatorname{End}_R(\Lambda)$。
+
+\subsection{正则切分代数与忠实极限模}
+
+\begin{theorem}[带切分标记的交换 order 正规形]
+\label{thm:marked-order-normal-form}
+在上述设定中定义
+\[
+\mathscr A_R=
+\operatorname{span}_F\{D_1,\ldots,D_m\}
+\cap\operatorname{End}_R(\Lambda),\qquad
+A=\mathscr A_R/t\mathscr A_R.
+\tag{M5}
+\]
+则下述结论同时成立。
+\begin{enumerate}
+\item $\mathscr A_R$ 是含单位的交换有限自由 $R$-代数，秩为 $m$；
+其一般纤维为 $F^m$。
+在 $\sum_s a_sD_s\leftrightarrow(a_s)_s$ 的识别下，
+\[
+R\cdot(1,\ldots,1)\subseteq\mathscr A_R\subseteq R^m,
+\qquad \overline{\mathscr A_R}^{\,\mathrm{norm}}=R^m.
+\tag{M6}
+\]
+\item $A$ 是 $m$ 维交换含单位复代数，且其在 $W$ 上的自然作用忠实：
+\[
+A\hookrightarrow\operatorname{End}_{\mathbb C}(W).
+\tag{M7}
+\]
+它是分裂约化代数 $F^m$ 的有限平坦特殊纤维。
+\item 以下四个条件等价：
+\[
+\begin{split}
+&A\text{ 约化};\qquad \mathscr A_R=R^m;\qquad
+D_s\Lambda\subseteq\Lambda\ \text{对所有 }s;\\
+&\Lambda=\bigoplus_{s=1}^m L_s.
+\end{split}
+\tag{M8}
+\]
+因此非约化性准确记录了该退化的跨切分格不分裂。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$\operatorname{End}_R(\Lambda)$ 是秩 $r^2$ 的自由 $R$-模。
+$\mathscr A_R$ 是其子模，故有限且无挠，从而在 DVR $R$ 上自由。
+每个 $D_s$ 的矩阵只有有限极点阶，故某个 $t^{h_s}D_s$ 属于该子模。
+于是 $F\mathscr A_R=\operatorname{span}_F\{D_s\}\simeq F^m$，
+自由秩恰为 $m$。由 (M4) 可知该子模乘法封闭并含单位。
+
+若 $a=\sum_s a_sD_s\in\mathscr A_R$，则 $a_s$ 是 $a$ 在自由格
+$\Lambda$ 上的矩阵的特征值，重数为 $r_s$。
+因此每个 $a_s$ 满足一个系数属于 $R$ 的首一多项式。
+若 $a_s$ 的 $t$-赋值为负，该首一多项式的最高次项具有严格最低赋值，
+不可能与其余项抵消；所以 $a_s\in R$。
+这证明 $\mathscr A_R\subseteq R^m$。
+每个坐标幂等元 $D_s$ 满足 $x^2-x=0$，因而在 $\mathscr A_R$ 上整。
+加入全部这些幂等元得到 $R^m$；反向的整闭性由逐坐标赋值论证给出。
+故正规化为 $R^m$。
+
+关键的忠实性不需要额外假设。
+若 $a\in\mathscr A_R$ 在 $W$ 上作用为零，则 $a\Lambda\subseteq t\Lambda$，
+所以 $t^{-1}a\in\operatorname{End}_R(\Lambda)$。
+另一方面 $t^{-1}a$ 仍在 $F$-线性空间 $\operatorname{span}_F\{D_s\}$ 中，
+故 $t^{-1}a\in\mathscr A_R$。
+于是 $a\in t\mathscr A_R$，证明 (M7)。
+有限自由性同时说明该代数族平坦，且 $\dim A=m$。
+
+证明 (M8)。若 $\mathscr A_R=R^m$，所有 $D_s$ 正则，且
+\[
+\Lambda=\sum_sD_s\Lambda=\bigoplus_s L_s.
+\]
+反过来，若格已如此直和分裂，则每个投影 $D_s$ 保持格，
+所以 $R^m\subseteq\mathscr A_R$，结合 (M6) 得等号。
+这时 $A\simeq\mathbb C^m$ 显然约化。
+
+最后设 $A$ 约化。有限维交换约化复代数是 $\mathbb C^m$。
+其 $m$ 个正交原始幂等元可以在完备代数 $\mathscr A_R$ 中同时提升。
+为使此步自含，设 $\bar e^2=\bar e$，任取提升 $e_0$。
+由于 $e_0^2-e_0\in t\mathscr A_R$，元素 $2e_0-1$ 可逆；
+迭代
+\[
+e_{j+1}=e_j-(e_j^2-e_j)(2e_j-1)^{-1}
+\]
+使幂等缺陷的 $t$-赋值至少加倍，故收敛到幂等元 $e$。
+先提升一个幂等元，再在 $(1-e)\mathscr A_R$ 中递归，
+即可同时提升正交且和为 $1$ 的整组幂等元。
+在一般纤维 $F^m$ 中，$m$ 个非零正交幂等元只能是全部坐标幂等元，
+至多重排次序。因此所有 $D_s\in\mathscr A_R$，完成证明。
+\end{proof}
+
+\subsection{全部子集的理想与子模同时兼容}
+
+对 $C\subseteq[m]$ 定义
+\[
+\mathscr J_C=
+\mathscr A_R\cap\operatorname{span}_F\{D_s:s\in C\},
+\qquad J_C=\mathscr J_C/t\mathscr J_C\subseteq A.
+\tag{M9}
+\]
+这些是代数中的理想，而非重新分配的独立支撑空间。
+
+\begin{proposition}[同源子集兼容关系]
+\label{prop:marked-subset-compatibility}
+上述对象满足
+\[
+\dim J_C=|C|,\qquad \dim W_C=r_C,
+\tag{M10}
+\]
+且对所有 $C,D\subseteq[m]$，
+\[
+\boxed{
+J_CJ_D\subseteq J_{C\cap D},\qquad
+J_CW_D\subseteq W_{C\cap D},\qquad AW_C\subseteq W_C.
+}
+\tag{M11}
+\]
+若 $C\subseteq D$，则 $J_C\subseteq J_D$ 且 $W_C\subseteq W_D$。
+每个 $W_s$ 的所有向量在原切分 $S_s$ 上矩阵秩至多 $r_s$。
+更强地，$W_C$ 本身是由标记属于 $C$ 的 $r_C$ 个真实原子平面的极限。
+
+令
+\[
+h_s=\min\{h\ge0:t^hD_s\in\operatorname{End}_R(\Lambda)\},
+\qquad N_s=[t^{h_s}D_s]\in A\subseteq\operatorname{End}(W).
+\tag{M12}
+\]
+则
+\[
+J_s=\mathbb C N_s,\quad N_s\ne0,\quad
+\operatorname{im}N_s\subseteq W_s,\quad\operatorname{rank}N_s\le r_s,
+\tag{M13}
+\]
+\[
+N_sN_u=0\ (s\ne u),\qquad
+N_s^2=0\ (h_s>0),\qquad N_s^2=N_s\ (h_s=0).
+\tag{M14}
+\]
+存在代数角色 $\chi_s:A\to\mathbb C$，使对任意 $a\in A$，
+\[
+aN_s=\chi_s(a)N_s,\qquad a|_{W_s}=\chi_s(a)1_{W_s}.
+\tag{M15}
+\]
+特别地，在包含 $\chi_s$ 的局部代数块中，$N_s$ 属于 socle。
+当 $h_s>0$ 时，$N_s$ 还湮灭 $\sum_uW_u$。
+\end{proposition}
+
+\begin{proof}
+$\mathscr J_C$ 在 $\mathscr A_R$ 中饱和，理由与 (M2) 完全相同；
+其一般纤维维数为 $|C|$，故约化嵌入且维数如 (M10)。
+逐坐标乘法给出
+\[
+\mathscr J_C\mathscr J_D\subseteq\mathscr J_{C\cap D},\qquad
+\mathscr J_CL_D\subseteq L_{C\cap D}.
+\]
+例如第二式：乘积一方面属于 $\Lambda$，另一方面的一般纤维只支撑于
+$C\cap D$，所以属于相交格 $L_{C\cap D}$。
+约化后得到 (M11)。单调性同样直接来自定义。
+
+对 $w\in W_s$ 取 $\tilde w\in L_s$ 提升。
+一般纤维中所有 $(r_s+1)\times(r_s+1)$ 子式为零，
+这些子式是提升坐标的多项式，故特殊纤维中仍为零。
+所以 $\operatorname{rank}_{S_s}(w)\le r_s$。
+$W_C$ 的真实源性质来自同一退化中保留标记属于 $C$ 的原子；
+其一般纤维张成空间恰为 $V_C$，其 Grassmannian 极限由饱和格 $L_C$ 给出。
+
+在一维 $F D_s$ 中，保持格的系数形成一个 $R$-理想，
+而任何可行系数的赋值不能为负，因为其在 $V_s$ 上就是该系数。
+故 $\mathscr J_s=Rt^{h_s}D_s$。
+如果 $N_s=0$，则 $t^{h_s}D_s\in t\mathscr A_R$，
+会与 $h_s$ 的最小性矛盾；$h_s=0$ 时也会与负赋值不可行矛盾。
+$t^{h_s}D_s\Lambda\subseteq\Lambda\cap V_s=L_s$ 给出像包含。
+由 (M4)，
+\[
+(t^{h_s}D_s)^2=t^{h_s}(t^{h_s}D_s),\qquad
+(t^{h_s}D_s)(t^{h_u}D_u)=0\quad(s\ne u),
+\]
+约化后即为 (M14)。
+
+若 $\tilde a=\sum_u a_uD_u\in\mathscr A_R$，定义
+$\chi_s([\tilde a])=a_s(0)$。
+由于 $\mathscr A_R\subseteq R^m$，此定义与提升无关，且保持加法、乘法和单位。
+一般纤维中 $\tilde a\,t^{h_s}D_s=a_st^{h_s}D_s$，
+而 $\tilde a$ 在 $L_s$ 上作用为标量 $a_s$。
+这证明 (M15)。局部最大理想在该角色下取零，故湮灭 $N_s$，
+即 $N_s$ 在 socle 中。
+最后，$D_sL_u=0$ 对 $u\ne s$，而
+$t^{h_s}D_sL_s=t^{h_s}L_s$；若 $h_s>0$，约化后全部为零。
+\end{proof}
+
+\paragraph{不能补上的等号。}
+一般不能把 (M11) 改成等号，也不能声称
+$J_C\cap J_D=J_{C\cap D}$、$W_C\cap W_D=W_{C\cap D}$。
+不同单切分理想 $J_s$ 可以成为同一条幂零直线。
+一般也没有 $\sum_sJ_s=\operatorname{Soc}(A)$；下文给出真实退化的严格反例。
+此外，全子集记录有 $2^m$ 个标记；这是有限的几何兼容证书，
+并非已经得到大小多项式的检验算法。
+真正保留的资源数是 $\dim A=m\le r$、$\dim W=r$ 和各 $\dim W_s=r_s$。
+
+\subsection{碰撞簇与非约化局部块}
+
+\begin{corollary}[切分角色的规范碰撞分组]
+\label{cor:marked-collision-clusters}
+将 $s\in[m]$ 按 $\chi_s$ 相等分组，记为 $C_\rho$。
+则所有 $A$ 的剩余域角色都在 $\{\chi_s\}$ 中出现，并且
+\[
+A=\prod_\rho A_\rho,\qquad
+\dim A_\rho=|C_\rho|,\qquad
+W=\bigoplus_\rho W_{C_\rho},\qquad
+\dim W_{C_\rho}=\sum_{s\in C_\rho}r_s.
+\tag{M16}
+\]
+每个 $A_\rho$ 是局部代数，且 $\operatorname{rad}(A_\rho)^{|C_\rho|}=0$。
+一个单切分 $s$ 满足 $h_s=0$，当且仅当其碰撞簇只有它自身。
+\end{corollary}
+
+\begin{proof}
+任意有限维交换复代数均分解为有限个局部块。
+将这些块的单位幂等元按定理的提升过程提升到 $\mathscr A_R$。
+提升后的每个幂等元在 $F^m$ 中是某个非空坐标子集的示性函数，
+这些子集两两不交并覆盖 $[m]$。
+对属于某一子集的坐标 $s$，角色 $\chi_s$ 在该块单位上取 $1$，
+且必是该局部块唯一的剩余域角色。
+这既证明全部角色均出现，也确定该子集正是 $C_\rho$。
+
+于是 $E_\rho=\sum_{s\in C_\rho}D_s$ 已是正则投影，
+且 $E_\rho\mathscr A_R$ 的一般纤维维数为 $|C_\rho|$，
+$E_\rho\Lambda=L_{C_\rho}$。
+取特殊纤维得到 (M16)。局部有限长度为 $\ell$ 的代数的最大理想链
+$A_\rho\supsetneq\mathfrak m\supsetneq\mathfrak m^2\supsetneq\cdots$
+在非零阶段严格下降，否则 Nakayama 引理使该阶段为零；
+因此 $\mathfrak m^\ell=0$。
+最后，$D_s$ 正则则它在所有角色中将 $s$ 与其余标签分开；
+反向若碰撞簇为单点，则相应 $E_\rho=D_s$ 正则。
+\end{proof}
+
+\subsection{同时固定整个带标记结构，且保留真实来源}
+
+现在不用预先选择某条 DVR 曲线，直接构造所有真实极限的共同参数空间。
+设 $X_s\subseteq\mathbb P\mathcal H$ 为切分 $S_s$ 的 Segre 簇，
+固定 profile $(r_1,\ldots,r_m)$，并令 $\Omega$ 为按该 profile 标记、
+总计 $r$ 个线性无关原子的参数开集。
+对 $\omega\in\Omega$，原子张成 $W$，各标签子集张成 $W_C$；
+直和投影生成 $m$ 维代数 $A\subseteq\operatorname{End}(W)$，
+坐标支持为 $C$ 的投影生成 $|C|$ 维子空间 $J_C\subseteq A$。
+
+在 $\operatorname{Gr}(r,\mathcal H)$ 上记秩 $r$ 的 tautological 向量丛为
+$\mathcal U$。将上述资料记入下列有限个射影相对 Grassmannian：
+\[
+\operatorname{Gr}(m,\operatorname{End}\mathcal U),\qquad
+\operatorname{Gr}(|C|,\operatorname{End}\mathcal U),\qquad
+\operatorname{Gr}(r_C,\mathcal U).
+\tag{M17}
+\]
+对 $C=\varnothing,[m]$ 的重复资料可以省略。
+令 $\mathfrak Z_{\boldsymbol r}$ 为 $\Omega$ 的\emph{联合像闭包}。
+它是射影簇；绝不将它定义为仅满足 (M10)--(M15) 的松弛空间。
+
+\begin{theorem}[真实带标记闭包的同时环面固定化]
+\label{thm:marked-simultaneous-torus-fix}
+令复代数环面 $K$ 线性作用于 $\mathcal H$，保持每个 $X_s$，
+并保持目标直线 $\mathbb CT$。
+若某个 profile 的真实 $r$ 原子极限平面包含 $T$，
+则存在 $\mathfrak Z_{\boldsymbol r}$ 中一个点
+\[
+(W,A,\{J_C\},\{W_C\}),\qquad T\in W,
+\tag{M18}
+\]
+使整个资料被 $K$ 固定。
+具体而言，$W,W_C$ 为 $K$-稳定子空间，$A,J_C$ 在共轭作用下稳定，
+而所有上述维数、乘法与作用包含关系、原切分低秩约束均保留。
+其中 $A\subseteq\operatorname{End}(W)$ 的作用忠实，且是 $\mathbb C^m$
+的代数退化。
+每个 $W_C$ 仍属于相应标签子族的真实极限原子平面空间。
+\end{theorem}
+
+\begin{proof}
+相对 Grassmannian 射影，有限纤维积亦射影；所以
+$\mathfrak Z_{\boldsymbol r}$ 射影。
+投影到 $W$ 坐标的像是闭集，并恰好为给定 profile 的原子平面闭包：
+一方面像包含所有实际平面，另一方面连续性把联合闭包的投影限制在平面闭包中。
+因此假设保证闭纤维
+\[
+\mathfrak F_T=\{z\in\mathfrak Z_{\boldsymbol r}:T\in W(z)\}
+\]
+非空。包含关系 $T\in W$ 是闭条件。
+局部作用保持每个切分原子簇，所以保持原始标记像、其闭包和 $\mathfrak F_T$。
+
+Grassmannian 的 Pl\"ucker 线丛及上述 tautological 构造均有自然 $K$-线性化。
+取足够正的张量积，得到 $\mathfrak F_T$ 的 $K$-等变射影嵌入。
+对嵌入后任一点的非零向量代表按有限多个 $K$-权分解。
+选择整数一参数子群，使这些不同权的指数两两不同。
+取最低权的射影极限，得到仍在闭集 $\mathfrak F_T$ 内的单权点；
+它被全部 $K$ 固定。这给出 (M18)。
+
+剩余结论既可在 Grassmannian 的 tautological 丛上逐项核查闭性，
+也可取经过该点、一般点位于真实像中的曲线并完成其局部环，
+应用定理~\ref{thm:marked-order-normal-form} 及
+命题~\ref{prop:marked-subset-compatibility}。
+若取曲线需要有限基变换，完成后的基环仍可写为 $\mathbb C[[t]]$。
+在局部平凡化 $\mathcal U$ 后，$m$ 维代数的 Grassmannian 极限正是
+$\operatorname{span}_F\{D_s\}\cap\operatorname{End}_R(\Lambda)$ 的约化，
+故维数与忠实性没有丢失。
+
+更具体地，单位包含、交换性、乘法封闭、理想包含和作用包含，
+都表现为 tautological 丛之间某个自然复合映射恒为零。
+``$W_s$ 的所有向量矩阵秩至多 $r_s$'' 也为闭条件：
+将每个 $(r_s+1)$ 阶子式限制到 $W_s$ 后，要求所得齐次多项式的全部系数为零。
+而 $\dim W_s=r_s$ 已由相对 Grassmannian 固定。
+最后，投影到任意 $W_C$ 的像包含于相应真实子族的极限平面闭包。
+这一步保留真实来源，不能用有限个已显示的等式替代。
+\end{proof}
+
+\paragraph{权与代数块。}
+在 (M18) 中，$A$ 是 $K$-分次交换代数，$W$ 是其 $K$-分次忠实模。
+环面是连通群，不能非平凡地置换有限个剩余域角色，
+所以每个角色 $\chi_s$ 均被保持，(M16) 的各碰撞簇分解亦稳定。
+$A$ 的任意非零 $K$-权分量都落在 $\operatorname{rad}(A)$ 中：
+所有剩余域角色在该分量上为零。
+这些是额外的必要兼容关系，但不自动控制一个零权目标在模扩张方向中的位置。
+
+\begin{proposition}[规范作用张量具有最小三因子边界秩]
+\label{prop:marked-minimal-border-action}
+令 $\mu:A\otimes W\to W$ 为上述忠实作用，视为张量
+\[
+\mu\in A^*\otimes W^*\otimes W.
+\]
+则在这三个向量空间的\emph{普通}张量秩意义下，
+\[
+\underline{\operatorname{rank}}(\mu)=r.
+\tag{M28}
+\]
+此外三个 flattening 的秩分别为 $m,r,r$，
+且 $\mu(1_A,-)=1_W$。
+\end{proposition}
+
+\begin{proof}
+选择 $\mathscr A_R$ 与 $\Lambda$ 的自由基，乘法作用给出系数属于 $R$ 的张量族。
+在一般纤维中令 $\ell_s\in(\mathscr A_R\otimes F)^*$ 为第 $s$ 个坐标角色，
+并在 $V_s$ 中选基 $v_{s,1},\ldots,v_{s,r_s}$，
+以 $v_{s,j}^*$ 表示相对于总直和基的对偶基，则
+\[
+\mu_F=\sum_{s=1}^m\sum_{j=1}^{r_s}
+\ell_s\otimes v_{s,j}^*\otimes v_{s,j}.
+\]
+这是恰有 $r$ 项的普通三因子秩一表达，故特殊纤维的边界秩至多 $r$。
+严格地说，边界秩至多 $r$ 的割簇由多项式方程定义；
+这些方程在一般纤维为零，因而在特殊纤维也为零。
+由于单位切片是 $r\times r$ 恒等矩阵，任意秩一和至少需要 $r$ 项；
+相应 flattening 的秩在极限下仍为 $r$，故边界秩至少为 $r$。
+忠实性给出 $A\to W^*\otimes W$ 的秩为 $m$，
+单位切片又使其余两个 flattening 的秩均为 $r$。
+\end{proof}
+
+\paragraph{此核张量的准确用途。}
+(M28) 把退化转为一个尺寸 $(m,r,r)$ 的最小边界秩作用核，
+可以与交换代数、模及 concise secant varieties 的技术比较。
+它没有把原图张量 $\Psi_H$ 识别为这个作用核。
+特别地，若要求 $A$ 中存在一个在 $W$ 上的最小多项式次数为 $r$ 的算子，
+则 $1,B,\ldots,B^{r-1}$ 线性无关，强迫 $m=\dim A\ge r$；
+由于已有 $m\le r$，这只能发生在 $m=r$ 时。
+因此当我们把同切分原子合并为 $m<r$ 个标签时，
+任何需要这种 regular operator 的外部定理都不适用。
+可以把标记细化到 $r$ 个原子，但这仍不会自动恢复原切分曲线的高阶兼容性。
+
+\subsection{图目标：稳定低秩子空间的无维数损失界}
+
+沿用图相位环面 $K_H$、归一化图目标 $\Psi_H$ 和完整边 parties。
+对切分 $S$，令 $b_H(S)=|\partial S|$。
+零权空间有正交块分解
+\[
+\mathcal H_0=
+\bigoplus_{\alpha\in[n]^{\partial S}}
+\mathcal L_{S,\alpha}\otimes\mathcal L_{S^c,\alpha}.
+\tag{M19}
+\]
+不同块在切分 $S$ 的矩阵中使用互不相交的行与列。
+对固定 $\alpha$ 的整块，$\Psi_H$ 的平方范数质量恰为 $n^{-b_H(S)}$。
+
+\begin{lemma}[稳定的有界矩阵秩空间只占少量零权柱]
+\label{lem:marked-stable-bounded-rank}
+设 $L\subseteq\mathcal H$ 为 $K_H$-稳定线性空间，
+且 $\operatorname{rank}_S(v)\le q$ 对每个 $v\in L$ 成立。
+则存在 $\Omega_S\subseteq[n]^{\partial S}$，$|\Omega_S|\le q$，使
+\[
+P_0L\subseteq
+\bigoplus_{\alpha\in\Omega_S}
+\mathcal L_{S,\alpha}\otimes\mathcal L_{S^c,\alpha}.
+\tag{M20}
+\]
+特别地
+\[
+\|P_L\Psi_H\|^2\le\min\{1,q\,n^{-b_H(S)}\}.
+\tag{M21}
+\]
+\end{lemma}
+
+\begin{proof}
+$K_H$-稳定性保证零权投影 $P_0L=L\cap\mathcal H_0\subseteq L$。
+令 $\Omega_S$ 为 (M19) 中在 $P_0L$ 上投影不恒为零的块集合。
+每个活跃块的投影核是 $P_0L$ 的一个真线性子空间。
+复数域无限，而活跃块有限，故这些真子空间的有限并不能覆盖 $P_0L$。
+因此存在一个 $v\in P_0L$，在每个活跃块上的投影均非零。
+按 (M19) 重排行列后，$v$ 的矩阵是这些块的块对角直和，故
+\[
+q\ge\operatorname{rank}_S(v)
+=\sum_{\alpha\in\Omega_S}\operatorname{rank}(v_\alpha)
+\ge |\Omega_S|.
+\]
+这给出 (M20)。$\Psi_H$ 为零权，而权空间在标准内积下正交，
+所以只需投影到 $P_0L$；再用包含关系与每柱质量得到 (M21)。
+\end{proof}
+
+\begin{corollary}[全部原切分可见部分的共同图界]
+\label{cor:marked-visible-graph-bound}
+对定理~\ref{thm:marked-simultaneous-torus-fix} 中以 $T=\Psi_H$
+得到的 $K_H$-固定真实资料，
+令
+\[
+U_{\mathrm{vis}}=\sum_{s=1}^mW_s,
+\qquad b=\min_{s}b_H(S_s).
+\]
+则
+\[
+\boxed{
+\|P_{U_{\mathrm{vis}}}\Psi_H\|^2
+\le\min\left\{1,\sum_{s=1}^m r_s n^{-b_H(S_s)}\right\}
+\le\min\{1,r n^{-b}\}.
+}
+\tag{M22}
+\]
+此界没有额外的 $\dim W_s$ 因子，并允许 $W_s$ 任意相交。
+若 $r<n^b$，任何可行资料必须具有非零的共同残差
+\[
+\Psi_H+U_{\mathrm{vis}}\ne0\quad\text{于 }W/U_{\mathrm{vis}}.
+\tag{M23}
+\]
+\end{corollary}
+
+\begin{proof}
+每个 $W_s$ 稳定且全部向量切分秩至多 $r_s$，故前引理给出不超过 $r_s$
+个边界柱的支撑。
+于是 $P_0U_{\mathrm{vis}}=\sum_sP_0W_s$ 的坐标支撑落在这些柱的并中。
+目标在该并上的质量至多各柱质量之和，立即得到 (M22)。
+这使用共同坐标支撑和并集估计，不要求不同 $W_s$ 的正交性。
+若 $\Psi_H\in U_{\mathrm{vis}}$，左边为 $1$；当 $r<n^b$ 时矛盾，
+从而得到 (M23)。
+\end{proof}
+
+\paragraph{可闭合的特别情形。}
+若\emph{同时 $K_H$ 固定后的带标记资料}中 $A$ 约化，
+则 $W=\bigoplus_sW_s$，(M22) 直接给出 $r\ge n^b$。
+更一般地，只要目标属于 $\sum_sW_s$，同一下界也成立。
+对于 $b=\Omega(k)$、$k=\Theta(\log n)$，该特别情形给出
+$r\ge n^{\Omega(k)}$。
+一般情况下，真正待控制的是非约化共同退化引入的商方向，
+而不是原切分可见部分的支撑计数。
+这里的限定不可省略：约化性是开条件，并非闭条件；
+取环面固定极限时，原来约化的代数可以变为非约化。
+因此不能从所有一般纤维中的投影代数都约化，推出一般边界分解已被排除。
+
+\subsection{两个必须保留的限制：赋值遗失与真实来源}
+
+\paragraph{小代数不控制极点阶。}
+取 $\Lambda=Re_1\oplus Re_2$、$V_1=Fe_1$、
+$V_2=F(e_1+t^he_2)$，其中 $h\ge1$ 任意。
+则
+\[
+D_1=\begin{pmatrix}1&-t^{-h}\\0&0\end{pmatrix},\qquad
+D_2=\begin{pmatrix}0&t^{-h}\\0&1\end{pmatrix},
+\]
+\[
+\mathscr A_R=\{(a,b)\in R^2:b-a\in t^hR\}
+\simeq R[\alpha]/(\alpha^2-t^h\alpha).
+\tag{M24}
+\]
+这里 $\alpha=t^hD_2$。
+所有 $h\ge1$ 都给出同一个特殊代数
+$A\simeq\mathbb C[\epsilon]/(\epsilon^2)$ 和同一个忠实二维模，
+$\epsilon e_2=e_1$、$\epsilon e_1=0$；同时
+$W_1=W_2=\mathbb Ce_1$、$J_1=J_2=\mathbb C\epsilon$。
+所以代数维数或 Loewy 长度不能给出 $h$ 的上界。
+这只是线性格层面的警示例，不是图目标的低成本分解。
+
+\begin{proposition}[真实退化的可见 socle 可以严格不足]
+\label{prop:marked-socle-gap}
+存在秩 $3$ 的真实带标记原子退化，其代数和模满足
+\[
+A\simeq\mathbb C[x,y]/(x,y)^2,\qquad W\simeq A,
+\qquad \operatorname{Soc}(A)=\mathbb Cx\oplus\mathbb Cy,
+\tag{M29}
+\]
+但全部原切分理想像只张成一维：
+\[
+\sum_{s=0}^2J_s=\mathbb C y,
+\qquad \sum_{s=0}^2W_s=\mathbb C y.
+\tag{M30}
+\]
+因此即使模是代数自身的正则模，低秩切分投影的最低响应也不一定覆盖整个 socle。
+\end{proposition}
+
+\begin{proof}
+令 $\zeta$ 为一个本原三次单位根，在逐坐标乘法代数 $F^3$ 中定义
+\[
+d=(1,\zeta,\zeta^2),\qquad
+X=t^2d,\qquad Y=t^3d^2,\qquad
+B_R=R\cdot1\oplus R\cdot X\oplus R\cdot Y.
+\]
+$d^3=1$ 给出完整乘法关系
+\[
+X^2=tY,\qquad XY=t^5\,1,\qquad Y^2=t^4X.
+\tag{M31}
+\]
+所以 $B_R$ 是含单位的有限自由 $R$-子代数，特殊纤维恰为 (M29)。
+取 $\Lambda=B_R$ 并让 $F^3$ 通过乘法作用。
+此时其保持 $\Lambda$ 的元素恰为 $B_R$：
+若 $a\Lambda\subseteq\Lambda$，代入 $1\in\Lambda$ 得 $a\in\Lambda$；
+反向由乘法封闭成立。
+故这里的 order 正是 $\mathscr A_R=B_R$，特殊模 $W$ 是正则模。
+
+对 $s=0,1,2$，第 $s$ 个坐标幂等元为
+\[
+e_s=\frac13\bigl(1+\zeta^{-s}t^{-2}X+
+\zeta^{-2s}t^{-3}Y\bigr),\qquad D_s(v)=e_sv.
+\tag{M32}
+\]
+由于 $t^3e_s\in B_R$，而 $t^2e_s\notin B_R$，
+投影算子的正则化阶数恰为 $h_s=3$；
+其中不包含 $t^2e_s$ 也可直接由其在向量 $1$ 上的像检验。
+于是
+\[
+N_s=\frac{\zeta^{-2s}}3\,M_y,
+\]
+其中 $M_y$ 是特殊代数中乘以 $y$ 的算子。
+因此全部 $J_s$ 为同一条线。
+又因为 $L_s=B_R\cap Fe_s=Rt^3e_s$，全部 $W_s$ 也是同一条 $\mathbb Cy$。
+正则表示忠实，故把理想视为算子或代数元素给出相同的维数比较。
+
+最后核查这可以是真实原子退化，而非只是一组抽象格。
+把自由基 $1,X,Y$ 识别为固定三维空间的基 $u_0,u_1,u_2$。
+一般纤维中三条线可用正则非零代表
+\[
+v_s(t)=t^3u_0+\zeta^{-s}t u_1+\zeta^{-2s}u_2
+\]
+表示。它们在 $t\ne0$ 时线性无关，其标记子空间正是上述 $Fe_s$。
+将这三维空间嵌入某一个原始完整 party，并把其余 parties 固定为非零向量。
+此时该三维线性空间的\emph{每个}向量在每个原切分上都秩一。
+故可以将三条曲线标给任意三个可用的允许切分，得到所称真实原子退化。
+该构造的全部变化集中在一个 party，不是扩张图目标的低秩见证。
+\end{proof}
+
+\paragraph{更大 socle 缺口的同一构造。}
+对任意 $m\ge3$，令 $d=(1,\zeta,\ldots,\zeta^{m-1})$，
+$\zeta$ 为本原 $m$ 次单位根，取
+$X_j=t^{m+j}d^j$，$1\le j\le m-1$。
+自由模 $R1\oplus\bigoplus_j RX_j$ 乘法封闭，且特殊纤维中所有
+$\bar X_i\bar X_j=0$，因为每个乘积的系数都含正次 $t$。
+故其 socle 维数为 $m-1$。
+全部坐标幂等元的唯一最大负赋值项均来自 $t^{-(2m-1)}X_{m-1}$，
+所以所有 $N_s$ 仍落在一条线中。
+当一个原始 party 的维数至少为 $m$、且有足够标记时，
+同样可嵌入真实原子曲线。这说明上述缺口可以随标记数增长。
+
+\paragraph{即使整个有限代数资料都满足，仍可能不是真实源极限。}
+选任意一致标签 $\sigma_0$，置 $p=g_{\sigma_0}$。
+它是所有原切分上的秩一原子，且与 $\Psi_H$ 均为 $K_H$ 零权。
+在二者线性无关时，定义
+\[
+W^{\mathrm{fake}}=\operatorname{span}\{\Psi_H,p\},\qquad
+N\Psi_H=p,\quad Np=0,
+\tag{M25}
+\]
+\[
+A^{\mathrm{fake}}=\mathbb C[\epsilon]/(\epsilon^2),\quad
+\epsilon\mapsto N,
+\qquad W_1=W_2=\mathbb Cp,\quad J_1=J_2=\mathbb CN.
+\tag{M26}
+\]
+为两个任意允许切分各取预算 $r_1=r_2=1$。
+此资料忠实、全部 $K_H$-稳定、满足 (M10)--(M15)，
+每个 $W_s$ 甚至由一个真实原子张成。
+其代数本身可平坦光滑化，且整个线性代数资料可由 (M24) 实现：
+在该例中将 $e_1$ 替换为 $p$、$e_2$ 替换为 $\Psi_H$。
+但后一实现的一般第二条线不保证是指定切分的秩一原子。
+
+结合本轮另证的两项跨切分图排除定理：当 $n^b>4$ 时，
+任何真正的两原子极限平面都不能包含 $\Psi_H$。
+因此 (M25)--(M26) 在该范围内不属于真实联合闭包
+$\mathfrak Z_{(1,1)}$。
+这给出严格的假阳性：\emph{小交换代数、忠实模、所有显示的子集关系、
+低秩像、环面固定性、乃至代数光滑化，合在一起仍不是充分条件}。
+定理~\ref{thm:marked-simultaneous-torus-fix} 的真实来源条件不能删去。
+
+\subsection{保留正交切分幂等元的常规代数模型只能恢复精确秩}
+
+\begin{proposition}[常规双线性标记模型的准确成本]
+\label{prop:marked-regular-algebra-exact-rank}
+设有限维交换含单位复代数 $B$ 有正交幂等元
+$e_s$，$\sum_se_s=1$。
+对每个切分 $S_s$ 给定线性映射
+\[
+a_s:\mathcal H_{S_s}^*\to e_sB,\qquad
+b_s:\mathcal H_{S_s^c}^*\to e_sB,
+\]
+及 $\lambda:B\to\mathbb C$，并用双线性形式
+\[
+T_s(x,y)=\lambda(a_s(x)b_s(y)),\qquad T=\sum_sT_s
+\tag{M27}
+\]
+定义张量。则 $T$ 的精确允许平衡秩至多 $\dim B$。
+反过来，任意 $r$ 项真实平衡分解均可用 $B=\mathbb C^r$ 实现 (M27)。
+故此模型的最小代数维数恰等于精确平衡秩，而不是边界平衡秩。
+\end{proposition}
+
+\begin{proof}
+令 $d_s=\dim e_sB$。
+取 $e_sB$ 的基，双线性乘法再与 $\lambda$ 配对得到一个 $d_s\times d_s$
+矩阵，故 $T_s$ 作为 $\mathcal H_{S_s}$ 与 $\mathcal H_{S_s^c}$ 间矩阵的秩
+至多 $d_s$。对每个 $T_s$ 作秩一矩阵分解，得到总计至多
+$\sum_sd_s=\dim B$ 项。
+反向，将 $r$ 个分解项分别放入 $\mathbb C^r$ 的 $r$ 个坐标，
+$e_s$ 为标记属于切分 $S_s$ 的坐标示性函数，
+$a_s,b_s$ 为各项两侧线性形式的坐标向量，$\lambda$ 为坐标求和即可。
+\end{proof}
+
+\paragraph{本节建立的接口。}
+真实一般退化蕴含一个维数 $m\le r$ 的同源交换代数及其忠实 $r$ 维模，
+全部原切分可见子空间可同时固定，并满足强图支撑界 (M22)。
+一般分离因此进一步集中为：如何利用\emph{真实原子曲线的高阶兼容性}，
+约束非约化块中的目标商方向 (M23)。
+仅估计匹配数、代数维数、socle 维数或幂零长度，均不能绕过 (M25) 的假阳性。
+这里没有得到对所有真实联合闭包点的数值下界，也没有据此证明 VP 与 VNP 分离。

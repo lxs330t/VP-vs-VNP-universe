@@ -1,0 +1,77 @@
+\section{一般平衡下界如何转回 VP vs VNP}
+\label{sec:circuit-bridge}
+
+本附录仅证明接口，不使用尚未得到的一般下界。
+设 $f$ 对 $k\ge2$ 个变量组分别为一次，总次数为 $k$，由大小 $s$ 的二输入无除法算术电路计算。
+
+\begin{proposition}\label{prop:circuit-bridge}
+\[
+\operatorname{bpr}_{\mathcal B}(f)
+\le O\bigl(2^k(k+1)^2s\bigr).
+\]
+\end{proposition}
+\begin{proof}
+在每个门保留次数 $0,1,\ldots,k$ 的齐次分量。
+乘法使用 $(uv)_d=\sum_{a+b=d}u_av_b$，得到大小
+$s'=O((k+1)^2s)$ 的齐次电路。
+
+从输出向下展开次数大于 $2k/3$ 的门。
+加法门沿两条输入分配；乘法门至少有一个输入次数大于 $k/3$，
+选定这样的一个输入继续，另一个输入并入乘数。
+遇到次数属于 $[k/3,2k/3]$ 的门即停止。
+有限有向无环结构保证终止；把到达同一停止门的乘数合并，得到恒等式
+\[
+f=\sum_{v\in\mathcal F}f_vh_v,
+\qquad |\mathcal F|\le s',\qquad
+k/3\le\deg f_v\le2k/3.
+\]
+$h_v$ 齐次，次数为 $k-\deg f_v$。这一恒等式允许共享门，
+不要求将所有解析树作为不同项计数。
+
+记 $[g]_{\mathbf1_S}$ 为在 $S$ 中每个变量组次数一、其余组次数零的分量。
+从上式提取组多线性分量，得到
+\[
+f=\sum_{v\in\mathcal F}
+\sum_{\substack{S\subseteq[k]\\|S|=\deg f_v}}
+[f_v]_{\mathbf1_S}\,[h_v]_{\mathbf1_{S^c}}.
+\]
+每项均沿允许平衡切分为乘积；每个门至多产生 $2^k$ 项，故得到结论。
+\end{proof}
+
+若 $f$ 是大小至多 $s$ 电路输出的系数极限，先提取次数 $k$ 与目标组多线性分量。
+这些固定线性操作与系数极限交换。
+对每个近似输出应用上述论证，随后取闭包，因此
+\[
+\underline{\operatorname{bpr}}_{\mathcal B}(f)
+\le O\bigl(2^k(k+1)^2\underline L(f)\bigr),
+\]
+其中 $\underline L$ 表示允许系数极限的边界电路大小。
+
+图多项式本身有直接的 VNP 表示。
+令 $\ell=\lceil\log_2n\rceil$，用 $|V|\ell$ 个 Boolean 变量编码所有顶点标签。
+对 $a\in[n]$，定义 $\delta_a(y)$ 为 $a-1$ 的二进制赋值指示多项式：
+\[
+\delta_a(y)=\prod_{j=1}^{\ell}
+\begin{cases}
+y_j,&\text{$a-1$ 的第 $j$ 位为 $1$},\\
+1-y_j,&\text{$a-1$ 的第 $j$ 位为 $0$}.
+\end{cases}
+\]
+对边 $e=uv$ 置
+\[
+G_e(X,y)=\sum_{a,b\in[n]}X^{(e)}_{ab}\,
+\delta_a(y_u)\delta_b(y_v).
+\]
+于是
+\[
+T_{H,n}(X)=
+\sum_{y\in\{0,1\}^{|V|\ell}}\prod_{e\in E}G_e(X,y).
+\]
+非法编码使相邻边的选择因子为零；没有孤立顶点保证不会因非法编码增加额外常数因子。
+被求和多项式的电路大小与次数均为 $\operatorname{poly}(n,k)$，
+故对显式图族这是标准的 VNP 表示。
+
+在 $k=\Theta(\log n)$ 时，变量数 $kn^2$ 和损失 $2^k(k+1)^2$ 均为 $n$ 的多项式。
+因此一般平衡秩的 $n^{\omega(1)}$ 下界足以给出 VP 与 VNP 分离。
+一般边界平衡秩下界还会把该 VNP 族排除出非一致的 border-VP。
+本文证明的图环面稳定版本暂不能代入这一步，因为一般电路不保证其支撑空间具有所需稳定性。

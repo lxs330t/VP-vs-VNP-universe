@@ -1,0 +1,73 @@
+\section{单比特变换：从标签相等到局部奇偶守恒}
+\label{sec:fourier}
+写 $n=2m$，把每个标签识别为 $(\epsilon,a)\in\FF_2\times[m]$。只变换第一比特，保留剩余标签 $a$。对边 $e=uw$，定义
+\begin{equation}
+Y^{(e)}_{a,c;p,q}
+=\sum_{\epsilon,\eta\in\FF_2}
+(-1)^{p\epsilon+q\eta}
+X^{(e)}_{(\epsilon,a),(\eta,c)}.
+\label{eq:Y}
+\end{equation}
+每个剩余标签块 $(a,c)$ 上，这是可逆的 $4\times4$ Walsh 变换，其逆为
+\[
+X^{(e)}_{(\epsilon,a),(\eta,c)}
+=\frac14\sum_{p,q\in\FF_2}(-1)^{p\epsilon+q\eta}Y^{(e)}_{a,c;p,q}.
+\]
+正规化 Walsh 变换为酉矩阵。下面的障碍与变换病态无关。
+
+令半边集合为 $\mathrm{Inc}(H)=\{(u,e):u\in e\}$，并定义二元半边码
+\begin{equation}
+C_2(H)=\left\{b\in\FF_2^{\mathrm{Inc}(H)}:
+\sum_{e\ni u}b_{u,e}=0\pmod2\quad\forall u\right\}.
+\label{eq:code}
+\end{equation}
+这些约束涉及两两不交的半边坐标集，且每个顶点有正度数，因此它们独立，
+\[
+|C_2(H)|=2^{2k-v}.
+\]
+
+\begin{lemma}[精确的所有系数恒等式]
+\begin{equation}
+\boxed{T_{H,2m}=2^{v-2k}
+\sum_{\beta:V\to[m]}\sum_{b\in C_2(H)}
+\prod_{e=uw}Y^{(e)}_{\beta(u),\beta(w);b_{u,e},b_{w,e}}.}
+\label{eq:fourier}
+\end{equation}
+\end{lemma}
+\begin{proof}
+给定一个原 $X$ 系数坐标。若某顶点各关联边的剩余标签不同，则右侧没有任何 $\beta$ 项支持该坐标，系数为零。若剩余标签均一致，则 $\beta$ 唯一。设该顶点度数为 $r$，关联半边的比特为 $\epsilon_1,\ldots,\epsilon_r$。局部频率和为
+\begin{align*}
+\sum_{b_1+\cdots+b_r=0}(-1)^{\sum_i b_i\epsilon_i}
+&=\frac12\left[
+\prod_i(1+(-1)^{\epsilon_i})+
+\prod_i(1-(-1)^{\epsilon_i})\right]\\
+&=2^{r-1}\mathbf1\{\epsilon_1=\cdots=\epsilon_r\}.
+\end{align*}
+对全部顶点相乘，局部非零因子之积为 $2^{\sum_u(\deg u-1)}=2^{2k-v}$，恰被前面的系数抵消。因此每个合法坐标系数为 $1$，每个非法坐标系数为 $0$，完全得到式 \eqref{eq:target}。
+\end{proof}
+这个 Fourier 对偶的基本思想来自码指示函数与 normal factor graph 的对偶理论 \cite{Forney10,FV11}。本轮所需公式已在上面独立推导，不从文献额外假设任何电路下界。
+
+\subsection{顶点翻转群及低字符次数空间}
+对类型 $S$ 和顶点 $u$，令 $U_{S,u}$ 同时翻转 $u$ 在 $S$ 中全部关联半边的第一标签比特，保留剩余标签。它们是两两交换的酉对合，给出 $G=\FF_2^V$ 的作用。
+
+一个 $Y$ 坐标单项式的字符为
+\begin{equation}
+\sigma_S(b)_u=\sum_{e\in S:e\ni u}b_{u,e}\pmod2.
+\label{eq:syndrome}
+\end{equation}
+称 $\sigma_S(b)$ 为该单项式的局部奇偶缺陷向量。其 Hamming 重 $|\sigma_S(b)|$ 是字符为负的顶点数，不是原系数坐标的支撑大小。
+
+定义
+\begin{equation}
+\DD_{S,r}=\bigoplus_{\sigma\in\FF_2^V:\,|\sigma|\le r}
+\HH_{S,\sigma}^{\rm eig},
+\label{eq:D}
+\end{equation}
+其中 $\HH_{S,\sigma}^{\rm eig}$ 为同时满足 $U_{S,u}f=(-1)^{\sigma_u}f$ 的等型空间。$\DD_{S,r}$ 是一个明确的线性系数空间，允许任意复数线性组合与抵消。
+
+对不交类型 $A,B$，角色在乘法下相乘，即缺陷向量异或，所以
+\begin{equation}
+\boxed{\DD_{A,r}\,\DD_{B,s}\subseteq\DD_{A\sqcup B,r+s}.}
+\label{eq:productrule}
+\end{equation}
+任意求和都不会生成原来没有的 Fourier 字符。后续将证明真实电路的全部共同门源都位于 $\DD_{S,4}$；这才是从真实门图推出的联合约束。

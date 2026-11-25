@@ -1,0 +1,107 @@
+{
+  "checks": [
+    {
+      "k": 2,
+      "common_type_count": 3,
+      "types_by_layer": [
+        1,
+        1,
+        1
+      ],
+      "balanced_colorings_checked": 2,
+      "all_colorings_have_one_balanced_chain": true,
+      "all_types_reachable_and_coreachable": true
+    },
+    {
+      "k": 4,
+      "common_type_count": 12,
+      "types_by_layer": [
+        1,
+        3,
+        4,
+        3,
+        1
+      ],
+      "balanced_colorings_checked": 6,
+      "all_colorings_have_one_balanced_chain": true,
+      "all_types_reachable_and_coreachable": true
+    },
+    {
+      "k": 6,
+      "common_type_count": 42,
+      "types_by_layer": [
+        1,
+        5,
+        6,
+        15,
+        9,
+        5,
+        1
+      ],
+      "balanced_colorings_checked": 20,
+      "all_colorings_have_one_balanced_chain": true,
+      "all_types_reachable_and_coreachable": true
+    },
+    {
+      "k": 8,
+      "common_type_count": 98,
+      "types_by_layer": [
+        1,
+        7,
+        16,
+        21,
+        8,
+        21,
+        16,
+        7,
+        1
+      ],
+      "balanced_colorings_checked": 70,
+      "all_colorings_have_one_balanced_chain": true,
+      "all_types_reachable_and_coreachable": true
+    },
+    {
+      "k": 10,
+      "common_type_count": 268,
+      "types_by_layer": [
+        1,
+        9,
+        20,
+        27,
+        10,
+        45,
+        40,
+        81,
+        25,
+        9,
+        1
+      ],
+      "balanced_colorings_checked": 252,
+      "all_colorings_have_one_balanced_chain": true,
+      "all_types_reachable_and_coreachable": true
+    },
+    {
+      "k": 12,
+      "common_type_count": 524,
+      "types_by_layer": [
+        1,
+        11,
+        24,
+        99,
+        72,
+        55,
+        12,
+        55,
+        48,
+        99,
+        36,
+        11,
+        1
+      ],
+      "balanced_colorings_checked": 924,
+      "all_colorings_have_one_balanced_chain": true,
+      "all_types_reachable_and_coreachable": true
+    }
+  ],
+  "scope": "Finite exact verification; the report supplies the general proof."
+}

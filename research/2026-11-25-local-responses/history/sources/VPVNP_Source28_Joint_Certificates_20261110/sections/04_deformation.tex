@@ -1,0 +1,129 @@
+\section{共同对角变形：完整分类与两个明确失效机制}
+\label{sec:deformation}
+\subsection{保持图目标的加法权重只能来自半边势}
+给每个边坐标赋 $q$ 维整数权重 $w_e(a,b)\in\ZZZ^q$。
+对应局部 torus 作用为
+\[
+ g_e(z)e_{a,b}=z^{w_e(a,b)}e_{a,b},\qquad z\in(\C^*)^q.
+\]
+允许目标保持到一个共同字符，即所有合法配置总权重为 $c$。
+
+\begin{theorem}[加法权重分类]
+对简单图 $H$，条件
+\begin{equation}
+ \sum_{e=uv}w_e(\phi(u),\phi(v))=c\qquad\forall\phi:V\to[n]
+ \label{eq:targetweight}
+\end{equation}
+等价于存在半边势 $a_{v,e}:[n]\to\ZZZ^q$ 与常向量 $c_e$，使
+\[
+ w_e(a,b)=a_{u,e}(a)+a_{v,e}(b)+c_e,
+\]
+并且对每个顶点，$\sum_{e\ni v}a_{v,e}(a)$ 与标签 $a$ 无关，所有常值之和等于 $c$。
+\end{theorem}
+\begin{proof}
+固定 $e=uv$ 及其他顶点标签，对 $u$ 的 $a,a'$ 与 $v$ 的 $b,b'$ 作混合二阶差。
+因图简单，只有 $e$ 同时依赖两端，故
+\[
+ w_e(a,b)-w_e(a',b)-w_e(a,b')+w_e(a',b')=0.
+\]
+取基准标签1，得
+\[
+ w_e(a,b)=w_e(a,1)-w_e(1,1)+w_e(1,b).
+\]
+取 $c_e=w_e(1,1)$ 并相应定义两侧势。再只改变一个顶点标签，得到其关联势之和为常数。
+反向把全部边权按顶点汇总即可。平行边会改变混合差结论，故保留简单图条件。
+\end{proof}
+
+\subsection{精确零权筛选的参数--次数代价}
+进一步要求全部配置满足
+\begin{equation}
+ W(\gamma):=\sum_ew_e(\gamma_e)=c
+ \iff\gamma\text{ 合法}.
+ \label{eq:weight-filter}
+\end{equation}
+\begin{proposition}[部分权重必须注入边界标签]
+固定切分 $S$，令 $b=|\partial_HS|$。
+固定内部标签后，$S$ 侧的 $n^b$ 个部分权重 $W_S(\alpha)$ 必须两两不同。
+若 $\|w_e(a,b)\|_\infty\le D$，则
+\begin{equation}
+ \boxed{n^b\le(2\min\{|S|,|S^c|\}D+1)^q.}
+ \label{eq:weight-budget}
+\end{equation}
+\end{proposition}
+\begin{proof}
+同一边界赋值满足 $W_S(\alpha)+W_{S^c}(\alpha)=c$。
+若 $W_S(\alpha)=W_S(\beta)$ 且 $\alpha\ne\beta$，则 $S$ 侧 $\alpha$ 与补侧 $\beta$ 拼接非法，权重却仍为 $c$，矛盾。
+部分权重每个坐标在 $[-|S|D,|S|D]$；同理可从补侧计数，得到式\eqref{eq:weight-budget}。
+\end{proof}
+例如 $q\le C_0\log(k+1)$ 且 $b\ge\gamma k$ 时，
+\[
+ D\ge\frac{n^{\gamma k/q}-1}{2k}
+ =\frac{n^{\Omega(k/\log k)}}{O(k)}.
+\]
+若平移后的部分指数均非负、总次数至多 $D_{\rm tot}$，则独立字符数给出
+\begin{equation}
+ \binom{q+D_{\rm tot}}q\ge n^b,
+ \qquad D_{\rm tot}\ge\frac qe n^{b/q}-q.
+ \label{eq:total-degree-budget}
+\end{equation}
+这计的是编码的字符或次数，不能改写为一般算术门数下界。
+
+\begin{proposition}[不存在全部非法项单侧升权的对角退化]
+若 $b\ge1,n\ge2$，不存在加法实权重，使所有合法坐标权重均为 $c$，而所有非法坐标权重都严格大于 $c$。
+\end{proposition}
+\begin{proof}
+对两个不同边界赋值 $\alpha,\beta$，两种交叉拼接均非法，其权重分别为
+\[
+ c+W_S(\alpha)-W_S(\beta),\qquad
+ c+W_S(\beta)-W_S(\alpha).
+\]
+偏差互为相反数，不能都为正。
+\end{proof}
+所以不能把全部合法项作为共同最低权层，同时用一个对角极限抬高全部非法项。
+允许 Laurent 极点并作系数提取是另一种操作。其相关部分响应的张成维数仍受上节的一般代数定理约束；在极点处不能直接使用要求正则性的 jets 推论，维数约束也不能直接替换为门数下界。
+
+多参数精确编码确实存在：每个顶点选基准关联边 $e_0(v)$，对其余关联边记录
+\[
+ Q_{v,e}(\gamma)=\gamma_{v,e}-\gamma_{v,e_0(v)}.
+\]
+这是局部加法权重，全部为零当且仅当合法。参数数
+$q=\sum_v(\deg v-1)=2k-|V|=O(k)$，局部权重范围 $O(n)$。
+它与上述权重--参数权衡一致。
+
+\subsection{低度有理曲线的两项抵消反例}
+上述整数范围结论不能推广到所有有理函数变形。
+给每个 $(v,a)$ 选择不同根 $c_{v,a}$。顶点度为 $d$ 时，关联指数取
+\[
+ \sigma_{v,e_1}=\cdots=\sigma_{v,e_{d-1}}=1,
+ \qquad\sigma_{v,e_d}=-(d-1).
+\]
+度1时取0。对 $e=uv$ 定义
+\begin{equation}
+ g_e(a,b;z)=
+ (z-c_{u,a})^{\sigma_{u,e}}(z-c_{v,b})^{\sigma_{v,e}}.
+ \label{eq:rational-filter}
+\end{equation}
+每个局部有理函数分子、分母次数为 $O(\Delta)$。
+全部合法配置倍率恒为1；任何非法配置倍率不恒为1。
+后者来自根互异：每个负指数标签根要被全部 $d-1$ 个正指数抵消，迫使该顶点所有标签相同。
+
+但这仍然不能线性恢复合法系数。取某度至少2顶点的正指数半边，原合法标签的根为 $c_0$，只改变这个半边标签分别到 $c_1,c_2$，$n\ge3$。
+两个非法倍率为
+\[
+ r_1(z)=\frac{z-c_1}{z-c_0},\qquad
+ r_2(z)=\frac{z-c_2}{z-c_0}.
+\]
+令
+\[
+ \lambda_1=\frac{c_2-c_0}{c_2-c_1},\qquad
+ \lambda_2=\frac{c_0-c_1}{c_2-c_1}.
+\]
+则 $\lambda_1+\lambda_2=1$、$\lambda_1c_1+\lambda_2c_2=c_0$，故
+\begin{equation}
+ \boxed{\lambda_1r_1+\lambda_2r_2=1.}
+ \label{eq:rational-alias}
+\end{equation}
+例如根取 $0,1,2$ 时，$2(z-1)/z-(z-2)/z=1$。
+任何线性泛函若同时湮灭这两个非法响应，就必然湮灭合法响应1。
+该结论覆盖任意线性组合的采样值、任意阶导数，甚至整个有理函数空间上的线性泛函。
+它并不否定一切有理变形；它明确否定了这套低度构造，并定位了逐个可区分与联合可分离之间的差别。

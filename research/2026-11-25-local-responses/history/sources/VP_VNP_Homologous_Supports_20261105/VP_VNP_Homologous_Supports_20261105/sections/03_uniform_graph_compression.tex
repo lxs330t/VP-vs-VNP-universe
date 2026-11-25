@@ -1,0 +1,141 @@
+\section{图目标的每个方向都受约束：统一压缩界}
+\label{sec:uniform-graph-compression}
+
+令 $H=(V,E)$ 是无孤立点、无自环的有限无向图，$|E|=k$。每条边为一个 party，局部空间为 $\mathbb C^n\otimes\mathbb C^n$。将所有 incidence 腿按原图顶点重排后，单位图目标具有精确形式
+\[
+\Psi_{H,n}=\bigotimes_{v\in V}
+\left(\frac1{\sqrt n}\sum_{a=1}^n
+|a\rangle^{\otimes\deg(v)}\right).
+\]
+对边集 $J$，令 $b_H(J)$ 表示同时关联 $J$ 与 $E\setminus J$ 的顶点数。固定删去边集 $U\subseteq E$，写 $\bar U=E\setminus U$，则
+\[
+\rho_{\bar U}=\operatorname{Tr}_U|\Psi_{H,n}\rangle\langle\Psi_{H,n}|
+=\frac{R_{\bar U}}{n^{b_H(U)}}.
+\]
+其中 $R_{\bar U}$ 是正交投影，秩 $d_U=n^{b_H(U)}$。
+
+对 $V_0\subseteq\bar U$，定义
+\[
+c_U(V_0)=\#\left\{v\in V:
+v\text{ 不关联 }U\text{ 中任何边，且同时关联 }V_0\text{ 与 }\bar U\setminus V_0\right\}.
+\]
+该数只计未被删块触及、同时横跨剩余切分的原图顶点。
+
+\begin{theorem}[图支撑上的统一投影压缩]\label{thm:uniform-graph-compression}
+对任意作用于 $\mathcal H_{V_0}$ 的秩 $q$ 正交投影 $P$，
+\begin{equation}\label{eq:uniform-graph-compression}
+\boxed{
+R_{\bar U}(P\otimes I_{\bar U\setminus V_0})R_{\bar U}
+\le q\,n^{-c_U(V_0)}R_{\bar U}.}
+\end{equation}
+它控制目标支撑中每个向量，而不只是目标混态的平均重叠。
+\end{theorem}
+
+\begin{proof}
+逐个原图顶点分析部分迹。若顶点没有关联删去的边，其剩余 incidence 腿仍固定在一个单位 GHZ 向量。若顶点既有关联删去的边又有剩余腿，则其支撑是
+\[
+\operatorname{span}\{|a\rangle^{\otimes d_v'}:a\in[n]\},
+\]
+其中 $d_v'$ 是剩余腿数。若没有剩余腿，则该顶点不再贡献空间因子。因此 $\operatorname{ran}R_{\bar U}$ 是上述固定一维 GHZ 因子和其余 copy 支撑的张量积。
+
+每个被 $c_U(V_0)$ 计数的顶点，在 $V_0\mid\bar U\setminus V_0$ 切分两侧都有至少一条腿，且其固定 GHZ 向量的 Schmidt 分解为
+\[
+\frac1{\sqrt n}\sum_{a=1}^n
+|a\rangle^{\otimes d_{v,V_0}}
+\otimes |a\rangle^{\otimes d_{v,\bar U\setminus V_0}}.
+\]
+两组向量均为正交规范组。故这些顶点给出一个固定的、Schmidt 秩为 $n^{c_U(V_0)}$ 的最大纠缠因子，其他因子与它张量分离。
+
+于是，对任意单位 $t\in\operatorname{ran}R_{\bar U}$，将 incidence 腿重排为该固定因子与其余空间后，$t$ 可写成固定最大纠缠向量与某个单位剩余向量的张量积。其 $V_0$ 侧约化态满足
+\[
+\left\|\operatorname{Tr}_{\bar U\setminus V_0}|t\rangle\langle t|\right\|_\infty
+\le n^{-c_U(V_0)}.
+\]
+因此
+\[
+\langle t,(P\otimes I)t\rangle
+\le q\,n^{-c_U(V_0)}.
+\]
+对目标支撑中所有向量齐次化，即为算子不等式 \eqref{eq:uniform-graph-compression}。
+\end{proof}
+
+\paragraph{单项界的精确性。}
+事实上，对 $0\le q\le\dim\mathcal H_{V_0}$，
+\[
+\sup_{\operatorname{rank}P=q}
+\left\|R_{\bar U}(P\otimes I)R_{\bar U}\right\|_{\rm op}
+=\min\{1,q\,n^{-c_U(V_0)}\}.
+\]
+上界来自定理与投影收缩性。为达下界，在每个被 $U$ 触及的 copy 支撑中取固定标签向量；所有未横跨切分的固定 GHZ 也位于某一侧内部。这样得到的单位 $t\in\operatorname{ran}R_{\bar U}$，在该切分上的 Schmidt 谱恰为 $n^{c_U(V_0)}$ 个相等系数。令 $P$ 包含其中 $\min\{q,n^{c_U(V_0)}\}$ 个左 Schmidt 方向，并在必要时补足至秩 $q$，即可达到所述值。因此，只使用单个支持的秩及图目标支撑，不能继续改善这一算子范数上界；进一步加强必须使用多个支持之间的共同关系。
+
+\subsection{从原始共同支持得到统一小量}
+
+固定允许切分 $I_i\mid I_i^c$，它们的原始侧支持投影 $P_i$ 的秩为 $p_i$。对每个 $U$，每一切分可任选一个定向侧，并记为 $I_i$；以下不等式不要求不同 $U$ 使用相同定向。置
+\[
+W_i=U\cap I_i,\quad V_i=I_i\setminus U,
+\quad\ell_i=|W_i|,\quad
+P_i^{(U)}=\operatorname{supp}(\operatorname{Tr}_{W_i}P_i),
+\quad q_i=\operatorname{rank}P_i^{(U)}.
+\]
+由局部 party 维数为 $n^2$，
+\[
+q_i\le p_i n^{2\ell_i}.
+\]
+将 $P_i^{(U)}$ 在 $\bar U\setminus V_i$ 上张量单位，记所得投影为 $\widehat P_i^{(U)}$，并置
+\[
+S_U=\sum_i\widehat P_i^{(U)},\qquad r=\sum_ip_i,
+\qquad b=\min_i b_H(I_i).
+\]
+
+若一个原图顶点属于 $I_i$ 的边界且未关联 $U$，它必被 $c_U(V_i)$ 计数。删去 $u=|U|$ 条边至多触及 $2u$ 个原图顶点，因此
+\[
+c_U(V_i)\ge b_H(I_i)-2u.
+\]
+定理逐项应用给出
+\begin{equation}\label{eq:uniform-original-budget}
+R_{\bar U}S_UR_{\bar U}
+\le\left(\sum_i p_i n^{-b_H(I_i)+2u+2\ell_i}\right)R_{\bar U}.
+\end{equation}
+选择与 $U$ 交集较小的一侧，则 $\ell_i\le u/2$，从而
+\begin{equation}\label{eq:uniform-delta-op}
+\boxed{R_{\bar U}S_UR_{\bar U}\le\Delta_{\rm op}R_{\bar U},
+\qquad\Delta_{\rm op}=r n^{-b+3u}.}
+\end{equation}
+取 $u=\lfloor b/4\rfloor$ 时，
+\[
+\Delta_{\rm op}\le r n^{-b/4}.
+\]
+这一统一界的指数弱于此前的平均迹界 $r n^{-b/2}$，但它同时约束目标支撑中的所有方向，二者不可互相混同。
+
+\subsection{精确分解强制整个目标支撑接近低正谱}
+
+假设原始支持来自图目标的精确共同分解。对 $U$ 上任意线性泛函收缩该分解，可见所得剩余向量位于各部分迹支持之和；这些向量张成 $\rho_{\bar U}$ 的支撑。因此
+\[
+\operatorname{ran}R_{\bar U}\subseteq\operatorname{ran}S_U.
+\]
+令 $E_{U,\tau}=\mathbf 1_{(0,\tau)}(S_U)$。对任意 $t\in\operatorname{ran}R_{\bar U}$，它没有 $S_U$ 的零特征空间分量，所以
+\[
+\|(I-E_{U,\tau})t\|_2^2
+\le\tau^{-1}\langle t,S_Ut\rangle
+\le\frac{\Delta_{\rm op}}\tau\|t\|_2^2.
+\]
+即
+\begin{equation}\label{eq:uniform-low-spectrum-angle}
+\boxed{\|(I-E_{U,\tau})R_{\bar U}\|_{\rm op}^2
+\le\Delta_{\rm op}/\tau.}
+\end{equation}
+特别地，当 $\tau>\Delta_{\rm op}$ 时，$E_{U,\tau}$ 在目标支撑上的限制为单射，因此
+\begin{equation}\label{eq:uniform-low-spectrum-rank}
+\boxed{\operatorname{rank}E_{U,\tau}\ge d_U=n^{b_H(U)}.}
+\end{equation}
+条件 $\tau>\Delta_{\rm op}$ 对最后这一维数断言是必要的使用条件；不能对任意正 $\tau$ 无条件断言它。
+
+最后，取合成映射 $A_U:\bigoplus_i\operatorname{ran}\widehat P_i^{(U)}\to\mathcal H_{\bar U}$，将各分量相加，则 $S_U=A_UA_U^*$。以 $\mathcal T=\operatorname{ran}R_{\bar U}$ 构造上一节短接算子 $Z_U$，有
+\begin{equation}\label{eq:uniform-shorted-demand}
+\boxed{0<Z_U\le\Delta_{\rm op}I_{\mathcal T},
+\qquad (R_{\bar U}S_U^+R_{\bar U})|_{\mathcal T}
+=Z_U^{-1}\ge\Delta_{\rm op}^{-1}I_{\mathcal T}.}
+\end{equation}
+这给出每个目标方向的共同生成系数需求，保留了目标支撑外的抵消约束。它仍未给出一般项数下界，因为当前尚未证明来自同一组原始张量的全部 $Z_U$ 无法同时满足这些条件。
+
+上述统一谱角与短接逆的结论只在精确范围包含下陈述。单纯的 $\|F-\Psi\|_2$ 小，并不保证整个目标边缘支撑包含于 $\operatorname{ran}S_U$，故不能无损照搬到一般近似分解。

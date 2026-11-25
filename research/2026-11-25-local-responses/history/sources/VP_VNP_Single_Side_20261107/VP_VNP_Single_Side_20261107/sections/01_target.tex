@@ -1,0 +1,85 @@
+\section{目标、量词与已核对的覆盖计数}
+设 $H=(V,E)$ 无孤立点、无自环，$v=|V|$、$k=|E|$。主目标沿用指定的显式有界度二分扩张图族，并令 $k=\Theta(\log n)$。取固定边方向，定义
+\begin{equation}
+T_{H,n}(X)=\sum_{\phi:V\to[n]}\prod_{e=uw\in E}X^{(e)}_{\phi(u),\phi(w)}.
+\label{eq:target}
+\end{equation}
+全文 $\log$ 为自然对数。切分的两侧都允许使用，记
+\[
+\BB_{\rm all}=\{S\subseteq E:k/3\le |S|\le2k/3\},\quad
+\partial_HS=\{u:u\text{ 同时关联 }S\text{ 和 }E\setminus S\text{ 中的边}\}.
+\]
+主图族有 $\min_{S\in\BB_{\rm all}}|\partial_HS|\ge\beta k$，其中 $\beta>0$ 固定。因此当 $k$ 充分大，$t=\lceil(\log k)^2\rceil$ 个边界顶点真实存在；本轮反例不利用不存在可选 $Q$ 的端点情形。
+
+\subsection{严格保持原共同门源定义}
+电路为复数域上二输入、无除法、非一致的组多线性 DAG，大小 $L$ 计全部节点。每门 $g$ 有组类型 $I_g$：加法输入同类型，乘法输入类型不交。原变量输入合并共享，内部节点与常数是否共享由具体电路决定。
+
+原门输出为 $f_g$。$q_{u,g}$ 是把门 $g$ 的输出替换为独立端口，再对临时输出 $u$ 求端口导数并代回原值；等价于所有 $g\to u$ 路径局部导数乘积之和。其实际反向递推为
+\[
+u=a+b:\quad q_a\mathrel{+}=q_u,\ q_b\mathrel{+}=q_u;
+\qquad
+u=ab:\quad q_a\mathrel{+}=q_uf_b,\ q_b\mathrel{+}=q_uf_a.
+\]
+对所有临时输出门均作此累积。此门端口定义与 Arvind--Raja 原文第 2 节的定义一致 \cite{AR15}；保持多线性的一阶联合微分也已有明确的逐门构造 \cite{RSY06}。
+
+另外保留实际重子门截断前沿的全部乘数 $h_g^{\rm fr}$，不把它们与完整 $q_{o,g}$ 混同。固定
+\begin{equation}
+\ZZ=\{f_g\}\cup\{q_{u,g}\}\cup\{h_g^{\rm fr}:g\in\mathcal F\}.
+\label{eq:Z}
+\end{equation}
+逐门预算 $|\ZZ|\le L^2+2L$、共同生成成本 $\le6L^2$ 保持不变：每个临时输出的反向累积至多新增 $2L$ 个乘法和 $2L$ 个加法，全部原门始终共享；截断前沿另需至多 $3L$ 个新门，并可共用一个新常数 $1$。于是总数至多 $4L^2+4L+1\le6L^2$（$L\ge3$，本文图目标必满足）。忽略零来源和空类型的标量来源，定义
+\begin{equation}
+\cV_S^{[d]}=\Span\left\{z_1\cdots z_j:
+j\le d,\ z_i\in\ZZ,\ I(z_i)\ne\varnothing,
+\ I(z_i)\text{ 两两不交},\ \bigsqcup_i I(z_i)=S\right\}.
+\label{eq:V}
+\end{equation}
+按至多 $d$ 个来源索引的子集计数，
+\begin{equation}
+\sum_{S\subseteq E}\dim\cV_S^{[d]}\le(L+1)^{2d}.
+\label{eq:dim}
+\end{equation}
+
+\subsection{单侧覆盖与参数计算均正确}
+对 $Q\subseteq\partial_HS$ 和 $\alpha\in[n]^Q$，$\HH_{S,\alpha}$ 是 $S$ 侧所有关联于 $Q$ 的半边标签均固定为 $\alpha$ 的系数坐标空间。其余顶点不施加一致性条件。
+
+定义覆盖概率
+\[
+\Cov_{d,t}(\mathscr C)=\Pr_{\phi\sim\mathrm{Unif}([n]^V)}
+\left[\exists S\in\BB_{\rm all},\ Q\subseteq\partial_HS,\ |Q|=t:
+\cV_S^{[d]}\cap\HH_{S,\phi|_Q}\ne0\right].
+\]
+对固定 $S,Q$，不同 $\alpha$ 的坐标空间互不相交；各非零交空间中任选一向量，它们线性独立。因此非零标签数不超过 $\dim\cV_S^{[d]}$。每个标签柱集的概率恰为 $n^{-t}$。并集界给
+\begin{equation}
+\boxed{\Cov_{d,t}(\mathscr C)\le
+\binom vt n^{-t}\sum_S\dim\cV_S^{[d]}
+\le\binom vt n^{-t}(L+1)^{2d}.}
+\label{eq:coverupper}
+\end{equation}
+没有额外漏掉一个 $2^k$：维数总和已经同时计入全部 $S$。
+
+若覆盖至少 $1/2$，则
+\begin{equation}
+\log_n(L+1)\ge
+\frac{t}{2d}-\frac{\log(2\binom vt)}{2d\log n}.
+\label{eq:param}
+\end{equation}
+在 $v=O(k)$、$k=\Theta(\log n)$、$1\le d\le c\log k$ 下，$\log\binom vt=O(t\log k)$，第二项为 $O(\log^3 k/(dk))=o(1)$，第一项为 $\Omega(\log k)$。一般电路的 $2\cdot3^k$ 组多线性编译损失仅为 $n^{O(1)}$，所以该覆盖下界确实足以分离。\textbf{本轮否定的是无规模承诺的覆盖前提，不是这条计数推论。}
+
+\subsection{本轮主定理的准确范围}
+\begin{theorem}[真实电路的全规模反例]
+\label{thm:main}
+对任意上述图 $H$，假设 $k\ge6$，以及任意偶数 $n=2m$，存在真实精确组多线性电路 $\mathscr C_{H,n}$，只使用 $\pm1$ 及 $2^{v-2k}$ 这些标量，大小满足
+\begin{equation}
+L\le32k(M+1),\qquad M=m^v2^{2k-v},
+\label{eq:size}
+\end{equation}
+使对每个 $S\subseteq E$、每个都关联 $S$ 的顶点集合 $Q$、每个标签 $\alpha$，均有
+\begin{equation}
+|Q|>4d\quad\Longrightarrow\quad
+\cV_S^{[d]}\cap\HH_{S,\alpha}=\{0\}.
+\label{eq:mainzero}
+\end{equation}
+特别地，对原扩张图族、$d=O(\log k)$、$t=\lceil\log^2k\rceil$，充分大 $k$ 时覆盖概率恰为 $0$。
+\end{theorem}
+证明在以下三节闭合。在主有界度扩张图族及 $k=\Theta(\log n)$ 的参数下，本构造的大小为 $L=n^{\Theta(k)}$，因此没有构造所希望排除的多项式大小电路。

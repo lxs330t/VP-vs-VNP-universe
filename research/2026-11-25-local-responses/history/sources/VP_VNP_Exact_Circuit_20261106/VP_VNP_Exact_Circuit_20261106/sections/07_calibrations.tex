@@ -1,0 +1,142 @@
+\section{新的反例与旧结果的共同校准}
+
+\subsection{每个门自身一致，仍不保证前沿整项一致}
+下面反驳一个很容易误用的引理：不能从 $P_{S_g}F_g=F_g$ 对每个门成立，推断所有平衡前沿项 $f_vh_v$ 都满足 $P_E(f_vh_v)=f_vh_v$。
+
+取四环的顺环矩阵 $A,B,C,D$；与二分图固定行列方向相反的边仅作变量转置，不改变成本。令 $n\ge3$，
+\[
+a_i=A_{i1}\ (i=1,2,3),\quad b=B_{11},\ c=C_{11},\ d=D_{11}.
+\]
+用以下真实 DAG 计算：
+\begin{align*}
+f&=(a_1+a_2+a_3)b,& p_2&=a_2b,&p_3&=a_3b,\\
+a&=fc,&t_2&=p_2c,&t_3&=p_3c,\\
+u&=(a-t_2)-t_3=a_1bc,&&&o=ud=a_1bcd.
+\end{align*}
+减法计两门，整个电路只有 $13$ 个二输入加乘门，没有零门。所有门在自身支持内一致：$AB$ 上的共享标签、$ABC$ 上新增的共享标签均为 $1$；$A$ 的第一标签在这些支持中尚未闭合，可以为 $1,2,3$。两次加法删除 $2,3$ 后，才与 $D_{11}$ 相乘。
+
+但阈值 $8/3$ 的真实重子前沿停止于 $f,p_2,p_3$，给出
+\begin{equation}
+a_1bcd=f(cd)+p_2(-cd)+p_3(-cd).
+\label{eq:counter-real-frontier}
+\end{equation}
+上下文 $cd,-cd,-cd$ 由同一个反向 DAG 计算。其系数表为
+\[
+\begin{array}{c|ccc|c}
+&f(cd)&p_2(-cd)&p_3(-cd)&\text{总和}\\\hline
+a_1bcd&1&0&0&1\\
+a_2bcd&1&-1&0&0\\
+a_3bcd&1&0&-1&0
+\end{array}
+\]
+后两行在第一顶点分别使用 $2/1$、$3/1$，是非法全局标签。再计算其余全部合法四环单项式并相加，就得到完整 $T_{C_4,n}$；每个门依旧自身一致，但该前沿仍有非法整项。
+
+这个现象也可直接放入本轮图族。对足够大的有界度 $H$，选 $|S|=\lfloor k/2\rfloor$，使某个度至少二顶点 $v$ 跨 $S$ 与补集。选不关联 $v$ 的 $J\subseteq E\setminus S$，满足
+\[
+|S\cup J|=\lfloor2k/3\rfloor+1,
+\qquad K=E\setminus(S\cup J).
+\]
+$\Delta$ 固定而 $k$ 充分大时，非关联候选边足够。令 $P_{S,t}$ 在 $v$ 用标签 $t$、其余顶点用 $1$，令 $P_J,P_K$ 都用标签 $1$。计算
+\[
+f=\sum_{t=1}^3P_{S,t},\qquad
+u=fP_J-P_{S,2}P_J-P_{S,3}P_J,\qquad o=uP_K.
+\]
+全部门自身一致；$o$ 是全一标签单项式。真实前沿却有三项
+$fP_JP_K-P_{S,2}P_JP_K-P_{S,3}P_JP_K$，其中两个冲突在 $v$ 处抵消。补上其余合法单项式即可输出完整扩张图目标。此构造反驳的是结构推断，\emph{没有}给出扩张图目标的小电路。
+
+\subsection{自然算法中的抵消：Strassen 的四环实现}
+这类现象不只存在于人为插入的抵消项。对 $2\times2$ 矩阵，Strassen 的七个乘积 \cite{Strassen} 为
+\begin{align*}
+M_1&=(a_{11}+a_{22})(b_{11}+b_{22}),&
+M_2&=(a_{21}+a_{22})b_{11},\\
+M_3&=a_{11}(b_{12}-b_{22}),&
+M_4&=a_{22}(b_{21}-b_{11}),\\
+M_5&=(a_{11}+a_{12})b_{22},&
+M_6&=(a_{21}-a_{11})(b_{11}+b_{12}),\\
+M_7&=(a_{12}-a_{22})(b_{21}+b_{22}).&&
+\end{align*}
+直接展开验证
+\[
+(AB)_{11}=M_1+M_4-M_5+M_7,\quad(AB)_{12}=M_3+M_5,
+\]
+\[
+(AB)_{21}=M_2+M_4,\quad(AB)_{22}=M_1-M_2+M_3+M_6.
+\]
+令 $R=CD=(r_{ij})$，代入 $T_{C_4,2}=\tr(ABCD)$ 得 $\sum_{i=1}^7M_ih_i$，其中
+\begin{align*}
+h_1&=r_{11}+r_{22},&h_2&=r_{12}-r_{22},&h_3&=r_{21}+r_{22},\\
+h_4&=r_{11}+r_{12},&h_5&=r_{21}-r_{11},&h_6&=r_{22},\quad h_7=r_{11}.
+\end{align*}
+例如非法单项式 $a_{11}b_{22}c_{11}d_{11}$ 在 $M_1h_1$ 中系数为 $+1$，在 $M_5h_5$ 中为 $-1$，其余为零。这是实际矩阵乘法共同重组的一部分。
+
+同时，该例有一个重要正面界限：
+\begin{equation}
+T_{C_4,n}=\sum_{i,\ell\in[n]}(AB)_{i\ell}(CD)_{\ell i}.
+\label{eq:C4-legal-frontier}
+\end{equation}
+这是 $n^2$ 个逐项全局一致的平衡乘积，因子的内部电路仍可使用快速矩阵乘法和非法中间项。$2\times2$ 时相当于七项重新组织为四个合法项。因此应研究能否找到\emph{某个}低成本合法共同边界，而不是要求所有内部门或所有已有前沿都合法。
+
+\subsection{完整边变量中的两个廉价公式及其昂贵交集问题}
+定义系数 Hadamard 乘积 $F\odot G=\sum_M [M]F\,[M]G\,M$。令
+\begin{align}
+A_H&=\prod_{u\in U}\left(\sum_{a=1}^n\prod_{e\ni u}\sum_{b=1}^nX^{(e)}_{ab}\right),\\
+B_H&=\prod_{v\in W}\left(\sum_{b=1}^n\prod_{e\ni v}\sum_{a=1}^nX^{(e)}_{ab}\right).
+\end{align}
+每个变量恰出现一次，所以两者各有 $kn^2-1$ 个二输入运算门，都是 read-once 公式。每个基单项式在 $A_H$ 中系数为一当且仅当满足全部左顶点一致性，在 $B_H$ 中相应满足全部右顶点一致性。每次选择唯一，因此系数确为 $0/1$，并且
+\begin{equation}
+\boxed{T_{H,n}=A_H\odot B_H.}
+\label{eq:graph-hadamard}
+\end{equation}
+这没有拆开原边 party。两套完整约束分别廉价，合并它们需要\emph{系数交集}，而普通乘法不是系数交集。
+
+Arvind--Joglekar--Srinivasan 的 Proposition 4 \cite{AJS} 给出对应的永久式例子：
+\[
+\per_n=
+\left(\prod_i\sum_jx_{ij}\right)
+\odot
+\left(\prod_j\sum_ix_{ij}\right).
+\]
+所以一个普适的多项式成本普通电路 Hadamard 编译会推出 $\per\in\VP$。这里不是说该闭包已被反驳，而是不能把它无证明地当作已有运算。
+
+同序 read-once oblivious ABP 的 Hadamard 闭包也不能免费迁移。令 $b_U(S)$、$b_W(S)$ 分别为跨边切分的左、右顶点数。逐顶点张量积直接给
+\[
+\rank\operatorname{Flat}_S(A_H)=n^{b_U(S)},\qquad
+\rank\operatorname{Flat}_S(B_H)=n^{b_W(S)}.
+\]
+因为一个被切开的星只贡献一个秩 $n$ 的复制张量，未切开的星贡献秩一。若两个多项式按同一完整边顺序 $\pi$ 计算，前缀处宽度为 $w$ 的 ABP 给至多 $w$ 个前缀/后缀乘积，故矩阵秩至多 $w$。在任意平衡前缀上，扩张给 $b_U+b_W\ge\beta k$，于是
+\begin{equation}
+\max\{w_\pi(A_H),w_\pi(B_H)\}\ge n^{\beta k/2}.
+\end{equation}
+它说明把两套廉价星公式变成\emph{共同顺序}需要付出代价；不是一般电路的下界。非交换 ABP 的 Hadamard 闭包见 \cite[§2]{AJS}，其中顺序兼容性是实质条件。
+
+\subsection{保留所有系数的线性同构，也不保留门代价}
+给每个半边独立变量 $y_{v,e,a}$，代入
+\[
+\mathcal S:X^{(e)}_{ab}\mapsto y_{u,e,a}y_{v,e,b}.
+\]
+在完整边组多线性空间上，每个基单项式一一对应一个完整 $2k$ 半边组单项式。因此这是系数空间线性同构，所有零与非零系数都保留。但
+\begin{equation}
+\boxed{\mathcal S(T_{H,n})=
+\prod_{v\in V}\left(\sum_{a=1}^n\prod_{e\ni v}y_{v,e,a}\right),}
+\label{eq:segre-factor}
+\end{equation}
+其 read-once 公式仅有 $2kn-1$ 门。中间顶点星只含一条原边的一侧半边，不属于任何完整边支持分量的像，所以不能逐门逆映射。全环映射甚至有核：每组 $2\times2$ minor
+$X_{ab}X_{cd}-X_{ad}X_{cb}$ 都映为零。
+
+两条平行边已给无条件的成本落差：原输出 $\sum_{a,b}X_{ab}Z_{ab}$ 的 Hessian 秩为 $2n^2$，需要恰 $n^2$ 次必要乘法；半边后是两个长度 $n$ 内积之积，只需 $2n+1$ 次乘法。这否定逐门或常数因子的保成本逆传递；其落差仍为多项式，不能据此宣布通用多项式逆转换已被反驳。
+
+\subsection{七个研究包中继续保留的反例}
+本轮没有以新术语绕开已有校准。归约的全文审计和下面各项的原始证明位置收在附包的来源清单中。
+\begin{longtable}{p{0.23\textwidth}p{0.70\textwidth}}
+\toprule 包 & 对本轮方法的约束\\\midrule\endhead
+Eta & 稠密三次输出可有 $\nu=0$；determinant 扭曲及 determinant 乘积能匹配低阶响应或高消失阶数。必须计外部维数与实际生成。\\
+Rook Log & $R_{n,k}$ 与廉价 determinant 系数族可有相同的导数维数及指定 Lefschetz 数据；少数 matching-pairing products 的廉价和能在每个平衡切分上有大秩。\\
+Mixed Cuts & 共同粗细分、两类切分的定理有明确作用域；完全一致乘积的覆盖下界成立。不能把两切分正规化自动迭代成任意多切分。\\
+General Cuts & 最小项数、局部满支撑和唯一切分仍不能控制原始重叠预算。该反例否定具体预算，不否定图目标。\\
+Homologous Supports & 同一组原始因子生成的全部固定大小删块测试可同时出现假阳性；局部支撑与小正谱对齐不推出共同全局系数。\\
+Joint Gram & Gram 伪逆恒等式精确；稳定性是额外条件。固定次数的无切分标记共同消失式有空洞性，不能丢掉真实同源条件。\\
+Crosscut Degenerations & 小抽象代数、有限前缀和两个原子正规形不能免费推广到任意交叉切分。三原子反例保留。本轮不把边界秩下界冒充精确模型已闭合。\\
+\bottomrule
+\end{longtable}
+
+特别地，输出对称性并不使实际门图对称。DPS \cite[Corollary 3.6]{DPS} 在其规定的二分多重图族和树宽非递减条件下，把普遍的普通/对称 hom 复杂性刻画与 $\VFPT\ne\VW$ 联系起来；不能当作无条件的低成本对称化定理。Komarath--Pandey--Rahul \cite{KPR} 的树宽下界则有单调模型限制。近期多模张量文献 \cite{Brand} 的 graph tensor 以图顶点为 mode、边为 EPR 因子；本轮以边为 mode、顶点为 copy 因子，二者重组必须另付计算成本。

@@ -1,0 +1,886 @@
+[
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/00_START/QUICK_OVERVIEW.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/00_START/STARTER_CONTEXT.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/00_START/START_NEW_WORK_PROMPT.zh.txt",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/01_FRAMEWORK/ALGORITHMIC_GUARANTEE_CHECKLIST.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/01_FRAMEWORK/CLASSIFICATION_ATLAS.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/01_FRAMEWORK/FORMAL_STANDARD.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/01_FRAMEWORK/GENERATORS_AND_SPECIAL_FUNCTIONS.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/01_FRAMEWORK/NOTATION_INDEX.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/01_FRAMEWORK/RESEARCH_CLAIM_AND_PRIOR_ART.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/01_FRAMEWORK/STRUCTURE_MAP.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/02_CASE_STUDIES/01_GBS_HAHN_EQUAL_SQUEEZING.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/02_CASE_STUDIES/02_PAULI_WALSH_AND_NOISE.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/02_CASE_STUDIES/03_CHANNEL_TOMOGRAPHY_AND_RB.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/02_CASE_STUDIES/04_HOMODYNE_HETERODYNE_AND_LOSS.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/02_CASE_STUDIES/05_FULL_WICK_SYMBOLS.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/02_CASE_STUDIES/06_FERMION_SLICE_AND_MATCHGATE.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/02_CASE_STUDIES/07_FIXED_SPIN_AND_THRESHOLD.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/02_CASE_STUDIES/08_SYK_DISORDER_HERMITE.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/02_CASE_STUDIES/09_R57_WICK_AND_CONDITIONAL_VARIANCE.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/02_CASE_STUDIES/10_DEPOLARIZING_TO_GAUSSIAN.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/02_CASE_STUDIES/11_PPT_WERNER_KRAWTCHOUK.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/02_CASE_STUDIES/12_LOW_ORDER_GENERATORS_AND_BQP.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/02_CASE_STUDIES/13_RECOVERED_LITERATURE_METHOD_MAP.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/02_CASE_STUDIES/14_NOISY_PROPAGATION_AND_STATE_ADAPTED_METRICS.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/02_CASE_STUDIES/15_LEARNING_AND_FUNCTION_DOMAINS.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/02_CASE_STUDIES/16_COVARIANT_TOMOGRAPHY_HAYASHI_HETERODYNE.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/02_CASE_STUDIES/17_QUERY_POLYNOMIALS_AND_FUNCTION_NORMS.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/02_CASE_STUDIES/INDEX.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/0906.4242.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/1309.1510.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/1412.1877.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/1812.08838.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/1907.12976.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2110.13178.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2207.13723.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2408.11111.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2410.13856.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2511.00842.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2604.14323.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2607.00945.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2607.06675.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2607.12968.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2607.15184.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2607.17804.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2607.20409.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2607.21337.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2607.24728.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2607.24924.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2607.25101.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2607.25746.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2608.02325.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2608.11811.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2608.17094.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2608.19448.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2608.25042.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2608.30771.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2609.04462.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2609.05201.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2609.06307.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2609.07730.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2609.09806.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2609.11847.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2609.12840.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2609.18246.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2609.18922.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2609.21916.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2609.35447.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2609.38882.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2609.39280.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2609.39734.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2609.39747.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2609.40174.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2609.40187.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2609.40226.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2610.00548.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2610.01954.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2610.02172.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2610.03605.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2610.06723.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2610.06769.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2610.06807.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2610.12454.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2610.13477.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/2610.17755.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/math-ph_0609050.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/quant-ph_0702073.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/CARDS/quant-ph_9505011.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/EARLY_SEARCH_RECOVERY.csv",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/INDEX.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/KEY_SOURCE_LOCATORS.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/SEARCH_COVERAGE.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/literature_registry.csv",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/literature_registry.json",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/03_LITERATURE/references.bib",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/04_RESEARCH_TOOLS/CLAIM_LEDGER_TEMPLATE.csv",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/04_RESEARCH_TOOLS/HOW_TO_RUN.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/04_RESEARCH_TOOLS/PROBLEM_PASSPORT_TEMPLATE.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/04_RESEARCH_TOOLS/RESEARCH_WORKFLOW.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/04_RESEARCH_TOOLS/download_sources.py",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/04_RESEARCH_TOOLS/verify_core_identities.py",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/04_RESEARCH_TOOLS/verify_package.py",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/05_TALK/OGf_Methodology_Manuscript.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/05_TALK/OGf_Methodology_Manuscript.tex",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/05_TALK/README.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/05_TALK/RECENT_PAPERS_ADDENDUM.en.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2110.13178v3.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2410.13856v1.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2511.00842v2.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2604.14323v1.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2607.00945v1.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2607.06675v1.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2607.12968v2.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2607.17804v1.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2607.21337v1.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2607.24728v1.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2607.24924v1.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2607.25746v2.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2608.02325v1.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2608.19448v1.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2609.05201v1.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2609.06307v1.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2609.07730v1.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2609.11847v1.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2609.18246v2.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2609.18922v3.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2609.35447v1.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2609.38882v1.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2609.39734v1.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2609.39747v2.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2609.40226v1.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2610.00548v2.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2610.01954v1.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2610.06769v1.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2610.06807v1.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/PAPERS/arxiv_2610.17755v1.pdf",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/R57/R35_Gaussian_Dictionary_Audit.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/R57/R35_Gaussian_Dictionary_v2.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/R57/R35_Gaussian_v2_Diff_Audit.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/R57/R57_Open_Problems_Original.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/R57/R57_Results_Ledger_Original.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/R57/R57_Validation_Scope_Original.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/R57/SOURCE_PROVENANCE.json",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/README.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/06_SOURCE_MATERIALS/SOURCES_INDEX.csv",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/07_HISTORY/ARXIV_ID_CORRECTION.json",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/07_HISTORY/CONVERSATION_RECONSTRUCTION.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/07_HISTORY/CORRECTIONS_AND_BOUNDARIES.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/07_HISTORY/EARLY_SOURCE_ID_RECOVERY.json",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/07_HISTORY/OPEN_PROBLEMS_AND_NEXT_TARGETS.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/08_VALIDATION/CLAIM_LEDGER.csv",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/08_VALIDATION/SHA256_INVENTORY.json",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/08_VALIDATION/VALIDATION_SCOPE.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/08_VALIDATION/core_identity_checks.json",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/08_VALIDATION/package_content_checks.json",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/FILE_INDEX.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/MANIFEST.json",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/07_CONTEXT/OGf/README_FIRST.zh.md",
+    "reason": "context-and-third-party-literature; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/AdjugateNormalForm.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/AffineSelectors.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/AmbientCoefficient.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/AmbientMain.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/AmbientMixedCount.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/AmbientNumerical.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/AmbientOperators.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/AmbientPersistence.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/BilinearCounts.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/BorderClosure.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/BorderPolars.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/BranchConductor.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/Centralizers.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/ConditionalBound.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/ConductorBounds.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/ConductorDimension.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/ConductorDuality.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/ConductorLocalization.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/CoordinateFields.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/CurveParameters.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/DegreeBounds.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/DeterminantFields.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/FiberDimension.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/FilteredPlane.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/GateCoefficients.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/Gates.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/GenericPolars.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/Gradients.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/HalfPolynomials.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/HomogeneousPadding.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/InitialForm.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/KernelCharts.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/LinearForms.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/LocalDerivations.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/Main.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/Model.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/Monogenic.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/Multigraded.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/NOTICE.md",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/Nilpotents.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/Normalization.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/PencilSeparability.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/PlaneHilbert.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/PointBounds.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/ProjectiveCounts.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/PunctualCharts.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/QuotientFields.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/RankTransfer.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/RegularSections.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/RowIdeals.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/SchurDifferentials.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/SchurLifts.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/Selector.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/SingularValues.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/SliceCertificates.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/SmoothSlices.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/Transcendence.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/WildParameters.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/lean_lake-manifest.json",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/lean_lakefile.lean",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SMOOTH_SLICE_SOURCE/manuscript.pdf",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/FROZEN_SOURCE_VERIFICATION.json",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/INHERITED_SOURCE_INDEX.json",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  },
+  {
+    "path": "VP_VNP_Standalone_Research_Handoff_20261020/VP_VNP_Standalone_Research_Handoff_20261020/04_LITERATURE/SOURCE_AUDIT_20261020.md",
+    "reason": "bundled external literature and formal-source snapshot; original archive retained by hash"
+  }
+]

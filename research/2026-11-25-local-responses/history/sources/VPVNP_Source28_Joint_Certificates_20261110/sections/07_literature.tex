@@ -1,0 +1,99 @@
+\section{文献输入：能严格迁移什么，参数在哪里停止}
+\label{sec:literature}
+以下区分原文定理、本文的参数计算，以及不可省略的模型条件。
+本轮阅读的是相关定义、主定理与关键证明段，不声称逐行复核每篇全文。
+
+\subsection{有序程序与可变顺序来源}
+Chatterjee--Kush--Saraf--Shpilka\cite{CKSS2024}研究不同顺序的 ordered set-multilinear ABP 之和，并在次数 $d=\omega(\log N)$ 的窗口证明超多项式下界。本文是 $k=\Theta(\log N)$，不能直接代入。
+而且本文的类型 DAG 允许每条路径采用不同读取顺序。
+每条路径确定一个排列；按排列拆分，有
+\[
+ p=\sum_{\sigma\in\mathfrak S_k}p_\sigma,
+ \qquad B_{\rm sum\text{-}ord}(p)\le k!\,\beta(p)
+\]
+（合并源汇的常数约定不影响此预算）。反向将各程序不交并，得到 $\beta(p)\le B_{\rm sum\text{-}ord}(p)$。
+因此 $k!$ 本身的对数损失只有 $\log_n k!=O(\log k)$；真正缺失的是适用于当前目标及次数窗口的有序和下界。
+
+Fabris--Limaye--Srinivasan--Yehudayoff\cite{FLSY2026}把 min-partition rank 方法的能力与平衡链集合系统联系起来。上一轮使用的 $n^{2+o(1)}$ 满秩来源校准由实际 DAG 直接证明，并使用已证的较弱平衡链预算；它不依赖下面撤回的增强结论。
+
+\paragraph{版本状态更正。}
+Kush 的 \emph{An Unconditional Barrier for Proving Multilinear Algebraic Branching Program Lower Bounds}，arXiv:2604.00746v2 / ECCC TR26-043 revision1，已于2026年5月11日撤回\cite{KushWithdrawn}。
+撤稿说明指出 Lemma4.1 的概率界只在无条件下成立，而鞅论证需要对过滤条件化后的界；文中结果依赖该引理。
+因此本文\textbf{不使用其所称多项式规模 full-rank mABP 障碍作为已证定理}。
+不能只读取旧 PDF 的摘要而忽略修订状态。
+
+\subsection{真正利用门递推的分割秩定理，以及其数值上限}
+Brand--Kaski--Wang\cite{BKW2026} Theorem2 给出对全部 $d\ge3$ 有效的不等式
+\begin{equation}
+ R_{d-2,1,1}(f)\le(d+1)^2d(d-1)L_{\rm mult}(f).
+ \label{eq:bkw}
+\end{equation}
+$R_{d-2,1,1}$ 允许每项采用不同的一个 $(d-2)$ 组块及两个单组块。
+$L_{\rm mult}$ 计非平凡乘法。
+相关证明的共同生成机制值得保留：齐次化后，所有次数至少2的门都在二次乘法门生成的理想中。
+其归纳完全允许复抵消。
+
+具体地，若这些二次非平凡乘法门为 $q_i=\ell_i m_i$，加法保持理想；乘法门若一因子次数至少2，利用归纳；若两因子都是一次，则其输出本身加入生成元。
+故输出有
+\[
+ f=\sum_i g_i\ell_i m_i.
+\]
+取组多线性分量，两个线性因子选择不同组，最多付 $d(d-1)$ 项；齐次化支付 $(d+1)^2$，得式\eqref{eq:bkw}。
+这是一条源自实际门图的联合限制，不是从输出对称性猜测出来的。
+
+然而在本文每组维数 $N=n^2$ 的模型中，任选两个固定组 $i,j$ 即有
+\[
+ f=\sum_{a,b\in[N]}X^{(i)}_aX^{(j)}_b
+ f_{a,b}(X^{E\setminus\{i,j\}}),
+ \qquad R_{k-2,1,1}(f)\le N^2=n^4.
+\]
+因此该量即使在目标端达到最大，也只能经此定理给固定幂级别的下界。
+这里的障碍是候选量自身的上限，并非误把定理限制为固定次数。
+
+\paragraph{合并很多组并不免费。}
+取偶数 $m$，廉价多项式
+\[
+ f=\prod_{i=1}^{m}\left(\sum_{a=1}^N X_{i,a}Y_{i,a}\right)
+\]
+只需 $O(mN)$ 门。把全部 $X$ 单项式当作新的独立组变量 $U_{a,b}$，把前后各半的 $Y$ 单项式当作 $V_a,W_b$，得到
+\[
+ g=\sum_{a,b\in[N]^{m/2}}U_{a,b}V_aW_b.
+\]
+其 $U\mid(V,W)$ 展平是 $N^m$ 阶单位矩阵，所以三张量秩恰为 $N^m$。
+这不与原电路矛盾：把块内单项式改为独立输入改变了计算问题，不能在此操作后保留原门预算。
+
+\subsection{Kronecker scaling：精确系数分配的可用范例}
+Bj\"orklund--Kaski--Koana--Nederlof\cite{BKKN2026} Theorem3.2 将一个三张量 $P_{bgs}$ 精确拆成至多 $(3b+1)^{3gs}$ 个 $P_{b(g+36)}^{\otimes s}$ 的坐标限制。
+证明按唯一交类型分配单项式，并以三维 Steinitz 平衡控制块大小。
+这里每个合法系数恰计一次，非法系数不会出现，符合我们要求的精确性。
+但是其计数向量维数固定为3，不能无成本替换为所有顶点标签条件。
+
+其 Theorem5.2 给1-skew电路的多线性系数提取算法，用张量指数改善指数底数。
+在本文 $k=\Theta(\log n)$ 的类型编译中，$2^{O(k)}$ 已是多项式；这类改进不自动产生式（28）的目标端下界。
+本轮保留的思想是\emph{唯一分配、联合实现、逐项计算总成本}，不把算法上界倒读成下界。
+
+\subsection{图同态与对称电路：门图上的对称才是有效输入}
+Dwivedi--Pago--Seppelt\cite{DPS2026} 定义的对称电路，要求输入置换延伸为同一个门图的自同构；复杂度指标涉及门轨道。
+其第6.3节、特别 Lemma6.24，把实际 skew 递推及门支持转成有界 pathwidth 的同态表达。
+关键是支持的点稳定子确实作用于该门的孩子集合。仅有输出不变或来源维数小，不提供这个作用。
+
+本文图目标在变量重命名后是其 Definition8.1 的彩色同态多项式。
+但 Theorem8.8 的无条件 VNP 完全性判据采用多项式增长的 treewidth 假设，不能替代当前对数规模图族的数值下界。
+其一般 treewidth 分类含 $\mathrm{VFPT}\ne\mathrm{VW}[1]$ 假设。
+第\ref{sec:symmetry}节已经给出任意来源对称化的实际代价，第\ref{sec:orbit}节进一步说明稳定子极限也会破坏可行性。
+
+Austrin--Kaski--Kubjas\cite{AKK2022}通过 socket-width 给多线性映射的张量网络执行复杂度下界，图同态例中与 branchwidth 相关。
+这个模型限制了网络执行方式，不包含任意跨类型复用和复抵消的来源程序；文献还得到 determinant 的网络下界，正说明不能直接将该成本等同一般算术门数。
+本轮阅读原始 arXiv 稿中 socket tree 与宽度下界的定义、证明段，使用它校准模型，不移除限制。
+
+\subsection{半不变量与朗道--西格尔方法的有限迁移}
+Derksen--Makam\cite{DM2015} 的矩阵半不变量与 quiver 路径行列式，对固定表示提供明确的代数证书。
+其中 Theorem5.1 的路径行列式刻画不能自行比较不同来源程序的交换输出，也不保证我们的可行来源集合闭。
+第\ref{sec:orbit}节说明后一个问题在指定目标上确实存在。
+
+上一轮精读 OpenAI 朗道--西格尔原文\cite{OpenAISiegel}所得的有效接口是：各处的修正都约束同一个原生行列式，然后比较整除或消失的总量与该对象的大小或次数。
+本轮没有重新使用任何未经说明的整性、系数高度或正性假设。
+第\ref{sec:recovery}节证明，把这条思想迁移为通用合法恢复时，响应空间必须支付完整边界配对；第\ref{sec:deformation}节证明，逐个区分非法倍率也不能保证联合线性可分离。
+它们解释了迁移卡在哪里，但尚未为任意小来源构造一个有效的共同非零行列式。
+
+最后，Schwartz\cite{Schwartz1980}的随机恒等检验提供第\ref{sec:evaluation}节的标准保秩工具。该节完整证明了本轮所用特例，未借此声称一般确定性恒等检验或下界。

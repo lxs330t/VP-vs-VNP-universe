@@ -1,0 +1,277 @@
+\section{部分对称投影：共同状态预算与可达到的平方损失}
+\label{sec:projection-cost}
+
+本节研究对\emph{给定非交换提升}直接施加部分顶点平均的成本。所有矩阵都来自同一个提升及同一套转移；不为不同切分另选实现。结论包括一个精确预算和一个反例：即使允许自适应选择被平均的顶点，通用的多对数次状态预算也不成立。反例不排除允许更换提升、仅保持交换化输出的目标专有规范化。
+
+\subsection{三价中心化张量与局部投影}
+
+设 $H=(V,E)$ 为简单三价图，$k=|E|$、$v=|V|=2k/3$；本节的构造因而适用于指定的三价二分扩张图。取 $n\ge3$，记
+\[
+ \mathcal U=\mathbf1_n^\perp\subseteq\C^n,
+ \qquad Q=I-\frac1n\mathbf1_n\mathbf1_n^{\mathsf T},
+ \qquad r=n-1,\qquad c=1-\frac2n,
+\]
+\[
+ u_a=Qe_a,\qquad
+ D=\sum_{a=1}^n u_a^{\otimes3}\in\mathcal U^{\otimes3}.
+\]
+每条边的两个半边各携带一份 $\mathcal U$。按顶点重组后，完全中心化图目标的系数张量为 $\bigotimes_{u\in V}D_u$。以下所有提升的系数均在这一完全中心化环境空间中，但\emph{不假定}提升逐词满足目标约束。
+
+\begin{lemma}[局部 Gram 恒等式]
+\label{lem:projection-local-gram}
+定义 $J_D:\mathcal U\to\mathcal U^{\otimes2}$ 为
+\[
+ J_Dx=\sum_{a=1}^n x_a\,u_a\otimes u_a.
+\]
+则
+\[
+ J_D^*J_D=cI_{\mathcal U},\qquad
+ \|D\|^2=rc,\qquad
+ \rank\Flat_{1|2}(D)=r.
+\]
+同时，$(\mathcal U^{\otimes3})^{S_n}=\C D$，因此三个半边上同时重标标签的 Reynolds 平均为
+\[
+ \mathcal R_u=\frac{D_uD_u^*}{rc}.
+\]
+\end{lemma}
+\begin{proof}
+由 $\langle u_a,u_b\rangle=\delta_{ab}-1/n$ 及 $\sum_a x_a=\sum_a y_a=0$，
+\begin{align*}
+ \langle J_Dx,J_Dy\rangle
+ &=\sum_{a,b}\overline{x_a}y_b(\delta_{ab}-1/n)^2\\
+ &=\left(1-\frac2n\right)\sum_a\overline{x_a}y_a
+   +\frac1{n^2}\left(\sum_a\overline{x_a}\right)\left(\sum_b y_b\right)
+ =c\langle x,y\rangle.
+\end{align*}
+取迹即得 $\|D\|^2=\operatorname{tr}(J_D^*J_D)=rc$。因为 $c>0$，该展平的秩为 $r$。
+
+三个标签的 $S_n$ 不变张量由五类相等模式张成；等价地，可用
+$\Delta_3=\sum_a e_a^{\otimes3}$、三个位置的 $\Delta_2\otimes\mathbf1_n$ 以及 $\mathbf1_n^{\otimes3}$ 张成。在每一槽施加 $Q$ 后，后四个张量消失，仅留下非零的 $D$。有限群的酉平均是到不变子空间的正交投影，故得到最后一式。
+\end{proof}
+
+在原 $n$ 维坐标中，上述张量和 Gram 恒等式也可写成
+\[
+ D_{abc}=\mathbf1_{a=b=c}
+ -\frac{\mathbf1_{a=b}+\mathbf1_{a=c}+\mathbf1_{b=c}}n
+ +\frac2{n^2},\qquad J_D^{\mathsf T}J_D=cQ.
+\]
+这允许完全使用有理坐标复算，而不必选取 $\mathcal U$ 的正交基。
+
+\subsection{部分平均的收缩与再生成}
+
+对 $A\subseteq V$，令 $D_A=\bigotimes_{u\in A}D_u$，$\mathcal R_A=\prod_{u\in A}\mathcal R_u$。定义 $\mathcal C_A$ 为与 $D_A^*$ 收缩，$\mathcal I_A$ 为在原位置重新插入 $D_A$。两者均保持边组顺序。收缩后，字母空间只保留尚未收缩的半边；若某边的两槽都被收缩，仍保留该边的一维字母空间，以保持组类型。于是
+\begin{equation}
+ \mathcal R_A=(rc)^{-|A|}\mathcal I_A\mathcal C_A.
+ \label{eq:projection-factorization}
+\end{equation}
+
+对组使用一次的提升 $q$，记 $M_S(q)$ 为前缀组集恰为 $S$ 的 Hankel 块，
+\[
+ \rho_S(q)=\rank M_S(q),\qquad
+ \rR(q)=\sum_{S\subseteq E}\rho_S(q),\qquad
+ b_A(S)=|A\cap\partial_H S|.
+\]
+
+\begin{theorem}[同一提升上的部分投影预算]
+\label{thm:partial-reynolds-budget}
+对任意完全中心化提升 $q$ 及所有 $A\subseteq V$、$S\subseteq E$，有
+\begin{align}
+ \rho_S(\mathcal C_Aq)&\le r^{b_A(S)}\rho_S(q),
+ \label{eq:contraction-rank-budget}\\
+ \rho_S(\mathcal R_Aq)&=r^{b_A(S)}\rho_S(\mathcal C_Aq)
+ \le r^{2b_A(S)}\rho_S(q).
+ \label{eq:reynolds-rank-budget}
+\end{align}
+而且存在一套共同的组类型 ABP 转移，实现 $\mathcal R_Aq$，总状态数至多
+\begin{equation}
+ \sum_{S\subseteq E}\rho_S(q)r^{2b_A(S)}.
+ \label{eq:joint-reynolds-states}
+\end{equation}
+仅实现 $\mathcal C_Aq$ 时，可将指数 $2b_A(S)$ 换成 $b_A(S)$。
+\end{theorem}
+\begin{proof}
+沿 $S|E\setminus S$，每个完全位于一侧的被收缩顶点只产生一侧线性映射。每个跨界顶点的 $D$ 有恰好 $r$ 项 Schmidt 分解。因此，收缩后的矩阵是至多 $r^{b_A(S)}$ 个 $L_jM_S(q)R_j^{\mathsf T}$ 之和，证明了\eqref{eq:contraction-rank-budget}。
+
+再生成时，$D_A$ 与所有剩余半边及顺序指标分离。重排行列后，严格有
+\[
+ M_S(\mathcal I_A\mathcal C_Aq)
+ =\Flat_S(D_A)\otimes M_S(\mathcal C_Aq).
+\]
+第一因子的秩为 $r^{b_A(S)}$。结合非零标量\eqref{eq:projection-factorization}，即得\eqref{eq:reynolds-rank-budget}的等式部分。
+
+下面说明预算由\emph{同一套}转移实现。单个顶点的三阶核 $D$ 可用记忆维数
+$1,r,r,1$ 顺序生成：在 $\mathcal U$ 的实正交基中，设
+$(B_b)_{t,a}=D_{abt}$，则 $e_t^{\mathsf T}B_be_a=D_{abt}$。
+$D$ 的三槽对称性使这一构造适用于其三条边的任何到达顺序。投影核 $DD^*$ 使用两份记忆，维数为 $1,r^2,r^2,1$；归一化常数可在最后一次更新时加入。因此在类型 $S$，所有被投影顶点共需 $r^{2b_A(S)}$ 维记忆。
+
+将该核记忆与 $q$ 的最小残余状态张量化。若原转移为 $A_{S,e}(x)$，核转移为 $K_{S,e}(y,x)$，则统一采用
+\[
+ \widetilde A_{S,e}(y)=\sum_x A_{S,e}(x)\otimes K_{S,e}(y,x).
+\]
+路径展开恰好完成输入标签求和及系数核作用，且保持原边组顺序。故类型 $S$ 的状态数至多 $\rho_S(q)r^{2b_A(S)}$。收缩核只用一份记忆，给出另一预算。这是加权自动机／非交换 Hadamard 乘积的张量积状态构造\cite{AJS}在此处的类型化应用。
+\end{proof}
+
+\subsection{平方损失可以取等号：旁观指标上的关联转移}
+
+\begin{proposition}[五腿投影恒等式]
+\label{prop:projection-swapping}
+令 $A,B,C,A',B'$ 为五份 $\mathcal U$，并记
+$\Omega=\sum_{j=1}^r f_j\otimes f_j$，其中 $(f_j)$ 是实正交基。对
+\[
+ P=\Omega_{AA'}\otimes D_{BCB'},
+\]
+有
+\begin{equation}
+ \mathcal R_{ABC}P=\frac1rD_{ABC}\otimes\Omega_{A'B'}.
+ \label{eq:projection-swapping}
+\end{equation}
+因此在同一切分 $(AA')|(BCB')$ 上，秩从 $1$ 变为 $r^2$。
+\end{proposition}
+\begin{proof}
+与 $D_{ABC}^*$ 收缩后，旁观指标上的系数是
+\[
+ \sum_{b,c}D_{abc}D_{bcj}=c\delta_{aj},
+\]
+即 $c\Omega_{A'B'}$。再插入 $D_{ABC}$ 并除以 $\|D\|^2=rc$，得到\eqref{eq:projection-swapping}。原张量沿给定切分是产品，故秩为 $1$；新张量的 $D$ 和 $\Omega$ 各自跨界且作用在互异指标上，秩均为 $r$，故总秩为 $r^2$。
+\end{proof}
+
+所以定理\ref{thm:partial-reynolds-budget}的两段损失都可以达到：收缩先在未投影指标上生成一份秩 $r$ 的关联，再生成又贡献另一份。投影的像只有一维，不能据此省略旁观指标上的响应。
+
+\subsection{任意顶点选择都无法避免的大响应零提升}
+
+\begin{theorem}[自适应部分平均的通用预算反例]
+\label{thm:adaptive-reynolds-zero}
+设 $8\le h\le k/20$，$i=\lceil h/4\rceil$。存在完全中心化、组使用一次的非交换多项式 $Z$，满足
+\begin{equation}
+ \comm(Z)=0,\qquad
+ \rR(Z)\le 2\binom vh\bigl[k+1+3i(r-1)\bigr],
+ \label{eq:adaptive-zero-small}
+\end{equation}
+但对每个 $A\subseteq V$、$|A|=h$，都存在 $|S_A|=\lfloor k/2\rfloor$，使
+\begin{equation}
+ \rho_{S_A}(\mathcal R_AZ)\ge r^{2i}\ge r^{h/2}.
+ \label{eq:adaptive-zero-large}
+\end{equation}
+系数可选为有理数；下面用于共同线性组合的整数，每个只需
+$O(\log\binom vh+h\log n)$ 位。一个直接算术门实现的大小为
+$O(\binom vh\,kn^3)$。
+\end{theorem}
+\begin{proof}
+\textbf{先固定 $A$。}
+图 $H[A]$ 最大度至多 $3$，每次贪心选择删除至多四个顶点，故可选独立集
+$I_A\subseteq A$，并保留恰好 $i$ 个顶点。由于 $h\ge8$，
+\[
+ i\le h/3,\qquad
+ 2i\le k/30,\qquad 3i\le k/20,\qquad 5i\le k/12.
+\]
+独立性和图的简单性保证这 $i$ 个顶点的 $3i$ 条星边互异。接触 $A$ 的边至多
+$3h$ 条，所以两端均在 $A$ 外的边至少有
+\[
+ k-3h\ge17k/20>2i.
+\]
+从中选择 $2i$ 条不同旁观边，每个选中顶点分配两条。它们与星边不重合。
+旁观边可以共享外部顶点，因为其半边槽不同，且该顶点不接受平均。
+
+对每个 $u\in I_A$，将其三个半边标为 $A_u,B_u,C_u$，两个旁观边各选一端标为
+$A'_u,B'_u$，放置张量
+\[
+ \Omega_{A_uA'_u}\otimes D_{B_uC_uB'_u}.
+\]
+其余所有半边均放 $z=Qe_1$。令 $P_A$ 表示所得组多线性系数张量。
+将每份 $\Omega$ 使用的两个边组放入 $S_A$，每份 $D$ 使用的三个边组放入补集。
+这预先指定了互异的 $5i$ 个组。还需补入
+$p=\lfloor k/2\rfloor-2i$ 个组，而
+\[
+ p\ge0,\qquad
+ p\le k-5i\ \Longleftrightarrow\ 3i\le\lceil k/2\rceil.
+\]
+上面的界保证这两个条件，因而可补成平衡切分。投影前 $P_A$ 沿此切分的秩为 $1$。
+
+选择一个顺序 $\pi_A$，使前缀中的各 $\Omega$ 双组连续，后缀中的各 $D$ 三组连续；固定向量组任意放在所属侧。其固定顺序提升具有总 Hankel 秩
+\[
+ k+1+3i(r-1):
+\]
+每份 $\Omega$ 只有一个内部秩 $r$ 切分，每份 $D$ 有两个，其余切分均秩一。
+由于 $i\ge2$，交换前缀中两个完整的 $\Omega$ 块，得到不同顺序 $\sigma_A$，且后缀顺序保持不变。令
+\[
+ Z_A=\operatorname{Lift}_{\pi_A}(P_A)
+       -\operatorname{Lift}_{\sigma_A}(P_A).
+\]
+两个提升交换化后相同，故 $\comm(Z_A)=0$，且
+$\rR(Z_A)\le2[k+1+3i(r-1)]$。
+
+\textbf{计算平均后的秩。}
+对 $u\in I_A$，命题\ref{prop:projection-swapping}生成
+$r^{-1}D_u\otimes\Omega_{A'_uB'_u}$。对 $w\in A\setminus I_A$，其全部半边原来都是
+$z$，因为所有旁观槽均在 $A$ 外。因此
+\[
+ \mathcal R_w(z^{\otimes3})=D_w/n.
+\]
+后一式也直接来自 $Qe_1$ 的均匀重标轨道。平均后各因子使用互异半边槽；每个
+$u\in I_A$ 的 $D_u$ 及其旁观 $\Omega$ 都跨越 $S_A$，故物理系数矩阵的秩恰为
+\[
+ r^{2i+b_{A\setminus I_A}(S_A)}\ge r^{2i}.
+\]
+在 $Z_A$ 的类型 $S_A$ 块中，两种前缀顺序占据不同的行扇区，后缀顺序相同。
+该块是同一个矩阵及其相反数的堆叠，故秩仍至少为 $r^{2i}$。
+
+\textbf{一次选择使所有 $A$ 同时成立。}
+记 $\mathcal A=\{A\subseteq V:|A|=h\}$、$N=|\mathcal A|$、$R=r^{2i}$，并令
+\[
+ Z(t)=\sum_{A\in\mathcal A}t_AZ_A.
+\]
+对每个 $A$，固定 $M_{S_A}(\mathcal R_AZ_A)$ 的一个非零 $R$ 阶子式。
+对应的 $M_{S_A}(\mathcal R_AZ(t))$ 子式 $p_A(t)$ 是非零多项式：令 $t_A=1$、其余变量为零即可见。于是 $\prod_Ap_A$ 非零，总次数至多 $NR$。
+逐变量插值保证整数网格 $\{1,\ldots,NR+1\}^{\mathcal A}$ 上存在一点，使所有
+$p_A$ 同时非零。固定这一点，得到所需 $Z$。秩的次可加性给出
+\eqref{eq:adaptive-zero-small}，所有选定子式给出\eqref{eq:adaptive-zero-large}。
+整数位数为 $O(\log N+h\log n)$。$Q,D,z$ 在原坐标中皆有有理系数；将每个局部
+$\Omega,D$ 展开为至多 $n$ 项，并直接计算相应线性形式，给出每个 $Z_A$ 的
+$O(kn^3)$ 门预算。整个共同选择是非一致存在性构造，没有声称可高效找到该整数点。
+\end{proof}
+
+令 $k=\Theta(\log n)$、$h=\lceil(\log k)^2\rceil$。对充分大的参数，定理条件成立，且
+\[
+ \log\binom vh=O\bigl(h\log(k/h)\bigr)=O((\log k)^3)=o(\log n).
+\]
+因此该零提升有 $\rR(Z)\le n^{1+o(1)}$，直接电路有 $n^{3+o(1)}$ 个门；但对任意
+$|A|=h$，
+\[
+ \max_{S\text{ 平衡}}\rho_S(\mathcal R_AZ)
+ \ge n^{(1/2-o(1))(\log k)^2}.
+\]
+反之，对任意固定常数 $C_1,C_2$，
+\[
+ \exp(C_1k\log k)(\rR(Z)+1)^{C_2\log k}=n^{O(\log k)}.
+\]
+故即使 $A$ 可依赖提升选择，这种形式的\emph{通用直接投影预算}仍然不成立。
+
+\subsection{结论的量词边界与物理解释}
+
+\begin{remark}[不应把反例用于错误的规范化命题]
+定理\ref{thm:adaptive-reynolds-zero}只讨论将 $\mathcal R_A$ 直接作用在\emph{给定}提升上。
+若允许改变提升而仅保持交换化输出，整个零输出当然可以替换成零提升，语义前后压缩也可以删除它。因此本定理不反驳目标纤维中的低成本换代表命题。
+
+未作相减的单个 $P_A$ 非零，其最小固定顺序 ABP 在每个类型上前后独立：固定顺序的前缀或后缀交换化是系数空间同构，不会制造线性依赖。它直接平均后的秩仍会暴涨，但其输出没有目标的全部 $G$ 对称性，故同样不是目标专有规范化的反例。
+\end{remark}
+
+这里有两种不同的平均：
+\[
+ \mathcal R_A|q\rangle=\frac1{|G_A|}\sum_{g\in G_A}U_g|q\rangle,
+ \qquad
+ \mathcal T_A(\varrho)=\frac1{|G_A|}\sum_{g\in G_A}U_g\varrho U_g^*.
+\]
+前者是振幅的相干投影，后者是密度算符的 twirl。沿边切分，每个 $U_g$ 都是两侧算符的张量积，所以后者把产品态变成产品态的凸组合；前者却能按
+\eqref{eq:projection-swapping}生成秩 $r^2$。因此，噪声平均或正映射的可模拟性不能直接提供本节振幅投影的状态预算。
+
+还须区分\emph{已有对称性的传递}与\emph{给提升增加对称性}。对称物理张量的开边界
+MPS／树网络可以无损选择对称虚拟表示\cite{SV}。对于固定提升 $q$，相应的残余空间构造是
+\[
+ U_S(g)r_u=r_{gu},\qquad
+ D_{gx}U_S(g)=U_{S\cup\{e\}}(g)D_x.
+\]
+它依赖 $q$ 本身不变：此时 $r_{gu}(w)=r_u(g^{-1}w)$，所以作用保留全部线性关系。
+反过来，若这些 intertwiner 关系及不变源汇成立，沿整词递推便推出 $q$ 不变。
+仅有 $\comm(q)$ 不变并不满足这一前提，状态基变换也不能改变 $q$ 的系数。
+
+本节由此定位了直接平均法的实际代价：局部投影不仅再生目标不变张量，还可能将另一份关联转移到未投影指标。一般分离仍需利用目标的完整系数条件及真实共同转移，控制这种跨类型、跨顺序修正；本节没有证明所需的一般下界。

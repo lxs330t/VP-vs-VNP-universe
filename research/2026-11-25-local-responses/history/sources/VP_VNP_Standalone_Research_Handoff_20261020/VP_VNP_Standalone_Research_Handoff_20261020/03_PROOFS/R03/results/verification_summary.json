@@ -1,0 +1,138 @@
+{
+  "generated_utc": "2026-10-16T16:32:02.905893+00:00",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "all_passed": true,
+  "runs": [
+    {
+      "script": "local_elimination3_certificates.py",
+      "arguments": [],
+      "sha256": "e0ab4b35b0a54a13329acd9b5fb171849286d11de0408a5994a66ceda1ddb0b3",
+      "exit_code": 0,
+      "seconds": 0.147,
+      "passed": true,
+      "log": "results/verification_logs/local_elimination3_certificates.log"
+    },
+    {
+      "script": "local_elimination3_cubic_gap.py",
+      "arguments": [],
+      "sha256": "abf389792af5f7a99252bdc03862358a499fa59706a6a6d8881f6077a494c2c2",
+      "exit_code": 0,
+      "seconds": 0.038,
+      "passed": true,
+      "log": "results/verification_logs/local_elimination3_cubic_gap.log"
+    },
+    {
+      "script": "local_elimination3_aronhold.py",
+      "arguments": [],
+      "sha256": "e4b09873c0adc91476a076bbf2015ddb5196409f98f7db4f06cf9084dd61c2b7",
+      "exit_code": 0,
+      "seconds": 0.236,
+      "passed": true,
+      "log": "results/verification_logs/local_elimination3_aronhold.log"
+    },
+    {
+      "script": "shared_gluing3_mixed_prefix.py",
+      "arguments": [],
+      "sha256": "044d89825ba53d153a697010a2536d3272f7a0b93ce6833c2a82e0178ae662e0",
+      "exit_code": 0,
+      "seconds": 0.06,
+      "passed": true,
+      "log": "results/verification_logs/shared_gluing3_mixed_prefix.log"
+    },
+    {
+      "script": "shared_gluing3_homogeneous_quartics.py",
+      "arguments": [],
+      "sha256": "e8aeac4005535f6e8da7bc2ccaad180843298c304165d0a6e162c9044dec6748",
+      "exit_code": 0,
+      "seconds": 0.03,
+      "passed": true,
+      "log": "results/verification_logs/shared_gluing3_homogeneous_quartics.log"
+    },
+    {
+      "script": "representation3_jacobian.py",
+      "arguments": [
+        "3"
+      ],
+      "sha256": "9d6fba3097211a4dc9b40f797f6058722d04a06c90584773d5258e159f9de21d",
+      "exit_code": 0,
+      "seconds": 0.049,
+      "passed": true,
+      "log": "results/verification_logs/representation3_jacobian_3.log"
+    },
+    {
+      "script": "representation3_jacobian.py",
+      "arguments": [
+        "4"
+      ],
+      "sha256": "9d6fba3097211a4dc9b40f797f6058722d04a06c90584773d5258e159f9de21d",
+      "exit_code": 0,
+      "seconds": 0.051,
+      "passed": true,
+      "log": "results/verification_logs/representation3_jacobian_4.log"
+    },
+    {
+      "script": "representation3_smooth_projected_witness.py",
+      "arguments": [],
+      "sha256": "2099a0f5a76434b2a349ab8996ddc87b8279572c772364dd1ac7adc4781a032f",
+      "exit_code": 0,
+      "seconds": 0.034,
+      "passed": true,
+      "log": "results/verification_logs/representation3_smooth_projected_witness.log"
+    },
+    {
+      "script": "representation3_permanent_slice.py",
+      "arguments": [],
+      "sha256": "f521b8e599f7dbfd533b3f283e90a20a57ffdb8c5e5792e6163e751e2fc99d03",
+      "exit_code": 0,
+      "seconds": 0.443,
+      "passed": true,
+      "log": "results/verification_logs/representation3_permanent_slice.log"
+    },
+    {
+      "script": "target3_smooth_slice.py",
+      "arguments": [],
+      "sha256": "8e4830f0d12c16ef90b84f134ebb9bd8bfed4e4e70445c802437028a674fbaa2",
+      "exit_code": 0,
+      "seconds": 0.717,
+      "passed": true,
+      "log": "results/verification_logs/target3_smooth_slice.log"
+    },
+    {
+      "script": "target3_multiplicity.py",
+      "arguments": [],
+      "sha256": "e544568405981d0a6629ce09d422460d240501284bd605b57db7aa311c462e77",
+      "exit_code": 0,
+      "seconds": 0.934,
+      "passed": true,
+      "log": "results/verification_logs/target3_multiplicity.log"
+    },
+    {
+      "script": "audit3_exact_checks.py",
+      "arguments": [],
+      "sha256": "fd61d0fe90736c7c8e58e428899b850fd5ea950dfce5e063133384a2ecca6bf9",
+      "exit_code": 0,
+      "seconds": 0.031,
+      "passed": true,
+      "log": "results/verification_logs/audit3_exact_checks.log"
+    },
+    {
+      "script": "target3_mc5_high_identities.py",
+      "arguments": [],
+      "sha256": "039123715bc4125bfcb2b56c3a85fbf96a082ae58ac5f2aaaa296998c4e13777",
+      "exit_code": 0,
+      "seconds": 0.023,
+      "passed": true,
+      "log": "results/verification_logs/target3_mc5_high_identities.log"
+    },
+    {
+      "script": "audit3_aronhold_metric.py",
+      "arguments": [],
+      "sha256": "9af740beff70deae8b976dc0c271f95340b27176cf363c21cef36a2b80816d85",
+      "exit_code": 0,
+      "seconds": 0.088,
+      "passed": true,
+      "log": "results/verification_logs/audit3_aronhold_metric.log"
+    }
+  ],
+  "scope": "Exact finite and symbolic verification; not a formal verification of all universal proofs."
+}

@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-06",
+  "model": "nonuniform binary division-free arithmetic circuits over C, arbitrary constants, shared DAG",
+  "vp_vnp_separation_proved": false,
+  "general_superpolynomial_lower_bound_proved": false,
+  "results": [
+    {
+      "id": "frontier_joint",
+      "status": "standard_methods_rederived_with_explicit_budget",
+      "statement": "S <= (k+1)^2 s; all selected frontier factors and contexts jointly <= 2S",
+      "section": 3
+    },
+    {
+      "id": "component_compilers",
+      "status": "proved_and_literature_instantiation",
+      "statement": "syntactic set multilinear <= 2*3^k*s; ordinary joint compiler O(k^2*2^k*s), without syntactic guarantee",
+      "section": 3
+    },
+    {
+      "id": "frontier_universality",
+      "status": "proved_here",
+      "statement": "any already jointly computed r factor pairs can become a frontier with +3r-1 gates",
+      "section": 4
+    },
+    {
+      "id": "full_coefficient_verifier",
+      "status": "proved_here",
+      "statement": "3k PIT identities and one anchor characterize T for arbitrary F; 2k identities with the set multilinear promise",
+      "section": 5
+    },
+    {
+      "id": "defect_syzygy",
+      "status": "proved_here_conditional_cost",
+      "statement": "E_out=sum K_g Delta_g; joint generation <= sigma+12L given projected states cost sigma; sigma is not bounded",
+      "section": 6
+    },
+    {
+      "id": "local_consistency_counterexample",
+      "status": "proved_here",
+      "statement": "all nonzero gates can be locally consistent while the actual balanced frontier has globally inconsistent terms",
+      "section": 7
+    },
+    {
+      "id": "hadamard_and_segre",
+      "status": "proved_here_calibration",
+      "statement": "two original-edge read-once formulas have Hadamard product T; half-edge linear isomorphism preserves coefficients but not gate operations",
+      "section": 7
+    },
+    {
+      "id": "hessian",
+      "status": "standard_bound_with_explicit_graph_specialization",
+      "statement": "rank Hess <= 2 essential multiplications; long-cycle point rank Omega(k*n^2); no improved asymptotic total-size lower bound",
+      "section": 8
+    },
+    {
+      "id": "legal_balanced_rank",
+      "status": "prior_support_lemma_reproved_and_upper_bound",
+      "statement": "least number of globally consistent balanced products for T equals n^b_H",
+      "section": 9
+    },
+    {
+      "id": "normalization_N",
+      "status": "UNPROVED_SUFFICIENT_CONDITION",
+      "statement": "F(k)*L^a(k) jointly generated consistent balanced frontier; log F=O(k log k), a=o(k)",
+      "section": 9
+    }
+  ],
+  "verification": {
+    "python": "3.12.14",
+    "sympy": "1.14.0",
+    "all_four_scripts_exit_code": 0,
+    "scope": "finite exact checks, not general proof"
+  }
+}

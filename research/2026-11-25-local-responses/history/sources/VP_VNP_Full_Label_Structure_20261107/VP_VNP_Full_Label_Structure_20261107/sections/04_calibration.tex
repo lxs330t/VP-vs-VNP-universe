@@ -1,0 +1,107 @@
+\section{强校准：实际廉价电路、正确合法系数、高字符宽度，仍无纯标签方向}
+\label{sec:calibration}
+
+\subsection{显式电路与全部来源的形状}
+设 $n=2^\ell$、$\ell\ge2$。先取
+\[
+J_e=\sum_{a,b}X^{(e)}_{a,b},\qquad U=\prod_eJ_e.
+\]
+每个 $J_e$ 用独立加法树计算，再用二叉乘法树计算其乘积。共享原变量但不共享内部加法节点，此实际电路有 $kn^2$ 个变量输入、$k(n^2-1)$ 个加法门、$k-1$ 个乘法门，总计 $2kn^2-1$。
+
+更一般地选任意非零复权重，令
+\begin{equation}
+\ell_e=\sum_{a,b}w_e(a,b)X^{(e)}_{a,b},\qquad F=\prod_e\ell_e.
+\label{eq:weightedproduct}
+\end{equation}
+每个标量乘法使用私有常数端口，加法树与乘法树同上。节点总数为
+\begin{equation}
+kn^2+kn^2+kn^2+k(n^2-1)+(k-1)=4kn^2-1.
+\label{eq:cheapnodes}
+\end{equation}
+
+称类型 $S$ 的向量有一条\emph{异常边}，是指除至多一个边组 $e_0\in S$ 外，其余边的系数均是全一向量的张量积；异常边上允许任意系数向量。无异常边也允许。对 $U$ 的上述电路，所有非空来源均具有此形状：前向单边门最多一条异常边；产品树节点是完整 $J_e$ 的乘积；同类型加法链的响应为标量；乘法上下文为其余完整因子的乘积；平衡前沿停止在乘法树内部，乘数也是完整因子的乘积。
+
+对 $F$ 定义可逆对角变换
+\begin{equation}
+(D_Sc)(\lambda)=\left(\prod_{e=uw\in S}w_e(\lambda_{u,e},\lambda_{w,e})\right)c(\lambda).
+\label{eq:diagonal}
+\end{equation}
+它保持每个纯标签坐标块，与掩码限制交换，并满足 $D_{A\sqcup B}(a\otimes b)=D_Aa\otimes D_Bb$。\textbf{对所有实际来源 $z$，$D_{I(z)}^{-1}z$ 至多有一条异常边。} 私有常数端口不能遗漏：对某个 $w_e(a,b)$ 的响应把该边完整 $\ell_e$ 替换成 $X^{(e)}_{a,b}$，仍仅产生一条异常边。其他门源由上述树结构逐项检查即可。
+
+\subsection{增强之后仍然为零的纯标签交}
+\begin{theorem}[本轮推导：增强来源的实际小电路校准]
+对式 \eqref{eq:weightedproduct} 的上述真实电路 $\cC_F$，使用式 \eqref{eq:sources} 的\emph{全部}来源与式 \eqref{eq:enhanced} 的编码位增强。任意 $S$、$Q\subseteq V(S)$、$|Q|=t>2d$ 和 $\alpha\in[n]^Q$ 都满足
+\begin{equation}
+\boxed{\widehat{\cV}_S^{[d]}(\cC_F)\cap\HH_{S,\alpha}=\{0\}.}
+\label{eq:cheapzerocover}
+\end{equation}
+因此对平衡边界集同样成立。该结论对任意非零权重成立。
+\end{theorem}
+\begin{proof}
+先作用 $D_S^{-1}$，变为一异常边来源模型。一个 $r\le d$ 阶不交来源乘积至多有 $d$ 条异常边，它们至多接触 $2d$ 个顶点。对每个 $u\in Q$ 选一条 $S$ 半边 $h_u$，并在其标签中选两个固定编码位。
+
+对任何不接触异常边的选中顶点，其选中半边系数由全一函数乘至多一个比特掩码得到；在所选两位上属于
+\[
+\Span\{1,\chi_{h_u,1},\chi_{h_u,2}\},
+\]
+其中若限制的是其他位，它在这两位上为常数。因而缺少二位字符 $\chi_{h_u,1}\chi_{h_u,2}$。至少 $t-2d>0$ 个选中顶点具有此性质。
+
+令 $\Pi_Q$ 为在每个选中半边的两位上都取字符 $(1,1)$ 的联合正交投影，其余坐标取恒等。每个来源乘积至少在一个选中顶点被该投影杀掉，所以 $\Pi_Q$ 杀掉整个 $D_S^{-1}\widehat{\cV}_S^{[d]}$。
+
+另一方面，任意非零 $f\in\HH_{S,\alpha}$ 在这些 $2t$ 位上支撑为一个点。独立翻转这 $2t$ 位产生互不相交的支撑，因此
+\begin{equation}
+\|\Pi_Q f\|_2^2=4^{-t}\|f\|_2^2>0.
+\label{eq:deltafourier}
+\end{equation}
+于是变换后空间与纯标签块零交。$D_S$ 可逆且保持该块，原空间亦零交。
+\end{proof}
+
+\begin{proposition}[相位权重下的稳定版本]
+若全部 $|w_e(a,b)|=1$，对任意单位向量 $f\in\widehat{\cV}_S^{[d]}(\cC_F)$ 有
+\begin{equation}
+\|P_{S,\alpha}f\|_2^2\le
+p(t,d):=4^{-t}\sum_{j=0}^{\min(2d,t)}\binom tj3^{t-j}.
+\label{eq:stablecheap}
+\end{equation}
+当 $d=o(t)$，$p(t,d)=\exp[-(\log(4/3)-o(1))t]$。
+\end{proposition}
+\begin{proof}
+在上述 $2t$ 位 Fourier 坐标中，所有生成向量都落在至多 $2d$ 个位置取字符 $(1,1)$ 的子空间。此字符集合有
+\[
+a(t,d)=\sum_{j\le\min(2d,t)}\binom tj3^{t-j}
+\]
+个元素。一个指定 $2t$ 位点质量在此子空间的平方投影长度为 $a(t,d)/4^t$。其余坐标张量上恒等，故从此 Fourier 子空间投到指定点坐标块的算子范数平方也是该数。完整纯标签块是此点坐标块的子空间，得到界。$D_S$ 在相位权重条件下为酉且保持坐标块，故不改变界。最后 $\log\sum_{j\le2d}\binom tj3^{-j}=o(t)$ 给渐近式。
+\end{proof}
+若权重仅非零而模长任意，精确零交仍成立，\emph{同一欧氏稳定界不成立}。例如令每个端点权重在指定标签为 $1$、其他标签为 $\varepsilon$，一个完整乘积门的归一化质量可以趋近纯标签块。不能遗漏相位/条件数假设。
+
+\subsection{同时满足合法系数和主定理宽度的校准对象}
+取第\ref{sec:width}节的频率词 $b^*$，令
+\begin{equation}
+F_{b^*}=\prod_{e=uw}Y^{(e)}_{b^*_{u,e},b^*_{w,e}}
+=\prod_e\left(\sum_{a,b}\omega^{b^*_{u,e}a+b^*_{w,e}b}X^{(e)}_{a,b}\right).
+\label{eq:phaseword}
+\end{equation}
+它是式 \eqref{eq:weightedproduct} 的相位权重特例。在任何合法完整赋值 $\phi$ 上，其系数为
+\begin{equation}
+\prod_e\omega^{b^*_{u,e}\phi(u)+b^*_{w,e}\phi(w)}
+=\prod_u\omega^{\phi(u)\sum_{e\ni u}b^*_{u,e}}=1.
+\label{eq:legalcorrect}
+\end{equation}
+所以\emph{全部合法系数}与目标完全相同。但非法半边赋值上的系数仍是非零相位，而目标在其上为零。
+
+此单一频率词也满足
+\begin{equation}
+\min_{\cC\text{ 计算 }F_{b^*}}\cw_H(\cC)=\max\{2,\bw(H)\}.
+\label{eq:samewidth}
+\end{equation}
+下界重复非零系数展开树证明；上界沿最优 branch decomposition 相乘这些 $Y$ 因子，每个子树字符正是式 \eqref{eq:detectboundary}。其实际大小却仅 $4kn^2-1$。它在\emph{每个边切分上的张量秩都是一}，所以宽字符并不等于必须存储大量独立边界状态。结合式 \eqref{eq:cheapzerocover}，当 $t>2d$ 时增强覆盖率仍为零。
+
+这是本轮最强的校准：\textbf{合法系数正确、扩张图要求的全部门字符宽度、真实 DAG 及反向递推，联合起来仍不足以推出覆盖。} 它不是精确计算 $T$ 的小电路，故不反驳式 \eqref{eq:conjecture35}。它指明必须新增使用的是\emph{所有非法系数同时为零}这一条件，而非再加强单个字符或单个合法点的统计。
+
+\subsection{一个对全部来源同时成立的块外恢复关系}
+对变换后的空间，$\Pi_Q w=0$ 可写成显式的对偶证书。固定块内坐标 $\lambda$，仅翻转选中 $2t$ 位，记翻转向量为 $\epsilon\in\F_2^{2t}$。则
+\begin{equation}
+w(\lambda)=-\sum_{\epsilon\ne0}(-1)^{|\epsilon|}w(\lambda+\epsilon).
+\label{eq:parityrecovery}
+\end{equation}
+所有右侧坐标都在纯标签块外；同一公式适用于整个来源空间。对原加权空间，右侧系数再乘 $D_S(\lambda)/D_S(\lambda+\epsilon)$。这是式 \eqref{eq:commonrecovery} 的具体实例，长度 $4^t=\exp(O(\log^2 k))=n^{o(1)}$。它说明“没有纯标签向量”可以由很短的共同恢复关系造成，并不必然意味着生成机制复杂。

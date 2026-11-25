@@ -1,0 +1,9 @@
+n= 2 k= 1 degree= 2 support= 2 max_moved= 2 PASS
+n= 3 k= 1 degree= 2 support= 3 max_moved= 3 PASS
+n= 4 k= 1 degree= 2 support= 10 max_moved= 3 PASS
+n= 5 k= 2 degree= 5 support= 117 max_moved= 5 PASS
+n= 6 k= 2 degree= 5 support= 516 max_moved= 6 PASS
+n= 6 k= 3 degree= 8 support= 720 max_moved= 6 PASS
+n= 7 k= 1 degree= 2 support= 37 max_moved= 3 PASS
+n= 7 k= 2 degree= 5 support= 1742 max_moved= 6 PASS
+n= 7 k= 3 degree= 8 support= 5025 max_moved= 7 PASS

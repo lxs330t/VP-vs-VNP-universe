@@ -1,0 +1,46 @@
+{
+  "matrix": "Matrix([[lambda/2 + 1/2, 1/2 - lambda/2], [1/2 - lambda/2, lambda/2 + 1/2]])",
+  "determinant": "lambda",
+  "matrix_at_1": "Matrix([[1, 0], [0, 1]])",
+  "matrix_at_i": "Matrix([[1/2 + I/2, 1/2 - I/2], [1/2 - I/2, 1/2 + I/2]])",
+  "rank_at_1": 2,
+  "rank_at_i": 2,
+  "minimum_total_states_from_rank_lower_bound": 4,
+  "per_arrow_full_letter_choi_equal": {
+    "s_x": true,
+    "x_t": true,
+    "s_y": true,
+    "y_t": true
+  },
+  "successor_closed_subsets": [
+    [],
+    [
+      "t"
+    ],
+    [
+      "x",
+      "t"
+    ],
+    [
+      "y",
+      "t"
+    ],
+    [
+      "x",
+      "y",
+      "t"
+    ],
+    [
+      "s",
+      "x",
+      "y",
+      "t"
+    ]
+  ],
+  "skew_pencil_2x2_blowup_determinant": "1",
+  "torus_reynolds_total_state_rank_before": 4,
+  "torus_reynolds_total_state_rank_after": 6,
+  "one_parameter_orbit_x": "Matrix([[1/2, tau/2], [1/(2*tau), 1/2]])",
+  "one_parameter_orbit_y": "Matrix([[1/2, -tau/2], [-1/(2*tau), 1/2]])",
+  "one_parameter_initial_sum": "Matrix([[0, 0], [0, 0]])"
+}

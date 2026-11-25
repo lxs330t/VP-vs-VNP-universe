@@ -1,0 +1,153 @@
+{
+  "arithmetic": "exact Python integers; no numerical ranks",
+  "canonical_operator_profiles": [
+    {
+      "n": 2,
+      "Hilbert": [
+        1,
+        4,
+        1
+      ],
+      "total": 6
+    },
+    {
+      "n": 3,
+      "Hilbert": [
+        1,
+        9,
+        9,
+        1
+      ],
+      "total": 20
+    },
+    {
+      "n": 4,
+      "Hilbert": [
+        1,
+        16,
+        36,
+        16,
+        1
+      ],
+      "total": 70
+    },
+    {
+      "n": 5,
+      "Hilbert": [
+        1,
+        25,
+        100,
+        100,
+        25,
+        1
+      ],
+      "total": 252
+    },
+    {
+      "n": 6,
+      "Hilbert": [
+        1,
+        36,
+        225,
+        400,
+        225,
+        36,
+        1
+      ],
+      "total": 924
+    },
+    {
+      "n": 7,
+      "Hilbert": [
+        1,
+        49,
+        441,
+        1225,
+        1225,
+        441,
+        49,
+        1
+      ],
+      "total": 3432
+    }
+  ],
+  "associativity_triples_checked": 16432,
+  "square_operator_formula_checks": 50,
+  "square_zero_cone_support_classification": [
+    {
+      "n": 2,
+      "matrices": 81,
+      "permanental_zero_matrices": 33
+    },
+    {
+      "n": 3,
+      "matrices": 19683,
+      "permanental_zero_matrices": 211
+    }
+  ],
+  "full_support_easy_control_completion_ranks": {
+    "4": {
+      "cyclic_edge_pairs_checked": 24,
+      "nonzero_completion_minor_counts": {
+        "2": 10,
+        "5": 2,
+        "3": 2,
+        "-2": 6,
+        "-3": 2,
+        "-5": 2
+      }
+    },
+    "5": {
+      "cyclic_edge_pairs_checked": 50,
+      "nonzero_completion_minor_counts": {
+        "2": 50
+      }
+    },
+    "6": {
+      "cyclic_edge_pairs_checked": 90,
+      "nonzero_completion_minor_counts": {
+        "2": 55,
+        "-2": 35
+      }
+    },
+    "7": {
+      "cyclic_edge_pairs_checked": 147,
+      "nonzero_completion_minor_counts": {
+        "2": 147
+      }
+    },
+    "8": {
+      "cyclic_edge_pairs_checked": 224,
+      "nonzero_completion_minor_counts": {
+        "2": 140,
+        "-2": 84
+      }
+    }
+  },
+  "full_support_coefficient_values": {
+    "4": [
+      -2,
+      -1,
+      2,
+      3
+    ],
+    "5": [
+      -2,
+      2,
+      3
+    ],
+    "6": [
+      -2,
+      -1,
+      2,
+      3
+    ],
+    "7": [
+      -2,
+      2,
+      3
+    ]
+  },
+  "diagonal_sign_rescaling_2x3_solutions": 0,
+  "status": "all checks passed"
+}

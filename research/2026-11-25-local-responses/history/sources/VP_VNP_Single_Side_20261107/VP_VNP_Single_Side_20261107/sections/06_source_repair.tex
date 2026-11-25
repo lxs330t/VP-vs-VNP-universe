@@ -1,0 +1,83 @@
+\section{一类可支付的新来源确实消除了这个反例}
+\label{sec:repair}
+本节回到偶数 $n=2m$ 与第\ref{sec:fourier}节的标签约定。反例已经指明：仅对现有来源作线性组合和低阶乘法，无法提高足够多的顶点字符次数。下面给一个真正改变该性质、并且成本明确的操作。\textbf{本节仅证明它修复本轮反例；增强空间在一般小电路上的覆盖下界仍然未证。}
+
+\subsection{有限顶点集合上的单比特变量限制}
+对 $Q\subseteq V$ 和 $\epsilon\in\FF_2^Q$，定义代入同态 $R_{Q,\epsilon}$：若一个边变量在 $Q$ 中某个端点的标签第一比特不等于指定值，就把这个原变量置为零，否则保留。它保持每个多项式的组类型或使其为零，可以直接在同一 DAG 的一份副本中执行。
+
+定义
+\begin{equation}
+B_t=\sum_{j=0}^{\min(t,v)}\binom vj2^j,
+\qquad
+\widehat{\ZZ}_t=
+\{R_{Q,\epsilon}z:z\in\ZZ,\ |Q|\le t,\ \epsilon\in\FF_2^Q\}.
+\label{eq:Zhat}
+\end{equation}
+空集 $Q$ 给恒等映射，所以这个族确实包含原来源。不能通过声称全部全顶点限制之和为恒等来省略这一项：那些限制之和会删除同顶点各半边比特不一致的坐标。
+
+来源数与联合门数满足
+\[
+|\widehat{\ZZ}_t|\le B_t(L^2+2L),\qquad
+\text{共同生成门数}\le6B_tL^2.
+\]
+令 $\widehat{\cV}_S^{[d]}$ 是增强来源的至多 $d$ 阶不交乘积空间。与式 \eqref{eq:dim} 同样计数可得
+\begin{equation}
+\boxed{\sum_S\dim\widehat{\cV}_S^{[d]}
+\le B_t^d(L+1)^{2d}.}
+\label{eq:hatdim}
+\end{equation}
+证明中使用
+\[
+(B_t(L^2+2L)+1)^d\le B_t^d(L+1)^{2d}.
+\]
+这里付费的是实际代入后的来源和电路副本，没有把 $n^t$ 个完整标签投影当作免费操作。
+
+\subsection{在本轮反例上，一阶增强来源已经全覆盖}
+取零频率词 $b=0$。辅助图全部为孤点，按固定原边顺序合并，得到一个固定平衡前缀 $S_0$ 的原门，
+\[
+f_{\beta,S_0}=
+\prod_{e=uw\in S_0}Y^{(e)}_{\beta(u),\beta(w);0,0}.
+\]
+对原扩张图，选定任意 $Q_0\subseteq\partial_HS_0$、$|Q_0|=t$。给定任意完整赋值 $\phi$，令 $\beta(u)$ 是其剩余标签，$\epsilon(u)$ 是其第一比特。则
+\begin{equation}
+0\ne R_{Q_0,\epsilon|_{Q_0}}f_{\beta,S_0}
+\in\HH_{S_0,\phi|_{Q_0}}.
+\label{eq:repaircover}
+\end{equation}
+原因是原词在每个顶点已经固定剩余标签 $\beta(u)$；这一次变量限制补上第一比特，就在 $Q_0$ 上固定了完整标签。零频率线性形式的保留系数均为正，所得多项式非零。
+
+因此同一个反例在原来源空间中覆盖率为零，但在增强空间中
+\begin{equation}
+\boxed{\widehat{\Cov}_{1,t}(\mathscr C_{H,n})=1.}
+\label{eq:repairone}
+\end{equation}
+这给出了具体缺失来源，而不需要继续优化某个指定的零和修正代表。
+
+\subsection{预算仍保留分离能力，但一般覆盖没有随之成立}
+有 $B_t\le(2v+1)^t$。因此在 $v=O(k)$、$t=\Theta(\log^2k)$ 时，
+\[
+\log B_t=O(t\log k)=O(\log^3k).
+\]
+若未来能证明一般小电路在增强空间中的覆盖至少一半，则
+\[
+\frac12\le\binom vt n^{-t}B_t^d(L+1)^{2d},
+\]
+从而
+\begin{equation}
+\log_n(L+1)\ge
+\frac{t}{2d}
+-\frac{\log B_t}{2\log n}
+-\frac{\log(2\binom vt)}{2d\log n}
+=\Omega(\log k)
+\label{eq:repairparam}
+\end{equation}
+当 $d=O(\log k)$ 时仍然有效。$B_t^d$ 的对数仅为 $O(\log^4k)$，没有耗掉 $t\log n=\Theta(k\log^2k)$ 的优势。
+
+还可允许每个受限顶点自行选标签编码的一个比特位置，$\ell=\lceil\log_2n\rceil$。来源份数变成
+\[
+B_{t,\ell}=\sum_{j\le\min(t,v)}\binom vj(2\ell)^j,
+\qquad\log B_{t,\ell}=O(t\log k)
+\]
+（在 $k=\Theta(\log n)$ 下）。任意两个不同标签总有一个编码位不同，故该版本也能破除对标签先作任意二元配对的同类反例。
+
+不能把这一步无代价地迭代到完整标签限制：若对 $t$ 个顶点枚举全部约 $\log_2n$ 个比特，限制份数会达到 $n^t$，恰好付掉覆盖优势。一般门源未必已经把其余标签缩到两个候选；这正是本节不能直接推广为一般覆盖定理的原因。

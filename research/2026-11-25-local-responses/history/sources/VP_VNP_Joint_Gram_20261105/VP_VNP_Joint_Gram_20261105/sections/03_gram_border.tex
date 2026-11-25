@@ -1,0 +1,556 @@
+\section{联合 Gram 目标的边界秩强度与一个显式平衡退化}
+\label{sec:gram-border-geometry}
+
+本节固定复有限维 Hilbert 空间 $\mathcal H=\bigotimes_{j=1}^k V_j$，
+以及允许的非平凡二分切分族 $\mathcal B$。记
+$\operatorname{bpr}_{\mathcal B}(F)$ 为沿 $\mathcal B$ 中任意切分
+表示 $F$ 所需的最少乘积项数。主要应用是
+$k/3\le |S|\le2k/3$ 的平衡族。
+定义
+\[
+\mathcal C_r=\{F:\operatorname{bpr}_{\mathcal B}(F)\le r\},
+\qquad
+\widehat{\mathcal C}_r=\overline{\mathcal C_r},
+\qquad
+\underline{\operatorname{bpr}}_{\mathcal B}(F)
+=\min\{r:F\in\widehat{\mathcal C}_r\}.
+\]
+闭包取 Euclidean 拓扑。$\mathcal C_r$ 是有限个多项式映射像之并，
+所以是复构造集；其 Euclidean 闭包与 Zariski 闭包相同。
+边界秩始终保留原来的允许切分，不能以允许单点切分的普通 partition rank 替代。
+
+\subsection{支撑优化、最佳相关与闭包距离完全等价}
+
+固定单位目标 $\Psi$。考虑所有
+\[
+A_i\subseteq\mathcal H_{I_i},\quad
+B_i\subseteq\mathcal H_{I_i^c},\quad
+\dim A_i,\dim B_i\le p_i,\quad
+I_i\in\mathcal B,\quad \sum_i p_i\le r.
+\]
+令
+\[
+\Phi:\bigoplus_i(A_i\otimes B_i)\longrightarrow\mathcal H,
+\qquad
+\Phi(c_1,\ldots,c_m)=\sum_i c_i,\qquad
+G=\Phi^*\Phi,\quad z=\Phi^*\Psi.
+\]
+直和项使用 Hilbert 范数。定义
+\[
+\Xi_r(\Psi)=\sup_{\Phi:\,\sum_i p_i\le r}z^*G^+z.
+\]
+
+\begin{theorem}[Gram 优化与边界距离]
+\label{thm:gram-border-distance}
+对每个 $r\ge1$，
+\begin{align}
+\Xi_r(\Psi)
+&=\sup_{0\ne F\in\mathcal C_r}
+\frac{|\langle\Psi,F\rangle|^2}{\|F\|^2}
+\label{eq:gram-max-correlation}\\
+&=\max_{\substack{F\in\widehat{\mathcal C}_r\\\|F\|=1}}
+|\langle\Psi,F\rangle|^2
+=1-\operatorname{dist}(\Psi,\widehat{\mathcal C}_r)^2.
+\label{eq:gram-border-distance}
+\end{align}
+特别地，
+\[
+\boxed{\Xi_r(\Psi)=1
+\iff \underline{\operatorname{bpr}}_{\mathcal B}(\Psi)\le r.}
+\]
+\end{theorem}
+\begin{proof}
+任意 $F\in\operatorname{ran}\Phi$ 可写成 $\sum_iF_i$，
+其中 $F_i\in A_i\otimes B_i$。每个 $F_i$ 的原切分矩阵秩至多 $p_i$，
+所以 $\operatorname{bpr}_{\mathcal B}(F)\le r$。
+又因为 $\Phi G^+\Phi^*$ 是 $\operatorname{ran}\Phi$ 上的正交投影，
+\[
+z^*G^+z
+=\max_{0\ne F\in\operatorname{ran}\Phi}
+\frac{|\langle\Psi,F\rangle|^2}{\|F\|^2}.
+\]
+反之，任意 $F=\sum_{i=1}^s a_i\otimes b_i$、$s\le r$，
+都属于取 $A_i=\operatorname{span}(a_i)$、
+$B_i=\operatorname{span}(b_i)$、$p_i=1$ 所得的像。
+故得到式 \eqref{eq:gram-max-correlation}。
+
+若非零 $F\in\widehat{\mathcal C}_r$，取 $F_\nu\in\mathcal C_r$ 收敛于 $F$。
+则 $F_\nu/\|F_\nu\|\to F/\|F\|$。
+因此取闭包不改变归一化相关的上确界。
+闭包与单位球面的交为非空紧集，故最大值达到。
+最后，$\widehat{\mathcal C}_r$ 是复锥，而对每个单位 $F$，
+\[
+\min_{\lambda\in\mathbb C}\|\Psi-\lambda F\|^2
+=1-|\langle\Psi,F\rangle|^2.
+\]
+对所有射线取最小值即得距离公式。
+\end{proof}
+
+\paragraph{对主目标的准确含义。}
+由于 $z\in\operatorname{ran}G$，
+$zz^*\preceq\tau G$ 等价于 $z^*G^+z\le\tau$。
+所以对全部原始支撑统一证明
+\[
+zz^*\preceq C(k)r^{a(k)}n^{-b}G
+\]
+等价于证明
+\[
+\operatorname{dist}(\Psi,\widehat{\mathcal C}_r)^2
+\ge1-C(k)r^{a(k)}n^{-b}.
+\]
+当 $r=n^C$、$b=\Omega(k)$、$k=\Theta(\log n)$、
+$a(k)=o(k)$、$\log C(k)=o(k\log n)$ 时，右侧趋于 $1$。
+因此该充分目标要求与每个多项式预算的低边界平衡秩张量几乎正交，
+强于仅排除精确分解。
+固定参数时，不在闭包中确实意味着正距离；
+紧性本身不提供所需的随 $n,k$ 变化的数值界。
+
+\paragraph{电路接口可取极限。}
+若次数 $k$ 的组多线性目标 $T$ 是大小至多 $s$ 电路输出的系数极限，
+先对每个输出提取次数 $k$ 的齐次分量及目标组多线性分量。
+这些线性提取与系数极限交换。
+对每个参数点应用已证明的平衡乘法前沿接口，再取闭包，
+得到
+\[
+\boxed{
+\underline{\operatorname{bpr}}_{\mathcal B}(T)
+\le c\,2^k(k+1)^2\,\underline L(T).
+}
+\]
+$\underline L$ 为相同固定次数约定下的边界电路大小，$c$ 为接口中的绝对常数。
+因此，若统一 Gram 目标闭合，它还会将该 VNP 族排除出通常非一致意义下的
+border-VP。这是充分目标的强度说明，不是已经完成的分离。
+
+\subsection{显式的平衡边界秩反例}
+\label{subsec:explicit-balanced-border}
+
+下面退化源于 Baily--Danelon \cite{BD}，
+\emph{Closedness of bounded strength and partition rank loci}，
+arXiv:2610.28792v1 (2026-10-20)，第 3 页的四方构造。
+这里选取私有坐标实现，并给出有限维、仅针对平衡 $2|2$ 切分的自含下界，
+不调用该文通过逆极限证明的充分大维数下界。
+原始退化构造应归于该文；以下有限维计费与 Gram 计算逐项推导。
+
+取整数 $D\ge9$。每个 party 取
+\[
+V_i=Q_i\oplus\bigoplus_{j\ne i}W_{ij}^{(i)},\qquad
+Q_i=\operatorname{span}\{x_i,y_i\},\qquad
+\dim W_{ij}^{(i)}=D .
+\]
+所有显示的基向量正交归一，各 $W_{ij}^{(i)}$ 是互不重叠的私有坐标块。
+因此 $\dim V_i=2+3D$；$D=9$ 给出每方 $29$ 维的例子。
+定义
+\[
+P_{ij}=\sum_{a=1}^D
+u_{ij,a}^{(i)}\otimes u_{ij,a}^{(j)}.
+\]
+乘积始终按四个 parties 的固定顺序重排。再定义
+\[
+\begin{array}{lll}
+D_{12}=x_1y_2-y_1x_2,&
+D_{13}=y_1x_3-x_1y_3,&
+D_{23}=x_2y_3-y_2x_3,\\[2mm]
+S_{34}=x_3y_4+y_3x_4,&
+S_{24}=x_2y_4+y_2x_4,&
+S_{14}=x_1y_4+y_1x_4.
+\end{array}
+\]
+它们的平方范数均为 $2$。令
+\begin{equation}\label{eq:explicit-balanced-T}
+\boxed{
+T=D_{12}P_{34}+D_{13}P_{24}+D_{23}P_{14}
++P_{12}S_{34}+P_{13}S_{24}+P_{23}S_{14}.
+}
+\end{equation}
+这是六项平衡分解，全部非零标准坐标系数为 $\pm1$。
+
+\begin{theorem}[显式 $6$ 对 $3$ 的平衡秩跳跃]
+\label{thm:explicit-balanced-gap}
+令 $\mathcal B_4$ 为四方的全部三个无向 $2|2$ 切分。
+对上述 $T$ 及任意 $D\ge9$，
+\[
+\boxed{
+\operatorname{bpr}_{\mathcal B_4}(T)=6,\qquad
+\underline{\operatorname{bpr}}_{\mathcal B_4}(T)=3.
+}
+\]
+此例不是扩张图目标，不否定针对原图目标的猜想。
+\end{theorem}
+\begin{proof}
+\textbf{边界上界。}
+对 $t>0$ 令
+\begin{align*}
+X_1(t)&=(D_{12}+tP_{12})(P_{34}+t^{-1}S_{34}),\\
+X_2(t)&=(D_{13}+tP_{13})(P_{24}+t^{-1}S_{24}),\\
+X_3(t)&=(D_{23}+tP_{23})(P_{14}+t^{-1}S_{14}).
+\end{align*}
+三项分别沿三个 $2|2$ 切分秩一。
+恒等式
+\[
+x_3D_{12}+x_2D_{13}+x_1D_{23}=0,\qquad
+y_3D_{12}+y_2D_{13}+y_1D_{23}=0
+\]
+分别乘以 $y_4,x_4$ 后相加，得到
+$D_{12}S_{34}+D_{13}S_{24}+D_{23}S_{14}=0$。
+故
+\begin{equation}\label{eq:linear-balanced-degeneration}
+F_t:=X_1(t)+X_2(t)+X_3(t)=T+tQ,\qquad
+Q=P_{12}P_{34}+P_{13}P_{24}+P_{23}P_{14}.
+\end{equation}
+因此边界平衡秩至多 $3$。
+
+\textbf{边界下界。}
+对每个匹配切分 $ij|k\ell$，将 $i,j$ 投影至私有 $W_{ij}$ 块，
+在 $k,\ell$ 的 $Q$ 块选取使目标互补二方系数为 $\pm1$ 的乘积基坐标。
+所得二方矩阵恰好为 $\pm P_{ij}$，秩为 $D$。
+若一个分解完全不使用 $ij|k\ell$，它每项都将 $i,j$ 分开，
+故上述限制后的每项矩阵秩至多 $1$。
+
+任意两项平衡分解缺少至少一种匹配切分，故其张量属于三个闭集之并：
+在相应固定限制下矩阵秩至多 $2$。
+此有限并仍闭，$T$ 的三种限制秩均为 $D>2$，
+所以 $T$ 不在平衡秩至多 $2$ 的闭包中。
+
+\textbf{精确下界。}
+假设存在 $r\le5$ 项精确平衡分解。
+上一段说明三种切分必须全部出现，否则 $D\le r$。
+抽屉原理给出一种仅出现一次的切分 $ij|k\ell$。
+把该项写成 $A_{ij}\otimes B_{k\ell}$，
+记其两侧私有高坐标块为
+\[
+A_H\in W_{ij}^{(i)}\otimes W_{ij}^{(j)},\qquad
+B_H\in W_{k\ell}^{(k)}\otimes W_{k\ell}^{(\ell)}.
+\]
+
+投影到单高块 $W_{ij}\otimes Q_k\otimes Q_\ell$，
+再选择目标互补系数非零的乘积基坐标。
+其它 $r-1$ 项均将 $i,j$ 分开，限制后秩至多 $1$。
+因此对应的 $B$ 标量系数不能为零，而且
+\[
+\operatorname{rank}A_H\ge D-(r-1)>r-1.
+\]
+交换两侧，同理
+\[
+\operatorname{rank}B_H\ge D-(r-1)>r-1.
+\]
+
+现在投影到双高块
+$W_{ij}^{(i)}\otimes W_{ij}^{(j)}
+\otimes W_{k\ell}^{(k)}\otimes W_{k\ell}^{(\ell)}$。
+目标在此块为零，因为其每一项只有一对私有高标签。
+固定 $i,j$ 上一个使 $A_H$ 系数非零的基坐标，
+剩下的方程把非零标量倍的 $B_H$ 写成至多 $r-1$ 个 $k|\ell$ 秩一矩阵之和。
+所以 $\operatorname{rank}B_H\le r-1$，矛盾。
+六项显式分解给出匹配上界。
+\end{proof}
+
+\subsection{精确 Gram 计算}
+
+六个单高块彼此正交，三个双高块也彼此正交，两类块互相正交，因此
+\[
+\|T\|^2=12D,\qquad
+\|Q\|^2=3D^2,\qquad
+\langle T,Q\rangle=0.
+\]
+令
+\[
+\Psi=T/\sqrt{12D},\qquad
+\delta=Dt^2,\qquad
+c_t^2=\|X_j(t)\|^2
+=\frac4{t^2}+4D+D^2t^2
+=\frac{(\delta+2)^2}{t^2}.
+\]
+三个 $X_j$ 的范数相同，置 $a_j=X_j/c_t$。
+不同项的内积只来自纯 $Q_1\otimes Q_2\otimes Q_3\otimes Q_4$ 块；
+直接展开有
+\[
+\langle D_{12}S_{34},D_{13}S_{24}\rangle
+=\langle D_{12}S_{34},D_{23}S_{14}\rangle
+=\langle D_{13}S_{24},D_{23}S_{14}\rangle=-2.
+\]
+所以由三个单位原子合成的映射满足
+\[
+G_{ii}=1,\qquad
+G_{ij}=-\frac2{(\delta+2)^2}\quad(i\ne j).
+\]
+沿 $\mathbf1=(1,1,1)^T$ 的特征值为
+\[
+\lambda_\parallel
+=1-\frac4{(\delta+2)^2}
+=\frac{\delta(\delta+4)}{(\delta+2)^2};
+\]
+其正交补上重特征值为
+$\lambda_\perp=1+2/(\delta+2)^2$。
+而
+\[
+z=\frac{4D}{\sqrt{12D}\,c_t}\mathbf1,\qquad
+\|z\|^2=\frac{4\delta}{(\delta+2)^2}.
+\]
+故 $t>0$ 时 $G$ 可逆，且
+\begin{equation}\label{eq:exact-border-gram}
+\boxed{
+z^*G^{-1}z
+=\frac{\|z\|^2}{\lambda_\parallel}
+=\frac4{\delta+4}
+=\frac1{1+Dt^2/4}.
+}
+\end{equation}
+这是精确等式，不仅是沿 $F_t$ 的相关下界。
+于是
+\[
+\sup_{\Phi:\,\sum p_i\le3}z^*G^+z=1,
+\]
+但没有任何允许的三项精确分解，因为目标的精确平衡秩为 $6$。
+每个固定 $t>0$ 的 Gram 值严格小于 $1$；等于 $1$ 的上确界只在退化极限达到。
+
+\paragraph{单切分谱的核算。}
+在每个 $2|2$ 切分上，$T$ 的展平有两个平方奇异值 $2D$，
+以及 $8D$ 个平方奇异值 $1$。
+两项内部高块各给一个秩一块；
+另四项各为跨割 $P_{ij}$ 与秩二二方张量的乘积，
+且行列支撑处于互不重叠的坐标块。
+因此
+\[
+\lambda_{\max}(\rho_S)=1/6,\qquad
+\operatorname{rank}\rho_S=8D+2
+\quad\text{对全部三个切分}.
+\]
+单位平衡原子的最大平方重叠为 $1/6$。
+六个正交的目标单项给出 $\gamma_{\mathcal B_4}(\Psi)\le\sqrt6$；
+原子重叠的对偶估计给出反向不等式，故
+\[
+\boxed{\gamma_{\mathcal B_4}(\Psi)=\sqrt6.}
+\]
+目标的最大 Schmidt 权重不随 $D$ 衰减，
+也不具有原图目标的平坦谱和统一扩张边界。
+因此此反例不能反驳针对扩张图目标的 Gram 猜想。
+
+\subsection{保持三个槽位时的精确系数发散}
+\label{subsec:three-slot-coefficient-blowup}
+
+上面的退化还允许严格优化所有三项分解，证明发散并非所选参数化的缺陷。
+对允许的单位平衡原子集合 $\mathcal A_{\mathcal B_4}$，定义
+\[
+\gamma_{\le3}(F)
+=\inf\left\{
+\sum_{j=1}^s|c_j|:
+F=\sum_{j=1}^s c_j a_j,\quad
+s\le3,\quad a_j\in\mathcal A_{\mathcal B_4}
+\right\}.
+\]
+等价地，它是所有至多三项平衡乘积分解中
+$\sum_j\|A_j\|\|B_j\|$ 的下确界。
+这里保留项数预算；它不同于允许任意项数的原子范数 $\gamma$。
+
+\begin{theorem}[三项分解的最优系数预算]
+\label{thm:three-slot-coefficient-blowup}
+对上述 $D\ge9$、$t>0$ 与 $F_t=T+tQ$，
+\[
+\boxed{
+\operatorname{bpr}_{\mathcal B_4}(F_t)=3,
+\qquad
+\gamma_{\le3}(F_t)=\frac{3(Dt^2+2)}{t}.
+}
+\]
+设 $f_t=F_t/\|F_t\|$ 及 $\delta=Dt^2$，则
+\begin{equation}\label{eq:restricted-atomic-norm-exact}
+\boxed{
+\gamma_{\le3}(f_t)^2
+=\frac{3(\delta+2)^2}{\delta(\delta+4)}
+\sim\frac3\delta
+\quad(t\longrightarrow0^+).
+}
+\end{equation}
+因此，即使固定四方及每方 $29$ 维，也不存在仅依赖项数、party 数和局部维数的
+统一有限系数预算，能够为所有精确平衡秩至多 $3$ 的单位张量提供至多三项分解。
+\end{theorem}
+\begin{proof}
+$F_t$ 的每个单高块仍与 $T$ 相同，其固定限制给出秩 $D$ 的 $P_{ij}$。
+所以任何至多三项分解均须使用三种切分，且每种恰好一次；
+显式 $X_1+X_2+X_3$ 给出存在性。
+
+固定其中一种切分 $ij|k\ell$，将唯一对应项写成 $A\otimes B$。
+为统一记号，令 $U\in Q_i\otimes Q_j$ 与
+$V\in Q_k\otimes Q_\ell$ 表示对应的 $D_{ij}$ 和 $S_{k\ell}$；
+两者均有平方范数 $2$。
+令 $A_H,B_H$ 为两侧各自私有高块投影，
+$A_Q,B_Q$ 为两侧纯 $Q$ 块投影。
+在对应单高块限制并固定互补的非零 $Q$ 基坐标后，其余两项都变为秩至多一的矩阵。
+因此
+\[
+\operatorname{rank}A_H,\operatorname{rank}B_H\ge D-2>2.
+\tag{A}
+\]
+
+在双高块中目标恰为 $tP_{ij}\otimes P_{k\ell}$。
+将两侧高块的标准基编号为 $1,\ldots,D$，
+固定 $i,j$ 坐标 $(s,u)$ 后，其余两个切分的项在 $k|\ell$ 上秩至多一，故
+\[
+\operatorname{rank}\left(t\delta_{su}I_D-(A_H)_{su}B_H\right)\le2.
+\tag{B}
+\]
+当 $s\ne u$ 时，(A)--(B) 强制 $(A_H)_{su}=0$。
+交换两侧同理得 $B_H$ 也为对角矩阵。
+记其对角元为 $a_s,b_v$。取 $s=u$，由 (B) 得 $a_s\ne0$，且
+\[
+\#\{v:a_sb_v=t\}\ge D-2.
+\tag{C}
+\]
+任意两个 $s,s'$ 的这些指标集合必有交点，因为 $D>4$。
+在交点处 $b_v\ne0$，所以 $a_s=a_{s'}=:a$。
+再固定任意 $k,\ell$ 对角坐标 $v$，交换两侧使用 (B)，得到
+$\operatorname{rank}((t-ab_v)I_D)\le2$。
+因此所有 $b_v=b=t/a$，即
+\[
+A_H=aP_{ij},\qquad B_H=bP_{k\ell},\qquad ab=t.
+\tag{D}
+\]
+
+对 $Q_k\otimes Q_\ell$ 的每个乘积基坐标 $\eta$，
+单高块的相同限制给出
+\[
+\operatorname{rank}\left((V_\eta-a(B_Q)_\eta)I_D\right)\le2.
+\]
+因为 $D>2$，所以 $B_Q=V/a$。交换两侧得到 $A_Q=U/b$。
+高块与纯 $Q$ 块正交，因此
+\[
+\|A\|^2\ge D|a|^2+\frac2{|b|^2},\qquad
+\|B\|^2\ge D|b|^2+\frac2{|a|^2}.
+\]
+结合 $|ab|=t$，每个项满足
+\[
+\|A\|\|B\|
+\ge\sqrt{\left(D|a|^2+\frac2{|b|^2}\right)
+              \left(D|b|^2+\frac2{|a|^2}\right)}
+=Dt+\frac2t.
+\]
+三项相加得到下界。显式分解 $X_j(t)$ 的每项范数恰等于该值，故下界达到。
+最后使用 $\|F_t\|^2=12D+3D^2t^2=3D(\delta+4)$，即得归一化公式。
+\end{proof}
+
+\paragraph{正原子提升的等价预算。}
+上述发散也可以写成一个无歧义的正半定提升成本。
+令
+\[
+\mathfrak L_3(f)=
+\inf\left\{
+\operatorname{Tr}W:
+W=\sum_{j=1}^s w_j a_ja_j^*,\quad
+s\le3,\quad w_j\ge0,\quad a_j\in\mathcal A_{\mathcal B_4},\quad
+ff^*\preceq W
+\right\}.
+\]
+则一般地有
+\[
+\boxed{\mathfrak L_3(f)=\gamma_{\le3}(f)^2.}
+\]
+一方面，若 $f=\sum_jc_ja_j$，取
+$w_j=|c_j|\sum_\ell|c_\ell|$，加权 Cauchy--Schwarz 给出
+$ff^*\preceq\sum_jw_ja_ja_j^*$，且其迹为 $(\sum_j|c_j|)^2$。
+另一方面，若 $ff^*\preceq W$，则最小范数分解给出
+$f=\sum_jc_ja_j$ 与 $\sum_{j:w_j>0}|c_j|^2/w_j\le1$；
+再用 Cauchy--Schwarz 得
+$(\sum_j|c_j|)^2\le\sum_jw_j=\operatorname{Tr}W$。
+因此 \eqref{eq:restricted-atomic-norm-exact} 精确计算了保持三个原子槽位的最小提升迹。
+允许增加槽位时，$F_t=T+tQ$ 的九项显式分解给出有界归一化预算；
+极限目标本身的无限项数原子范数为 $\sqrt6$。
+所以不能用一个不计增加槽位成本的正提升来控制原有三项模型。
+本结论仍然针对上述有限维例子，不是图目标的反例。
+
+\subsection{有限极点阶的精确 Taylor 去边界计费}
+\label{subsec:taylor-pole-debordering}
+
+\begin{lemma}[保留切分的极点阶计费]
+\label{lem:pole-order-debordering}
+设允许切分固定为 $I_i\mid I_i^c$，$i=1,\ldots,r$。
+设
+\[
+A_i(t)\in\mathcal H_{I_i}[[t]],\qquad
+B_i(t)\in\mathcal H_{I_i^c}[[t]],\qquad h_i\in\mathbb Z_{\ge0},
+\]
+且 Laurent 级数
+\[
+F(t)=\sum_{i=1}^r t^{-h_i}A_i(t)\otimes B_i(t)
+\]
+的所有负幂系数共同消去，其常数项为 $T$。
+则
+\[
+\boxed{
+\operatorname{bpr}_{\mathcal B}(T)
+\le\sum_{i=1}^r(h_i+1)
+\le r(h+1),\qquad h=\max_i h_i.
+}
+\]
+若每项改为原切分上的矩阵乘积
+$t^{-h_i}A_i(t)B_i(t)^T$，其中两个正则矩阵级数均有 $p_i$ 列，
+则更一般地
+\[
+\boxed{
+\operatorname{bpr}_{\mathcal B}(T)
+\le\sum_i p_i(h_i+1).
+}
+\]
+\end{lemma}
+\begin{proof}
+写
+\[
+A_i(t)=\sum_{a\ge0}A_{i,a}t^a,\qquad
+B_i(t)=\sum_{b\ge0}B_{i,b}t^b.
+\]
+因为正则因子仅有非负幂，$t^{-h_i}A_i(t)\otimes B_i(t)$
+对常数项的贡献恰好是
+\[
+\sum_{a=0}^{h_i}A_{i,a}\otimes B_{i,h_i-a}.
+\]
+每个显示项仍沿原切分秩一，故得到第一式。
+这一步没有忽略负幂消去：它是 $F(t)$ 存在正则极限的前提，
+而常数项可在满足此前提后逐项精确提取。
+矩阵版本完全相同：
+\[
+[t^{h_i}]A_i(t)B_i(t)^T
+=\sum_{a=0}^{h_i}A_{i,a}B_{i,h_i-a}^T,
+\]
+右侧每个矩阵的原切分秩至多 $p_i$。
+\end{proof}
+
+\paragraph{显式例子达到一阶上界。}
+式 \eqref{eq:linear-balanced-degeneration} 的每个原子都可写为
+\[
+X_1(t)=t^{-1}(D_{12}+tP_{12})(S_{34}+tP_{34}),
+\]
+另外两项同理。因而 $r=3$，各 $h_i=1$，引理给出
+$\operatorname{bpr}_{\mathcal B_4}(T)\le3(1+1)=6$。
+定理 \ref{thm:explicit-balanced-gap} 给出恰好等于 $6$；
+所以即使曲线本身只有一阶、所有系数均显式，
+统一的一阶去边界因子 $2$ 也不能一般地删掉。
+
+\paragraph{未闭合的成本。}
+此引理不提供一般候选退化的极点阶 $h$ 上界。
+任意 Laurent 分解中的标量与因子赋值阶应先明确；
+若使用 Puiseux 参数，清除分母所需的分歧代换也会改变极点阶。
+不能在不计此代价的情况下，从小边界项数推出同量级精确项数。
+反过来，若已经证明某目标精确平衡秩至少为 $R$，
+则每个上述 $r$ 项退化必须满足
+$\sum_i(h_i+1)\ge R$；
+但在本问题中 $R$ 正是尚待证明的量，不能把这个条件推论当成独立下界。
+
+\subsection{相关 de-bordering 定理的适用边界}
+
+Bik--Draisma--Lampert--Ziegler \cite{BDLZ}，
+\emph{Strength and partition rank under limits and field extensions}，
+arXiv:2502.10007v2 (2026-08-03)，Theorem 1.14 证明：
+在无限域上，$d$ 阶张量的普通 partition rank 满足
+\[
+\operatorname{pr}(T)
+\le C_d\,\underline{\operatorname{pr}}(T)^{d-1}.
+\]
+该定理允许全部非平凡切分。普通 partition rank 已有单 party 维数上界，
+不能把它的左端未经证明地改为平衡秩。
+即使另证类似平衡版本，$d=k=\Theta(\log n)$ 时指数 $d-1$ 仍为线性，
+不符合本题需要的 $a(k)=o(k)$。
+该文提供了处理极限的工具，但没有闭合这里所需的不等式。
+
+Baily--Danelon 原文 Theorem 4.6 证明普通 partition-rank-at-most-two 的 locus 闭，
+Theorem 4.11 与 4.13 给出从阈值 $3$ 起的非闭性。
+本节直接证明了平衡模型的有限维陈述，没有把普通 partition rank 的结果
+无依据地迁移到平衡模型。

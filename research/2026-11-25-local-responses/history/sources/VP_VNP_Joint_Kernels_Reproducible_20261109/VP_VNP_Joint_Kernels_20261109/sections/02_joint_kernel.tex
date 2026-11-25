@@ -1,0 +1,218 @@
+\section{本轮核心：全部局部来源共同核的联合预算}
+\label{sec:kernel}
+
+本节是本轮自含推导。它不需要单调性、正交性、固定切分数或一般位置假设；也不预设这些来源已来自某种特殊目标。先证明一个任意互补组来源的界，再把同一门图上的全部实例一起收费。我们不对其文献首创性作断言。
+
+\subsection{共同评价点的基本事实}
+\begin{lemma}[有限多项式空间的共同非退化评价]
+设 $f_{i,1},\ldots,f_{i,r_i}$ 对每个 $i$ 都线性无关，$m\ge\max_i r_i$。存在同一组 $m$ 个完整输入点 $a^{(1)},\ldots,a^{(m)}$，使所有评价矩阵
+\[
+E_i=(f_{i,\alpha}(a^{(q)}))_{q\in[m],\alpha\in[r_i]}
+\]
+同时满列秩。可以要求前 $r_i$ 行构成的方阵都可逆。
+\end{lemma}
+\begin{proof}
+单组多项式的评价向量 $(f_{i,1}(a),\ldots,f_{i,r_i}(a))$ 必张成 $\C^{r_i}$；否则某个非零线性组合在每个输入点为零，便是零多项式，违反线性无关。故存在 $r_i$ 点使评价行列式非零。把这些点的坐标视为变量，该行列式是一个非零多项式。对有限多个 $i$ 将相应行列式相乘，仍为非零多项式。复数域无限，所以它在某个共同 $m$ 点配置上非零。
+\end{proof}
+
+\subsection{局部共同核的维数不依赖环境维数}
+\begin{theorem}[互补来源共同核界]
+\label{thm:local-kernel}
+令 $T$ 为有限组集合，$\mathcal U_i\subseteq\HH_{T-i}$，$r_i=\dim\mathcal U_i$。对合成映射
+\[
+\mu:\bigoplus_{i\in T}(\HH_i\otimes\mathcal U_i)\longrightarrow\HH_T,
+\qquad(z_i)_i\mapsto\sum_i z_i,
+\]
+记 $r=\sum_i r_i$、$m=\max_i r_i$；所有 $r_i=0$ 时取 $m=0$。则
+\begin{equation}
+\boxed{\dim\ker\mu\le m(r-m).}
+\label{eq:local-kernel}
+\end{equation}
+各 $\dim\HH_i$ 可以不同，界中不出现它们。
+\end{theorem}
+\begin{proof}
+$r=0$ 时显然。只保留 $r_i>0$ 的来源，选 $i_0$ 使 $r_{i_0}=m$，并为各空间选基 $f_{i,\alpha}\in\HH_{T-i}$。任意核向量唯一写为
+\begin{equation}
+z_i=\sum_{\alpha=1}^{r_i}\ell_{i,\alpha}(X_i)f_{i,\alpha}(X_{T-i}),\qquad
+\sum_{i,\alpha}\ell_{i,\alpha}f_{i,\alpha}=0,
+\label{eq:syzygy}
+\end{equation}
+其中 $\ell_{i,\alpha}$ 是第 $i$ 组变量的一次齐次线性形式。选上一引理给出的 $m$ 个共同点，使 $E_i[q,\alpha]=f_{i,\alpha}(a^{(q)}_{T-i})$ 均满列秩。
+
+定义核上的线性观测
+\[
+\mathcal O(z)=\bigl(\ell_{i,\alpha}(a_i^{(q)})\bigr)_{
+i\ne i_0,\ \alpha\in[r_i],\ q\in[m]}
+\in\C^{m(r-m)}.
+\]
+只须证明 $\mathcal O$ 单射。
+
+设 $\mathcal O(z)=0$。在 \eqref{eq:syzygy} 中把所有非 $i_0$ 组固定为 $a^{(q)}$，保留 $X_{i_0}$ 为自由变量。其他每项都有因子 $\ell_{i,\alpha}(a_i^{(q)})=0$，故
+\[
+\sum_\alpha E_{i_0}[q,\alpha]\ell_{i_0,\alpha}(X_{i_0})=0
+\quad(q\in[m]).
+\]
+$E_{i_0}$ 为可逆方阵，因此全部 $\ell_{i_0,\alpha}$ 恒为零。现在所有 $\ell_{i,\alpha}$ 在全部选定点的对应组坐标上取零。
+
+现在固定任意 $i$，在 \eqref{eq:syzygy} 中把所有其他组固定在 $a^{(q)}$，保留整个 $X_i$ 自由。对 $j\ne i,i_0$，乘数取已知零值；$i_0$ 项则已经恒为零。于是
+\[
+\sum_{\alpha=1}^{r_i}E_i[q,\alpha]\ell_{i,\alpha}(X_i)=0\qquad(q\in[m]).
+\]
+满列秩强制全部 $\ell_{i,\alpha}$ 恒为零，即 $z=0$。单射性给出 \eqref{eq:local-kernel}。
+\end{proof}
+
+这个论证真正用到的是互补依赖：$f_i$ 不使用组 $i$，而乘数只使用组 $i$。事实上，允许乘数属于任意有限维的第 $i$ 组函数空间，结论仍成立；证明不需要多线性或一阶求导。后面的多线性模型使这些自由单组限制可以进一步用函数值与一阶导来完整记录。对任意无结构的子空间和，则不能引用这个界。
+
+\begin{corollary}[两个准确端点]
+若只有两个活动来源，核就是两者的交 $\mathcal U_2\otimes\mathcal U_1$，其维数为 $r_1r_2$，恰达上界。若全部 $t$ 个前驱支持均为一维，则 $\dim\ker\mu\le t-1$；下一节给出达到等号、且每个真来源子族都无关系的实际电路。
+\end{corollary}
+
+\subsection{同一门图的全部共同核一起收费}
+记
+\[
+\kappa_T^+=\dim\ker\mu_T^+,
+\qquad\kappa_S^-=\dim\ker\mu_S^-.
+\]
+\begin{theorem}[前后向联合核预算]
+\label{thm:global-kernel}
+对任意双向饱和实际程序及相应相容流，
+\begin{equation}
+\boxed{\sum_T\kappa_T^++\sum_S\kappa_S^-
+\le2\!\sum_{\substack{\{A,B\}:\ |A|=|B|\\|A\triangle B|=2}}r_Ar_B
+\le R^2-\sum_A r_A^2.}
+\label{eq:global-kernel}
+\end{equation}
+中间和对无序对计数。更精确地，它不超过
+\[
+\sum_{j=1}^{k-1}\left[\left(\sum_{|S|=j}r_S\right)^2-
+\sum_{|S|=j}r_S^2\right].
+\]
+\end{theorem}
+\begin{proof}
+令 $a_T=\sum_{e\in T}r_{T-e}$、$m_T=\max_{e\in T}r_{T-e}$。由定理 \ref{thm:local-kernel}，
+\[
+\kappa_T^+\le m_T(a_T-m_T)
+\le\sum_{\{e,f\}\subseteq T}r_{T-e}r_{T-f}.
+\]
+后一和包含以一个最大来源为端点的所有配对，并额外加入非负项。每个无序前驱对 $A,B$ 在全门图只出现于唯一节点 $T=A\cup B$。故前向全部核之和至多中间无序对和的一倍。后向应用同一论证；每个共同后继对只出现于 $S=A\cap B$，也至多一倍。最后将这些对扩展为所有同层不同节点对，再扩展为所有不同节点对，即得两级上界。
+\end{proof}
+
+这个二次量级本身不能统一改成 $o(R^2)$。取两组满配对 $p=\sum_{a=1}^{2m}x_ay_a$，前 $m$ 个标签按 $xy$ 顺序、后 $m$ 个标签按 $yx$ 顺序生成。其总状态为最优的 $2m+2$，前后向共同核各有 $m^2$ 维，恰达到中间的 $2J(r)=2m^2$ 界。这些潜在关系甚至不必在实际输出转移中被使用，说明核空间大小与实际发生的抵消仍须区分。
+
+\subsection{评价库可全门图共享，一阶导可恢复全部关系}
+令 $m_* =\max_Sr_S$。为所有实际前向基 $u_{S,i}$ 和后向基 $h_{S,i}$ 同时选 $m_*$ 个完整输入点，要求各空间的前 $r_S$ 行评价行列式非零。其乘积是非零多项式，总次数至多
+\[
+\sum_S |S|r_S+\sum_S(k-|S|)r_S=kR.
+\]
+因此同一份点库足以用于全部局部核的证明。取每个坐标来自大小大于 $kR$ 的整数集合，标准零点计数保证存在成功配置；从大小至少 $2kR$ 的集合独立均匀取值，失败概率至多 $1/2$。后者只是一种找证书的方法，不把概率正确性替代一般证明。
+
+局部观测不仅给出维数界，还能显式恢复关系。设 $y_{q,i,\alpha}=\ell_{i,\alpha}(a_i^{(q)})$，$i\ne i_0$。先用
+\begin{equation}
+\sum_\beta E_{i_0}[q,\beta]\ell_{i_0,\beta}(X_{i_0})
+=-\sum_{i\ne i_0,\alpha}y_{q,i,\alpha}
+f_{i,\alpha}(X_{i_0},a_{T\setminus\{i,i_0\}}^{(q)})
+\label{eq:reconstruct-first}
+\end{equation}
+求出 $\ell_{i_0}$。右侧关于 $X_{i_0}$ 一次，故只需函数值与一阶导。再由
+\begin{equation}
+\sum_\alpha E_i[q,\alpha]\,\partial_{i,b}\ell_{i,\alpha}
+=-\sum_{j\ne i,\alpha}\ell_{j,\alpha}(a_j^{(q)})
+\,\partial_{i,b}f_{j,\alpha}(a^{(q)})
+\label{eq:reconstruct-rest}
+\end{equation}
+和 $E_i$ 的左逆恢复其余系数。这说明所有真正的核关系由 $m(r-m)$ 个观测参数确定。任意给定观测数据未必对应核关系；恢复后仍须满足原恒等式，不能省略该一致性检验。
+
+这些评价与一阶导来自同一前后向电路。式 \eqref{eq:scalar-budget} 的联合电路有 $O(NR^2)$ 门、$2R$ 个输出。每个输出在一个输入点的全部一阶导可用一次反向累加、$O(NR^2)$ 次域运算求得。因此一份含至多 $R$ 点的全输出一阶导库可用 $O(NR^4)$ 域运算生成。这里是给定精确转移系数后的代数运算预算，不声称从未知电路反推这些系数。
+
+\begin{corollary}[共同修正的自由因子有明确来源]
+\label{cor:factor-source}
+对上述同一批局部 $m$ 点，定义
+\[
+\mathcal A_i=\Span\{f_{j,\beta}(X_i,a_{T\setminus\{i,j\}}^{(q)}):
+j\ne i,\ \beta\in[r_j],\ q\in[m]\}\subseteq\HH_i.
+\]
+那么
+\begin{equation}
+\dim\mathcal A_i\le m(r-r_i),\qquad
+\ker\mu\subseteq\bigoplus_i(\mathcal A_i\otimes\mathcal U_i).
+\label{eq:factor-support}
+\end{equation}
+\end{corollary}
+\begin{proof}
+对核恒等式冻结除 $X_i$ 外全部组，得到
+\[
+\sum_\alpha E_i[q,\alpha]\ell_{i,\alpha}(X_i)
+=-\sum_{j\ne i,\beta}\ell_{j,\beta}(a_j^{(q)})
+f_{j,\beta}(X_i,a_{T\setminus\{i,j\}}^{(q)}).
+\]
+对 $q$ 用 $E_i$ 的左逆求解，每个 $\ell_{i,\alpha}$ 都属于右侧共同截面空间 $\mathcal A_i$，生成元个数给出维数界。
+\end{proof}
+
+这是一条有实际来源的约束：局部零和修正所用的第 $i$ 组线性方向，必须来自\emph{其他真实前驱支持的单组截面}，而不是任意另造的函数。它没有给出纯标签方向或覆盖结论。也不能免费对整个电路同时取商 $\HH_i/\mathcal A_i$；该操作会改变其他来源并可能产生新关系。
+
+\subsection{共同核可由有限的一阶响应精确识别}
+在实际组多线性模型中，初始 $m$ 点还具有更强性质。令 $\mathcal J$ 为那些满足
+\[
+\partial_{i,b}(\mu z)(a^{(q)})=0\quad\text{对全部 }i,b,q
+\]
+的来源向量空间，暂不要求 $\mu z$ 恒为零。真实核包含于 $\mathcal J$。定理 \ref{thm:local-kernel} 中同一观测 $\mathcal O$ 在 $\mathcal J$ 上仍单射：若其他来源的乘数评价全零，先在最大来源组求导，由 $E_{i_0}$ 可逆迫使其线性乘数恒零，再逐组求导消去其余乘数。故
+\[
+\dim\mathcal J\le m(r-m).
+\]
+若 $z\in\mathcal J\setminus\ker\mu$，则 $\mu z$ 是正次数非零齐次多项式，特征零保证某个偏导非零。选一点使它非零，并把该点的全部一阶导约束加入，伪核维数至少下降一，而真实核不变。有限重复即可精确得到真实核。
+
+对全门图从同一初始点库开始，前后向初始伪核的总维数由同一求和证明控制在 $R^2$ 内。每次给所有节点共用一个新点，只要还有一个伪方向就能使总维数下降。因此存在不超过
+\begin{equation}
+\boxed{m_*+R^2}
+\label{eq:jet-library}
+\end{equation}
+个共同完整输入点，使全图全部局部来源核同时等于这些点上一阶响应的核。这是存在性与确切代数结论；不能把某次采样中秩暂时不变当成已证明恒等式。完整库的实际前后输出一阶导可按上面的反向累加在 $O(NR^5)$ 域运算内生成，给定库以后只需有限线性代数构造相应核矩阵。
+
+\subsection{前向先解完以后，后向只剩一套共同线性系统}
+\begin{theorem}[固定节点张量的共同修正参数化]
+\label{thm:reduced-system}
+固定候选 $F_S$ 及其最小分解 $F_S=h_Su_S$，端点为 $p$。令 $A_T$ 的列为全部 $X_{e,a}u_{T-e,i}$，$Q_T$ 的列为 $u_T$ 的各坐标多项式。若每个前向方程 $A_TC_T=Q_T$ 可解，选特解 $C_T^0$ 及 $\ker A_T$ 的基矩阵 $K_T$。则全部前向可行转移恰可唯一写成
+\begin{equation}
+\boxed{C_T=C_T^0+K_T Z_T,\qquad
+Z_T\in\C^{\kappa_T^+\times r_T}.}
+\label{eq:forward-param}
+\end{equation}
+将每个条目按
+\[
+C_{S+e}[(e,a,i),j]=B_{S,e}[j,i;a]
+\]
+重排成同一组 $B$，所有后向条件恰是一套关于全部 $Z_T$ 的仿射线性系统
+\begin{equation}
+\boxed{\mathcal L_{u,h}(Z)=b_{u,h}.}
+\label{eq:reduced-system}
+\end{equation}
+其解与具有这些固定 $F_S$ 的精确相容流一一对应。自由未知数总量满足
+\begin{equation}
+\boxed{D=\sum_T r_T\kappa_T^+
+\le\frac{r_*}{2}\left(R^2-\sum_Sr_S^2\right)=O(R^3),
+\quad r_*:=\max_Sr_S.}
+\label{eq:reduced-budget}
+\end{equation}
+\end{theorem}
+\begin{proof}
+线性方程 $A_TC_T=Q_T$ 的每个列解都是一个特解加核向量；$K_T$ 列独立，因此 \eqref{eq:forward-param} 唯一且穷尽全部解。不同 $T$ 对应互不相同的入边转移，故可先独立完成前向消元。再把它们按给定的同一系数索引放入
+\[
+h_S-\sum_{e\notin S}h_{S+e}B_{S,e}(Z)=0.
+\]
+已固定的 $h$ 不作为新未知数，所以上式对 $Z$ 仿射线性，所有系数等式组成 \eqref{eq:reduced-system}。它保留相同 $B$ 的前后向使用，没有另选后向解。若系统可解，两向递推成立，$G=h_TBu_S$ 即为相容流；反之相容流的最小两侧支持使其每条 $G$ 唯一给出相应 $B$，必属这个参数化。最后由前向总核预算 $\sum_T\kappa_T^+\le(R^2-\sum r_S^2)/2$ 得出 \eqref{eq:reduced-budget}。
+\end{proof}
+
+这把共同生成的自由度具体化了：前向已经解释过的系数只能沿实际来源核变化，后向再用同一系数检查。它较原来的 $N\sum r_Sr_{S+e}$ 个转移未知数给出一个与环境维数无关的剩余预算；实际可取两种预算较小者。它不声称所有候选来源已经廉价确定，更不以“方程多于未知数”证明不可解。determinant 的大量精确系数关系正说明后一个推理不成立。
+
+\subsection{该预算控制什么，又没有控制什么}
+\textbf{它控制固定实际来源内的全部共同关系，不能控制来源空间本身的运动。} 例如对任意线性形式 $L(X)$，
+\[
+q_L=\tfrac12(x_1+L)y_1+\tfrac12y_1(x_1-L),\qquad\comm(q_L)=x_1y_1.
+\]
+只要两侧响应非零，该四状态程序双向饱和；两组共同核维数始终为 $1$。但让 $L$ 在 $N$ 维线性形式空间中变化，可得到 $N$ 维有序系数变化 $\frac12[L,y_1]$。变化来源并不属于某一个固定 $\ker\mu$。
+
+\textbf{目标也不迫使核维数单独很大。} 任意非零 $p$ 都有固定读取顺序的精确 ABP，每层只有一个活动组类型。所有局部映射至多有一个非零来源，所以 $\kappa^+=\kappa^-=0$。对图目标，这个程序通常昂贵，费用存在 $r_S=n^{b(S)}$，而不是核里。
+
+此外，$\dim\im\mu=N\sum_i r_i-\kappa$ 很大，也不迫使选出的 $\UU_T$ 很大。例如单路径计算 $\prod_e\ell_e$，每层状态仅一维，局部来源像可以有 $N$ 维，实际转移只选择其中一个方向。
+
+故不能将 \eqref{eq:global-kernel} 配上一条对所有流都要求巨大核维数的命题：那条命题已经被固定顺序实现排除。下界必须同时看到原状态预算、关系的具体系数和其在前后递推中的作用。

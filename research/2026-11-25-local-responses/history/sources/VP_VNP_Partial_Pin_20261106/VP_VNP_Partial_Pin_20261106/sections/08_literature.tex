@@ -1,0 +1,120 @@
+\section{关键原文的可迁移内容与实际参数}
+
+本节区分文献已有定理与本轮校准。检索覆盖算术电路、一般 partition rank、
+张量网络、编码、环面不变量和代数证明复杂性。以下只导入已核对模型与参数的结论。
+
+\subsection{电路平衡化保留组类型，不保留标签合法性}
+Arvind--Raja \cite{arvind-raja} 的 Theorem 2 将大小 $L$、次数 $k$ 的组多线性电路
+转为大小 $O(L^3\log k)$、深度 $O(\log k)$ 的组多线性电路，
+其中加法允许无界扇入、乘法为二输入。展开为公式给 $L^{O(\log k)}$ 的门数。
+Kumar--Oliveira--Saptharishi \cite{kos} 的 Lemma 4.1 与 Theorem 5.1
+精确描述门商与前沿平衡化。它们保持乘法支持不交；没有要求图标签局部一致。
+第 4 节的九门例子说明后一个性质确实会被门商破坏。
+
+Arvind--Raja 的 Property UT、Claim 27 与 Theorem 26 提供更贴近抵消问题的启发：
+抽取 proof-tree 类型时，需要保留同一个单项式的\emph{全部抵消贡献}。
+这种唯一类型条件属于受限电路性质，不能替一般电路假设。
+其 Theorem 32 的类型筛选可按完整二叉树类型拆分电路；类型数至多
+\[
+k!\operatorname{Catalan}_{k-1}=\exp(O(k\log k)).
+\]
+但某个非法单项式可以由不同类型的贡献共同抵消。类型数恰好落在用户预算内，
+并不表示每个类型已经标签一致，或能以相同预算单独正规化。
+
+\subsection{ESA 2026：一个真实的共同二次源约束}
+Brand--Kaski--Wang \cite{bkw} 的 Theorem 2 给出一般乘法复杂度 $\mu(F)$ 的下界接口
+\begin{equation}
+R_{d-2,1,1}(F)\le(d+1)^2d(d-1)\mu(F).
+\label{lit:two-slice}
+\end{equation}
+这里 $R_\lambda$ 允许每项使用任意具有块大小 $\lambda$ 的 party 切分。
+其 Lemma 7 的核心是：同一个齐次乘法序列产生的所有次数至少二的输出，
+都属于由至多原乘法门数个二次源 $\alpha_j\beta_j$ 生成的理想；
+$\alpha_j,\beta_j$ 为线性形式。
+原因是第一次从一次进入二次时产生这样的源，随后线性组合和乘法都保留理想归属。
+齐次化损失 $(d+1)^2$，取组多线性分量再付 $d(d-1)$，得到式 \eqref{lit:two-slice}。
+
+这回答了“同一个小电路多出什么”的一部分：有\emph{共同的二次源列表}，而非每个输出各自任选源。
+但在当前目标上，取共享顶点 $w$ 的两条边 $e=uw,f=u'w$，直接有
+\begin{equation}
+T_{H,n}=\sum_{a,b,c\in[n]}X^{(e)}_{ab}X^{(f)}_{cb}
+G_{abc}(X^{E\setminus\{e,f\}}),
+\qquad R_{k-2,1,1}(T)\le n^3.
+\label{lit:graph-two-slice}
+\end{equation}
+其中 $G_{abc}$ 为固定这三个顶点标签后对其余标签求和。
+边变量始终按二分图方向排列，所以第二因子为 $X^{(f)}_{cb}$。
+无论如何加强该对象的下界，式 \eqref{lit:two-slice} 单独最多返回固定幂次的信息。
+
+也不能把共同源结论反复免费用于余系数。链式电路
+$x_1x_2, (x_1x_2)x_3,\ldots,x_1\cdots x_k$ 的唯一原二次源为 $x_1x_2$；
+第一轮余系数 $x_3\cdots x_k$ 不在理想 $(x_1x_2)$ 中。
+重建余系数及其新源需要另行收费。
+
+\begin{proposition}[高阶 slice 迭代的精确廉价校准，本轮推导]
+令
+\[
+P_m=\prod_{j=1}^m\left(\sum_{a=1}^n x_{j,a}y_{j,a}\right),
+\qquad 1\le q\le2m-1.
+\]
+它有 $O(mn)$ 大小公式，但
+\begin{equation}
+R_{2m-q,1^q}(P_m)=n^{\lceil q/2\rceil}.
+\label{lit:pip-exact}
+\end{equation}
+\end{proposition}
+\begin{proof}
+沿全部 $x$ parties 对全部 $y$ parties 的矩阵化，目标为 $n^m$ 阶单位矩阵。
+任意指定类型的单项，设 $q_x$ 个 singleton 在 $x$ 侧、$q_y$ 个在 $y$ 侧，
+$q_x+q_y=q$。singleton 因子只作两侧外积，不增加余块的矩阵秩。
+余块矩阵至多有 $n^{m-q_x}$ 行与 $n^{m-q_y}$ 列，故秩至多
+\[
+n^{m-\max(q_x,q_y)}\le n^{m-\lceil q/2\rceil}.
+\]
+秩次可加性给至少 $n^{\lceil q/2\rceil}$ 项，允许任意切分及复抵消。
+反向展开 $\lceil q/2\rceil$ 个内积。在每个展开项中选 $q$ 个固定 mode 作 singleton；
+若 $q$ 为奇数，将剩下一个已固定的 mode 吸入大块。得到恰所需项数。
+\end{proof}
+所以当 $m=\Theta(k)$、$k=\Theta(\log n)$、$q=\omega(\log k)$ 时，
+仅依据一般小门图而普遍把二次源细化为 $q$ 个 singleton 的方案，
+不可能满足 $\exp(O(k\log k))L^{O(\log k)}$ 预算。
+这不是扩张图反例；它要求任何新增细化步骤真正使用扩张图的完整系数条件。
+
+\subsection{一般多切分细分：定性结构与定量损失必须分开}
+Karam \cite{karam} 研究由不同 partition-rank 共同限制产生的细分。
+Theorem 1.4 对 identity tensor 的乘积 $\Delta_P$ 和不容纳 $P$ 的切分族 $R$ 给
+\[
+R\text{-rank}(\Delta_P)\ge n^{c(d)},\qquad c(d)=3^{-2^{d+1}}.
+\]
+把当前图张量写成这种 identity 产品，要使用 $2k$ 个半边标签 mode，
+同时把允许切分限制为完整边的成对合并；因此 $d=2k$。
+原文提供的指数不能成为对数窗口中的超多项式下界。
+其 \S3.2 反复执行的细分会将预算变成至多 $(r+1)^3$，最多执行 $2^d$ 次。
+即使把步数降为 $O(\log k)$，直接复合仍会把 $L$ 的指数变为 $k^{O(1)}$，
+而非所需 $O(\log k)$。
+
+可迁移的思路是：同时处理交叉切分确实能迫使共同细分；
+新增困难是让每次细分向\emph{原始共同门源}收费，证明不反复乘大已经增长的预算。
+目前没有这样的摊还不等式。
+
+\subsection{图宽与张量网络下界的模型边界}
+Austrin--Kaski--Kubjas \cite{akk} 的 Theorem 1.4 与图张量分析，
+用 socket width/branchwidth 给张量网络复杂度下界；该模型能够包含比朴素收缩更丰富的双线性算法。
+但原文明确排除任意网络之和；一般算术电路的加法与跨类型复抵消不自动对应一个同成本网络。
+所以图扩张、图宽和全切分 Schmidt 秩提供强目标端信息，
+却不能省略一般电路到指定网络模型的成本归约。
+本轮 raw-context 反例与高阶 slice 校准都强调这一点：
+门复用后的整个组合可以廉价，而逐支路或逐网络的表示很贵。
+
+\subsection{代数证明复杂性与证书代表的选择}
+Grochow--Pitassi \cite{ips} 的 \S6.1 Lemma 6.1 表明，固定方程系统的 Hilbert-like
+代数证明证书构成一个 syzygy 模的陪集；\S6.2 强调，需要控制加上所有零关系后的证书，
+不能只证明某一个规范代表昂贵。
+本轮修正族 $\sum_SE_S=0$ 具有相同的线性代数结构，但这里按不同切分测量不同矩阵秩，
+并没有自动继承 IPS 的复杂度结论。
+第 6 节的例子给出具体教训：规范代表的总秩是 $2n^t$，另一个代表的总秩只有 $2$。
+有限生成、低次数关系、短的共同电路证书，都需要另外连接到最优代表的实际成本。
+
+编码文献 \cite{RS} 在本轮提供的是一个可显式检验的\emph{输出端}共同坐标系统；
+环面不变量文献 \cite{torus} 则说明哪些等变算法确实高效、哪些投影并未得到保证。
+这些技术的作用是拆开可迁移结构与模型假设，未被用来宣称一般下界已成立。

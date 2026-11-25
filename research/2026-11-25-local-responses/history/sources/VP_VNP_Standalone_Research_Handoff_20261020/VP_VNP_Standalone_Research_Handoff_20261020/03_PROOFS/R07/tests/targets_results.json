@@ -1,0 +1,558 @@
+{
+  "method": "Rational row reduction in row/column multigraded blocks",
+  "records": [
+    {
+      "n": 2,
+      "sign": "det",
+      "beta_1_2": 9,
+      "beta_2_3": 16,
+      "degree4_syzygy_dimension": 55,
+      "linear_multiple_rank": 55,
+      "beta_2_4": 0,
+      "beta_3_4": 9,
+      "surviving_multidegrees": [],
+      "exact_field": "Q",
+      "catalecticants": [
+        1,
+        4,
+        1
+      ],
+      "apolar_length": 6
+    },
+    {
+      "n": 2,
+      "sign": "per",
+      "beta_1_2": 9,
+      "beta_2_3": 16,
+      "degree4_syzygy_dimension": 55,
+      "linear_multiple_rank": 55,
+      "beta_2_4": 0,
+      "beta_3_4": 9,
+      "surviving_multidegrees": [],
+      "exact_field": "Q",
+      "catalecticants": [
+        1,
+        4,
+        1
+      ],
+      "apolar_length": 6
+    },
+    {
+      "n": 3,
+      "sign": "det",
+      "beta_1_2": 36,
+      "beta_2_3": 160,
+      "degree4_syzygy_dimension": 1125,
+      "linear_multiple_rank": 1125,
+      "beta_2_4": 0,
+      "beta_3_4": 315,
+      "surviving_multidegrees": [],
+      "exact_field": "Q",
+      "catalecticants": [
+        1,
+        9,
+        9,
+        1
+      ],
+      "apolar_length": 20
+    },
+    {
+      "n": 3,
+      "sign": "per",
+      "beta_1_2": 36,
+      "beta_2_3": 160,
+      "degree4_syzygy_dimension": 1125,
+      "linear_multiple_rank": 1125,
+      "beta_2_4": 0,
+      "beta_3_4": 315,
+      "surviving_multidegrees": [],
+      "exact_field": "Q",
+      "catalecticants": [
+        1,
+        9,
+        9,
+        1
+      ],
+      "apolar_length": 20
+    },
+    {
+      "n": 4,
+      "sign": "det",
+      "beta_1_2": 100,
+      "beta_2_3": 800,
+      "degree4_syzygy_dimension": 9725,
+      "linear_multiple_rank": 9725,
+      "beta_2_4": 0,
+      "beta_3_4": 3075,
+      "surviving_multidegrees": [],
+      "exact_field": "Q",
+      "catalecticants": [
+        1,
+        16,
+        36,
+        16,
+        1
+      ],
+      "apolar_length": 70
+    },
+    {
+      "n": 4,
+      "sign": "per",
+      "beta_1_2": 100,
+      "beta_2_3": 800,
+      "degree4_syzygy_dimension": 9725,
+      "linear_multiple_rank": 9713,
+      "beta_2_4": 12,
+      "beta_3_4": 3087,
+      "surviving_multidegrees": [
+        {
+          "multidegree": [
+            2,
+            2,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "dimension": 1,
+          "F1_dimension": 24,
+          "kernel_dimension": 18,
+          "linear_multiple_rank": 17
+        },
+        {
+          "multidegree": [
+            2,
+            0,
+            2,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "dimension": 1,
+          "F1_dimension": 24,
+          "kernel_dimension": 18,
+          "linear_multiple_rank": 17
+        },
+        {
+          "multidegree": [
+            2,
+            0,
+            0,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "dimension": 1,
+          "F1_dimension": 24,
+          "kernel_dimension": 18,
+          "linear_multiple_rank": 17
+        },
+        {
+          "multidegree": [
+            0,
+            2,
+            2,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "dimension": 1,
+          "F1_dimension": 24,
+          "kernel_dimension": 18,
+          "linear_multiple_rank": 17
+        },
+        {
+          "multidegree": [
+            0,
+            2,
+            0,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "dimension": 1,
+          "F1_dimension": 24,
+          "kernel_dimension": 18,
+          "linear_multiple_rank": 17
+        },
+        {
+          "multidegree": [
+            0,
+            0,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "dimension": 1,
+          "F1_dimension": 24,
+          "kernel_dimension": 18,
+          "linear_multiple_rank": 17
+        },
+        {
+          "multidegree": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            0,
+            0
+          ],
+          "dimension": 1,
+          "F1_dimension": 24,
+          "kernel_dimension": 18,
+          "linear_multiple_rank": 17
+        },
+        {
+          "multidegree": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            0,
+            2,
+            0
+          ],
+          "dimension": 1,
+          "F1_dimension": 24,
+          "kernel_dimension": 18,
+          "linear_multiple_rank": 17
+        },
+        {
+          "multidegree": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            0,
+            0,
+            2
+          ],
+          "dimension": 1,
+          "F1_dimension": 24,
+          "kernel_dimension": 18,
+          "linear_multiple_rank": 17
+        },
+        {
+          "multidegree": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            2,
+            2,
+            0
+          ],
+          "dimension": 1,
+          "F1_dimension": 24,
+          "kernel_dimension": 18,
+          "linear_multiple_rank": 17
+        },
+        {
+          "multidegree": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            2,
+            0,
+            2
+          ],
+          "dimension": 1,
+          "F1_dimension": 24,
+          "kernel_dimension": 18,
+          "linear_multiple_rank": 17
+        },
+        {
+          "multidegree": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            2,
+            2
+          ],
+          "dimension": 1,
+          "F1_dimension": 24,
+          "kernel_dimension": 18,
+          "linear_multiple_rank": 17
+        }
+      ],
+      "exact_field": "Q",
+      "catalecticants": [
+        1,
+        16,
+        36,
+        16,
+        1
+      ],
+      "apolar_length": 70
+    }
+  ],
+  "local_rho": [
+    {
+      "sign": "det",
+      "F1_dimension": 24,
+      "linear_multiple_rank": 18,
+      "rho_in_linear_span": true,
+      "rho_linear_decomposition": [
+        {
+          "coefficient": "1",
+          "relation": "b4 L^a_{12;3}"
+        },
+        {
+          "coefficient": "1/2",
+          "relation": "a4 L^b_{12;3}"
+        },
+        {
+          "coefficient": "-1/2",
+          "relation": "b3 L^a_{12;4}"
+        },
+        {
+          "coefficient": "-1",
+          "relation": "a3 L^b_{12;4}"
+        },
+        {
+          "coefficient": "-1",
+          "relation": "b4 L^a_{13;2}"
+        },
+        {
+          "coefficient": "-1/2",
+          "relation": "a4 L^b_{13;2}"
+        },
+        {
+          "coefficient": "1/2",
+          "relation": "b2 L^a_{13;4}"
+        },
+        {
+          "coefficient": "1",
+          "relation": "a2 L^b_{13;4}"
+        },
+        {
+          "coefficient": "1",
+          "relation": "a3 L^b_{14;2}"
+        },
+        {
+          "coefficient": "-1",
+          "relation": "b2 L^a_{14;3}"
+        },
+        {
+          "coefficient": "-1/2",
+          "relation": "a4 L^b_{23;1}"
+        },
+        {
+          "coefficient": "1/2",
+          "relation": "b1 L^a_{23;4}"
+        }
+      ],
+      "twice_rho_six_term_identity": [
+        [
+          -1,
+          "b4 L^a_{23;1}"
+        ],
+        [
+          1,
+          "a1 L^b_{23;4}"
+        ],
+        [
+          -1,
+          "b4 L^a_{13;2}"
+        ],
+        [
+          1,
+          "a2 L^b_{13;4}"
+        ],
+        [
+          1,
+          "b4 L^a_{12;3}"
+        ],
+        [
+          -1,
+          "a3 L^b_{12;4}"
+        ]
+      ],
+      "per_lambda_values": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lambda_rho": 1
+    },
+    {
+      "sign": "per",
+      "F1_dimension": 24,
+      "linear_multiple_rank": 17,
+      "rho_in_linear_span": false,
+      "rho_linear_decomposition": null,
+      "twice_rho_six_term_identity": null,
+      "per_lambda_values": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lambda_rho": 1
+    }
+  ],
+  "hessians_at_identity": [
+    {
+      "n": 2,
+      "sign": "det",
+      "rank": 4,
+      "eigenvalues": {
+        "n-1": 1,
+        "-1_diagonal": 1,
+        "+1_offdiagonal": 1,
+        "-1_offdiagonal": 1
+      }
+    },
+    {
+      "n": 2,
+      "sign": "per",
+      "rank": 4,
+      "eigenvalues": {
+        "n-1": 1,
+        "-1_diagonal": 1,
+        "+1_offdiagonal": 1,
+        "-1_offdiagonal": 1
+      }
+    },
+    {
+      "n": 3,
+      "sign": "det",
+      "rank": 9,
+      "eigenvalues": {
+        "n-1": 1,
+        "-1_diagonal": 2,
+        "+1_offdiagonal": 3,
+        "-1_offdiagonal": 3
+      }
+    },
+    {
+      "n": 3,
+      "sign": "per",
+      "rank": 9,
+      "eigenvalues": {
+        "n-1": 1,
+        "-1_diagonal": 2,
+        "+1_offdiagonal": 3,
+        "-1_offdiagonal": 3
+      }
+    },
+    {
+      "n": 4,
+      "sign": "det",
+      "rank": 16,
+      "eigenvalues": {
+        "n-1": 1,
+        "-1_diagonal": 3,
+        "+1_offdiagonal": 6,
+        "-1_offdiagonal": 6
+      }
+    },
+    {
+      "n": 4,
+      "sign": "per",
+      "rank": 16,
+      "eigenvalues": {
+        "n-1": 1,
+        "-1_diagonal": 3,
+        "+1_offdiagonal": 6,
+        "-1_offdiagonal": 6
+      }
+    }
+  ],
+  "control_formulas": [
+    {
+      "n": 4,
+      "block_det_product_beta24": 81,
+      "per_beta24": 12,
+      "block_per3_monomial_beta24": 36
+    },
+    {
+      "n": 6,
+      "block_det_product_beta24": 1296,
+      "per_beta24": 450,
+      "block_per3_monomial_beta24": 111
+    },
+    {
+      "n": 8,
+      "block_det_product_beta24": 10000,
+      "per_beta24": 3920,
+      "block_per3_monomial_beta24": 190
+    },
+    {
+      "n": 10,
+      "block_det_product_beta24": 50625,
+      "per_beta24": 18900,
+      "block_per3_monomial_beta24": 273
+    },
+    {
+      "n": 20,
+      "block_det_product_beta24": 9150625,
+      "per_beta24": 1841100,
+      "block_per3_monomial_beta24": 748
+    }
+  ]
+}

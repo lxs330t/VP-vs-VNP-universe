@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,longtable,array,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{fancyhdr}
+\hypersetup{pdftitle={Completion Costs of Permanent Responses},
+ pdfauthor={Research synthesis and explicit derivations},
+ pdfsubject={Eta completion costs and parameterized algebraic complexity},
+ pdfkeywords={VP,VNP,permanent,eta,permutation designs,VFPT}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Completion costs of permanent responses}
+\fancyhead[R]{\small 31 October 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=3pt,topsep=5pt}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\K}{\mathbb K}
+\newcommand{\N}{\mathbb N}
+\newcommand{\D}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\VP}{\mathrm{VP}}
+\newcommand{\VNP}{\mathrm{VNP}}
+\newcommand{\VFPT}{\mathrm{VFPT}}
+\newcommand{\VW}{\mathrm{VW}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\size}{\operatorname{size}}
+\newcommand{\Id}{\operatorname{id}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\one}{\mathbf 1}
+\title{Completion Costs of Permanent Responses\\[4pt]
+\large Exact reductions for $\eta(n,k)$, spectral completions,\\
+and a parameterized complexity classification}
+\author{Research synthesis and fully specified derivations}
+\date{31 October 2026}
+\begin{document}
+\maketitle
+\input{sections/00_overview}
+\begingroup
+\small\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\newpage
+\input{sections/01_model_reductions}
+\input{sections/02_matching_classification}
+\input{sections/03_representation}
+\input{sections/04_geometry_recovery}
+\input{sections/05_calibration_outlook}
+\input{sections/06_bibliography}
+\end{document}

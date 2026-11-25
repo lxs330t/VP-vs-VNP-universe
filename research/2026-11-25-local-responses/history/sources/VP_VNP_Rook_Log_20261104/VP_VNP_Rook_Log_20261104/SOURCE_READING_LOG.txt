@@ -1,0 +1,239 @@
+PRIMARY-SOURCE READING LOG
+Research round dated 4 November 2026
+
+Purpose
+This records the scope actually used, distinguishing close reading of relevant
+proofs from screening of introductions and theorem statements. It is not a
+claim that every listed paper was read cover to cover, or a comprehensive
+novelty search. The report's own mathematical claims are proved at their stated
+level; remaining imported theorem inputs are identified.
+
+Continuity
+The previous package VP_VNP_Eta_20261031.zip was recovered and its model,
+Taylor extraction, matching response, completion and parameterized-class
+arguments checked for continuity. The present package retains nu and eta with
+those conventions. It does not silently replace state count by a circuit
+gate count or by an expanded derivative-space dimension.
+
+A. Close reading / relevant proof inputs
+
+1. Pavel Hrubes, On epsilon-sensitive monotone computations (2020).
+   https://users.math.cas.cz/~hrubes/PDFs/Epsilon.pdf
+   https://doi.org/10.1007/s00037-020-00196-6
+   Read the main epsilon-sensitive definitions, simulation theorem and relevant
+   proof sections. Report Section 5 gives a homogeneous paired-output proof
+   and explicitly retains arbitrary circuit-dependent small positive epsilon.
+   The conceptual framework is established literature, not a claimed new
+   separation.
+
+2. Masoumeh (Sepideh) Shafiei, Apolarity for determinants and permanents of
+   generic matrices, arXiv:1212.0515 (2013 version).
+   https://arxiv.org/abs/1212.0515
+   Read quadratic presentations, especially Theorems 2.12 and 2.13.
+   Report Section 2 proves the needed subset/exterior presentations directly.
+   The paper's contraction conventions do not cause a factorial ambiguity
+   here because the original determinant/permanent forms are squarefree.
+
+3. Daniel H. Gottlieb, A certain class of incidence matrices (1966).
+   https://www.math.purdue.edu/~gottlieb/Bibliography/5.pdf
+   https://doi.org/10.1090/S0002-9939-1966-0204305-9
+   Relevant incidence-rank statement checked; two elementary arguments for
+   the needed subset-disjointness rank appear in the report.
+
+4. Reinhard Laubenbacher and Irena Swanson, Permanental Ideals.
+   https://arxiv.org/abs/math/9812112
+   Read the set-theoretic/minimal-prime classification relevant to 2x2
+   permanental ideals, especially Theorem 4.1. Report reconstructs only
+   the needed square-zero support classification, not the whole primary
+   decomposition or scheme structure.
+
+5. Cornelius Brand and Kevin Pratt, An Algorithmic Method of Partial
+   Derivatives (2020).
+   https://arxiv.org/abs/2005.05143
+   Read introduction and Section 4 on apolar-algebra multiplication.
+   Used to separate the cost of apolar contraction from evaluating the
+   original polynomial. No algorithmic contraction cost was relabelled as
+   a universal nu lower bound.
+
+6. C. D. Godsil and I. Gutman, On the theory of the matching polynomial (1981).
+   https://doi.org/10.1002/jgt.3190050203
+   Historical determinant-expectation lineage verified through the original
+   record and Amini's treatment. We do not claim to have audited every
+   argument of the original article. The specific squared-minor expectation
+   and exact coefficient/moment identities used here are proved directly.
+
+7. Nima Amini, Spectrahedrality of hyperbolicity cones of multivariate
+   matching polynomials (2019).
+   https://doi.org/10.1007/s10801-018-0848-9
+   Read the matching/determinant expectation construction in the relevant
+   section and its scope. The full spectrahedrality proof is not used or
+   independently audited. No determinant evaluation for an expectation
+   was assumed to compute that expectation for free.
+
+8. Markus Blaser and Christian Engels, Parameterized Valiant's Classes.
+   https://arxiv.org/abs/1907.12287
+   https://doi.org/10.4230/LIPIcs.IPEC.2019.3
+   Read relevant definitions and matching Section 8.1; previous-round notes
+   supplied continuity for the parameterized class conventions.
+   Main clique completeness is an external theorem.
+   The new report supplies a direct clique-subdivision and clone-count
+   reduction so that compressed matching gadget arguments are not a hidden
+   proof gap.
+
+9. Radu Curticapean, Holger Dell, Daniel Marx, Homomorphisms Are a Good
+   Basis for Counting Small Subgraphs (2017).
+   https://arxiv.org/abs/1705.01595
+   https://doi.org/10.1145/3055399.3055502
+   Read introduction, partition-lattice inversion around Eq. 14, the
+   algorithmic proof and Section 4 including Theorem 4.2.
+   The report proves the weighted polynomial identity with parallel edges
+   retained and a ring-valued tree-decomposition circuit explicitly.
+   The 13/75 treewidth constant is imported via their Theorem 4.2.
+
+10. Alexander D. Scott and Gregory B. Sorkin, Linear-programming design
+    and analysis of fast algorithms for Max 2-CSP (2007).
+    https://doi.org/10.1016/j.disopt.2007.08.001
+    Corollary 21 is the provenance of the treewidth constant as quoted in
+    CDM2017. Its graph-theoretic proof was NOT independently re-read.
+    We call the resulting circuit estimate a certified bound from this
+    route, not a claim to the newest globally optimal exponent.
+
+11. Cornelius Brand, Petteri Kaski, Jiaheng Wang, Partition Rank and
+    Algebraic Circuit Lower Bounds, ESA 2026.
+    https://doi.org/10.4230/LIPIcs.ESA.2026.63
+    Read main theorem, multiplication-sequence homogenization and relevant
+    ideal/set-multilinear proof. The displayed two-singleton partition-rank
+    theorem is an external result. Its n^4 ceiling in our edge-mode
+    dimensions is proved directly. The balanced-frontier inequality used
+    for the proposed route is also proved directly. NP-hardness material
+    is not used.
+
+12. Anuj Dawar, Benedikt Pago, Tim Seppelt, Symmetric Algebraic Circuits
+    and Homomorphism Polynomials, ITCS 2026; arXiv v4 March 2026.
+    https://arxiv.org/abs/2502.06740
+    https://doi.org/10.4230/LIPIcs.ITCS.2026.46
+    Read definitions, relevant introduction, Sections 3.3-3.4, Remark 4.1,
+    Theorem 7.8 and its proof. Main characterization remains an imported
+    literature theorem, not a full independent re-audit.
+    Crucial scope: independent row/column symmetry is not simultaneous
+    conjugation symmetry. Output symmetry does not impose circuit symmetry.
+
+13. Arkadev Chattopadhyay, Utsab Ghosal, Partha Mukhopadhyay, Robustly
+    Separating the Arithmetic Monotone Hierarchy via Graph Inner-Product.
+    https://doi.org/10.4230/LIPIcs.FSTTCS.2022.12
+    Read main statements and epsilon thresholds in the relevant framework.
+    These thresholds do not establish a bound valid for every epsilon>0
+    in the arbitrary-constant cubic-state model.
+
+14. Bruno P. Cavalar, Theo Fabris, Partha Mukhopadhyay, Srikanth Srinivasan,
+    Amir Yehudayoff, Negations are powerful even in small depth (2025).
+    https://eccc.weizmann.ac.il/report/2025/219/
+    Read arithmetic construction and relevant Section 2 statements/corollaries.
+    The base expander monotone lower bound is an external input. The report
+    makes the block regrouping to logarithmic degree and cheap nonmonotone
+    circuit explicit as a calibration, not as a lower bound for R.
+
+15. A. M. Vershik and A. Yu. Okounkov, A New Approach to the Representation
+    Theory of the Symmetric Groups. II, 2005 revised version.
+    https://arxiv.org/abs/math/0503040
+    Read Jucys-Murphy setup, branching, content-vector propositions and
+    relevant Theorem 5.8 material. Young branching/content eigenvalues are
+    the classical input to Appendix A. Filter roots, normalization,
+    permutation support and all partial marginals are proved in the report.
+
+16. Greg Kuperberg, Shachar Lovett, Ron Peled, Probabilistic existence
+    of regular combinatorial structures (2017).
+    https://arxiv.org/abs/1302.4295
+    https://doi.org/10.1007/s00039-017-0416-9
+    Read relevant Section 3.4 on t-wise permutation marginal spaces and
+    representation decomposition. The local central limit proof is not
+    used or claimed to have been re-audited.
+
+17. Leslie G. Valiant, Completeness classes in algebra (1979).
+    https://doi.org/10.1145/800135.804419
+    Permanent completeness is a standard external input. The augmented
+    permanent projection for R is explicitly counted in the report.
+    We do not claim a fresh line-by-line audit of Valiant's original proof.
+
+B. Related primary sources screened; limited stated use
+
+18. Brand, Curticapean, Kaski, Li, Orzel, Seppelt, Wang,
+    Beyond Bilinear Complexity: What Works and What Breaks with Many Modes?
+    https://arxiv.org/abs/2602.11975
+    Introduction, principal statements and graph-tensor definitions read.
+    Conditional failure of unrestricted circuit submultiplicativity is
+    relevant caution. No fixed-mode asymptotic theorem was extrapolated
+    uniformly to a growing number of modes, and no Kronecker circuit
+    closure is assumed in our cost transfers.
+
+19. Dwivedi, Pago, Seppelt, Lower Bounds in Algebraic Complexity via
+    Symmetry and Homomorphism Polynomials (2026).
+    https://arxiv.org/abs/2601.09343
+    https://doi.org/10.1145/3798129.3800779
+    Read introduction, stated characterizations, symmetry distinctions and
+    selected minor-projection material. Conditional parameterized
+    classification is context only; it is not an unconditional numerical
+    nu lower bound.
+
+20. Radu Curticapean, A full complexity dichotomy for immanant families.
+    https://arxiv.org/abs/2102.04340
+    Screened relevant parameterized matching and immanant context.
+    Not used as a substitute for the report's explicit reduction.
+
+21. Bjorklund, Kaski, Koana, Nederlof, Kronecker scaling of tensors with
+    applications to arithmetic circuits and algorithms.
+    https://arxiv.org/abs/2504.05772
+    Abstract/introduction screened for possible tensor recombination tools.
+    No proof input or new application is claimed.
+
+22. Narayanan, Arithmetic circuit lower bounds from sumset expansion (2026).
+    https://arxiv.org/abs/2607.15848
+    https://eccc.weizmann.ac.il/report/2026/138/
+    Introduction and sumset-method scope screened. No independent estimate
+    was obtained for the matching polynomial; no theorem from this source
+    is needed for the report's established conclusions.
+
+23. Efremenko, Garg, Oliveira, Wigderson, Barriers for Rank Methods in
+    Arithmetic Complexity (2018).
+    https://doi.org/10.4230/LIPIcs.ITCS.2018.1
+    Scope screened. It is not invoked as a universal prohibition against
+    every rank-based invariant. Our specific countermodels are explicit.
+
+24. Dawar and Wilsenach, Symmetric Arithmetic Circuits.
+    https://arxiv.org/abs/2002.06451
+    Symmetry-model context screened. Simultaneous symmetry of determinant
+    is kept separate from independent row/column invariance.
+
+25. Curticapean and Marx, Complexity of counting subgraphs: only the
+    boundedness of the vertex-cover number counts.
+    https://arxiv.org/abs/1407.2929
+    Exact ETH/uniform graph-counting scope screened. No ETH theorem was
+    converted into a lower bound for nonuniform complex arithmetic circuits.
+
+26. Kumar, Oliveira, Saptharishi, Towards Optimal Depth Reductions for
+    Syntactically Multilinear Circuits.
+    https://doi.org/10.4230/LIPIcs.ICALP.2019.78
+    Frontier relevance screened. Our required general homogeneous frontier
+    argument is given in full, including DAG sharing.
+
+27. Komarath, Pandey, Rahul, Graph Homomorphism Polynomials: Algorithms
+    and Complexity.
+    https://arxiv.org/abs/2011.04778
+    https://doi.org/10.4230/LIPIcs.ICALP.2022.83
+    Abstract and monotone treewidth/pathwidth scope screened; no monotone
+    result was relabelled as an unrestricted-circuit theorem.
+
+28. Curticapean and Wang, Planar Perfect Matching Counting is as Hard
+    as Determinants.
+    https://arxiv.org/abs/2606.03975
+    Abstract screened as an algebraic fine-grained calibration; no theorem
+    imported for R_{n,log n}.
+
+Research synthesis
+The literature spans arithmetic complexity, commutative/apolar algebra,
+Lefschetz linear algebra, graph homomorphisms and treewidth, hyperbolic
+matching polynomials, tensor partition rank, epsilon-sensitive monotonicity,
+permutation designs and symmetric-group branching. The exact bridge from
+these structures to all allowed nonlinear state realizations is always
+proved separately before a numerical lower bound is asserted.
+

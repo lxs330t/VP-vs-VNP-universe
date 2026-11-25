@@ -1,0 +1,1284 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{microtype}
+\hypersetup{pdftitle={Intrinsic Taylor Jets, Hermite Recovery, and Regular Cubic Critical Values},pdfauthor={Research synthesis, 2026-10-30}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small VP/VNP: intrinsic jets and recovery}
+\rhead{\small Research report, 2026-10-30}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=3pt,itemsep=2pt}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\K}{\mathbb K}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\size}{\operatorname{size}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\Trunc}{\operatorname{Tr}_{<}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\crit}{\mathrm{crit}}
+\newcommand{\Bool}{\{0,1\}}
+\title{\textbf{Intrinsic Taylor Jets, Hermite Recovery,\\
+and Regular Cubic Critical Values}\\[5pt]
+\large A checked cost framework for the VP versus VNP program}
+\author{Research synthesis and explicit derivations}
+\date{30 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the proposed route from low-degree deformations and joint Taylor
+responses to output-side constraints on arithmetic computation. A regular
+cubic critical-value realization with \(M\) auxiliary variables lifts
+through a Frobenius algebra of dimension \(L\) using \(ML\) auxiliary
+variables. Arbitrary linear readouts admit a \(2ML\) construction.
+Hermite reconstruction outside the interpolation nodes is itself a
+Frobenius functional. We also construct a single cubic source family for
+all jet coefficients, paying explicitly for otherwise quartic terms.
+
+The complementary limitations are exact. Multiplicative near-identity
+Boolean-witness deformations that descend to the summed output reduce
+to a common external-variable substitution. Nonsingular substitutions
+preserve bounded-degree circuit difficulty up to polynomial overhead.
+Singular affine jets allow recovery above a sharp inverse-pole threshold.
+A universal polynomial-cost Boolean diagonal-recovery theorem, even
+for polynomial-length jets with a shared small evaluator, is equivalent
+at the level of families to \(VP=VNP\).
+
+This report gives full elementary proofs, determinant/permanent controls,
+and precise scope restrictions. It proves neither a VP/VNP separation
+nor an equality, and makes no claim of literature priority for these
+reconstructions.
+\end{abstract}
+\newpage
+\tableofcontents
+\newpage
+
+\section{Scope, conventions, and the research question}
+The motivating question is whether finite shared state forces a resource
+law for \emph{joint} responses that holds for every small realization of
+an output and is violated by an explicit VNP family. Shared-measurement
+and Hermite-recovery constructions in the OpenAI ETH materials motivate
+the operations considered here \cite{OpenAIETH}. The results below are
+proved directly under their stated hypotheses; they do not require a
+new verification of that complete algorithm.
+
+Throughout, \(\K\) is an infinite field of characteristic zero. Field
+constants have unit arithmetic cost. Circuits are division-free unless
+stated otherwise, and circuit existence is nonuniform. Polynomial-size
+existence does not itself give a uniform polynomial-time compiler.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Symbol & Meaning\\
+\midrule
+\(N\) & Number of external variables of \(p\)\\
+\(M\) & Auxiliary dimension of a regular cubic realization\\
+\(d\) & Promised upper bound on \(\deg p\)\\
+\(R\) & Degree in the deformation parameter \(T\)\\
+\(Q\) & Number of distinct interpolation nodes\\
+\(J\) & Retained Taylor length at each node\\
+\(L\) & Dimension of the finite coefficient algebra, usually \(QJ\)\\
+\(a\) & Circuit size of the external deformation\\
+\(m\) & Number of Boolean witness bits\\
+\(n\) & Matrix dimension in determinant/permanent examples\\
+\bottomrule
+\end{tabular}
+\end{center}
+Taylor data mean Hasse coefficients:
+\[
+h_{t,j}(X)=[z^j]H(t+z,X)=\frac{1}{j!}\partial_T^jH(t,X).
+\]
+The factorial normalization matters in Hermite formulas.
+
+\textbf{Closed here:} finite-algebra lifting, shared source families,
+Hermite recovery, local substitution inversion, singular-jet recovery,
+and limitations of specified descent and universal-recovery proposals.
+
+\textbf{Still open:} an independently estimable output invariant that is
+polynomially bounded for every polynomial-size regular cubic realization
+and superpolynomial for permanent.
+
+\section{The regular cubic model and arithmetic circuits}
+\begin{definition}[Local regular cubic critical value]
+Let \(X=(X_1,\ldots,X_N)\), \(Y=(Y_1,\ldots,Y_M)\). A realization consists
+of \(A(X,Y)\in\K[X,Y]\), \(\deg A\le3\), and \(y_0\in\K^M\), such that
+\[
+A_Y(0,y_0)=0,\qquad H_0=A_{YY}(0,y_0)\in\mathrm{GL}_M(\K).
+\]
+There is a unique formal branch \(y(X)\in\K[[X]]^M\), \(y(0)=y_0\),
+with \(A_Y(X,y(X))=0\). When its critical value is a polynomial \(p(X)\),
+let \(\nu(p)\) be the minimum allowable \(M\).
+\end{definition}
+Polynomiality and the bound \(\deg p\le d\) are separate promises.
+The state branch need not be polynomial. Regularity is local; no
+global continuation is inferred.
+
+\begin{proposition}[Circuit to cubic realization]\label{prop:circuit-to-cubic}
+A division-free \(s\)-gate circuit for \(p\) gives \(\nu(p)\le2s\).
+\end{proposition}
+\begin{proof}
+Order its gates as \(y_i=f_i(X,y_{<i})\), where each \(f_i\) is affine
+or a product of earlier wires. Set
+\[
+A=y_s+\sum_{i=1}^s\lambda_i(y_i-f_i(X,y_{<i})).
+\]
+This is cubic. The multiplier equations enforce the gate relations.
+The matrix \(J=\partial(y-f)/\partial y\) is unit triangular, and the
+other equations are \(e_s+J^{\mathsf T}\lambda=0\), uniquely determining
+\(\lambda\). The auxiliary Hessian is
+\[
+\begin{pmatrix}B&J^{\mathsf T}\\J&0\end{pmatrix}.
+\]
+Its kernel is zero: \(Ju=0\) implies \(u=0\), then
+\(J^{\mathsf T}v=0\) implies \(v=0\). Its critical value is \(p\).
+\end{proof}
+
+\begin{proposition}[Bounded-degree converse]\label{prop:cubic-to-circuit}
+If \(\deg p\le d\) and \(p\) has a regular cubic realization with \(M\)
+auxiliaries, then
+\[
+\size(p)=O((N+M+1)^4(d+1)^2).
+\]
+\end{proposition}
+\begin{proof}
+Shift \(Y=y_0+u\). Since \(A_Y\) is quadratic,
+\[
+A_Y(X,y_0+u)=H_0u+BX+Q(X,u),
+\]
+where \(Q\) is homogeneous quadratic. Substitute \(X\mapsto tX\) and
+write \(u(t)=\sum_{j=1}^du_j(X)t^j\) modulo \(t^{d+1}\). Then
+\[
+u_1=-H_0^{-1}BX,\qquad
+u_j=-H_0^{-1}[t^j]Q(tX,u(t))\quad(j\ge2).
+\]
+Only earlier \(u_i\) occur on the right: every quadratic factor has
+positive \(t\)-order. There are \(O(M(N+M+1)^2)\) quadratic coefficient
+entries, and their coefficient convolutions over all orders cost
+polynomially many gates, bounded by the displayed conservative bound.
+Previously computed coefficient circuits are shared. Evaluate
+\(A(tX,y_0+u(t))\) modulo \(t^{d+1}\) using truncated convolution.
+Its coefficients equal those of \(p(tX)\). Since \(p\) has degree at
+most \(d\), summing those coefficients recovers \(p(X)\) exactly.
+\end{proof}
+For polynomially bounded \(N,d\), polynomial \(\nu\) is therefore
+equivalent to VP. A new critical-value representation is an upper bound
+until an independent lower-bound argument is supplied.
+
+\section{Finite coefficient algebras and direct lifting}
+\begin{definition}
+A linear functional \(\tau:B\to\K\) on an \(L\)-dimensional commutative
+\(\K\)-algebra is \emph{Frobenius} when the pairing
+\(\tau(uv)\) is nondegenerate. In a basis \(e_\alpha\), write
+\(G_\tau=(\tau(e_\alpha e_\beta))\).
+\end{definition}
+This is standard finite-algebra structure \cite{Kock}. It is not the
+ordinary trace of a multiplication operator. On \(\K[z]/z^J\), that
+ordinary trace is \(J[z^0]\), whose pairing is degenerate if \(J>1\).
+The Frobenius functional for jets is
+\[
+\tau(f)=[z^{J-1}]f;
+\]
+its Gram matrix is the reverse identity.
+
+\begin{theorem}[Direct \(ML\) lift]\label{thm:frob-lift}
+Let \(A\) be a regular cubic realization of \(p\). Let \(B\) have dimension
+\(L\) and Frobenius functional \(\tau\). Suppose
+\(\Theta(X)\in B\otimes\K[X]^N\) has scalar coordinates linear in \(X\)
+and \(\Theta(0)=0\). Then
+\[
+\nu(\tau(p(\Theta)))\le ML.
+\]
+\end{theorem}
+\begin{proof}
+Write \(Y_B=\sum_\alpha Y_\alpha e_\alpha\), \(Y_\alpha\in\K^M\), and
+set \(A_\tau=\tau A(\Theta,Y_B)\). Multiplication in \(B\) is bilinear
+with constant structure coefficients, so \(A_\tau\) remains cubic.
+For any variation,
+\[
+d_YA_\tau[\delta Y_B]
+=\tau\!\left(\sum_iA_{Y_i}(\Theta,Y_B)\delta Y_{B,i}\right).
+\]
+Nondegeneracy makes all scalar stationary equations equivalent to
+\(A_Y(\Theta,Y_B)=0\) over \(B\otimes\K[[X]]\).
+
+Since \(\Theta\in(X)(B\otimes\K[[X]])^N\), the substitution
+\(Y_B=y(\Theta)\) is well-defined. At \(X=0\) it equals \(y_0\,1_B\).
+The scalar auxiliary Hessian is \(H_0\otimes G_\tau\), with determinant
+\[
+(\det H_0)^L(\det G_\tau)^M\ne0.
+\]
+The critical value is \(\tau(p(\Theta))\), using exactly \(ML\) states.
+\end{proof}
+The output depends only on \(p,\Theta,\tau\), and the theorem holds for
+every realization of \(p\). Truncated-arc and Hasse--Schmidt theory
+\cite{Vojta,Skjelnes,Ishii} provides the general context; the state count and
+Hessian computation above are explicit.
+
+\begin{theorem}[Arbitrary functional and algebra]\label{thm:any-functional}
+For any finite commutative algebra \(B\), any linear \(\ell:B\to\K\),
+and the same linear \(\Theta\),
+\[
+\nu(\ell(p(\Theta)))\le2ML.
+\]
+\end{theorem}
+\begin{proof}
+Let \(F\) list the \(ML\) scalar coefficients of \(A_Y(\Theta,Y_B)\).
+They are quadratic and have base Jacobian \(J_F=I_L\otimes H_0\).
+Use
+\[
+S=\ell(A(\Theta,Y_B))+\Lambda^{\mathsf T}F.
+\]
+The multiplier equations impose \(F=0\); the gradient of the first
+term then vanishes in \(Y\), so \(\Lambda=0\). The Hessian is
+\[
+\begin{pmatrix}B_0&J_F^{\mathsf T}\\J_F&0\end{pmatrix},
+\]
+which is invertible. The critical value is the required readout.
+\end{proof}
+Failure of Frobenius nondegeneracy only obstructs the direct \(ML\)
+construction, not regular cubic realization in general.
+
+\begin{theorem}[Circuit-defined nonlinear curves]\label{thm:curve-circuit}
+Let \(\Theta(T,X)\) have an \(a\)-gate arithmetic circuit and let
+\(B=\K[T]/P(T)\), \(\dim B=L\). Assume \(\Theta(T,0)=0\) in \(B^N\).
+Then
+\[
+\nu(\tau(p(\Theta)))\le L(M+2a)
+\]
+for a Frobenius \(\tau\), and
+\[
+\nu(\ell(p(\Theta)))\le2L(M+a)
+\]
+for any linear \(\ell\).
+\end{theorem}
+\begin{proof}
+Treat \(T\bmod P\) as a fixed element of \(B\), and give each gate a
+\(B\)-valued state \(u_i\) and relation
+\(u_i=\operatorname{op}_i(X,u_{<i},T)\). Its constraint Jacobian is
+unit triangular. For the first bound scalarize the \(B\)-valued action
+\[
+A(\operatorname{out}(X,u,T),Y)
++\sum_i\lambda_i(u_i-\operatorname{op}_i(X,u_{<i},T)).
+\]
+It is cubic. At \(X=0\) the internal gate values may depend on \(T\),
+but their output is zero and the original state Hessian is \(H_0\).
+In the kernel of the extended Hessian, gate constraints first imply
+\(\delta u=0\), original state equations give \(\delta Y=0\), and the
+remaining equations give \(\delta\lambda=0\). Thus it is invertible over
+\(B\), and scalarization through a Frobenius pairing stays nondegenerate.
+There are \(M+2a\) \(B\)-valued auxiliaries.
+
+For arbitrary \(\ell\), take all scalar coefficients of both \(A_Y=0\)
+and the gate equations as a quadratic system in \(L(M+a)\) unknowns.
+Its Jacobian is invertible and block triangular. The multiplier
+construction applied to objective \(\ell A\) gives \(2L(M+a)\) states.
+\end{proof}
+The scalar cubic tensor can be dense, but its encoding size is polynomial
+in the displayed dimensions. Low degree alone does not guarantee a small
+curve circuit, and exponentially large \(L\) remains an exponential
+resource in these bounds.
+
+\section{Hermite reconstruction as a Frobenius readout}
+Let \(t_1,\ldots,t_Q\) be distinct nonzero nodes, and put
+\[
+P(T)=\prod_{\alpha=1}^Q(T-t_\alpha)^J,\quad L=QJ,\quad B=\K[T]/P.
+\]
+For the unique degree-\(<L\) representative of an element of \(B\),
+define \(\lambda_0(f)=f(0)\). This is linear, not multiplicative.
+
+\begin{theorem}[Exact Hermite Gram determinant]\label{thm:hermite}
+\[
+\det G_{\lambda_0}=(-1)^{L(L-1)/2}P(0)^{L-1}\ne0.
+\]
+\end{theorem}
+\begin{proof}
+Write \(P=T^L+\cdots+a_0\). We have
+\(\lambda_0(1)=1\), \(\lambda_0(T^k)=0\) for \(1\le k<L\), and
+\(\lambda_0(T^L)=-a_0\). The first Gram row and column are
+\((1,0,\ldots,0)\). The remaining block, indexed by \(1\le i,j<L\),
+vanishes when \(i+j<L\), and has anti-diagonal value \(-a_0\) when
+\(i+j=L\). Its determinant is
+\[
+(-1)^{(L-1)(L-2)/2}(-a_0)^{L-1},
+\]
+which equals the formula.
+\end{proof}
+\begin{remark}[Unit-twist proof]
+The top-coefficient functional \(\lambda(f)=[T^{L-1}]f\) is Frobenius:
+multiply a nonzero degree-\(k\) representative by \(T^{L-1-k}\).
+Let \(w=(P(T)-P(0))/T\). In \(B\), \(wT=-P(0)\), so \(w\) is a unit.
+Also \(\lambda(w)=1\) and \(\lambda(wT^j)=0\) for \(1\le j<L\).
+Thus \(\lambda_0(f)=\lambda(wf)\). The condition \(P(0)\ne0\) is
+essential; evaluation at an interpolation node is generally degenerate
+on the full coefficient algebra.
+\end{remark}
+
+Under the Chinese remainder map \(B\simeq\prod_\alpha\K[z]/z^J\),
+the recovery weight of the highest local coefficient at \(t_\alpha\) is
+\[
+\frac{(-t_\alpha)^{J-1}\prod_{\beta\ne\alpha}(-t_\beta)^J}
+{\prod_{\beta\ne\alpha}(t_\alpha-t_\beta)^J}\ne0.
+\]
+This is the same Frobenius criterion in local coordinates.
+
+\begin{corollary}[Complete deformation--jet--recovery chain]
+\label{cor:full-chain}
+Assume
+\[
+\Theta(0,X)=X,\quad \Theta(T,0)=0,\quad
+\deg_T\Theta\le R,\quad \deg p\le d,\quad QJ>dR.
+\]
+For affine-in-\(X\) \(\Theta\), the action
+\(\lambda_0 A(\Theta(T,X),Y_B)\) is a regular cubic realization of
+\(p(X)\) with \(MQJ\) auxiliaries. For an \(a\)-gate curve the bound is
+\(QJ(M+2a)\).
+\end{corollary}
+\begin{proof}
+Apply the finite-algebra lift and the previous theorem. The critical
+value \(H(T,X)=p(\Theta(T,X))\) has \(T\)-degree at most \(dR<L\).
+Hence its representative modulo \(P\) is unchanged, and
+\(\lambda_0(H)=H(0,X)=p(X)\).
+\end{proof}
+No degree bound on the auxiliary branch \(y(\Theta)\) is needed.
+Only the polynomial output promise is used for reconstruction.
+This is a controlled closure operation, not a new lower bound on \(p\).
+
+\section{A single cubic source family for all coefficients}
+Write \(p(\Theta)=\sum_\alpha h_\alpha(X)e_\alpha\).
+Multiplying a cubic action by an external source is normally quartic.
+The following construction pays for the necessary degree reduction.
+
+\begin{theorem}[Shared source realization]\label{thm:source}
+Choose \(c_2\le(N+M)(N+M+1)/2\) unordered pairs sufficient to supply
+a quadratic factor in every cubic monomial of \(A\).
+There is a regular cubic action with \((M+2a+2c_2)L\) auxiliaries and
+critical value
+\[
+\tau(p(\Theta))+\sum_\alpha\eta_\alpha h_\alpha(X),
+\]
+where \(a=0\) for an affine-in-\(X\) coefficient substitution.
+\end{theorem}
+\begin{proof}
+Let \(Z=(\Theta,Y)\). Introduce \(B\)-valued \(V_{ab},\mu_{ab}\).
+Replace each cubic monomial \(Z_aZ_bZ_c\) by \(V_{ab}Z_c\), yielding
+\(\widetilde A(Z,V)\) of degree at most two. Let \(e^\alpha\) be the
+\(\tau\)-dual basis and \(w(\eta)=1+\sum_\alpha\eta_\alpha e^\alpha\),
+a unit over \(B\otimes\K[[\eta]]\). Define
+\[
+S=\tau\!\left(w(\eta)\widetilde A(Z,V)
++\sum_{a,b}\mu_{ab}(V_{ab}-Z_aZ_b)\right).
+\]
+All terms have degree at most three. The \(\mu\)-equations enforce
+\(V=ZZ\), and the \(V\)-equations give
+\(\mu=-w\widetilde A_V\). Their elimination leaves
+\(\tau(wA(\Theta,Y))\). The Frobenius pairing and the unit \(w\)
+make its stationarity equivalent to \(A_Y=0\). Thus its state branch
+is \(y(\Theta)\), independent of the source.
+
+At \(X=\eta=0\), eliminating the linearized \((V,\mu)\) constraints
+leaves the nondegenerate Hessian \(G_\tau\otimes H_0\); the constraint
+blocks themselves are invertible Frobenius pairing blocks.
+Equivalently this is the Schur complement of the full Hessian.
+Duality gives the stated critical value. Gate constraints for a
+nonlinear curve are added unweighted, contributing \(2aL\) auxiliaries;
+only the original \(A\) needs the pair replacement.
+\end{proof}
+
+\begin{corollary}[Pure source polynomial]\label{cor:pure-source}
+\[
+F_{\rm src}(X,\eta)=\sum_\alpha\eta_\alpha h_\alpha(X)
+\]
+has a regular cubic realization with \(2L(M+a+c_2)\) auxiliaries.
+This realization is regular at \(X=0\) for every fixed source vector.
+\end{corollary}
+\begin{proof}
+Use \(Y\), curve gates \(u\), and pairs \(V\) as \(B\)-valued states.
+Impose the coefficient equations of
+\[
+A_Y(\Theta,Y)=0,\quad u_i-\operatorname{op}_i=0,\quad V_{ab}-Z_aZ_b=0.
+\]
+They are quadratic. Their Jacobian is block triangular, ordered by
+gates, original states, and pairs, with invertible diagonal blocks.
+The objective \(\sum_\alpha\eta_\alpha[\widetilde A]_\alpha\) is
+cubic. Add one scalar multiplier per scalar constraint.
+The KKT Hessian is invertible for every fixed source vector because
+the constraint Jacobian is invertible. The critical value is exactly
+\(F_{\rm src}\), and the count is twice the number of state coordinates.
+\end{proof}
+The \(O((N+M)^2)L\) pair overhead cannot be silently omitted:
+even a cubic output with \(M=0\) becomes quartic when multiplied by a source.
+
+\section{Circuit equivalence of intrinsic jets and outputs}
+\begin{proposition}\label{prop:jet-circuit}
+If \(p\) has circuit size \(s\), \(\Theta\) has size \(a\), and
+\(H(T,X)=p(\Theta(T,X))\), then all
+\[
+h_{\alpha,j}(X)=[z^j]H(t_\alpha+z,X),\quad
+1\le\alpha\le Q,\ 0\le j<J,
+\]
+have one shared circuit of size \(O(QJ^2(s+a+N))\).
+If \(QJ>\deg_TH\) and \(\Theta(0,X)=X\), a shared circuit of size \(S\)
+for these outputs gives a circuit of size \(S+O(QJ)\) for \(p\).
+\end{proposition}
+\begin{proof}
+At each node execute the composed circuit over \(\K[X][z]/z^J\).
+Addition costs \(O(J)\), multiplication by truncated convolution costs
+\(O(J^2)\). Keep earlier coefficient wires as a shared DAG.
+For the converse, Hermite interpolation expresses \(H(0,X)=p(X)\)
+as a fixed linear combination of the \(QJ\) coefficients.
+\end{proof}
+For polynomial parameters, intrinsic finite-jet complexity is
+polynomially equivalent to output circuit complexity. Defining a new
+minimum complexity of the complete jet thus does not itself provide
+an independent lower-bound technique. Related coefficient lifting and
+homogenization bounds are standard \cite{DuttaTruncation}.
+
+One must distinguish a circuit for \(\sum_jh_j(X)z^j\), a shared circuit
+with all \(h_j\) as outputs, and an explicit numerical coefficient list.
+They are polynomially interconvertible when \(J\) is polynomial, but
+not at unrestricted exponential precision.
+
+\section{Nonsingular substitutions preserve bounded-degree difficulty}
+\begin{theorem}[Local inverse compilation]\label{thm:inverse}
+Let \(\Theta:\K^N\to\K^N\) have an \(a\)-gate circuit and suppose
+\(\det D\Theta(x_0)\ne0\). If \(g=p\circ\Theta\) has a \(b\)-gate circuit
+and \(\deg p\le d\), then
+\[
+\size(p)=O\bigl(a(d+1)^3+N^2(d+1)^2+b(d+1)^2+N(d+1)\bigr).
+\]
+\end{theorem}
+\begin{proof}
+Put \(y_0=\Theta(x_0)\), \(B_0=D\Theta(x_0)^{-1}\); their entries
+are field constants. Write
+\[
+\Theta(x_0+u)=y_0+B_0^{-1}u+R_2(u),
+\]
+where \(R_2\) has no terms of degree zero or one. Work in
+\(\K[W][t]/t^{d+1}\). Starting at \(u^{(0)}=0\), iterate
+\[
+u^{(k+1)}
+=u^{(k)}+B_0\bigl(tW-\Theta(x_0+u^{(k)})+y_0\bigr)
+=B_0tW-B_0R_2(u^{(k)}).
+\]
+Let \(u^\ast\in t\K[W][[t]]^N\) be the formal inverse solution.
+If \(u^{(k)}-u^\ast\in(t^{k+1})\), every term in
+\(R_2(u^{(k)})-R_2(u^\ast)\) contains an error factor and another
+positive-order factor. Hence it belongs to \((t^{k+2})\).
+Induction yields \(u^{(d)}=u^\ast\bmod t^{d+1}\).
+
+Each step evaluates the original curve circuit on truncated series
+in \(O(a(d+1)^2)\) gates, plus the constant matrix operation.
+After \(d\) steps evaluate
+\[
+g(x_0+u^{(d)})=p(y_0+tW)\pmod{t^{d+1}}.
+\]
+The right side has degree at most \(d\) in \(t\). Thus the retained
+coefficients are the entire polynomial. Sum them to set \(t=1\)
+and substitute \(W=X-y_0\). The displayed bound follows.
+\end{proof}
+This uses neither a global polynomial inverse nor the Jacobian
+conjecture. A polynomial-cost generically nonsingular substitution
+cannot turn a bounded-degree family outside VP into one in VP.
+Genuinely easier intrinsic specializations must therefore evade
+generic nonsingularity, or lie outside the polynomial degree/cost
+hypotheses.
+
+\section{The total singularity budget of a low-degree deformation}
+Local Smith factorizations provide the appropriate coordinate accounting
+for singular matrix families; see \cite{WilkeningYu}. We include the
+valuation argument needed here.
+\begin{theorem}[Total rank-defect budget]\label{thm:rank-budget}
+Let \(A(T)\in\operatorname{Mat}_N(\K[T])\), with \(A(0)=I_N\) and
+entry degree at most \(R\). At distinct nodes \(t_\alpha\), set
+\(\delta_\alpha=N-\rk A(t_\alpha)\). Then
+\[
+\sum_\alpha\delta_\alpha\le\deg\det A\le NR.
+\]
+\end{theorem}
+\begin{proof}
+At one node \(t\), use invertible constant row and column operations
+to put \(A(t)\) into rank normal form. The bottom
+\(\delta=N-\rk A(t)\) polynomial rows vanish at \(t\); each entry in
+them is divisible by \(T-t\). Multilinearity of the determinant gives
+\((T-t)^\delta\mid\det A(T)\). For distinct nodes the factors are
+coprime, so their product divides the determinant.
+It is nonzero because \(\det A(0)=1\), and its degree is at most \(NR\).
+\end{proof}
+
+\begin{theorem}[Finite-jet defect budget]\label{thm:smith-budget}
+At node \(t_\alpha\), write a Smith decomposition over \(\K[[z]]\):
+\[
+U_\alpha(z)A(t_\alpha+z)V_\alpha(z)
+=\operatorname{diag}(z^{e_{\alpha,1}},\ldots,z^{e_{\alpha,N}}),
+\]
+with invertible \(U_\alpha,V_\alpha\). For every \(J_\alpha\ge1\),
+\[
+\dim_\K\coker\bigl(A(t_\alpha+z):
+(\K[z]/z^{J_\alpha})^N\to(\K[z]/z^{J_\alpha})^N\bigr)
+=\sum_i\min(e_{\alpha,i},J_\alpha).
+\]
+In particular,
+\[
+\sum_\alpha\dim_\K\coker(A_\alpha\bmod z^{J_\alpha})\le NR.
+\]
+\end{theorem}
+\begin{proof}
+For completeness, a Smith form exists by choosing a nonzero entry of
+smallest \(z\)-valuation, moving it to the upper left, and multiplying
+by a unit to make it \(z^e\). It divides every remaining entry in the
+discrete valuation ring \(\K[[z]]\), so invertible row and column
+operations clear its row and column. Repeating on the residual block
+diagonalizes the matrix. Since its determinant is nonzero, all diagonal
+entries are nonzero powers of \(z\).
+Reduction modulo \(z^{J_\alpha}\) preserves invertibility of the two
+Smith basis changes. Multiplication by \(z^e\) on \(\K[z]/z^J\)
+has cokernel dimension \(\min(e,J)\). Furthermore
+\[
+\sum_i e_{\alpha,i}=\ord_{t_\alpha}\det A.
+\]
+Sum these local multiplicities and use the determinant degree bound.
+\end{proof}
+
+The same proof works over \(\K(X)\) for \(D_X\Theta(T,X)\), provided
+\(\Theta(0,X)=X\) and \(\deg_T\Theta\le R\). The ranks then mean generic
+ranks over \(\K(X)\). These inequalities constrain a selected deformation,
+not all circuits computing \(p\). A small rank defect can annihilate
+a particular output.
+
+\section{Exact recovery from one singular affine jet}
+\begin{theorem}[Inverse-pole recovery]\label{thm:pole-recovery}
+Let
+\[
+\Theta(T,Y)=A(T)Y+b(T),\qquad A(0)=I_N,\qquad \deg p\le d.
+\]
+Assume every entry of \(A(T)\) and \(b(T)\) has degree at most \(R\).
+At a fixed node \(t\), let \(e\) be the largest Smith exponent of
+\(A(t+z)\), equivalently the greatest pole order among entries of
+\(A(t+z)^{-1}\). Write
+\[
+H(t+z,Y)=p(\Theta(t+z,Y))=\sum_{j\ge0}h_j(Y)z^j.
+\]
+If \(J>de\), its first \(J\) coefficients determine \(p\), with an actual
+division-free reconstruction circuit of polynomial cost in the joint
+coefficient-circuit size and \(N,R,d,e,J\).
+\end{theorem}
+\begin{proof}
+Define
+\[
+B(z,X)=A(t+z)^{-1}(X-b(t+z)).
+\]
+Every coordinate has valuation at least \(-e\), so
+\(\ord_z h_j(B)\ge-de\), since \(\deg h_j\le d\).
+The exact Laurent-series identity \(H(t+z,B(z,X))=p(X)\) implies
+\[
+p(X)=[z^0]\sum_{j=0}^{J-1}z^jh_j(B(z,X)).
+\]
+Indeed every discarded term has valuation at least \(J-de>0\).
+
+To avoid treating a Laurent substitution as a free circuit operation,
+put \(\kappa=de\), \(V=z^eB\), and homogenize
+\[
+\widehat h_j(Y,u)=u^dh_j(Y/u).
+\]
+This is a polynomial, and \(V\) is a regular power series affine in \(X\).
+Therefore
+\[
+\boxed{
+p(X)=[z^\kappa]\sum_{j=0}^{\kappa}
+z^j\widehat h_j(V(z,X),z^e).
+}
+\]
+Only \(V\bmod z^{\kappa+1}\) is needed. Its coefficient entries are
+affine in \(X\), with field constants determined by \(A,b\).
+For constructive arithmetic preprocessing, write
+\(\det A(t+z)=z^v a(z)\), \(a(0)\ne0\), use the adjugate, and compute
+the truncated reciprocal of \(a(z)\). The pole bound guarantees
+cancellation of any apparent negative shift. Here \(v\le NR\), so
+this preprocessing has polynomial cost in the stated parameters.
+
+If the \(h_j\) have a shared circuit of size \(S\), homogeneous-component
+lifting in their \(Y\) variables costs \(O(S(d+1)^2)\). Form the
+homogenizations and evaluate the resulting circuit in
+\(\K[X][z]/z^{\kappa+1}\). A conservative bound, apart from polynomial
+constant preprocessing, is
+\[
+O\!\left(
+\bigl(S(d+1)^2+(\kappa+1)(d+1)\bigr)(\kappa+1)^2
++N^2(\kappa+1)\right).
+\]
+All divisions have been confined to nonzero field constants or their
+precomputed truncated reciprocal coefficients.
+\end{proof}
+
+\begin{proposition}[Sharp uniform threshold]
+The threshold \(de+1\) is optimal without further support information.
+\end{proposition}
+\begin{proof}
+Take \(A(T)=(1-T/t)^eI_N\), \(b=0\), and any homogeneous \(p\) of degree
+\(d\). Then
+\[
+H(t+z,Y)=(-1/t)^{de}z^{de}p(Y).
+\]
+Every prefix \(J\le de\) is identically zero, independently of \(p\);
+the coefficient at order \(de\) contains the whole output.
+\end{proof}
+
+\begin{corollary}[Weighted support recovery]\label{cor:weighted-pole}
+Suppose inverse coordinate \(B_i\) has pole order at most \(e_i\ge0\).
+Assume the support of every coefficient \(h_j\) of the full polynomial
+\(H(t+z,Y)\), including coefficients beyond the retained prefix,
+satisfies
+\[
+\sum_i e_i\alpha_i\le D.
+\]
+Then \(J>D\) suffices for exact recovery, with polynomial circuit cost
+in the joint coefficient-circuit size and the displayed parameters.
+\end{corollary}
+\begin{proof}
+Put \(V_i=z^{e_i}B_i\), which is regular, and define the weighted
+homogenization
+\[
+h_j^{[D]}(Y,u)=u^D h_j(u^{-e_1}Y_1,\ldots,u^{-e_N}Y_N).
+\]
+The support hypothesis makes this a polynomial. Since
+\(h_j^{[D]}(V(z,X),z)=z^Dh_j(B(z,X))\), the proof of the theorem gives
+\[
+p(X)=[z^D]\sum_{j=0}^Dz^j h_j^{[D]}(V(z,X),z).
+\]
+Every omitted term has positive valuation before constant extraction,
+using the bound on all coefficients, not merely the retained ones.
+
+The weighted homogenization does not require enumerating the support.
+Run the shared \(h_j\) circuit on \(Y_iv^{e_i}\) in
+\(\K[Y][v]/v^{D+1}\), obtaining weighted components \(h_{j,k}\).
+Then form \(\sum_{k=0}^Du^{D-k}h_{j,k}\). Finally execute the result
+in \(\K[X][z]/z^{D+1}\). Each lifting uses truncated convolution and
+has polynomial overhead. The affine coefficients of \(V\bmod z^{D+1}\)
+are obtained as in the theorem.
+\end{proof}
+The support hypothesis must be proved in the actual coordinates and
+for the full deformation. General Smith basis changes can mix support
+and destroy row-multihomogeneity. It is invalid to infer the bound
+solely from coefficients that happen to have been retained.
+The weighted threshold is also sharp in general: for
+\(A(T)=\operatorname{diag}((1-T/t)^{e_i})\) and a weighted-homogeneous
+\(p\) of weight \(D\), the full deformation equals
+\((-1/t)^Dz^Dp(Y)\) at \(T=t+z\). Every prefix of length at most
+\(D\) is zero.
+
+\section{A determinant/permanent control with identical easy values}
+\begin{example}[Row scaling]\label{ex:row-scale}
+For an \(n\times n\) matrix \(X\), scale row \(i\) by \(1-T/i\).
+This is a degree-one linear substitution on \(N=n^2\) variables,
+equal to the identity at zero. For both \(p=\det_n\) and \(p=\per_n\),
+\[
+H_p(T,X)=w(T)p(X),\qquad
+w(T)=\prod_{i=1}^n(1-T/i).
+\]
+Every node value \(H_p(i,X)\) is zero, whereas
+\[
+\partial_TH_p(i,X)=w'(i)p(X),\qquad
+w'(i)=\frac{(-1)^i(i-1)!(n-i)!}{n!}\ne0.
+\]
+All values are trivial, and the first response contains the full
+original polynomial.
+\end{example}
+
+Exactly \(n\) matrix-entry coordinates are annihilated at each node,
+so \(\delta_i=n\) and
+\[
+\sum_{i=1}^n\delta_i=n^2=NR.
+\]
+The rank-defect budget is saturated. The greatest inverse pole order
+is \(e=1\). The general \(de=n\) bound is loose because row
+multihomogeneity gives an actual support-weight loss of one, so \(J=2\)
+suffices. This control treats determinant and permanent identically:
+vanishing values, rank defects, and first-jet recovery alone do not
+separate them.
+
+\begin{proposition}[Support indistinguishability under diagonal deformations]
+Let the matrix entries \(X_{ij}\) be independent variables and let
+\(\Theta(T,X)_{ij}=c_{ij}(T)X_{ij}\), where
+\(c_{ij}\in\K[T]\) and \(c_{ij}(0)=1\). For every node \(t\) and every
+Taylor order \(j\), the two coefficient polynomials
+\[
+[z^j]\per_n(\Theta(t+z,X)),\qquad
+[z^j]\det_n(\Theta(t+z,X))
+\]
+have exactly the same monomial support.
+\end{proposition}
+\begin{proof}
+For each permutation \(\sigma\), set
+\(m_\sigma=\prod_iX_{i,\sigma(i)}\) and
+\(a_\sigma(z)=\prod_i c_{i,\sigma(i)}(t+z)\).
+The monomials \(m_\sigma\) are pairwise distinct. Their coefficients
+in the two Taylor polynomials are respectively
+\([z^j]a_\sigma(z)\) and
+\(\operatorname{sgn}(\sigma)[z^j]a_\sigma(z)\).
+Since the sign is nonzero, one coefficient vanishes precisely when
+the other does. This proves the assertion at every order.
+\end{proof}
+Consequently, for the same deformation, a statistic depending only on
+these response supports, their weighted degrees or \(z\)-adic orders
+in \(\K[X][[z]]\), and the deformation's Smith/pole data takes identical
+values on determinant and permanent. The orders here are taken before
+specializing \(X\). This limitation does not cover coefficient-sensitive
+relations, cancellations after numerical specialization of \(X\), or
+non-diagonal coordinate mixtures. Those are concrete additional
+ingredients that a separating criterion would have to examine.
+
+\section{When does a Boolean-witness deformation descend?}
+Let \(\mathcal R=\K[X]\), \(\Omega=\Bool^m\), and
+\[
+\mathcal B=\mathcal R[b_1,\ldots,b_m]/(b_i^2-b_i)
+\simeq\mathcal R^\Omega.
+\]
+Its primitive orthogonal idempotents are
+\[
+e_a(b)=\prod_{i:a_i=1}b_i\prod_{i:a_i=0}(1-b_i).
+\]
+Write \(q=\sum_aq_a(X)e_a\), and let
+\(\Sigma q=\sum_aq_a(X)\). Extend \(\Sigma\) coefficientwise to jets.
+
+\begin{proposition}[Exact descent criterion]\label{prop:descent}
+For a \(\K\)-linear \(D:\mathcal B\to\mathcal B[z]/z^J\), there is
+a unique \(\K\)-linear \(\overline D:\mathcal R\to\mathcal R[z]/z^J\)
+with \(\Sigma D=\overline D\Sigma\) if and only if
+\[
+\ker\Sigma\subseteq\ker(\Sigma D).
+\]
+\end{proposition}
+\begin{proof}
+Necessity is immediate. For sufficiency define
+\(\overline D(p)=\Sigma D(q)\) using any preimage \(q\), which exists
+because \(\Sigma(pe_a)=p\). The kernel condition gives independence
+of that preimage. Linearity and uniqueness follow.
+\end{proof}
+This is a semantic criterion; it does not construct a small circuit
+for \(\overline D\).
+
+\begin{proposition}[\(\mathcal R\)-linear classification]
+\label{prop:r-linear}
+Write \(D(e_a)=\sum_cA_{ca}(z,X)e_c\) for an \(\mathcal R\)-linear map.
+It descends exactly when every column sum equals a common \(a(z,X)\).
+Then \(\overline D(p)=a(z,X)p\). If also \(D(1)=1\), then \(a=1\).
+\end{proposition}
+\begin{proof}
+The sum of \(D(\sum_aq_ae_a)\) is
+\(\sum_a(\sum_cA_{ca})q_a\). Apply the kernel criterion to \(e_a-e_b\).
+This proves necessity; the formula proves sufficiency.
+Unitality makes all row sums one. Summing the entire matrix gives
+\(2^ma=2^m\), so \(a=1\) in characteristic zero.
+\end{proof}
+For example, the matrix
+\(\left(\begin{smallmatrix}1-z&z\\z&1-z\end{smallmatrix}\right)\)
+mixes one-bit components while leaving their sum unchanged. It is not
+multiplicative. Unitality cannot be removed from the final conclusion.
+
+\begin{lemma}[Idempotent lift uniqueness]\label{lem:idempotent}
+Two idempotents in a commutative ring whose difference is nilpotent
+are equal.
+\end{lemma}
+\begin{proof}
+If \(\delta=e-f\), commutativity and idempotence give \(\delta^3=\delta\).
+Thus \(\delta^{2r+1}=\delta\) for all \(r\). A sufficiently high power
+vanishes, so \(\delta=0\).
+\end{proof}
+This is the elementary mechanism behind the formally etale rigidity
+of finite Boolean algebras \cite{StacksIdempotents,StacksEtale}.
+
+\begin{theorem}[Multiplicative descending jets]\label{thm:boolean-classification}
+Let \(D:\mathcal B\to\mathcal B[z]/z^J\) be a unital \(\K\)-algebra
+homomorphism with \(D\bmod z=\id\). Then
+\[
+D\!\left(\sum_aq_ae_a\right)=\sum_a\phi_a(q_a)e_a
+\]
+for \(\K\)-algebra maps \(\phi_a:\mathcal R\to\mathcal R[z]/z^J\)
+reducing to the identity. It descends through \(\Sigma\) precisely
+when all \(\phi_a\) coincide. In that case
+\[
+\Sigma D(q)=(\Sigma q)(\Theta_1,\ldots,\Theta_N),
+\qquad \Theta_i=\phi(X_i).
+\]
+An \(\mathcal R\)-algebra map with the same near-identity property
+is the constant inclusion.
+\end{theorem}
+\begin{proof}
+Each \(D(e_a)\) is an idempotent congruent to \(e_a\) modulo the nilpotent
+ideal \((z)\), so the lemma gives \(D(e_a)=e_a\). Its action on the
+\(a\)-component of the diagonal copy of \(\mathcal R\) defines \(\phi_a\).
+Multiplicativity gives the displayed decomposition.
+For every \(r\in\mathcal R\), the element \(re_a-re_c\) is in
+\(\ker\Sigma\). Descent therefore forces \(\phi_a(r)=\phi_c(r)\).
+Conversely a common additive map commutes with summation. A homomorphism
+out of a polynomial ring is determined by the images of its generators.
+If \(D\) fixes \(\mathcal R\), all these images are unchanged.
+\end{proof}
+Near-identity, multiplicativity, and output descent together leave
+only a common external substitution. This does not prohibit useful
+incidence-wise verifier deformations: they may act before taking the
+Boolean quotient and need not descend.
+
+\begin{example}[Zero output and arbitrary response]
+For any \(g(X)=\sum_aq(X,a)\), a representation of zero is
+\(\sum_{a,b}b(1-b)q(X,a)\). Replacing the second occurrence by
+\((1-T)b\) gives
+\[
+\sum_{a,b}b[1-(1-T)b]q(X,a)=Tg(X).
+\]
+Replacing both occurrences gives \(T(1-T)g(X)\).
+Thus an arbitrary verifier response is not an invariant of its output.
+This example makes no assertion about the full favorable measurement
+layout of the ETH algorithm.
+\end{example}
+
+\section{Boolean diagonal recovery and VNP summation}
+\begin{lemma}[Boolean difference identity]\label{lem:boolean-difference}
+Let \(p_b(U)\) have \(U\)-degree at most \(q\) for each \(b\in\Bool^m\).
+Then
+\[
+\sum_bp_b(b)=
+\sum_{\substack{E\subseteq[m]\\|E|\le q}}
+\sum_{B\subseteq E}(-1)^{|E|-|B|}
+\sum_{\substack{b\in\Bool^m\\b_i=1\ (i\in E)}}p_b(\mathbf1_B).
+\]
+\end{lemma}
+\begin{proof}
+Replace positive powers of \(U_i\) by \(U_i\), preserving Boolean
+evaluations without increasing degree. Boolean Möbius inversion says
+that the coefficient of \(\prod_{i\in E}U_i\) in the resulting
+multilinear polynomial is
+\[
+\sum_{B\subseteq E}(-1)^{|E|-|B|}p_b(\mathbf1_B).
+\]
+This follows by expanding each evaluation as the sum of coefficients
+supported inside \(B\), then canceling all proper subsets.
+After substituting \(U=b\), the monomial \(\prod_{i\in E}b_i\)
+selects exactly the assignments pinned to one on \(E\). Sum over \(b\).
+\end{proof}
+For a family \(G_b(U,z)\) with
+\(\deg_U[z^j]G_b\le j\), this reconstructs the diagonal substitution
+\(U=b\) through Taylor order \(q\). Its direct support count is
+\[
+C_q=\sum_{j=0}^{\min(q,m)}2^j\binom mj.
+\]
+The following theorem identifies the strength of a universal shortcut
+for that step.
+
+\begin{theorem}[Universal diagonal recovery equivalence]
+\label{thm:diagonal-vnp}
+At the level of polynomial families, the following are equivalent:
+\begin{enumerate}
+\item Every VP verifier family \(f(X,U)\), with polynomially bounded
+witness number \(m\) and total degree, has polynomial-size recovered
+polynomials
+\[
+H_f(z,X)=\sum_{b\in\Bool^m}f(X,zb).
+\]
+\item \(VP=VNP\).
+\end{enumerate}
+This statement remains nontrivial even though every fixed-index
+restricted sum has a common small evaluator.
+\end{theorem}
+\begin{proof}
+Let \(d_U=\deg_U f\) and set \(G_b(U,z)=f(X,zU)\), independently of \(b\).
+Then \(\deg_U[z^j]G_b\le j\). For \(B\subseteq E\subseteq[m]\),
+\[
+\sum_{\substack{b\\b_i=1\ (i\in E)}}G_b(\mathbf1_B,z)
+=2^{m-|E|}f(X,z\mathbf1_B).
+\]
+All these values have one circuit, with Boolean index inputs \(e,u\):
+\[
+F(X,e,u,z)=\left(\prod_{i=1}^m(2-e_i)\right)f(X,zu).
+\]
+For \(e=\mathbf1_E,u=\mathbf1_B\) it has exactly the required value.
+Its size is \(O(\size(f)+m)\).
+
+The polynomial \(H_f\) has \(z\)-degree at most \(d_U\); a jet of
+length \(d_U+1\) is therefore its entire polynomial. Specializing \(z=1\)
+gives every VNP sum \(\sum_bf(X,b)\), so Item 1 implies \(VP=VNP\).
+Conversely \(H_f\) itself is a VNP family under the polynomial degree
+and witness bounds. Thus \(VP=VNP\) implies Item 1.
+\end{proof}
+A uniform polynomial-time recovery compiler would imply Item 1.
+The reverse implication from \(VP=VNP\) only asserts circuit existence,
+not such a compiler.
+
+\subsection{An explicit permanent instance}
+Define
+\[
+f_n(X,U)=
+\left(\prod_{j=1}^n(2U_j-1)\right)
+\left(\prod_{i=1}^n\sum_{j=1}^nX_{ij}U_j\right).
+\]
+It has size \(O(n^2)\), \(U\)-degree at most \(2n\), and \(X\)-degree \(n\).
+
+\begin{proposition}
+\[
+\sum_{b\in\Bool^n}f_n(X,b)=\per_n(X).
+\]
+Thus polynomial-size recovery of the entire jet of
+\(\sum_bf_n(X,zb)\), of length \(2n+1\), would give polynomial-size
+permanent circuits.
+\end{proposition}
+\begin{proof}
+Expand the second product using functions \(\sigma:[n]\to[n]\).
+The coefficient of \(\prod_iX_{i,\sigma(i)}\) in the Boolean sum is
+\[
+\sum_{S\supseteq\operatorname{im}\sigma}(-1)^{n-|S|}.
+\]
+It cancels to zero unless \(\operatorname{im}\sigma=[n]\), and equals
+one in that case. A surjection between two \(n\)-element sets is a
+permutation. The surviving sum is the permanent.
+\end{proof}
+
+\begin{proposition}[Small relative Taylor order does not suffice]
+The same recovery target has order \(q=o(m)\) after polynomial padding.
+\end{proposition}
+\begin{proof}
+Choose \(m=n^2\), add \(m-n\) unused witnesses, and set
+\[
+\widetilde f_n(X,U_1,\ldots,U_m)
+=2^{-(m-n)}f_n(X,U_1,\ldots,U_n).
+\]
+Summation over the dummy bits cancels the prefactor, leaving permanent.
+The degree and jet length remain \(2n\) and \(2n+1\), while
+\(q/m=2/n\to0\). The common indexed evaluator has polynomial size.
+\end{proof}
+This does not give the full favorable measurement layout and simultaneous
+cost balance of the ETH algorithm. It shows that a small ratio \(q/m\)
+alone is not a sufficient hypothesis for universal cheap recovery.
+
+\section{Canonical Boolean normal forms and their cost}
+Let \(\mathrm{ML}_b(q)\) be the unique multilinear representative
+modulo \(b_i^2-b_i\).
+
+\begin{proposition}[Multilinearization equivalence]
+\[
+\sum_{b\in\Bool^m}q(X,b)
+=2^m\mathrm{ML}_b(q)(X,\tfrac12,\ldots,\tfrac12).
+\]
+Closure of VP under unrestricted Boolean multilinearization implies
+\(VP=VNP\). Conversely, \(VP=VNP\) implies polynomial-size circuits
+for the multilinearization of every VP family.
+\end{proposition}
+\begin{proof}
+The Boolean sum of \(\prod_{i\in S}b_i\) is \(2^{m-|S|}\), which is
+\(2^m\) times its value at the all-\(1/2\) point. Linearity proves
+the identity, and application to any VP verifier proves the forward
+implication. For the converse use
+\[
+\mathrm{ML}_b(q)(X,U)
+=\sum_{a\in\Bool^m}q(X,a)
+\prod_{i=1}^m[a_iU_i+(1-a_i)(1-U_i)].
+\]
+This is a VNP expression with a polynomial-size, polynomial-degree
+verifier whenever \(q\) is in VP.
+\end{proof}
+Hrubeš proves stronger related hardness statements
+\cite{Hrubes}. The elementary identity already makes the relevant point:
+passing to a canonical Boolean quotient repairs semantic dependence,
+but does not make a small circuit for the representative free.
+
+\section{A distinct barrier: logarithmic precision cost}
+\begin{proposition}[Succinct truncation would compute permanent]
+\label{prop:precision}
+If every small arithmetic circuit \(F(t,X)\) admitted truncation in
+\(t\) to length \(J\) with size polynomial in its circuit size and
+\(\log J\), then permanent would have polynomial-size circuits.
+\end{proposition}
+\begin{proof}
+Take \(b=n+1\), \(w_j=b^{j-1}\), \(K_\ast=\sum_jw_j\), and
+\[
+F(t,X)=\prod_{i=1}^n\left(\sum_{j=1}^nX_{ij}t^{w_j}\right).
+\]
+Repeated squaring computes its powers with polynomially many gates,
+since \(\log w_j=O(n\log n)\). Each column multiplicity in an expanded
+term lies between zero and \(n<b\), so radix-\(b\) encoding has no
+carries. Therefore
+\[
+[t^{K_\ast}]F(t,X)=\per_n(X).
+\]
+The difference of the two truncations at \(K_\ast+1\) and \(K_\ast\)
+is \(t^{K_\ast}\per_n(X)\). Set \(t=1\). Since
+\(\log K_\ast=O(n\log n)\), the hypothetical cost gives a polynomial
+permanent circuit.
+\end{proof}
+This is the mechanism in the truncation barrier of
+\cite[Appendix D]{DuttaTruncation}. Positive succinct-truncation results
+in that paper require additional hypotheses, for example a controlled
+denominator degree. Those assumptions cannot be dropped.
+
+This precision barrier is different from Boolean diagonal recovery:
+in the latter, \(J\) is already polynomial and the large resource is
+the family of Boolean supports. Fast computation of an explicit
+coefficient list for an algebraic function \cite{KungTraub} likewise
+does not give a universal cost polynomial in the logarithm of the
+list length.
+
+\section{Controls against overly strong shared-state claims}
+\subsection{A rank-one averaging operator}
+Let \(\tau_i\) flip Boolean bit \(i\). These operators commute,
+\(\tau_i^2=I\), and
+\[
+\mathcal P=\prod_{i=1}^m\frac{I+\tau_i}{2}
+\]
+satisfies
+\[
+\mathcal Pq=2^{-m}(\Sigma q)\,1.
+\]
+It has rank one, spectrum contained in \(\{0,1\}\), and an expression
+using \(m\) commuting generators. Applied to the explicit verifier
+above, it still encodes permanent.
+
+The rank is measured in a \(2^m\)-dimensional Boolean function space.
+The target representation is a succinct arithmetic circuit.
+A small operator expression and simple spectrum do not give a bound
+on the cost of applying the operator to a succinct input.
+
+\subsection{Faithful algebra summaries are too strong}
+\begin{proposition}[Faithful-summary bound]
+Let \(B=\K^\Omega\), \(\sigma(q)=\sum_{a\in\Omega}q_a\).
+Suppose \(\pi:B\to C\) is a unital algebra homomorphism to a finite
+dimensional algebra and \(\ell:C\to\K\) is linear with
+\(\sigma=\ell\circ\pi\). Then \(\pi\) is injective and
+\(\dim_\K C\ge|\Omega|=2^m\).
+\end{proposition}
+\begin{proof}
+The pairing \(\sigma(qr)=\sum_aq_ar_a\) is nondegenerate.
+If \(h\in\ker\pi\), then for every \(r\in B\),
+\[
+\sigma(hr)=\ell(\pi(h)\pi(r))=0.
+\]
+Thus \(h=0\).
+\end{proof}
+This is not an output lower bound. The constant verifier \(q=2^{-m}\)
+has output one for arbitrarily many redundant witnesses. Preserving
+the entire Boolean algebra and its summation pairing nevertheless
+forces dimension \(2^m\). That requirement is far stronger than
+computing a single output.
+
+The Boolean algebra itself is Frobenius, with identity Gram matrix
+in its idempotent basis. Using it in the lifting theorem has dimension
+\(L=2^m\); Frobenius structure alone does not compress that dimension.
+
+\subsection{Full mixed jets}
+For
+\[
+B_{k,J}=\K[z_1,\ldots,z_k]/(z_1,\ldots,z_k)^J,
+\qquad \dim B_{k,J}=\binom{k+J-1}{k},
+\]
+the socle has dimension \(\binom{k+J-2}{J-1}>1\) when \(k,J>1\).
+Every scalar functional kills a nonzero socle element \(h\).
+Since multiplication of \(h\) depends only on the constant term of
+the other factor, \(h\) lies in the radical of the pairing.
+No single Frobenius functional exists.
+
+For \(k=2,J=2\), every Gram matrix is
+\[
+\begin{pmatrix}
+\tau(1)&\tau(z_1)&\tau(z_2)\\
+\tau(z_1)&0&0\\
+\tau(z_2)&0&0
+\end{pmatrix},
+\]
+which is singular. The universal multiplier theorem still gives
+\(2M\dim B_{k,J}\) states. The potentially exponential dimension,
+rather than a universal failure of cubic regularity, is the cost
+to retain.
+
+\section{What is closed, and the remaining VP/VNP gap}
+The following cost chain is now explicit:
+\[
+\boxed{
+\begin{gathered}
+\text{regular cubic realization}\\
+\Downarrow\ \text{finite-algebra lift}\\
+\text{one shared finite Taylor state}\\
+\Downarrow\ \text{Frobenius Hermite readout}\\
+\text{regular recovered output}.
+\end{gathered}}
+\]
+For polynomially bounded \(N,M,Q,J,a\), the stated costs are polynomial.
+The source-family construction also counts the cost of generating the
+entire coefficient family in one shared model.
+
+The results expose a precise tension:
+\begin{enumerate}
+\item Multiplicative witness deformations that descend to the output
+reduce to common external substitutions.
+\item Nonsingular external substitutions preserve bounded-degree
+arithmetic difficulty up to polynomial overhead.
+\item Singular substitutions can have trivial values while retaining
+the whole output in short jets; the inverse-pole theorem quantifies
+the recovery threshold.
+\item Useful representation-dependent witness deformations may avoid
+these restrictions, but their responses need not be output invariants.
+\end{enumerate}
+These are limitations of specified operations, not a proof that every
+possible deformation route fails.
+
+A lower-bound theorem still needs:
+\begin{enumerate}
+\item An output-determined object, or explicit quantification over
+every permissible realization.
+\item A resource bound charging deformation circuits, coefficient
+algebra dimension, shared readouts, and recovery.
+\item An independent proof that an explicit VNP family violates the
+bound at every polynomial auxiliary scale.
+\end{enumerate}
+Defining a minimum over all circuits repairs a quantifier but can merely
+restate the original complexity problem. A universal shortcut for
+Boolean diagonal recovery would instead be as strong as \(VP=VNP\).
+Both directions require a genuinely additional argument.
+
+The next concrete target should be a \emph{nonuniversal} recovery or
+obstruction theorem with verifiable structural hypotheses. It must pass
+the row-scaling determinant/permanent control, the constant-output
+redundant-witness control, and the explicit diagonal permanent encoding.
+Ambient rank, simple spectra, and a small Taylor-order/witness-count
+ratio do not pass these tests on their own.
+
+\section{Literature map and verification scope}
+The supporting connections are:
+\begin{itemize}
+\item Frobenius algebras provide nondegenerate scalarization
+\cite{Kock}; Hasse--Schmidt jets and formally etale lifting explain
+compatible finite expansions \cite{Vojta,Skjelnes,StacksEtale,Ishii}.
+\item Local Smith forms connect matrix singularity with pole orders
+and finite-jet defects \cite{WilkeningYu}.
+\item Higher-order automatic differentiation, homogenization, and
+truncated arithmetic provide the coefficient implementations
+\cite{BaurStrassen,DuttaTruncation,KungTraub}.
+\item Boolean normal forms have their own circuit-complexity
+obstructions \cite{Hrubes}.
+\item Algorithm-to-lower-bound and PIT results require their precise
+models and quantifiers. Kabanets--Impagliazzo gives a disjunction,
+not an independent permanent lower bound \cite{KabanetsImpagliazzo}.
+\item Rank-method barriers concern specified linear rank frameworks
+\cite{RankBarriers}; they are not blanket impossibility theorems for
+every jet invariant.
+\item Restricted de-bordering theorems require their stated model and
+precision hypotheses \cite{BorderDepthThree}; they do not identify
+general VP with its border.
+\end{itemize}
+The new derivations were checked algebraically, including local base
+points, source degree, Gram determinant, and circuit-existence quantifiers.
+No theorem prover was run for them. The references supply standard
+context; the proofs needed for the present cost claims are included here.
+No literature-priority claim is made.
+
+\begin{thebibliography}{99}
+\small
+\raggedright
+\bibitem{OpenAIETH}
+OpenAI, \emph{The Exponential Time Hypothesis is False},
+17 October 2026, revised 25 October 2026.
+\url{https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026}.
+The exact \(\Q\)-algebra counting interface motivates the symbolic
+operations considered here; stronger modular bit bounds are separate.
+
+\bibitem{Vojta}
+P. Vojta, \emph{Jets via Hasse--Schmidt Derivations}, 2007.
+\url{https://math.berkeley.edu/~vojta/jets.pdf};
+\url{https://arxiv.org/abs/math/0407113}.
+
+\bibitem{Kock}
+J. Kock, \emph{Frobenius Algebras and 2-D Topological Quantum Field Theories},
+London Mathematical Society Student Texts 59, Cambridge University Press,
+2003. Author page: \url{https://mat.uab.es/~kock/TQFT.html}.
+
+\bibitem{Skjelnes}
+R. M. Skjelnes, \emph{Computing Hasse--Schmidt Derivations and Weil
+Restrictions over Jets}, Journal of Algebra 411, 114--128, 2014.
+\url{https://doi.org/10.1016/j.jalgebra.2014.03.045}.
+
+\bibitem{WilkeningYu}
+J. Wilkening and J. Yu, \emph{A Local Construction of the Smith Normal
+Form of a Matrix Polynomial}, 2008.
+\url{https://arxiv.org/abs/0809.2978}.
+
+\bibitem{StacksIdempotents}
+The Stacks Project, Lemma 10.32.6, Tag 00J9,
+idempotent lifting over locally nilpotent ideals.
+\url{https://stacks.math.columbia.edu/tag/00J9}.
+
+\bibitem{StacksEtale}
+The Stacks Project, Section 10.150, Tag 00UP,
+\emph{Formally etale maps}.
+\url{https://stacks.math.columbia.edu/tag/00UP}.
+
+\bibitem{Ishii}
+H. Ishii, \emph{Automatic Differentiation With Higher Infinitesimals, or
+Computational Smooth Infinitesimal Analysis in Weil Algebra}, CASC 2021.
+\url{https://arxiv.org/abs/2106.14153}.
+
+\bibitem{DuttaTruncation}
+P. Dutta, G. Jindal, A. Pandey, and A. Sinhababu,
+\emph{Arithmetic Circuit Complexity of Division and Truncation},
+CCC 2021, LIPIcs 200, 25:1--25:36.
+\url{https://doi.org/10.4230/LIPIcs.CCC.2021.25}.
+Relevant parts include coefficient extraction/homogenization and
+Appendix D's precision barrier.
+
+\bibitem{KungTraub}
+H. T. Kung and J. F. Traub,
+\emph{All Algebraic Functions Can Be Computed Fast},
+Journal of the ACM 25(2), 245--260, 1978.
+\url{https://www.eecs.harvard.edu/~htk/publication/1978-jacm-kung-traub.pdf}.
+
+\bibitem{BaurStrassen}
+W. Baur and V. Strassen, \emph{The Complexity of Partial Derivatives},
+Theoretical Computer Science 22, 317--330, 1983.
+\url{https://doi.org/10.1016/0304-3975(83)90110-X}.
+Exact constants from its nonscalar-operation model are not transferred
+to a different gate-count convention here.
+
+\bibitem{Hrubes}
+P. Hrube\v{s}, \emph{On Hardness of Multilinearization, and VNP-Completeness
+in Characteristics Two}, ACM Transactions on Computation Theory 9(1),
+2016; author preprint dated 21 April 2015.
+\url{https://users.math.cas.cz/~hrubes/PDFs/Mult.pdf}.
+
+\bibitem{KabanetsImpagliazzo}
+V. Kabanets and R. Impagliazzo,
+\emph{Derandomizing Polynomial Identity Tests Means Proving Circuit
+Lower Bounds}, Computational Complexity 13, 1--46, 2004.
+\url{https://www.cs.sfu.ca/~kabanets/Research/poly.html}.
+
+\bibitem{RankBarriers}
+K. Efremenko, A. Garg, R. Oliveira, and A. Wigderson,
+\emph{Barriers for Rank Methods in Arithmetic Complexity}, ITCS 2018.
+\url{https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2018.1}.
+
+\bibitem{BorderDepthThree}
+P. Dutta, P. Dwivedi, and N. Saxena,
+\emph{Demystifying the Border of Depth-3 Algebraic Circuits}.
+Author manuscript:
+\url{https://www.cse.iitk.ac.in/users/nitin/papers/border-depth3-sicomp.pdf}.
+\end{thebibliography}
+\end{document}

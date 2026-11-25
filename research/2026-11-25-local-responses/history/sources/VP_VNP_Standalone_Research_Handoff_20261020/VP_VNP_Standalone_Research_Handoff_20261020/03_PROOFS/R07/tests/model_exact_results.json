@@ -1,0 +1,110 @@
+{
+  "arithmetic": "Python integers and fractions.Fraction; no floating-point ranks",
+  "circuit": {
+    "variables": 2,
+    "product_gates": 3,
+    "output_terms": 26,
+    "output_degree": 6,
+    "reverse_gradient": "passed",
+    "triangular_transport": "passed",
+    "hessian_factorization": "passed",
+    "critical_block_inverse": "passed"
+  },
+  "fischer": {
+    "homogeneous_degree": 4,
+    "norm": 352,
+    "first_jet_and_normalized_higher_jets": "passed"
+  },
+  "canonical_coefficient_ranks": {
+    "gradient_map_rank": 4,
+    "degree_two_test_rank": 10,
+    "original_coefficient_quadrics": 10
+  },
+  "formal_newton": {
+    "nonpolynomial_regular_branch": "sqrt(1+x)",
+    "polynomial_critical_value": "x^3",
+    "doubling_steps": [
+      {
+        "precision": 2,
+        "two_sided_inverse": "passed",
+        "critical_residual": "passed"
+      },
+      {
+        "precision": 4,
+        "two_sided_inverse": "passed",
+        "critical_residual": "passed"
+      },
+      {
+        "precision": 8,
+        "two_sided_inverse": "passed",
+        "critical_residual": "passed"
+      }
+    ],
+    "quadratic_stationary_error": "order exactly 2 for order-1 branch error"
+  },
+  "q_power_catalecticants": [
+    {
+      "N": 2,
+      "m": 2,
+      "middle_rank": 3
+    },
+    {
+      "N": 2,
+      "m": 4,
+      "middle_rank": 5
+    },
+    {
+      "N": 3,
+      "m": 2,
+      "middle_rank": 6
+    },
+    {
+      "N": 3,
+      "m": 3,
+      "middle_rank": 10
+    },
+    {
+      "N": 4,
+      "m": 3,
+      "middle_rank": 20
+    }
+  ],
+  "normalized_critical_map_sharp_parameter_degree": [
+    {
+      "physical_degree": 2,
+      "parameter_degree": 2,
+      "coefficient": "-1/2"
+    },
+    {
+      "physical_degree": 3,
+      "parameter_degree": 4,
+      "coefficient": "-1/6"
+    },
+    {
+      "physical_degree": 4,
+      "parameter_degree": 6,
+      "coefficient": "-1/8"
+    },
+    {
+      "physical_degree": 5,
+      "parameter_degree": 8,
+      "coefficient": "-1/8"
+    },
+    {
+      "physical_degree": 6,
+      "parameter_degree": 10,
+      "coefficient": "-7/48"
+    },
+    {
+      "physical_degree": 7,
+      "parameter_degree": 12,
+      "coefficient": "-3/16"
+    },
+    {
+      "physical_degree": 8,
+      "parameter_degree": 14,
+      "coefficient": "-33/128"
+    }
+  ],
+  "status": "all exact checks passed"
+}

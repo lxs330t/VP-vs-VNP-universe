@@ -1,0 +1,28 @@
+\input{preamble}
+\title{\textbf{扩张图张量的真实电路来源}\\[0.4em]
+\large 完整标签字符宽度的精确分类、增强来源的校准\newline
+与共同消除非法标签的剩余困难}
+\author{VP vs VNP 研究记录}
+\date{2026 年 11 月 7 日}
+\begin{document}
+\maketitle
+\begin{abstract}
+本轮研究用户提出的规模敏感单侧标签覆盖命题。\textbf{该命题仍未证明，也未得到针对其小电路假设的反例；本报告不宣称 VP 与 VNP 分离。}
+已闭合的主要结果是：对完整循环标签群的字符分解，当 $n\ge\max\{2,\Delta(H)\}$ 时，精确组多线性电路必须达到的最大门字符宽度恰为 $\max\{2,\operatorname{bw}(H)\}$。证明允许复系数、门复用和任意精确抵消，且给出达到该宽度的显式电路。
+
+这一结果识别了上一轮单比特分析遗漏的多路耦合，但不产生门数下界。我们进一步构造一个实际的 $O(kn^2)$ 门乘积电路：它在全部合法标签赋值上的系数均正确，达到同样的字符宽度，却在按编码位增强的来源中仍无低阶纯标签方向。该校准对象在非法赋值上的系数不为零，因此不是目标张量的小电路反例。它准确排除了只利用合法坐标、字符宽度及通用反向递推的证明。
+
+报告同时证明：增强来源的半边掩码正规形；廉价粗标签正规化的真实来源包含关系；残余标签目标的精确秩与通用拼接成本；标签差值给出的 $n^{2k-v}$ 维不变空间；实际前沿的联合 Fourier 方程及其支持统计反例。原坐标的非法标签零系数不能与非守恒频率零系数混同。最后把覆盖命题改写为列删除秩缺陷，并核对全部量词。核心缺口仍是：如何从同一门图与全部目标系数的\emph{加权}联立方程，推出大量纯标签方向，而不支付通用拼接的 $n^{\Theta(t)}$ 成本。
+\end{abstract}
+\tableofcontents
+\newpage
+\input{sections/01_model}
+\input{sections/02_width}
+\input{sections/03_sources}
+\input{sections/04_calibration}
+\input{sections/05_normalization}
+\input{sections/06_joint}
+\input{sections/07_parameters}
+\input{sections/08_literature}
+\input{references}
+\end{document}

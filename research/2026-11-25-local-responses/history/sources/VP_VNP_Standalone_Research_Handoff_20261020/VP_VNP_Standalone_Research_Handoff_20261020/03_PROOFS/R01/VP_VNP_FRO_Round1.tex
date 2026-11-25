@@ -1,0 +1,444 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array,enumitem,microtype,mathrsfs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{VP versus VNP: exact FRO research round}\fancyhead[R]{16 October 2026}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Sym}{Sym}\DeclareMathOperator{\spanop}{span}\DeclareMathOperator{\ran}{ran}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\rank}{rank}\DeclareMathOperator{\per}{per}\DeclareMathOperator{\GL}{GL}\DeclareMathOperator{\End}{End}
+\newcommand{\C}{\mathbb C}\newcommand{\cH}{\mathcal H}\newcommand{\cS}{\mathcal S}\newcommand{\cR}{\mathcal R}\newcommand{\ip}[2]{\langle #1,#2\rangle}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}
+\title{Function--Representation--Operator Methods for VP versus VNP\\\large Exact gluing, obstruction limits, and an explicit multiplicity certificate}
+\author{Research working note: five parallel tasks with independent exact checks}
+\date{16 October 2026}
+\begin{document}\maketitle
+\begin{abstract}
+This round does not establish VP$\ne$VNP. It closes an exact translation of arithmetic-circuit border membership into Gaussian Gram kernels and multiplicity subspaces, derives shared-parameter gluing rules, proves a stronger low-degree saturation constraint, and constructs an explicit rank-five balanced-oscillator certificate for the classical two-term binary-quartic Waring model. It also completely classifies the actual two-multiplication binary-quartic class using a rank-seven three-copy certificate, proving $\mathrm{MC}(x^4+y^4)=3$. We prove that every invariant two-copy test, and every additive pair-color invariant test on arbitrarily many copies, gives identical values on normalized determinant and permanent. Known Hessian lower bounds are reconstructed as a genuine all-topology FRO benchmark. A standard universal multiplication normal form removes explicit topology enumeration. The remaining step is a target-sensitive, scale-dependent multiplicity restriction for this complete model. No novelty claim is made for standard circuit normal forms, secant geometry, binary covariants, Hessian bounds, or Gaussian moments.
+\end{abstract}
+
+\section{Objects, operations, and the exact global target}
+Work over $\C$. Let $V=\C^N$ be the space of linear forms and
+\[
+ W=\Sym^dV,\qquad M=\dim W=\binom{N+d-1}{d},\qquad
+ \cH_D=\Sym^D(W).
+\]
+The variable degree is $d$; the coefficient-certificate degree is $D$.
+For $\per_n$, $N=n^2$ and $d=n$. We use the Fischer metric
+\[
+ \ip{x^\alpha}{x^\beta}_F=\alpha!\delta_{\alpha\beta},\qquad
+ Jp=p(a^\dagger)\ket0.
+\]
+The physical-methodology roles become: $G=\GL(V)$ acts by variable substitution; $U(N)$ supplies invariant inner products; $f$ is a polynomial in coefficients of the target; $O$ is a positive operator encoding the squared absolute value of such a certificate. The allowed arithmetic operations and their cost are indispensable extra data.
+
+For exact finite-size statements define $\mathscr C_s^{[d]}$ to be the degree-$d$ components of all outputs of division-free arithmetic DAGs with at most $s$ binary internal gates. Inputs may be arbitrary affine linear forms; scalar edge and output weights are free. Additions, multiplications, all topologies, arbitrary complex constants, cancellation, and reuse are included. This class is a $\GL(V)$-stable cone. It is polynomially equivalent to ordinary VP: forming at most $2s$ affine leaves and propagating homogeneous components through a product gate costs at most $O(s(N+d^2)+N)$. Conversely every ordinary size-$s$ circuit with homogeneous output belongs to this class. Syntactically homogeneous positive-degree circuits provide a convenient equivalent polynomial-family model.
+
+Each topology $T$ has a polynomial coefficient map $\Psi_T(\theta)\in W$. Use a mixture with positive mass on every topology and a full-support Gaussian on each finite parameter space. Define
+\[
+ \cS_{s,D}=\spanop\{q^{\otimes D}:q\in\mathscr C_s^{[d]}\},\qquad
+ \Sigma^0_{s,D}=\mathbb E_{T,\theta}\ket{\Psi_T(\theta)^{\otimes D}}\bra{\Psi_T(\theta)^{\otimes D}}.
+\]
+No normalization or efficient preparation of this Gram operator is assumed.
+
+\begin{theorem}[Exact kernel hierarchy]
+For every $s,d,N,D$,
+\[
+ \ker\Sigma^0_{s,D}=\cS_{s,D}^{\perp},\qquad \ran\Sigma^0_{s,D}=\cS_{s,D}.
+\]
+Its $U(N)$ twirl has the same range and kernel and decomposes as
+\[
+ \cH_D=\bigoplus_\lambda V_\lambda\otimes M_{\lambda,D},\quad
+ \cS_{s,D}=\bigoplus_\lambda V_\lambda\otimes\cR_{\lambda,s,D},\quad
+ \Sigma_{s,D}=\bigoplus_\lambda I_{V_\lambda}\otimes\sigma_{\lambda,s,D},
+\]
+where $\ran\sigma_{\lambda,s,D}=\cR_{\lambda,s,D}$.
+For $p\in W$, the following are equivalent:
+\begin{enumerate}[nosep]
+\item $p\notin\overline{\mathscr C_s^{[d]}}^{\,\mathrm{Zar}}$;
+\item for some $D$, $p^{\otimes D}\notin\cS_{s,D}$;
+\item for some $D,\lambda$, $P_\lambda p^{\otimes D}\notin V_\lambda\otimes\cR_{\lambda,s,D}$;
+\item for some $D,\lambda$ and $A\succeq0$ on $M_{\lambda,D}$,
+\[
+ \Tr(A\sigma_{\lambda,s,D})=0,\qquad
+ \ip{P_\lambda p^{\otimes D}}{(I\otimes A)P_\lambda p^{\otimes D}}>0.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For $v\in\cH_D$, $\Phi_v(q)=\ip v{q^{\otimes D}}$ is a holomorphic degree-$D$ coefficient polynomial, and
+$\ip v{\Sigma^0v}=\mathbb E|\Phi_v(\Psi_T(\theta))|^2$.
+It is zero precisely when every composition is identically zero: a nonzero continuous polynomial is nonzero on an open set of positive Gaussian measure. The range statement follows by finite-dimensional positivity. The circuit class is invariant, so its span is invariant and twirling preserves its range; Schur's lemma gives the blocks. A cone has a graded vanishing ideal. Any equation separating a point from its Zariski closure has a homogeneous component separating that point; its Fischer--Riesz vector yields item 2. Decomposition and the projector onto $\ker\sigma$ give the remaining equivalences.
+\end{proof}
+For a positive mixture over topologies, $\ker\Sigma=\bigcap_T\ker\Sigma_T$. A fixed-topology equation need not survive this intersection. To prove VP$\ne$VNP by this route, it suffices that for every fixed $k$, infinitely many $n$ admit a witness for $s=n^k$. Finite examples and one fixed polynomial exponent do not suffice. Certificate degree need not be polynomial for logical validity, but its control matters for a workable proof. This route proves border lower bounds. Determinant completeness applies to VBP/weakly skew circuits, not known to all VP.
+
+\subsection{A single universal map for the multiplication budget}
+There is a useful standard normal form that simplifies subsequent rounds. Count at most $m$ nonscalar multiplications while all affine operations are free. Every such circuit is expressible as
+\begin{align*}
+ g_i&=\left(a_{i0}+\sum_{j=1}^N a_{ij}x_j+\sum_{t<i}b_{it}g_t\right)
+       \left(c_{i0}+\sum_{j=1}^N c_{ij}x_j+\sum_{t<i}e_{it}g_t\right),\quad 1\le i\le m,\\
+ p&=h_0+\sum_{j=1}^Nh_jx_j+\sum_{i=1}^mk_i g_i.
+\end{align*}
+List multiplication gates in a topological order and collapse every intervening affine subcircuit: each operand is an affine combination of inputs and prior products. This proves coverage, including sharing and cancellation; the converse uses at most the displayed $m$ products. Padding by zero products handles fewer gates.
+
+The parameter count is exactly
+\[
+ r_m=2\sum_{i=1}^m(N+i)+(N+m+1)=(2m+1)N+(m+1)^2.
+\]
+The output parameter degree is at most $2^{m+1}-1$. Indeed $L_i\le2L_{i-1}+2$, $L_1=2$, and the output adds one coefficient factor. Taking the degree-$d$ component yields a single polynomial map covering all permitted homogeneous outputs. This projection can enlarge the fixed-budget class, but its full arithmetic cost is at most $O((m+1)(N+m)d^2)$ by homogeneous-component propagation, so the polynomial-family target remains VP.
+
+Thus a single full-support Gaussian on this universal parameter space replaces the topology mixture. With isotropic Gaussian coefficient vectors of the input linear forms, the output distribution is already $U(N)$-invariant. The exponential parameter-degree bound is not an efficiency claim; low-degree universal normal forms can instead be used with explicit polynomial budget overhead. For a pure multiplication budget, the earlier saturation threshold becomes $m\ge D\ell(d)$, since addition is free.
+
+\section{Exact continuous realization of shared arithmetic}
+\subsection{Complex Bargmann parameters and real Hermite parameters}
+For a holomorphic parameter map, write
+\[
+ F(\theta)=\Psi(\theta)^{\otimes D}=\sum_\alpha\theta^\alpha w_\alpha.
+\]
+Independent standard circular complex Gaussians obey
+\[
+ \mathbb E\theta^\alpha\overline{\theta^\beta}=\alpha!\delta_{\alpha\beta},\qquad
+ \Sigma^0=\sum_\alpha\alpha!\ket{w_\alpha}\bra{w_\alpha}.
+\]
+Equivalently use $b_\alpha=\theta^\alpha/\sqrt{\alpha!}$ and $v_\alpha=\sqrt{\alpha!}w_\alpha$. Then
+\[
+ b_\alpha b_\beta=\sqrt{\frac{(\alpha+\beta)!}{\alpha!\beta!}}b_{\alpha+\beta}.
+\]
+This is the native holomorphic realization. A real-Gaussian Hermite realization is equally exact; its unnormalized product rule is
+\[
+ \mathrm{He}_\alpha\mathrm{He}_\beta
+ =\sum_{\gamma\le\alpha\wedge\beta}
+ \binom\alpha\gamma\binom\beta\gamma\gamma!\,
+ \mathrm{He}_{\alpha+\beta-2\gamma}.
+\]
+These are invertible basis changes in a finite polynomial space and create no new equations by themselves. Shared gate labels must stay shared. For example $q=ax+by$ reused in $q^2$ gives coefficients $(a^2,2ab,b^2)$ with discriminant zero; independent branches $(ax+by)(cx+dy)$ have discriminant $(ad-bc)^2$.
+
+\subsection{Joint frontier gluing}
+Let the outputs on an open DAG frontier be $q_v$ of positive variable degrees $d_v$. Track the joint lift
+\[
+ \bigotimes_v q_v^{\otimes k_v}\in\bigotimes_v\Sym^{k_v}(W_{d_v}),\qquad
+ \sum_v d_vk_v=dD.
+\]
+At an addition gate, use the binomial decomposition into mixed lifts of its two inputs; at a product gate use multiplication $\mu:W_a\otimes W_b\to W_{a+b}$ on every demanded copy. When two demands hit the same shared vertex their copy counts add. Thus a squared subcircuit demanded $D$ times requires the same joint $2D$-copy lift, not two independent marginal $D$-copy Grams. Parameter coefficients combine by the displayed Bargmann/Hermite rules. Induction along a reverse topological ordering proves exactness.
+
+For positive-degree homogeneous DAGs with $A$ weighted sum/scaling gates, parse trees give a safe parameter-degree bound $L=O(d(A+1))$ under declared scalar-weight conventions, hence at most $DL$ in the lift. A sharper normalization of universal circuits has parameter degree $2d-1$ at polynomial overhead \cite{Raz}. Neither statement bounds unrestricted coefficient multiplicities by itself.
+
+If the circuit has $b$ linear input gates with vector parameters $u_1,\ldots,u_b$, its lift has total degree exactly $dD$ in those vectors, even with reuse. If $a$ scalar parameters have degree at most $K$, coefficient extraction gives an equivariant map
+\[
+ \mathcal C_T:\Sym^{dD}(V\otimes\C^b)\otimes\mathcal P_{\le K}(\C^a)
+ \longrightarrow\Sym^D(\Sym^dV).
+\]
+Cauchy decomposition turns it into topology-dependent multiplicity maps
+\[
+ c_{\lambda,T}:S_\lambda\C^b\otimes\mathcal P_{\le K}(\C^a)\longrightarrow M_{\lambda,d,D},\qquad
+ \cR_{\lambda,s,D}=\sum_{|T|\le s}\ran c_{\lambda,T}.
+\]
+This locates the missing theorem: control the ranges after their sum over every allowed topology. The crude source-dimension bound is generally insufficient.
+
+\subsection{Exact Waring benchmark}
+For $p=\sum_{j=1}^r c_j\ell_j^d$, let $B_\alpha$ be the grouped-powers intertwiner characterized by
+\[
+ B_\alpha\Bigl(\bigotimes_j u_j^{\otimes d\alpha_j}\Bigr)
+ =\operatorname{Sym}\Bigl(\bigotimes_j(u_j^{\otimes d})^{\otimes\alpha_j}\Bigr),\quad |\alpha|=D.
+\]
+With independent circular Gaussian $c_j,u_j$, and tensor-induced metrics on symmetric powers,
+\[
+ \Sigma_{r,D}=(D!)^2\sum_{|\alpha|=D}
+ \prod_j\frac{(d\alpha_j)!}{\alpha_j!}\,B_\alpha B_\alpha^\dagger,
+ \qquad\cS_{r,D}=\sum_{|\alpha|=D}\ran B_\alpha.
+\]
+Expansion in the $c_j$ first kills cross-compositions; $\mathbb E\ket{u^{\otimes m}}\bra{u^{\otimes m}}=m!I$ supplies the weights. Switching to Fischer-normalized symmetric tensors conjugates the formula by the corresponding scalar isometries. This is an operator realization of classical secant geometry, not a new Waring lower-bound method.
+
+\section{How large must the coefficient degree be?}
+\begin{proposition}[Saturation by cheap reused powers]
+Let $\ell(d)$ be the shortest addition-chain length of $d$. In the free-linear-input circuit convention,
+\[
+ s\ge D(\ell(d)+1)-1\quad\Longrightarrow\quad\cS_{s,D}=\cH_D.
+\]
+Thus a nonzero degree-$D$ equation requires $D>(s+1)/(\ell(d)+1)$, and $\ell(d)\le2\lfloor\log_2d\rfloor$.
+\end{proposition}
+\begin{proof}
+The cone of pure powers $\ell^d$ spans $W$. A sum of $D$ such powers costs $D\ell(d)+D-1$ gates by repeated powering and addition. If a degree-$D$ equation vanishes on all such sums, polarize it into a symmetric $D$-linear form $B$. The coefficient of $t_1\cdots t_D$ in $\Phi(\sum_i t_i\ell_i^d)$ is $D!B(\ell_1^d,\ldots,\ell_D^d)=0$. Spanning forces $B=0$. This is the standard no-low-degree-equations fact for secants \cite{LM}.
+\end{proof}
+Explicitly forming dense linear forms in the ordinary variable-leaf model adds $O(DN)$ gates; the finite-size cost convention matters. For $d=n,s=n^k$ in the declared convention, useful $D$ must exceed order $n^k/\log n$. Copy degree, exchange-word length, and parameter chaos degree are different quantities.
+
+Conversely, if a polynomial map $\Gamma:\C^r\to W$ of parameter degree at most $L$ covers the model, then
+\[
+ \dim\cS_{s,D}\le\binom{r+LD}{r}.
+\]
+Consequently $\binom{M+D-1}{D}>\binom{r+LD}{r}$ guarantees a nonzero kernel. Taking $D=r$ suffices if $M>e(L+1)r$. Raz's universal normal-form maps have $r=\operatorname{poly}(s,N,d)$ and $L=2d-1$ after polynomial model conversion \cite{Raz}. For each fixed polynomial circuit budget for permanent, $M$ is exponential in $n$ and $r,L$ are polynomial. Exact kernels therefore exist at some polynomial coefficient degree. \emph{Their nonzero overlap with the explicit permanent is the open issue.}
+
+An instructive finite boundary is even sharper than secant saturation. Over $\C$, every binary degree-$d$ form factors into $d$ linear forms, so $\mathscr C_{d-1}^{[d]}=\Sym^d\C^2$ exactly in the free-linear-input model. In particular all binary-quartic Gram kernels vanish at size three, for every $D$. A separate Waring-only check remains useful: three fourth powers use eight internal gates and have a dominant coefficient map, since the Jacobian at $(x,y,x+y)$ spans $x^4,x^3y,xy^3,y^4,x(x+y)^3$. This eight-gate fact is true but is not the general-circuit saturation threshold.
+
+\section{A complete all-topology calibration: Hessians}
+\begin{proposition}[Known universal Hessian bound]
+If a division-free arithmetic DAG uses $m$ nonscalar multiplication gates to compute $p$, then at every point $x$,
+\[
+ H_p(x)=\sum_{g=u_gv_g}\eta_g(x)
+ \left(\nabla u_g\nabla v_g^{\mathsf T}+\nabla v_g\nabla u_g^{\mathsf T}\right),\qquad
+ \rank H_p(x)\le2m.
+\]
+Here $\eta_g$ is the reverse sensitivity of the output to the gate value.
+\end{proposition}
+\begin{proof}
+The local second differential of a product is $v\,d^2u+u\,d^2v+2\,du\,dv$; additions and affine leaves have no local second differential. Propagate the first two terms backward to preceding gates. The sum of sensitivities over all downstream paths is exactly $\eta_g$, including repeated incoming edges. Every nonscalar product contributes one symmetrized outer product of rank at most two; scalar products contribute zero. The argument permits cancellations and arbitrary sharing.
+\end{proof}
+At the all-ones matrix $\mathbf1$, for $n\ge2$,
+\[
+ H_{\per_n}(\mathbf1)=(n-2)!(J_n-I_n)\otimes(J_n-I_n).
+\]
+The eigenvalues of $J_n-I_n$ are $n-1$ and $-1$, so this Hessian has rank $n^2$. Hence
+\[
+ \mathrm{MC}(\per_n)\ge\left\lceil\frac{n^2}{2}\right\rceil.
+\]
+This elementary known bound is explicitly recorded in Remark 6.5 of \cite{Guo}; that paper's stronger claimed results are not proof-audited here. It is not a new lower bound.
+
+This benchmark has a precise representation realization. For $N$ variables,
+\[
+ p\longmapsto\det H_p(x)
+\]
+has coefficient degree $N$, variable degree $N(d-2)$, and covariance $\det(g)^2$ times variable substitution. Its polarization is an intertwiner
+\[
+ \mathcal K_H:\Sym^N(\Sym^dV)\longrightarrow
+ (\det V)^2\otimes\Sym^{N(d-2)}V,
+\]
+of Schur type $\lambda=(N(d-2)+2,2^{N-1})$ (dualize if using contragredient coefficient conventions). The positive probe $\mathcal K_H^\dagger\mathcal K_H$ vanishes for $2m<N$ and is nonzero on permanent. This is an actual all-topology function--representation--operator lower-bound chain. Its Hessian-rank capacity is bounded by $N$.
+
+For quadratic forms, the same argument closes the exact model: over $\C$, a quadratic with Hessian rank $R$ has multiplicative complexity $\lceil R/2\rceil$, with affine operations free. Diagonalize by congruence and pair squares as $u^2+v^2=(u+iv)(u-iv)$ for the matching upper bound.
+
+\section{A rigorous obstruction to all two-copy and pair-color tests}
+Normalize $\psi_+=J\per_n/\sqrt{n!}$ and $\psi_-=J\det_n/\sqrt{n!}$. Their $k$-particle reduced density operators have the same spectrum:
+\[
+ \rank\rho_{\pm,k}=\binom nk^2,\qquad
+ \rho_{\pm,k}\text{ has nonzero eigenvalue }\binom nk^{-2}.
+\]
+To see this, split a matching monomial into $k$ and $n-k$ particles. Blocks are indexed by chosen row and column subsets, each with dimensions $k!$ by $(n-k)!$ and rank one. Determinant signs factor within each block and change no singular value. Normalization yields the displayed spectrum.
+
+\begin{theorem}[Full two-copy invariant blindness]
+The $U(n^2)$-twirled two-copy density operators of $\psi_+$ and $\psi_-$ are identical. Hence every invariant two-copy observable has equal expectation on determinant and permanent. For arbitrary $D$, the same holds for any linear sum of invariant observables supported on at most two of the $D$ copies.
+\end{theorem}
+\begin{proof}
+Embed both copies in $V^{\otimes2n}$. Schur--Weyl duality expresses the compressed commutant using permutations. The double cosets of $S_n\times S_n$ in $S_{2n}$ are indexed by $k$, the number of cross-copy swapped slots. Their expectations are the partial-swap invariants $\Tr\rho_k^2=\binom nk^{-2}$. They span the commutant, so all invariant expectations and the twirls agree. For a pair-supported term on $D$ product copies, all other factors trace to one.
+\end{proof}
+Thus, once the circuit budget contains determinant, no positive pair-additive invariant probe that annihilates every small circuit can distinguish permanent. At least genuinely overlapping multi-copy structure is required; this is necessary, not sufficient.
+
+For color variables $z^{(a)}\in\C^N$ put $F_{ab}=\sum_i z_i^{(a)}\partial_{z_i^{(b)}}$. The earlier candidate
+\[
+ O=\sum_{a\ne b}F_{ab}^{,2}F_{ba}^{,2}
+\]
+is positive. In fact it has strictly positive expectation on every nonzero $p^{\otimes D}$ with $d,D\ge2$, because $F_{ba}^2p^{\otimes D}$ is nonzero whenever the Hessian polynomial of $p$ is nonzero. It can never itself give a zero-versus-positive certificate. More precisely,
+\[
+ \ip{\psi^{\otimes D}}{O\psi^{\otimes D}}
+ =D(D-1)\left[d^2(d-1)^2\Tr\rho_2^2+4d^2(d-1)\Tr\rho_1^2+2d(d-1)\right].
+\]
+For determinant and permanent this is $2D(D-1)n(n+1)$.
+
+\section{An explicit multiplicity-oriented oscillator certificate}
+This section closes a restricted-model prototype exactly. Its underlying geometry is classical binary-quartic catalecticant geometry.
+
+Let
+\[
+ p=ax^4+4bx^3y+6cx^2y^2+4exy^3+fy^4,
+ \quad J(p)=acf+2bce-ae^2-b^2f-c^3.
+\]
+For $p=c_1\ell_1^4+c_2\ell_2^4$, the $3\times3$ Hankel/catalecticant matrix has rank at most two, so $J(p)=0$. On
+\[
+ \cH=\Sym^4(\Sym^4\C^2),\qquad\dim\cH=70,
+\]
+the degree-four equations $J\cdot W^*$ form a five-dimensional irreducible module of type $(10,6)$. This type occurs with ambient multiplicity two: the ideal occupies one specific line of its multiplicity plane.
+
+Use four colors of two variables. Let
+\[
+ E_{ij}=\sum_{a=1}^4z_i^{(a)}\partial_{z_j^{(a)}},\quad
+ C_2=E_{11}^2+E_{22}^2+E_{12}E_{21}+E_{21}E_{12}.
+\]
+Its eigenvalues on $\cH$ are $272,212,188,168,140,128$, with highest-weight multiplicities $1,1,1,2,2,1$. The desired type has $C_2=140$, so
+\[
+ P_{140}=\prod_{c\in\{272,212,188,168,128\}}\frac{C_2-cI}{140-c}.
+\]
+Besides $O$, introduce the overlapping three-color operator
+\[
+ Q=\sum_{\substack{a,b,c\in[4]\\\text{pairwise distinct}}}
+ F_{ab}F_{ba}F_{ac}F_{ca}.
+\]
+Both are Hermitian, preserve equal color degree, commute with $\GL_2$, and are $S_4$-invariant. In a highest-weight multiplicity basis $(v,u)$ with Fischer metric proportional to $\operatorname{diag}(1,11)$, exact rational calculation gives
+\[
+ O=\begin{pmatrix}1188&396\\36&1548\end{pmatrix},\qquad
+ Q=\begin{pmatrix}1782&-198\\-18&1218\end{pmatrix}.
+\]
+The basis vector $v$ is the Riesz vector of $Ja$ up to scale, and $u=(O-1188I)v/36$. Therefore
+\[
+ \boxed{A=P_{140}\frac{O+2Q-3984I}{768}}
+\]
+is the orthogonal projector onto the entire five-dimensional module $J\cdot W^*$: in that multiplicity plane it is $\operatorname{diag}(1,0)$. The full 70-dimensional matrix is exactly Fischer-self-adjoint, idempotent, and rank five.
+
+The orientation matters. The two $O$ eigenvalues on the plane are $1152,1584$, but $v$ overlaps both eigenlines. No scalar function of $O$ alone can produce this ideal projector. The noncommuting probe $Q$ resolves the missing orientation. The Casimir projection also contributes global multi-color structure.
+
+\begin{proposition}[Exact scalar identity and first target violation]
+For every complex binary quartic,
+\[
+ \boxed{\ip{p^{\otimes4}}{Ap^{\otimes4}}
+ =\frac{2985984}{7}|J(p)|^2\|p\|_F^2.}
+\]
+It vanishes on every sum of at most two fourth powers. For
+\[
+ q=(x+y)^2(x-y)^2=x^4-2x^2y^2+y^4,
+\]
+$J(q)=-8/27$, $\|q\|_F^2=64$, and
+\[
+ \frac{\ip{q^{\otimes4}}{Aq^{\otimes4}}}{\|q\|_F^8}=\frac17.
+\]
+\end{proposition}
+\begin{proof}
+Let $c_0,\ldots,c_4$ denote raw monomial coefficients. The five Riesz vectors of $Jc_j$ have pairwise orthogonal weights and squared norms
+\[
+ \left(\frac7{71663616},\frac7{17915904},\frac7{11943936},
+ \frac7{17915904},\frac7{71663616}\right).
+\]
+The orthogonal projector therefore evaluates to $|J(p)|^2\sum_j|c_j|^2/\|\operatorname{Riesz}(Jc_j)\|^2$. Each reciprocal equals $(2985984/7)(4-j)!j!$, proving the formula. Independent code constructs these five vectors directly and compares all 70 rational matrix columns with the oscillator expression. Substitution gives $1/7$.
+\end{proof}
+
+This gives a genuine permanent-family violation: substitute
+\[
+ X=\operatorname{diag}(x+y,x+y,x-y,x-y)
+ \quad\Longrightarrow\quad\per_4(X)=q.
+\]
+Linear specialization preserves the two-power Waring model. Pulling $A$ back along this specialization gives a positive degree-four certificate for $\per_4$ against that model. If desired, compact twirling preserves zero on the entire invariant model and positive target expectation (the identity neighborhood has positive measure). This is a weak restricted-model lower bound; ordinary catalecticants give much stronger Waring lower bounds.
+
+\paragraph{The exact failure under cheap general reuse.}
+The same violating polynomial $q$ has a circuit with only two multiplication gates:
+\[
+ u=(x+y)(x-y),\qquad q=u\cdot u.
+\]
+Thus the successful Waring certificate already fails on a two-gate general DAG. A generic two-term fourth-power sum uses five internal gates, so the model is not an initial segment of the general circuit-cost hierarchy. This explicit counterexample is the principal extension test. Moreover, three multiplication gates compute every binary quartic, leaving no exact general-circuit certificate of any degree at that budget.
+
+The activation of this missing direction under reuse is itself an exact formula. For a quadratic $u=\alpha x^2+2\beta xy+\gamma y^2$,
+\[
+ \boxed{J(u^2)=\frac8{27}(\alpha\gamma-\beta^2)^3.}
+\]
+Thus every nondegenerate quadratic square enters the direction excluded by the two-power model. Pulling back the degree-four equations $J\cdot W^*$ through this square map gives degree-eight equations in the quadratic coefficients, precisely the joint eight-copy lift required by exact frontier gluing.
+
+\subsection{A complete general-cost model: at most two multiplications}
+The previous counterexample points to a different ideal that \emph{does} correspond to a true initial circuit-cost class. Allow arbitrary free affine operations, complex constants, all DAG topologies, reuse and cancellation, but at most two nonscalar multiplications. The degree-four component of any such output has the form
+\[
+ c(\ell_1\ell_2)^2.
+\]
+Indeed, before the first product every quantity is affine. After the first product $g$, every operand at the second product is an affine combination $\alpha g+\ell$; its quartic part is a scalar multiple of $g_{[2]}^2$. In two variables every quadratic factors, so the complete quartic class is exactly
+\[
+ \mathscr Q_2=\{u^2:u\in\Sym^2\C^2\}.
+\]
+This classification is valid with free additions, hence also covers all binary two-internal-gate circuits producing quartics.
+
+Let $H(p)=p_{xx}p_{yy}-p_{xy}^2$ and
+\[
+ T(p)=p_x\,\partial_yH(p)-p_y\,\partial_xH(p).
+\]
+For a homogeneous quadratic $u$, direct differentiation gives
+\[
+ H(u^2)=12\det(H_u)\,u^2,\qquad T(u^2)=0.
+\]
+The classical covariant $T$ \cite{CF} has coefficient degree three, variable degree six, and Schur type $(9,3)=\det^3\otimes\Sym^6\C^2$. This yields a positive, genuine all-topology two-multiplication certificate.
+
+In fact $T(p)=0$ characterizes quadratic squares. If $T=0$ and $p\ne0$, the ratio $H(p)/p$ has zero derivative on the projective line, so $H(p)=\kappa p$. On a chart $p=y^4f(x/y)$, $H(p)=y^4(12ff''-9(f')^2)$. A simple root of $f$ would make $H(p)$ nonzero where $p=0$, a contradiction. Move any root at infinity to a finite chart if needed. A quartic without simple roots has root multiplicities $(4)$ or $(2,2)$, and hence is a quadratic square over $\C$.
+
+More explicitly, on $\Sym^3(\Sym^4\C^2)$, dimension 35, the $\GL_2$ Casimir $K$ has spectrum $156,112,96,84,72$, corresponding respectively to $(12),(10,2),(9,3),(8,4),(6,6)$, each with multiplicity one. The rank-seven orthogonal projector
+\[
+ \boxed{B=P_{(9,3)}=\prod_{c\in\{156,112,84,72\}}\frac{K-cI}{96-c}}
+\]
+annihilates $u^{2\otimes3}$ for every quadratic $u$. Exact polynomial expansion of $u^2$ in three parameters gives 28 independent degree-six coefficient vectors spanning its kernel. This matches the absent $(9,3)$ summand in $\Sym^6(\Sym^2\C^2)$.
+
+With Fischer metrics on both sides, the polarized covariant obeys the exact operator identity
+\[
+ \mathcal T^\dagger\mathcal T=14400 B,\qquad
+ \ip{p^{\otimes3}}{Bp^{\otimes3}}=\frac{\|T(p)\|_F^2}{14400}.
+\]
+It is checked independently from the full coefficient map and from its Hilbert--Schmidt norm $100800=7\cdot14400$; the target type has dimension seven.
+
+For $p=x^4+y^4$,
+\[
+ T(p)=1152(x^5y-xy^5)\ne0,\qquad
+ \frac{\ip{p^{\otimes3}}{Bp^{\otimes3}}}{\|p\|_F^6}=\frac15.
+\]
+The two-multiplication lower bound is therefore violated, while factoring $x^4+y^4$ into four complex linear forms supplies a three-multiplication upper bound. Thus
+\[
+ \boxed{\mathrm{MC}_{\C}(x^4+y^4)=3.}
+\]
+Independent exact implementations confirm the 35-dimensional projector and target norm $110592/5$ versus total norm $110592$. This is a complete finite general-circuit FRO calculation, not a new asymptotic lower bound. A diagonal linear specialization of $\per_4$ to its four linear factors gives the same permanent-family violation. The general Hessian bound already gives a stronger lower bound for $\per_4$ itself; the value here is the fully explicit arithmetic-operation-to-representation chain.
+
+\section{Three-copy Wick information: real distinction, insufficient obstruction}
+The multiplication map $M_D:p^{\otimes D}\mapsto p^D$ obeys
+\[
+ M_D^\dagger M_D=\frac{(dD)!}{(d!)^D}P_{(dD)}.
+\]
+The normalized top-sector weight for determinant/permanent is therefore $\mathbb E|p(G)|^{2D}/(nD)!$. Exact moments \cite{Nezami} give
+\[
+ \mathbb E|\per_3(G)|^6=8784,\qquad\mathbb E|\det_3(G)|^6=8640,
+\]
+and top weights $61/2520$ versus $1/42$, a gap $1/2520$. They agree at two copies, consistently with the full no-go theorem.
+
+There is a stronger finite check. At $d=D=3$, the plethysm is multiplicity-free and the exact weights are
+\[
+\begin{array}{c|ccccc}
+\lambda &(9)&(7,2)&(6,3)&(5,2,2)&(4,4,1)\\\hline
+\per_3&61/2520&59/280&244/945&109/378&59/270\\
+\det_3&1/42&3/14&16/63&2/7&2/9
+\end{array}
+\]
+Every entry is positive. Hence the $\GL_9$-cyclic spans of both three-copy vectors are the whole $\Sym^3(\Sym^3\C^9)$. No homogeneous cubic coefficient equation can separate $\per_3$ from the complete $\GL_9$ determinant orbit. Different spectral weights still do not imply a missing direction. The exact Casimir-projector script checks all five weights and additional mixed moments.
+
+For an exponent matrix $B$ with row and column sums $D$, let $N_\pm(B)$ count ordered decompositions into $D$ permutation matrices of positive/negative product sign. Gaussian orthogonality gives
+\[
+ \mathbb E|\per_n(G)|^{2D}-\mathbb E|\det_n(G)|^{2D}
+ =4\sum_B B!\,N_+(B)N_-(B).
+\]
+For $n=D=3$ the all-ones exponent matrix has six factorizations of each sign, producing the gap $144$. These are exact matching-factorization collisions hidden by all two-copy invariant statistics.
+
+However, $P_{(dD)}q^{\otimes D}\ne0$ for every nonzero $q$, because $q^D\ne0$. Any nonempty invariant circuit model therefore contains the whole top irreducible component in its span. This moment statistic cannot yield an exact kernel there. A related coordinate certificate $[\prod_{i,j=1}^3x_{ij}]p^3$ gives $12$ for permanent and $0$ for determinant, but after the invertible substitution $y_{ii}=\sum_jx_{ij}$, $y_{ij}=x_{ij}$ for $i\ne j$, the easy polynomial $\det_3(Y)$ gives $120$. Coordinate cancellation is not a universal circuit equation.
+
+An independent normal-ordered six-exchange three-color test also distinguishes the targets: its expectation is $2/3$ for normalized $\per_3^{\otimes3}$ and zero for $\det_3^{\otimes3}$. It is indefinite and does not annihilate determinant: the squared output norms are respectively $2984$ and $2976$. Squaring it therefore does not turn the zero expectation into a vanishing certificate. The exact script records this distinction.
+
+\section{What has closed, and the next missing theorem}
+\begin{center}\small
+\begin{tabular}{p{0.31\linewidth}p{0.59\linewidth}}
+\toprule
+Result & Status and implication\\\midrule
+Kernel/multiplicity hierarchy & Exact equivalence to border nonmembership; no algorithmic shortcut assumed.\\
+Joint arithmetic gluing & Exact for shared parameters; marginal Grams alone do not close.\\
+Degree window & Low-$D$ saturation; some polynomial-$D$ kernels exist for each polynomial budget; permanent overlap open.\\
+Universal Hessian probe & Known all-topology $\lceil n^2/2\rceil$ multiplication lower bound reconstructed.\\
+Pair-color limitation & All invariant two-copy data agree for det/per; pair-additive probes cannot finish the separation.\\
+Binary-quartic projector & Explicit bounded exchange words resolve an actual ideal direction; two-power model separated.\\
+General-cost quartic class & At most two multiplications gives exactly quadratic squares; a rank-seven three-copy projector proves $\mathrm{MC}(x^4+y^4)=3$.\\
+Asymptotic extension & No superpolynomial general-circuit bound obtained.\\\bottomrule
+\end{tabular}
+\end{center}
+
+The next theorem must control a scale-indexed family of multiplicity subspaces under \emph{both} coherent addition and multiplication with reuse, not only an individual decomposition resource. A sound over-approximation $\widehat{\cR}_{\lambda,s,D}$ must contain every allowed topology range. It is useful only if a specified component of $\per_n^{\otimes D}$ is provably outside it. The two-gate quartic example is a mandatory local test for any proposed closure rule.
+
+The exact remaining global implication is
+\[
+ \left[\forall k\ \exists^\infty n\ \exists D,\lambda:
+ P_\lambda\per_n^{\otimes D}\notin V_\lambda\otimes\widehat{\cR}_{\lambda,n^k,D}\right]
+ \ \Longrightarrow\ \mathrm{VP}\ne\mathrm{VNP}.
+\]
+No instance of this condition at superpolynomial circuit strength has been proved in this round. A depth-four alternative must beat $n^{O(\sqrt n)}$ depth reduction, requiring $n^{\omega(\sqrt n)}$ for the appropriate model \cite{Tavenas}. Representation conversion alone is known to preserve many existing certificate strengths \cite{Meta}; occurrence and rank barriers must be checked at their actual scope \cite{Occurrence,Rank}.
+
+\section{Reproducibility and scope of verification}
+All finite checks use integer or rational arithmetic with the Python standard library. The package includes: the 70-dimensional balanced-operator projector; an independent coefficient/Riesz construction and all-column comparison; determinant/permanent moments and termwise parity gaps; exact flattened RDM Gram identities for $n=2,3,4$; permanent Hessians at $\mathbf1$ for $n=2,3,4,5$; the GL shear counterexample; and the normal-ordered three-color contraction. Exact checks support the stated finite identities. The general proofs above supply the parameter-uniform statements. No numerical or symbolic computation is presented as a proof of VP$\ne$VNP.
+
+\begin{thebibliography}{12}\small
+\bibitem{Raz} R. Raz, \emph{Elusive Functions and Lower Bounds for Arithmetic Circuits}, Theory of Computing 6 (2010), 135--177. Propositions 2.3, 2.8, 3.2, 3.3. \url{https://www.theoryofcomputing.org/articles/v006a007/v006a007.pdf}.
+\bibitem{LM} J. M. Landsberg and L. Manivel, \emph{On the projective geometry of rational homogeneous varieties}, Comment. Math. Helv. 78 (2003), 65--100, Lemma 2.2. \url{https://ems.press/content/serial-article-files/42952}.
+\bibitem{LO} J. M. Landsberg and G. Ottaviani, \emph{Equations for secant varieties of Veronese and other varieties}, arXiv:1111.4567. \url{https://arxiv.org/abs/1111.4567}.
+\bibitem{Nezami} S. Nezami, \emph{Permanent of random matrices from representation theory: moments, numerics, concentration, and comments on hardness of boson-sampling}, arXiv:2104.06423v1, Sections 4.6 and 6. \url{https://arxiv.org/html/2104.06423v1}.
+\bibitem{CKW} X. Chen, N. Kayal, A. Wigderson, \emph{Partial Derivatives in Arithmetic Complexity and Beyond}, Foundations and Trends in TCS 6 (2010/2011). \url{https://www.math.ias.edu/~avi/PUBLICATIONS/ChenKaWi2011.pdf}.
+\bibitem{Guo} J. Guo, \emph{An $n^2\log\log n$ Lower Bound for Permanent Circuits with Valid Division}, arXiv:2609.29568v2. Remark 6.5 explicitly records the elementary Hessian benchmark; stronger claims are not independently audited here. \url{https://arxiv.org/html/2609.29568v2}.
+\bibitem{Meta} M. van den Berg, P. Dutta, F. Gesmundo, C. Ikenmeyer, V. Lysikov, \emph{Algebraic metacomplexity and representation theory}, arXiv:2411.03444v2. \url{https://arxiv.org/html/2411.03444v2}.
+\bibitem{Tavenas} S. Tavenas, \emph{Improved bounds for reduction to depth 4 and depth 3}, arXiv:1304.5777v2, Theorems 3.1--3.2. \url{https://arxiv.org/html/1304.5777v2}.
+\bibitem{Occurrence} P. B\"urgisser, C. Ikenmeyer, G. Panova, \emph{No occurrence obstructions in geometric complexity theory}, arXiv:1604.06431v3. \url{https://arxiv.org/abs/1604.06431}.
+\bibitem{Rank} K. Efremenko, A. Garg, R. Oliveira, A. Wigderson, \emph{Barriers for Rank Methods in Arithmetic Complexity}, arXiv:1710.09502. \url{https://arxiv.org/abs/1710.09502}.
+\bibitem{CF} J. E. Cremona and T. A. Fisher, \emph{On the equivalence of binary quartics}, Sections 1 and 3, classical quartic and sextic covariants and their transformation laws. \url{https://johncremona.github.io/papers/quartequiv.pdf}.
+\end{thebibliography}
+\end{document}

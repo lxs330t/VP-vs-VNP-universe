@@ -1,0 +1,35 @@
+{
+  "status": "pass",
+  "lean_execution": false,
+  "upstream_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+  "source_lean_files": 0,
+  "source_lean_lines": 0,
+  "surface_placeholders_or_custom_axioms": null,
+  "source_text_verified_in_this_run": false,
+  "declarations": {},
+  "kappa_parameter_check_range": [
+    128,
+    1000000
+  ],
+  "n_parameter_check_range": [
+    1936,
+    200000
+  ],
+  "asymptotic_D_over_n_squared": "1/34596",
+  "asymptotic_delta_over_n": "1/31",
+  "source_sha256": {},
+  "upstream_licenses": {
+    "LICENSE": "Apache-2.0",
+    "lean/LICENSE": "Apache-2.0"
+  },
+  "upstream_toolchain": "leanprover/lean4:v4.34.1",
+  "auxiliary_sha256": {
+    "manuscript.pdf": "9eb71358fe8d9e08b450286ec6f40cb9f1452f3a49ed7801429485c2676526a6",
+    "upstream_LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "upstream_lean_LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "upstream_lean_lean-toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b",
+    "upstream_lean_lakefile.lean": "4cca977ebece444b6c999d99755c1ad3c93119bafc127ea761f7f703c7279e74",
+    "upstream_lean_lake-manifest.json": "cf6105a25d9dca2f166b241d9191bd12c7e13305890dc9c4d0952351cccc0794"
+  },
+  "notes": "Finite checks supplement symbolic proof. Source-text scan is not Lean executable verification."
+}

@@ -1,0 +1,49 @@
+\section{文献核查、迁移条件与证据边界}
+\label{sec:literature}
+
+本轮首先核查代数复杂性、张量渐近谱、量子边缘问题、准局部稳定化和短接算子的原始文献。以下列出真正进入推导或排除错误迁移的接口。日期截止 2026 年 11 月 5 日；对于预印本，使用下列列明的版本。没有将搜索摘要中尚未核查的定理当作证明输入。
+
+\subsection{进入本轮定理的主要外部输入}
+
+\paragraph{GHZ 蒸馏。}
+Vrana--Christandl 的定理把 GHZ shares 的渐近 SLOCC 蒸馏率与超图最小割联系起来\cite{VranaChristandl2017}。本轮只需环图的特例：环形 EPR 网络的渐近 subrank 达到每方局部维数 $q^2$。这给出了从环形 EPR 网络到同格式 GHZ 因子的\emph{渐近}支配，随后才得到原图的谱点校准。Christandl--Vrana--Zuiddam 的 Theorem 1.44 也明确陈述环图的 subexponent 为 $2$\cite{ChristandlVranaZuiddam2019}。这些结论没有提供一般平衡分解的单次算法。
+
+\paragraph{高阶量子泛函。}
+Botero--Christandl--Fraser--Leigh--Nieuwboer 的 v2（2026-09-18）区分上、下量子泛函，并研究它们与通用谱点的关系\cite{BoteroEtAl2026}。本文使用的准确接口是 Proposition 2.13 的上泛函次可加性、Proposition 3.2 的熵与展平秩夹逼，以及 Proposition 4.3 的谱点延拓。不能把下泛函的超可加性当作项数下界所需的次可加性。本文的图张量和用于校准的 EPR 原子具有平坦边缘，正是这些接口能够安全使用的原因。
+
+\paragraph{短接算子。}
+正算子的短接与广义 Schur 补属于经典理论\cite{Anderson1971,AndersonTrapp1975}。本报告重新证明所用有限维公式，应用到共同支持合成映射上。新增的研究内容是把它与图目标的统一压缩结合，而非将 Schur 补本身当成新发现。
+
+\paragraph{对角 partition rank。}
+Naslund 的 Lemma 11 给出对角张量的 partition rank 等于非零对角元素数\cite{Naslund2020}。本报告的假阳性构造通过局部限制得到对角张量，因而能证明其原分解最小；正文同时给出所需的简短归纳证明。
+
+\subsection{有启发但不能直接替代所需成本下界的接口}
+
+\paragraph{准局部支撑闭包。}
+Karuvade--Johnson--Ticozzi--Viola 的 Definition II.4 和 Theorem III.1 讨论由边缘支撑交得到的 DQLS 子空间\cite{KaruvadeEtAl2019}。它与本轮固定定向的局部误差闭包形式相同，帮助辨认部分迹支撑留下了什么信息。该框架本身并不对任意复抵消分解给出低项数界。
+
+\paragraph{纯态边缘问题的完整层级。}
+Yu 等人的 Theorems 1--2 通过可分性与对称多副本条件刻画纯态边缘兼容性\cite{YuEtAl2021}。完整层级意味着全部层数共同充分，并不意味着在我们的 $k,n,r$ 范围内已有多项式规模的充分层。这里还要处理非归一化的抵消系数；把系数人为约束成归一化概率，会删掉原问题允许的分解。
+
+\paragraph{partition rank 与电路。}
+Brand--Kaski--Wang 的 Theorem 2 给出次数为 $d$ 的张量多项式的两单块指标
+\[
+R_{d-2,1,1}(f)\le(d+1)^2d(d-1)L(f),
+\]
+其中 $L$ 是乘法复杂度\cite{BrandKaskiWang2026}。这是有用的次数依赖接口。但若图中有相邻边 $e=uv$、$f=vw$，则
+\[
+T_{H,n}=\sum_{a,b,c\in[n]}X^{(e)}_{ab}X^{(f)}_{bc}\,G_{abc}(X^{\rm rest}),
+\]
+故该指标至多 $n^3$。因此需要增长块大小的平衡指标，而不能直接用这个两单块指标替换式 (52)。本报告的电路到平衡分解归约另在附录自足证明。
+
+\paragraph{多模态 Kronecker 复用。}
+Brand 等人的多模态研究严格区分普通 tensor rank、算术电路复杂性与 Kronecker 乘法\cite{BrandEtAl2026}。本轮出现了同样重要的资源区分：两个沿不同切分为乘积的张量，其 Kronecker 积不再沿任何允许切分为乘积。因此不能由渐近谱支配推出平衡 partition rank 的小上界。
+
+\paragraph{图张量的其他渐近谱技术。}
+Zhou 的 arXiv:2610.34273v2（2026-11-03）研究加权图张量及完全正覆盖\cite{Zhou2026}。其渐近普通秩上界和共享腿分离技术不直接提供本问题的任意平衡切分下界。相关分离步骤要求预先存在相容的块标签；一般复系数抵消之和并不自带这些标签。本文没有将该预印本的结论用于下界证明。
+
+\subsection{新推导的可复核性与目前的结论强度}
+
+本轮证明的每个应用步骤都写出所使用的线性空间、格式、秩预算和参数损失。生成森林、分数容量极点、图支撑压缩、共同系数投影等推导经独立检查；附录中的有限维程序只核对具体恒等式和边界例，不承担一般证明。
+
+一般式 (52) 的超多项式下界仍未出现。谱点能力上限定理也没有否定所有谱技术：它针对指定的通用渐近谱点及非负组合、通过普通和次可加性与允许单项的统一最大值计费所得的证书。保留支撑位置、共同系数及目标相关 Gram 几何的探针仍在其范围之外。

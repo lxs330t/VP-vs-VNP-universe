@@ -1,0 +1,22 @@
+[
+  {
+    "check": "check_forward_completion.py",
+    "passed": true,
+    "seconds": 1.55
+  },
+  {
+    "check": "check_functor.py",
+    "passed": true,
+    "seconds": 3.109
+  },
+  {
+    "check": "verify_graph_high_order.py",
+    "passed": true,
+    "seconds": 3.589
+  },
+  {
+    "check": "literature_check.py",
+    "passed": true,
+    "seconds": 0.336
+  }
+]

@@ -1,0 +1,176 @@
+\section{本轮核心：前向来源的预算与相容完成}
+\label{sec:completion}
+
+\subsection{单侧来源的准确最小值}
+\begin{definition}
+对非零 $p\in\HH_E$，称一族子空间 $(\UU_S)_{S\subseteq E}$ 为前向来源族，如果
+\begin{equation}
+\UU_\varnothing=\C,\qquad \UU_E=\C p,\qquad
+\UU_T\subseteq\sum_{e\in T}\HH_e\otimes\UU_{T-e}
+\quad(\varnothing\ne T\subseteq E).
+\label{eq:forward-family}
+\end{equation}
+允许中间来源为零。预算为 $R_{\UU}=\sum_S\dim\UU_S$。
+\end{definition}
+
+\begin{theorem}[前向来源已经给出完整计算]
+\label{thm:forward}
+对每个非零组多线性 $p$，
+\begin{equation}
+\boxed{\beta(p)=
+\min_{\UU\text{ 满足 }\eqref{eq:forward-family}}
+\sum_S\dim\UU_S.}
+\label{eq:forward-min}
+\end{equation}
+更具体地，任意满足 \eqref{eq:forward-family} 的来源族都构造出恰有
+$R_{\UU}$ 个状态的实际程序；其全部转移、前向和后向响应可由
+$O(NR_{\UU}^2)$ 个标量算术门联合生成。
+\end{theorem}
+\begin{proof}
+设 $r_S=\dim\UU_S$，为每个非零 $\UU_S$ 选基列 $u_S=(u_{S,1},\ldots,u_{S,r_S})^{\mathsf T}$，且令 $u_\varnothing=1,u_E=p$。包含关系逐基向量给出复常数
+$b_{T-e,e;i,j,a}$，使
+\begin{equation}
+u_{T,i}=\sum_{e\in T}\sum_{a=1}^{\dim\HH_e}
+\sum_{j=1}^{r_{T-e}}
+b_{T-e,e;i,j,a}\,X^{(e)}_a u_{T-e,j}.
+\label{eq:basis-expansion}
+\end{equation}
+将这些常数作为 $B_{T-e,e}(X_e)$ 的矩阵系数。按 $|T|$ 归纳，从源实际计算得到的前向向量就是 $u_T$：空类型成立，递推步恰为 \eqref{eq:basis-expansion}。因此终点输出精确等于 $p$，总状态数为 $R_{\UU}$，证明 $\beta(p)\le R_{\UU}$。
+
+这一步没有使用任何预先指定的 $h_S,\WW_S,F_S$，也不需要检查层障碍。反向响应由有限 DAG 上的 \eqref{eq:bwd} 自动存在。
+
+反过来，从任意计算 $p$ 的实际程序取
+$\UU_S=\Span\{u_{S,i}\}_i$。前向递推立即给出 \eqref{eq:forward-family}，
+且 $\dim\UU_S\le\rho_S$。对所有程序取最小，即得反向不等式。
+
+可选转移的标量系数个数为
+\[
+P=\sum_{S,e}\dim\HH_e\,r_Sr_{S+e}
+\le N R_{\UU}^2.
+\]
+先联合计算全部线性形式矩阵，再按正向、反向拓扑顺序各作一次矩阵--向量乘加，两遍皆为 $O(P)$ 标量门。不存在展开所有路径的阶乘损失。这里计精确域运算；没有声称能从简洁电路免费找出所有来源线性关系。
+\end{proof}
+
+定理是从既有递推直接推出的结构等价，不作历史首创性声明。其意义是校准（24）的量词，而不是把一个等价优化量当作新数值下界。
+
+\subsection{为什么必须再处理最小支持}
+即使所选 $u_S$ 是基，自动算出的 $h_S$ 仍可能线性相关。此时原始节点
+$h_Su_S$ 的秩可能小于 $r_S$，原始边流未必落在该节点的\emph{最小}两侧支持张成的空间。不能省略这一步。
+
+\begin{lemma}[逐节点语义压缩，既有结论的自含证明]
+\label{lem:compression}
+任意非零输出的分类程序，可在逐类型状态维数均不增加的条件下，改成前向坐标和后向坐标分别线性独立的程序。它保持交换输出，但不必保持原词提升、原节点张量或原来源空间。
+\end{lemma}
+\begin{proof}
+若节点 $S$ 的后向坐标只张成 $r'<r$ 维，写
+$h_S=\widetilde h_S Q$，其中 $Q\in\C^{r'\times r}$ 满行秩。
+选 $P\in\C^{r\times r'}$ 满足 $QP=I$。把进入 $S$ 的边矩阵改为
+$QB$，离开 $S$ 的边矩阵改为 $BP$。由于类型严格增加，每条路径至多经过 $S$ 一次。原来所有经过 $S$ 的交换路径贡献为 $h_Su_S$，新的为
+\[
+h_SPQu_S=\widetilde h_SQPQu_S=h_Su_S.
+\]
+不经过 $S$ 的贡献未变，故总输出不变，状态数由 $r$ 减到 $r'$。
+
+若前向坐标相关，写 $u_S=P\widetilde u_S$，取 $QP=I$ 并作同样替换，则
+$h_SPQu_S=h_SP\widetilde u_S=h_Su_S$。源汇因输出非零而无需压缩。
+重复执行存在的非平凡压缩，每步使整数总状态数至少减一，故有限步终止。终止时两侧都线性独立。
+
+若此时前后系数矩阵分别为 $A_S,C_S$，它们满列秩，且
+$\Flat_S(h_Su_S)=A_SC_S^{\mathsf T}$。左因子单射、右因子满射，乘积秩等于状态维数。于是这些响应和 $G_{S,e}=h_{S+e}B_{S,e}u_S$ 满足原最小支持相容流定义。
+\end{proof}
+
+固定词级数的标准加权自动机最小化处理另一种等价关系；其可达性和可观测性背景见 \cite[§4]{Kiefer}。上面的压缩允许不同顺序的交换抵消，故以自含证明为准。
+
+\begin{corollary}[预算不增的相容完成]
+\label{cor:completion}
+给定任意节点族 $F_S$，端点为 $p$，记
+$r_S=\rank\Flat_S(F_S)$。若其前向最小来源通过全部 \eqref{eq:forward-family}，
+则存在另一个精确相容流 $(\widetilde F,\widetilde G)$，满足
+\begin{equation}
+\rank\Flat_S(\widetilde F_S)\le r_S\qquad\text{对每个 }S.
+\label{eq:rank-completion}
+\end{equation}
+不要求原 $F$ 已通过层和、后向包含或任何 $\omega$ 检查。
+\end{corollary}
+\begin{proof}
+用定理 \ref{thm:forward} 构造状态维数恰为 $r_S$ 的程序，再用引理
+\ref{lem:compression}。每个类型的状态维数只下降；压缩后的节点秩等于该维数，故得 \eqref{eq:rank-completion}。共同转移保证每层 $\omega_j(\widetilde F)=0$。
+\end{proof}
+
+不能额外声称 $\UU(\widetilde F_S)\subseteq\UU(F_S)$。压缩后向依赖时会修改前向响应，而上述结论只需维数预算。
+
+\begin{corollary}[总秩至多 $2R$ 的零和重新配对]
+\label{cor:repair}
+若原节点族还满足每层 $\sum_{|S|=j}F_S=p$，令
+$E_S=F_S-\widetilde F_S$，$R=\sum_Sr_S$。则
+\begin{equation}
+\sum_{|S|=j}E_S=0,\qquad
+E_\varnothing=E_E=0,\qquad
+\boxed{\sum_S\rank\Flat_S(E_S)\le2R.}
+\label{eq:repair}
+\end{equation}
+\end{corollary}
+\begin{proof}
+第一式来自两套层和相同，端点同理。逐切分秩的次可加性给出
+\[
+\rank\Flat_S(E_S)
+\le\rank\Flat_S(F_S)+\rank\Flat_S(\widetilde F_S)
+\le2r_S.
+\]
+对 $S$ 求和即得。
+\end{proof}
+
+\textbf{这没有解决旧标签修正命题。} 这里修正后的节点只保证相容，不保证在任何指定边界顶点集上标签一致。若把后一条件删除，修正预算本来就可以做到线性于 $R$；真正昂贵的要求仍是标签结构，而非一般相容完成本身。
+
+\subsection{（24）的全称逻辑：等价性保持，解释需要收紧}
+固定门槛 $R_\star$。以下陈述等价：
+\begin{enumerate}
+\item $\beta(p)\ge R_\star$。
+\item 任意满足 \eqref{eq:forward-family} 的前向来源预算至少为 $R_\star$。
+\item 任意端点为 $p$、总节点秩小于 $R_\star$ 的节点族，必有某个前向包含失败。
+\item 原（24）：任意这样的节点族，要么层和或单侧检查失败，要么某个 $\omega_j$ 非零。
+\end{enumerate}
+前两项由定理 \ref{thm:forward}。第一项推出第三项是推论 \ref{cor:completion} 的逆否命题；第三项显然推出第四项。若第四项成立而第一项失败，取一个预算小于 $R_\star$ 的实际程序并语义压缩，就得到通过全部检查且所有障碍为零的候选，矛盾。
+
+所以（24）没有被反驳。但若 \eqref{eq:goal29} 为真，那么其低预算候选实际上已经必在某个前向包含上失败。一个已经通过全部前向检查的候选，无论原指定配对多么不相容，都已经证明 $\beta(p)\le R$。这说明：
+\[
+\boxed{\text{指定配对不可实现}\quad\text{不能推出}\quad
+\text{该前向来源预算不能计算输出}.}
+\]
+（24）仍是检验指定候选的重要工具；要把它用于全称下界，必须控制\emph{实际反向递推产生的全部完成}，不能挑出一个坏配对就结束。
+
+\subsection{真实后向完成的参数不是任意的}
+\label{subsec:affine-completion}
+固定前向基 $u$。记 $\kappa_T=\dim\ker\mu_T^+$。每个基向量 $u_{T,i}$ 的展开解集是 $\ker\mu_T^+$ 的一个仿射平移，因此全部前向可行转移形成非空仿射空间
+\begin{equation}
+\mathcal B(\UU,u)\simeq\C^{K_{\UU}},\qquad
+K_{\UU}=\sum_T r_T\kappa_T.
+\label{eq:affine-dimension}
+\end{equation}
+选坐标 $Z$，可写 $B(Z)=B^0+\Delta B(Z)$，其中 $\Delta B$ 对 $Z$ 线性。沿同一门图反向计算得到
+\begin{equation}
+h_S(Z)=\sum_{\text{从 }S\text{ 到 }E\text{ 的有序类型路径}}
+B_{S_{\ell-1},e_\ell}(Z)\cdots B_{S,e_1}(Z).
+\label{eq:back-path}
+\end{equation}
+这里路径为 $S=S_0\subset S_1\subset\cdots\subset S_\ell=E$，$\ell=k-|S|$，且 $h_E=1$，所以矩阵从最后一条边向第一条边依次相乘。各响应系数关于 $Z$ 的总次数至多 $k-|S|$，且对每个转移层的整块参数分别至多一次。输出对所有 $Z$ 恒为 $p$，因为前向基一直不变。
+
+\begin{proposition}[全局最小来源强制所有前向展开都后向独立]
+\label{prop:minimal-observable}
+若 $R_{\UU}=\beta(p)$，则任意 $B\in\mathcal B(\UU,u)$ 的每个 $h_S^B$ 都有线性独立的坐标。故对每个这样的 $B$，原始 $F_S^B=h_S^Bu_S$ 已满足
+\[
+\rank\Flat_S(F_S^B)=r_S,\qquad \omega_j(F^B)=0.
+\]
+\end{proposition}
+\begin{proof}
+若某个 $h_S^B$ 相关，引理 \ref{lem:compression} 在该节点严格减少状态而保持 $p$，与全局最小性矛盾。前向基本已独立，故节点秩等于状态维数，边支持即为最小来源支持。
+\end{proof}
+
+这是从实际共同生成推出的约束，而非假定覆盖性质。不过它仍未给出图目标下界。比如用反向响应的极大子式表示秩下降，则上式只说明这些子式在全部前向参数空间上没有共同零点；尚无来自扩张性的数值排除。不能把这一最小性后果当作已经独立估计的成本不等式。
+
+也不能由此推断 $\kappa_T=0$。作为既有两组最优提升族的校准，取
+$p=x_1y_1+x_2y_2$，$\UU_x=\C x_1,\UU_y=\C y_2$。对任意 $t\in\C$，
+\[
+p=x_1(y_1+t y_2)+y_2(x_2-tx_1).
+\]
+四状态预算是最优的：任意两组程序在中间层给出的矩阵分解表明其状态数至少是 $2+\rank\Flat_x(p)=4$。然而前向展开有自由参数 $t$，两个后向响应对所有 $t$ 都非零。非平凡来源关系与全参数可观测性可以共存。

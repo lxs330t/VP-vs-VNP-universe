@@ -1,0 +1,23 @@
+研究状态 — 2026-11-05
+
+最终目标仍未证明：对显式有界度扩张二分图 H_k，k=Theta(log n)，证明 T_{H_k,n} 的任意平衡切分乘积和分解需要 r=n^{omega(1)} 项。
+
+本轮最强的一般必要条件：
+F=sum_i X_i，rank_{S_i}(X_i)<=r_i，r=sum_i r_i，||F-Psi||<=zeta。
+b=min_balanced boundary_H(S)，u=floor(b/4)，Delta=r*n^{-b/2}。
+对每个 |U|=u，由同一组原始因子的切分支撑，选取与 U 交集较少的一侧，再部分迹并取支撑，构造支撑投影和 S_U、值域投影 Q_U。
+令 H_U=(Q_U-S_U)_+，则 tr(H_U^2)>=n^{boundary_H(U)}*(1-zeta^2-Delta)_+^2。
+E_U=1_(0,sqrt(Delta))(S_U) 满足 tr(rho_barU E_U)>=1-zeta^2-sqrt(Delta)，rank(E_U)>=n^{boundary_H(U)}*(1-zeta^2-sqrt(Delta))_+。
+这些是必要条件，尚未证明低项数不能同时满足。
+
+两个独立缺口：
+1. 无关自由因子和部分迹扩秩能够复制巨量低谱方向；原始 overlap 甚至在最小 concise 唯一切分分解中也可无界。
+2. 即使每个局部预算受 poly(r) 控制，逐块核心维数乘积仍可能付出 r^{Theta(k)}，不足以分离。
+
+足够的强目标：gamma_B(F)<=C(k)*(bpr_B(F)+1)^{a(k)}*||F||，a(k)=o(k)，log C(k)=o(k^2)（在 k~log n 窗口）。例如 C(k)=exp(O(k log k)), a(k)=O(log k) 足够，但本轮未证明。
+
+另一条件性路线：若将一般分解以 C_frag(k)*(r+1)^{a_frag(k)} 的代价变成有界大小因子块，随机加权 flattening 终点给 n^{Omega(log log n)} 下界。该较弱终点需 a_frag(k)=o(log k) 且 log C_frag(k)=o(k log k)。尚无所需一般分片定理。
+
+已闭合校准：四个固定大块的三个 2|2 配对，gamma<=10r^2||F||，新分解<=64r^4+2r 项。不能外推为任意三个切分，更不能外推为任意多切分。
+
+文献状态纠正：Kush ECCC TR26-043 的 Revision 1（2026-05-11）是 Retraction Note，承认关键 Lemma4.1 的条件概率缺口。不得把该文原版全秩 mABP 构造或无条件障碍继续当作已证结论。本包所有新推导不依赖它。

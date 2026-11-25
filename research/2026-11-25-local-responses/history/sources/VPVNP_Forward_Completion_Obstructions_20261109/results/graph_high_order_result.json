@@ -1,0 +1,76 @@
+{
+  "graph": "K_3,3",
+  "n": 2,
+  "groups": 9,
+  "legal_coefficients": 64,
+  "common_boundary_vertices": [
+    1,
+    2
+  ],
+  "m": 2,
+  "ranks": {
+    "1": {
+      "boundary": 5,
+      "rank": 32
+    },
+    "2": {
+      "boundary": 5,
+      "rank": 32
+    },
+    "3": {
+      "boundary": 6,
+      "rank": 32
+    },
+    "12": {
+      "boundary": 5,
+      "rank": 16
+    },
+    "13": {
+      "boundary": 6,
+      "rank": 64
+    },
+    "23": {
+      "boundary": 6,
+      "rank": 64
+    }
+  },
+  "internal_rank_sum": 240,
+  "all_sources_equal": true,
+  "all_node_coefficients_nonnegative": true,
+  "all_single_sided_systems_pass": true,
+  "base_is_compatible": true,
+  "bad_has_full_edge_space_dual_obstruction": true,
+  "duals": [
+    {
+      "alpha": [
+        0,
+        0
+      ],
+      "gap": "1/8"
+    },
+    {
+      "alpha": [
+        0,
+        1
+      ],
+      "gap": "-1/8"
+    },
+    {
+      "alpha": [
+        1,
+        0
+      ],
+      "gap": "-1/8"
+    },
+    {
+      "alpha": [
+        1,
+        1
+      ],
+      "gap": "1/8"
+    }
+  ],
+  "proper_marginal_node_checks": 18,
+  "all_proper_marginals_identical": true,
+  "scope": "actual graph target, high-budget candidate; not a lower-bound counterexample"
+}

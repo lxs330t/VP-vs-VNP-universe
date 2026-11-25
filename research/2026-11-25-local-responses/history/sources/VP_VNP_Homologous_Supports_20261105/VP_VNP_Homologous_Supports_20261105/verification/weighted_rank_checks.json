@@ -1,0 +1,4775 @@
+{
+  "description": "Two small exact consistency checks; not proofs of the general theorems.",
+  "complete_common_rank_profile": {
+    "status": "passed",
+    "prime": 2147483647,
+    "q": 2,
+    "coarse_parties": 4,
+    "coarse_local_dimension": 4,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "party_half_leg_indices": [
+      [
+        0,
+        7
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "number_of_cuts_used": 6,
+    "terms_per_cut": 4,
+    "number_of_common_product_terms": 24,
+    "positive_factor_entry_range": [
+      1,
+      31
+    ],
+    "candidate_coefficient_range": [
+      3543,
+      8862
+    ],
+    "candidate_coefficients_sha256": "17ab27632b0602eb60717e7321a5f53a3e1a9400891074077a88342d0df9c0eb",
+    "successful_seed": 20261105,
+    "attempts": [
+      {
+        "seed": 20261105,
+        "failed_tests": 0
+      }
+    ],
+    "tests_in_complete_family": 256,
+    "matrix_size_histogram": {
+      "1": 16,
+      "2": 64,
+      "4": 96,
+      "8": 64,
+      "16": 16
+    },
+    "all_modular_ranks_full": true,
+    "interpretation": "Nonzero integer determinants modulo a prime certify full rank over Q and C.",
+    "test_results": [
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 1,
+        "candidate_rank_mod_prime": 1,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 1,
+        "candidate_rank_mod_prime": 1,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 1,
+        "candidate_rank_mod_prime": 1,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 1,
+        "candidate_rank_mod_prime": 1,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 1,
+        "candidate_rank_mod_prime": 1,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 1,
+        "candidate_rank_mod_prime": 1,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 1,
+        "candidate_rank_mod_prime": 1,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 1,
+        "candidate_rank_mod_prime": 1,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 1,
+        "candidate_rank_mod_prime": 1,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 1,
+        "candidate_rank_mod_prime": 1,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 1,
+        "candidate_rank_mod_prime": 1,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 1,
+        "candidate_rank_mod_prime": 1,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 1,
+        "candidate_rank_mod_prime": 1,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 1,
+        "candidate_rank_mod_prime": 1,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 1,
+        "candidate_rank_mod_prime": 1,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 1,
+        "candidate_rank_mod_prime": 1,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 2,
+        "candidate_rank_mod_prime": 2,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 4,
+        "candidate_rank_mod_prime": 4,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 8,
+        "candidate_rank_mod_prime": 8,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 16,
+        "candidate_rank_mod_prime": 16,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 16,
+        "candidate_rank_mod_prime": 16,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 16,
+        "candidate_rank_mod_prime": 16,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 16,
+        "candidate_rank_mod_prime": 16,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 16,
+        "candidate_rank_mod_prime": 16,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 16,
+        "candidate_rank_mod_prime": 16,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 16,
+        "candidate_rank_mod_prime": 16,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 16,
+        "candidate_rank_mod_prime": 16,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "matrix_size": 16,
+        "candidate_rank_mod_prime": 16,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "matrix_size": 16,
+        "candidate_rank_mod_prime": 16,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "matrix_size": 16,
+        "candidate_rank_mod_prime": 16,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "matrix_size": 16,
+        "candidate_rank_mod_prime": 16,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "matrix_size": 16,
+        "candidate_rank_mod_prime": 16,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "matrix_size": 16,
+        "candidate_rank_mod_prime": 16,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "matrix_size": 16,
+        "candidate_rank_mod_prime": 16,
+        "target_is_identity_over_integers": true
+      },
+      {
+        "widths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "row_endpoint_sides": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "matrix_size": 16,
+        "candidate_rank_mod_prime": 16,
+        "target_is_identity_over_integers": true
+      }
+    ]
+  },
+  "forest_rank_moment_checks": [
+    {
+      "name": "single_edge",
+      "vertices": 2,
+      "oriented_edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "number_of_edges": 1,
+      "forest_rank": 1,
+      "incidence_rank_over_Q": 1,
+      "L": 8,
+      "enumerated_weight_assignments": 8,
+      "moment_exact_numerator": "255",
+      "moment_exact_denominator": "2048",
+      "moment_decimal": "0.12451171875",
+      "bound_exact": {
+        "rational_part": 3,
+        "sqrt2_coefficient": 2,
+        "denominator": 8
+      },
+      "bound_decimal": "0.7285533905932737622004221810524245196425",
+      "inequality_checked_exactly_in_Q_sqrt2": true,
+      "exponent_histogram": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1
+      }
+    },
+    {
+      "name": "four_parallel_edges_balanced_orientation",
+      "vertices": 2,
+      "oriented_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "number_of_edges": 4,
+      "forest_rank": 1,
+      "incidence_rank_over_Q": 1,
+      "L": 8,
+      "enumerated_weight_assignments": 4096,
+      "moment_exact_numerator": "7863297",
+      "moment_exact_denominator": "33554432",
+      "moment_decimal": "0.2343445122241973876953125",
+      "bound_exact": {
+        "rational_part": 3,
+        "sqrt2_coefficient": 2,
+        "denominator": 8
+      },
+      "bound_decimal": "0.7285533905932737622004221810524245196425",
+      "inequality_checked_exactly_in_Q_sqrt2": true,
+      "exponent_histogram": {
+        "0": 344,
+        "1": 672,
+        "2": 630,
+        "3": 568,
+        "4": 492,
+        "5": 408,
+        "6": 322,
+        "7": 240,
+        "8": 168,
+        "9": 112,
+        "10": 70,
+        "11": 40,
+        "12": 20,
+        "13": 8,
+        "14": 2
+      }
+    },
+    {
+      "name": "triangle_cyclic_orientation",
+      "vertices": 3,
+      "oriented_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "number_of_edges": 3,
+      "forest_rank": 2,
+      "incidence_rank_over_Q": 2,
+      "L": 8,
+      "enumerated_weight_assignments": 512,
+      "moment_exact_numerator": "4385",
+      "moment_exact_denominator": "32768",
+      "moment_decimal": "0.133819580078125",
+      "bound_exact": {
+        "rational_part": 17,
+        "sqrt2_coefficient": 12,
+        "denominator": 64
+      },
+      "bound_decimal": "0.5307900429449553216503166357893183897319",
+      "inequality_checked_exactly_in_Q_sqrt2": true,
+      "exponent_histogram": {
+        "0": 8,
+        "1": 42,
+        "2": 72,
+        "3": 90,
+        "4": 96,
+        "5": 90,
+        "6": 72,
+        "7": 42
+      }
+    },
+    {
+      "name": "triangle_with_parallel_edge",
+      "vertices": 3,
+      "oriented_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "number_of_edges": 4,
+      "forest_rank": 2,
+      "incidence_rank_over_Q": 2,
+      "L": 8,
+      "enumerated_weight_assignments": 4096,
+      "moment_exact_numerator": "9200877",
+      "moment_exact_denominator": "134217728",
+      "moment_decimal": "0.068551875650882720947265625",
+      "bound_exact": {
+        "rational_part": 17,
+        "sqrt2_coefficient": 12,
+        "denominator": 64
+      },
+      "bound_decimal": "0.5307900429449553216503166357893183897319",
+      "inequality_checked_exactly_in_Q_sqrt2": true,
+      "exponent_histogram": {
+        "0": 28,
+        "1": 155,
+        "2": 283,
+        "3": 382,
+        "4": 450,
+        "5": 485,
+        "6": 485,
+        "7": 448,
+        "8": 372,
+        "9": 308,
+        "10": 245,
+        "11": 185,
+        "12": 130,
+        "13": 82,
+        "14": 43,
+        "15": 15
+      }
+    },
+    {
+      "name": "path_three_edges",
+      "vertices": 4,
+      "oriented_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "number_of_edges": 3,
+      "forest_rank": 3,
+      "incidence_rank_over_Q": 3,
+      "L": 8,
+      "enumerated_weight_assignments": 512,
+      "moment_exact_numerator": "16581375",
+      "moment_exact_denominator": "8589934592",
+      "moment_decimal": "0.001930326106958091259002685546875",
+      "bound_exact": {
+        "rational_part": 99,
+        "sqrt2_coefficient": 70,
+        "denominator": 512
+      },
+      "bound_decimal": "0.3867088854806965887033558802630446591795",
+      "inequality_checked_exactly_in_Q_sqrt2": true,
+      "exponent_histogram": {
+        "3": 1,
+        "4": 3,
+        "5": 6,
+        "6": 10,
+        "7": 15,
+        "8": 21,
+        "9": 28,
+        "10": 36,
+        "11": 42,
+        "12": 46,
+        "13": 48,
+        "14": 48,
+        "15": 46,
+        "16": 42,
+        "17": 36,
+        "18": 28,
+        "19": 21,
+        "20": 15,
+        "21": 10,
+        "22": 6,
+        "23": 3,
+        "24": 1
+      }
+    },
+    {
+      "name": "two_disjoint_edges",
+      "vertices": 4,
+      "oriented_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "number_of_edges": 2,
+      "forest_rank": 2,
+      "incidence_rank_over_Q": 2,
+      "L": 8,
+      "enumerated_weight_assignments": 64,
+      "moment_exact_numerator": "65025",
+      "moment_exact_denominator": "4194304",
+      "moment_decimal": "0.0155031681060791015625",
+      "bound_exact": {
+        "rational_part": 17,
+        "sqrt2_coefficient": 12,
+        "denominator": 64
+      },
+      "bound_decimal": "0.5307900429449553216503166357893183897319",
+      "inequality_checked_exactly_in_Q_sqrt2": true,
+      "exponent_histogram": {
+        "2": 1,
+        "3": 2,
+        "4": 3,
+        "5": 4,
+        "6": 5,
+        "7": 6,
+        "8": 7,
+        "9": 8,
+        "10": 7,
+        "11": 6,
+        "12": 5,
+        "13": 4,
+        "14": 3,
+        "15": 2,
+        "16": 1
+      }
+    },
+    {
+      "name": "four_cycle",
+      "vertices": 4,
+      "oriented_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "number_of_edges": 4,
+      "forest_rank": 3,
+      "incidence_rank_over_Q": 3,
+      "L": 8,
+      "enumerated_weight_assignments": 4096,
+      "moment_exact_numerator": "2103041",
+      "moment_exact_denominator": "33554432",
+      "moment_decimal": "0.0626755058765411376953125",
+      "bound_exact": {
+        "rational_part": 99,
+        "sqrt2_coefficient": 70,
+        "denominator": 512
+      },
+      "bound_decimal": "0.3867088854806965887033558802630446591795",
+      "inequality_checked_exactly_in_Q_sqrt2": true,
+      "exponent_histogram": {
+        "0": 8,
+        "1": 84,
+        "2": 254,
+        "3": 468,
+        "4": 668,
+        "5": 796,
+        "6": 794,
+        "7": 604,
+        "8": 168,
+        "9": 112,
+        "10": 70,
+        "11": 40,
+        "12": 20,
+        "13": 8,
+        "14": 2
+      }
+    }
+  ]
+}

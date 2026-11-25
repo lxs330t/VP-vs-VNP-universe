@@ -1,0 +1,242 @@
+\section{正面结果：公式中的部分一致性可以无损传到前沿}
+\label{form:section}
+
+本节给出一项能够闭合的重组定理。它允许复系数及加法抵消，也允许某些顶点上的非法中间项；需要的额外条件是：在一个固定顶点集上，每个门输出都局部一致。公式中可以向下传播闭合标签而不增加运算门数。对有复用的 DAG，成本则转化为不同标签上下文的克隆；下文给出这一克隆数量及其线性张成维数都可能很大的精确反例。
+
+\subsection{零代入与单次乘法的固定标签}
+\label{form:restriction}
+
+对 $S\subseteq E$ 和 $\alpha:U\to[n]$，$U\subseteq V(S)$，令
+$R^S_\alpha$ 为如下普通变量代入：对于 $e=uv\in S$，若 $X^{(e)}_{ab}$ 在某个属于 $U$ 的端点上与 $\alpha$ 不符，就将该变量置零；其余变量保持不变。它是多项式环同态，也是在 $\HH_S$ 上保留指定标签的坐标投影。
+
+以下固定一个顶点集 $G\subseteq V$。称一个门在 $G$ 上局部一致，是指其每个非零系数单项式在 $G$ 中每个顶点的所有已出现 incidence 上使用相同标签；$G$ 之外不作要求。
+
+\begin{lemma}[单次乘法在共享顶点处固定标签]
+\label{form:one-product}
+设 $A\in\HH_S$、$B\in\HH_T$ 非零，$S\cap T=\varnothing$，且 $A,B,AB$ 均在 $G$ 上局部一致。则对
+\[
+I=G\cap V(S)\cap V(T)
+\]
+存在唯一标签元组 $\lambda:I\to[n]$，使 $A$ 和 $B$ 的全部非零单项式都在 $I$ 的所有 incidence 上使用 $\lambda$。
+\end{lemma}
+\begin{proof}
+不交变量组使乘积单项式的两侧分解唯一，其系数是对应两个非零系数的乘积，所以不存在这一次乘法内部的配对抵消。固定 $v\in I$，若两侧可能标签集合为非空 $L_A,L_B$，则乘积在 $v$ 一致要求
+\[
+L_A\times L_B\subseteq\{(a,a):a\in[n]\}.
+\]
+因此两集合均为同一个单点。各顶点分别应用这一结论即得联合赋值 $\lambda$。内部多个 incidence 已由两侧的局部一致性保证同标。
+\end{proof}
+
+\subsection{公式的标签下推定理}
+\label{form:normalization}
+
+\begin{theorem}[部分局部一致公式的无损重组]
+\label{form:normalization-thm}
+设 $\mathcal F$ 是大小 $M$、根类型为 $E$ 的语法组多线性公式，每个门输出都在固定集合 $G$ 上局部一致。先将语义为零的子树替成带原类型的零输入，再对各个叶出现位置分别作变量零代入及删除零分支，可以得到不超过 $M$ 个运算门的新公式 $\mathcal F^\sharp$，计算同一输出，且每条非零 parse tree 的单项式都在 $G$ 上一致。
+\end{theorem}
+\begin{proof}
+语义零子树的替换不增加门数。此后对每个非零乘法门 $g=ab$，引理 \ref{form:one-product} 给出
+\[
+I_g=G\cap V(S_a)\cap V(S_b),\qquad
+\lambda_g:I_g\to[n].
+\]
+用递归过程 $\operatorname{Norm}(g,\alpha)$ 处理门 $g$ 的子公式，其中 $\alpha$ 记录祖先已施加的标签，只保留触及 $S_g$ 的部分。
+\begin{enumerate}
+\item 在变量叶处执行 $R^{S_g}_\alpha$，返回该变量或零；常数保持不变。
+\item 若 $g=a+b$，返回
+\[
+\operatorname{Norm}(a,\alpha)+\operatorname{Norm}(b,\alpha).
+\]
+\item 若 $g=ab$，且 $\alpha$ 与 $\lambda_g$ 冲突，返回零。否则令
+\[
+\alpha_a=(\alpha|_{V(S_a)})\cup\lambda_g,
+\qquad
+\alpha_b=(\alpha|_{V(S_b)})\cup\lambda_g,
+\]
+返回
+\[
+\operatorname{Norm}(a,\alpha_a)\operatorname{Norm}(b,\alpha_b).
+\]
+\end{enumerate}
+根调用 $\operatorname{Norm}(o,\varnothing)$。
+
+逐门归纳证明其输出是 $R^{S_g}_\alpha F_g$，其中 $F_g$ 是原门值。加法情形由线性成立。乘法情形中，原来的 $F_a,F_b$ 已固定 $I_g$ 上的 $\lambda_g$，因此添加这部分限制不改变两子门输出；零代入又与普通乘法交换。若赋值冲突，则整个受限输出本来就为零。于是根输出完全保持。
+
+同时归纳：每个新子公式的非零 parse 单项式都在 $G$ 上局部一致，并满足传入的 $\alpha$。加法只选择一侧 parse。乘法的两子 parse 在内部各自一致，跨两侧的共享顶点又均被限制为 $\lambda_g$，所以乘积仍一致。这证明根的 parse 性质。
+
+公式中每个运算门只有一个父出现位置，因此每个原运算门至多生成一个新运算门。相同变量的不同叶出现位置可以接受不同限制；这是公式结构允许的重组，不要求对整个输入空间作同一个全局代入。故门数不增加。
+\end{proof}
+
+\begin{corollary}[部分一致的平衡前沿与覆盖下界]
+\label{form:pin-cover}
+设 $k\ge4,n\ge2$，上述公式精确计算 $T_{H,n}$。记
+\[
+b_G(H)=\min_{k/3\le|S|\le2k/3}|G\cap\partial_HS|.
+\]
+则 $T_{H,n}$ 可重组为至多 $M$ 个非零平衡乘积项，每项在自身切分的 $G\cap\partial_HS$ 上共同固定标签。因此
+\begin{equation}
+\boxed{M\ge n^{b_G(H)}.}
+\label{form:formula-lower}
+\end{equation}
+\end{corollary}
+\begin{proof}
+先应用定理 \ref{form:normalization-thm}，再取指定乘法槽位的平衡前沿。在公式中，上下文是该门到根的唯一路径上兄弟值的乘积；每个前沿项对应原输出的一组 parse tree。由于所有非零 parse 都在 $G$ 上一致，每个前沿整项也在 $G$ 上一致。对于一个非零 $S/S^c$ 乘积，引理 \ref{form:one-product} 的逐顶点论证迫使它在 $G\cap\partial_HS$ 上强固定共同标签。
+
+停止门次数在 $[k/3,2k/3]$ 内。因为 $k\ge4$，该整数次数至少为二，停止门均为运算门，所以项数 $r\le M$；无需把输入门计入 $M$。每项在全部合法赋值中最多覆盖 $n^{|V|-b_G(H)}$ 个。目标的 $n^{|V|}$ 个合法系数都必须被覆盖，故
+\[
+n^{|V|}\le r n^{|V|-b_G(H)}\le M n^{|V|-b_G(H)}.
+\]
+$G$ 以外的非法项仍允许跨项抵消；证明没有取绝对值或删除这些项。
+\end{proof}
+
+\begin{corollary}[一般公式的坏顶点预算]
+\label{form:bad-vertices}
+设 $k\ge4,n\ge2$。定义 $B(\mathcal F)$ 为曾在某个原门的非零系数单项式中出现标签冲突的顶点之并。对任意精确计算 $T_{H,n}$ 的组多线性公式，
+\begin{equation}
+\boxed{|B(\mathcal F)|\ge b_H-\log_nM.}
+\label{form:bad-budget}
+\end{equation}
+\end{corollary}
+\begin{proof}
+取 $G=V\setminus B(\mathcal F)$。每门在 $G$ 上局部一致，且对每个平衡切分
+\[
+|G\cap\partial_HS|\ge|\partial_HS|-|B(\mathcal F)|\ge b_H-|B(\mathcal F)|.
+\]
+代入式 \eqref{form:formula-lower} 并取对数即可。
+\end{proof}
+
+当 $G=V$ 时，得到每门局部一致公式的 $M\ge n^{b_H}$ 下界；这允许加法中有符号抵消。也可把正规化后公式的常数取模，得到同大小的非负公式，其输出支持恰为目标支持。这个最后的等号使用了 $T$ 包含全部合法单项式：对任意其他合法输出 $F$，只能保证原支持包含于取模后的支持、后者仍包含于合法集，不能排除新增原本互相抵消的合法项。
+
+式 \eqref{form:bad-budget} 对一般公式给出真实限制，但并非大小分离，因为坏顶点数仍可为 $\Theta(k)$。若一个小一般电路经标准平衡化变成 $L^{O(\log k)}$ 大小公式，则当 $L=n^{O(1)}$ 时，这个\emph{新公式}至少有 $b_H-O(\log k)=\Omega(k)$ 个坏顶点。不能把这个结论直接归于原 DAG；平衡化产生的门商可能创造新的冲突。
+
+\subsection{已有乘法深度界时，重组预算可以完全计算}
+\label{form:depth}
+
+\begin{proposition}[部分一致电路的乘法深度预算]
+\label{form:bounded-depth}
+设 $k\ge4,n\ge2$，一个大小 $L$ 的语法组多线性电路精确计算 $T_{H,n}$，每门在同一个顶点集 $G$ 上局部一致。令 $\delta$ 为非标量乘法深度，即根到叶路径上两子门支持均非空的乘法门数的最大值。则存在大小至多
+\begin{equation}
+M\le2[8(L+1)]^{\delta+1}
+\label{form:explicit-unfold}
+\end{equation}
+的同样局部一致公式，进而
+\begin{equation}
+\boxed{
+L+1\ge\frac18\left(\frac{n^{b_G(H)}}2\right)^{1/(\delta+1)}.}
+\label{form:depth-lower}
+\end{equation}
+\end{proposition}
+\begin{proof}
+将连续的加法及标量乘法锥合成为常数系数线性组合。每个线性组合的原子是原变量、常数或先前非标量乘法门的输出，数量至多 $B_0=4(L+1)$。同一锥中各原子类型一致；这些原门值都在 $G$ 上一致，而这一性质定义线性子空间，因此新形成的任意部分和也在 $G$ 上一致。标量线性锥压缩不增加非标量乘法深度。
+
+把所得半无界电路直接展开为公式。令 $F_\delta$ 为一个乘法深度至多 $\delta$ 的线性锥输出所需公式大小的上界。深度零时可直接写出线性形式，故 $F_0\le2B_0-1$。一个线性锥至多包含 $B_0$ 个非标量乘法原子；每个原子有两个深度至多 $\delta-1$ 的输入，另计乘法、系数乘法和求和，得到
+\[
+F_\delta\le2B_0F_{\delta-1}+3B_0-1.
+\]
+解此递推，
+\[
+F_\delta\le (2B_0)^\delta(2B_0-1)
+ +(3B_0-1)\frac{(2B_0)^\delta-1}{2B_0-1}
+ \le4B_0(2B_0)^\delta.
+\]
+代入 $B_0=4(L+1)$ 得式 \eqref{form:explicit-unfold}。公式保留了 $G$ 上的局部一致性，应用推论 \ref{form:pin-cover} 并整理即得式 \eqref{form:depth-lower}。
+\end{proof}
+
+对原 DAG 的坏顶点集 $B(\mathcal C)$，同一证明给出
+\begin{equation}
+|B(\mathcal C)|\ge b_H-(\delta+1)\log_n[8(L+1)]-\log_n2.
+\label{form:dag-bad-budget}
+\end{equation}
+特别地，若 $G=V$ 且 $\delta=O(\log k)$，这一受限模型已经达到用户所需的重组预算，并给出 $L\ge n^{\Omega(k/\log k)}$。一般乘法深度可为 $\Theta(k)$，代入式 \eqref{form:depth-lower} 就只剩固定幂次。
+
+\subsection{为什么普通深度归约不能直接接上}
+\label{form:quotient}
+
+组多线性电路确实可以转换成 $L^{O(\log k)}$ 大小的组多线性公式。Arvind--Raja 的 Theorem~2、Theorem~5 及其证明分别给出保组类型的平衡化与公式/ABP 展开 \cite{arvind-raja}；Kumar--Oliveira--Saptharishi 的 Lemma~4.1 与 Theorem~5.1 明确追踪门商和前沿 \cite{kos}，早期语法多线性版本见 Raz--Yehudayoff 的 Theorem~3.1 \cite{raz-yehudayoff}。这些文献保留的是组类型或变量不交性，不能同时附加图标签一致性。
+
+\begin{example}[九门电路的非法门商]
+\label{form:quotient-counter}
+取三边路径的顺向矩阵 $A,B,D$，必要的边方向转置只是变量重命名。令 $n\ge2$，并计算
+\[
+\begin{aligned}
+g&=(A_{11}+A_{21})-A_{21}=A_{11},\\
+f&=g(B_{11}+B_{12}),\qquad t=A_{11}B_{12},\\
+u&=f-t=A_{11}B_{11},\qquad o=uD_{11}.
+\end{aligned}
+\]
+$t$ 中的 $A_{11}$ 是不经过门 $g$ 的原输入。减法按两门计，整个电路有九门；每个原门非零且局部一致。但将 $g$ 独立替成 $Z$，有
+\[
+o(Z)=[Z(B_{11}+B_{12})-A_{11}B_{12}]D_{11},
+\qquad
+q_g=\frac{\partial o(Z)}{\partial Z}=(B_{11}+B_{12})D_{11}.
+\]
+$q_g$ 在自身 $B,D$ 支持上包含非法项 $B_{12}D_{11}$。因此原门局部一致不保证门商局部一致。
+\end{example}
+
+这也说明本节正面定理与上一轮十三门前沿反例相容。那个例子中，最终乘法 $u\cdot d$ 迫使 $u$ 的一个顶点标签为一；把该限制下推整个 $u$ 子公式，会将 $A_{21},A_{31}$ 的叶出现位置置零，使两个抵消支路消失。所得公式的前沿合法，但原前沿仍不合法。公式重组存在性与原前沿逐项性质是不同命题。
+
+\subsection{DAG 的实际克隆成本及其指数反例}
+\label{form:context}
+
+将定理 \ref{form:normalization-thm} 的递归用于 DAG，必须区分同一个门在不同祖先标签条件下的状态 $(g,\alpha)$。从根空赋值出发，传到 $g$ 的赋值可取为 $G\cap\partial_HS_g$ 上的完整赋值，因为乘法门 $g=ab$ 满足
+\[
+G\cap\partial_HS_a
+=\bigl(G\cap\partial_HS_g\cap V(S_a)\bigr)
+ \cup\bigl(G\cap V(S_a)\cap V(S_b)\bigr).
+\]
+令 $\mathcal A_g$ 为这些可达赋值；删除零状态只会减少成本。对相同 $(g,\alpha)$ 记忆化，得到一个 parse 在 $G$ 上一致的新电路，运算门数至多
+\begin{equation}
+M_{\mathrm{ctx}}\le\sum_{g\text{ 运算门}}|\mathcal A_g|.
+\label{form:context-cost}
+\end{equation}
+然而，不能从每个支持上原门值的线性张成维数至多 $L$，推出这组限制状态也只有 $L^{O(\log k)}$ 维。
+
+\begin{example}[全部缺陷为零，但实际限制状态指数多]
+\label{form:context-counter}
+令 $H$ 为 $b$ 个互不相交的二边路径，第 $i$ 个分量的边矩阵为 $X^i,Y^i$。于是 $k=2b$、$|V|=3b$。定义
+\[
+\begin{aligned}
+u_i(a)&=\sum_xX^i_{x,a},&v_i(a)&=\sum_yY^i_{a,y},\\
+s_i&=\sum_a u_i(a),&\delta_i&=\sum_a u_i(a)v_i(a),\\
+D_i&=\prod_{j\le i}\delta_j,&S_i&=\prod_{j\ge i}s_j,
+\end{aligned}
+\]
+其中 $D_0=S_{b+1}=1$。共同预计算这些前缀、后缀和边和，然后按下式保留一个实际递推：
+\begin{equation}
+\begin{aligned}
+E_0&=g=S_1,\\
+B_{i,a}&=D_{i-1}(s_i-u_i(a))S_{i+1},\\
+E_i&=\sum_{a=1}^n(E_{i-1}-B_{i,a})v_i(a).
+\end{aligned}
+\label{form:context-recursion}
+\end{equation}
+由归纳假设 $E_{i-1}=D_{i-1}s_iS_{i+1}$，
+\[
+E_{i-1}-B_{i,a}=D_{i-1}u_i(a)S_{i+1},\qquad
+E_i=D_iS_{i+1}.
+\]
+因此 $E_b=\prod_i\delta_i=T_{H,n}$。
+
+所有原门在自身支持内一致：前 $i-1$ 个路径已经完整匹配；第 $i$ 个路径只出现 $X^i$ 时没有内部闭合约束；与 $v_i(a)$ 相乘前，差已将中间顶点固定为 $a$。不同路径之间没有共享顶点。对 $n\ge2$，展示的各门值均非零，所以原系统的全部局部一致性缺陷均为零。
+
+全部 $u_i,v_i$ 用 $2bn(n-1)$ 个加法。连同 $s_i,\delta_i$、前后缀及式 \eqref{form:context-recursion}，一个安全联合预算为
+\begin{equation}
+L\le2bn^2+9bn.
+\label{form:context-circuit-size}
+\end{equation}
+但从 $E_b$ 向 $g$ 下推闭合标签，可以依次选择全部 $a_1,\ldots,a_b\in[n]$，得到 $n^b$ 个非零状态
+\begin{equation}
+R_\alpha g=\prod_{i=1}^bu_i(a_i),
+\qquad \alpha=(a_1,\ldots,a_b).
+\label{form:independent-contexts}
+\end{equation}
+不同 $\alpha$ 的支持不交，因此这些状态线性独立。对 $b\ge2$，原类型 $S_g=\{X^1,\ldots,X^b\}$ 上的门值事实上只张成
+\[
+\Span\{u_1(a)S_2:a\in[n]\}
+\]
+这个 $n$ 维空间，而实际限制闭包的维数是 $n^b$。
+\end{example}
+
+当 $k=\Theta(\log n)$ 时，式 \eqref{form:independent-contexts} 的数量远大于 $\exp(O(k\log k))L^{O(\log k)}$。这个图族不扩张，因此例子\emph{没有反驳扩张图专用命题}；它否定的是仅凭小 DAG、零缺陷或原门值 span 小，就自动控制全部上下文限制的推理。
+
+也不能把 $M_{\mathrm{ctx}}$ 当成最优重组成本。本例的输出本来就有小公式 $\prod_i\delta_i$，可以避开原 $g$ 的全部上下文展开。一般图目标需要的仍是允许整块消去与跨切分转移的共同重组，而不是固定一种逐门克隆程序。对于扩张图，是否能在保留全部精确系数的前提下绕过这一指数克隆、得到小的修正秩或足够多的边界标签固定，本节没有证明。

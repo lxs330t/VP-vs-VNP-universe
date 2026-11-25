@@ -1,0 +1,101 @@
+\section{实际状态图上的顺序缺陷流}
+
+本节不要求图目标、对称性或正性。令 $q$ 为任意每组恰用一次的提升，$p=\comm q$，$R=\rR(q)$。将实际数值转移写成线性矩阵
+\[
+B_{S,e}(X)=\sum_{a,b=1}^nX^{(e)}_{a,b}A_{S,e}(a,b).
+\]
+本节矩阵条目中的变量是交换变量，类型仍然保留。若输出已经全中心化，可以同时把所有物理指标乘 $Q_n\otimes Q_n$，不增加任何状态，因而可再要求
+\begin{equation}\label{eq:transcenter}
+\sum_aA_{S,e}(a,b)=0,\qquad\sum_bA_{S,e}(a,b)=0.
+\end{equation}
+这是有明确成本的输入替换，不是要求状态空间自己携带标签置换表示。
+
+固定参考边顺序。定义该顺序读取各子集的状态
+\[
+c_\varnothing=\xi,\qquad c_S=B_{S\setminus\{m\},m}c_{S\setminus\{m\}},\quad m=\max S.
+\]
+所有顺序的前向、反向响应则为
+\begin{equation}\label{eq:forwardbackward}
+\begin{aligned}
+u_\varnothing&=\xi,&
+u_S&=\sum_{e\in S}B_{S\setminus\{e\},e}u_{S\setminus\{e\}},\\
+h_E&=\ell,&
+h_S&=\sum_{e\notin S}h_{S\cup\{e\}}B_{S,e}.
+\end{aligned}
+\end{equation}
+因此 $\ell u_E=p$。定义
+\[
+D_{S,e}=B_{S\setminus\{e\},e}c_{S\setminus\{e\}}-c_S,\qquad
+w_S=u_S-|S|!c_S.
+\]
+
+\begin{theorem}[共同顺序修正的精确恒等式]\label{thm:defectflow}
+\begin{equation}\label{eq:defectflow}
+\boxed{
+p-k!\ell c_E=
+\sum_{\varnothing\ne S\subseteq E}(|S|-1)!\,h_S\sum_{e\in S}D_{S,e}.}
+\end{equation}
+全族 $B,u,h,c,D$ 以及右侧输出可在 $O(n^2R^2)$ 个普通算术门内共同生成。
+\end{theorem}
+\begin{proof}
+令 $|S|=j$，直接展开得
+\begin{align*}
+w_S
+&=\sum_{e\in S}B_{S\setminus e,e}
+\bigl(w_{S\setminus e}+(j-1)!c_{S\setminus e}\bigr)-j!c_S\\
+&=\sum_{e\in S}B_{S\setminus e,e}w_{S\setminus e}
++(j-1)!\sum_{e\in S}D_{S,e}.
+\end{align*}
+乘 $h_S$，对全部非空 $S$ 求和。由反向递推，内部项
+\[
+\sum_{S\ne\varnothing}\sum_{e\in S}h_SB_{S\setminus e,e}w_{S\setminus e}
+=\sum_{R_0\subsetneq E}h_{R_0}w_{R_0}
+\]
+与左侧相消；$w_\varnothing=0$，剩下 $\ell w_E=p-k!\ell c_E$。
+
+为计费，令 $P=\sum_{S,e}\rho_S\rho_{S+e}\le R^2$。所有线性转移条目成本 $O(n^2P)$。沿同一个 Boolean 子集 DAG 递推全部前向、反向向量和 $D$，额外成本 $O(P+kR)$。非零次数 $k$ 的提升每层至少一个状态，所以 $R\ge k+1$，得到所述预算。阶乘只是允许的常数，不会导致枚举 $k!$ 条路径。
+\end{proof}
+
+若 $A$ 是参考顺序的前缀，$\ell c_E$ 通过类型 $A$ 的一个状态空间分解，所以
+\[
+\rank\Flat_A(\ell c_E)\le\rho_A.
+\]
+对图目标，\eqref{eq:defectflow} 的整段修正因此满足
+\begin{equation}\label{eq:correctionrank}
+\rank\Flat_A(p-k!\ell c_E)\ge
+\begin{cases}
+n^{b(A)}-\rho_A,&p=T_{H,n},\\
+(n-1)^{b(A)}-\rho_A,&p=T^\circ_{H,n},\ \deg u\in\{2,3\}.
+\end{cases}
+\end{equation}
+这个大秩与它的廉价共同生成并不矛盾：$h_S$ 保留了全部剩余混合顺序，不能把它当作相对于固定 $A$ 的单侧因子。这正是不能把固定切分秩当作电路成本的地方。
+
+\subsection{相邻交换的共同兼容式}
+
+对不同 $e,f\notin S$ 定义
+\begin{equation}\label{eq:K}
+K_{S;e,f}=B_{S+e,f}B_{S,e}-B_{S+f,e}B_{S,f}.
+\end{equation}
+将末尾的 $e$ 逐次移到参考位置，两个相邻顺序的转移差就是前后共同转移夹住一个 $K$。因此每个 $D_{S,e}$ 可望远镜展开为至多 $|S|-1$ 个这样的项，不要求矩阵可逆。
+
+更进一步，三个不同方向满足
+\begin{equation}\label{eq:cube}
+\begin{aligned}
+&B_{S+e+f,g}K_{S;e,f}
++K_{S+f;e,g}B_{S,f}
++B_{S+f+g,e}K_{S;f,g}\\
+&\qquad=K_{S+e;f,g}B_{S,e}
++B_{S+e+g,f}K_{S;e,g}
++K_{S+g;e,f}B_{S,g}.
+\end{aligned}
+\end{equation}
+两边分别沿 $efg\to feg\to fge\to gfe$ 和 $efg\to egf\to gef\to gfe$ 望远镜相消，均等于 $efg$ 与 $gfe$ 的转移差。这是明确的共同约束：不同方格的缺陷不是任意独立因子。
+
+全部 $K$ 的联合生成成本为 $O(n^2R^2+R^3)$，因为矩阵乘积标量操作数由 $\sum\rho_S\rho_{S+e}\rho_{S+e+f}\le R^3$ 控制。基变换 $G_S$ 下，
+\[
+K'_{S;e,f}=G_{S+e+f}K_{S;e,f}G_S^{-1}.
+\]
+所以其秩及固定端点/物理指标重排后的秩不依赖状态基。
+
+必须区分：\eqref{eq:defectflow} 和 \eqref{eq:cube} 是本轮已证的来源恒等式，但它们对任意实际矩阵族都成立，还不是区分图目标与小电路的数值不等式。
+

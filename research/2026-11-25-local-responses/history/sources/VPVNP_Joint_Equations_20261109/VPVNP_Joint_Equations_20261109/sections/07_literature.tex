@@ -1,0 +1,72 @@
+\section{文献输入：可迁移的结构与不可省略的条件}
+\label{sec:literature}
+
+本轮阅读以原始论文或作者稿为主。以下只陈述实际使用的接口；没有把相关领域的定理名称当作原模型中的证明。
+
+\subsection{有序实现与双框架箭图}
+Armenta--Br\"ustle--Hassoun--Reineke 的 Theorem 5.1、Corollary 5.2 把完整路径数据 $q$ 的最小实现写为 $P\to\im q\to I$，状态维数由相应路径秩决定 \cite{DoubleFramed}。其证明使用完整路径映射的核与像；交换化后，只知道不同顺序系数的总和，不能恢复这项输入。
+
+King 的权稳定性提供子表示判据 \cite{King}。对当前单源单汇有序实现，采用子表示权 $\le0$ 的约定，令 $\sigma_s=1,\sigma_t=-1$，其余零。可直接推出
+\begin{equation}
+\sigma\text{ 半稳定}\iff q\ne0,
+\qquad
+\sigma\text{ 稳定}\iff\text{有序可达且可观测}.
+\label{eq:king-specialization}
+\end{equation}
+证明：违反半稳定性的子表示必须含源而不含汇；它存在当且仅当所有源汇路径值为零。若不可达，源生成的真子表示有权零；若不可观测，输出后缀共同核构成非零权零子表示。反之，可达且可观测时，非零真子表示必不含源且含汇，权严格为负。
+
+因此先前双向饱和候选已自动满足这项自然稳定性。它能规范化实现，却不能独立检测图目标的精确零条件。第 \ref{subsec:phase} 节还表明全部稳定权锥都可能对关键路径相位不敏感。
+
+\subsection{算子缩放、非交换秩，与固定线性方程的区别}
+GGOW 的 Theorem 1.4 将矩阵铅笔的非交换奇异性、矩阵扩张、缩小子空间和完全正映射的秩下降联系起来 \cite{GGOW}。Huszar 将相应结构推广到箭图的半稳定性与渐近 Hom/Ext \cite{Huszar}。这些是具体矩阵铅笔或一般位置表示的定理。
+
+固定来源后的普通线性系统则满足一个不同的基本事实：
+\begin{equation}
+b\in\im\mathcal L
+\iff b\otimes I_d\in\im(\mathcal L\otimes\operatorname{id}_{M_d}).
+\label{eq:amplification}
+\end{equation}
+正向张量乘 $I_d$；反向对矩阵因子施加归一化迹即可。故对固定 $u,h$ 的残差系统单纯做这种矩阵扩张，不会产生新的可解性障碍。若让来源也变成非中心矩阵，则已改变优化对象，必须重新证明其与（29）的关系及预算。
+
+同样，任何 $\mathcal L:Z\to Y$ 都能用一条箭的表示写成
+\[
+\operatorname{Ext}^1\bigl((\C\to0),(Z\xrightarrow{\mathcal L}Y)\bigr)
+\simeq Y/\im\mathcal L.
+\]
+可自含验证：扩张在顶点上分裂后，其箭头为 $[\mathcal L\ b]:Z\oplus\C\to Y$；更换线性截面把 $b$ 改为 $b+\mathcal Lz$，扩张分裂当且仅当 $\mathcal Lz=-b$。这给准确障碍类，但仅改用 Ext 术语不会增加数值信息。
+
+\subsection{不同读取顺序之和：接近，但参数并未闭合}
+Chatterjee--Kush--Saraf--Shpilka 的工作研究不同顺序的组多线性 ABP 之和；2024 年会议版及 2026 年期刊版均已核对 \cite{CKSS}。其低次数超多项式结论要求次数 $d=\omega(\log m)$，其中 $m$ 是该文组大小参数。核心 Lemma 3.1 的一个分支为
+\begin{equation}
+t\,w^q\ge m^{\sqrt{dq}/20},\qquad
+12\ln(2t\sqrt d)\le q\le d/4,
+\label{eq:ckss}
+\end{equation}
+另一个分支允许 $t>e^{d/96}$。证明在 $q$ 个中间层切开，得到 $q+1$ 段；前 $q$ 段用于随机划分的相对秩估计，再对 $t$ 种顺序并集。
+
+以下是本轮对原模型的参数核对。一个分类 ABP 的每条路径确定一个排列 $\pi$；只保留该排列的类型链，就得到一个有序程序，状态数不超过 $R$。因此
+\begin{equation}
+p=\sum_{\pi\in\mathfrak S_k}p_\pi,
+\qquad\text{总状态数至多 }k!R.
+\label{eq:order-enumeration}
+\end{equation}
+这一步不重算单条路径，只筛选类型链，所以参数准确。
+
+但我们的 $d=k=\Theta(\log n)$、组大小 $m=N=n^2$，并不满足 $d=\omega(\log m)$。直接枚举的最坏情形取 $t=k!$ 时，$t>e^{k/96}$ 的第一分支已自动成立；第二分支的区间需要 $q\ge12\ln(2k!\sqrt{k})=\Omega(k\log k)$，与 $q\le k/4$ 冲突。因此该引理不给新的宽度限制，不能直接处理当前全顺序输入。
+
+阶乘本身并非任何未来迁移都支付不起。若另有针对\emph{当前图目标}、以总状态计的不同顺序之和下界 $B(n,k)$，则由 \eqref{eq:order-enumeration}
+\begin{equation}
+R\ge B(n,k)/k!.
+\label{eq:ordered-transfer}
+\end{equation}
+当 $k=\Theta(\log n)$ 时 $\log_n k!=\Theta(\log k)$。所以 $B\ge n^{c(\log k)^2}$ 仍足够；只是该图目标下界及相应参数窗口未由现有定理提供。Bhargav--Dwivedi--Saxena 的低次数归约也强调必须核对次数与顺序数损失 \cite{BDS}。
+
+\subsection{子空间流、量子割与闭性}
+Maszczyk 的分配格复形与 Krishnan 的层流--割对偶表明，子空间关系可能携带普通割之外的结构 \cite{Maszczyk,Krishnan}。但后者使用的特定 sheaf、平坦性或格条件，不能自动赋予本报告任意边空间。第 \ref{sec:cuts} 节的实际反例已经证明普通向量割不够；不能靠引用一般化流割定理消除它。
+
+Cui--Freedman--Sattath--Stong--Minton 的量子最大流最小割讨论的是对可选局部张量最大化秩，其 Theorem 3.8 在容量为同一整数的幂等条件下成立 \cite{QMF}。这里却固定完整目标与同一来源生成机制。独立选择局部张量得到的最大秩，不是指定共同方程的可解性证明。
+
+Bl\"aser 等关于 ABP 边界复杂度的结果区分了非交换单源单汇、trace ABP 与交换单调模型 \cite{BorderABP}。它不授权把一般复数交换相容流的极限免费替换成相同预算的精确流。第 \ref{subsec:torus} 节的发散项说明，当前任务继续采用精确模型是必要的。
+
+\subsection{原文核对范围}
+参考文献列出准确版本、页码或定理号。重点阅读包括：Nisan 与 Chien--Sinclair 的秩刻画；双框架原文 \S4--5 的核、像与最小实现；GGOW 的非交换秩等价与容量输入条件；Huszar 的 Definition 4.3、Theorem 4.6；CKSS 的 Lemma 3.1 及其随机划分证明；Hille 第 2 页与 Maszczyk 的分配格关系；量子流割的 Theorem 3.8 及模型区分。本轮未把任何新近声称解决其他开放猜想的稿件当作未经核对的黑箱。

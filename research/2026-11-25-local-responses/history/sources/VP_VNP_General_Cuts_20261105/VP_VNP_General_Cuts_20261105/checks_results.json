@@ -1,0 +1,2543 @@
+{
+  "purpose": "Finite-dimensional numerical consistency checks only; proofs and asymptotic claims do not rely on these experiments.",
+  "seed": 20261105,
+  "numpy_version": "2.3.5",
+  "rank_relative_tolerance": 1e-10,
+  "assertion_absolute_tolerance": 2e-08,
+  "zero_residual_handling": "Residuals with norm <=1e-10 times max(1,input norm) are treated as zero for diagnostic ranks; this avoids assigning a full rank to floating-point roundoff.",
+  "random_projection_span": [
+    {
+      "ambient_dimension": 7,
+      "projectors": 3,
+      "joint_rank": 6,
+      "sum_support_ranks": 6.0,
+      "omega": 1.5461399527399893,
+      "bad_eigenvalue_count": 2,
+      "operator_inequality_min_eigenvalue": -4.749102707004939e-16,
+      "trace_inequality_slack": 13.63837675808015,
+      "defect_identity_absolute_error": 2.6645352591003757e-15,
+      "smallest_positive_eigenvalue": 0.03727243734141712
+    },
+    {
+      "ambient_dimension": 7,
+      "projectors": 3,
+      "joint_rank": 3,
+      "sum_support_ranks": 2.9999999999999996,
+      "omega": 0.4426713895953973,
+      "bad_eigenvalue_count": 1,
+      "operator_inequality_min_eigenvalue": -3.5207307745563127e-16,
+      "trace_inequality_slack": 4.536274296000367,
+      "defect_identity_absolute_error": 3.3306690738754696e-16,
+      "smallest_positive_eigenvalue": 0.42318399171096055
+    },
+    {
+      "ambient_dimension": 7,
+      "projectors": 3,
+      "joint_rank": 4,
+      "sum_support_ranks": 4.0,
+      "omega": 0.45432673468861406,
+      "bad_eigenvalue_count": 1,
+      "operator_inequality_min_eigenvalue": -8.271987296917334e-17,
+      "trace_inequality_slack": 4.641336608342512,
+      "defect_identity_absolute_error": 1.3322676295501878e-15,
+      "smallest_positive_eigenvalue": 0.43673002908551267
+    },
+    {
+      "ambient_dimension": 7,
+      "projectors": 3,
+      "joint_rank": 4,
+      "sum_support_ranks": 4.000000000000001,
+      "omega": 0.5570373279932488,
+      "bad_eigenvalue_count": 1,
+      "operator_inequality_min_eigenvalue": -1.9019975553625858e-16,
+      "trace_inequality_slack": 4.9509022595586085,
+      "defect_identity_absolute_error": 6.661338147750939e-16,
+      "smallest_positive_eigenvalue": 0.3508406135599376
+    },
+    {
+      "ambient_dimension": 7,
+      "projectors": 3,
+      "joint_rank": 5,
+      "sum_support_ranks": 5.000000000000002,
+      "omega": 0.6145521145615199,
+      "bad_eigenvalue_count": 1,
+      "operator_inequality_min_eigenvalue": -3.5813013373718026e-16,
+      "trace_inequality_slack": 6.48964990142012,
+      "defect_identity_absolute_error": 2.220446049250313e-16,
+      "smallest_positive_eigenvalue": 0.2760239673567886
+    },
+    {
+      "ambient_dimension": 11,
+      "projectors": 4,
+      "joint_rank": 11,
+      "sum_support_ranks": 11.000000000000004,
+      "omega": 4.088927036203567,
+      "bad_eigenvalue_count": 4,
+      "operator_inequality_min_eigenvalue": 0.02157928227613179,
+      "trace_inequality_slack": 36.11027676763682,
+      "defect_identity_absolute_error": 5.329070518200751e-15,
+      "smallest_positive_eigenvalue": 0.0107896411380661
+    },
+    {
+      "ambient_dimension": 11,
+      "projectors": 4,
+      "joint_rank": 9,
+      "sum_support_ranks": 9.0,
+      "omega": 3.4818271663669247,
+      "bad_eigenvalue_count": 4,
+      "operator_inequality_min_eigenvalue": -2.3879269580385014e-16,
+      "trace_inequality_slack": 30.259931145196447,
+      "defect_identity_absolute_error": 2.6645352591003757e-15,
+      "smallest_positive_eigenvalue": 0.025531796482780297
+    },
+    {
+      "ambient_dimension": 11,
+      "projectors": 4,
+      "joint_rank": 6,
+      "sum_support_ranks": 6.000000000000001,
+      "omega": 0.9990830133932124,
+      "bad_eigenvalue_count": 2,
+      "operator_inequality_min_eigenvalue": -2.0583994566108365e-16,
+      "trace_inequality_slack": 10.381709372828853,
+      "defect_identity_absolute_error": 1.1102230246251565e-15,
+      "smallest_positive_eigenvalue": 0.24749265877953408
+    },
+    {
+      "ambient_dimension": 11,
+      "projectors": 4,
+      "joint_rank": 8,
+      "sum_support_ranks": 8.0,
+      "omega": 1.9811897284669095,
+      "bad_eigenvalue_count": 3,
+      "operator_inequality_min_eigenvalue": -2.9544697724447035e-16,
+      "trace_inequality_slack": 18.323749872371227,
+      "defect_identity_absolute_error": 0.0,
+      "smallest_positive_eigenvalue": 0.09541687026196742
+    },
+    {
+      "ambient_dimension": 11,
+      "projectors": 4,
+      "joint_rank": 11,
+      "sum_support_ranks": 11.000000000000002,
+      "omega": 4.123260158351735,
+      "bad_eigenvalue_count": 4,
+      "operator_inequality_min_eigenvalue": 0.008370924006324703,
+      "trace_inequality_slack": 36.263164486496215,
+      "defect_identity_absolute_error": 1.2434497875801753e-14,
+      "smallest_positive_eigenvalue": 0.004185462003162368
+    },
+    {
+      "ambient_dimension": 17,
+      "projectors": 5,
+      "joint_rank": 17,
+      "sum_support_ranks": 26.0,
+      "omega": 15.873704367392673,
+      "bad_eigenvalue_count": 4,
+      "operator_inequality_min_eigenvalue": 0.27067800625090654,
+      "trace_inequality_slack": 136.126502537711,
+      "defect_identity_absolute_error": 7.105427357601002e-15,
+      "smallest_positive_eigenvalue": 0.1353390031254533
+    },
+    {
+      "ambient_dimension": 17,
+      "projectors": 5,
+      "joint_rank": 17,
+      "sum_support_ranks": 18.0,
+      "omega": 7.863219942711448,
+      "bad_eigenvalue_count": 6,
+      "operator_inequality_min_eigenvalue": 0.005919904480165693,
+      "trace_inequality_slack": 68.43741920518329,
+      "defect_identity_absolute_error": 0.0,
+      "smallest_positive_eigenvalue": 0.0029599522400828517
+    },
+    {
+      "ambient_dimension": 17,
+      "projectors": 5,
+      "joint_rank": 17,
+      "sum_support_ranks": 17.0,
+      "omega": 5.942501209355371,
+      "bad_eigenvalue_count": 6,
+      "operator_inequality_min_eigenvalue": 0.008200557307843767,
+      "trace_inequality_slack": 51.98390170452521,
+      "defect_identity_absolute_error": 8.881784197001252e-15,
+      "smallest_positive_eigenvalue": 0.004100278653921888
+    },
+    {
+      "ambient_dimension": 17,
+      "projectors": 5,
+      "joint_rank": 14,
+      "sum_support_ranks": 14.000000000000002,
+      "omega": 3.753889126847584,
+      "bad_eigenvalue_count": 5,
+      "operator_inequality_min_eigenvalue": -2.83900884510868e-16,
+      "trace_inequality_slack": 34.24045484276001,
+      "defect_identity_absolute_error": 8.881784197001252e-16,
+      "smallest_positive_eigenvalue": 0.029759047695650662
+    },
+    {
+      "ambient_dimension": 17,
+      "projectors": 5,
+      "joint_rank": 17,
+      "sum_support_ranks": 18.0,
+      "omega": 6.574025436742525,
+      "bad_eigenvalue_count": 6,
+      "operator_inequality_min_eigenvalue": 0.013559014216977203,
+      "trace_inequality_slack": 57.160983934987186,
+      "defect_identity_absolute_error": 1.7763568394002505e-15,
+      "smallest_positive_eigenvalue": 0.006779507108488809
+    }
+  ],
+  "local_compression": [
+    {
+      "label": "canonical_random_(2, 2, 2, 2)_0",
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cuts": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "cut_ranks": [
+        2,
+        1,
+        1
+      ],
+      "output_norm": 1.6808541433738193,
+      "sum_input_norms_over_output_norm": 1.8033868705630085,
+      "maximum_local_tail_over_output_norm": 0.4591092460632137,
+      "maximum_auxiliary_tail_over_output_norm": 0.6498972663575144,
+      "maximum_joint_tail_over_output_norm": 1.9819636403578987e-16,
+      "local_core_dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "nontrivial_individual_compressions": 5,
+      "trace_formula_maximum_absolute_error": 2.220446049250313e-16,
+      "trace_bound_maximum_violation": -0.2870548291261814,
+      "constructed_nuclear_sum_over_output_norm": 1.7134366695397094,
+      "general_theorem_bound_over_output_norm": 15.65685424949238,
+      "constructed_atom_count": 4,
+      "core_cut": [
+        0,
+        3
+      ],
+      "core_rank": 4,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 2.1243258237397242
+        },
+        {
+          "party": 1,
+          "omega": 2.511041095489915
+        },
+        {
+          "party": 2,
+          "omega": 2.112365510291724
+        },
+        {
+          "party": 3,
+          "omega": 2.7184208087855435
+        }
+      ],
+      "canonical_explicit_constant": 133.65685424949237,
+      "canonical_10r_squared": 160,
+      "canonical_atom_count_bound": 16392
+    },
+    {
+      "label": "canonical_random_(2, 2, 2, 2)_1",
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cuts": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "cut_ranks": [
+        1,
+        2,
+        2
+      ],
+      "output_norm": 2.210391677454686,
+      "sum_input_norms_over_output_norm": 1.7561561489357584,
+      "maximum_local_tail_over_output_norm": 6.650936669145626e-16,
+      "maximum_auxiliary_tail_over_output_norm": 0.3857354670935293,
+      "maximum_joint_tail_over_output_norm": 1.8756643261133604e-16,
+      "local_core_dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "nontrivial_individual_compressions": 0,
+      "trace_formula_maximum_absolute_error": 4.440892098500626e-16,
+      "trace_bound_maximum_violation": -0.7656385589973129,
+      "constructed_nuclear_sum_over_output_norm": 1.6029369819374257,
+      "general_theorem_bound_over_output_norm": 17.31370849898476,
+      "constructed_atom_count": 4,
+      "core_cut": [
+        0,
+        2
+      ],
+      "core_rank": 4,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 3.4104084778828545
+        },
+        {
+          "party": 1,
+          "omega": 4.002758038415738
+        },
+        {
+          "party": 2,
+          "omega": 3.645754188218862
+        },
+        {
+          "party": 3,
+          "omega": 4.369081973938218
+        }
+      ],
+      "canonical_explicit_constant": 207.31370849898477,
+      "canonical_10r_squared": 250,
+      "canonical_atom_count_bound": 40010
+    },
+    {
+      "label": "canonical_random_(2, 2, 2, 2)_2",
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cuts": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "cut_ranks": [
+        2,
+        2,
+        2
+      ],
+      "output_norm": 2.314170275582859,
+      "sum_input_norms_over_output_norm": 1.8066908237119297,
+      "maximum_local_tail_over_output_norm": 4.2215182594024123e-16,
+      "maximum_auxiliary_tail_over_output_norm": 7.76896140116384e-16,
+      "maximum_joint_tail_over_output_norm": 2.610578161923175e-16,
+      "local_core_dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "nontrivial_individual_compressions": 0,
+      "trace_formula_maximum_absolute_error": 4.440892098500626e-16,
+      "trace_bound_maximum_violation": -1.430352272034817,
+      "constructed_nuclear_sum_over_output_norm": 1.6718891572499603,
+      "general_theorem_bound_over_output_norm": 18.970562748477143,
+      "constructed_atom_count": 4,
+      "core_cut": [
+        0,
+        2
+      ],
+      "core_rank": 4,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 5.6397821048201555
+        },
+        {
+          "party": 1,
+          "omega": 6.844116911563789
+        },
+        {
+          "party": 2,
+          "omega": 5.693143858807792
+        },
+        {
+          "party": 3,
+          "omega": 5.528388579579021
+        }
+      ],
+      "canonical_explicit_constant": 304.97056274847716,
+      "canonical_10r_squared": 360,
+      "canonical_atom_count_bound": 82956
+    },
+    {
+      "label": "canonical_random_(2, 2, 2, 2)_3",
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cuts": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "cut_ranks": [
+        2,
+        2,
+        2
+      ],
+      "output_norm": 2.688433442106593,
+      "sum_input_norms_over_output_norm": 1.5978214192130764,
+      "maximum_local_tail_over_output_norm": 3.298973098304378e-16,
+      "maximum_auxiliary_tail_over_output_norm": 4.724310984496712e-16,
+      "maximum_joint_tail_over_output_norm": 1.827426045372449e-16,
+      "local_core_dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "nontrivial_individual_compressions": 0,
+      "trace_formula_maximum_absolute_error": 4.440892098500626e-16,
+      "trace_bound_maximum_violation": -1.8445752532134607,
+      "constructed_nuclear_sum_over_output_norm": 1.6256240886373168,
+      "general_theorem_bound_over_output_norm": 18.970562748477143,
+      "constructed_atom_count": 4,
+      "core_cut": [
+        0,
+        2
+      ],
+      "core_rank": 4,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 5.778604602371707
+        },
+        {
+          "party": 1,
+          "omega": 5.826305692547109
+        },
+        {
+          "party": 2,
+          "omega": 5.600619004538645
+        },
+        {
+          "party": 3,
+          "omega": 5.938834956751521
+        }
+      ],
+      "canonical_explicit_constant": 304.97056274847716,
+      "canonical_10r_squared": 360,
+      "canonical_atom_count_bound": 82956
+    },
+    {
+      "label": "canonical_random_(3, 3, 3, 3)_0",
+      "dimensions": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "cuts": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "cut_ranks": [
+        2,
+        1,
+        2
+      ],
+      "output_norm": 2.3459776054433417,
+      "sum_input_norms_over_output_norm": 1.6280459054804368,
+      "maximum_local_tail_over_output_norm": 0.4766535532043057,
+      "maximum_auxiliary_tail_over_output_norm": 0.6382190658008958,
+      "maximum_joint_tail_over_output_norm": 1.4537724662728848e-15,
+      "local_core_dimensions": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "nontrivial_individual_compressions": 11,
+      "trace_formula_maximum_absolute_error": 2.220446049250313e-16,
+      "trace_bound_maximum_violation": -0.9347982279900289,
+      "constructed_nuclear_sum_over_output_norm": 2.314859533286727,
+      "general_theorem_bound_over_output_norm": 18.31370849898476,
+      "constructed_atom_count": 9,
+      "core_cut": [
+        0,
+        3
+      ],
+      "core_rank": 9,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 2.958167990913214
+        },
+        {
+          "party": 1,
+          "omega": 2.6406278232373737
+        },
+        {
+          "party": 2,
+          "omega": 2.819234057991009
+        },
+        {
+          "party": 3,
+          "omega": 2.606358871418709
+        }
+      ],
+      "canonical_explicit_constant": 207.31370849898477,
+      "canonical_10r_squared": 250,
+      "canonical_atom_count_bound": 40010
+    },
+    {
+      "label": "canonical_random_(3, 3, 3, 3)_1",
+      "dimensions": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "cuts": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "cut_ranks": [
+        2,
+        1,
+        2
+      ],
+      "output_norm": 2.351330463705865,
+      "sum_input_norms_over_output_norm": 1.617061339417459,
+      "maximum_local_tail_over_output_norm": 0.47567645182688717,
+      "maximum_auxiliary_tail_over_output_norm": 0.626898114341842,
+      "maximum_joint_tail_over_output_norm": 0.3737726507273474,
+      "local_core_dimensions": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "nontrivial_individual_compressions": 12,
+      "trace_formula_maximum_absolute_error": 2.220446049250313e-16,
+      "trace_bound_maximum_violation": -1.2075221785208154,
+      "constructed_nuclear_sum_over_output_norm": 2.8876684617181945,
+      "general_theorem_bound_over_output_norm": 17.763198241767938,
+      "constructed_atom_count": 11,
+      "core_cut": [
+        0,
+        3
+      ],
+      "core_rank": 6,
+      "residual_cut_ranks": [
+        2,
+        1,
+        2
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 2.5937316205023553
+        },
+        {
+          "party": 1,
+          "omega": 2.6587687351442897
+        },
+        {
+          "party": 2,
+          "omega": 2.446962626786327
+        },
+        {
+          "party": 3,
+          "omega": 2.1034644758422867
+        }
+      ],
+      "canonical_explicit_constant": 207.31370849898477,
+      "canonical_10r_squared": 250,
+      "canonical_atom_count_bound": 40010
+    },
+    {
+      "label": "canonical_random_(3, 3, 3, 3)_2",
+      "dimensions": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "cuts": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "cut_ranks": [
+        1,
+        2,
+        1
+      ],
+      "output_norm": 2.102494420693296,
+      "sum_input_norms_over_output_norm": 1.6832479432129568,
+      "maximum_local_tail_over_output_norm": 0.5177887650611142,
+      "maximum_auxiliary_tail_over_output_norm": 0.6675532675752763,
+      "maximum_joint_tail_over_output_norm": 0.4255701680301235,
+      "local_core_dimensions": [
+        1,
+        3,
+        3,
+        3
+      ],
+      "nontrivial_individual_compressions": 12,
+      "trace_formula_maximum_absolute_error": 2.220446049250313e-16,
+      "trace_bound_maximum_violation": -0.6255360464617621,
+      "constructed_nuclear_sum_over_output_norm": 2.308032736327266,
+      "general_theorem_bound_over_output_norm": 15.388905057061256,
+      "constructed_atom_count": 7,
+      "core_cut": [
+        0,
+        2
+      ],
+      "core_rank": 3,
+      "residual_cut_ranks": [
+        1,
+        2,
+        1
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 1.5526646617847424
+        },
+        {
+          "party": 1,
+          "omega": 1.8241915499888495
+        },
+        {
+          "party": 2,
+          "omega": 1.7981260877887446
+        },
+        {
+          "party": 3,
+          "omega": 1.7354077933215688
+        }
+      ],
+      "canonical_explicit_constant": 133.65685424949237,
+      "canonical_10r_squared": 160,
+      "canonical_atom_count_bound": 16392
+    },
+    {
+      "label": "canonical_random_(3, 3, 3, 3)_3",
+      "dimensions": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "cuts": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "cut_ranks": [
+        1,
+        2,
+        2
+      ],
+      "output_norm": 2.46685185795343,
+      "sum_input_norms_over_output_norm": 1.5809383400580874,
+      "maximum_local_tail_over_output_norm": 0.4929860491875092,
+      "maximum_auxiliary_tail_over_output_norm": 0.6505605020999988,
+      "maximum_joint_tail_over_output_norm": 5.706506766490678e-16,
+      "local_core_dimensions": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "nontrivial_individual_compressions": 12,
+      "trace_formula_maximum_absolute_error": 4.440892098500626e-16,
+      "trace_bound_maximum_violation": -1.243032858234368,
+      "constructed_nuclear_sum_over_output_norm": 2.3251887457336,
+      "general_theorem_bound_over_output_norm": 18.31370849898476,
+      "constructed_atom_count": 9,
+      "core_cut": [
+        0,
+        2
+      ],
+      "core_rank": 9,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 2.3322874986388182
+        },
+        {
+          "party": 1,
+          "omega": 2.5446873760535698
+        },
+        {
+          "party": 2,
+          "omega": 2.26210977570982
+        },
+        {
+          "party": 3,
+          "omega": 2.777445542667885
+        }
+      ],
+      "canonical_explicit_constant": 207.31370849898477,
+      "canonical_10r_squared": 250,
+      "canonical_atom_count_bound": 40010
+    },
+    {
+      "label": "canonical_random_(3, 2, 3, 2)_0",
+      "dimensions": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "cuts": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "cut_ranks": [
+        1,
+        2,
+        1
+      ],
+      "output_norm": 2.4011670075193616,
+      "sum_input_norms_over_output_norm": 1.585053602106492,
+      "maximum_local_tail_over_output_norm": 0.4203518573459809,
+      "maximum_auxiliary_tail_over_output_norm": 0.5150195501569811,
+      "maximum_joint_tail_over_output_norm": 6.454032070698301e-16,
+      "local_core_dimensions": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "nontrivial_individual_compressions": 8,
+      "trace_formula_maximum_absolute_error": 1.1102230246251565e-16,
+      "trace_bound_maximum_violation": -0.4379347033607829,
+      "constructed_nuclear_sum_over_output_norm": 1.7603962508209192,
+      "general_theorem_bound_over_output_norm": 15.65685424949238,
+      "constructed_atom_count": 4,
+      "core_cut": [
+        0,
+        2
+      ],
+      "core_rank": 4,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 2.801746243965924
+        },
+        {
+          "party": 1,
+          "omega": 2.069236384044755
+        },
+        {
+          "party": 2,
+          "omega": 2.4270113207376687
+        },
+        {
+          "party": 3,
+          "omega": 1.7647447777376792
+        }
+      ],
+      "canonical_explicit_constant": 133.65685424949237,
+      "canonical_10r_squared": 160,
+      "canonical_atom_count_bound": 16392
+    },
+    {
+      "label": "canonical_random_(3, 2, 3, 2)_1",
+      "dimensions": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "cuts": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "cut_ranks": [
+        2,
+        2,
+        1
+      ],
+      "output_norm": 1.5886455897630096,
+      "sum_input_norms_over_output_norm": 2.1435253390463234,
+      "maximum_local_tail_over_output_norm": 0.27489704506616564,
+      "maximum_auxiliary_tail_over_output_norm": 0.7458433310802277,
+      "maximum_joint_tail_over_output_norm": 2.670174134726579e-16,
+      "local_core_dimensions": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "nontrivial_individual_compressions": 2,
+      "trace_formula_maximum_absolute_error": 2.220446049250313e-16,
+      "trace_bound_maximum_violation": -0.8714029607407525,
+      "constructed_nuclear_sum_over_output_norm": 1.867684113951012,
+      "general_theorem_bound_over_output_norm": 17.31370849898476,
+      "constructed_atom_count": 4,
+      "core_cut": [
+        0,
+        2
+      ],
+      "core_rank": 4,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 3.9094443980449785
+        },
+        {
+          "party": 1,
+          "omega": 3.354629118249873
+        },
+        {
+          "party": 2,
+          "omega": 3.412378259919683
+        },
+        {
+          "party": 3,
+          "omega": 3.3083015864252574
+        }
+      ],
+      "canonical_explicit_constant": 207.31370849898477,
+      "canonical_10r_squared": 250,
+      "canonical_atom_count_bound": 40010
+    },
+    {
+      "label": "canonical_random_(3, 2, 3, 2)_2",
+      "dimensions": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "cuts": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "cut_ranks": [
+        2,
+        2,
+        1
+      ],
+      "output_norm": 1.9171398881613164,
+      "sum_input_norms_over_output_norm": 1.8295530728950873,
+      "maximum_local_tail_over_output_norm": 4.3288900010053086e-16,
+      "maximum_auxiliary_tail_over_output_norm": 0.6389623684844687,
+      "maximum_joint_tail_over_output_norm": 4.221919091461256e-16,
+      "local_core_dimensions": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "nontrivial_individual_compressions": 2,
+      "trace_formula_maximum_absolute_error": 2.220446049250313e-16,
+      "trace_bound_maximum_violation": -0.8185256066615239,
+      "constructed_nuclear_sum_over_output_norm": 1.9210724009066689,
+      "general_theorem_bound_over_output_norm": 17.313708498984763,
+      "constructed_atom_count": 4,
+      "core_cut": [
+        0,
+        2
+      ],
+      "core_rank": 4,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 3.660396087973631
+        },
+        {
+          "party": 1,
+          "omega": 2.8077669031502
+        },
+        {
+          "party": 2,
+          "omega": 3.801092531403004
+        },
+        {
+          "party": 3,
+          "omega": 2.9537004268970097
+        }
+      ],
+      "canonical_explicit_constant": 207.31370849898477,
+      "canonical_10r_squared": 250,
+      "canonical_atom_count_bound": 40010
+    },
+    {
+      "label": "canonical_random_(3, 2, 3, 2)_3",
+      "dimensions": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "cuts": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "cut_ranks": [
+        1,
+        1,
+        1
+      ],
+      "output_norm": 1.5811948667030893,
+      "sum_input_norms_over_output_norm": 1.618211652760766,
+      "maximum_local_tail_over_output_norm": 0.47207210804440597,
+      "maximum_auxiliary_tail_over_output_norm": 0.5735555608413474,
+      "maximum_joint_tail_over_output_norm": 7.729596067702498e-16,
+      "local_core_dimensions": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "nontrivial_individual_compressions": 12,
+      "trace_formula_maximum_absolute_error": 2.220446049250313e-16,
+      "trace_bound_maximum_violation": -0.41942468816769374,
+      "constructed_nuclear_sum_over_output_norm": 1.7997090198992973,
+      "general_theorem_bound_over_output_norm": 14.0,
+      "constructed_atom_count": 6,
+      "core_cut": [
+        0,
+        1
+      ],
+      "core_rank": 6,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 1.3136921615261343
+        },
+        {
+          "party": 1,
+          "omega": 1.53945360034639
+        },
+        {
+          "party": 2,
+          "omega": 1.4214539328368636
+        },
+        {
+          "party": 3,
+          "omega": 1.1241630633299828
+        }
+      ],
+      "canonical_explicit_constant": 84.0,
+      "canonical_10r_squared": 90,
+      "canonical_atom_count_bound": 5190
+    },
+    {
+      "label": "general_random_(2, 2, 2, 2, 2)_0",
+      "dimensions": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "cuts": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "cut_ranks": [
+        1,
+        2,
+        2
+      ],
+      "output_norm": 2.2872493678635806,
+      "sum_input_norms_over_output_norm": 1.8663781753850361,
+      "maximum_local_tail_over_output_norm": 0.026103463019578294,
+      "maximum_auxiliary_tail_over_output_norm": 0.6066036751722066,
+      "maximum_joint_tail_over_output_norm": 4.31193914715709e-16,
+      "local_core_dimensions": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "nontrivial_individual_compressions": 2,
+      "trace_formula_maximum_absolute_error": 4.440892098500626e-16,
+      "trace_bound_maximum_violation": 0.0,
+      "constructed_nuclear_sum_over_output_norm": 1.7294407689502835,
+      "general_theorem_bound_over_output_norm": 19.1212465956731,
+      "constructed_atom_count": 4,
+      "core_cut": [
+        1,
+        4
+      ],
+      "core_rank": 4,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 4.98759410551459
+        },
+        {
+          "party": 1,
+          "omega": 5.202358669199075
+        },
+        {
+          "party": 2,
+          "omega": 5.064244992899075
+        },
+        {
+          "party": 3,
+          "omega": 5.064244992899075
+        },
+        {
+          "party": 4,
+          "omega": 2.8036058165524005
+        }
+      ]
+    },
+    {
+      "label": "general_random_(2, 2, 2, 2, 2)_1",
+      "dimensions": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "cuts": [
+        [
+          3,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cut_ranks": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "output_norm": 2.027756536495744,
+      "sum_input_norms_over_output_norm": 1.8666106826175817,
+      "maximum_local_tail_over_output_norm": 0.4257030370317195,
+      "maximum_auxiliary_tail_over_output_norm": 0.5956186762904336,
+      "maximum_joint_tail_over_output_norm": 2.965525304074947e-16,
+      "local_core_dimensions": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "nontrivial_individual_compressions": 4,
+      "trace_formula_maximum_absolute_error": 2.220446049250313e-16,
+      "trace_bound_maximum_violation": 4.440892098500626e-16,
+      "constructed_nuclear_sum_over_output_norm": 1.8865220189150533,
+      "general_theorem_bound_over_output_norm": 21.7409631853355,
+      "constructed_atom_count": 4,
+      "core_cut": [
+        1,
+        3
+      ],
+      "core_rank": 4,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 4.792128939663576
+        },
+        {
+          "party": 1,
+          "omega": 3.071114720181653
+        },
+        {
+          "party": 2,
+          "omega": 8.431185593996368
+        },
+        {
+          "party": 3,
+          "omega": 5.632370952608299
+        },
+        {
+          "party": 4,
+          "omega": 5.112121620472141
+        }
+      ]
+    },
+    {
+      "label": "general_random_(2, 2, 2, 2, 2)_2",
+      "dimensions": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "cuts": [
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "cut_ranks": [
+        2,
+        1,
+        1,
+        2,
+        2
+      ],
+      "output_norm": 2.9768054029008413,
+      "sum_input_norms_over_output_norm": 2.144588441243626,
+      "maximum_local_tail_over_output_norm": 3.690149909475176e-16,
+      "maximum_auxiliary_tail_over_output_norm": 5.614775635974001e-16,
+      "maximum_joint_tail_over_output_norm": 3.638031584947366e-16,
+      "local_core_dimensions": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "nontrivial_individual_compressions": 0,
+      "trace_formula_maximum_absolute_error": 8.881784197001252e-16,
+      "trace_bound_maximum_violation": 8.881784197001252e-16,
+      "constructed_nuclear_sum_over_output_norm": 1.7870259944962632,
+      "general_theorem_bound_over_output_norm": 29.917937871009435,
+      "constructed_atom_count": 4,
+      "core_cut": [
+        0,
+        2
+      ],
+      "core_rank": 4,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 13.107342444487251
+        },
+        {
+          "party": 1,
+          "omega": 15.790479535943769
+        },
+        {
+          "party": 2,
+          "omega": 20.449675040682916
+        },
+        {
+          "party": 3,
+          "omega": 15.082378010034914
+        },
+        {
+          "party": 4,
+          "omega": 15.821095085311761
+        }
+      ]
+    },
+    {
+      "label": "general_random_(2, 2, 2, 2, 2)_3",
+      "dimensions": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "cuts": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cut_ranks": [
+        2,
+        1,
+        2
+      ],
+      "output_norm": 2.3706164711983058,
+      "sum_input_norms_over_output_norm": 1.6207012870952073,
+      "maximum_local_tail_over_output_norm": 4.1192607647316824e-16,
+      "maximum_auxiliary_tail_over_output_norm": 0.48610077455022555,
+      "maximum_joint_tail_over_output_norm": 6.476080615089124e-16,
+      "local_core_dimensions": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "nontrivial_individual_compressions": 0,
+      "trace_formula_maximum_absolute_error": 2.220446049250313e-16,
+      "trace_bound_maximum_violation": 1.7763568394002505e-15,
+      "constructed_nuclear_sum_over_output_norm": 1.7134977670942342,
+      "general_theorem_bound_over_output_norm": 19.1212465956731,
+      "constructed_atom_count": 4,
+      "core_cut": [
+        0,
+        1
+      ],
+      "core_rank": 4,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 4.900333802107285
+        },
+        {
+          "party": 1,
+          "omega": 4.900333802107285
+        },
+        {
+          "party": 2,
+          "omega": 6.02761645892253
+        },
+        {
+          "party": 3,
+          "omega": 6.426930879050416
+        },
+        {
+          "party": 4,
+          "omega": 4.299367805311367
+        }
+      ]
+    },
+    {
+      "label": "general_random_(2, 2, 2, 2, 2)_4",
+      "dimensions": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "cuts": [
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "cut_ranks": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "output_norm": 2.3686204739645174,
+      "sum_input_norms_over_output_norm": 2.2568664668086496,
+      "maximum_local_tail_over_output_norm": 3.372644913935325e-16,
+      "maximum_auxiliary_tail_over_output_norm": 0.3778171097603933,
+      "maximum_joint_tail_over_output_norm": 2.5242374282463646e-16,
+      "local_core_dimensions": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "nontrivial_individual_compressions": 0,
+      "trace_formula_maximum_absolute_error": 2.220446049250313e-16,
+      "trace_bound_maximum_violation": -2.220446049250313e-16,
+      "constructed_nuclear_sum_over_output_norm": 1.7591762633403956,
+      "general_theorem_bound_over_output_norm": 23.593382550672676,
+      "constructed_atom_count": 4,
+      "core_cut": [
+        1,
+        3
+      ],
+      "core_rank": 4,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 8.905092366743508
+        },
+        {
+          "party": 1,
+          "omega": 7.503028152411925
+        },
+        {
+          "party": 2,
+          "omega": 13.917247456664558
+        },
+        {
+          "party": 3,
+          "omega": 5.01685862958826
+        },
+        {
+          "party": 4,
+          "omega": 9.291317813836082
+        }
+      ]
+    },
+    {
+      "label": "general_random_(2, 2, 2, 2, 2)_5",
+      "dimensions": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "cuts": [
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cut_ranks": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "output_norm": 2.424387176982389,
+      "sum_input_norms_over_output_norm": 1.9951100151998098,
+      "maximum_local_tail_over_output_norm": 3.5175448906918967e-16,
+      "maximum_auxiliary_tail_over_output_norm": 0.2994783384979651,
+      "maximum_joint_tail_over_output_norm": 1.40319293794404e-16,
+      "local_core_dimensions": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "nontrivial_individual_compressions": 0,
+      "trace_formula_maximum_absolute_error": 4.440892098500626e-16,
+      "trace_bound_maximum_violation": 8.881784197001252e-16,
+      "constructed_nuclear_sum_over_output_norm": 1.8132839351425856,
+      "general_theorem_bound_over_output_norm": 26.21309914033508,
+      "constructed_atom_count": 4,
+      "core_cut": [
+        0,
+        2
+      ],
+      "core_rank": 4,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 8.236521677559082
+        },
+        {
+          "party": 1,
+          "omega": 8.161556663826202
+        },
+        {
+          "party": 2,
+          "omega": 7.268002539874272
+        },
+        {
+          "party": 3,
+          "omega": 8.578439676736963
+        },
+        {
+          "party": 4,
+          "omega": 10.999036782151393
+        }
+      ]
+    },
+    {
+      "label": "general_random_(3, 2, 2, 2, 2)_0",
+      "dimensions": [
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "cuts": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "cut_ranks": [
+        2,
+        1,
+        2
+      ],
+      "output_norm": 2.1276744817552875,
+      "sum_input_norms_over_output_norm": 1.713300110213263,
+      "maximum_local_tail_over_output_norm": 0.26301005172604197,
+      "maximum_auxiliary_tail_over_output_norm": 0.6218908046440823,
+      "maximum_joint_tail_over_output_norm": 2.9901680521072344e-16,
+      "local_core_dimensions": [
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "nontrivial_individual_compressions": 3,
+      "trace_formula_maximum_absolute_error": 8.881784197001252e-16,
+      "trace_bound_maximum_violation": 1.7763568394002505e-15,
+      "constructed_nuclear_sum_over_output_norm": 1.8913143173540943,
+      "general_theorem_bound_over_output_norm": 19.1212465956731,
+      "constructed_atom_count": 4,
+      "core_cut": [
+        2,
+        3
+      ],
+      "core_rank": 4,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 4.478164294460426
+        },
+        {
+          "party": 1,
+          "omega": 4.969036415659787
+        },
+        {
+          "party": 2,
+          "omega": 4.473752891481875
+        },
+        {
+          "party": 3,
+          "omega": 4.473752891481875
+        },
+        {
+          "party": 4,
+          "omega": 3.10623635617336
+        }
+      ]
+    },
+    {
+      "label": "general_random_(3, 2, 2, 2, 2)_1",
+      "dimensions": [
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "cuts": [
+        [
+          3,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "cut_ranks": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "output_norm": 2.469545495418129,
+      "sum_input_norms_over_output_norm": 1.9403124758382275,
+      "maximum_local_tail_over_output_norm": 0.1613825056821463,
+      "maximum_auxiliary_tail_over_output_norm": 0.5135988698354003,
+      "maximum_joint_tail_over_output_norm": 3.854543304771784e-16,
+      "local_core_dimensions": [
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "nontrivial_individual_compressions": 1,
+      "trace_formula_maximum_absolute_error": 8.881784197001252e-16,
+      "trace_bound_maximum_violation": 0.0,
+      "constructed_nuclear_sum_over_output_norm": 1.8823394875423851,
+      "general_theorem_bound_over_output_norm": 23.593382550672676,
+      "constructed_atom_count": 4,
+      "core_cut": [
+        1,
+        2
+      ],
+      "core_rank": 4,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 9.138312369321245
+        },
+        {
+          "party": 1,
+          "omega": 7.266947609956861
+        },
+        {
+          "party": 2,
+          "omega": 5.317732558253186
+        },
+        {
+          "party": 3,
+          "omega": 10.679350207883722
+        },
+        {
+          "party": 4,
+          "omega": 6.5293183075237184
+        }
+      ]
+    },
+    {
+      "label": "general_random_(3, 2, 2, 2, 2)_2",
+      "dimensions": [
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "cuts": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "cut_ranks": [
+        2,
+        1,
+        2,
+        2,
+        1
+      ],
+      "output_norm": 2.919601643617984,
+      "sum_input_norms_over_output_norm": 2.1368562448086226,
+      "maximum_local_tail_over_output_norm": 3.4106213877034164e-16,
+      "maximum_auxiliary_tail_over_output_norm": 0.22196251598003974,
+      "maximum_joint_tail_over_output_norm": 2.2672921102080734e-16,
+      "local_core_dimensions": [
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "nontrivial_individual_compressions": 1,
+      "trace_formula_maximum_absolute_error": 8.881784197001252e-16,
+      "trace_bound_maximum_violation": -4.440892098500626e-16,
+      "constructed_nuclear_sum_over_output_norm": 1.8296213269474695,
+      "general_theorem_bound_over_output_norm": 29.91793787100944,
+      "constructed_atom_count": 4,
+      "core_cut": [
+        3,
+        4
+      ],
+      "core_rank": 4,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 15.815765126833462
+        },
+        {
+          "party": 1,
+          "omega": 16.771437284133743
+        },
+        {
+          "party": 2,
+          "omega": 13.922511301071397
+        },
+        {
+          "party": 3,
+          "omega": 16.648789380663455
+        },
+        {
+          "party": 4,
+          "omega": 13.975874028917858
+        }
+      ]
+    },
+    {
+      "label": "general_random_(3, 2, 2, 2, 2)_3",
+      "dimensions": [
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "cuts": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "cut_ranks": [
+        2,
+        1,
+        2
+      ],
+      "output_norm": 1.9297912350897264,
+      "sum_input_norms_over_output_norm": 1.9132766342402125,
+      "maximum_local_tail_over_output_norm": 5.739181586372738e-16,
+      "maximum_auxiliary_tail_over_output_norm": 0.7003578887761249,
+      "maximum_joint_tail_over_output_norm": 1.5398836513122668e-16,
+      "local_core_dimensions": [
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "nontrivial_individual_compressions": 0,
+      "trace_formula_maximum_absolute_error": 8.881784197001252e-16,
+      "trace_bound_maximum_violation": 8.881784197001252e-16,
+      "constructed_nuclear_sum_over_output_norm": 1.8860597621167619,
+      "general_theorem_bound_over_output_norm": 19.1212465956731,
+      "constructed_atom_count": 4,
+      "core_cut": [
+        1,
+        3
+      ],
+      "core_rank": 4,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 5.684600376243264
+        },
+        {
+          "party": 1,
+          "omega": 5.3827990783399855
+        },
+        {
+          "party": 2,
+          "omega": 4.0873345699402295
+        },
+        {
+          "party": 3,
+          "omega": 5.3827990783399855
+        },
+        {
+          "party": 4,
+          "omega": 4.493444457938374
+        }
+      ]
+    },
+    {
+      "label": "general_random_(3, 2, 2, 2, 2)_4",
+      "dimensions": [
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "cuts": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "cut_ranks": [
+        2,
+        1,
+        2,
+        2
+      ],
+      "output_norm": 2.4646049485544776,
+      "sum_input_norms_over_output_norm": 2.104710826766585,
+      "maximum_local_tail_over_output_norm": 5.594609321287139e-16,
+      "maximum_auxiliary_tail_over_output_norm": 0.4641318773182926,
+      "maximum_joint_tail_over_output_norm": 2.582662595645307e-16,
+      "local_core_dimensions": [
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "nontrivial_individual_compressions": 0,
+      "trace_formula_maximum_absolute_error": 8.881784197001252e-16,
+      "trace_bound_maximum_violation": -8.881784197001252e-16,
+      "constructed_nuclear_sum_over_output_norm": 1.9125981391972893,
+      "general_theorem_bound_over_output_norm": 25.44580191600986,
+      "constructed_atom_count": 4,
+      "core_cut": [
+        2,
+        3
+      ],
+      "core_rank": 4,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 7.899877148993476
+        },
+        {
+          "party": 1,
+          "omega": 7.778513702969835
+        },
+        {
+          "party": 2,
+          "omega": 13.599206957345244
+        },
+        {
+          "party": 3,
+          "omega": 5.8412900796363925
+        },
+        {
+          "party": 4,
+          "omega": 17.54648878194819
+        }
+      ]
+    },
+    {
+      "label": "general_random_(3, 2, 2, 2, 2)_5",
+      "dimensions": [
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "cuts": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "cut_ranks": [
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "output_norm": 2.584659941633134,
+      "sum_input_norms_over_output_norm": 2.4244661806617804,
+      "maximum_local_tail_over_output_norm": 5.47016285944454e-16,
+      "maximum_auxiliary_tail_over_output_norm": 0.327692772605674,
+      "maximum_joint_tail_over_output_norm": 4.446462282070851e-16,
+      "local_core_dimensions": [
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "nontrivial_individual_compressions": 0,
+      "trace_formula_maximum_absolute_error": 8.881784197001252e-16,
+      "trace_bound_maximum_violation": 4.440892098500626e-16,
+      "constructed_nuclear_sum_over_output_norm": 1.8696913463739517,
+      "general_theorem_bound_over_output_norm": 29.91793787100944,
+      "constructed_atom_count": 4,
+      "core_cut": [
+        2,
+        3
+      ],
+      "core_rank": 4,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 14.216615182002647
+        },
+        {
+          "party": 1,
+          "omega": 27.70413127571947
+        },
+        {
+          "party": 2,
+          "omega": 15.692658109361464
+        },
+        {
+          "party": 3,
+          "omega": 9.723176948322504
+        },
+        {
+          "party": 4,
+          "omega": 12.032209615716633
+        }
+      ]
+    },
+    {
+      "label": "canonical_near_cancellation_(2, 2, 2, 2)_0.03",
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cuts": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "cut_ranks": [
+        1,
+        1,
+        1
+      ],
+      "output_norm": 0.22897959240264865,
+      "sum_input_norms_over_output_norm": 17.884859029410233,
+      "maximum_local_tail_over_output_norm": 0.4344414149363948,
+      "maximum_auxiliary_tail_over_output_norm": 0.5743409390447912,
+      "maximum_joint_tail_over_output_norm": 4.965714979553042e-15,
+      "local_core_dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "nontrivial_individual_compressions": 10,
+      "trace_formula_maximum_absolute_error": 2.220446049250313e-16,
+      "trace_bound_maximum_violation": -0.0007798878699371015,
+      "constructed_nuclear_sum_over_output_norm": 1.423991226133598,
+      "general_theorem_bound_over_output_norm": 14.000000000000002,
+      "constructed_atom_count": 4,
+      "core_cut": [
+        0,
+        3
+      ],
+      "core_rank": 4,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 2.995257465384159
+        },
+        {
+          "party": 1,
+          "omega": 2.991621083466791
+        },
+        {
+          "party": 2,
+          "omega": 2.990018487656009
+        },
+        {
+          "party": 3,
+          "omega": 2.991709904578311
+        }
+      ],
+      "canonical_explicit_constant": 84.0,
+      "canonical_10r_squared": 90,
+      "canonical_atom_count_bound": 5190
+    },
+    {
+      "label": "canonical_near_cancellation_(2, 2, 2, 2)_0.003",
+      "dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cuts": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "cut_ranks": [
+        1,
+        1,
+        1
+      ],
+      "output_norm": 0.018320295116504095,
+      "sum_input_norms_over_output_norm": 218.0394507606722,
+      "maximum_local_tail_over_output_norm": 0.39776007362609617,
+      "maximum_auxiliary_tail_over_output_norm": 0.7962193187707295,
+      "maximum_joint_tail_over_output_norm": 2.3116438302736717e-14,
+      "local_core_dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "nontrivial_individual_compressions": 6,
+      "trace_formula_maximum_absolute_error": 2.220446049250313e-16,
+      "trace_bound_maximum_violation": -1.0865938029791522e-05,
+      "constructed_nuclear_sum_over_output_norm": 1.4434951775067755,
+      "general_theorem_bound_over_output_norm": 14.0,
+      "constructed_atom_count": 4,
+      "core_cut": [
+        0,
+        2
+      ],
+      "core_rank": 4,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 2.999903284349413
+        },
+        {
+          "party": 1,
+          "omega": 2.999903074187229
+        },
+        {
+          "party": 2,
+          "omega": 2.999781473886922
+        },
+        {
+          "party": 3,
+          "omega": 2.999908876117965
+        }
+      ],
+      "canonical_explicit_constant": 84.0,
+      "canonical_10r_squared": 90,
+      "canonical_atom_count_bound": 5190
+    },
+    {
+      "label": "canonical_near_cancellation_(3, 3, 3, 3)_0.03",
+      "dimensions": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "cuts": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "cut_ranks": [
+        1,
+        1,
+        1
+      ],
+      "output_norm": 0.31655917987022053,
+      "sum_input_norms_over_output_norm": 12.73538828835541,
+      "maximum_local_tail_over_output_norm": 0.5045929944960303,
+      "maximum_auxiliary_tail_over_output_norm": 0.6333604969339389,
+      "maximum_joint_tail_over_output_norm": 3.494113433896954e-15,
+      "local_core_dimensions": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "nontrivial_individual_compressions": 12,
+      "trace_formula_maximum_absolute_error": 1.1102230246251565e-16,
+      "trace_bound_maximum_violation": -0.005421755940749562,
+      "constructed_nuclear_sum_over_output_norm": 1.835044568498304,
+      "general_theorem_bound_over_output_norm": 15.0,
+      "constructed_atom_count": 9,
+      "core_cut": [
+        0,
+        3
+      ],
+      "core_rank": 9,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 2.9659873914478725
+        },
+        {
+          "party": 1,
+          "omega": 2.9784629442167443
+        },
+        {
+          "party": 2,
+          "omega": 2.967435737619254
+        },
+        {
+          "party": 3,
+          "omega": 2.967195786267234
+        }
+      ],
+      "canonical_explicit_constant": 84.0,
+      "canonical_10r_squared": 90,
+      "canonical_atom_count_bound": 5190
+    },
+    {
+      "label": "canonical_near_cancellation_(3, 3, 3, 3)_0.003",
+      "dimensions": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "cuts": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "cut_ranks": [
+        1,
+        1,
+        1
+      ],
+      "output_norm": 0.03489623103380102,
+      "sum_input_norms_over_output_norm": 114.78090874833065,
+      "maximum_local_tail_over_output_norm": 0.5036968960529472,
+      "maximum_auxiliary_tail_over_output_norm": 0.640526164415263,
+      "maximum_joint_tail_over_output_norm": 4.777244442776767e-14,
+      "local_core_dimensions": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "nontrivial_individual_compressions": 12,
+      "trace_formula_maximum_absolute_error": 2.220446049250313e-16,
+      "trace_bound_maximum_violation": -9.551292188136884e-05,
+      "constructed_nuclear_sum_over_output_norm": 1.8213099697495156,
+      "general_theorem_bound_over_output_norm": 15.0,
+      "constructed_atom_count": 9,
+      "core_cut": [
+        0,
+        3
+      ],
+      "core_rank": 9,
+      "residual_cut_ranks": [
+        0,
+        0,
+        0
+      ],
+      "support_budgets": [
+        {
+          "party": 0,
+          "omega": 2.9995908205338546
+        },
+        {
+          "party": 1,
+          "omega": 2.999590687786257
+        },
+        {
+          "party": 2,
+          "omega": 2.999630020784858
+        },
+        {
+          "party": 3,
+          "omega": 2.9996150325532827
+        }
+      ],
+      "canonical_explicit_constant": 84.0,
+      "canonical_10r_squared": 90,
+      "canonical_atom_count_bound": 5190
+    }
+  ],
+  "three_line_counterexample": {
+    "delta": 0.1,
+    "epsilon": 0.03,
+    "pair_nonzero_singular_values": [
+      0.9950371902099893,
+      0.0,
+      0.09945897254904379
+    ],
+    "sum_projection_eigenvalues": [
+      4.451449156929822e-06,
+      1.0000000000000002,
+      1.9999955485508432
+    ],
+    "smallest_eigenvector_norm_outside_pairwise_exceptional_space": 0.9995536406221197,
+    "span_inequality_check": {
+      "ambient_dimension": 3,
+      "projectors": 3,
+      "joint_rank": 3,
+      "sum_support_ranks": 3.0000000000000004,
+      "omega": 0.9999910971215018,
+      "bad_eigenvalue_count": 1,
+      "operator_inequality_min_eigenvalue": 8.902898314069805e-06,
+      "trace_inequality_slack": 9.911230957244232,
+      "defect_identity_absolute_error": 8.881784197001252e-16,
+      "smallest_positive_eigenvalue": 4.451449156929822e-06
+    }
+  },
+  "simplex": [
+    {
+      "ambient_dimension": 4,
+      "projectors": 4,
+      "joint_rank": 3,
+      "sum_support_ranks": 4.0,
+      "omega": 0.6666666666666665,
+      "bad_eigenvalue_count": 0,
+      "operator_inequality_min_eigenvalue": -8.326672684688674e-17,
+      "trace_inequality_slack": 6.1200677180167045,
+      "defect_identity_absolute_error": 1.1102230246251565e-16,
+      "smallest_positive_eigenvalue": 1.3333333333333328,
+      "simplex_span_dimension": 3,
+      "expected_omega": 0.6666666666666666,
+      "expected_defect_squared_norm": 0.3333333333333333
+    },
+    {
+      "ambient_dimension": 6,
+      "projectors": 6,
+      "joint_rank": 5,
+      "sum_support_ranks": 5.999999999999999,
+      "omega": 0.6,
+      "bad_eigenvalue_count": 0,
+      "operator_inequality_min_eigenvalue": -1.1102230246251565e-16,
+      "trace_inequality_slack": 7.571417485061441,
+      "defect_identity_absolute_error": 1.3877787807814457e-15,
+      "smallest_positive_eigenvalue": 1.2,
+      "simplex_span_dimension": 5,
+      "expected_omega": 0.6,
+      "expected_defect_squared_norm": 0.2
+    },
+    {
+      "ambient_dimension": 9,
+      "projectors": 9,
+      "joint_rank": 8,
+      "sum_support_ranks": 8.999999999999996,
+      "omega": 0.5624999999999996,
+      "bad_eigenvalue_count": 0,
+      "operator_inequality_min_eigenvalue": -2.7061686225450315e-16,
+      "trace_inequality_slack": 7.704785033750984,
+      "defect_identity_absolute_error": 3.83026943495679e-15,
+      "smallest_positive_eigenvalue": 1.1249999999999991,
+      "simplex_span_dimension": 8,
+      "expected_omega": 0.5625,
+      "expected_defect_squared_norm": 0.125
+    }
+  ],
+  "rank_one_projector_nuclear_amplification": [
+    {
+      "n": 2,
+      "actual_nuclear_norm": 1.2071067811865475,
+      "predicted_nuclear_norm": 1.2071067811865475
+    },
+    {
+      "n": 5,
+      "actual_nuclear_norm": 1.6180339887498947,
+      "predicted_nuclear_norm": 1.618033988749895
+    },
+    {
+      "n": 12,
+      "actual_nuclear_norm": 2.2320508075688776,
+      "predicted_nuclear_norm": 2.232050807568877
+    }
+  ],
+  "canonical_constant_10": {
+    "tested_positive_rank_range": [
+      1,
+      40
+    ],
+    "maximum_ratio_to_10r_squared": 0.9333333333333333,
+    "maximizing_tuple": [
+      1,
+      1,
+      1
+    ],
+    "analytic_proof": "ps+pt+st <= r^2/3 and sqrt(p)+sqrt(s)+sqrt(t) <= sqrt(3r). For r>=3, 4sqrt(3r)<=2r^2 since r^3>=12. Hence 24(ps+pt+st)+4sum sqrt <=10r^2. Zero ranks use the prior one/two-cut bounds."
+  },
+  "all_assertions_passed": true,
+  "summary": {
+    "random_projection_trials": 15,
+    "local_compression_trials": 28,
+    "canonical_compression_trials": 16,
+    "arbitrary_family_compression_trials": 12,
+    "maximum_defect_identity_error": 1.2434497875801753e-14,
+    "maximum_overlap_trace_formula_error": 8.881784197001252e-16,
+    "maximum_input_norm_sum_to_output_norm": 218.0394507606722,
+    "nontrivial_individual_compressions": 127
+  }
+}

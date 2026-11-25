@@ -1,0 +1,39 @@
+Round 3 shared mathematical interface (2026-10-16)
+
+Goal: VP versus VNP over C. Do not claim a separation without the full quantifier:
+for every fixed c, infinitely many n exclude ALL circuits of nonscalar
+multiplication cost <=n^c on per_n. Affine operations are free. Reuse,
+cancellation, arbitrary constants, and all DAG topologies are allowed.
+
+Prior work: vp_round2/main.tex and vp_round2/agents/*.md. Projected class means
+degree-d homogeneous components of m-product outputs, a safe supermodel. Its
+closure is a border model. N=n^2,d=n for permanent. Fixed-topology identities
+and determinant comparisons do not by themselves establish general VP bounds.
+
+New central interface:
+E_i=C^N direct_sum C^(i-1), xi_i=(x,z_1,...,z_(i-1)).
+C_i is a full independent complex symmetric matrix on E_i.
+r_i(x,z)=xi_i^T C_i xi_i; h_i=r_i(x,h_<i).
+Each legitimate centered multiplication is exactly rank(C_i)<=2.
+J=sum_i I_3(C_i), where I_3 includes ALL row/column 3x3 minors.
+Psi_m,N,d(C,k)=[sum_i k_i h_i]_d.
+Physical degree-d coefficients have gate-coefficient degree d-1, output-weight
+degree1. Via C_i=sym(u_i v_i), this is the earlier total parameter degree2d-1.
+
+Desired sufficient certificate:
+F(Psi(C,k))=sum_(i,alpha) H_(i,alpha)(C,k) Delta_(i,alpha)(C_i),
+F(per_n)!=0. F is homogeneous of degreeD IN OUTPUT COEFFICIENTS, not physicalx.
+Do not present abstract existence of this ideal/kernel as an explicit lower bound.
+
+Already proved barriers:
+1. First equation degree equals minimum annihilator copy-locality.
+2. m>=r ell(d) kills all nonzero r-local universal annihilators, regardlessD.
+3. All uncosted prefix ideal-power flags accept per at m=C(n,2)+ceil(log2 n).
+4. Graph/finite-jet degree <=d^N, capacity O(N logd).
+5. Source representation occurrence does not determine actual routing images.
+
+Artifacts: write reports to vp_round3/agents/<task>.md; exact code in
+vp_round3/code/<task>_*.py, JSON results in vp_round3/results/.
+Keep proofs self-contained; mark classical facts, this-round derivations, finite
+checks, conjectures, and unverified novelty separately. Coordinate with peers.
+Root owns final theorem/claim ledger and package. No external messaging.

@@ -1,0 +1,48 @@
+{
+  "checks": [
+    {
+      "k": 4,
+      "M": 2,
+      "source_dimensions_by_layer": [
+        1,
+        8,
+        6,
+        24,
+        1
+      ],
+      "actual_total": 40,
+      "budget_bound": 40,
+      "all_source_inclusions": true,
+      "cut_ranks_through_middle": [
+        1,
+        2,
+        3
+      ],
+      "expected_binomial_ranks": true
+    },
+    {
+      "k": 6,
+      "M": 2,
+      "source_dimensions_by_layer": [
+        1,
+        12,
+        15,
+        120,
+        15,
+        60,
+        1
+      ],
+      "actual_total": 224,
+      "budget_bound": 224,
+      "all_source_inclusions": true,
+      "cut_ranks_through_middle": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "expected_binomial_ranks": true
+    }
+  ],
+  "scope": "Exact finite checks of general symbolic proof; no target lower bound."
+}

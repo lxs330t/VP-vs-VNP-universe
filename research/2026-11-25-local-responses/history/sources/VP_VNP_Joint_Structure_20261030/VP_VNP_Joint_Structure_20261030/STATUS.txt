@@ -1,0 +1,48 @@
+# Research status
+
+Date: 2026-10-30.
+
+## Proved in the report
+
+- Cubic normal form and a single quadratic ideal square for all output layers.
+- The joint Taylor inequality \(\rho_2\le(2R+1)\nu(p)\), together with the universal ceiling \(\rho_2\le\binom{N+1}{2}\). No claim that this ambient ceiling is sharp.
+- Exact quartic characterization by minimum symmetric Gram rank.
+- Simultaneous imitation of permanent jets through finitely many prescribed low-dimensional row-image spaces, covering arbitrary row curves with those constant images.
+- A monotone VP polynomial matching all fixed-order derivatives on the entire rank-at-most-one variety, and therefore all corresponding arbitrary matrix-curve jets.
+- High-window rigidity within doubly set-multilinear outputs:
+  \[
+  \mathcal H_{n,n-2}=\operatorname{per}_n+\mathbb K\det_n,\qquad
+  \mathcal H_{n,n-1}=\{\operatorname{per}_n\}.
+  \]
+- The completion-cost comparison
+  \[
+  \nu(\operatorname{per}_n)-\nu(\det_n)
+  \le\eta(n,n-2)\le\nu(\operatorname{per}_n).
+  \]
+- Exponential support needed by a sparse weighted permutation-monomial sum that agrees with permanent on every rank-at-most-two matrix.
+- Row-collision top coefficient equal to permanent after an invertible shear.
+- One-auxiliary polynomial-output classification, rank and grading controls, and an ODE recovery bound including resonant seed cost.
+
+## Not proved
+
+- No separation or equality of VP and VNP.
+- No superpolynomial lower bound on \(\nu(\operatorname{per}_n)\).
+- No superpolynomial lower bound for intermediate completion cost \(\eta(n,\lceil\log n\rceil)\).
+- No extension of the sparse rank-two support bound to unrestricted circuits.
+- No extension of the high-window classification to arbitrary non-set-multilinear outputs.
+- No free transfer of determinantal, ABP, multilinear tensor-network, or nonassociative Hankel lower bounds to general cubic auxiliary complexity.
+- No polynomial-time algorithm for finding all sparse design supports from an arbitrary encoding.
+- No claim of originality or priority.
+
+## Verification record
+
+The main proofs were cross-reviewed algebraically. The integration pass reports exact finite-case checks for:
+
+- Simultaneous projection and arbitrary-curve examples at \((n,J,Q)=(3,1,2),(3,2,2),(4,3,2),(4,2,3)\), including non-idempotent constant terms and arbitrary first and second curve coefficients.
+- A cyclic rank-one design at \(n=5\), support 5, matching 26 marginal conditions through first order.
+- An affine-group rank-one design at \(n=5\), support 20 and weight 6, matching 226 marginal conditions through second order.
+- High-window marginal kernels at \(n=3,4\), with the predicted one-dimensional determinant direction.
+
+These checks supplement the proofs; they establish no asymptotic claim by themselves.
+
+Final verification completed: the PDF has 28 pages. The final LaTeX build has no unresolved citations or cross-references and no overfull or underfull box warnings. All 28 pages were rendered and reviewed in contact sheets; the joint inequality, rank-one proof, high-order rigidity, and ODE recovery pages were additionally inspected at full page size. All exact checks in checks.py passed, and their actual output is included. These verification steps do not constitute external peer review or a formal proof-assistant verification.

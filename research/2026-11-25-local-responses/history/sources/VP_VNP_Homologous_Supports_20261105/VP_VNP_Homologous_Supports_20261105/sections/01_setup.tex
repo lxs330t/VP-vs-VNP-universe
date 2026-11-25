@@ -1,0 +1,131 @@
+\section{对象、符号与本轮结论}
+\label{sec:setup}
+
+\subsection{一般式 (52) 的准确量词}
+
+底域固定为 $\mathbb C$。令 $H=(V,E)$ 是无孤立点、无自环的有限图，$|E|=k$，最大度为常数 $D$。每条原图边 $e=uv$ 对应一个变量组 $X^{(e)}=(X^{(e)}_{ab})_{a,b\in[n]}$。图多项式为
+\begin{equation}\label{eq:graph-polynomial}
+T_{H,n}(X)=\sum_{\phi:V\to[n]}\prod_{e=uv\in E}X^{(e)}_{\phi(u),\phi(v)}.
+\end{equation}
+把第 $e$ 组变量的系数空间记为 $\mathcal H_e=\mathbb C^n\otimes\mathbb C^n$，则 $T_{H,n}$ 也是 $\bigotimes_{e\in E}\mathcal H_e$ 中的系数张量。始终把完整的一条边当作一个 party；把其两个 incidence 腿拆开仅用于指定的局部线性限制或矩阵测试，不能免费改变允许的切分。
+
+令
+\[
+\mathcal B=\{S\mid E\setminus S:k/3\le |S|\le2k/3\}.
+\]
+定义平衡 partition rank
+\[
+\bpr_{\mathcal B}(F)=\min\{r:F=\sum_{j=1}^r A_j\otimes B_j,\ A_j\in\mathcal H_{S_j},\ B_j\in\mathcal H_{S_j^c},\ S_j\mid S_j^c\in\mathcal B\}.
+\]
+所有 $A_j,B_j$ 均为任意复张量，允许任意共享结构、系数大小与抵消。研究目标仍为
+\begin{equation}\label{eq:main-target}
+\boxed{\bpr_{\mathcal B}(T_{H_k,n})=n^{\omega(1)},\qquad k=\Theta(\log n).}
+\tag{52}
+\end{equation}
+这里 $n^{\omega(1)}$ 表示对每个固定常数 $C>0$，当 $n$ 足够大时下界超过 $n^C$。只对少数切分、非负系数或有界块分解成立的结论，均不能直接替代此目标。
+
+\subsection{图边界、平坦谱与归一化}
+
+定义
+\[
+b_H(S)=|\{v\in V:\ v\text{ 同时关联 }S\text{ 和 }E\setminus S\}|,
+\qquad b=\min_{S\mid S^c\in\mathcal B}b_H(S).
+\]
+需要的扩张性质是存在与 $k,n$ 无关的 $h>0$，使
+\begin{equation}\label{eq:boundary-expansion}
+b_H(S)\ge h\min(|S|,k-|S|)\quad\text{对全部 }S\subseteq E.
+\end{equation}
+于是 $b\ge hk/3$。正文的下界应用以该明确性质为假设；讨论一般图的恒等式与谱点校准不需要扩张性。
+
+无孤立点保证每个标签赋值对应不同的系数基向量，故 $\|T_{H,n}\|_2^2=n^{|V|}$。令
+\[
+\Psi=\Psi_{H,n}=n^{-|V|/2}T_{H,n}.
+\]
+把 incidence 腿按顶点重排，可得
+\begin{equation}\label{eq:ghz-factorization}
+\Psi=\bigotimes_{v\in V}|g_{\deg(v),n}\rangle,
+\qquad |g_{d,n}\rangle=\frac1{\sqrt n}\sum_{a=1}^n|a\rangle^{\otimes d}.
+\end{equation}
+每个被 $b_H(S)$ 计数的 GHZ 因子沿 $S\mid S^c$ 有 $n$ 个相等 Schmidt 系数，其余因子只位于一侧。因此
+\begin{equation}\label{eq:flat-marginals}
+\rho_S=\operatorname{Tr}_{S^c}|\Psi\rangle\langle\Psi|
+=\frac{R_S}{n^{b_H(S)}},\qquad
+R_S^2=R_S=R_S^*,\quad \rank R_S=n^{b_H(S)}.
+\end{equation}
+这同时给出最大乘积重叠
+\[
+\sup_{\|a\|=\|b'\|=1}|\langle\Psi,a\otimes b'\rangle|
+=n^{-b_H(S)/2}.
+\]
+
+令 $\mathcal A_{\mathcal B}$ 为全部允许的单位乘积张量组成的原子集合，并定义原子范数
+\[
+\gamma_{\mathcal B}(F)=\inf_{F=\sum_j c_ja_j\otimes b_j}\sum_j|c_j|.
+\]
+这里取所有有限分解的下确界，不能用一个病态表达式的系数和代替。上述重叠界给出 $1\le n^{-b/2}\gamma_{\mathcal B}(\Psi)$；而在达到最小边界的切分上写出平坦 Schmidt 分解，得到反向界。故
+\begin{equation}\label{eq:atomic-exact}
+\boxed{\gamma_{\mathcal B}(\Psi)=n^{b/2}.}
+\end{equation}
+已知的是这个范数值；尚缺的是允许任意交叉切分时，把它转成项数下界的维数敏感比较定理。
+
+\subsection{同源删块支撑：沿用的必要条件}
+
+设候选分解为 $F=\sum_{i=1}^m X_i$，第 $i$ 项在允许切分上的矩阵秩为 $p_i$，总预算 $r=\sum_i p_i$。这包括式 (52) 的所有秩一项，也允许把相同切分合并。对每个 $U\subseteq E$，从第 $i$ 个原切分的两侧选与 $U$ 交集较少的一侧 $I_i=I_i(U)$，并置
+\[
+W_i=U\cap I_i,\quad V_i=I_i\setminus U,\quad
+\ell_i=|W_i|\le |U|/2.
+\]
+令 $P_i$ 是 $X_i$ 在 $I_i$ 侧的真实 Schmidt 支撑投影，定义
+\[
+P_i^{(U)}=\supp\operatorname{Tr}_{W_i}P_i,
+\qquad q_i(U)=\rank P_i^{(U)}\le p_i n^{2\ell_i}.
+\]
+将 $P_i^{(U)}$ 在 $\mathcal H_{\bar U}$ 上恒等扩张，记为 $\widehat P_i^{(U)}$，再置
+\begin{equation}\label{eq:sum-support-definition}
+\mathsf S_U=\sum_i\widehat P_i^{(U)},\quad
+Q_U=\supp\mathsf S_U,\quad
+E_{U,\tau}=1_{(0,\tau)}(\mathsf S_U).
+\end{equation}
+这里 $\mathsf S_U$ 是支撑投影的\emph{和}，$Q_U$ 是该和的支撑投影，两者不可混用。所有 $U$ 的数据须由同一组原始 $X_i$ 生成。
+
+若 $F=\Psi$，则 $R_{\bar U}\le Q_U$：因为每个 $X_i$ 属于 $\mathcal H_U\otimes\ran\widehat P_i^{(U)}$，故 $\Psi$ 属于其和；对 $U$ 取部分迹得到该包含。图目标的平均能量为
+\begin{align}
+\operatorname{Tr}(\rho_{\bar U}\mathsf S_U)
+&=\sum_i\operatorname{Tr}(\rho_{V_i}P_i^{(U)})
+\le\sum_iq_i(U)n^{-b_H(V_i)}\nonumber\\
+&\le\sum_i p_i n^{-b_H(I_i)+4\ell_i}
+\le r n^{-b+2|U|}.
+\label{eq:old-average-energy}
+\end{align}
+倒数第二步使用 $b_H(V_i)\ge b_H(I_i)-2\ell_i$：删除一条边只可能改变其两个端点的边界资格。若令 $u=\lfloor b/4\rfloor$，便有平均能量至多 $\delta=r n^{-b/2}$。
+
+对任意正算子 $S$、$Q=\supp S$ 和密度算子 $\rho$，若 $\operatorname{Tr}(\rho Q)=1$，则
+\[
+\tau\operatorname{Tr}\bigl(\rho\,1_{[\tau,\infty)}(S)\bigr)
+\le\operatorname{Tr}(\rho S).
+\]
+由此得到 $\operatorname{Tr}(\rho E_{(0,\tau)})\ge1-\operatorname{Tr}(\rho S)/\tau$。若 $\rho=R/d$，进一步有
+\[
+\rank E_{(0,\tau)}\ge d\left(1-\operatorname{Tr}(\rho S)/\tau\right)_+.
+\]
+本轮将对图目标把这种平均控制加强为对 $\ran R_{\bar U}$ 每个方向的统一控制，并精确分析这些局部条件丢掉的系数关系。
+
+\subsection{符号速查与结论等级}
+
+\begin{longtable}{p{0.20\textwidth}p{0.72\textwidth}}
+\toprule
+符号 & 含义\\\midrule
+$H,V,E,k,n$ & 原图、顶点集、边集、原始 party 数、顶点标签数\\
+$b_H(S),b,h$ & 图边界、最小平衡边界、边界扩张常数\\
+$\Psi,\rho_U,R_U$ & 单位目标、约化态、其支撑投影\\
+$p_i,r$ & 原项切分秩、总切分秩预算\\
+$U,W_i,V_i,q_i$ & 删去块、被删原侧、剩余原侧、派生支撑秩\\
+$\mathsf S_U,Q_U,E_{U,\tau}$ & 派生投影和、其值域投影、低正谱投影\\
+$\mathcal A_U,Z_U$ & 派生支持的合成映射、对目标支撑短接后的算子\\
+$G,q,\Delta$ & EPR 网络图、每对维数、粗 party 最大度；与原图 $H$ 区分\\
+$f_j,L,C_0$ & 跨因子图的森林秩、$\lfloor\log_2q\rfloor$、$3+2\sqrt2$\\
+$\Phi,G_{\rm Gram},z$ & 原始双侧支持的合成映射、Gram 矩阵、目标相关向量\\
+\bottomrule
+\end{longtable}
+
+本轮的正面下界包括：层状分解达到 $r\ge n^b$；有界细块分解的指数从 $b/t^2$ 改进为 $b/t$。这两项都有明确的附加条件。图支撑统一压缩、短接算子和共同 Gram 表示则对一般候选分解成立，但尚未独立给出一般 $r$ 的超多项式下界。假阳性与谱点校准负责界定推理的有效范围，不是图目标的小分解。

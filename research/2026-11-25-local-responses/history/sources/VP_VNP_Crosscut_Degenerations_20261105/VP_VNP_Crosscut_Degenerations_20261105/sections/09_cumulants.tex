@@ -1,0 +1,289 @@
+\section{共同累积量坐标：所有切分的局部线性化及图连通响应}
+\label{sec:cumulant-local-model}
+
+本节给出一个完全显式的局部坐标变换。
+它将所有切分 Segre 分支同时变成坐标线性空间，
+并将图目标的对数写成诱导连通子图之和。
+代价是坐标变换本身非线性，因而不保留线性张成空间、项数或边界秩。
+这一点是使用该表示时必须保留的条件。
+
+\subsection{有限平方零代数中的对数与指数}
+
+设若干切分的共同细分为 $B_1,\ldots,B_s$，
+$W_j=\bigotimes_{e\in B_j}V_e$，
+共同基点为 $p=p_1\otimes\cdots\otimes p_s$。
+在每块选择分解
+\[
+W_j=\mathbb Cp_j\oplus E_j.
+\]
+将 $p_j$ 记为单位 $1$，在 $W_j$ 上定义交换代数
+\[
+A_j=\mathbb C1\oplus E_j,
+\qquad
+(a1+x)(b1+y)=ab1+ay+bx,
+\quad E_j^2=0.
+\tag{C1}
+\]
+令
+\[
+A=\bigotimes_{j=1}^s A_j,\qquad
+\mathfrak m=\ker(A\to\mathbb C).
+\]
+底层向量空间就是 $\mathcal H$，单位对应 $p$。
+因一个非零乘积不能重复使用同一块的 $E_j$，所以
+$\mathfrak m^{s+1}=0$。
+故以下有限和处处定义：
+\[
+\log(1+x)=\sum_{q=1}^{s}\frac{(-1)^{q+1}}q x^q,
+\qquad
+\exp z=\sum_{q=0}^{s}\frac{z^q}{q!},
+\quad x,z\in\mathfrak m.
+\tag{C2}
+\]
+形式幂级数恒等式在幂零理想中截断后仍成立，得到
+\[
+\exp\log(1+x)=1+x,
+\qquad
+\log\exp z=z.
+\tag{C3}
+\]
+因此 $M\mapsto C=\log M$ 是枢轴坐标为 $1$ 的仿射图
+$1+\mathfrak m$ 与 $\mathfrak m$ 之间的多项式同构。
+
+\begin{proposition}[切分 Segre 的同时局部线性化]
+\label{prop:simultaneous-cumulant-linearization}
+对共同细分块的任意并 $J\subseteq[s]$，
+记 $A_J=\bigotimes_{j\in J}A_j$、
+$\mathfrak m_J=\ker(A_J\to\mathbb C)$，并把这些代数嵌入 $A$。
+对归一化张量 $M\in1+\mathfrak m$，有
+\[
+M\in\widehat X_{J\mid J^c}
+\quad\Longleftrightarrow\quad
+\log M\in L_J:=\mathfrak m_J\oplus\mathfrak m_{J^c}.
+\tag{C4}
+\]
+所以同一对数坐标将全部相关切分的 Segre 分支同时变成坐标线性子空间。
+\end{proposition}
+
+\begin{proof}
+设 $\pi_J:A\to A_J$ 为将 $j\notin J$ 的 $E_j$ 置零的代数同态。
+沿 $J\mid J^c$ 的矩阵秩一，且单位坐标为 $1$，恰好意味着
+\[
+M=M_JM_{J^c},\qquad M_J=\pi_JM,\quad M_{J^c}=\pi_{J^c}M.
+\tag{C5}
+\]
+这里的代数乘法等于把分属两侧的张量相乘；
+式 (C5) 也可由含单位枢轴的所有 $2\times2$ 子式直接读出。
+由于代数交换且两个因子均为 $1+$ 幂零元，
+\[
+\log M=\log M_J+\log M_{J^c}\in L_J.
+\]
+反之，若 $C=C_J+C_{J^c}\in L_J$，则
+$M=\exp C_J\exp C_{J^c}$，给出所需二因子分解。
+\end{proof}
+
+\paragraph{与累积量文献的关系。}
+在每块 $E_j$ 一维的二元情形，(C2) 是平方自由代数中的通常矩--累积量变换。
+Sturmfels--Zwiernik，\emph{Binary Cumulant Varieties}，
+arXiv:1103.0153v2，开篇的矩生成函数与对数公式明确使用这一表示：
+\url{https://arxiv.org/pdf/1103.0153}。
+{\latintext Micha\l ek}--Oeding--Zwiernik，\emph{Secant Cumulants and Toric Geometry}，
+arXiv:1212.1515v2，使用进一步的特殊累积量坐标研究单个 Segre 的二割簇：
+\url{https://arxiv.org/pdf/1212.1515}。
+这里的任意局部维数、多个交叉切分同时线性化，以及下述图公式，
+均由上面的有限代数定义直接证明；
+不将该文针对单个二割簇的结论自动推广到多切分并。
+
+\paragraph{环面相容性及权的平移。}
+若 $p$ 是 $K_H$-权向量，则每个 $p_j$ 也是相应局部权向量。
+可选择 $K_H$-稳定的补空间 $E_j$。
+若 $p_j$ 的字符为 $\chi_j$，则归一化作用
+$\widetilde g_j=\chi_j(g)^{-1}g|_{W_j}$ 固定单位，保持 $E_j$，
+因而保持 (C1) 的代数乘法。
+于是对数与指数对归一化作用等变。
+但总归一化作用为 $\widetilde g=\chi_p(g)^{-1}g$，
+故原来的零权在这些相对坐标中变成权 $-\chi_p$。
+只有 $p$ 本身为全局零权时，两个零权概念才相同。
+
+\subsection{共同退化在这些坐标中的精确展开}
+
+任意枢轴为 $1$、共同中心为 $p$ 的原子曲线可以唯一写成
+\[
+M_i(t)=\exp C_i(t),
+\qquad C_i(t)\in L_{J_i}[[t]],\qquad C_i(0)=0.
+\tag{C6}
+\]
+若 $C_i(t)=\sum_{a\ge1}C_{i,a}t^a$，则对 $h\ge1$，
+\[
+\boxed{
+[t^h]M_i(t)
+=\sum_{q=1}^{\min(s,h)}\frac1{q!}
+\sum_{\substack{a_1+\cdots+a_q=h\\ a_j\ge1}}
+C_{i,a_1}\cdots C_{i,a_q}.
+}
+\tag{C7}
+\]
+这给出全部高阶共同响应的有限精确正规式。
+切分条件体现在每个 $C_{i,a}\in L_{J_i}$；
+混合高阶残差体现在逆变换的乘积之中。
+
+\paragraph{为什么它不是去边界化定理。}
+对数不是线性映射，因此一般
+\[
+\log\!\left(\sum_i\alpha_iM_i\right)
+\ne\sum_i\alpha_i\log M_i.
+\tag{C8}
+\]
+即使所有分支在对数坐标中是线性空间，原始的线性抵消仍发生在
+$\sum_i\alpha_i\exp C_i$ 中。
+例如两块平方零元 $x,y$ 满足 $x^2=y^2=0$，但 $xy\ne0$。
+取
+\[
+M_\pm(t)=(1\pm tx)(1\pm ty)
+=1\pm t(x+y)+t^2xy.
+\]
+则 $\log M_\pm=\pm t(x+y)$，而
+\[
+\frac{M_+(t)+M_-(t)-2}{2t^2}=xy.
+\tag{C9}
+\]
+二阶乘积由线性抵消留下；仅记录累积量方向的线性张成会漏掉它。
+该例不是图下界的反例，而是说明非线性坐标同构不保持边界项数。
+
+\subsection{图目标的对数恰为诱导连通响应之和}
+
+现在使用原始完整边 parties，每条边单独作为一块。
+将顶点标签记为 $\{0,1,\ldots,n-1\}$，
+选择全部顶点标签为 $0$ 的一致基向量 $p=g_{\mathbf0}$ 为单位。
+在边 $e$ 上令 $E_e$ 为除 $|0,0\rangle_e$ 之外全部标准基向量的张成空间，
+并仍令 $E_e^2=0$。
+考虑目标的枢轴归一化版本
+\[
+M_H=\sum_{\sigma:V\to\{0,\ldots,n-1\}}g_\sigma
+=n^{|V|/2}\Psi_H.
+\tag{C10}
+\]
+它的单位坐标确实等于 $1$。
+对非空 $C\subseteq V$ 定义
+\[
+Q_C=\sum_{\sigma_C:C\to\{1,\ldots,n-1\}}
+g_{\sigma_C,\,\mathbf0\text{ on }V\setminus C},
+\qquad Q_\varnothing=1.
+\tag{C11}
+\]
+每个 $Q_C$ 仅激活与 $C$ 相交的边集合
+$E(C)=\{e:e\cap C\ne\varnothing\}$，
+且 $M_H=\sum_{C\subseteq V}Q_C$。
+
+\begin{theorem}[图目标的连通累积量公式]
+\label{thm:graph-connected-cumulants}
+若图 $H$ 没有孤立顶点，则在上述有限平方零代数中，
+\[
+\boxed{
+\log M_H
+=\sum_{\substack{\varnothing\ne C\subseteq V\\H[C]\ \mathrm{connected}}}Q_C.
+}
+\tag{C12}
+\]
+等价地，
+\[
+M_H=\exp\!\left(
+\sum_{\substack{\varnothing\ne C\subseteq V\\H[C]\ \mathrm{connected}}}Q_C
+\right).
+\tag{C13}
+\]
+\end{theorem}
+
+\begin{proof}
+直接从边因子的平方零乘法可得
+\[
+Q_AQ_B=
+\begin{cases}
+Q_{A\cup B},& A\cap B=\varnothing\text{ 且 }H\text{ 中无边连接 }A\text{ 与 }B,\\
+0,&\text{其他情形},
+\end{cases}
+\tag{C14}
+\]
+其中第二行假定 $A,B$ 均非空。
+如果 $A\cap B$ 含顶点 $v$，无孤立顶点保证存在关联 $v$ 的边，
+该边在两个因子中都落入 $E_e$，乘积为零。
+如果有边连接 $A$ 与 $B$，同一条边也在两个因子中同时激活，乘积为零。
+其余情况下，两者激活的边集合不相交，
+标签选择独立相乘，恰好给出 $Q_{A\cup B}$。
+
+令 $Z$ 为 (C12) 右侧。
+在 $Z^q$ 的展开中，一个非零项由 $q$ 个两两不交且无跨边的连通顶点集组成。
+若其并为 $C$，这些顶点集必须恰好是 $H[C]$ 的全部连通分量。
+反之，每个 $C$ 的诱导连通分量给出唯一一组这样的集合。
+若 $H[C]$ 有 $q$ 个连通分量，$Z^q$ 中共有 $q!$ 种排列，
+恰被指数的 $1/q!$ 系数抵消，所以 $\exp Z$ 中 $Q_C$ 的系数为 $1$。
+单位项来自 $q=0$。因此
+$\exp Z=\sum_{C\subseteq V}Q_C=M_H$，
+再用 (C3) 得到 (C12)。
+\end{proof}
+
+\paragraph{这一公式提供的结构信息。}
+原图目标的共同标签响应在该规范坐标下，
+其对数只保留诱导连通顶点集；互不相邻的连通部分由指数乘法重新组合。
+这是一个准确的图专属响应恒等式，也解释了为何高阶逆变换能重新生成跨切分关联。
+然而 (C12) 没有把任意原子之和的对数变成这些原子对数之和，
+因此不能将连通集合数或其最大边支撑直接当作一般平衡秩下界。
+需要进一步控制的仍是 (C7) 中多个分支共同生成并抵消这些乘积的成本。
+
+\subsection{必须保留的廉价对照：行列式也有全部高阶连通累积量}
+
+取交换平方自由代数
+\[
+R=\mathbb C[x_1,\ldots,x_k]/(x_1^2,\ldots,x_k^2),
+\qquad X=\operatorname{diag}(x_1,\ldots,x_k),
+\]
+以及任意 $k\times k$ 矩阵 $A=(a_{ij})$。
+定义 $D_A=\det(I+XA)$，其常数项为 $1$。
+则有有限恒等式
+\[
+\boxed{
+\log D_A
+=\sum_{q=1}^{k}\frac{(-1)^{q+1}}q\operatorname{tr}((XA)^q).
+}
+\tag{C15}
+\]
+这里 $N=XA$ 满足 $N^{k+1}=0$，因为每个次数超过 $k$ 的单项式都重复某个 $x_i$。
+为直接证明 (C15)，引入形式变量 $u$，用伴随矩阵给出的 Jacobi 恒等式得到
+\[
+\frac{d}{du}\log\det(I+uN)
+=\operatorname{tr}\bigl(N(I+uN)^{-1}\bigr)
+=\sum_{q=1}^{k}(-1)^{q+1}u^{q-1}\operatorname{tr}(N^q).
+\]
+两侧关于 $u$ 积分，并使用 $u=0$ 时均为零，再取 $u=1$，得到所述公式。
+所有逆、对数与积分均为有限形式运算，因而不涉及解析收敛。
+
+对非空 $I\subseteq[k]$，平方自由单项式 $x_I=\prod_{i\in I}x_i$ 的系数为
+\[
+\boxed{
+[x_I]\log D_A
+=(-1)^{|I|+1}
+\sum_{\substack{\sigma\in\mathfrak S_I\\\sigma\text{ 只有一个循环}}}
+\prod_{i\in I}a_{i,\sigma(i)}.
+}
+\tag{C16}
+\]
+确切地说，$\operatorname{tr}(N^q)$ 展开为所有有向闭游走的权之和；
+平方自由条件只保留 $q$ 个互异顶点组成的有向循环，
+同一循环的 $q$ 种起点恰好抵消 (C15) 中的因子 $1/q$。
+于是行列式具有任意高阶的连通循环累积量，
+但原多项式 $D_A$ 仍由一个规模为 $k$ 的行列式实现。
+这一特殊公式也见于 Sturmfels--Zwiernik 的上述文章第 4 页。
+
+甚至取全一矩阵 $A=\mathbf1\mathbf1^\mathsf T$，就有
+\[
+D_A=1+x_1+\cdots+x_k,
+\qquad
+[x_I]\log D_A=(-1)^{|I|+1}(|I|-1)!\ne0.
+\tag{C17}
+\]
+第一式可由行列式的多线性性直接验证：
+选择两个以上秩一更新行的项全部为零；
+第二式也可直接由 $\log(1+\sum_i x_i)$ 的有限展开得到。
+因此，仅一个线性多项式就可以具有 $2^k-1$ 个非零高阶累积量系数。
+图公式 (C12) 识别了连通结构，却尚未估计生成结构的成本；
+连通系数的数目、阶数或支持大小均不能单独充当所需下界。

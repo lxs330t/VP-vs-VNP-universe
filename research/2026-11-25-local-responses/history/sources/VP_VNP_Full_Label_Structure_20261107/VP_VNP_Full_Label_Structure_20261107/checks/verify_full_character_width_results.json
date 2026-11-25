@@ -1,0 +1,649 @@
+{
+  "scope": "Finite exact consistency checks; not substitutes for arbitrary-graph analytic proofs.",
+  "minimal_zero_sum_sequences": {
+    "instances": 44,
+    "proper_subsets": 1936,
+    "all_passed": true
+  },
+  "critical_boundary": {
+    "C4": [
+      {
+        "n": 3,
+        "critical_halfedge_word": [
+          1,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          2
+        ],
+        "all_subsets": 16,
+        "branchwidth": 2,
+        "critical_word_width_on_optimal_tree": 2,
+        "tree_search": {
+          "subsets": 16,
+          "split_tests": 25
+        },
+        "all_passed": true
+      },
+      {
+        "n": 4,
+        "critical_halfedge_word": [
+          1,
+          1,
+          3,
+          1,
+          3,
+          1,
+          3,
+          3
+        ],
+        "all_subsets": 16,
+        "branchwidth": 2,
+        "critical_word_width_on_optimal_tree": 2,
+        "tree_search": {
+          "subsets": 16,
+          "split_tests": 25
+        },
+        "all_passed": true
+      }
+    ],
+    "K3_3": [
+      {
+        "n": 3,
+        "critical_halfedge_word": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "all_subsets": 512,
+        "branchwidth": 3,
+        "critical_word_width_on_optimal_tree": 3,
+        "tree_search": {
+          "subsets": 512,
+          "split_tests": 9330
+        },
+        "all_passed": true
+      },
+      {
+        "n": 4,
+        "critical_halfedge_word": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          2,
+          1,
+          2,
+          2,
+          2
+        ],
+        "all_subsets": 512,
+        "branchwidth": 3,
+        "critical_word_width_on_optimal_tree": 3,
+        "tree_search": {
+          "subsets": 512,
+          "split_tests": 9330
+        },
+        "all_passed": true
+      }
+    ]
+  },
+  "full_fourier_expansion_C4": [
+    {
+      "n": 3,
+      "all_frequency_coefficients_checked": 6561,
+      "nonzero_flow_coefficients": 81,
+      "predicted_nonzero_flows": 81,
+      "all_original_coefficients_reconstructed": 6561,
+      "legal_original_coefficients": 81,
+      "illegal_original_zero_coefficients": 6480,
+      "normalization": "1/81",
+      "arithmetic": "exact integer pairs in Z[omega]",
+      "all_passed": true
+    },
+    {
+      "n": 4,
+      "all_frequency_coefficients_checked": 65536,
+      "nonzero_flow_coefficients": 256,
+      "predicted_nonzero_flows": 256,
+      "all_original_coefficients_reconstructed": 65536,
+      "legal_original_coefficients": 256,
+      "illegal_original_zero_coefficients": 65280,
+      "normalization": "1/256",
+      "arithmetic": "exact integer pairs in Z[omega]",
+      "all_passed": true
+    }
+  ],
+  "frequency_DP_C4": [
+    {
+      "n": 3,
+      "branchwidth": 2,
+      "maximum_DP_character_support": 2,
+      "state_count_across_tree": 55,
+      "compatible_state_pair_products": 63,
+      "root_monomials": 81,
+      "all_root_coefficients_equal_one": true,
+      "all_passed": true
+    },
+    {
+      "n": 4,
+      "branchwidth": 2,
+      "maximum_DP_character_support": 2,
+      "state_count_across_tree": 97,
+      "compatible_state_pair_products": 144,
+      "root_monomials": 256,
+      "all_root_coefficients_equal_one": true,
+      "all_passed": true
+    }
+  ],
+  "restricted_flattening_ranks_C4": [
+    {
+      "n": 3,
+      "arithmetic": "exact sparse Gaussian elimination over Q",
+      "cases": {
+        "unrestricted": {
+          "effective_vertex_domain_sizes": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "remaining_legal_assignments": 81,
+          "flattenings_checked": 16,
+          "ranks_by_edge_subset": [
+            1,
+            9,
+            9,
+            9,
+            9,
+            81,
+            9,
+            9,
+            9,
+            9,
+            81,
+            9,
+            9,
+            9,
+            9,
+            1
+          ],
+          "all_passed": true
+        },
+        "same_low_bit_at_every_vertex": {
+          "effective_vertex_domain_sizes": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "remaining_legal_assignments": 16,
+          "flattenings_checked": 16,
+          "ranks_by_edge_subset": [
+            1,
+            4,
+            4,
+            4,
+            4,
+            16,
+            4,
+            4,
+            4,
+            4,
+            16,
+            4,
+            4,
+            4,
+            4,
+            1
+          ],
+          "all_passed": true
+        },
+        "one_high_bit_at_one_vertex": {
+          "effective_vertex_domain_sizes": [
+            1,
+            3,
+            3,
+            3
+          ],
+          "remaining_legal_assignments": 27,
+          "flattenings_checked": 16,
+          "ranks_by_edge_subset": [
+            1,
+            3,
+            9,
+            3,
+            9,
+            27,
+            9,
+            3,
+            3,
+            9,
+            27,
+            9,
+            3,
+            9,
+            3,
+            1
+          ],
+          "all_passed": true
+        },
+        "different_bits_by_vertex": {
+          "effective_vertex_domain_sizes": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "remaining_legal_assignments": 4,
+          "flattenings_checked": 16,
+          "ranks_by_edge_subset": [
+            1,
+            4,
+            2,
+            2,
+            1,
+            4,
+            2,
+            2,
+            2,
+            2,
+            4,
+            1,
+            2,
+            2,
+            4,
+            1
+          ],
+          "all_passed": true
+        },
+        "empty_vertex_domain": {
+          "effective_vertex_domain_sizes": [
+            0,
+            3,
+            3,
+            3
+          ],
+          "remaining_legal_assignments": 0,
+          "flattenings_checked": 16,
+          "ranks_by_edge_subset": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "all_passed": true
+        },
+        "arbitrary_vertex_domains": {
+          "effective_vertex_domain_sizes": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "remaining_legal_assignments": 8,
+          "flattenings_checked": 16,
+          "ranks_by_edge_subset": [
+            1,
+            4,
+            4,
+            4,
+            2,
+            8,
+            2,
+            2,
+            2,
+            2,
+            8,
+            2,
+            4,
+            4,
+            4,
+            1
+          ],
+          "all_passed": true
+        },
+        "different_halfedge_bits": {
+          "effective_vertex_domain_sizes": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "remaining_legal_assignments": 0,
+          "flattenings_checked": 16,
+          "ranks_by_edge_subset": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "all_passed": true
+        },
+        "contradictory_incident_bits": {
+          "effective_vertex_domain_sizes": [
+            0,
+            3,
+            3,
+            3
+          ],
+          "remaining_legal_assignments": 0,
+          "flattenings_checked": 16,
+          "ranks_by_edge_subset": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "all_passed": true
+        }
+      },
+      "total_flattenings_checked": 128,
+      "all_passed": true
+    },
+    {
+      "n": 4,
+      "arithmetic": "exact sparse Gaussian elimination over Q",
+      "cases": {
+        "unrestricted": {
+          "effective_vertex_domain_sizes": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "remaining_legal_assignments": 256,
+          "flattenings_checked": 16,
+          "ranks_by_edge_subset": [
+            1,
+            16,
+            16,
+            16,
+            16,
+            256,
+            16,
+            16,
+            16,
+            16,
+            256,
+            16,
+            16,
+            16,
+            16,
+            1
+          ],
+          "all_passed": true
+        },
+        "same_low_bit_at_every_vertex": {
+          "effective_vertex_domain_sizes": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "remaining_legal_assignments": 16,
+          "flattenings_checked": 16,
+          "ranks_by_edge_subset": [
+            1,
+            4,
+            4,
+            4,
+            4,
+            16,
+            4,
+            4,
+            4,
+            4,
+            16,
+            4,
+            4,
+            4,
+            4,
+            1
+          ],
+          "all_passed": true
+        },
+        "one_high_bit_at_one_vertex": {
+          "effective_vertex_domain_sizes": [
+            2,
+            4,
+            4,
+            4
+          ],
+          "remaining_legal_assignments": 128,
+          "flattenings_checked": 16,
+          "ranks_by_edge_subset": [
+            1,
+            8,
+            16,
+            8,
+            16,
+            128,
+            16,
+            8,
+            8,
+            16,
+            128,
+            16,
+            8,
+            16,
+            8,
+            1
+          ],
+          "all_passed": true
+        },
+        "different_bits_by_vertex": {
+          "effective_vertex_domain_sizes": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "remaining_legal_assignments": 16,
+          "flattenings_checked": 16,
+          "ranks_by_edge_subset": [
+            1,
+            4,
+            4,
+            4,
+            4,
+            16,
+            4,
+            4,
+            4,
+            4,
+            16,
+            4,
+            4,
+            4,
+            4,
+            1
+          ],
+          "all_passed": true
+        },
+        "empty_vertex_domain": {
+          "effective_vertex_domain_sizes": [
+            0,
+            4,
+            4,
+            4
+          ],
+          "remaining_legal_assignments": 0,
+          "flattenings_checked": 16,
+          "ranks_by_edge_subset": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "all_passed": true
+        },
+        "arbitrary_vertex_domains": {
+          "effective_vertex_domain_sizes": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "remaining_legal_assignments": 8,
+          "flattenings_checked": 16,
+          "ranks_by_edge_subset": [
+            1,
+            4,
+            4,
+            4,
+            2,
+            8,
+            2,
+            2,
+            2,
+            2,
+            8,
+            2,
+            4,
+            4,
+            4,
+            1
+          ],
+          "all_passed": true
+        },
+        "different_halfedge_bits": {
+          "effective_vertex_domain_sizes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "remaining_legal_assignments": 1,
+          "flattenings_checked": 16,
+          "ranks_by_edge_subset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "all_passed": true
+        },
+        "contradictory_incident_bits": {
+          "effective_vertex_domain_sizes": [
+            0,
+            4,
+            4,
+            4
+          ],
+          "remaining_legal_assignments": 0,
+          "flattenings_checked": 16,
+          "ranks_by_edge_subset": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "all_passed": true
+        }
+      },
+      "total_flattenings_checked": 128,
+      "all_passed": true
+    }
+  ],
+  "elapsed_seconds": 0.665
+}

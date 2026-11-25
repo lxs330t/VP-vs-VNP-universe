@@ -1,0 +1,26 @@
+[
+  {
+    "n": 2,
+    "total_nodes": 20,
+    "nonzero_pair_sources": 105,
+    "all_pair_input_derivatives_verified": true,
+    "adjoint_pure_xy_sources_at_d1": true,
+    "xy_source_dimension": 3
+  },
+  {
+    "n": 3,
+    "total_nodes": 31,
+    "nonzero_pair_sources": 204,
+    "all_pair_input_derivatives_verified": true,
+    "adjoint_pure_xy_sources_at_d1": true,
+    "xy_source_dimension": 5
+  },
+  {
+    "n": 4,
+    "total_nodes": 42,
+    "nonzero_pair_sources": 317,
+    "all_pair_input_derivatives_verified": true,
+    "adjoint_pure_xy_sources_at_d1": true,
+    "xy_source_dimension": 7
+  }
+]

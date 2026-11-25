@@ -1,0 +1,262 @@
+\section{固定次数的共同消失式为何不能识别全部平衡原子}
+\label{sec:balanced-fixed-degree-noether}
+
+本节在 $\mathbb C$ 上工作。令
+$\mathcal H=\bigotimes_{i=1}^kV_i$，各 $V_i$ 有限维，
+令 $X_{\mathcal B}\subseteq\mathbb P\mathcal H$
+为全部平衡切分 $k/3\le |S|\le2k/3$ 的 Segre 簇之并。
+以下次数始终指环境张量坐标环
+$\operatorname{Sym}(\mathcal H^*)$ 中的齐次次数。
+
+\begin{theorem}[固定次数共同消失式为零]
+\label{thm:balanced-union-fixed-degree-zero}
+对任意正整数 $q$，若 $k\ge3q!$，则
+\[
+\boxed{I(X_{\mathcal B})_q=0.}
+\]
+特别地，当 $k\ge72$ 时，
+\[
+I(X_{\mathcal B})_1=I(X_{\mathcal B})_2
+=I(X_{\mathcal B})_3=I(X_{\mathcal B})_4=0.
+\]
+\end{theorem}
+
+证明使用有限群不变量的 Noether 次数界；其更一般版本见
+Fleischmann~\cite{Fleischmann}。
+该经典定理亦可见 Noether 原文第 2 节的英文译本
+\emph{The finiteness theorem for invariants of a finite group},
+\url{https://arxiv.org/pdf/1503.07849}。
+为完整核算，本节先给出所需特征零版本的自含证明。
+
+\begin{lemma}[Noether 次数界的特征零证明]
+\label{lem:self-contained-noether}
+设有限群 $G$ 线性作用于有限维复空间 $U$，$h=|G|$。
+则 $\operatorname{Sym}(U)^G$ 由次数至多 $h$ 的齐次不变量生成。
+\end{lemma}
+\begin{proof}
+写 $A=\operatorname{Sym}(U)$。
+令 $J\subseteq A$ 为所有正次数不变量
+$A_1^G,\ldots,A_h^G$ 生成的理想。
+任取一次元 $\ell\in U$，考虑轨道多项式
+\[
+\prod_{g\in G}(t-g\ell)
+=t^h-e_1t^{h-1}+e_2t^{h-2}-\cdots+(-1)^he_h.
+\]
+群作用只置换这些因子，故 $e_i\in A_i^G$。
+由于恒等元属于 $G$，代入 $t=\ell$ 后左侧为零，因此
+\[
+\ell^h=e_1\ell^{h-1}-e_2\ell^{h-2}
++\cdots+(-1)^{h+1}e_h\in J.
+\]
+特征零的极化恒等式说明所有 $h$ 次线性幂张成 $A_h$。
+例如，对 $\ell_1,\ldots,\ell_h\in U$，
+\[
+h!\,\ell_1\cdots\ell_h
+=\sum_{T\subseteq[h]}(-1)^{h-|T|}
+\left(\sum_{j\in T}\ell_j\right)^h.
+\]
+故 $A_h\subseteq J$，继而 $A_d\subseteq J$ 对所有 $d\ge h$ 成立。
+
+现对不变量次数归纳。次数至多 $h$ 的情形就是生成元。
+若齐次 $f\in A_d^G$ 且 $d>h$，由 $f\in J$ 可写成有限和
+\[
+f=\sum_\nu f_\nu q_\nu,
+\qquad
+f_\nu\in A_{e_\nu}^G,
+\quad 1\le e_\nu\le h,
+\quad q_\nu\in A_{d-e_\nu}.
+\]
+令 $R_G=|G|^{-1}\sum_{g\in G}g$ 为 Reynolds 投影。
+对上式取平均得
+\[
+f=\sum_\nu f_\nu R_G(q_\nu).
+\]
+每个 $R_G(q_\nu)$ 都是次数严格小于 $d$ 的不变量，
+由归纳假设已属于次数至多 $h$ 的不变量生成的代数，因而 $f$ 也属于该代数。
+\end{proof}
+
+\subsection{把多重线性不变量分成小块}
+
+\begin{lemma}[有限群多重线性不变量的小块生成]
+\label{lem:finite-group-multilinear-blocks}
+设 $G$ 为 $h$ 阶有限群，$U_1,\ldots,U_k$ 为其有限维复表示。
+则
+\[
+\left(\bigotimes_{i=1}^kU_i\right)^G
+\]
+由如下张量线性张成：先把 $[k]$ 划分成若干非空块 $B_1,\ldots,B_t$，
+每块 $|B_j|\le h$；再在每块选择
+\[
+w_j\in\left(\bigotimes_{i\in B_j}U_i\right)^G,
+\]
+取张量积 $\bigotimes_jw_j$ 并恢复原顺序。
+\end{lemma}
+\begin{proof}
+对辅助代数
+\[
+A=\operatorname{Sym}\left(\bigoplus_{i=1}^kU_i\right)
+\]
+赋予按各 $U_i$ 计数的 $\mathbb Z_{\ge0}^k$ 多重分次。
+群保持该分次。
+引理 \ref{lem:self-contained-noether} 给出总次数至多 $h$ 的不变量生成元。
+将生成元分解为多重齐次分量；每个分量仍为不变量，次数不增加，
+收集这些分量仍得到一组生成元。
+
+现在只提取多重次数 $(1,\ldots,1)$。
+组成这一分次的生成元单项式中，每个因子的多重次数只能取 $0,1$，
+不同因子使用的非零坐标集合两两不交。
+每个因子的总次数至多 $h$，所以它至多涉及 $h$ 个 $U_i$。
+忽略常数因子后，这些集合构成 $[k]$ 的一个块划分。
+该辅助代数的 $(1,\ldots,1)$ 分次恰为 $\bigotimes_iU_i$，
+不同块上的乘法也正是张量积。因此得到所述张成结论。
+\end{proof}
+
+\subsection{部分 Reynolds 投影与 Segre 消失理想}
+
+\begin{proof}[定理 \ref{thm:balanced-union-fixed-degree-zero} 的证明]
+令 $G=\mathfrak S_q$，$h=q!$，并取
+\[
+U_i=(V_i^*)^{\otimes q},
+\]
+其中 $G$ 同时置换 $q$ 份副本。
+重新排列张量因子后，存在自然同构
+\[
+D:=\operatorname{Sym}^q(\mathcal H^*)
+=\left(\bigotimes_{i=1}^kU_i\right)^G.
+\]
+在各空间选取 Hermitian 内积，并使用其张量积内积；
+副本置换均为酉变换。
+
+对一个切分 $S\mid S^c$，令 $P_S$ 为只在 $S$ 中各 $U_i$ 上
+同时施加副本置换并平均的算子。
+它保持 $D$，且在 $D$ 上是正交投影，像为
+\begin{align*}
+D_S
+&=\left(\bigotimes_{i\in S}U_i\right)^G
+\otimes
+\left(\bigotimes_{i\notin S}U_i\right)^G\\
+&=\operatorname{Sym}^q(\mathcal H_S^*)
+\otimes\operatorname{Sym}^q(\mathcal H_{S^c}^*).
+\end{align*}
+确实，先得到 $S$ 侧独立不变性，再结合原有的全局对角不变性，
+即得到补侧独立不变性；反向包含显然。
+把一个 $q$ 次多项式限制到 $A\otimes B$，恰好只保留这两个
+$q$ 份副本各自对称的部分。
+两侧分别极化给出
+\[
+I(X_S)_q=\ker(P_S|_D).
+\tag{N1}
+\]
+
+由引理 \ref{lem:finite-group-multilinear-blocks}，
+$D$ 由每块至多 $h$ 个 parties 的块不变量乘积张成。
+对其中任一块划分，从空集开始依次加入整块，直到总大小首次达到 $k/3$。
+由于每块大小至多 $h\le k/3$，所得块并 $S$ 满足
+\[
+k/3\le |S|<k/3+h\le2k/3.
+\]
+该张量在 $S$ 侧和补侧分别是若干块不变量的乘积，
+所以属于 $D_S=\operatorname{im}P_S$。
+因此
+\[
+D=\sum_{S\in\mathcal B}\operatorname{im}(P_S|_D).
+\tag{N2}
+\]
+由正交投影性质及 (N1)--(N2)，
+\[
+I(X_{\mathcal B})_q
+=\bigcap_{S\in\mathcal B}\ker(P_S|_D)
+=\left(\sum_{S\in\mathcal B}\operatorname{im}(P_S|_D)\right)^\perp
+=0.
+\]
+\end{proof}
+
+\paragraph{最小共同消失次数必须增长。}
+若各 $V_i$ 维数至少为 $2$ 且 $k\ge4$，上述有限 Segre 并是环境空间的真闭子集。
+记其最小非零齐次消失次数为 $q_{\min}$。
+定理蕴含
+\[
+\boxed{q_{\min}!>k/3,\qquad
+q_{\min}=\Omega\!\left(\frac{\log k}{\log\log k}\right).}
+\]
+第二式由 $q!\le q^q$ 反算得到。
+在 $k=\Theta(\log n)$ 的窗口，这给出
+\[
+q_{\min}=\Omega\!\left(
+\frac{\log\log n}{\log\log\log n}\right).
+\]
+这只是一个下界，不声称阈值最优。
+
+\subsection{对四级环境理想松弛的严格后果}
+
+令 $S=\operatorname{Sym}(\mathcal H^*)$，$N=\dim\mathcal H$，
+固定 $1\le r\le N$。
+考虑只保留如下显式条件的四级候选
+$\mathbf I=(I_1,I_2,I_3,I_4)$：
+\[
+\operatorname{codim}_{S_j}I_j=r,\qquad
+I_1\subseteq F^\perp,\qquad
+I(X_{\mathcal B})_j\subseteq I_j,
+\]
+\[
+S_1I_j\subseteq I_{j+1},\qquad
+\operatorname{rank}\bigl(I_1\otimes I_3\oplus\operatorname{Sym}^2I_2
+\longrightarrow S_4\bigr)
+\le\binom{N+3}{4}-rN.
+\]
+这里的乘法映射把两类输入送到 $I_1I_3+I_2^2$。
+
+\begin{corollary}[丢弃真实同源闭包后的四级条件全部通过]
+\label{cor:ambient-four-degree-vacuity}
+若 $k\ge72$，则对\emph{任意}非零目标 $F\in\mathcal H$
+和\emph{任意} $1\le r\le N$，都有满足上述全部显式条件的四级候选。
+若一个代数环面 $K$ 保持 $[F]$，还可令四个候选空间同时 $K$-稳定。
+\end{corollary}
+\begin{proof}
+在环境射影空间中，选择包含 $[F]$ 的 $r$ 个线性独立点 $Z$，
+令 $I_j=I(Z)_j$。
+不要求这些点属于 $X_{\mathcal B}$。
+点组理想在所有正次数的余维均为 $r$，满足全部乘法包含，
+并因 $[F]\in Z$ 而有 $I_1\subseteq F^\perp$。
+定理给出 $I(X_{\mathcal B})_j=0$ 对 $j\le4$ 成立，
+所以原子簇的低次数包含条件也全部满足。
+
+其平方理想的四次商维数为 $rN$。
+为直接核验，把这些独立点作环境线性变换化为坐标点，写
+\[
+I(Z)=(y_1,\ldots,y_{N-r},x_ix_j:i<j).
+\]
+模掉 $I(Z)^2$ 后的四次单项式基恰为
+\[
+x_i^4,\qquad x_i^3x_j\ (i\ne j),\qquad y_ax_i^3,
+\]
+总数 $r+r(r-1)+r(N-r)=rN$。
+故上述乘法秩不等式在这个候选上甚至取等号。
+
+若 $[F]$ 被环面保持，则 $F$ 为某个权向量。
+在相同权空间中先将 $F$ 补成一组基，再加入其他权空间的基，
+得到一个包含 $F$ 的环境权向量基。
+从中取 $r$ 个点作为 $Z$，每个点都被 $K$ 保持，因此其理想各次片同时稳定。
+\end{proof}
+
+\paragraph{不能从这个推论删除的限定。}
+反例只针对\emph{去掉真实同源闭包隶属条件}后的显式松弛。
+我们没有证明上述 $\mathbf I$ 属于
+\[
+\mathcal J_r^{[4]}(X_{\mathcal B})
+=\overline{\{(I(Z)_1,\ldots,I(Z)_4):
+Z\subseteq X_{\mathcal B}\text{ 为 }r\text{ 个独立点}\}}.
+\]
+事实上，$r=1$ 且 $[F]\notin X_{\mathcal B}$ 时，所构造的候选不可能属于此闭包；
+但它仍通过上列全部显式四级条件。
+真正的同源闭包可能在 Grassmannian 参数中携带高次兼容关系，
+即使每个低次环境片中都没有原子簇的共同消失式。
+保留这项闭包条件不受本推论否定，只是仍需找到能有效使用它的数学结构。
+
+更一般地，对固定次数截断 $q$，在 $k\ge3q!$ 后，
+任何仅使用这些低次共同消失式，并附加对任意环境独立点理想都成立的
+维数、乘法或其他普适必要条件的松弛，都无法排除含 $[F]$ 的环境点组候选。
+这不是所有固定层数方法的不可行性定理。
+结论仅约束未保留切分标记的 holomorphic 多项式消失式及上述特定松弛；
+它不推广到全部 Gram 不等式、PPT 约束、非可分解正映射、
+带切分标记的 incidence 方程，或保留真实共同闭包的参数空间证书。

@@ -1,0 +1,107 @@
+\section{AA 证明中真正联合控制抵消的机制}
+本节是对文献 \cite{Turturean} 的机制重构；它不是本轮发现的 AA 证明。重点是确定哪些步骤只用精确代数，哪些步骤需要有序实值、非负证书和概率归一化。
+
+\subsection{同一个最低单项式承载所有坐标预算}
+设 $\Omega\subseteq\{-1,1\}^m$。记 $e_j$ 为 $\Omega$ 内第 $j$ 方向的无向边数，$b_j$ 为从 $\Omega$ 到其补集的第 $j$ 方向边数。则
+\[
+|\Omega|=2e_j+b_j.
+\]
+定义一致性核的主子矩阵
+\begin{equation}
+M_\Omega(z)[x,y]=\prod_{j:x_j=y_j}z_j\qquad(x,y\in\Omega).
+\end{equation}
+它并非正系数行列式。所需性质是
+\begin{equation}
+\det M_\Omega\not\equiv0,\quad
+\deg_{z_j}\det M_\Omega\le|\Omega|,\quad
+(1-z_j^2)^{e_j}\mid\det M_\Omega.\label{eq:aa-factors}
+\end{equation}
+非零性可由所有 $z_j=c>2^m$ 时严格对角占优看出。因子来自每一对 $x,x^j\in\Omega$ 的行变换：从 $x$ 行减去 $z_j$ 倍的 $x^j$ 行，得到
+\[
+M[x,y]-z_jM[x^j,y]=
+\begin{cases}
+0,&x_j=y_j,\\
+(1-z_j^2)M[x,y],&x_j\ne y_j.
+\end{cases}
+\]
+选择每对的同一侧同时操作，它们构成平方为零矩阵所给出的可逆行变换，因而可从 $e_j$ 行各提出一次因子。
+
+如果 $a(0)\ne0$，则 $a(z)q(z)$ 的最低齐次部分等于 $a(0)$ 乘以 $q$ 的最低齐次部分。因此，写
+\[
+\det M_\Omega=(1-z_j^2)^{e_j}Q_j
+\]
+可得 $\deg_{z_j}Q_j\le b_j$。于是\emph{每一个}最低总次数单项式 $z^\alpha$ 都同时满足
+\begin{equation}
+\alpha_j\le b_j\quad\text{对全部 }j.\label{eq:aa-coordinate}
+\end{equation}
+这里没有为不同坐标各选一个好单项式再试图拼起来。所有坐标约束作用在同一个非零行列式的同一个最低项上。
+
+\subsection{wing 闭包在哪里不可替代}
+对 $x\in\Omega$，称 $A_x\subseteq[m]$ 为一个 wing，如果 $x^B\in\Omega$ 对所有 $B\subseteq A_x$ 成立。将这些点的行作带符号组合，可构造
+\begin{equation}
+PM_\Omega=\Lambda Q,\quad P(0)=I,\quad
+\Lambda_{xx}=\prod_{j\in A_x}(1-z_j^2),\label{eq:aa-wing}
+\end{equation}
+其中 $Q[x,y]$ 在 $x,y$ 于某个 $j\in A_x$ 一致时为零，否则仍是 $M_\Omega[x,y]$。逐坐标恒等式只有两种情况：
+\[
+z_j-z_j\cdot1=0,\qquad 1-z_j\cdot z_j=1-z_j^2.
+\]
+wing 的所有子集闭包确保行组合用到的每一行确实存在。$P(0)=I$ 及 $\Lambda(0)=I$ 确保最低项没有因这个消元消失。
+
+由 $\det Q$ 的非零最低项可选出同一个排列 $\tau$，满足
+\begin{equation}
+\tau(x)_j\ne x_j\ (j\in A_x),\qquad
+\#\{x\in\Omega:\tau(x)_j=x_j\}\le b_j\quad(1\le j\le m).\label{eq:aa-bijection}
+\end{equation}
+关键是 $Q$ 的每个非零条目恰为一个单项式，其指数真的数着坐标一致次数。任意矩阵条目中的非零叠加不能自动提供这种解释。原文在 Reimer 的 Butterfly Lemma 基础上增加了逐坐标预算 \cite{Reimer,Turturean}。
+
+\subsection{双侧证书、所有限制与所有阈值}
+对实函数 $f$，一个点 $x$ 的非负行证书满足
+\begin{equation}
+a_j^x\ge0,\qquad
+|f(x)-f(x^B)|\le\sum_{j\in B}a_j^x
+\quad\text{对所有 }B\subseteq[m].\label{eq:row}
+\end{equation}
+它是对所有改动集的同时控制。对 Boolean 函数 $g=1_\Omega$ 的证书 $\lambda^x$，原稿先从 \eqref{eq:aa-bijection} 证明对跖点的界，再对所有子立方体应用同一界，得到
+\begin{equation}
+\sum_{g(x)=1,\,g(y)=0}
+\frac{1}{\sum_{j:x_j\ne y_j}w_j\lambda_j^x\lambda_j^y}
+\le 2^{m-1}\sum_j\frac{b_j(g)}{w_j},\qquad w_j>0.\label{eq:allpairs}
+\end{equation}
+每个分母为正。其最短验证是令 $B=\{j\in\Delta(x,y):\lambda_j^x\le\lambda_j^y\}$，考察混合点 $x^B=y^{\Delta\setminus B}$。它的值必与 $x,y$ 中至少一者不同，故
+\[
+\sum_{j\in\Delta(x,y)}\min(\lambda_j^x,\lambda_j^y)\ge1.
+\]
+这是两个相反函数值的证书必须在某个真正改变的坐标重叠的原因。
+
+不同点对 $(x,y)$ 是唯一一个子立方体中的对跖点；对子立方体求和时，每个坐标属于 $2^{m-1}$ 个自由坐标集。这就是 \eqref{eq:allpairs} 中精确计数因子的来源。
+
+令 $\|a^x\|_1\le K$。对阈值 $t$ 取 $g_t=1_{\{f>t\}}$，在 $f(x)\ne t$ 处取
+\[
+\lambda^{t,x}=a^x/|f(x)-t|.
+\]
+这些仍是有效证书。把 \eqref{eq:allpairs} 对 $t$ 积分，出现的三次差不是随意选择：
+\begin{equation}
+\int_{f(y)}^{f(x)}(f(x)-t)(t-f(y))\,dt
+=\frac{(f(x)-f(y))^3}{6}.\label{eq:third-integral}
+\end{equation}
+记 $L_j(f)=\E|f(x)-f(x^j)|$ 及 $s_{xy}(w)=\sum_{j:x_j\ne y_j}w_ja_j^xa_j^y$，则
+\begin{equation}
+\sum_{f(x)>f(y)}\frac{(f(x)-f(y))^3}{6s_{xy}(w)}
+\le4^{m-1}\sum_j\frac{L_j(f)}{w_j}.\label{eq:integrated}
+\end{equation}
+对所有正 $w$ 同时成立，才允许之后优化权重。经两次 Cauchy--Schwarz、取中位数，得到
+\begin{equation}
+\max_j L_j(f)\ge\frac{\Var(f)^{3/2}}{6K^2}.\label{eq:l1-aa}
+\end{equation}
+平均掉 $5L(f)I_j(f)<2\Var(f)L_j(f)$ 的坐标后，仍保留至少 $3\Var(f)/5$ 方差，且证书成本不增加。由此
+\begin{equation}
+\max_j I_j(f)\ge\frac{\sqrt{15}}{125}
+\frac{\Var(f)^{5/2}}{L(f)K^2}.\label{eq:cert-infl}
+\end{equation}
+有界次数给 $K\le\pi^2d^2$ 和 $L(f)\le4d^2$，于是得 \eqref{eq:aa}。附录给出消权重、证书次数界与平均步骤的细节。
+
+\subsection{与我们研究方法最相关的教训}
+Lovett--Zhang 曾给出分数证书路线，并提出一个足以完成证明的更强几何猜想 \cite{LZ}。新稿没有沿用它作为假设；其 tribes 反例表明该猜想按原量词不成立，然后改用同时计算两侧证书成本的关系。附录给出反例计算。
+
+我们应吸收的是这一点：先把实际操作能保证的联合约束证明出来，再计算它究竟保留了什么成本。相容流已保留前、后两侧支持，但它们不是非负行证书。必须通过明确构造建立联系，不能仅凭“两侧”一词就套用 \eqref{eq:allpairs}。

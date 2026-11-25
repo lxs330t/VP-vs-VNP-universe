@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-10",
+  "sources": [
+    {
+      "id": "Schwartz1980",
+      "title": "Fast Probabilistic Algorithms for Verification of Polynomial Identities",
+      "url": "https://doi.org/10.1145/322217.322225",
+      "scope": "Standard lemma proved self-contained in this report; original journal full text not retrieved this round."
+    },
+    {
+      "id": "CKSS2024",
+      "title": "Lower Bounds for Set-Multilinear Branching Programs",
+      "url": "https://doi.org/10.4230/LIPIcs.CCC.2024.20",
+      "scope": "Definition 1.1; Theorems 1.4–1.9; ordering and degree-window discussion."
+    },
+    {
+      "id": "FLSY2026",
+      "title": "Multilinear Algebraic Branching Programs and the Min-Partition Rank Method",
+      "url": "https://eccc.weizmann.ac.il/report/2026/001/",
+      "scope": "Set-system characterization and balanced-chain interface; prior baseline gives independent weaker construction."
+    },
+    {
+      "id": "KushWithdrawn",
+      "title": "An Unconditional Barrier for Proving Multilinear Algebraic Branching Program Lower Bounds",
+      "url": "https://arxiv.org/abs/2604.00746v2",
+      "status": "WITHDRAWN 2026-05-11; not used as a theorem",
+      "retraction": "https://eccc.weizmann.ac.il/report/2026/043/revision/1/download"
+    },
+    {
+      "id": "BKW2026",
+      "title": "Partition Rank and Algebraic Circuit Lower Bounds",
+      "url": "https://doi.org/10.4230/LIPIcs.ESA.2026.63",
+      "scope": "Theorem 2 and Lemmas 3,7,9; quadratic-generator ideal argument."
+    },
+    {
+      "id": "BKKN2026",
+      "title": "Kronecker Scaling of Tensors with Applications to Arithmetic Circuits and Algorithms",
+      "url": "https://doi.org/10.4230/LIPIcs.ICALP.2026.36",
+      "scope": "Lemma 3.1; full proof of Theorem 3.2; Theorem 5.2 and coefficient-extraction scope."
+    },
+    {
+      "id": "DPS2026",
+      "title": "Lower Bounds in Algebraic Complexity via Symmetry and Homomorphism Polynomials",
+      "url": "https://arxiv.org/abs/2601.09343",
+      "scope": "Symmetric-gate definitions; section 6.3; Lemma 6.24; Definition 8.1; Theorem 8.8; conditional Theorem E."
+    },
+    {
+      "id": "AKK2022",
+      "title": "Tensor Network Complexity of Multilinear Maps",
+      "url": "https://arxiv.org/abs/1712.09630",
+      "journal": "https://doi.org/10.4086/toc.2022.v018a016",
+      "scope": "Original arXiv socket-tree/socket-width proof sections; restricted computation model."
+    },
+    {
+      "id": "DM2015",
+      "title": "Polynomial Degree Bounds for Matrix Semi-Invariants",
+      "url": "https://arxiv.org/abs/1512.03393",
+      "scope": "Matrix semi-invariants and Theorem 5.1 path-determinant interface."
+    },
+    {
+      "id": "OpenAISiegel",
+      "title": "Uniform exclusion of Landau–Siegel zeros",
+      "url": "https://github.com/openai/math/blob/main/preprints/Uniform-exclusion-of-Landau-Siegel-zeros-October-1-2026/paper.pdf",
+      "scope": "Read in the previous round. This report uses only its already-proved abstract multiplicity–degree interface; no new full-paper/formalization audit."
+    }
+  ]
+}

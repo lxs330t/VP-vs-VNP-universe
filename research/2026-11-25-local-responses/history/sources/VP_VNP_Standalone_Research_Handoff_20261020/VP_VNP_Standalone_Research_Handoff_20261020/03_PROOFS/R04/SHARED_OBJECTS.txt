@@ -1,0 +1,28 @@
+ROUND 4 — 17 October 2026 — fixed common objects
+
+Goal: progress toward VP vs VNP over C using the function–representation–operator (FRO) framework. No separation is assumed. Main task is a scalable theorem on shared homogeneous circuit interfaces and actual multiplicity images, not another isolated constant-budget classification.
+
+Cost: MC counts nonscalar products, with all affine combinations and fan-out free. HMC requires homogeneous intermediates and same-degree free combinations. For degree d>=2:
+MC(p)<=HMC(p)<=binom(d,2) MC(p). Prove/retain exact overhead. For polynomial d, superpolynomial HMC lower bounds suffice for VP!=VNP.
+
+V=C^N is the space of linear forms; W_d=Sym^d V. A homogeneous gate type tau specifies positive operand degrees (a_i,b_i), a_i+b_i<=d. A degree-one operand is any linear form; a higher-degree operand is a linear combination of prior registers of that degree. Zero registers and unused gates are allowed. The output is a linear combination of degree-d registers. All legal tau and all DAGs/sharing must be covered, or a proven polynomial-overhead universal architecture must cover them.
+
+Psi_tau: actual polynomial parameter map to W_d; all repeated uses retain the SAME parameter labels. H_D=Sym^D W_d. Phi_tau,D(F)=F(Psi_tau). The all-type map is Phi_all(F)=(Phi_tau,D(F))_tau; its kernel is the intersection of all individual kernels, not their sum. Under invariant inner products E=Phi_all^dagger, Sigma=E E^dagger; Sigma decomposes as I_Vlambda tensor sigma_lambda. Actual image/rank of sigma_lambda is required; source dimensions or generic-equivariant ranks are insufficient.
+
+At a cut, P_eta(x,y)=sum_beta A_eta,beta(x)y^beta and substitute the same prefix vector h_theta(x) in ALL occurrences. The A coefficients arise from the same tail, and the h coordinates arise from the same prefix. Marginal images cannot be independently chosen unless the resulting enlargement is explicitly stated. A useful new theorem must retain complexity information beyond the already saturated relaxations.
+
+Known baselines from rounds 2/3:
+- All-topology same-budget centering is established.
+- Local rank-two all-three-minor ideal J is prime; projected F equations iff F(Psi) in J. Exact terminal homogeneous outputs require sqrt(K), and K need not be radical.
+- All old prefix ideals and mixed-prefix powers admit permanent at O(n^2) budget. Scalar critical-codimension profile on permanent capped at n+O(log n).
+- First nonzero coefficient equation degree D_min > floor(m/ell(d)), since sums of r pure dth powers cost r ell(d). Fixed-copy-local probes also saturate.
+- Cubic det^12 multiplicity2 block has exact MC3 image rank1 and projected MC3 image rank2. Complete Fischer Gram/projector and weight22/88515 verified. Use as regression.
+- Exact homogeneous quartic MC<=4 => product of two quadrics; exact MC<=5 => codim Crit<=3; Fermat3 quartic MC5, Fermat4 quartic MC6. All-N HMC(Fermat quartic)=N+ceil(N/2). These are calibration, not asymptotic VP progress.
+
+Target: N=n^2,d=n,p=per_n. Need an actual asymptotic same-witness nonvanishing theorem or exact-fiber refutation. An output polynomial equation excludes a closure and is stronger than exact nonmembership. Keep projected, homogeneous-output border, and ordinary full-output border distinct. ANY nonzero symbolic value suffices for exact arithmetic complexity; inverse-polynomial normalized spectral weight is not logically required.
+
+Important coverage warning: do not assume set-multilinear circuits for a multilinear target. Full multihomogenization across n rows can have exponential cost. Constant-degree/constant-multilinearity rank results need parameter-uniform constants before use in VP/VNP.
+
+Literature: FIRST broadly search PRIMARY sources in arithmetic complexity, invariant theory/GCT, tensor/partition/subspace rank, polynomial substitution/diagonal reuse, proof systems/elimination and tensor-network/rank barriers as relevant. Read theorem hypotheses, not just abstracts. Distinguish existing theorem, internal derivation, conjecture, and exact finite check. No novelty claim without comparative search.
+
+Each branch delivers: assumptions; exact conclusion; parameter range; proof with formulas; dependencies; lower bound/capacity; code and exact results if used; source URLs and theorem locations; explicit remaining gap. Shared path vp_round4/agents/, vp_round4/code/, vp_round4/results/. Own separate filenames; do not edit others' work. Mathematical claims need proof, not model agreement. Do not create/upload final artifacts; root handles delivery. Do not spawn additional subagents without asking root (slots reserved for five-role plan).

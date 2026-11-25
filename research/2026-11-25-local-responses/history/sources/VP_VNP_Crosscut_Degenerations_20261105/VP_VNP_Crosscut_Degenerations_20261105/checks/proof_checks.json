@@ -1,0 +1,22 @@
+{
+  "D": 5,
+  "party_dimensions": [
+    11,
+    11,
+    11,
+    11
+  ],
+  "target_support": 20,
+  "error_support": 50,
+  "target_norm_squared": 20,
+  "error_norm_squared": 50,
+  "target_error_inner_product": 0,
+  "flattening_ranks": {
+    "12|34": 12,
+    "13|24": 12,
+    "14|23": 20
+  },
+  "gram_projection_formula": "2/(5*t**2 + 2)",
+  "smith_idempotent_checks": true,
+  "warning": "These checks verify identities, not the arbitrary-decomposition rank >= 4 proof."
+}

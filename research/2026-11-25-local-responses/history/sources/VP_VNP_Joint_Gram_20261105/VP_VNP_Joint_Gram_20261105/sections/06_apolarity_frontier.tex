@@ -1,0 +1,130 @@
+\section{文献带来的新接口：检验共同极限能否实现}
+\label{sec:apolarity-frontier}
+
+\subsection{固定平面与固定理想分别保留什么}
+
+Conner--Harper--Landsberg \cite{CHL} 的正式论文第 2.4 节、Theorems 2.3--2.4，
+给出与本轮最接近的几何接口：对保持目标直线的连通可解群，可以选取不变的边界分解极限平面，并进一步保留一个不变的多重分次理想。
+Buczy\'nska--Buczy\'nski \cite{BB} 的 Theorems 3.15、4.3 与 Corollary 4.5 是 border apolarity 与固定理想方法的来源。
+本轮对有限个平衡 Segre 分量之并的\emph{平面级}结论，已经在定理 \ref{thm:torus-fixed-secant-plane} 中直接证明；不需要假设这个并是光滑 toric 簇。
+
+完整的 border apolarity 保存了更多信息。
+在其适用的光滑射影 toric 簇 $X$ 及 Cox 环 $S$ 中，
+需要一个目标 annihilator 中的多重分次理想 $I$，满足一般 $r$ 个点的 Hilbert 函数，
+并且
+\[
+I\in\operatorname{Slip}_{r,X}.
+\]
+这里 $\operatorname{Slip}_{r,X}$ 表示一般 $r$ 个点理想在相应多重分次 Hilbert 参数空间中的闭包分支。
+这项归属不是仅有正确分次维数的同义改写：它要求各次关系来自同一组点的共同极限。
+只检查各次维数、理想乘法闭合与目标 annihilator 归属，仍可能留下不在该分支上的候选。
+
+\paragraph{不能免费作饱和化。}
+极限理想可能非饱和。若将它饱和成通常的零维 scheme，后者的线性张成空间可能严格小于真实的极限张成平面。
+因此一般不能把边界秩至多 $r$ 替换为“存在长度至多 $r$ 的 smoothable scheme，其通常张成空间包含目标”。
+文献 \cite{BB} 的 Lemma 3.16 与第 5 节对此作出精确区分。
+我们需要保留整个极限平面或相应分次理想中的信息，而不只是极限支撑点。
+
+\subsection{近期文献中两个值得迁移的测试}
+
+Ma\'ndziuk \cite{Mandziuk} 的 2026 年 9 月预印本直接处理上述缺口：
+在已有弱 border-apolarity 候选仍非空时，利用变形条件进一步排除候选。
+以下只陈述与本题相关的接口及假设，不把现成结论直接用于可约的多切分 Segre 并。
+
+\paragraph{切空间测试。}
+设 $X=\mathbb P^{n_1}\times\mathbb P^{n_2}\times\mathbb P^{n_3}$，其 Cox 环为 $S$，
+且
+\[
+r\le\min\{(n_1+1)(n_2+1),(n_1+1)(n_3+1),(n_2+1)(n_3+1)\}.
+\]
+若 $I$ 具有一般 $r$ 个点的多重 Hilbert 函数，取
+\[
+J=I+(S_{100})^{s}+(S_{010})^{t}+(S_{001})^{u},
+\qquad s,t,u\ge2.
+\]
+文献的 Proposition 3.3 给出必要条件
+\begin{equation}\label{eq:tangent-test}
+I\in\operatorname{Slip}_{r,X}
+\quad\Longrightarrow\quad
+\dim_{\mathbb C}\operatorname{Hom}_S(J,S/J)_0
+\ge r(n_1+n_2+n_3).
+\end{equation}
+这个式子比较的是\emph{可变形的方向数}。
+截断映射 $I\mapsto J$ 在一般饱和点理想组成的稠密开集上单射；
+所以 $r\dim X$ 维点配置分支的像仍有这一维数。
+包含该像的参数空间在任意极限点的 Zariski 切空间维数不能更小。
+一阶变形 $f\mapsto f+\varepsilon\phi(f)$、$\varepsilon^2=0$ 与理想乘法兼容，
+恰好要求 $\phi:J\to S/J$ 为保持分次的 $S$-模同态，
+这给出式 \eqref{eq:tangent-test} 的左端。
+截断映射的单射性是该文在显示的三因子假设下证明的内容，不能对多切分并直接假定。
+
+\paragraph{平方理想测试。}
+以下写出 Proposition 7.2 中 $X=Y$ 的核心情形。
+设 $X$ 为若干射影空间之积，取一个 Segre--Veronese 嵌入次数 $\mathbf d$。
+假设
+\[
+\dim S_{\mathbf d}\ge r(\dim X+1)
+\]
+且该嵌入的 $r$ 次割线簇具有期望维数。
+那么
+\begin{equation}\label{eq:ideal-square-test}
+I\in\operatorname{Slip}_{r,X}
+\quad\Longrightarrow\quad
+\dim(S/I^2)_{\mathbf d}\ge r(\dim X+1).
+\end{equation}
+该文还给出部分因子与更高次数的版本；本节不需要这些加强。
+
+这个不等式的机制可以逐步核算。
+在固定 Hilbert 函数的平坦理想族中，各分次 $I_{\mathbf a}$ 的维数不变，
+而
+\[
+(I^2)_{\mathbf d}
+=\operatorname{im}\left(
+\bigoplus_{\mathbf a+\mathbf b=\mathbf d}
+I_{\mathbf a}\otimes I_{\mathbf b}
+\xrightarrow{\ \mu\ }S_{\mathbf d}\right).
+\]
+局部选基后，$\mu$ 是代数变化的有限矩阵；极限中矩阵秩只能下降，
+所以
+\[
+\dim(S/I_0^2)_{\mathbf d}
+\ge\limsup_{t\to0}\dim(S/I_t^2)_{\mathbf d}.
+\]
+对一般 $r$ 个不同点 $p_1,\ldots,p_r$，有
+\[
+I_t^2=\left(\bigcap_j I_{p_j}\right)^2
+\subseteq\bigcap_j I_{p_j}^2=I_{Z_t},
+\]
+其中 $Z_t$ 是对应的 $r$ 个二重点之并。
+因此 $\dim(S/I_t^2)_{\mathbf d}\ge\dim(S/I_{Z_t})_{\mathbf d}$。
+Terracini 引理及非亏损假设将右端确定为 $r(\dim X+1)$；
+与上半连续性相接，就得到式 \eqref{eq:ideal-square-test}。
+
+这正好说明为什么检查 $I$ 的各次维数并不等价于检查 $I^2$：
+后者记录不同关系之间能否\emph{共同相乘}，而这些乘法秩在极限中受限制。
+
+\subsection{对多切分模型的具体适用边界}
+
+本题的允许原子簇是
+\[
+X_{\mathcal B}=\bigcup_{S\in\mathcal B}
+\operatorname{Seg}\bigl(\mathbb P\mathcal H_S\times
+\mathbb P\mathcal H_{S^c}\bigr),
+\]
+不是一个单独的 Segre 产品。
+每一种切分对应不同的因子空间，不同分量又在更细可分张量上相交。
+因此，迁移上述工具至少必须保留每个槽位的切分标记，并证明所用参数分支确实是这些带标记点配置的共同极限。
+还必须核算适当截断是否保持分支维数，以及平方理想测试使用的嵌入是否满足非亏损条件。
+本文没有完成这些步骤。
+
+还有一个具体警示：附录 \ref{sec:balanced-union-no-quadrics} 证明
+\[
+I(X_{\mathcal B})_2=0\qquad(k\ge4).
+\]
+所以忘记切分标记之后，不能期待一个非零共同二次消失式已经识别全部允许原子。
+这不排除带槽位变量的二次关系，也不排除高次式或平方理想测试；
+生成原子簇的消失理想与目标的 apolar annihilator 也不是同一个理想。
+
+图环面的权重零空间维数为 $n^{|V|}$；它没有把目标缩成一个唯一方向。
+因此，有希望迁移的是\emph{同一组原子在所有分次、所有切分下的乘法与变形兼容性}。
+仅保留少量权重、固定一个总平面，或者单独检查若干分次维数，都尚未提供这项兼容性。

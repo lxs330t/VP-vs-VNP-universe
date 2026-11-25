@@ -1,0 +1,136 @@
+\section{无损限制、输出观测，以及文献的准确迁移范围}
+\label{sec:transfer}
+
+本节保留三个可直接使用的接口。它们均不提供（29）的全称数值下界；作用是准确标明哪些变换不增加预算，哪些简化会丢掉排除低预算来源所必需的信息。
+
+\subsection{整组收缩不增加状态预算}
+
+\begin{proposition}[逐组限制的单调性]
+\label{prop:beta-restriction}
+设 $E'\subseteq E$ 非空。对 $e\in E'$ 施加组内线性变换，对 $e\notin E'$ 将整组变量替换为复常数。每个剩余目标组只来自一个原组，不合并不同原组。所得多项式 $p'$ 满足
+\begin{equation}
+\beta(p')\le\beta(p).
+\label{eq:beta-restriction}
+\end{equation}
+\end{proposition}
+\begin{proof}
+取任意 $R$ 状态的真实分类程序。组内线性变换只改变边系数。常数收缩以后，记全部常数边组成的整体矩阵为 $A_0$，其余组的转移为 $A_e(X^{(e)})$，矩阵方向是源状态列到目标状态行。原程序无环，故 $A_0^R=0$。令
+\[
+Q=I+A_0+\cdots+A_0^{R-1}=(I-A_0)^{-1},
+\qquad A_{\rm var}=\sum_{e\in E'}A_e.
+\]
+这里逆号是有限常数和的简写，没有引入除法门。直接相乘得到
+\begin{equation}
+(I-A_0-A_{\rm var})^{-1}
+=(I-QA_{\rm var})^{-1}Q.
+\label{eq:epsilon-closure}
+\end{equation}
+所以可以取初始列 $Qe_s$、变量转移 $QA_e$、末泛函 $e_t^{\mathsf T}$。每条路径被唯一分成初始常数段以及“一个变量边加其后常数段”，故路径权重和精确保留。
+
+把原类型 $S$ 改标为 $\tau(S)=S\cap E'$。$Q$ 保持 $\tau$，$QA_e$ 只使 $\tau$ 增加 $e$。相同剩余类型的原状态空间取直和。剩余空类型纤维只承担初向量，完整类型纤维只承担末泛函，将它们各换成一个端点，并把边界向量吸收入相邻转移。由于两个纤维原来各至少含一个状态，新总状态数不超过
+\[
+R-\dim V_{\varnothing}^{\rm fiber}
+ -\dim V_{E'}^{\rm fiber}+2\le R.
+\]
+若 $|E'|=1$，直接用源汇间一个线性标签即可。必要时再作语义饱和只会减小预算。
+\end{proof}
+
+此结论不保证不可解候选的 $\omega_j$ 在投影后仍非零。程序的预算单调性与固定候选障碍的保真性是两件事；投影可以丢失障碍，重新饱和也可以改变来源空间。
+
+\subsection{图 minor 归约不增加状态预算}
+
+Dwivedi--Pago--Seppelt 的 colourful homomorphism polynomial 在简单二分图时就是当前 $T_{H,n}$，只需重命名变量。其 Lemma 8.6 给出保持 $n$ 的 minor projection \cite{DPS}。以下给出适合本模型的自含构造及状态预算。
+
+\begin{corollary}
+\label{cor:minor-beta}
+若至少有一条边的简单图 $F$ 是简单图 $H$ 的 minor，则
+\begin{equation}
+\beta(T_{F,n})\le\beta(T_{H,n}).
+\label{eq:minor-beta}
+\end{equation}
+\end{corollary}
+\begin{proof}
+取两两不交连通枝集 $B_v\subseteq V(H)$，$v\in V(F)$。每个枝集选一棵生成树，将树边的变量矩阵置为 $\delta_{a,b}$，迫使同枝集顶点取同一标签。每条 $uv\in E(F)$ 选一条连接 $B_u,B_v$ 的原边，将它的独有变量组替换为 $Y^{(uv)}_{a,b}$，必要时转置。其余枝集内和枝集间边置为 $1$。
+
+把不属任何枝集的顶点固定为标签 $1$：在其关联边的常数因子中加入 $\delta_{a,1}$ 或 $\delta_{b,1}$。若该顶点本来孤立，则其求和贡献为已知常数 $n$，用常数 $1/n$ 抵消。每个 $F$ 的标签赋值恰对应一个非零原图赋值，输出正好为 $T_{F,n}$。
+
+每个保留目标组只来自一条原边，其他组均被常数收缩。因此命题 \ref{prop:beta-restriction} 直接给出 \eqref{eq:minor-beta}，无需枚举读取顺序。
+\end{proof}
+
+这个接口能传递今后得到的数值下界；它本身不制造数值下界。特别不能用图的组合宽度直接替代所有相容流的生成成本。
+
+\subsection{少量输出观测的准确局限}
+
+令 $k\ge2$，$R\ge2$，并设
+\[
+r=\left\lfloor\frac{R-2}{k-1}\right\rfloor,
+\qquad \mathcal C_R=\{p:\beta(p)\le R\}.
+\]
+
+\begin{proposition}[稀疏合法输出匹配]
+\label{prop:observations}
+对任意 $m\le r$ 个线性输出观测
+$\ell:\HH_E\to\C^m$，都有
+\begin{equation}
+\ell(\mathcal C_R)=\ell(\HH_E).
+\label{eq:observation-surjectivity}
+\end{equation}
+针对 $T_{H,n}$，还可要求匹配者 $p_0$ 仅由至多 $m$ 个合法标签单项式组成，因而其全部非法系数精确为零。
+\end{proposition}
+\begin{proof}
+取系数单项式基 $M_a=\prod_eX^{(e)}_{a_e}$。观测列 $\ell(M_a)$ 张成整个像，故可选至多 $m$ 列作为基。任意目标 $p$ 的观测值可写成这些列的线性组合，取相同系数的稀疏多项式 $p_0$，就有 $\ell(p_0)=\ell(p)$。
+
+每个单项式用一条固定读取顺序的长度 $k$ 路径实现；各路径仅共享源和汇，状态数至多 $2+m(k-1)\le R$。对图目标，将基限制为全部合法单项式即可重复同一论证，因为 $T_{H,n}$ 本来就在它们的张成中。
+\end{proof}
+
+观测可以是系数、点评价、方向导数评价，或这些量的线性组合。命题排除的是仅依据少量\emph{输出}观测的可靠下界判据，即使后处理非线性也不够。它不排除依赖候选 $u,h,F$ 的（24）证书；前轮短评价证书检查的是候选共同方程，而非只查询输出。这也不是一般的自然证明屏障。
+
+\begin{corollary}[普遍输出方程的次数与支撑]
+\label{cor:equation-degree}
+若非零系数多项式 $P(c_1,\ldots,c_D)$ 在 $\mathcal C_R$ 上恒为零，则它的每个非零单项式至少包含 $r+1$ 个不同系数变量。特别地
+\begin{equation}
+\deg P\ge r+1.
+\label{eq:equation-degree}
+\end{equation}
+\end{corollary}
+\begin{proof}
+$\mathcal C_R$ 包含所有至多 $r$ 项的稀疏多项式。对任意 $I\subseteq[D]$、$|I|\le r$，将 $I$ 外的系数变量置零，$P$ 的限制必须恒等为零。若某非零单项式的变量支撑为 $J$、$|J|\le r$，取 $I=J$，该单项式仍在限制中且不能与不同指数单项式抵消，矛盾。
+\end{proof}
+
+代入 $R=n^{c(\log k)^2}$，得到所需次数至少为 $n^{c(\log k)^2}/O(k)$。这是把候选依赖对偶消去成普遍输出方程时必须支付的代价，不是 $\beta(T_{H,n})$ 的下界。
+
+\subsection{对数对角族与参数化复杂性的单向推论}
+
+当前扩张条件确实迫使树宽趋于无穷。设一个树分解的袋大小至多 $w+1$。
+将每条图边附着到一个包含其两端的袋，作为一个叶子，再把高次数树节点细分为三度树。每条树边诱导的图边切分，其边界顶点都属于相应袋：若某顶点的关联边落在两侧，树分解的连通性迫使该顶点出现在连接两侧的袋中。因此该分支分解的宽度至多 $w+1$。任意有 $k$ 个叶子的三度树都有一条边将叶子数分为 $[k/3,2k/3]$：取叶权重的重心，各分支至多 $2k/3$，若三支都小于 $k/3$ 则总和不足 $k$。由 \eqref{eq:expansion}，
+\[
+\operatorname{tw}(H)+1\ge\gamma k.
+\]
+
+\begin{proposition}[条件性复杂性校准]
+\label{prop:fpt-calibration}
+设指定简单二分图族 $H(n)$ 满足
+\[
+|E(H(n))|=\Theta(\log n),\qquad
+\operatorname{tw}(H(n))\longrightarrow\infty.
+\]
+若存在一个固定常数 $C$，使所有充分大 $n$ 的 $T_{H(n),n}$ 都有大小 $n^C$ 的算术电路，则
+\[
+\mathrm{VFPT}=\mathrm{VW}[1].
+\]
+\end{proposition}
+\begin{proof}
+对每个固定 $t$，网格 minor 定理给出阈值 $N(t)$，使所有 $n\ge N(t)$ 的 $H(n)$ 都含 $t\times t$ 网格 $G_t$ 为 minor。增大阈值以涵盖有限例外。于是：$n\ge N(t)$ 时，图投影给 $T_{G_t,n}$ 大小至多 $n^C$；$n<N(t)$ 时，暴力展开的成本 $O(t^2n^{t^2})$ 可全部吸收进只依赖 $t$ 的函数 $f(t)$。两段合起来给
+\[
+\operatorname{size}(T_{G_t,n})\le f(t)n^{\max\{C,1\}}.
+\]
+再用 DPS 的 Lemma 8.21 所证参数化 colourful grid 的 $\mathrm{VW}[1]$-hardness 即得结论 \cite{DPS}。该论证使用非一致参数化电路；不声称给出寻找 minor 的有效算法。
+\end{proof}
+
+反向不能据此成立：$\mathrm{VFPT}=\mathrm{VW}[1]$ 只给 $f(t)n^C$，任意 $f(t)$ 在 $t=\Theta(\log n)$ 时未必是 $n$ 的多项式。上述条件性推论也不给 $n^{c(\log k)^2}$ 的定量下界。DPS 的一般 $\mathrm{VNP}$-complete 判据要求树宽至少为 $n^\epsilon$，当前对数窗口不能直接代入。
+
+\subsection{另外两项模型校准}
+
+CKSS 对不同读取顺序的组多线性 ABP 之和的定理仍然有效，但其低次数超多项式窗口要求 $d=\omega(\log m)$；当前 $d=k=\Theta(\log n)$、组大小 $m=n^2$ 不满足这个条件。其核心引理还限制顺序数，直接枚举 $k!$ 个顺序会落在不产生宽度下界的分支 \cite{CKSS}。本轮没有新的跨顺序迁移结论。
+
+Austrin--Kaski--Kubjas 的网络执行模型对同一图多线性形式证明了 $n^{\operatorname{bw}(H)}$ 下界；证明通过一次执行的 socket tree 上的 flattening rank，不能自动转换为任意真实程序的 $\beta$ 下界。该文同时对 determinant 与 permanent 给大 socket-width，明确标示了模型适用边界 \cite{Tensor}。

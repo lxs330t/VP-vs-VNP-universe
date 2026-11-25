@@ -1,0 +1,141 @@
+{
+  "status": "pass",
+  "lean_execution": false,
+  "upstream_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+  "source_lean_files": 57,
+  "source_lean_lines": 21183,
+  "surface_placeholders_or_custom_axioms": false,
+  "declarations": {
+    "exists_effective_critical_bound": {
+      "file": "Main.lean",
+      "line": 344
+    },
+    "sectionSize_bounds": {
+      "file": "Main.lean",
+      "line": 261
+    },
+    "integralCoefficientFamily_homogeneous": {
+      "file": "HomogeneousPadding.lean",
+      "line": 241
+    },
+    "integralCoefficientFamily_specialize": {
+      "file": "HomogeneousPadding.lean",
+      "line": 246
+    },
+    "integralCoefficientFamily_complex": {
+      "file": "HomogeneousPadding.lean",
+      "line": 256
+    },
+    "nonzero_of_gradientDimension": {
+      "file": "ConditionalBound.lean",
+      "line": 207
+    },
+    "exists_complex_smooth_section_finite": {
+      "file": "ConditionalBound.lean",
+      "line": 225
+    },
+    "linearSection_eq_affineSubstitution": {
+      "file": "ConditionalBound.lean",
+      "line": 386
+    },
+    "selectorScalar_ne_zero": {
+      "file": "AffineSelectors.lean",
+      "line": 377
+    },
+    "exists_selector_affine_projection": {
+      "file": "AffineSelectors.lean",
+      "line": 382
+    },
+    "index_bounds": {
+      "file": "ConditionalBound.lean",
+      "line": 286
+    },
+    "affineSubstitution_permanent": {
+      "file": "AffineSelectors.lean",
+      "line": 318
+    }
+  },
+  "kappa_parameter_check_range": [
+    128,
+    1000000
+  ],
+  "n_parameter_check_range": [
+    1936,
+    200000
+  ],
+  "asymptotic_D_over_n_squared": "1/34596",
+  "asymptotic_delta_over_n": "1/31",
+  "source_sha256": {
+    "AdjugateNormalForm.lean": "52b56df64da52b61cb19076a906d26f82a7ce315fa3ffef414024c350ce3d51c",
+    "AffineSelectors.lean": "52d233c394d9713998ae742b49d9675ae33024d49a7a739e90431cf322b99bbe",
+    "AmbientCoefficient.lean": "155c922a7de580d301c64c227989d4a54595fd5c618288754f83764b874991a0",
+    "AmbientMain.lean": "f9a48016bd76dd62f5de82c806ab76da45ba0e8337419a369102d7fdd2fdba62",
+    "AmbientMixedCount.lean": "3a0a260ba58d86d020f66213e00adc742102a53d1db535bc127766052141349d",
+    "AmbientNumerical.lean": "1b79437d64763d922ed9cfb4dc924e0e5516ddc18d5533c38d910497ec607efc",
+    "AmbientOperators.lean": "987546927e7cac8dc33986cdda20965e00a9af888753db943a9418cd000b01e2",
+    "AmbientPersistence.lean": "a6a316e0382373cd1ec9c9b9de332b09da2f71de501846a8d88f04560638b61c",
+    "BilinearCounts.lean": "2e1a5b681f401465f3b3c6a61e5b18dae79653337a46d34bd54be811c379c203",
+    "BorderClosure.lean": "57ba2af785a519ae8c91ded037caac623b442a92a6f6100425b58c8163f18191",
+    "BorderPolars.lean": "db4a12e0cd2d198e7e1806e0cca3d4345e58c45f8d49e1a3b69e05c551cb2e41",
+    "BranchConductor.lean": "9f92455e9929af222cbf4302edc4b7c3826dca45c559b2f7867a80f5ea2e0e21",
+    "Centralizers.lean": "5f37eb2378c6eb8f99ef0e8821f5c51a5a789cba940e9cf54a64f25c7a159a78",
+    "ConditionalBound.lean": "5cf7e2a60effe3445dd7fed4bf7b46cffad4e6db78d15b269811c23dbac5bf69",
+    "ConductorBounds.lean": "27076137853ca0e862e2563922186182c42bba5c993715df54e8c28a066d6bb7",
+    "ConductorDimension.lean": "adaf039b5de6edbedd7eb025a272c295082a7fb289bf530777d4dcebb259ac11",
+    "ConductorDuality.lean": "de1b359cc310bf751f8a006cc5ba9b5fae9ef4cdc51531fb69832c0e2e4256e8",
+    "ConductorLocalization.lean": "4c2dfcbe45be92bd1d5308793ae899d0bb261a23a4a968eda7058b301f910353",
+    "CoordinateFields.lean": "264cfaf13b476bf4e49187a3154dd10582660c97aaf72ef03b7f5d295c161991",
+    "CurveParameters.lean": "8fb302e8c80054006c20287f0efcdc0c765d4f052076a1966a03716ace823ded",
+    "DegreeBounds.lean": "6a5abcd237d7e80388b743e92ef0239bf96e8070dd33551a9d6256ca6f122007",
+    "DeterminantFields.lean": "8d43e3e5ba16c2abf41a6352bc134b8b37bd86e0688fb2da8f66eb5acd10f98c",
+    "FiberDimension.lean": "bb40eb02623c4d46ef2938ea5177555209e381964cace1c99e7f0cd15c052bf4",
+    "FilteredPlane.lean": "0c655c0575d44de2868a1170bf4370bf0fd6d6a022e44fcd3cf0c9af7bca7f65",
+    "GateCoefficients.lean": "72d84da224dc0325c14e24f52f7c10a7f9c6fc1805d468e1d7e24bec4272feba",
+    "Gates.lean": "28b0d6989151e2c5b2988145a6bc7d36f8fab2528e8e50c533f15e9bca78f520",
+    "GenericPolars.lean": "377d3611ed0b4bed470a036dfc4684f475958ca63c7d85ead5d73354bf85b8cf",
+    "Gradients.lean": "807048c083a26abf0eb3def1ac93505b48c447092f5cc7df14d7ed5b6f1aa44d",
+    "HalfPolynomials.lean": "3d4dc5ce4064b6a33b19a47e852d3702f98907bee33a41bc381b4bdce88f5a0d",
+    "HomogeneousPadding.lean": "46789ae87161df3a548b2740372963b0284c2afc396401b780faa66bb0fbd1cb",
+    "InitialForm.lean": "bf5644f526fa5a9338ccc639eed5a1e3ca8d426e12d029e56c71930380ad440b",
+    "KernelCharts.lean": "80c444e001c20e04b28940aa8afe1db3a0158e6f6d1f2748d481052216adeb70",
+    "LinearForms.lean": "ca19d1ea12b443173bb577891825ab0dfd14ac865b275e1fdea5dd0827d857d2",
+    "LocalDerivations.lean": "304d9c519cc7d80e65517a8d96d0cd04aeaa71e3bf6e8135b2d5c4ed7b023f03",
+    "Main.lean": "7690c9a698d3017542b506d801be915f846a173cd841cad193d6d1d2457ad992",
+    "Model.lean": "0968f357f1a1fb98be8f6c1a408d6f8ce3a8ac144ab639eb82b8e4f69c6481b5",
+    "Monogenic.lean": "9656e2c4d92327457e99c6122fab9a6deeff8c597553b13a833d3f53172a1d3b",
+    "Multigraded.lean": "9dc4ecc771ecf2e3ddf66c7cfed3b7215154f923d7d62bc8f3d34c14eda2ab8c",
+    "Nilpotents.lean": "caf701de947ab5894031cd8434a3acb637d74951f774279cdc8d841b992284e4",
+    "Normalization.lean": "352f48719126b7d9aaabf3a1512132ea4f150cb5b89e5da4dd7d9dad22c0f528",
+    "PencilSeparability.lean": "99515b54149b05566033e33dfd2d0213463b3094932b88b7d53974d98109a6de",
+    "PlaneHilbert.lean": "30b9e43f2c9c667827708017954c3cdcfb268cd3dbae0fdf434231cfe5c2c565",
+    "PointBounds.lean": "a9f1715d2b2396e00f36d42649781c615af50808e59ab765b755cac05f10685a",
+    "ProjectiveCounts.lean": "b9cbcaf824fc60a0504f9d7af391ec4746b407f52570c77ba24358e33a9caae1",
+    "PunctualCharts.lean": "86512836a6bf1b217b13747a223e41a4014e4bf90da4682a8ac5b07ac810bd21",
+    "QuotientFields.lean": "8f7abc14f39629c75ed612ef3a175894ed4f6a3ab90c5f9679f118deec1f82be",
+    "RankTransfer.lean": "52910e5870289e508eb63db988724d05c54351339a9dbf1e7025724039ad3c6d",
+    "RegularSections.lean": "6134948ef7c5ff1c3ae3db4b161fb3d281b16fe8c129b12c201662f74e4445f1",
+    "RowIdeals.lean": "e77a1c4b4e1310d36461fd39b126aca6dae3b6a9a27889fb4bfe08f37572d825",
+    "SchurDifferentials.lean": "a1e88598da746056b97005f4a0e220b8d28b2e9e0e50566bac5a7f0b5bafca70",
+    "SchurLifts.lean": "7dd38e824146e5b22eb4798f7ea9980b11979882d9f472156e793adcd9ed715b",
+    "Selector.lean": "998963dda543b846698fef398e486bc7b8a18c5732128712b79df3409b04fac3",
+    "SingularValues.lean": "7ea27b261f199ac3ecb912c6ba7c61b9ce7d8086666bdb4a66827567cd45b76c",
+    "SliceCertificates.lean": "72616e4192994217bdf65717bb3d54be02e32965ea0a5f3cdb301a698e2deea4",
+    "SmoothSlices.lean": "da9addf43481661258728ee32898496eb746f9d59770caba5a38ac2aced2c144",
+    "Transcendence.lean": "c7b73419685b4154ae7927c1200e2d9c20956ab3536980fe0daae815ba364a07",
+    "WildParameters.lean": "dd47af9ddaa4c6d7b514e95e2cb9b570394014e251c4a0fa842460fe2f7cea43"
+  },
+  "upstream_licenses": {
+    "LICENSE": "Apache-2.0",
+    "lean/LICENSE": "Apache-2.0"
+  },
+  "upstream_toolchain": "leanprover/lean4:v4.34.1",
+  "auxiliary_sha256": {
+    "manuscript.pdf": "9eb71358fe8d9e08b450286ec6f40cb9f1452f3a49ed7801429485c2676526a6",
+    "upstream_LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "upstream_lean_LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "upstream_lean_lean-toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b",
+    "upstream_lean_lakefile.lean": "4cca977ebece444b6c999d99755c1ad3c93119bafc127ea761f7f703c7279e74",
+    "upstream_lean_lake-manifest.json": "cf6105a25d9dca2f166b241d9191bd12c7e13305890dc9c4d0952351cccc0794"
+  },
+  "notes": "Finite checks supplement symbolic proof. Source-text scan is not Lean executable verification."
+}

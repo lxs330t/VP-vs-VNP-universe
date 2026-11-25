@@ -1,0 +1,57 @@
+[
+  {
+    "id": "Raz2010",
+    "url": "https://www.theoryofcomputing.org/articles/v006a007/v006a007.pdf",
+    "use": "Universal circuit normal form and low-degree parameter map; no target separation"
+  },
+  {
+    "id": "LandsbergManivel2003",
+    "url": "https://ems.press/content/serial-article-files/42952",
+    "use": "Secant no-low-degree equation lemma; elementary proof in note"
+  },
+  {
+    "id": "LandsbergOttaviani",
+    "url": "https://arxiv.org/abs/1111.4567",
+    "use": "Classical representation-theoretic equations of Veronese secants"
+  },
+  {
+    "id": "Nezami2021",
+    "url": "https://arxiv.org/html/2104.06423v1",
+    "use": "Exact permanent moments, Howe duality and matching factorization expansions"
+  },
+  {
+    "id": "ChenKayalWigderson2011",
+    "url": "https://www.math.ias.edu/~avi/PUBLICATIONS/ChenKaWi2011.pdf",
+    "use": "Derivative methods, restricted models and circuit background"
+  },
+  {
+    "id": "Guo2026",
+    "url": "https://arxiv.org/html/2609.29568v2",
+    "use": "Remark6.5 explicitly records elementary Hessian bound; stronger claims NOT proof audited"
+  },
+  {
+    "id": "Meta2025",
+    "url": "https://arxiv.org/html/2411.03444v2",
+    "use": "Representation conversion and parameter-dependent projection overhead"
+  },
+  {
+    "id": "Tavenas2014",
+    "url": "https://arxiv.org/html/1304.5777v2",
+    "use": "Depth-four threshold; not a general VP result from weak restricted bounds"
+  },
+  {
+    "id": "Occurrence2018",
+    "url": "https://arxiv.org/abs/1604.06431",
+    "use": "No occurrence obstructions in stated determinant/padded-permanent regime"
+  },
+  {
+    "id": "Rank2017",
+    "url": "https://arxiv.org/abs/1710.09502",
+    "use": "Barriers to specified rank/flattening methods"
+  },
+  {
+    "id": "CremonaFisher",
+    "url": "https://johncremona.github.io/papers/quartequiv.pdf",
+    "use": "Classical binary quartic Hessian/sextic covariants and GL2 transformation laws; not a new invariant theory result"
+  }
+]

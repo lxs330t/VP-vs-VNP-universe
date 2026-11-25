@@ -1,0 +1,108 @@
+Two-cut regularization: deterministic numerical verification
+These finite floating-point checks are NOT a mathematical proof.
+Seed: 20261105; NumPy: 2.3.5; assertion tolerance: 2e-11
+Scaled errors divide by max(1, ||X||, ||Y||, ||T||), or its square.
+Rank threshold uses 1e-10 times that same norm scale.
+All four cases use complex-valued tensors.
+
+CASE generic_dim4_p1_s1
+  dims: (4, 4, 4, 4)
+  p: 1
+  s: 1
+  norm_T: 1.4307779181422453
+  cancellation_ratio: 1.3978409749270142
+  input_ranks: (1, 1)
+  local_ranks: [2, 2, 2, 2]
+  trace_K: [0.2380881154103614, 0.220065291923498, 0.23103248019642822, 0.26815304696832315]
+  spectral_ranks: [0, 0, 0, 0]
+  eigenvalue_ranges: [(-4.7494608197465186e-17, 0.1667503991910322), (-5.289538896532784e-17, 0.15897304689945732), (-6.434436821012279e-17, 0.17351693907991733), (-1.0674913743480155e-16, 0.25122984038893925)]
+  local_error_over_norm_T: [0.14787944706866735, 0.14787944706866735, 0.31238106627794393, 0.31238106627794393]
+  X_tail_over_norm_T: 0.33923707050355784
+  Y_tail_over_norm_T: 0.6758025432601734
+  core_nuclear_over_norm_T: 0.8188102365064327
+  coefficient_sum_over_norm_T: 2.0617576619998697
+  coefficient_sum_bound: 11.414213562373096
+  status: PASS
+
+CASE near_cancel_dim4_p1_s1_delta1e-4
+  dims: (4, 4, 4, 4)
+  p: 1
+  s: 1
+  norm_T: 0.0001982460010157361
+  cancellation_ratio: 10088.475983135955
+  input_ranks: (1, 1)
+  local_ranks: [2, 2, 2, 2]
+  trace_K: [0.9999999820517507, 0.9999999866967328, 0.9999999824220456, 0.999999984077501]
+  spectral_ranks: [1, 1, 1, 1]
+  eigenvalue_ranges: [(-4.915263781394501e-16, 0.9999999820517508), (-5.664834275704306e-16, 0.9999999866967323), (-3.451929543961267e-16, 0.999999982422045), (-4.1611833319661324e-16, 0.9999999840775011)]
+  local_error_over_norm_T: [0.22753105987818878, 0.22753105987815456, 0.12789079263433184, 0.12789079263434064]
+  X_tail_over_norm_T: 0.2610104174484626
+  Y_tail_over_norm_T: 0.7640939935915347
+  core_nuclear_over_norm_T: 0.9197906207152429
+  coefficient_sum_over_norm_T: 2.3526001683461124
+  coefficient_sum_bound: 11.414213562373096
+  status: PASS
+
+CASE generic_dim3_p2_s1
+  dims: (3, 3, 3, 3)
+  p: 2
+  s: 1
+  norm_T: 1.5162947385099887
+  cancellation_ratio: 1.329890151552184
+  input_ranks: (2, 1)
+  local_ranks: [3, 3, 3, 3]
+  trace_K: [0.7327925250769037, 0.7663219745166886, 0.5610736561841809, 0.8887626738918147]
+  spectral_ranks: [1, 1, 0, 1]
+  eigenvalue_ranges: [(-6.039939372120996e-17, 0.5731012392916961), (-8.598041883690068e-17, 0.5514778316902128), (-1.0530413580204861e-16, 0.3648567072653775), (-4.770982422379698e-17, 0.5406362443572498)]
+  local_error_over_norm_T: [1.1576101064646793e-16, 2.4287063668009355e-16, 1.370503158947392e-16, 2.3015133718817074e-16]
+  X_tail_over_norm_T: 4.196072267575814e-16
+  Y_tail_over_norm_T: 4.028007643523799e-16
+  core_nuclear_over_norm_T: 2.3671727061925987
+  coefficient_sum_over_norm_T: 2.3671727061926005
+  coefficient_sum_bound: 15.071067811865476
+  status: PASS
+
+CASE near_cancel_dim4_p2_s1_delta1e-4
+  dims: (4, 4, 4, 4)
+  p: 2
+  s: 1
+  norm_T: 0.00022271364133289557
+  cancellation_ratio: 8980.141553209105
+  input_ranks: (2, 1)
+  local_ranks: [4, 4, 4, 4]
+  trace_K: [1.166957964846234, 1.1640678019242967, 1.1383774452799578, 1.1331123461137147]
+  spectral_ranks: [1, 1, 1, 1]
+  eigenvalue_ranges: [(-3.097324635112607e-16, 0.9999999841513104), (-4.639047191944097e-16, 0.9999999847820624), (-4.448704078257812e-16, 0.9999999854187518), (-3.8314406841266144e-16, 0.9999999851261472)]
+  local_error_over_norm_T: [6.958214894020531e-13, 1.843036252672114e-12, 1.8131246386385203e-12, 9.876539181402802e-13]
+  X_tail_over_norm_T: 1.6666218699848495e-12
+  Y_tail_over_norm_T: 1.6662671445277056e-12
+  core_nuclear_over_norm_T: 2.366713635136245
+  coefficient_sum_over_norm_T: 2.366713635143275
+  coefficient_sum_bound: 15.071067811865476
+  status: PASS
+
+MAXIMUM ERRORS / POSITIVE INEQUALITY EXCESSES ACROSS ALL CASES
+  K_PSD_violation: 5.664834e-16
+  K_hermiticity: 2.108175e-16
+  K_upper_violation: 0.000000e+00
+  X_tail_bound_excess_scaled: 0.000000e+00
+  X_tail_nuclear_excess_scaled: 0.000000e+00
+  Y_tail_bound_excess_scaled: 0.000000e+00
+  Y_tail_nuclear_excess_scaled: 0.000000e+00
+  core_norm_excess_scaled: 1.464389e-16
+  core_nuclear_excess_scaled: 0.000000e+00
+  joint_projection_excess_scaled: 3.193104e-32
+  local_commutator_Frobenius: 3.445208e-33
+  local_compression_excess_scaled: 0.000000e+00
+  reconstruction_error_scaled: 2.112639e-16
+  residual_identity_abs_scaled: 7.695268e-16
+  residual_inequality_excess_scaled: 0.000000e+00
+  spectral_compression_excess_scaled: 0.000000e+00
+  support_error_scaled: 4.208716e-16
+  total_nuclear_excess_scaled: 0.000000e+00
+  trace_bound_excess: 0.000000e+00
+  trace_identity_abs: 4.441644e-16
+
+Overall: PASS (4 deterministic cases).
+The dim4 p=s=1 cases perform nontrivial local compression: 2ps=2<4.
+Local mode projectors commute because they act on distinct tensor factors.

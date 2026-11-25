@@ -1,0 +1,125 @@
+\section{一个达到局部极值的 determinant 共同核}
+\label{sec:det}
+
+上一节的秩一前驱界 $t-1$ 是最优的。更关键的是：达到极值时，全部关系可以只在所有 $t$ 个来源共同参与时才出现，并能由一个小的、已经双向饱和的非零程序实现。这里的行列式关系是经典最大子式关系，与 Hilbert--Burch 理论相连；我们给出所需部分的逐系数证明，不假定一般复形的正合性 \cite{Kustin,Burch}。
+
+\subsection{所有真子族直和，全部来源却有极值共同核}
+取 $t\ge2$、$d=t-1$，每组先有 $d$ 个坐标 $x_{i,1},\ldots,x_{i,d}$，排列成列 $x_i$。置
+\[
+X=[x_1\ \cdots\ x_t],\quad
+\Delta_i=(-1)^{i-1}\det X_{-i},\quad
+\mathcal U_i=\C\Delta_i,\quad
+\mathcal R_i=\HH_i\otimes\mathcal U_i.
+\]
+删除列后保持其余列的递增顺序。对 $\mu:\bigoplus_i\mathcal R_i\to\HH_{[t]}$，有
+\begin{equation}
+\boxed{\ker\mu=
+\left\{\left[\left(\sum_{a=1}^d c_ax_{i,a}\right)\Delta_i\right]_{i=1}^t:
+c\in\C^d\right\}.}
+\label{eq:det-kernel}
+\end{equation}
+因此
+\begin{equation}
+\dim\ker\mu=t-1,\qquad
+\dim\sum_i\mathcal R_i=(t-1)^2,
+\quad
+\dim\sum_{i\in I}\mathcal R_i=|I|(t-1)\quad(I\subsetneq[t]).
+\label{eq:det-dim}
+\end{equation}
+
+\begin{proof}
+在行列式中重复第 $a$ 行，按新增首行展开，得到
+\[
+\sum_i x_{i,a}\Delta_i=0\qquad(a\in[d]).
+\]
+所以 \eqref{eq:det-kernel} 右侧给出 $d$ 个独立核方向。
+
+反过来，设 $\sum_{i,a}c_{i,a}x_{i,a}\Delta_i=0$。固定 $a$ 及两列 $i\ne j$，取一个单项式，使列 $i,j$ 都使用行标签 $a$，其余 $t-2$ 列分别使用其余行标签各一次。该单项式只能来自来源 $i$ 与 $j$；它们的符号相反，所以系数为 $\pm(c_{i,a}-c_{j,a})$。因此所有 $c_{i,a}$ 对 $i$ 相同，证明 \eqref{eq:det-kernel}。若某个来源分量为零，共同的所有 $c_a$ 都为零；故任何真来源子族的核为零。
+\end{proof}
+
+这里高阶的含义是\emph{关系涉及的来源个数}；它仍是一阶 syzygy，并非同调次数为 $t$。任何固定少数来源的核审计，甚至检查全部 $(t-1)$ 元子族，也无法生成这个 $t$ 元共同核。
+
+\subsection{非零输出与一套实际共同门图}
+取两两不同的非零常数 $a_i=i$，定义
+\begin{equation}
+p_t=\sum_{i=1}^t a_i x_{i,1}\Delta_i
+=\det\begin{pmatrix}
+a_1x_{1,1}&\cdots&a_tx_{t,1}\\
+x_{1,1}&\cdots&x_{t,1}\\
+\vdots&&\vdots\\
+x_{1,d}&\cdots&x_{t,d}
+\end{pmatrix}.
+\label{eq:det-output}
+\end{equation}
+它是 $t\times t$ determinant 的线性投影，非零。以下构造直接实现所需真实来源，不能被解释为把互不相关因子事后打包。
+
+在层 $j=0,\ldots,d$，保留 $j+1$ 个类型
+\[
+P_j=[j],\qquad S_{j,i}=[j+1]\setminus\{i\}\ (1\le i\le j),
+\]
+各配状态 $\bigwedge^j\C^d$；其他真类型为零，汇为 $\C$。非终端边为
+\[
+P_j\xrightarrow{j+1}P_{j+1},\quad
+P_j\xrightarrow{j+2}S_{j+1,j+1},\quad
+S_{j,i}\xrightarrow{j+2}S_{j+1,i},
+\]
+每条都使用 $\omega\mapsto\omega\wedge x_e$。它们按递增顺序读组，至多跳过一组，最后补回该组。在最后一步使用
+\[
+B_{[t]-i,i}(\omega)=(-1)^{i-1}a_i x_{i,1}\operatorname{vol}(\omega).
+\]
+所有非汇类型只有一个递增前缀，所以
+\begin{equation}
+u_S=\bigwedge_{i\in S}^{\text{递增}}x_i,\qquad
+u_{[t]-i}=\det X_{-i}.
+\label{eq:wedge-prefix}
+\end{equation}
+最后相加恰得 \eqref{eq:det-output}，且真实 $\UU_{[t]-i}=\C\Delta_i$。对任意 $j$ 元行集，选相应标准基列即可得到对应外幂标准基向量，故前向系数满张成。
+
+再证明后向无核。对外幂基 $e_J$、$|J|=j$，置 $K=[d]\setminus J$。每个后向坐标的行标签多次数为 $\mathbf1_K+e_1$，不同 $J$ 给出不同多次数，所以只需证明每个坐标非零。
+
+在已跳组类型 $S_{j,i}$，后向为
+\[
+h_{S_{j,i}}(\omega)=(-1)^{i-1}a_i x_{i,1}
+\operatorname{vol}(\omega\wedge x_{j+2}\wedge\cdots\wedge x_t),
+\]
+对 $\omega=e_J$ 显然非零。在尚未跳组类型 $P_j$，
+\[
+h_{P_j}(\omega)=\sum_{i=j+1}^t(-1)^{i-1}a_i x_{i,1}
+\operatorname{vol}\!\left(\omega\wedge
+\bigwedge_{\ell\in\{j+1,\ldots,t\}\setminus\{i\}}x_\ell\right).
+\]
+代入 $e_J$ 后，除整体符号外是列集合 $\{j+1,\ldots,t\}$ 上的方阵行列式：首行为 $a_i x_{i,1}$，其他行是 $K$ 中行标签。若 $1\in J$，首行变量与其他行变量不同，立即非零；若 $1\notin J$，选两列 $b,c$ 都使用行标签 $1$，相应单项式系数为 $\pm(a_b-a_c)\ne0$。因此全部后向坐标无关。
+
+该程序已双向饱和，来源共同核没有依赖尚未压缩的无用状态。其总状态和非零标量转移条目分别为
+\begin{align}
+R_t&=1+\sum_{j=0}^{d}(j+1)\binom dj
+=(t+1)2^{t-2}+1,\label{eq:det-state}\\
+W_t&=t+\sum_{j=0}^{d-1}(j+2)(d-j)\binom dj
+=t+(t-1)(t+2)2^{t-3}.\label{eq:det-wires}
+\end{align}
+每条非零条目是单变量乘常数，因此联合前后递推为 $O(W_t)$ 标量门。在 $t=\Theta(\log n)$ 时，两者均为 $n^{O(1)}$。没有证明这个程序在全部交换提升中全局最小；已经证明的是它真实、非零、双向饱和及其确切费用。
+
+\subsection{完整 Gram 与来源多项式也能算清}
+令 $v_{i,a}=x_{i,a}\Delta_i/\sqrt{d!}$。同一来源中的这些向量正交归一；按行多次数，$a\ne b$ 的内积为零。对 $i\ne j$、相同行标签 $a$，两边有 $(d-1)!$ 个共同单项式且符号相反，所以内积为 $-1/d$。完整 Gram 是 $d$ 份
+\[
+G_t=\frac{t}{d}I_t-\frac1d\mathbf1\mathbf1^{\mathsf T}.
+\]
+任取 $j<t$ 个来源，主 Gram 的特征值为 $t/d$（$j-1$ 次）和 $(t-j)/d$（一次）；全部来源的核为全一方向。故这不是病态极限，也不是只有两两交叠信息的例子。
+
+令 $P_i$ 为到 $\mathcal R_i$ 的正交投影，$Z=\sum_i\mathcal R_i$。对上轮的来源多项式，Cauchy--Binet 给出
+\begin{equation}
+\det_Z\left(I+\sum_i y_iP_i\right)
+=\left[1+\sum_{j=1}^{t-1}
+\frac{(t-j)t^{j-1}}{(t-1)^j}e_j(y)\right]^{t-1}.
+\label{eq:source-polynomial}
+\end{equation}
+因为每个 $j$ 阶主子式为 $(t/d)^{j-1}(t-j)/d$，而 $t$ 阶子式为零。$e_j$ 是初等对称多项式。该完整正多项式准确记录了共同核，却没有迫使成本超过 \eqref{eq:det-state}。
+
+\subsection{嵌入原组维与准确结论}
+若原组维 $N=n^2\ge t-1$，只让电路使用前 $t-1$ 个坐标。来源仍是整个 $\HH_i\otimes\C\Delta_i$，维数为 $N$，不可误算为 $t-1$。额外坐标单项式不可能由其他来源产生，故核仍为 \eqref{eq:det-kernel}，并有
+\[
+\dim\sum_i\mathcal R_i=tN-(t-1).
+\]
+来源多项式额外乘上 $\prod_i(1+y_i)^{N-t+1}$。所有真子族仍直和。
+
+因此，一个适用于全部小电路的（30）分析必须允许：共同关系来源元数达 $\Theta(k)$、所有真子核均零、前后响应已饱和、完整 Gram 稳定，而成本仍为多项式。它排除的是用“关系涉及很多来源”本身收费的办法；它不是扩张图目标的小实现，也没有否定（29）。

@@ -1,0 +1,117 @@
+{
+  "common_VP_interpolants": [
+    {
+      "n": 3,
+      "J": 1,
+      "Q": 2,
+      "ambient_symmetric_dimension": 10,
+      "measurement_span_dimension": 2,
+      "one_projection_rank": 1,
+      "projections_noncommuting": true,
+      "some_projections_nonorthogonal": true,
+      "interpolant_differs_from_permanent": true,
+      "all_coefficient_constraints_exact": true,
+      "arbitrary_higher_coefficient_curves_checked": 2,
+      "non_idempotent_constant_matrices_checked": true
+    },
+    {
+      "n": 3,
+      "J": 2,
+      "Q": 2,
+      "ambient_symmetric_dimension": 10,
+      "measurement_span_dimension": 6,
+      "one_projection_rank": 3,
+      "projections_noncommuting": true,
+      "some_projections_nonorthogonal": true,
+      "interpolant_differs_from_permanent": true,
+      "all_coefficient_constraints_exact": true,
+      "arbitrary_higher_coefficient_curves_checked": 2,
+      "non_idempotent_constant_matrices_checked": true
+    },
+    {
+      "n": 4,
+      "J": 3,
+      "Q": 2,
+      "ambient_symmetric_dimension": 35,
+      "measurement_span_dimension": 19,
+      "one_projection_rank": 10,
+      "projections_noncommuting": true,
+      "some_projections_nonorthogonal": true,
+      "interpolant_differs_from_permanent": true,
+      "all_coefficient_constraints_exact": true,
+      "arbitrary_higher_coefficient_curves_checked": 2,
+      "non_idempotent_constant_matrices_checked": true
+    },
+    {
+      "n": 4,
+      "J": 2,
+      "Q": 3,
+      "ambient_symmetric_dimension": 35,
+      "measurement_span_dimension": 12,
+      "one_projection_rank": 4,
+      "projections_noncommuting": true,
+      "some_projections_nonorthogonal": true,
+      "interpolant_differs_from_permanent": true,
+      "all_coefficient_constraints_exact": true,
+      "arbitrary_higher_coefficient_curves_checked": 3,
+      "non_idempotent_constant_matrices_checked": true
+    }
+  ],
+  "rank_controls": {
+    "2": {
+      "one_auxiliary_quartic_catalecticant_rank": 3,
+      "product_mixed_coefficient_rank": 4,
+      "permanent_and_determinant_derivative_space": 6
+    },
+    "3": {
+      "one_auxiliary_quartic_catalecticant_rank": 6,
+      "product_mixed_coefficient_rank": 8,
+      "permanent_and_determinant_derivative_space": 20
+    },
+    "4": {
+      "one_auxiliary_quartic_catalecticant_rank": 10,
+      "product_mixed_coefficient_rank": 16,
+      "permanent_and_determinant_derivative_space": 70
+    },
+    "6": {
+      "one_auxiliary_quartic_catalecticant_rank": 21,
+      "product_mixed_coefficient_rank": 64,
+      "permanent_and_determinant_derivative_space": 924
+    }
+  },
+  "global_rank_one_jets": {
+    "explicit_designs": [
+      {
+        "n": 5,
+        "derivative_order": 1,
+        "support_size": 5,
+        "all_permutation_monomials": 120,
+        "partial_matching_constraints_verified": 26,
+        "nonnegative_rational_weights": true,
+        "all_curve_coefficients_through_order_k_match": true
+      },
+      {
+        "n": 5,
+        "derivative_order": 2,
+        "support_size": 20,
+        "all_permutation_monomials": 120,
+        "partial_matching_constraints_verified": 226,
+        "nonnegative_rational_weights": true,
+        "all_curve_coefficients_through_order_k_match": true
+      }
+    ],
+    "high_order_boundary": [
+      {
+        "n": 3,
+        "k": 1,
+        "kernel_dimension": 1
+      },
+      {
+        "n": 4,
+        "k": 2,
+        "kernel_dimension": 1
+      }
+    ]
+  },
+  "status": "All exact finite checks passed. General theorems are proved in report.tex."
+}

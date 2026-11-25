@@ -1,0 +1,112 @@
+\section{二项边界、四项精确：一个完全显式的平衡例子}
+\label{sec:sharp-four-two}
+
+允许切分只取四方的三个平衡切分
+\[
+ \mathcal B=\{12|34,\ 13|24,\ 14|23\}.
+\]
+固定整数 $D\ge5$。对每一对
+$ij\in\{12,34,13,24\}$，在第 $i,j$ 方分别取私有 $D$ 维子空间
+$U_{ij}^{(i)},U_{ij}^{(j)}$；同一方出现的两个私有子空间与基向量 $e_i$ 线性独立。
+每个 $V_i$ 的维数为 $1+2D$。取基后记
+\[
+ P_{ij}=\sum_{a=1}^D u_{ij,a}^{(i)}\otimes u_{ij,a}^{(j)}.
+\]
+定义
+\begin{equation}
+ T=P_{12}e_3e_4+e_1e_2P_{34}
+   +P_{13}e_2e_4+e_1e_3P_{24}.
+ \label{eq:sharp-balanced-tensor}
+\end{equation}
+其中乘积表示在各原始张量方上取张量积。
+
+\begin{theorem}[尖锐的 $4/2$ 缺口]
+\label{thm:sharp-balanced-four-two}
+张量~\eqref{eq:sharp-balanced-tensor} 满足
+\[
+ \rho_{\mathcal B}(T)=4,
+ \qquad \underline\rho_{\mathcal B}(T)=2.
+\]
+特别地，局部维数十一已经足够。
+\end{theorem}
+
+\begin{proof}
+式~\eqref{eq:sharp-balanced-tensor} 的四个项分别是允许原子，故精确秩至多四。
+另一方面，展开得到恒等式
+\begin{align}
+ &t^{-1}\Bigl[
+ (e_1e_2+tP_{12})(e_3e_4+tP_{34})
+ -(e_1e_3-tP_{13})(e_2e_4-tP_{24})\Bigr]
+ \notag\\
+ &\hspace{15mm}=T+t(P_{12}P_{34}-P_{13}P_{24}).
+ \label{eq:sharp-two-term-curve}
+\end{align}
+因此边界秩至多二。
+
+下面排除精确三项分解。假设存在 $r\le3$ 个允许原子的和等于 $T$。
+将第 $1,2$ 方限制到 $U_{12}^{(1)},U_{12}^{(2)}$，第 $3,4$ 方用提取 $e_3,e_4$ 系数的线性泛函收缩，目标变成矩阵 $P_{12}$，其秩为 $D$。
+任何使用 $13|24$ 或 $14|23$ 的原子在这个限制下都是秩至多一的矩阵。
+因为 $D>r$，分解中至少有一个 $12|34$ 原子。
+对私有 $13$ 块作同样限制，知至少有一个 $13|24$ 原子。
+这两个切分中至少一个只出现一次。不妨设唯一的 $12|34$ 原子为 $A\otimes B$。
+
+记 $A_{12}$ 为 $A$ 在私有 $U_{12}^{(1)}\otimes U_{12}^{(2)}$ 块上的限制，$B_{34}$ 类似。
+分别限制到单个私有 $12$ 块、单个私有 $34$ 块，得到
+\[
+ P_{12}=b_0A_{12}+E_{12},\qquad
+ P_{34}=a_0B_{34}+E_{34},
+\]
+其中 $a_0,b_0$ 为地态坐标，$\operatorname{rank}E_{12},\operatorname{rank}E_{34}\le r-1$。
+由矩阵秩的次可加性，
+\[
+ \operatorname{rank}A_{12},\operatorname{rank}B_{34}
+ \ge D-(r-1).
+ \label{eq:private-rank-lower}
+\]
+特别地，二者都非零。
+
+再同时限制到私有 $12$ 块与私有 $34$ 块。目标 $T$ 的这一块为零，所以
+\[
+ A_{12}\otimes B_{34}+\sum_{j\ne *}C_j=0.
+\]
+选取 $A_{12}$ 的某个非零坐标，并在第 $1,2$ 方分别取相应坐标泛函。
+其他 $r-1$ 个原子都使用交叉切分；固定第 $1,2$ 方后，每一项在第 $3,4$ 方上是秩至多一矩阵。
+因此
+\[
+ \operatorname{rank}B_{34}\le r-1.
+\]
+这与 $D-(r-1)>r-1$ 矛盾，因为 $D\ge5$ 且 $r\le3$。
+若唯一出现的是 $13|24$，交换第 $2,3$ 方后论证相同。
+故精确秩至少四。
+
+允许秩一的集合是三个闭 Segre 锥的有限并，因而闭合。精确秩四排除了边界秩一，最终边界秩恰为二。
+\end{proof}
+
+\paragraph{与普通 partition rank 的关系。}
+该例的普通 partition rank 至多二，因为它可重新组合为
+\[
+ T=e_4(P_{12}e_3+P_{13}e_2)
+   +e_1(e_2P_{34}+e_3P_{24}).
+\]
+这两项使用 $1|3$ 型切分，不属于当前允许族。
+因此此例与 Baily--Danelon 关于普通 partition rank 至多二集合闭合的定理完全相容；它说明了保留允许切分的重要性。
+
+\paragraph{可核查的范数与 Gram 数据。}
+令所有上述私有基正交归一，$Q=P_{12}P_{34}-P_{13}P_{24}$。则
+\[
+ \|T\|^2=4D,\qquad \|Q\|^2=2D^2,\qquad \langle T,Q\rangle=0.
+\]
+对实数 $t>0$，记 $\delta=Dt^2$，并将式~\eqref{eq:sharp-two-term-curve} 方括号内两个带符号原子分别归一化为 $a_t,b_t$。它们的 Gram 矩阵为
+\[
+ G_t=\begin{pmatrix}
+ 1&-(1+\delta)^{-2}\\
+ -(1+\delta)^{-2}&1
+ \end{pmatrix}.
+\]
+令 $\Psi=T/(2\sqrt D)$，则
+\[
+ z_t=\begin{pmatrix}\langle a_t,\Psi\rangle\\\langle b_t,\Psi\rangle\end{pmatrix}
+ =\frac{\sqrt\delta}{1+\delta}\binom11,
+ \qquad z_t^*G_t^{-1}z_t=\frac{2}{2+\delta}\longrightarrow1.
+\]
+这些等式直接展示：每个单独原子的重叠趋零，两个原子的极限平面却含有整个目标方向；缺失的信息位于趋零的 Gram 特征值中。

@@ -1,0 +1,47 @@
+\section{为何一般平衡项数下界足以回到 VP vs VNP}\label{sec:circuit}
+
+本附录只说明归约，不使用尚未证明的目标下界。设 $k\ge2$，$f$ 是总次数为 $k$、对 $k$ 个变量组各为一次的多项式，由大小为 $s$ 的二输入、无除法算术电路计算。
+
+\begin{proposition}\label{prop:circuit}
+\begin{equation}\label{eq:circuit-transfer}
+\bpr_{\BB}(f)\le O\bigl(2^k(k+1)^2s\bigr),
+\end{equation}
+其中 $\BB$ 为所有 $k/3\le|S|\le2k/3$ 的组切分。
+\end{proposition}
+\begin{proof}
+先为每个门保留次数 $0,1,\ldots,k$ 的齐次分量。加法逐次进行，乘法使用卷积
+$(uv)_d=\sum_{a+b=d}u_av_b$，将电路齐次化到大小 $s'=O((k+1)^2s)$。
+
+从输出向下展开次数大于 $2k/3$ 的门。加法门沿两个输入展开；乘法门 $uv$ 的次数大于 $2k/3$，所以至少一个输入次数大于或等于 $k/3$，固定选择这样的一个输入继续，另一个输入并入乘数。遇到次数落在 $[k/3,2k/3]$ 的门即停止。有限有向无环结构保证该过程终止；合并到达同一停止门的所有乘数，得到
+\[
+f=\sum_{v\in\mathcal F} f_vg_v,\qquad
+|\mathcal F|\le s',\quad k/3\le\deg f_v\le2k/3.
+\]
+这是多项式恒等式，允许共享门；无需展开所有解析树。每个 $g_v$ 齐次次数为 $k-\deg f_v$。
+
+令 $[h]_{\one_S}$ 表示多项式 $h$ 在 $S$ 中每组次数一、其余组次数零的多齐次分量。因 $f=[f]_{\one_{[k]}}$，有
+\[
+f=\sum_{v\in\mathcal F}\sum_{\substack{S\subseteq[k]\\|S|=\deg f_v}}
+[f_v]_{\one_S}\,[g_v]_{\one_{S^c}}.
+\]
+每项都是允许平衡切分的乘积，每个 $v$ 至多贡献 $2^k$ 项，得 \eqref{eq:circuit-transfer}。
+\end{proof}
+
+在 $k=\Theta(\log n)$ 时，$2^k(k+1)^2$ 是 $n$ 的多项式。因此任意切分的 $n^{\omega(1)}$ 平衡项数下界会转化成超多项式一般算术电路下界。
+
+图多项式族也属于 VNP。令 $\ell=\lceil\log_2 n\rceil$，用 $|V|\ell$ 个 Boolean 变量编码所有顶点标签。对标签 $a\in[n]$，令
+\[
+\delta_a(y)=\prod_{j=1}^{\ell}
+\begin{cases}y_j,&\text{$a-1$ 的第 $j$ 位为 1},\\1-y_j,&\text{该位为 0}.\end{cases}
+\]
+于是每条边的选择多项式
+\[
+G_e(X,y)=\sum_{a,b\in[n]}X^{(e)}_{ab}\,\delta_a(y_u)\delta_b(y_v)
+\]
+可由多项式大小电路计算，且
+\[
+T_{H,n}(X)=\sum_{y\in\{0,1\}^{|V|\ell}}\prod_{e\in E}G_e(X,y).
+\]
+无孤立点保证无效标签不会重复引入常数因子；无效顶点标签使其相邻选择项全为零。乘积的电路大小为 $\operatorname{poly}(n,k)$，总次数也为多项式。若图族可显式生成，这就是标准的 VNP 表示。
+
+因此式 \eqref{eq:main-target} 的一般下界确实具有分离意义。仅限制切分种类或共同细分的结果不能直接代入命题 \ref{prop:circuit}，因为一般电路归约不保证这些限制。

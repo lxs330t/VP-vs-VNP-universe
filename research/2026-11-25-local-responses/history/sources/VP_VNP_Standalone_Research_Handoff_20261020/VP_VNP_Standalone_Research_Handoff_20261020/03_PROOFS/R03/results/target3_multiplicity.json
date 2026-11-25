@@ -1,0 +1,49 @@
+{
+  "degree4_invariant_character": "det^4",
+  "degree108_invariant_character": "det^108",
+  "degree108_GL4_partition": [
+    108,
+    108,
+    108,
+    108
+  ],
+  "degree108_invariant": "I4^27",
+  "comparison_invariant": "quaternary quartic discriminant, degree108",
+  "xyzw_MC3": {
+    "I4": 576,
+    "nonzero_tensor_terms": 576,
+    "term_histogram": {
+      "1": 576
+    },
+    "canonical_macaulay_determinant_mod_prime": 0
+  },
+  "Fermat4": {
+    "I4": 7962624,
+    "nonzero_tensor_terms": 24,
+    "term_histogram": {
+      "331776": 24
+    },
+    "canonical_macaulay_determinant_mod_prime": 136161
+  },
+  "per4_canonical_slice": {
+    "I4": 8066580480,
+    "nonzero_tensor_terms": 4128,
+    "term_histogram": {
+      "169869312": 24,
+      "-2359296": 144,
+      "21233664": 72,
+      "-983040": 144,
+      "1769472": 144,
+      "29491200": 72,
+      "3686400": 216,
+      "737280": 144,
+      "-10616832": 72,
+      "147456": 216,
+      "276480": 1152,
+      "55296": 1152,
+      "20736": 576
+    },
+    "canonical_macaulay_determinant_mod_prime": 115117
+  },
+  "conclusion": "Disc vanishes on projectedMC3 and is nonzero on the smooth actual per4 slice. I4^27 is nonzero on xyzw, an exactMC3 output. Thus the same det^108 isotypic block has a nonzero image and a nonzero annihilating multiplicity direction."
+}

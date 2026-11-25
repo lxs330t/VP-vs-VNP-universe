@@ -1,0 +1,134 @@
+\section{严格迁移：任意复子空间的联合最低项与来源匹配}
+本节是受 AA 第 3 节启发的自含推导。没有声称这些线性代数命题在所有文献中首次出现。它们保留复数系数及任意抵消，但其结论比配置点上的匹配弱；第 \ref{sec:obstruction} 节将给出精确边界。
+
+\subsection{子空间翻转缺陷}
+设 $\HH$ 为有限维复 Hilbert 空间，$J_1,\ldots,J_m$ 是两两可交换的自伴随对合：
+\[
+J_i^*=J_i,\qquad J_i^2=I,\qquad J_iJ_j=J_jJ_i.
+\]
+设 $\ZZ\subseteq\HH$，$D=\dim\ZZ$，$B:\C^D\hookrightarrow\HH$ 的列是一组任意基。定义
+\begin{equation}
+\mathcal K(z)=\prod_{j=1}^m(z_jI+J_j),\qquad
+K_\ZZ(z)=B^*\mathcal K(z)B,\qquad
+\Delta_\ZZ(z)=\frac{\det K_\ZZ(z)}{\det(B^*B)}.\label{eq:compressed}
+\end{equation}
+归一化使 $\Delta_\ZZ$ 与基无关。只讨论非零空间；零维时行列式约定为 1。
+
+\begin{definition}
+第 $j$ 个翻转的精确维数缺陷是
+\begin{equation}
+\delta_j(\ZZ)=D-\dim(\ZZ\cap J_j\ZZ).
+\end{equation}
+\end{definition}
+
+\begin{lemma}[秩形式]
+令 $P_\ZZ$ 为正交投影，则
+\begin{equation}
+\delta_j(\ZZ)=\rank((I-P_\ZZ)J_jP_\ZZ)
+=\tfrac12\rank[P_\ZZ,J_j].\label{eq:rank-influence}
+\end{equation}
+\end{lemma}
+\begin{proof}
+映射 $(I-P_\ZZ)J_j:\ZZ\to\ZZ^\perp$ 的核恰为 $\ZZ\cap J_j\ZZ$，故第一式来自秩零化度定理。在分解 $\HH=\ZZ\oplus\ZZ^\perp$ 下，$J_j$ 的两个非对角块互为伴随；交换子仅由这两个块组成，且位于不同的行、列块中，故其秩是其中一个块秩的两倍。
+\end{proof}
+
+\begin{theorem}[任意复子空间的同时坐标预算]\label{thm:subspace}
+$\Delta_\ZZ$ 不恒为零。若 $z^\alpha$ 是其中任意一个最低总次数的非零单项式，则
+\begin{equation}
+\boxed{\alpha_j\le\delta_j(\ZZ)\qquad\text{对全部 }j.}\label{eq:subspace-bound}
+\end{equation}
+\end{theorem}
+\begin{proof}
+当所有实数 $z_j>1$ 时，各 $z_jI+J_j$ 正定；因它们交换，其乘积正定。$B$ 满列秩，所以 $K_\ZZ(z)$ 正定，证明行列式不恒为零。
+
+固定 $j$，记
+\[
+a_j=\dim(\ZZ\cap\ker(J_j-I)),\qquad
+b_j=\dim(\ZZ\cap\ker(J_j+I)).
+\]
+空间 $\ZZ\cap J_j\ZZ$ 在 $J_j$ 下保持不变：若 $u\in\ZZ$ 且 $J_ju\in\ZZ$，则 $J_ju$ 也满足同样条件。因此其正负特征空间恰是上面的两个空间，故
+\begin{equation}
+a_j+b_j=D-\delta_j(\ZZ).\label{eq:plus-minus}
+\end{equation}
+选一组以这两个特征空间的基开头的 $\ZZ$ 基。若某个行基向量 $u$ 满足 $J_ju=\pm u$，则
+\[
+u^*\mathcal K(z)=(z_j\pm1)u^*\prod_{i\ne j}(z_iI+J_i).
+\]
+从相应行提出这些因子，得到
+\begin{equation}
+(z_j+1)^{a_j}(z_j-1)^{b_j}\mid\Delta_\ZZ(z).\label{eq:general-factors}
+\end{equation}
+这里常数倍归一化不影响整除。另一方面，每个矩阵元对 $z_j$ 至多一次，所以 $\deg_{z_j}\Delta_\ZZ\le D$。提出因子后的商对 $z_j$ 的次数至多 $D-a_j-b_j=\delta_j(\ZZ)$。
+
+式 \eqref{eq:general-factors} 中因子的常数项是 $(-1)^{b_j}\ne0$，不会改变最低总次数单项式的支集。于是同一个最低单项式对每个 $j$ 都满足 \eqref{eq:subspace-bound}。
+\end{proof}
+
+若 $\ZZ=\Span\{|x\rangle:x\in\Omega\}$ 是配置点的坐标空间，$J_j$ 翻转第 $j$ 位，则 $\dim(\ZZ\cap J_j\ZZ)=2e_j$。此时 $\delta_j(\ZZ)=b_j$，\eqref{eq:subspace-bound} 精确恢复 AA 的坐标预算。
+
+\subsection{允许非正交来源基的 wing 版本}
+从每个原始来源的基中抽取共同来源空间的基，通常不能同时要求这组基正交。下面的归一化处理这一点。
+
+\begin{theorem}[闭包产生联合非零重叠]\label{thm:wing-general}
+令 $b_1,\ldots,b_D$ 为 $\ZZ$ 的任意基。对每个 $a$ 指定 $A_a\subseteq[m]$，并要求
+\begin{equation}
+J_Cb_a\in\ZZ\quad\text{对所有 }C\subseteq A_a,
+\qquad J_C:=\prod_{j\in C}J_j.\label{eq:subspace-wing}
+\end{equation}
+则存在同一个排列 $\tau\in\mathfrak S_D$ 和集合 $B_a\subseteq[m]\setminus A_a$，满足
+\begin{equation}
+\boxed{
+\langle b_a,J_{[m]\setminus B_a}b_{\tau(a)}\rangle\ne0\quad\text{对所有 }a,
+\qquad \#\{a:j\in B_a\}\le\delta_j(\ZZ)\quad\text{对所有 }j.}\label{eq:joint-overlap}
+\end{equation}
+\end{theorem}
+\begin{proof}
+记 $C=B^*B$，并令
+\[
+L_a(z)=\prod_{j\in A_a}(I-z_jJ_j),\qquad
+M_{ab}(z)=\langle b_a,L_a(z)b_b\rangle,\qquad P(z)=M(z)C^{-1}.
+\]
+变量 $z$ 在此是形式变量，内积中的共轭只作用于固定复系数。因为 $M(0)=C$，有 $P(0)=I$。
+
+条件 \eqref{eq:subspace-wing} 保证 $b_a^*L_a(z)$ 的每个系数行都在 $\ZZ^*$。于是插入正交投影 $BC^{-1}B^*$ 不改变该行，故
+\[
+(PK_\ZZ)_{ab}=b_a^*L_a(z)BC^{-1}B^*\mathcal K(z)b_b
+=b_a^*L_a(z)\mathcal K(z)b_b.
+\]
+使用
+\[
+(I-z_jJ_j)(z_jI+J_j)=(1-z_j^2)J_j
+\]
+以及各 $J_j$ 交换，得到
+\begin{align}
+PK_\ZZ&=\Lambda Q,\label{eq:general-wing-identity}\\
+\Lambda_{aa}&=\prod_{j\in A_a}(1-z_j^2),\\
+Q_{ab}(z)&=\left\langle b_a,J_{A_a}\prod_{j\notin A_a}(z_jI+J_j)b_b\right\rangle\notag\\
+&=\sum_{B_a\subseteq[m]\setminus A_a}z^{B_a}
+\langle b_a,J_{[m]\setminus B_a}b_b\rangle.\label{eq:q-expanded}
+\end{align}
+因为 $\det P(0)=\det\Lambda(0)=1$，$\det Q$ 与 $\det K_\ZZ$ 具有相同最低齐次部分。后者不为零。选取一个非零最低单项式 $z^\alpha$，定理 \ref{thm:subspace} 给出全部 $\alpha_j\le\delta_j(\ZZ)$。
+
+展开 $\det Q$ 的 Leibniz 公式，再展开每个 $Q_{a,\tau(a)}$。$z^\alpha$ 的系数不为零，意味着至少有一个排列与一组集合 $B_a$ 的贡献非零。该贡献是非零标量矩阵元的乘积，而 $\alpha_j=\#\{a:j\in B_a\}$，即得结论。此推理允许其它贡献任意相消；它只使用最后某个系数不为零。
+\end{proof}
+
+\subsection{直接落到同一个实际来源映射}
+暂取 $n=2^\ell$，把每个边组的两个标签各写成 $\ell$ 位。节点 $T$ 的系数空间含 $m_T=2\ell|T|$ 个半边编码位，令 $J_j$ 翻转其中一位。
+
+由于 $\mathcal R_{T,e}=\HH_e\otimes\UU_{T-e}$ 在整个 $e$ 组完全自由，属于 $e$ 组的每个位翻转都保持 $\mathcal R_{T,e}$。从各来源的基的并集中抽取 $\ZZ_T$ 的一组基，每个基向量指定一个所属来源 $e(a)$，并令 $A_a$ 包含该边的全部 $2\ell$ 位。这样 \eqref{eq:subspace-wing} 由实际来源自动成立，无需新增猜想。
+
+若位 $j$ 属于 $e$，则 $\mathcal R_{T,e}\subseteq\ZZ_T\cap J_j\ZZ_T$。因此
+\begin{equation}
+\delta_j(\ZZ_T)\le D_T-n^2r_{T-e},\qquad
+D_T=n^2\sum_{e\in T}r_{T-e}-\dim\ker\mu_T.\label{eq:source-defect}
+\end{equation}
+这将 \eqref{eq:joint-overlap} 的所有坐标预算接到了同一个真实来源和映射及其完整多路核上。
+
+全部局部矩阵的阶数还有明确联合预算：
+\begin{equation}
+\sum_{T\ne\emptyset}D_T
+\le n^2\sum_{S\subsetneq E}(k-|S|)r_S
+\le kn^2R(F,G).\label{eq:matrix-budget}
+\end{equation}
+这是矩阵阶数预算，不是声称从简洁电路计算所有系数内积是免费或多项式时间的。其价值是没有隐藏一个 $R^{\Theta(k)}$ 的维数扩张。
+
+\textbf{必须保留的语义区别。} 式 \eqref{eq:joint-overlap} 只给出被翻转后的两个来源基向量有非零内积。它不保证任意基向量只含一个标签，也不保证这些局部匹配能沿同一个前后流拼成全局标签覆盖。下面会证明，这个区别在固定图目标上确实可以发生。

@@ -1,0 +1,56 @@
+\section{证明审查与有限维复算}
+\label{sec:verification}
+
+本报告的主要结论使用一般数学证明。
+以下计算只核对显式展开、矩阵指标、参数端点和符号；没有把数值优化或小规模实验当作一般下界证明。
+
+\begin{center}\small
+\begin{tabular}{p{0.25\textwidth}p{0.46\textwidth}p{0.20\textwidth}}
+\toprule
+检查对象 & 方法与范围 & 结果\\
+\midrule
+显式 $6/3$ 退化 & $D=9$ 的稀疏有理系数展开，三个有理 $t$，全部三种切分谱 & 精确恒等式通过\\
+PPT 核填充 & 10 组稠密矩阵，含随机酉槽位、真实交叉切分与重复切分 & 输出误差 $\le1.11\times10^{-15}$\\
+同切分最小迹 & $r,D=2,\ldots,8$ 的 49 个独立线性规划 & 误差 $\le1.78\times10^{-15}$\\
+图环面与边界字符 & $n=2$，四圈与完全图 $K_4$，56 个允许边切分 & 零权与配对数全部相符\\
+二次方程分量 & $k=4,\ldots,12$ 的有限奇偶枚举 & 没有共同存活分量\\
+四次平方商 & $1\le r\le N\le8$ 的 36 组单项式枚举 & 维数恰为 $rN$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+精确退化检查给出
+\[
+\|T\|^2=108,\qquad\|Q\|^2=243,\qquad\langle T,Q\rangle=0.
+\]
+在 $t=1/3,1/10,1/100$ 时，Gram 值分别为
+\[
+4/5,\qquad400/409,\qquad40000/40009.
+\]
+展平秩为 $8D+2=74$，三个切分的最大归一化 Schmidt 权重均为 $1/6$。
+这些数值也说明该例不能充当随 $n$ 衰减谱权的扩张图目标。
+
+主要证明经过相互独立的审读，重点检查了以下量词：
+全部三项分解而非所选一份分解；原始完整边切分而非半边切分；
+总空间稳定而非暗含逐块稳定；边界可行性与精确可行性；
+PPT 提升与可分提升；同源极限与只满足有限必要条件的候选。
+这些审读与本地复算不等于外部同行评议。
+
+\paragraph{复算。}
+完整包中的 \texttt{checks} 目录提供五个独立脚本及各自 JSON 结果。
+需要 Python 3、NumPy、SymPy 和 SciPy。
+例如在解压后的根目录运行
+\begin{verbatim}
+python3 checks/verify_border_example.py
+python3 checks/verify_ppt_lift.py
+python3 checks/verify_same_cut_trace.py
+python3 checks/verify_graph_weights.py
+python3 checks/verify_quartic_count.py
+\end{verbatim}
+报告可用支持中文字体的 XeLaTeX 编译两次：
+\begin{verbatim}
+xelatex report.tex
+xelatex report.tex
+\end{verbatim}
+使用的字体为 Noto Serif CJK SC、Noto Sans CJK SC 和 DejaVu Sans Mono。
+这些脚本没有尝试自动证明一般式 (42)；未证部分在正文中明确保留。

@@ -1,0 +1,56 @@
+{
+  "all_passed": true,
+  "jobs": [
+    {
+      "script": "coherent5",
+      "flags": [],
+      "exit_code": 0,
+      "elapsed_seconds": 0.124,
+      "stdout_tail": "{\n  \"status\": \"all exact checks passed\",\n  \"checks\": {\n    \"dyadic_packing_cardinality_d3_to80\": true,\n    \"weighted_interval_exact_dp_vs_bruteforce\": true,\n    \"joint_adic_test_stronger_than_all_kappa_half_cuts\": true,\n    \"full_support_polynomial_codimension_relaxation\": true,\n    \"even_only_support_order_and_permanent_conditional_bound\": true,\n    \"symbolic_profile_p7_in_quadratic_ideal_square\": true,\n    \"fermat_power_of_two_control_passes_gradient_bound\": true,\n    \"gaussian_power_control_passes_gradient_bound\": true\n  },\n  \"output\": \"/workspace/scratch/5725246c02c5/vp_round5/results/coherent5.json\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "script": "cost5",
+      "flags": [],
+      "exit_code": 0,
+      "elapsed_seconds": 3.481,
+      "stdout_tail": "{\"status\": \"all_passed\", \"output\": \"/workspace/scratch/5725246c02c5/vp_round5/results/cost5.json\", \"adjoint_cases\": 6, \"Fermat_cases\": 70, \"capacity_inverse_cases\": 42}\n",
+      "stderr": ""
+    },
+    {
+      "script": "target5",
+      "flags": [],
+      "exit_code": 0,
+      "elapsed_seconds": 0.914,
+      "stdout_tail": "    \"transverse_rank\": 4,\n      \"off_diagonal_block_det\": -1\n    },\n    {\n      \"n\": 3,\n      \"rank\": 6,\n      \"transverse_rank\": 6,\n      \"off_diagonal_block_det\": 2\n    },\n    {\n      \"n\": 4,\n      \"rank\": 8,\n      \"transverse_rank\": 8,\n      \"off_diagonal_block_det\": -48\n    },\n    {\n      \"n\": 5,\n      \"rank\": 10,\n      \"transverse_rank\": 10,\n      \"off_diagonal_block_det\": 31104\n    },\n    {\n      \"n\": 6,\n      \"rank\": 12,\n      \"transverse_rank\": 12,\n      \"off_diagonal_block_det\": -955514880\n    },\n    {\n      \"n\": 7,\n      \"rank\": 14,\n      \"transverse_rank\": 14,\n      \"off_diagonal_block_det\": 2149908480000000\n    }\n  ],\n  \"root_of_unity_block_minors\": [\n    {\n      \"blocks\": 2,\n      \"rows_per_block\": 2,\n      \"degree\": 2,\n      \"checked_minors\": 6\n    },\n    {\n      \"blocks\": 3,\n      \"rows_per_block\": 2,\n      \"degree\": 2,\n      \"checked_minors\": 15\n    },\n    {\n      \"blocks\": 2,\n      \"rows_per_block\": 3,\n      \"degree\": 3,\n      \"checked_minors\": 20\n    },\n    {\n      \"blocks\": 3,\n      \"rows_per_block\": 3,\n      \"degree\": 3,\n      \"checked_minors\": 84\n    },\n    {\n      \"blocks\": 2,\n      \"rows_per_block\": 4,\n      \"degree\": 4,\n      \"checked_minors\": 70\n    },\n    {\n      \"blocks\": 2,\n      \"rows_per_block\": 5,\n      \"degree\": 5,\n      \"checked_minors\": 252\n    }\n  ],\n  \"matching_derivative_recurrence_instances\": 68\n}\ndisjointness rank instances: 77\nhigher-jet incidence rank instances: 45\nresult: /workspace/scratch/5725246c02c5/vp_round5/results/target5.json\n",
+      "stderr": ""
+    },
+    {
+      "script": "representation5",
+      "flags": [],
+      "exit_code": 0,
+      "elapsed_seconds": 0.804,
+      "stdout_tail": "{\"status\": \"all_pass\", \"n_checks\": 23, \"failed\": []}\n",
+      "stderr": ""
+    },
+    {
+      "script": "adversarial5",
+      "flags": [],
+      "exit_code": 0,
+      "elapsed_seconds": 0.529,
+      "stdout_tail": "ities\": [\n    {\n      \"h\": 2,\n      \"residual_terms\": 0,\n      \"identity_terms\": 1\n    },\n    {\n      \"h\": 3,\n      \"residual_terms\": 0,\n      \"identity_terms\": 6\n    },\n    {\n      \"h\": 4,\n      \"residual_terms\": 0,\n      \"identity_terms\": 36\n    }\n  ],\n  \"nilpotent_checks\": [\n    {\n      \"degree\": 3,\n      \"monomials\": 165,\n      \"binomial_relations\": 81,\n      \"quotient_dimension\": 88,\n      \"target_monomial_is_zero\": false\n    },\n    {\n      \"degree\": 6,\n      \"monomials\": 3003,\n      \"binomial_relations\": 4455,\n      \"quotient_dimension\": 384,\n      \"target_monomial_is_zero\": true\n    }\n  ],\n  \"physical_gradient_projection\": {\n    \"ambient_degree\": 5,\n    \"slice_dimension\": 2,\n    \"projected_gradient_degree\": 4,\n    \"internal_states\": 4,\n    \"zero_fiber_length\": 16,\n    \"multihom_bound\": 240,\n    \"restricted_polynomial_is_zero\": true,\n    \"all_ambient_gradient_identities_exact\": true\n  },\n  \"asymptotically_matching_family_cases\": 96,\n  \"refuted_variants\": {\n    \"floor_log_d_internal_bands\": \"x^4: mu=1, proposed bound=2\",\n    \"shorten_band_upper_endpoint\": \"x^4 and t=3: U3=0\",\n    \"replace_kappa_over_two_by_kappa\": \"x^3+y^3: kappa=2, mu=1\",\n    \"rho_supermultiplicative\": \"x^8,y^8: rho factors=4, product=6\",\n    \"mu_supermultiplicative\": \"x^8,y^8: mu factors=2, product=3\",\n    \"critical_scheme_always_reduced\": \"per3 gradient ideal has nonzero square-zero m=aei\"\n  },\n  \"notes\": \"Finite checks audit exact identities; general theorems are proved in agents/adversarial5.md.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "script": "smooth_slice5",
+      "flags": [
+        "--parameters-only"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.53,
+      "stdout_tail": "{\n  \"status\": \"pass\",\n  \"lean_execution\": false,\n  \"upstream_commit\": \"adc7f1241b42e322a6451854ab7e4b4c146bf78a\",\n  \"source_lean_files\": 0,\n  \"source_lean_lines\": 0,\n  \"surface_placeholders_or_custom_axioms\": null,\n  \"source_text_verified_in_this_run\": false,\n  \"kappa_parameter_check_range\": [\n    128,\n    1000000\n  ],\n  \"n_parameter_check_range\": [\n    1936,\n    200000\n  ],\n  \"asymptotic_D_over_n_squared\": \"1/34596\",\n  \"asymptotic_delta_over_n\": \"1/31\",\n  \"upstream_licenses\": {\n    \"LICENSE\": \"Apache-2.0\",\n    \"lean/LICENSE\": \"Apache-2.0\"\n  },\n  \"upstream_toolchain\": \"leanprover/lean4:v4.34.1\",\n  \"auxiliary_sha256\": {\n    \"manuscript.pdf\": \"9eb71358fe8d9e08b450286ec6f40cb9f1452f3a49ed7801429485c2676526a6\",\n    \"upstream_LICENSE\": \"c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4\",\n    \"upstream_lean_LICENSE\": \"c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4\",\n    \"upstream_lean_lean-toolchain\": \"d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b\",\n    \"upstream_lean_lakefile.lean\": \"4cca977ebece444b6c999d99755c1ad3c93119bafc127ea761f7f703c7279e74\",\n    \"upstream_lean_lake-manifest.json\": \"cf6105a25d9dca2f166b241d9191bd12c7e13305890dc9c4d0952351cccc0794\"\n  },\n  \"notes\": \"Finite checks supplement symbolic proof. Source-text scan is not Lean executable verification.\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "scope": "Exact finite regressions supplement proofs; no Lean executable or proof-closure check."
+}

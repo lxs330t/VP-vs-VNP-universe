@@ -1,0 +1,27 @@
+CLOSED IN THIS REPORT
+1. Finite-algebra scalarization: M L for Frobenius readouts.
+2. Arbitrary finite algebra/readout: 2 M L via quadratic constraints.
+3. B-valued circuit preprocessing for nonlinear external deformations.
+4. Hermite readout nondegeneracy and its exact Gram determinant.
+5. Shared cubic source family with explicit quadratic-pair overhead.
+6. Polynomial circuit equivalence of intrinsic finite jets and outputs.
+7. Local inverse compilation for nonsingular substitutions.
+8. Rank/Smith-defect budget and inverse-pole jet recovery.
+9. Multiplicative descending Boolean deformations reduce to common
+   external substitutions.
+10. Universal Boolean diagonal recovery is equivalent to VP=VNP at the
+    family level; permanent and dummy-witness padding are explicit.
+11. Boolean multilinearization and logarithmic-precision barriers.
+12. Controls showing why simple spectra and faithful ambient algebra
+    summaries do not give output lower bounds.
+13. Every Taylor coefficient under any diagonal coordinate deformation
+    has identical monomial support for determinant and permanent.
+
+NOT CLOSED
+An output invariant uniformly bounded on every polynomial-size regular
+cubic realization and superpolynomial on an explicit VNP family.
+
+STATUS
+These are closure results and limitations of specified proposals.
+They prove neither VP/VNP separation nor equality and are not claimed
+as new results in the literature.

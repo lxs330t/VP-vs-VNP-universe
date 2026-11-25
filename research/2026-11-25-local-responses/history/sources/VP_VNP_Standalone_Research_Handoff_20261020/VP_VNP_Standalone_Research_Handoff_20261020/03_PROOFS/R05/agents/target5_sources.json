@@ -1,0 +1,57 @@
+[
+  {
+    "key": "Xie2026Permanental",
+    "authors": "Ying Xie",
+    "title": "Dimensions of permanental varieties in arbitrary size",
+    "arxiv": "2609.27320v1",
+    "date": "2026-09-23",
+    "primary_url": "https://arxiv.org/html/2609.27320v1",
+    "retrieval_refs": ["turn341view0", "turn346view4"],
+    "audited_parts": "Lemmas 2.1–2.3; Theorem 1.1 dimension proof; Corollary 1.2; Corollary 6.2",
+    "status": "No flaw found; key dimension proof independently reconstructed in target5.md; reduced-complete-intersection theorem not certified in this branch.",
+    "used_for": "codim Crit(per_n)=2n; ordinary product-count strength n; all higher-jet derivative codimensions kn"
+  },
+  {
+    "key": "BoraleviCarliniMichalekVentura2024",
+    "authors": "Ada Boralevi; Enrico Carlini; Mateusz Michałek; Emanuele Ventura",
+    "title": "On the codimension of permanental varieties",
+    "arxiv": "2402.17839v2",
+    "primary_url": "https://arxiv.org/html/2402.17839v2",
+    "retrieval_refs": ["turn341view1", "turn346view0", "turn346view1"],
+    "audited_parts": "Introduction; low-size and maximal-permanent conjecture context; torus-action setup",
+    "status": "Context and prior-work comparison; not required as an unproved dependency of reconstructed Xie argument."
+  },
+  {
+    "key": "Guo2026ValidDivision",
+    "authors": "Jizhou Guo",
+    "title": "An n^2 log log n Lower Bound for Permanent Circuits with Valid Division",
+    "arxiv": "2609.29568v2",
+    "date": "2026-10-08",
+    "primary_url": "https://arxiv.org/html/2609.29568v2",
+    "retrieval_refs": ["turn341view2", "turn353view0", "turn353view1", "turn353view2", "turn353view3", "turn368view0", "turn368view1"],
+    "audited_parts": "Sections 2–5; finite-gradient-slice criterion; matching-minor finite-module proof; root-of-unity specialization; asymptotic parameters",
+    "status": "Geometric input independently reconstructed; Section 6 stronger smooth slice depends on separately unaudited manuscript/formal declarations and is excluded here.",
+    "used_for": "An affine gradient slice of per_n with D=(1/4-o(1))n^2 and log2(e)=(1-o(1))log2log2(n)."
+  },
+  {
+    "key": "GGIL2022DegreeRestrictedStrength",
+    "authors": "Fulvio Gesmundo; Purnata Ghosal; Christian Ikenmeyer; Vladimir Lysikov",
+    "title": "Degree-Restricted Strength Decompositions and Algebraic Branching Programs",
+    "venue": "FSTTCS 2022; LIPIcs 250:20",
+    "doi": "10.4230/LIPIcs.FSTTCS.2022.20",
+    "primary_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol250-fsttcs2022/LIPIcs.FSTTCS.2022.20/LIPIcs.FSTTCS.2022.20.pdf",
+    "retrieval_refs": ["turn360view0", "turn363view0"],
+    "audited_parts": "Proposition 6; Theorems 12 and 14",
+    "status": "Reconstructed mixed-band version of geometric criterion; observed permanent zero-row linear spaces cap this criterion at n. ABP transfer does not automatically transfer to general circuits."
+  },
+  {
+    "key": "Yabe2015Bipolynomial",
+    "authors": "Akihiro Yabe",
+    "title": "Bi-polynomial rank and determinantal complexity",
+    "arxiv": "1504.00151v1",
+    "primary_url": "https://arxiv.org/pdf/1504.00151",
+    "retrieval_refs": ["turn360view1", "turn363view1"],
+    "audited_parts": "Introduction and Theorem 1.5 statement only",
+    "status": "Potential higher-order affine expansion comparison; not used as proof input."
+  }
+]

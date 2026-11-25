@@ -1,0 +1,245 @@
+\section{平坦 Schmidt 谱、精确原子范数与抵消的条件数}
+\label{sec:atomic}
+
+本节把量子态语言中的几何重叠、分解系数和 Gram 矩阵分开计算。
+Denker 等人的近期工作将 partition rank 与多体纠缠维数、几何优化及其 SDP 松弛联系起来；
+其中三方情形的正交化，与四方以上一般切分不能直接正交化的区别，正是本节必须保留的区别\cite{Denker2026}。
+以下关于图张量的精确计算与条件数推论均给出独立证明。
+
+令 $H=(V,E)$ 无孤立点，$|E|=k$。
+把多项式的系数视为张量，记
+\begin{equation}
+ T=T_{H,n}=\sum_{\phi:V\to[n]}
+       \bigotimes_{e=uv\in E}|\phi(u),\phi(v)\rangle_e,
+ \qquad
+ \Psi=\frac{T}{n^{|V|/2}}.
+ \label{eq:normalized-network}
+\end{equation}
+不同的 $\phi$ 对应不同的标准基向量：只要知道每条边两个端点的标签，便知道所有顶点的标签。
+因此 $\|T\|_2^2=n^{|V|}$，并且 $\|\Psi\|_2=1$。
+这里及下文 $\|\cdot\|_2$ 表示系数张量的 Hilbert--Schmidt 范数。
+
+设 $\calB$ 是一个非空的允许二分集合；本轮主要取所有平衡二分。
+为避免与图的最大度 $D$ 混淆，记
+\begin{equation}
+ b(S)=|\partial_H S|,
+ \qquad b=\min_{S\in\calB}b(S),
+ \qquad B=n^b,
+ \qquad B_S=n^{b(S)}.
+ \label{eq:B-definition}
+\end{equation}
+同一个二分及其补集只算一种切分。
+
+\subsection{全部非零 Schmidt 系数都能精确写出}
+
+\begin{lemma}[平坦谱]
+\label{lem:flat-spectrum}
+对于每个边二分 $S|S^c$，$\Psi$ 的非零 Schmidt 系数均为 $B_S^{-1/2}$，共有 $B_S$ 个。
+于是对于任意沿该二分的单位乘积向量 $a=u\otimes v$，
+\begin{equation}
+ |\langle a,\Psi\rangle|\le B_S^{-1/2}.
+ \label{eq:single-atom-overlap}
+\end{equation}
+该上界可以取到。
+\end{lemma}
+
+\begin{proof}
+在尚未把关联腿合并为边参与方之前，$\Psi$ 是
+\[
+ \bigotimes_{v\in V}\frac1{\sqrt n}
+          \sum_{i=1}^n |i\rangle^{\otimes d_v}.
+\]
+对一个固定二分，完全位于同一侧的顶点因子是局部单位向量。
+每个边界顶点 $v\in\partial_H S$ 则给出
+\[
+ \frac1{\sqrt n}\sum_{i=1}^n
+       |i\rangle^{\otimes d_{v,S}}
+       \otimes |i\rangle^{\otimes d_{v,S^c}},
+ \qquad d_{v,S},d_{v,S^c}\ge1,
+\]
+这是 $n$ 个系数相等的 Schmidt 分解。
+不同顶点所用关联腿彼此独立；重新合并同侧的关联腿不改变 Schmidt 系数。
+因此存在两族正交单位向量，使得
+\begin{equation}
+ \Psi=B_S^{-1/2}\sum_{\alpha\in[n]^{\partial_H S}}
+       u^{(S)}_\alpha\otimes v^{(S^c)}_\alpha.
+ \label{eq:exact-schmidt-network}
+\end{equation}
+最大单位乘积重叠等于最大 Schmidt 系数，给出结论。
+\end{proof}
+
+\subsection{不限制分解项数时，凸范数恰好只看最小边界}
+
+称沿某个 $S\in\calB$ 可分离的单位向量为一个\emph{允许原子}，其集合记为 $\calA_{\calB}$。
+定义
+\begin{equation}
+ \gamma_{\calB}(x)
+   =\inf\left\{\sum_j|c_j|:
+       x=\sum_j c_j a_j,\ a_j\in\calA_{\calB}\right\}.
+ \label{eq:atomic-norm-def}
+\end{equation}
+此处项数没有预先限制。
+这是通常的原子范数；每条固定切分的单位乘积原子是紧集，有限并仍是紧集，
+而所有标准基向量都在其中，故其凸包定义了整个张量空间上的范数。
+在一条固定切分上，这个范数就是相应矩阵化的核范数。
+
+\begin{theorem}[原子范数及其误差松弛的精确值]
+\label{thm:exact-atomic}
+对于 \eqref{eq:normalized-network} 中的单位图张量，
+\begin{equation}
+ \boxed{\gamma_{\calB}(\Psi)=\sqrt B=n^{b/2}.}
+ \label{eq:exact-atomic}
+\end{equation}
+进一步，对于 $0\le\eps\le1$，
+\begin{equation}
+ \boxed{
+ \inf_{\|x-\Psi\|_2\le\eps}\gamma_{\calB}(x)
+       =(1-\eps)\sqrt B.}
+ \label{eq:robust-atomic}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+对于任意允许分解，利用引理 \ref{lem:flat-spectrum} 得
+\[
+ 1=|\langle\Psi,\Psi\rangle|
+  \le\sum_j|c_j|\,|\langle\Psi,a_j\rangle|
+  \le B^{-1/2}\sum_j|c_j|.
+\]
+所以 $\gamma_{\calB}(\Psi)\ge\sqrt B$。
+选取达到最小边界的切分，式 \eqref{eq:exact-schmidt-network} 有 $B$ 项，
+每项系数 $B^{-1/2}$，给出反向不等式。
+
+若 $\|x-\Psi\|_2\le\eps$，则
+\[
+ |\langle\Psi,x\rangle|
+ \ge1-|\langle\Psi,x-\Psi\rangle|
+ \ge1-\eps.
+\]
+同一个对偶见证 $\sqrt B\,\Psi$ 因而给出
+$\gamma_{\calB}(x)\ge(1-\eps)\sqrt B$。
+令 $x=(1-\eps)\Psi$ 即取到等号。
+\end{proof}
+
+这条定理是一项完整的计算，但不能把 $\gamma_{\calB}$ 的值直接当成分解项数。
+它允许对许多不同切分求和，最后的最优值仍等于最小边界切分的 Schmidt 核范数。
+若要从它得到项数下界，必须补上关于系数大小的数学论证。
+
+\subsection{项数与系数能量之间的精确损耗}
+
+\begin{proposition}[系数能量约束]
+\label{prop:coefficient-energy}
+设
+\[
+ \Psi=\sum_{j=1}^r c_j a_j,
+ \qquad \|a_j\|_2=1,
+ \qquad a_j\text{ 沿 }S_j|S_j^c\text{ 可分离},
+ \qquad E_c=\sum_{j=1}^r|c_j|^2.
+\]
+则
+\begin{equation}
+ E_c\sum_{j=1}^r B_{S_j}^{-1}\ge1,
+ \qquad
+ \boxed{rE_c\ge B.}
+ \label{eq:energy-rank-tradeoff}
+\end{equation}
+若 $x=\sum_jc_ja_j$ 仅满足 $\|x-\Psi\|_2\le\eps<1$，则相应地
+\begin{equation}
+ E_c\sum_{j=1}^r B_{S_j}^{-1}\ge(1-\eps)^2,
+ \qquad rE_c\ge(1-\eps)^2 B.
+ \label{eq:energy-rank-error}
+\end{equation}
+若 $\|x\|_2=1$ 且 $|\langle x,\Psi\rangle|^2\ge1-\eps$，右端可改成 $1-\eps$。
+\end{proposition}
+
+\begin{proof}
+对于精确分解，
+\[
+ 1\le\sum_j |c_j|B_{S_j}^{-1/2}
+ \le\left(\sum_j|c_j|^2\right)^{1/2}
+       \left(\sum_jB_{S_j}^{-1}\right)^{1/2}.
+\]
+平方后得到第一个不等式，再用 $B_{S_j}\ge B$ 即得第二个。
+近似版本分别将左端的 $1$ 替换为 $1-\eps$ 或 $\sqrt{1-\eps}$。
+\end{proof}
+
+例如，若另有 $E_c\le n^C$ 的假设，便得到 $r\ge n^{b-C}$。
+但是任意复系数分解并没有这个假设。
+即使输出的系数非负，也不能由此断定其有最短的非负因子分解。
+另一方面，若所有因子项确实逐项非负，可取 $c_j\ge0$ 和逐坐标非负的单位原子；原子之间的内积非负，从而
+\[
+ 1=\left\|\sum_jc_ja_j\right\|_2^2
+   \ge\sum_j c_j^2=E_c.
+\]
+因此非负分解需要 $r\ge B$，并由最小切分的 Schmidt 展开取到。
+
+\subsection{完整的 Gram 证书与近似情形}
+
+仅观察每一项与目标的重叠，尚未记录这些项之间的干涉。
+令 $A:\C^r\to\bigotimes_{e\in E}\C^{n^2}$ 的第 $j$ 列为 $a_j$，并记
+\begin{equation}
+ G=A^*A,
+ \qquad v=A^*\Psi,
+ \qquad L=\Span\{a_1,\ldots,a_r\}.
+ \label{eq:gram-data}
+\end{equation}
+$G$ 的对角元均为 $1$，但非对角元可以有任意复相位。
+记 $G^\dagger$ 为 Moore--Penrose 广义逆，$\lambda_+(G)$ 为最小的正特征值。
+
+\begin{theorem}[精确 Gram 公式]
+\label{thm:gram-certificate}
+对于上述原子列表，
+\begin{align}
+ \sup_{x\in L,\ \|x\|_2=1}|\langle\Psi,x\rangle|^2
+     &=v^*G^\dagger v,
+       \label{eq:gram-fidelity}\\
+ \operatorname{dist}(\Psi,L)^2
+     &=1-v^*G^\dagger v,
+       \label{eq:gram-distance}\\
+ v^*G^\dagger v
+     &\le\frac{\sum_j B_{S_j}^{-1}}{\lambda_+(G)}.
+       \label{eq:gram-estimate}
+\end{align}
+因此，若该张成空间包含一个误差至多 $\eps<1$ 的近似，则
+\begin{equation}
+ \boxed{
+ \lambda_+(G)
+  \le\frac{\sum_j B_{S_j}^{-1}}{1-\eps^2}
+  \le\frac{r}{B(1-\eps^2)}.}
+ \label{eq:gram-necessary-error}
+\end{equation}
+对于精确最短分解，可取线性无关的原子，因而
+\begin{equation}
+ \lambda_{\min}(G)\le \frac rB.
+ \label{eq:gram-exact-condition}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+到 $L$ 的正交投影为 $P_L=AG^\dagger A^*$。
+于是
+\[
+ \|P_L\Psi\|_2^2=\langle\Psi,P_L\Psi\rangle
+     =v^*G^\dagger v.
+\]
+投影的变分性质与 Pythagoras 恒等式分别给出
+\eqref{eq:gram-fidelity}、\eqref{eq:gram-distance}。
+同时 $v\in\operatorname{range}(G)$，所以
+\[
+ v^*G^\dagger v\le\lambda_+(G)^{-1}\|v\|_2^2
+       \le\lambda_+(G)^{-1}\sum_j B_{S_j}^{-1}.
+\]
+若存在误差至多 $\eps$ 的近似，投影误差至多 $\eps$，故该平方重叠至少为 $1-\eps^2$。
+最后，最短分解中的原子必线性无关；否则沿一个线性关系调整系数，可以消去至少一项，
+并且不会改变任何余项所属的切分。
+\end{proof}
+
+如果 $b\ge ck$，$k=\Theta(\log n)$，而 $r\le n^C$，
+式 \eqref{eq:gram-exact-condition} 要求
+\[
+ \lambda_{\min}(G)\le n^{C-ck}=n^{-\Omega(\log n)}.
+\]
+这说明任何短分解都必须具有非常严重的近线性相关性。
+它精确指出了所需抵消的规模，却没有排除这种抵消。
+复算术电路和本题的分解模型并不限制 Gram 特征值；
+因此本节的结论是\emph{条件数的必要条件}，尚不是任意复系数情形的项数下界。

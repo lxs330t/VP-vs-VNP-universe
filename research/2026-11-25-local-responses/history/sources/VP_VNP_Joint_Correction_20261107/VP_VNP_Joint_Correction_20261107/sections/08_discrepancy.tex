@@ -1,0 +1,51 @@
+\section{标签一致性的常数 discrepancy：一个精确迁移障碍}
+\label{sec:disc}
+
+Chattopadhyay--Ghosal--Mukhopadhyay \cite{CGM22} 对顶点组上的\emph{内积奇偶性}多项式使用所有平衡切分的小 discrepancy。
+其 Boolean 核心是
+\[
+\mathrm{IP}_G(u_1,\ldots,u_k)=(-1)^{\sum_{ij\in E(G)}\langle u_i,u_j\rangle},
+\]
+不是本题的边组标签相等。下面证明这种差别直接阻止原机制迁移。
+
+\begin{theorem}[本轮独立推导]
+固定任意图 $H$、任意边切分 $S|S^c$、任意输入概率分布 $\mu$。令 $\Con_H(x,y)$ 表示全部顶点标签是否一致。定义
+\[
+\disc_{\mu,S}(\Con_H)
+=\max_{A,B}\left|\sum_{(x,y)\in A\times B}
+\mu(x,y)(2\Con_H(x,y)-1)\right|.
+\]
+则
+\begin{equation}
+\boxed{\disc_{\mu,S}(\Con_H)\ge\frac1{11}.}
+\label{eq:disclower}
+\end{equation}
+\end{theorem}
+\begin{proof}
+令 $D=\partial S$。先检查行输入在每个顶点的 $S$ 侧关联边上是否一致。通过时有唯一边界标签向量 $\lambda\in[n]^D$，对应行集合 $A_\lambda$；列侧同样得到 $B_\lambda$。各 $A_\lambda$ 两两不交，各 $B_\lambda$ 也两两不交，且
+\begin{equation}
+\Con_H^{-1}(1)=\bigsqcup_{\lambda\in[n]^D}A_\lambda\times B_\lambda.
+\label{eq:eqblocks}
+\end{equation}
+所有内部冲突输入都在这些集合之外。
+
+记接受总质量为 $p$。全输入矩形的偏差为 $|2p-1|$；如果 $p\le5/11$，它至少为 $1/11$。
+
+若 $p\ge5/11$，独立以概率 $1/2$ 选择每个 $\lambda$，形成集合 $Z$，取矩形
+\[
+R_Z=\left(\bigcup_{\lambda\in Z}A_\lambda\right)
+\times\left(\bigcup_{\lambda\in Z}B_\lambda\right).
+\]
+接受输入的两个标签编号相同，进入概率为 $1/2$。拒绝输入若两侧都内部一致，两个编号不同，进入概率为 $1/4$；若某侧内部不一致，进入概率为 $0$。因此
+\begin{align}
+\mathbb E_Z\sum_{(x,y)\in R_Z}\mu(x,y)(2\Con_H(x,y)-1)
+&\ge\frac p2-\frac{1-p}{4}\notag\\
+&=\frac{3p-1}{4}\ge\frac1{11}.
+\end{align}
+至少有一个矩形达到此期望，结论成立。
+\end{proof}
+
+这个结论对扩张图仍然成立，而且\emph{任意改变输入分布}也不能使 discrepancy 趋于零。均匀半边标签分布下，合法概率为 $n^{v-2k}$，全矩形的偏差甚至为 $|1-2n^{v-2k}|$。
+
+与此同时，式 \eqref{eq:eqblocks} 给出 $n^{|D|}$ 个非零秩一对角块，所以精确秩仍为 $n^{|D|}$。二者不矛盾：discrepancy 允许矩形包含非法输入，只要求统计偏差；精确系数计算必须把每个非法坐标严格消为零。
+因此，本定理只排除原 graph-IP 的指数小 discrepancy 机制及其换分布版本；不排除精确通信、加权代数对偶或其他利用多切分共同系数关系的方法。

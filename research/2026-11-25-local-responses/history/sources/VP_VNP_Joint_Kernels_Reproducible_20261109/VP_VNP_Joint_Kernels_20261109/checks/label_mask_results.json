@@ -1,0 +1,33 @@
+{
+  "graph": "C4",
+  "n": 2,
+  "prefix_checks": [
+    {
+      "j": 1,
+      "rank_m_plus_P": 2,
+      "rank_T": 4,
+      "rank_m_plus_T": 4,
+      "sigma_rank_P": 1,
+      "sigma_rank_T": 4
+    },
+    {
+      "j": 2,
+      "rank_m_plus_P": 2,
+      "rank_T": 4,
+      "rank_m_plus_T": 5,
+      "sigma_rank_P": 1,
+      "sigma_rank_T": 4
+    },
+    {
+      "j": 3,
+      "rank_m_plus_P": 2,
+      "rank_T": 4,
+      "rank_m_plus_T": 4,
+      "sigma_rank_P": 1,
+      "sigma_rank_T": 4
+    }
+  ],
+  "original_hankel_sum": 11,
+  "projected_hankel_sum": 27,
+  "status": "all exact checks passed"
+}

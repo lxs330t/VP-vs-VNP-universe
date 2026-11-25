@@ -1,0 +1,39 @@
+Verification scope -- Round5
+============================
+General claims are supported by the complete mathematical proofs in main.tex and
+the independent branch reports. Finite computations are regressions, not proofs
+by extrapolation. Main proofs were independently rederived/reviewed in multiple
+branches; agreement of agents is not itself a proof.
+
+Six executable regression groups: coherent5, cost5, target5, representation5,
+adversarial5, smooth_slice5 --parameters-only. See verification_summary.json.
+The two symbolic branches require SymPy; four branches use standard library.
+
+Exact tests cover shared forward/adjoint differentiation (including R != V^T),
+nonhomogeneous dense quadratics, rational removable poles, integer Bezout
+coefficients/inverses, homogeneous gate conversions, Xie border identities,
+square-zero/cyclotomic selector minors, matching derivative recurrences,
+disjointness ranks, higher jet row components, and per3 nilpotent relations.
+
+The original formal-source snapshot results/smooth_slice5.json records hashes
+and declaration matches from the actual 57 frozen Lean files. It is preserved
+separately from the offline parameter rerun results/smooth_slice5_parameters.json.
+No Lean, lake, elan or proof-closure executable check was run. Absence of placeholder
+tokens in source is only a text audit. The imported smooth-slice corollary is
+marked theorem-dependent; larger printed slice remains conditional.
+
+Full main draft audits are in final_audit5.md, final_cost_audit5.md and
+final_target_audit5.md. Recommended formula/condition/notation changes were
+incorporated: even n>=4; explicit origin-only hypothesis; correct larger
+conditional constant9/96100; actual full-gradient projection; exact linear jet
+derivatives; selector coefficient recurrence; matching-size conventions.
+
+The specialization/border lemma was independently audited using the flat Rees
+graph closure at fixed physical dimension and bounded output degree. It gives
+no explicit coefficient witness degree, multiplicity block or efficient algorithm.
+
+PDF: regenerated from the final LaTeX/BibTeX source and visually inspected after
+rendering all pages. The final QA JSON records page count and warning status.
+
+No VP/VNP separation, no superpolynomial permanent lower bound, no originality
+or external peer-review validation is claimed.

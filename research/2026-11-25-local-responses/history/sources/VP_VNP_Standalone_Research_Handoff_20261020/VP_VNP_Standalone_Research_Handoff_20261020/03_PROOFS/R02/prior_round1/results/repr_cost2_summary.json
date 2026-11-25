@@ -1,0 +1,46 @@
+{
+  "dimension": 35,
+  "copy_count": 3,
+  "quartic_degree": 4,
+  "sector_lambda": [
+    9,
+    3
+  ],
+  "Casimir_eigenvalue": 96,
+  "Casimir_spectrum": [
+    [
+      156,
+      1
+    ],
+    [
+      112,
+      1
+    ],
+    [
+      96,
+      1
+    ],
+    [
+      84,
+      1
+    ],
+    [
+      72,
+      1
+    ]
+  ],
+  "projector_rank": 7,
+  "quadratic_square_copy_span_rank": 28,
+  "all_quadratic_squares_symbolically_annihilated": true,
+  "target": "x^4+y^4",
+  "target_Fischer_norm_squared": "48",
+  "target_copy_norm_squared": "110592",
+  "target_unnormalized_expectation": "110592/5",
+  "target_normalized_expectation": "1/5",
+  "arithmetic": "exact Fraction arithmetic",
+  "cost_model": "At most two binary multiplication gates; free arbitrary linear combinations; homogeneous quartic output in two variables.",
+  "limitation": "Every binary quartic has a three-multiplication circuit by factorization; no asymptotic VP lower bound.",
+  "covariant": "T(p)=Jacobian(p,Hessian(p))",
+  "covariant_norm_identity": "T\u2020T=14400 P_(9,3)",
+  "highest_coefficient_Riesz_norm_squared": "20"
+}

@@ -1,0 +1,88 @@
+\section{纯标签的全部字符与稳定的零交空间}
+\label{sec:obstruction}
+\begin{theorem}[纯标签方向的字符质量]
+\label{thm:angle}
+令 $Q$ 中每个顶点都至少关联一条 $S$ 中的边，$t=|Q|$，$\alpha\in[n]^Q$。对任意 $f\in\HH_{S,\alpha}$，及任意 $B\subseteq Q$，定义 $Q$-字符投影
+\[
+\Pi_B^Q=2^{-t}\sum_{A\subseteq Q}(-1)^{|A\cap B|}U_{S,A},
+\qquad U_{S,A}=\prod_{u\in A}U_{S,u}.
+\]
+则
+\begin{equation}
+\|\Pi_B^Qf\|_2^2=2^{-t}\|f\|_2^2.
+\label{eq:equalmass}
+\end{equation}
+进而
+\begin{equation}
+\boxed{\|P_{\DD_{S,r}}f\|_2^2
+\le p(t,r)\|f\|_2^2,\qquad
+p(t,r)=2^{-t}\sum_{j=0}^{\min(r,t)}\binom tj.}
+\label{eq:angle}
+\end{equation}
+\end{theorem}
+\begin{proof}
+独立翻转 $Q$ 中各顶点的第一比特，得到 $2^t$ 个向量 $U_{S,A}f$。它们各自支撑在不同的固定标签坐标块中：若 $A\ne A'$，至少一个实际出现在 $S$ 中的顶点标签不同。因此这些向量两两正交，且范数均为 $\|f\|_2$。
+
+直接计算投影定义中的正交和，
+\[
+\|\Pi_B^Qf\|_2^2
+=2^{-2t}\sum_{A\subseteq Q}\|U_{S,A}f\|_2^2
+=2^{-t}\|f\|_2^2.
+\]
+一个全局字符若重至多 $r$，其在 $Q$ 上的限制也重至多 $r$。因此 $\DD_{S,r}$ 包含在 $\sum_{|B|\le r}\operatorname{ran}\Pi_B^Q$ 中。两者为正交谱子空间，故投影算子满足对应半正定序，式 \eqref{eq:angle} 随即成立。
+\end{proof}
+
+若 $r<t$，则 $p(t,r)<1$。若非零 $f$ 同时属于 $\HH_{S,\alpha}$ 和 $\DD_{S,r}$，则式 \eqref{eq:angle} 给出
+\[
+\|f\|_2^2\le p(t,r)\|f\|_2^2<\|f\|_2^2,
+\]
+矛盾。因此
+\begin{equation}
+\DD_{S,r}\cap\HH_{S,\alpha}=\{0\}\qquad(r<t).
+\label{eq:zero}
+\end{equation}
+与式 \eqref{eq:Vlow} 合并即证明主定理。这个结论对所有允许的 $S,Q,\alpha$ 同时成立，所以允许它们随完整赋值 $\phi$ 改变也不能避免失败：覆盖率仍为零。
+
+\subsection{反例稳定地远离纯标签空间}
+对任意 $W\subseteq\DD_{S,r}$，由投影算子范数及其伴随对称性，
+\begin{equation}
+\boxed{\|P_WP_{\HH_{S,\alpha}}\|_{\rm op}^2
+=\|P_{\HH_{S,\alpha}}P_W\|_{\rm op}^2\le p(t,r).}
+\label{eq:opangle}
+\end{equation}
+因此任意单位向量 $w\in W$ 在纯标签块中的质量至多为 $p(t,r)$。对 $r=4d=O(\log k)$、$t=\Theta(\log^2k)$，有 $r/t\to0$。用二项和界
+\[
+\sum_{j=0}^r\binom tj\le (r+1)(et/r)^r\quad(1\le r\le t/2)
+\]
+得到
+\begin{equation}
+p(t,r)\le
+\exp\bigl[-t\log2+r\log(et/r)+\log(r+1)\bigr]
+=\exp\bigl[-(\log2-o(1))t\bigr].
+\label{eq:asymangle}
+\end{equation}
+因此不能把本反例解释为一个依靠数值病态、近乎相交或发散系数的现象。
+
+\subsection{为什么增加同类线性信息仍然不足}
+低字符空间对全部 $U_{S,A}$、这些群作用的线性组合、任意部分字符平均均封闭。因此把这些对称轨道加到原来源后，式 \eqref{eq:Vlow} 仍成立。
+
+更一般地，若新增来源全部位于 $\DD_{S,r_0}$，至多 $d$ 个不交来源的乘积仍位于 $\DD_{S,r_0d}$。出现任何纯 $t$ 标签方向的必要条件是
+\begin{equation}
+\boxed{r_0d\ge t.}
+\label{eq:necessary}
+\end{equation}
+这只是一条必要条件，不是充分条件。
+
+对一个原输入 $X^{(e)}_{a,b}$ 求导，至多改变原频率词在 $e$ 两端的字符，所以
+\[
+\partial_{X^{(e)}_{a,b}}\DD_{S,r}
+\subseteq\DD_{S\setminus\{e\},r+2}.
+\]
+把原来源的至多 $p$ 阶输入混合导数全部加入，字符次数仍至多 $4+2p$。因此至少需要
+\begin{equation}
+(4+2p)d\ge t.
+\label{eq:derivnecessity}
+\end{equation}
+在本轮参数下，固定阶 $p$ 仍然不够；$p=\Omega(\log k)$ 只是必要门槛，不能未经生成预算核算便声称足够。
+
+直接把原来源乘积阶数提高到 $d=\Theta(t)$ 也不解决目标：式 \eqref{eq:param} 的主项 $t/(2d)$ 只剩常数，无法推出超多项式下界。

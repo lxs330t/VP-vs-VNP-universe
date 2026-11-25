@@ -1,0 +1,78 @@
+\section{最优修正反例：路径和偶环的准确成本}
+\label{sec:cycle}
+
+旧投影反例只能说明某个指定修正很贵。本节直接优化\emph{所有}零和修正，且输出是完整图张量；因此界限更明确。图不是扩张图，必须保留这一适用范围。
+
+\subsection{连通二分偶环}
+取偶数 $k\ge4$，$H=C_k$。沿环方向记边矩阵为 $M_1,\ldots,M_k$，必要的转置不花算术门，则
+\[
+T_{C_k,n}=\tr(M_1\cdots M_k).
+\]
+顺序计算 $Y_j=M_1\cdots M_j$，$j=2,\ldots,k-1$ 的全部条目。最后只计算 $(Y_{k-1}M_k)_{aa}$ 并求和。一次完整矩阵乘法需要 $2n^3-n^2$ 个二输入运算门；最终对角条目及求和需要 $2n^2-1$ 门。因此
+\begin{equation}
+L_0=(k-2)(2n^3-n^2)+(2n^2-1)<2kn^3.
+\label{eq:cyclecircuit}
+\end{equation}
+输入门另加 $kn^2$。这是单调、无除法、允许复用的真实组多线性电路。每个使用门的单项式都在其已出现关联边上局部一致：前缀乘积固定两端标签，内部顶点求和一致；最终只用相同首尾标签的对角条目。未使用的最终非对角门不生成，不能把它们也称为一致门。
+
+取 $d_0=\lfloor2k/3\rfloor$，$S_0=\{e_1,\ldots,e_{d_0}\}$。实际重子门前沿为
+\begin{equation}
+T=\sum_{a,b=1}^n
+(M_1\cdots M_{d_0})_{ab}
+(M_{d_0+1}\cdots M_k)_{ba}.
+\label{eq:cyclefrontier}
+\end{equation}
+按切分合并后仅有 $F_{S_0}=T$，而 $|\partial S_0|=2$、$\rho(F)=n^2$。
+
+\begin{theorem}[本轮推导：最优偶环修正]
+若 $t>2$，则该真实前沿满足
+\begin{equation}
+\boxed{D_t(F)=n^2+\Omega_t(T_{C_k,n}).}
+\label{eq:cycleexact}
+\end{equation}
+对偶数 $t\le k$，$\Omega_t(T_{C_k,n})=n^t$；对奇数 $t<k$，
+\[
+n^t\le\Omega_t(T_{C_k,n})\le n^{t+1}.
+\]
+\end{theorem}
+\begin{proof}
+由于 $|\partial S_0|=2<t$，所有可行分组都必须取 $G_{S_0}=0$。故 $E_{S_0}=T$ 强制贡献秩 $n^2$；其余切分满足 $E_S=-G_S$。可行分组本来就不使用 $S_0$，取最小值即得式 \eqref{eq:cycleexact}。
+
+令 $q=2\lceil t/2\rceil\le k$，$a=q/2$，取
+\[
+\ell_1=m_1=k/2-a+1,\qquad \ell_j=m_j=1\ (2\le j\le a).
+\]
+沿环按循环二进制字
+\[
+1^{\ell_1}0^{m_1}\,1^{\ell_2}0^{m_2}\cdots1^{\ell_a}0^{m_a}
+\]
+选择标记 $1$ 的边组成 $S$。两种颜色各有 $k/2$ 条边，故平衡；相邻颜色转换恰有 $q$ 次，所以边界大小为 $q$。由式 \eqref{eq:generalbounds}，$n^t\le\Omega_t\le n^q$。当 $t$ 偶时两端相等。
+\end{proof}
+
+取 $k=\Theta(\log n)$、$t=\lceil(\log k)^2\rceil$。对任意固定 $A,B>0$，$L=O(kn^3)$ 给
+\[
+\log\big(e^{Ak\log k}(1+L)^{B\log k}\big)=O(\log n\log k),
+\]
+但
+\[
+\log D_t(F)\ge t\log n\ge(\log k)^2\log n.
+\]
+后者与前者之比趋于无穷。故所需预算\emph{不能}从“精确标签一致输出、真实 DAG、每个使用门都局部一致”这三个条件图无关地推出。
+
+\textbf{范围不能放大。}偶环连通、二分、2 正则，却没有扩张性；其原前沿只有两个边界点，修正被迫改用高边界新切分。这个例子不反驳扩张图主命题，也不反驳显式假设所有相关平衡切分均有至少 $t$ 个边界点的定理。任何通用结论必须明确保留边界规模条件；本反例不限制该条件在证明中何处使用。例如先得到一致顶点数至少 $\min(t,b_H)$ 的图无关结论，再最后利用扩张性，仍不受本例否定。
+
+\subsection{路径：全部阶数的准确等式}
+对偶数 $k$ 和 $H=P_{k+1}$，
+\[
+T_{P_{k+1},n}=\one^TM_1\cdots M_k\one.
+\]
+从长度 $n$ 的行向量开始逐次乘矩阵，算术门不超过 $2kn^2$。对任意 $1\le t\le k-1$，选有 $t+1$ 个交替正长度 run 的二进制边字串，使 $1$、$0$ 的总长度均为 $k/2$。两类 run 数都不超过 $k/2$，故这种长度分配存在。恰有 $t$ 次颜色转换，得到平衡切分且边界恰为 $t$。于是
+\[
+\Omega_t(T_{P_{k+1},n})=n^t.
+\]
+真实平衡前缀前沿只有一个组，其边界为 $1$、秩为 $n$。对 $t>1$，同样的强制零组论证给
+\begin{equation}
+\boxed{D_t(F)=n^t+n.}
+\label{eq:pathexact}
+\end{equation}
+路径去掉了奇偶问题，并将原电路规模降到 $O(kn^2)$；它同样不属于主扩张图族。

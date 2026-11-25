@@ -1,0 +1,36 @@
+{
+  "arithmetic": "Python integer/Fraction; no floating-point rank tests",
+  "all_passed": true,
+  "results": [
+    {
+      "script": "tests/model_checks.py",
+      "returncode": 0,
+      "passed": true,
+      "log": "verification/model_checks.txt"
+    },
+    {
+      "script": "tests/r6_exact.py",
+      "returncode": 0,
+      "passed": true,
+      "log": "verification/r6_exact.txt"
+    },
+    {
+      "script": "tests/saturation_exact.py",
+      "returncode": 0,
+      "passed": true,
+      "log": "verification/saturation_exact.txt"
+    },
+    {
+      "script": "tests/test_toric.py",
+      "returncode": 0,
+      "passed": true,
+      "log": "verification/test_toric.txt"
+    },
+    {
+      "script": "tests/audit_exact.py",
+      "returncode": 0,
+      "passed": true,
+      "log": "verification/audit_exact.txt"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "python": "3.12.14",
+  "sympy": "1.14.0",
+  "all_passed": true,
+  "results": [
+    {
+      "script": "verify_original_jets.py",
+      "exit_code": 0,
+      "seconds": 0.188,
+      "passed": true
+    },
+    {
+      "script": "verify_clone_reduction.py",
+      "exit_code": 0,
+      "seconds": 0.096,
+      "passed": true
+    },
+    {
+      "script": "verify_additions.py",
+      "exit_code": 0,
+      "seconds": 0.027,
+      "passed": true
+    },
+    {
+      "script": "verify_rank_space.py",
+      "exit_code": 0,
+      "seconds": 0.609,
+      "passed": true
+    },
+    {
+      "script": "verify_r08_root_extraction.py",
+      "exit_code": 0,
+      "seconds": 1.179,
+      "passed": true
+    },
+    {
+      "script": "verify_singular_center.py",
+      "exit_code": 0,
+      "seconds": 0.433,
+      "passed": true
+    },
+    {
+      "script": "verify_weft_membership.py",
+      "exit_code": 0,
+      "seconds": 0.061,
+      "passed": true
+    }
+  ],
+  "scope": "Finite exact identities only; no Lean build or external theorem certification."
+}

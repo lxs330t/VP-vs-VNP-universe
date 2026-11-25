@@ -1,0 +1,8 @@
+single edges= 1 queries= 1 exact_value= 0 PASS
+star2 edges= 2 queries= 4 exact_value= -6 PASS
+path3 edges= 3 queries= 16 exact_value= -16 PASS
+star3 edges= 3 queries= 12 exact_value= 32 PASS
+double edges= 2 queries= 8 exact_value= -6 PASS
+parallel_tail edges= 3 queries= 24 exact_value= 8 PASS
+matching3 edges= 3 queries= 4 exact_value= 0 PASS
+cycle4 edges= 4 queries= 128 exact_value= 54 PASS

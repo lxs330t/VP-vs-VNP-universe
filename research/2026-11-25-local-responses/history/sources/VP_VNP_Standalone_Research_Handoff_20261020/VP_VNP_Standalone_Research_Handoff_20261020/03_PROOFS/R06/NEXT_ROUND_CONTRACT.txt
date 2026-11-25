@@ -1,0 +1,39 @@
+NEXT ROUND: one main proposition with complementary proof and counterexample work
+
+Field and model
+Work over C, division-free arithmetic circuits, physical variables X=(x_ij), d=n, N=n^2. Use precisely the recursively shared profile Phi_r in ROUND6_CONTRACT.md and main.tex. The first grade W_1 is free; internal cost is sum_{2<=e<n} r_e. Slots may be dependent or zero. No syntactic set-multilinearity or monomial-state assumption is allowed.
+
+Main target
+For each C>0 and arbitrarily large n, seek for EVERY profile r of cost <= n^C an explicit coefficient function F_r such that
+  F_r(Phi_r(theta)) belongs to sqrt(J_bad,r),
+  F_r(per_n(T entrywise X)) is not the zero polynomial in T.
+This is sufficient for a superpolynomial exact state lower bound, hence VP!=VNP in characteristic zero, by the transfer theorem. It is NOT proved in round 6. A strict conditional pullback-rank gap is a sufficient way to find the witness, not the only acceptable route.
+
+Do not weaken the quantifiers
+A fixed topology, generic parameters, cancellation-free realization, or syntactically multilinear subclass cannot stand for all profiles. For a general family, profiles must be combined with their cost and certificate-product degree recorded. For the weighted permanent, substitution stability directly converts a witness for every profile into nonmembership of the fixed permanent.
+
+Five complementary roles, one common contract
+1. Geometry/model: retain actual transitions through multiplication-rank drops; identify a correct compactification or use actual parameter ideals. Prove any exact-versus-border claim separately.
+2. Conditional equations: derive actual kernel/ideal-membership identities and quantify coefficient degree, radical exponent and representation cost. Starting with n=4 or5 is useful only if a scalable mechanism emerges.
+3. Representation/function analysis: decompose the actual pullback, including multiplicity-space maps and orientations. Abstract plethysm multiplicities, a Hermite basis change, or full Gram spectra alone are not a certificate.
+4. Target and controls: compute permanent, determinant, row products, powers, sparse-supported outputs and explicit cancellation families in the same model. Above budget (n−2)n^2 a universal identity must vanish on determinant.
+5. Independent audit: attempt minimal counterexamples; check all profiles, variable substitutions, exact support, closure order, constants and costs. Maintain a statement ledger rather than an informal consensus.
+
+Required proposition card
+Hypotheses; conclusion; exact parameter range; dependence on imported results; full proof; exact finite checks if informative; actual circuit lower bound implied; counterexamples outside its scope; novelty status.
+
+Known constraints that every proposal must confront
+Unconditional degree-k equations are impossible at s>=k(ell(d)−1).
+Conditional degree-k equations are impossible at s>=k(d−2).
+Matching-only unconditional tests fail at EVERY degree once s>=n−2.
+The entire unconditioned coefficient test space also has no rank gap then.
+Full per/det pullback Gram spectra coincide; kernel orientation may still differ.
+Exact support restriction and taking an image closure do not generally commute.
+Torus degeneration of arbitrary product-compatible state tuples is not closed.
+Single slice and two-slice measures have polynomial ambient ceilings for N=n^2.
+
+Stop rule for a branch
+If a general claim is false, provide the smallest exact counterexample and the corrected scope; do not continue by changing the model silently. A valid failure theorem is a completed deliverable. Do not describe the absence of a counterexample in finite computation as proof.
+
+Desired next outcome
+A uniform higher-grade conditional compatibility theorem with quantitative parameters, or a rigorous barrier ruling out the chosen candidate. Isolated finite separators already explained by slice strength are calibration, not the missing asymptotic mechanism.

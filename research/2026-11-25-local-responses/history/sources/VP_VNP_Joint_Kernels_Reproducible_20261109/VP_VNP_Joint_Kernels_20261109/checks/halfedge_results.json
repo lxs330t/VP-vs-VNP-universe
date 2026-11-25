@@ -1,0 +1,11 @@
+{
+  "k": 4,
+  "halfedge_dimension": 2,
+  "group_dimension": 4,
+  "restriction_cut_events": 104976,
+  "nontrivial_matrix_checks": 51950,
+  "full_rank_prime": 2147483647,
+  "all_maximal_rank_over_C": true,
+  "state_bound": 140,
+  "coefficient_seed": 20261109
+}

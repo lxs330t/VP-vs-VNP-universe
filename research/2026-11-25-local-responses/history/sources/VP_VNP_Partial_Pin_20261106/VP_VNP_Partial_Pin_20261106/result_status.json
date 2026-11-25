@@ -1,0 +1,302 @@
+{
+  "date": "2026-11-06",
+  "model": "complex nonuniform division-free fanin-two syntactic set-multilinear circuits; exact T_H,n; whole edges are parties",
+  "general_normalization": "not proved or disproved",
+  "vp_vnp_separation": false,
+  "proved": [
+    "weighted legal-support coverage and Euclidean/Zariski degeneration stability",
+    "explicit Reed-Solomon coordinate separators for pinned decompositions",
+    "cut-group partial consistency admits rank-optimal pinned decomposition",
+    "G-local-consistent formulas admit zero gate growth parse-consistent normalization",
+    "M >= n^{b_G(H)} and bad vertex union >= b_H-log_n M",
+    "G-local-consistent depth delta circuits normalize within 2[8(L+1)]^{delta+1}",
+    "finite ideal lifts F_r-T in J_H^r with explicitly paid ordinary circuit size",
+    "monomial ideal order equals conflict graph matching number",
+    "finite-order relaxed normalization forces t=O((r+1)log k)"
+  ],
+  "counterexamples": [
+    {
+      "name": "9-gate quotient",
+      "refutes": "ordinary gate quotients preserve graph local consistency",
+      "does_not_refute": "existence of a different normalization"
+    },
+    {
+      "name": "raw context explosion",
+      "graph": "disjoint 2-edge paths",
+      "refutes": "raw inherited context count or its span is quasipolynomial in actual DAG size",
+      "does_not_refute": "expander-specific or optimal reorganization"
+    },
+    {
+      "name": "expander 37-gate instance",
+      "refutes": "all original frontier products strongly pin common labels",
+      "does_not_refute": "weak legal-support pins or optimal reorganization of the full target"
+    },
+    {
+      "name": "Fourier basis mixing",
+      "refutes": "existing exact decomposition terms automatically have legal-support pins",
+      "does_not_refute": "whole-cut block normalization"
+    },
+    {
+      "name": "canonical correction rank",
+      "rank": "2 n^t total; alternative correction rank 2",
+      "refutes": "paid projected states and short defect syzygy control canonical cutwise correction rank",
+      "does_not_refute": "target-specific optimal correction"
+    },
+    {
+      "name": "finite J_H^r lifts",
+      "refutes": "fixed-order ideal congruence alone implies superlog pin normalization",
+      "does_not_refute": "normalization under exact equality F=T"
+    }
+  ],
+  "sufficient_remaining_goal": {
+    "pins": "ceil((log k)^2)",
+    "sum_corrections": "zero",
+    "group_corrected_output": "consistent at those boundary vertices",
+    "total_crosscut_correction_rank": "exp(O(k log k)) L^{O(log k)}",
+    "status": "unproved"
+  },
+  "checks": [
+    {
+      "formula_13_gate": {
+        "old_circuit_gates": 13,
+        "old_formula_gates": 13,
+        "new_formula_gates": 13,
+        "old_illegal_parse_monomials": 2,
+        "new_illegal_parse_monomials": 0
+      },
+      "quotient_9_gate": {
+        "gates": 9,
+        "all_original_gates_legal": true,
+        "quotient_illegal_monomials": [
+          [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              1
+            ]
+          ]
+        ],
+        "normalization_correct": true
+      },
+      "contexts": [
+        {
+          "components": 3,
+          "n": 2,
+          "edges": 6,
+          "original_gates": 71,
+          "g_contexts": 8,
+          "independent_restricted_states": 8,
+          "cloned_gates": 127,
+          "target_monomials": 512,
+          "positive_parse_support_correct": true
+        },
+        {
+          "components": 2,
+          "n": 3,
+          "edges": 4,
+          "original_gates": 82,
+          "g_contexts": 9,
+          "independent_restricted_states": 9,
+          "cloned_gates": 152,
+          "target_monomials": 729,
+          "positive_parse_support_correct": true
+        }
+      ],
+      "block_diagonal": [
+        {
+          "rows": 16,
+          "cols": 16,
+          "pins": 2,
+          "input_rank": 1,
+          "projected_rank": 4,
+          "invalid_rows": 0,
+          "invalid_cols": 0
+        },
+        {
+          "rows": 16,
+          "cols": 4,
+          "pins": 1,
+          "input_rank": 1,
+          "projected_rank": 2,
+          "invalid_rows": 8,
+          "invalid_cols": 0
+        }
+      ],
+      "status": "all exact assertions passed; finite checks do not replace general proofs"
+    },
+    {
+      "graph": "K_3,3",
+      "n": 2,
+      "k": 9,
+      "all_incidence_assignments_checked": 262144,
+      "count_by_bad_vertices": [
+        64,
+        1152,
+        8640,
+        34560,
+        77760,
+        93312,
+        46656
+      ],
+      "exact_target_evaluation": 1484,
+      "lift_evaluation_from_coefficient_enumeration": {
+        "1": 0,
+        "2": 7708,
+        "3": 20415
+      },
+      "lift_evaluation_from_partial_projection_circuits": {
+        "1": 0,
+        "2": 7708,
+        "3": 20415
+      },
+      "ideal_power_witnesses_checked": {
+        "1": 262080,
+        "2": 252288,
+        "3": 139968
+      },
+      "all_bad_coefficient": {
+        "1": 1,
+        "2": 10,
+        "3": 5
+      },
+      "correction_submatrix_ranks": {
+        "n=2,t=1": 2,
+        "n=2,t=2": 4,
+        "n=2,t=3": 8,
+        "n=3,t=1": 3,
+        "n=3,t=2": 9,
+        "n=3,t=3": 27
+      },
+      "status": "all exact checks passed"
+    },
+    {
+      "expander_counterexample_full_source": {
+        "graph": "K_{3,3} square K_2",
+        "n": 2,
+        "diagonal_only_source": false,
+        "vertices": 12,
+        "edges": 24,
+        "balanced_stop_support": 9,
+        "degree_before_final_matching": 18,
+        "boundary_vertices": 6,
+        "gate_count": 595,
+        "all_gates_nonzero": true,
+        "all_gates_locally_consistent": true,
+        "all_local_defects_zero": true,
+        "frontier_1_terms": 64,
+        "frontier_2_terms": 63,
+        "frontier_1_pins": [],
+        "frontier_2_pins": [],
+        "frontier_1_legal_boundary_tuple_count": 1,
+        "frontier_2_legal_boundary_tuple_count": 0,
+        "does_not_refute_weak_legal_support_pinning": true,
+        "illegal_terms_canceled": 63,
+        "output_is_one_legal_monomial": true,
+        "completed_full_target_terms": 4096,
+        "completed_full_target_exact": true
+      },
+      "expander_counterexample_cheap_diagonal_source": {
+        "graph": "K_{3,3} square K_2",
+        "n": 2,
+        "diagonal_only_source": true,
+        "vertices": 12,
+        "edges": 24,
+        "balanced_stop_support": 9,
+        "degree_before_final_matching": 18,
+        "boundary_vertices": 6,
+        "gate_count": 37,
+        "all_gates_nonzero": true,
+        "all_gates_locally_consistent": true,
+        "all_local_defects_zero": true,
+        "frontier_1_terms": 2,
+        "frontier_2_terms": 1,
+        "frontier_1_pins": [],
+        "frontier_2_pins": [],
+        "frontier_1_legal_boundary_tuple_count": 1,
+        "frontier_2_legal_boundary_tuple_count": 0,
+        "does_not_refute_weak_legal_support_pinning": true,
+        "illegal_terms_canceled": 1,
+        "output_is_one_legal_monomial": true,
+        "completed_full_target_terms": 4096,
+        "completed_full_target_exact": true
+      },
+      "reed_solomon_certificate": {
+        "q": 7,
+        "vertices": 5,
+        "t": 3,
+        "codewords": 343,
+        "max_pairwise_agreement": 2,
+        "max_t_pin_cylinder_intersection": 1,
+        "all_t_coordinate_projections_bijective": true
+      },
+      "pin_projector_schmidt_rank": [
+        {
+          "n": 2,
+          "t": 1,
+          "rank": 2
+        },
+        {
+          "n": 2,
+          "t": 2,
+          "rank": 4
+        },
+        {
+          "n": 2,
+          "t": 3,
+          "rank": 8
+        },
+        {
+          "n": 3,
+          "t": 2,
+          "rank": 9
+        }
+      ],
+      "status": "all exact checks passed; finite checks do not replace proofs"
+    }
+  ],
+  "pdf_validation": {
+    "pages": 27,
+    "tex_flags": {
+      "Overfull": [],
+      "Missing character": [],
+      "undefined": [],
+      "Label(s) may have changed": [],
+      "LaTeX Error": []
+    },
+    "page_text_lengths": [
+      431,
+      2298,
+      1145,
+      1245,
+      1287,
+      1126,
+      1193,
+      1176,
+      1272,
+      1412,
+      1398,
+      1247,
+      1199,
+      899,
+      1122,
+      1228,
+      1184,
+      1247,
+      1265,
+      1282,
+      1500,
+      1343,
+      1426,
+      1658,
+      1180,
+      1527,
+      2364
+    ],
+    "visual_review": "all 27 pages rendered; all contact sheets and key formula/proof/status pages inspected; no clipping or missing glyphs observed"
+  }
+}

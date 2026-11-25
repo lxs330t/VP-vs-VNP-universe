@@ -1,0 +1,240 @@
+\section{两种核，以及最优来源中的唯一抵消}
+\label{q-sec-kernels}
+
+本节区分完整张量之间的线性关系与非法系数的消失条件。前者由 $\ker\mu_T$ 记录；后者还包括那些生成非零合法张量的前驱组合。这个区别在一个全局最优、前向展开唯一的实际程序中已经出现。
+
+\subsection{合法与非法系数的准确消元}
+固定非空类型 $T$，简写
+\[
+V_T=\bigoplus_{e\in T}(\HH_e\otimes\UU_{T-e}),
+\qquad \mu_T:V_T\longrightarrow\HH_T.
+\]
+选定合法系数子空间 $\mathcal L_T\subseteq\HH_T$。例如，它可以由满足已读半边标签一致性的坐标向量张成。令 $\pi_{\rm bad}:\HH_T\to\HH_T/\mathcal L_T$ 为商映射。
+
+\begin{proposition}[合法生成空间的短正合列]
+\label{q-prop-exact-sequence}
+总有
+\begin{equation}
+0\longrightarrow\ker\mu_T
+\longrightarrow\ker(\pi_{\rm bad}\mu_T)
+\xrightarrow{\ \mu_T\ }
+(\im\mu_T)\cap\mathcal L_T
+\longrightarrow0.
+\label{q-eq-exact-sequence}
+\end{equation}
+因此
+\begin{equation}
+\dim\bigl((\im\mu_T)\cap\mathcal L_T\bigr)
+=\rank\mu_T-\rank(\pi_{\rm bad}\mu_T).
+\label{q-eq-legal-dimension}
+\end{equation}
+\end{proposition}
+\begin{proof}
+$z\in\ker(\pi_{\rm bad}\mu_T)$ 当且仅当 $\mu_Tz\in\mathcal L_T$。所以限制映射的像恰是 $(\im\mu_T)\cap\mathcal L_T$，核恰是 $\ker\mu_T$。取维数，并分别使用秩--零度公式，即得第二式。
+\end{proof}
+
+为直接连接（22），选补空间 $\mathcal I_T$，写
+$\HH_T=\mathcal L_T\oplus\mathcal I_T$，并把局部矩阵写为
+\begin{equation}
+\mu_T=\begin{pmatrix}A_T\\B_T\end{pmatrix},
+\qquad A_T:V_T\to\mathcal L_T,\quad B_T:V_T\to\mathcal I_T.
+\label{q-eq-legal-bad-blocks}
+\end{equation}
+其中 $B_T$ 同时记录全部非法系数。
+
+\begin{proposition}[完整目标条件与对偶提升]
+\label{q-prop-dual-lifting}
+对 $u\in\mathcal L_T$，局部方程 $\mu_Tz=u$ 可解当且仅当
+\begin{equation}
+\boxed{u\in A_T\ker B_T.}
+\label{q-eq-target-in-legal-image}
+\end{equation}
+若不可解，则存在 $\lambda\in\mathcal L_T^*$、$\eta\in\mathcal I_T^*$，使
+\begin{equation}
+\lambda A_T=\eta B_T,\qquad \lambda(u)\ne0.
+\label{q-eq-block-dual}
+\end{equation}
+令 $\ell_T=\lambda\oplus(-\eta)$，就得到（22）的完整证书
+\[
+\ell_T(\HH_e\otimes\UU_{T-e})=0\quad(e\in T),
+\qquad \ell_T(u)\ne0.
+\]
+反过来，任何这样的完整证书都给出一个湮灭 $A_T\ker B_T$、但不湮灭 $u$ 的合法侧泛函。
+\end{proposition}
+\begin{proof}
+原方程恰为 $A_Tz=u,B_Tz=0$，故得到 \eqref{q-eq-target-in-legal-image}。若包含失败，有限维线性分离给出
+$\lambda(A_T\ker B_T)=0$、$\lambda(u)\ne0$。
+在 $\im B_T$ 上定义
+\[
+\eta(B_Tz)=\lambda(A_Tz).
+\]
+若 $B_Tz=B_Tz'$，则 $z-z'\in\ker B_T$，右端之差为零，故定义良定。线性延拓 $\eta$ 到全部 $\mathcal I_T$，便得 \eqref{q-eq-block-dual}。于是
+$\ell_T\mu_T=\lambda A_T-\eta B_T=0$，且 $u$ 的非法分量为零，故 $\ell_T(u)=\lambda(u)\ne0$。
+
+反之，写完整证书为 $\ell_T=\lambda\oplus\theta$。由
+$\lambda A_T+\theta B_T=0$，对 $z\in\ker B_T$ 有 $\lambda(A_Tz)=0$，同时 $\lambda(u)=\ell_T(u)\ne0$。
+\end{proof}
+
+这里使用复线性代数对偶，不取 Hermitian 共轭。这个命题是对固定候选的完整消元，不是全称数值下界。尤其是 $\ker\mu_T=0$ 完全允许 $\ker B_T\ne0$：后者中的非零向量可以唯一地生成合法输出。
+
+\begin{proposition}[一般中间方向的两阶段证书]
+\label{q-prop-general-direction}
+对任意 $u=(u_{\rm leg},u_{\rm bad})\in\HH_T$，不要求 $u$ 合法。
+若 $u_{\rm bad}\notin\im B_T$，则已经存在式（22）的证书。
+若 $u_{\rm bad}\in\im B_T$，选任一 $z_0$ 满足 $B_Tz_0=u_{\rm bad}$，则
+\begin{equation}
+u\in\im\mu_T
+\quad\Longleftrightarrow\quad
+u_{\rm leg}-A_Tz_0\in A_T\ker B_T.
+\label{q-eq-general-direction}
+\end{equation}
+相应障碍空间有短正合列
+\begin{equation}
+0\longrightarrow
+\mathcal L_T/(A_T\ker B_T)
+\longrightarrow
+\HH_T/\im\mu_T
+\longrightarrow
+\mathcal I_T/\im B_T
+\longrightarrow0.
+\label{q-eq-cokernel-sequence}
+\end{equation}
+\end{proposition}
+\begin{proof}
+第一种情形选 $\eta B_T=0$、$\eta(u_{\rm bad})\ne0$，则
+$\ell_T=0\oplus\eta$ 直接分离。第二种情形中，所有解 $B_Tz=u_{\rm bad}$ 恰为
+$z_0+\ker B_T$，因此原方程可解当且仅当
+$u_{\rm leg}-A_Tz_0\in A_T\ker B_T$。
+若失败，选 $\lambda$ 湮灭 $A_T\ker B_T$ 但不湮灭这个残差，按命题
+\ref{q-prop-dual-lifting} 延拓出 $\eta B_T=\lambda A_T$。于是
+\[
+\ell_T=\lambda\oplus(-\eta),\qquad
+\ell_T(u)=\lambda(u_{\rm leg}-A_Tz_0)\ne0,\qquad
+\ell_T\mu_T=0.
+\]
+另一选择 $z'_0$ 与 $z_0$ 相差 $\ker B_T$ 中的向量，所以残差的商空间类不变。
+最后，向非法分量的投影诱导出满射
+$\HH_T/\im\mu_T\to\mathcal I_T/\im B_T$；其核由合法分量代表，
+这些代表之间恰相差 $\mathcal L_T\cap\im\mu_T=A_T\ker B_T$，
+故得 \eqref{q-eq-cokernel-sequence}。
+\end{proof}
+因此，本节没有把任意中间来源先假定为合法。末层目标合法时取 $z_0=0$，
+便回到前面的 $u\in A_T\ker B_T$。
+
+\subsection{一个全局最优的三组来源族}
+取三组 $n$ 维空间 $X,Y,Z$，$n\ge2$，令
+\begin{equation}
+p_n=\sum_{i=1}^n x_i y_i z_i.
+\label{q-eq-ghz-target}
+\end{equation}
+这是三腿对角 GHZ 张量，也可由三叶星图张量收缩叶标签得到。它用于检验一般来源引理，不是指定增长扩张图族的低预算反例。若需把每组填充到更大维数，嵌入和投影互为左逆，故本节预算结论不变。
+
+令
+\begin{align}
+\UU_x&=\Span\{x_1,\ldots,x_n\},\nonumber\\
+\UU_{xy}&=\Span\{f_1=x_1(y_1+y_2),\ f_i=x_iy_i\ (3\le i\le n)\},\nonumber\\
+\UU_{xz}&=\C g,\qquad g=x_2z_2-x_1z_1.
+\label{q-eq-ghz-sources}
+\end{align}
+其他真类型来源为零，两端为 $\C$ 和 $\C p_n$。所有前向包含成立，因为
+\begin{equation}
+p_n=z_1f_1+y_2g+\sum_{i=3}^n z_if_i.
+\label{q-eq-ghz-generation}
+\end{equation}
+总预算为 $2+n+(n-1)+1=2n+2$。
+
+\begin{lemma}[对角三张量的 slice rank]
+\label{q-lem-diagonal-slice}
+若
+\[
+p_n\in A_x\otimes Y\otimes Z+
+X\otimes A_y\otimes Z+X\otimes Y\otimes A_z,
+\]
+则 $\dim A_x+\dim A_y+\dim A_z\ge n$。
+\end{lemma}
+\begin{proof}
+记三个维数为 $a,b,c$。若 $a=n$ 已成立。否则 $A_x^\perp$ 维数为 $n-a>0$，它至少有 $n-a$ 个不恒为零的坐标。因为 $\C$ 为无限域，可以避开这些坐标超平面的有限并，选 $\lambda\in A_x^\perp$，使至少 $n-a$ 个坐标非零。
+
+用 $\lambda$ 收缩 $x$ 组，目标变为对角矩阵
+$\sum_i\lambda(x_i)y_iz_i$，秩至少为 $n-a$。第一项来源被湮灭；其余两项分别属于 $A_y\otimes Z$ 和 $Y\otimes A_z$，矩阵秩之和至多 $b+c$。所以 $n-a\le b+c$。
+\end{proof}
+
+这是对角张量 slice-rank 下界的标准事实 \cite{Tao2016}，上面给出适用于本报告的自含证明。
+
+\begin{theorem}[全局最小、局部单射、仍有非法抵消]
+\label{q-thm-minimal-ghz}
+来源族 \eqref{q-eq-ghz-sources} 是全局最优的：
+\begin{equation}
+\boxed{\beta(p_n)=2n+2.}
+\label{q-eq-ghz-beta}
+\end{equation}
+它的每个局部 $\mu_T$ 都是单射。在固定来源基后，前向展开唯一；非法单项式 $x_1y_2z_1$ 仍在 \eqref{q-eq-ghz-generation} 中精确抵消。
+\end{theorem}
+\begin{proof}
+任何实际程序的一阶层给出一个 slice 分解，故该层总状态数至少为 $n$。二阶层的每个项由两组前向因子与缺失单组的后向线性因子相乘，同样给出 slice 分解，故总状态数也至少为 $n$。加上源、汇，得到 $\beta(p_n)\ge2n+2$。构造达到此界。
+
+单组 $\mu_T$ 是自然同构。$\mu_{xy}$ 只有非零前驱 $\UU_x$，就是 $Y\otimes\UU_x\to X\otimes Y$ 的自然嵌入；$\mu_{xz}$ 同理，$\mu_{yz}$ 的定义域为零。
+
+末层若有关系
+\[
+a_1(z)f_1+\sum_{i=3}^n a_i(z)f_i+b(y)g=0,
+\]
+其中 $a_i,b$ 为相应单组线性形式，比较 $x_2$ 系数得到 $z_2b(y)=0$，故 $b=0$。再比较 $x_i$（$i\ge3$）与 $x_1$ 系数，分别得到 $y_ia_i(z)=0$ 和 $(y_1+y_2)a_1(z)=0$。所以所有系数为零。末层定义域维数为 $(n-1)n+n=n^2$，其像也为 $n^2$ 维。
+\end{proof}
+
+因此，非法系数的抵消可以与全局最小性、全部局部核为零、唯一前向展开同时存在。这里不能在 $\ker\mu_T$ 中自由移动抵消：改变非法项的系数会同时改变合法项。
+
+\subsection{规范投影保留维数，却破坏目标方向}
+对角目标的规范两组来源为
+\[
+\UU_{xy}^{\rm can}=\Span\{x_iy_i\}_i,
+\qquad \UU_{xz}^{\rm can}=\Span\{x_iz_i\}_i.
+\]
+按坐标投影到这些空间，得到
+\begin{equation}
+\UU'_{xy}=\Span\{x_1y_1,x_iy_i\ (i\ge3)\},
+\qquad \UU'_{xz}=\C(x_2z_2-x_1z_1).
+\label{q-eq-ghz-projected}
+\end{equation}
+其余来源保持。每个类型的维数都未变，但终点生成失败。
+
+用 $[M]$ 表示提取单项式 $M$ 系数的线性泛函，取
+\begin{equation}
+\boxed{\ell=[x_2y_2z_2]+[x_1y_2z_1].}
+\label{q-eq-ghz-explicit-witness}
+\end{equation}
+它在 $Z\otimes\UU'_{xy}$ 上为零；在
+$Y\otimes\UU'_{xz}$ 上，两项系数互相抵消。因此它湮灭所有新的末层前驱，但 $\ell(p_n)=1$。这正是（22）的证书格式。
+
+该证书否定的是投影后的候选，不能拉回否定原来源。此处投影作用在两组的联合空间上，并非逐组张量积物理限制。
+
+即使补充若干维数，也看不出目标是否生成。令
+$\mathcal L=\Span\{D_i=x_iy_iz_i\}_i$，直接比较系数可得
+\begin{align}
+(\im\mu_E)\cap\mathcal L
+&=\Span\{D_1+D_2,D_3,\ldots,D_n\},\label{q-eq-ghz-legal-before}\\
+(\im\mu'_E)\cap\mathcal L
+&=\Span\{D_1,D_3,\ldots,D_n\}.\label{q-eq-ghz-legal-after}
+\end{align}
+例如在原像中，$x_2$ 系数迫使合法部分的 $b(y)$ 为 $c_2y_2$；$x_1y_2z_1$ 的消失再迫使 $a_1(z)=c_2z_1$，所以 $D_1,D_2$ 的系数相等。投影后缺少 $f_1$ 的 $x_1y_2$ 项，非法系数则迫使 $c_2=0$。其他 $D_i$ 的系数自由。
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+记录的数据 & 原来源 & 规范投影后\\\midrule
+总来源预算 & $2n+2$ & $2n+2$\\
+末层 $\rank\mu_E$ & $n^2$ & $n^2$\\
+末层 $\dim\ker\mu_E$ & $0$ & $0$\\
+合法像维数 & $n-1$ & $n-1$\\
+非法像秩 & $n^2-n+1$ & $n^2-n+1$\\
+目标 $p_n$ 是否在像中 & 是 & 否\\\bottomrule
+\end{tabular}
+\end{center}
+需要保留的是合法像的具体位置及目标方向，而不只是这张维数表。
+
+最后，这个例子\emph{没有}证明所有规范化都必须增加预算。事实上采用固定读取顺序 $x\to xy\to xyz$，令
+\[
+\widehat\UU_x=\Span\{x_i\}_i,
+\qquad \widehat\UU_{xy}=\Span\{x_iy_i\}_i,
+\]
+其他真来源为零，就是同样 $2n+2$ 预算的规范程序。被反驳的是\emph{对给定最优来源逐类型投影即可保持计算}这一操作；重新组织全部来源仍可能无损。

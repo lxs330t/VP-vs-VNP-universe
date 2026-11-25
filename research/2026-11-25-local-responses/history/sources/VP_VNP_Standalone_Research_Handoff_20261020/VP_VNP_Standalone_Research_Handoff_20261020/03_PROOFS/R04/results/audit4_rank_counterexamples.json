@@ -1,0 +1,274 @@
+{
+  "status": "PASS",
+  "product_cut": [
+    {
+      "r": 1,
+      "HMC_upper": 0,
+      "coefficient_rank": 2
+    },
+    {
+      "r": 2,
+      "HMC_upper": 1,
+      "coefficient_rank": 4
+    },
+    {
+      "r": 3,
+      "HMC_upper": 2,
+      "coefficient_rank": 8
+    },
+    {
+      "r": 4,
+      "HMC_upper": 3,
+      "coefficient_rank": 16
+    },
+    {
+      "r": 5,
+      "HMC_upper": 4,
+      "coefficient_rank": 32
+    },
+    {
+      "r": 6,
+      "HMC_upper": 5,
+      "coefficient_rank": 64
+    }
+  ],
+  "reused_bilinear_power": [
+    {
+      "r": 1,
+      "power": 1,
+      "degree": 2,
+      "prefix_products": 1,
+      "rank": 1,
+      "diagonal_nonzero": true
+    },
+    {
+      "r": 2,
+      "power": 4,
+      "degree": 8,
+      "prefix_products": 2,
+      "rank": 5,
+      "diagonal_nonzero": true
+    },
+    {
+      "r": 3,
+      "power": 3,
+      "degree": 6,
+      "prefix_products": 3,
+      "rank": 10,
+      "diagonal_nonzero": true
+    },
+    {
+      "r": 4,
+      "power": 4,
+      "degree": 8,
+      "prefix_products": 4,
+      "rank": 35,
+      "diagonal_nonzero": true
+    },
+    {
+      "r": 5,
+      "power": 3,
+      "degree": 6,
+      "prefix_products": 5,
+      "rank": 35,
+      "diagonal_nonzero": true
+    }
+  ],
+  "ordinary_Hankel": [
+    {
+      "r": 1,
+      "ordinary_commutative_Hankel_rank": 2,
+      "HMC_upper": 0
+    },
+    {
+      "r": 2,
+      "ordinary_commutative_Hankel_rank": 4,
+      "HMC_upper": 1
+    },
+    {
+      "r": 3,
+      "ordinary_commutative_Hankel_rank": 8,
+      "HMC_upper": 2
+    },
+    {
+      "r": 4,
+      "ordinary_commutative_Hankel_rank": 16,
+      "HMC_upper": 3
+    },
+    {
+      "r": 5,
+      "ordinary_commutative_Hankel_rank": 32,
+      "HMC_upper": 4
+    },
+    {
+      "r": 6,
+      "ordinary_commutative_Hankel_rank": 64,
+      "HMC_upper": 5
+    }
+  ],
+  "chosen_nonassociative_lift": [
+    {
+      "variables": 2,
+      "cut": 1,
+      "chosen_lift_Hankel_rank_lower": 2,
+      "HMC_of_commutative_target_upper": 1
+    },
+    {
+      "variables": 3,
+      "cut": 1,
+      "chosen_lift_Hankel_rank_lower": 3,
+      "HMC_of_commutative_target_upper": 2
+    },
+    {
+      "variables": 4,
+      "cut": 2,
+      "chosen_lift_Hankel_rank_lower": 6,
+      "HMC_of_commutative_target_upper": 3
+    },
+    {
+      "variables": 5,
+      "cut": 2,
+      "chosen_lift_Hankel_rank_lower": 10,
+      "HMC_of_commutative_target_upper": 4
+    },
+    {
+      "variables": 6,
+      "cut": 3,
+      "chosen_lift_Hankel_rank_lower": 20,
+      "HMC_of_commutative_target_upper": 5
+    },
+    {
+      "variables": 7,
+      "cut": 3,
+      "chosen_lift_Hankel_rank_lower": 35,
+      "HMC_of_commutative_target_upper": 6
+    }
+  ],
+  "essential_degree_optimization": [
+    {
+      "w": 0,
+      "maximum": 2
+    },
+    {
+      "w": 1,
+      "maximum": 3
+    },
+    {
+      "w": 2,
+      "maximum": 4
+    },
+    {
+      "w": 3,
+      "maximum": 6
+    },
+    {
+      "w": 4,
+      "maximum": 8
+    },
+    {
+      "w": 5,
+      "maximum": 12
+    },
+    {
+      "w": 6,
+      "maximum": 16
+    },
+    {
+      "w": 7,
+      "maximum": 24
+    },
+    {
+      "w": 8,
+      "maximum": 32
+    },
+    {
+      "w": 9,
+      "maximum": 48
+    },
+    {
+      "w": 10,
+      "maximum": 64
+    },
+    {
+      "w": 11,
+      "maximum": 96
+    },
+    {
+      "w": 12,
+      "maximum": 128
+    },
+    {
+      "w": 13,
+      "maximum": 192
+    },
+    {
+      "w": 14,
+      "maximum": 256
+    },
+    {
+      "w": 15,
+      "maximum": 384
+    },
+    {
+      "w": 16,
+      "maximum": 512
+    },
+    {
+      "w": 17,
+      "maximum": 768
+    },
+    {
+      "w": 18,
+      "maximum": 1024
+    },
+    {
+      "w": 19,
+      "maximum": 1536
+    },
+    {
+      "w": 20,
+      "maximum": 2048
+    },
+    {
+      "w": 21,
+      "maximum": 3072
+    },
+    {
+      "w": 22,
+      "maximum": 4096
+    },
+    {
+      "w": 23,
+      "maximum": 6144
+    },
+    {
+      "w": 24,
+      "maximum": 8192
+    },
+    {
+      "w": 25,
+      "maximum": 12288
+    },
+    {
+      "w": 26,
+      "maximum": 16384
+    },
+    {
+      "w": 27,
+      "maximum": 24576
+    },
+    {
+      "w": 28,
+      "maximum": 32768
+    },
+    {
+      "w": 29,
+      "maximum": 49152
+    },
+    {
+      "w": 30,
+      "maximum": 65536
+    }
+  ],
+  "note": "Exact finite regressions; general proofs in agents/audit4.md."
+}

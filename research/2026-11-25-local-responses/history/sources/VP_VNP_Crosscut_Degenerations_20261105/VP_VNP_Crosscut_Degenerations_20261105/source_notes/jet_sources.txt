@@ -1,0 +1,90 @@
+PRIMARY SOURCE AUDIT — 2026-11-05
+
+1. Shree Ganesh, Pascal Koiran, Rafael Oliveira.
+   Polynomial Bounds on Degeneration Order from Commutativity Properties of Tensor Slices.
+   arXiv:2608.10179v1. PDF title date August 12, 2026; arXiv first submission August 10.
+   https://arxiv.org/pdf/2608.10179
+   Read: definitions 1.2–1.4; Lemmas 2.16 and 2.18; Proposition 3.5;
+   Proposition 4.1; Theorems 4.2, 4.5, 4.7, 4.10, 4.11 and Corollary 4.12.
+   Key verified bounds:
+     cyclic/polynomial normalized slices: error degree <=1, ord <=r-1, rank <=2r;
+     commuting pair with an invertible first slice: error degree <=(r-1)^3+(r-1)^2,
+       ord <=2(r-1)^3+3(r-1)^2+3(r-1).
+   Important qualifier: overcomplete results require an actual commuting extension;
+   membership only in closure of projected commuting variety is insufficient.
+   Error degree is defined at the minimal border rank; a size-r approximation of a
+   tensor with smaller minimal border rank does not automatically bound that measure.
+
+2. Benjamin Baily, Alessandro Danelon.
+   Closedness of bounded strength and partition rank loci.
+   arXiv:2610.28792v1, submitted October 20, 2026.
+   https://arxiv.org/html/2610.28792v1
+   Read: abstract, introduction and proof overview, statements Theorem 4.6 and 4.11.
+   Theorem 4.6: ordinary partition rank <=2 is closed.
+   This allows every nontrivial bipartition. Our balanced 2|2 example has ordinary
+   partition rank <=2 by an explicit 1|3 regrouping, so there is no conflict.
+
+3. Anakin Dey, Pranjal Dutta, Zeyu Guo (author order from PDF and ECCC page).
+   An Exponential Top Fan-In Hierarchy for Border Depth-4 Circuits.
+   ECCC TR26-297. Report timestamp November 3, 2026 03:32;
+   Publication timestamp November 4, 2026 07:47. 105 PDF pages.
+   https://eccc.weizmann.ac.il/report/2026/297/
+   https://eccc.weizmann.ac.il/report/2026/297/download
+   Read: sections 1.1, 1.3, 1.4, 1.5, 6.3; Theorem 6.12;
+   complete coefficient proofs of Lemma 6.17 and Corollary 6.18.
+   Exact parameters (paper k is TOP FAN-IN, not graph edge count):
+     Theorem 6.12: log m=O(k4^k(k+log rho)); arity r=O(k4^k(Delta+1)^(k+1)).
+     Lemma 6.17: all z-coefficients of Psi(q), and inverse when epsilon-unit,
+       lie in F((epsilon))[H(q), union_a H(Q_a)].
+     Corollary 6.18: for l factors, arity <=(l+k)(Delta+1)^(k+1).
+     Proof uses recursive coefficient equations with scalar
+       lambda_a=partial_a Q_a(0) nonzero in F((epsilon)).
+
+4. Cornelius Brand, Petteri Kaski, Jiaheng Wang.
+   Partition Rank and Algebraic Circuit Lower Bounds.
+   ESA 2026, LIPIcs 388, Article 63, 13 pages; published August 25, 2026.
+   DOI 10.4230/LIPIcs.ESA.2026.63
+   https://drops.dagstuhl.de/storage/00lipics/lipics-vol388-esa2026/LIPIcs.ESA.2026.63/LIPIcs.ESA.2026.63.pdf
+   Read: Theorem 2, Lemma 3, equations (5)–(8), complete proof overview pp2–4.
+   Main bridge: R_(d-2,1,1)(f) <=(d+1)^2 d(d-1) L(f).
+   The rank has two singleton blocks, not our balanced bipartitions. With party
+   dimension n^2, its maximum is n^4 by expanding those two singleton parties,
+   so the bridge alone cannot give a superpolynomial bound in our parameter range.
+
+5. C. Lehmkuhl and T. Lickteig.
+   On the order of approximation in approximative triadic decompositions of tensors.
+   Theoretical Computer Science 66(1), 1–14 (1989).
+   DOI 10.1016/0304-3975(89)90141-2.
+   Original abstract inspected; full theorem checked only via GKO 2026, introduction:
+   ord(T) <=3^((m+n+p-3)*border-rank(T)). Do not claim the original full proof read.
+
+INDEPENDENT DERIVATIONS IN THIS MODULE
+The two-cut finite-jet factorization, first-order normal form, explicit sharp balanced
+4/2 construction, and Smith/pole identities are proved self-contained in the TeX files.
+No claim is made that their literature priority has been exhaustively established.
+The companion-matrix proof in module 04 is an independent derivation of a known
+special case of GKO, not a new theorem claimed against that paper.
+
+CHECKS
+proof_checks.py uses exact SymPy arithmetic. D=5 gives party dimension 11,
+flattening ranks (12,12,20), norm squares (20,50), zero target/error inner product,
+Gram projection 2/(5*t^2+2), and the displayed two-dimensional idempotent identities.
+It does not replace the arbitrary-decomposition lower-bound proof.
+
+LATEX
+Modules use the theorem environments of the parent's existing preamble.
+A syntax compilation attempt with the system xelatex stopped before reading the
+source because xelatex.fmt was not on its format path; no source error was reported.
+
+ADDITIONAL THREE-ATOM RESULT (module 05)
+The explicit k=7, r=3 second-order degeneration was independently audited by both
+the graph_zero_weight and marked_degenerations agents. The proof uses only
+cut-preserving contractions; internal code blocks are tested by tensor products
+of single-party coordinate functionals. All 35 balanced unordered cuts are covered:
+32 cut an internal code block; the remaining three are listed in the module.
+The example rules out ambient-dimension-independent bounds on a single-cut-low-rank
+basis of an arbitrary limiting three-plane. It does not rule out a uniform bound
+on balanced rank: every vector in the plane has balanced rank <=5 by a displayed
+decomposition. No K_H-stability condition is asserted.
+three_atom_checks.py verifies the exact second-order coefficients, the three
+remaining flattening ranks (7,7,7 when D=4), cut enumeration, and marker matrices.

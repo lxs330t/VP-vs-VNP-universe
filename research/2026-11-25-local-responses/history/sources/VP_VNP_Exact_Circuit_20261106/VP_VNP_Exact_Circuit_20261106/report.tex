@@ -1,0 +1,31 @@
+\input{preamble}
+\begin{document}
+\begin{titlepage}
+\vspace*{15mm}
+{\sffamily\Large 新方法研究项目\par}
+\vspace{12mm}
+{\sffamily\huge\bfseries VP vs VNP：\par 精确电路与图标签一致性\par}
+\vspace{8mm}
+{\Large 共同前沿、反向递推、完整系数检验与失效引理\par}
+\vspace{10mm}
+{\large 集中理论推导与七个研究包的接口审计\par 2026 年 11 月 6 日\par}
+\vfill
+\noindent\textbf{结论状态。}本报告没有证明一般算术电路的超多项式下界，因而没有分离 $\VP$ 与 $\VNP$。本轮闭合的是：前沿因子及全部上下文的联合门数；精确图张量的 $O(k)$ 个恒等式刻画；同一门图上的非法系数缺陷传播；以及两条关键的反例和成本断点。一般模型上可独立核算的 Hessian 约束只达到变量数阶，下文明确说明它不改善已知数值量级。
+
+\noindent\textbf{新颖性口径。}标准齐次化、门商、反向微分、快速子集卷积及文献的模型定理分别注明出处。“本轮推导”指本报告给出了自含证明或专门化核算，不表示已经确认文献首创，也不表示通过外部同行评审。
+\vspace{6mm}
+\end{titlepage}
+\tableofcontents
+\newpage
+\input{sections/01_scope}
+\input{sections/02_reductions}
+\input{sections/03_frontier}
+\input{sections/04_flows}
+\input{sections/05_verifier}
+\input{sections/06_defects}
+\input{sections/07_calibrations}
+\input{sections/08_hessian}
+\input{sections/09_gap}
+\input{sections/10_checks}
+\input{references}
+\end{document}

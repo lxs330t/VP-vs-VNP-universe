@@ -1,0 +1,250 @@
+\section{同一真实来源库上的显式终点证书}
+\label{g-sec-certificate}
+
+上一节的来源库满足全部切分满秩和全部前沿容量条件。
+本节不改变它的任何真子类型来源，只将输出目标换成图张量，
+然后给出一个同时湮灭全部终点前驱的线性泛函。
+这个例子说明，式（22）确实能捕捉到秩容量所遗漏的信息；
+它也明确限定了目前证书所适用的来源族。
+
+\subsection{完整组坐标重复与图合法单项式}
+
+设 $H=(V_L\sqcup V_R,E)$ 为没有孤立顶点的简单二分图，$|E|=k$，
+$n\ge |V|$。每条边按 $V_L\to V_R$ 定向。
+取 $N=n^2$，对\emph{所有}变量组使用相同的坐标识别
+$[N]\simeq[n]\times[n]$。图目标为
+\begin{equation}
+ T_{H,n}=
+ \sum_{\phi:V\to[n]}M_\phi,
+ \qquad
+ M_\phi=\prod_{e=uv\in E}X^{(e)}_{\phi(u),\phi(v)}.
+ \label{g-eq-graph-legal-monomial}
+\end{equation}
+由于没有孤立顶点，合法单项式唯一确定其顶点赋值，因此每个合法系数为 $1$。
+
+从上一节的奇偶程序取出全部真子类型来源 $\UU_S$，
+并定义新候选族
+\begin{equation}
+ \widetilde\UU_S=\UU_S\quad(S\ne E),
+ \qquad
+ \widetilde\UU_E=\C T_{H,n}.
+ \label{g-eq-replaced-endpoint}
+\end{equation}
+其所有真子类型递推仍完全满足，来源维数预算没有增加；
+唯一需要重新检查的是终点包含关系。
+
+记 $\mathcal R_E\subseteq\HH_E$ 为以下单项式的线性张成：
+至少两个不同变量组采用同一个\emph{完整}坐标标签 $b\in[N]$。
+这里重复的是有序二元坐标 $(a,c)$，而不是只重复某个边端点的标签。
+该子空间按标准单项式基定义，所以线性组合与复系数抵消都不会产生其外部的新系数。
+
+\begin{lemma}[全部终点前驱的共同支撑]
+\label{g-lem-repeated-coordinate}
+若 $k$ 偶且 $k\ge4$，或 $k$ 奇且 $k\ge3$，则上一节程序的所有终点前驱均满足
+\begin{equation}
+ \HH_e\otimes\UU_{E-\{e\}}\subseteq\mathcal R_E
+ \quad(e\in E).
+ \label{g-eq-common-repetition-space}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+偶数 $k=2m\ge4$ 时，任何到达 $E\setminus\{e\}$ 的前向路径都有 $2m-1$ 步。
+它的每个坐标单项式具有形式
+\begin{equation}
+ \left(\prod_{h=1}^{m-1}
+ X^{(\sigma(2h-1))}_{b_h}X^{(\sigma(2h))}_{b_h}\right)
+ X^{(\sigma(2m-1))}_b.
+ \label{g-eq-odd-prefix-monomial}
+\end{equation}
+其中至少有一个已经完成的坐标配对。
+奇数 $k=2m+1\ge3$ 时，终点前驱处于偶层，
+其每个单项式都是 $m\ge1$ 个配对的乘积。
+这两个结论只使用实际前向转移，与具体参数取值无关。
+在缺少的第 $e$ 组再乘任意变量，都不会删除已经存在的重复坐标对。
+对路径及状态坐标取任意线性组合，仍落在 $\mathcal R_E$ 中。
+\end{proof}
+
+\begin{proposition}[显式的式（22）终点证书]
+\label{g-prop-endpoint-certificate}
+在引理的条件下，对任意顶点标签全互异的赋值 $\phi:V\hookrightarrow[n]$，
+取系数泛函 $\ell_\phi=[M_\phi]\in\HH_E^*$，则
+\begin{equation}
+ \boxed{
+ \ell_\phi\bigl(\HH_e\otimes\UU_{E-\{e\}}\bigr)=0
+ \quad\text{对全部 }e\in E,
+ \qquad
+ \ell_\phi(T_{H,n})=1.
+ }
+ \label{g-eq-explicit-certificate}
+\end{equation}
+因此候选族\eqref{g-eq-replaced-endpoint}的失败准确发生在终点 $E$。
+\end{proposition}
+
+\begin{proof}
+若两条边 $e=uv$ 与 $f=u'v'$ 在 $M_\phi$ 中使用相同的完整组坐标，
+则 $\phi(u)=\phi(u')$ 且 $\phi(v)=\phi(v')$。
+由 $\phi$ 单射可知 $u=u'$、$v=v'$，再由图简单性得到 $e=f$。
+因此 $M_\phi$ 中所有边的完整坐标两两不同，$M_\phi$ 不属于定义
+$\mathcal R_E$ 的单项式集合。于是 $\ell_\phi(\mathcal R_E)=0$。
+结合引理\ref{g-lem-repeated-coordinate}，同一个 $\ell_\phi$ 同时湮灭所有终点前驱。
+式\eqref{g-eq-graph-legal-monomial}则直接给出 $\ell_\phi(T_{H,n})=1$。
+所有真子类型来源来自原程序，未作改动，所以它们原来的递推依然成立。
+\end{proof}
+
+用本报告的局部映射记号，以上证明等价于
+\begin{equation}
+ \mu_E^+:
+ \bigoplus_{e\in E}(\HH_e\otimes\UU_{E-\{e\}})\longrightarrow\HH_E,
+ \qquad
+ \ell_\phi\circ\mu_E^+=0,
+ \qquad \ell_\phi(T_{H,n})=1.
+ \label{g-eq-mu-endpoint-dual}
+\end{equation}
+它不只是指出配对程序的输出与图目标不同，而是证明：
+即使允许重新选择所有终点转移系数、并允许不同前驱之间任意复系数抵消，
+这些固定的真前驱来源也无法生成图目标。
+
+\subsection{证书覆盖比例与适用边界}
+
+若 $\phi$ 从所有 $n^{|V|}$ 个合法顶点赋值中均匀选择，顶点全互异的概率准确为
+\begin{equation}
+ \Pr[\phi\text{ 单射}]
+ =\frac{(n)_{|V|}}{n^{|V|}}
+ =\prod_{j=0}^{|V|-1}\left(1-\frac jn\right)
+ \ge1-\frac{\binom{|V|}{2}}n.
+ \label{g-eq-injective-proportion}
+\end{equation}
+最后一步也可由所有顶点对发生标签碰撞的并集界直接得到。
+当 $|V|=O(k)$、$k=\Theta(\log n)$ 时，这给出
+$1-O(k^2/n)=1-o(1)$ 的合法赋值比例。
+因此对这个具体来源族，证书并非依赖某一个罕见的合法标签模式。
+
+然而，这个比例不能作为一般低预算来源的覆盖定理使用。
+证明的决定性输入是式\eqref{g-eq-common-repetition-space}：
+\emph{每一个实际终点前驱都落在同一个重复完整坐标的支撑子空间内}。
+这一事实来自已经写出的配对转移；没有理由认为任意小程序都具有它。
+在任意独立变量换基后，也不能未经证明保留这一坐标支撑性质。
+
+本节没有使用扩张性。简单二分图及其注入顶点标签已经足够，
+所以该证书同样适用于一些有廉价算法的图族。
+它排除的是当前这套来源，而不是计算这些图目标的一切来源。
+尤其不能由某一个预算为 $n^{2+o(1)}$ 的候选失败，推断
+$\beta(T_{H,n})$ 必须超多项式。
+
+两节合在一起，已经严格辨认出一条额外的联合约束：
+来源的共同系数支撑可以约束
+$\sum_e\HH_e\otimes\UU_{E-\{e\}}$ 的像，
+而全部切分的秩和全部前沿容量都可能看不见这个约束。
+一般式（22）仍要求从\emph{任意}低预算实际来源中找到足够强的共同约束，
+并将图的合法与非法系数代入该约束。
+当前结果提供了一个完整成功的局部证书实例，尚未把它推广到这个全称量词。
+
+\subsection{廉价稠密换基后，紧凑证书仍有定量间隔}
+\label{g-subsec-dense}
+上一证明从共同缺失的单项式出发。现在把这套来源作一个明确的可逆变换，
+使每个活跃坐标都拥有完整单项式支撑；尽管所有单个系数证书随之失效，
+仍可显式得到满足（22）的联合泛函。
+
+\begin{proposition}[满坐标支撑下的显式证书]
+\label{g-prop-dense-certificate}
+保留本节条件及上一节选出的正整数参数，令 $N=n^2$、$J_N$ 为全一矩阵，并置
+\begin{equation}
+\tau=\frac1{4kN},\qquad
+\varepsilon=\frac1{N(4k-1)},\qquad
+C=I_N+\varepsilon J_N,\qquad
+g_S=\bigotimes_{e\in S}C.
+\label{g-eq-dense-change}
+\end{equation}
+真子类型取 $\UU'_S=g_S\UU_S$，终点仍取 $\UU'_E=\C T_{H,n}$。
+全部来源维数不变，所有真子类型递推仍可行。每个活跃前向坐标在其类型的
+全部单项式上都有严格正系数，因此任一单独的完整系数泛函都不能湮灭整个末层前驱像。
+
+然而，对每个单射合法赋值 $\phi$，泛函
+\begin{equation}
+\boxed{
+\ell'_\phi=[M_\phi]\circ g_E^{-1}
+=\bigotimes_{e=uv}
+\left(e^*_{\phi(u),\phi(v)}-\tau\mathbf1^*\right)}
+\label{g-eq-dense-functional}
+\end{equation}
+满足
+\begin{equation}
+\ell'_\phi(\HH_e\otimes\UU'_{E-e})=0\quad(e\in E),
+\qquad
+\ell'_\phi(T_{H,n})>\frac12.
+\label{g-eq-dense-certificate}
+\end{equation}
+其中 $e^*_{a,b}$ 是第 $e$ 组的坐标泛函，$\mathbf1^*$ 是该组全部坐标求和泛函。
+比较器输出 $g_EP_a$ 的全部切分秩保持，来源预算仍为 $n^{2+o(1)}$；
+实现这次变换只增加 $O(kN)$ 个共享算术门。
+\end{proposition}
+\begin{proof}
+由 $J_N^2=NJ_N$ 直接计算
+\[
+C^{-1}=I_N-\frac{\varepsilon}{1+N\varepsilon}J_N
+=I_N-\tau J_N.
+\]
+而且 $C\HH_e=\HH_e$，所以对每个 $T,e\in T$，
+\[
+g_T(\HH_e\otimes\UU_{T-e})
+=\HH_e\otimes g_{T-e}\UU_{T-e}.
+\]
+真子类型的包含关系、全部维数均保持，末层前驱像恰变为
+$g_E\im\mu_E$。原 $\ell_\phi$ 湮灭 $\im\mu_E$，故
+$\ell'_\phi=\ell_\phi g_E^{-1}$ 湮灭所有新前驱。
+
+为计算目标值，对完整赋值 $\psi$ 逐边收缩，再展开乘积：
+\begin{align}
+\ell'_\phi(T_{H,n})
+&=\sum_{\psi:V\to[n]}
+\prod_{e=uv}
+\bigl(\mathbf1_{(\psi(u),\psi(v))=(\phi(u),\phi(v))}-\tau\bigr)\notag\\
+&=\sum_{S\subseteq E}
+(-\tau)^{k-|S|}\,n^{|V|-|V(S)|}.
+\label{g-eq-dense-target-value}
+\end{align}
+这里 $V(S)$ 是被 $S$ 中边覆盖的顶点集：选择 $S$ 上的指示项，
+恰好固定这些顶点的标签，其余顶点各有 $n$ 种取值。
+这一计数对任何合法 $\phi$ 都成立；单射仅用于原证书的湮灭性。
+无孤立顶点保证 $S=E$ 项为 $1$。若删掉 $j$ 条边，未被剩余边覆盖的顶点
+都属于被删边的端点集，因而 $|V|-|V(S)|\le2j$。因此
+\begin{align}
+\left|\ell'_\phi(T_{H,n})-1\right|
+&\le\sum_{j=1}^k\binom kj \tau^j n^{2j}\notag\\
+&=(1+\tau n^2)^k-1
+=\left(1+\frac1{4k}\right)^k-1
+\le e^{1/4}-1<\frac12.
+\label{g-eq-dense-gap}
+\end{align}
+目标值为实数，于是严格大于 $1/2$。
+
+最后，$C$ 每个矩阵元都严格为正。原程序每个活跃前向坐标的系数非负且非零，
+所以变换后每个单项式的系数都是非空正数和。至少存在一个活跃末层前驱，
+对其中任一满支撑前向坐标再乘缺少组的任意指定变量，
+便证明任意单独的完整系数泛函都不能湮灭全部末层前驱。
+这不排除由多个合法系数组合成的其他证书。
+
+可逆逐组变换在每个展平矩阵左右乘可逆矩阵，所以全部切分秩保持。
+在电路中，共同预先计算
+\[
+Y^{(e)}_b=X^{(e)}_b+\varepsilon\sum_{a=1}^{N}X^{(e)}_a
+\qquad(b\in[N]),
+\]
+每组只需 $O(N)$ 门。把原程序输入替换为这些 $Y^{(e)}$ 即可，
+不必按各条转移重复计算密矩阵乘法。
+\end{proof}
+
+式 \eqref{g-eq-dense-functional} 是一个跨组乘积泛函，却在原系数坐标中同时
+包含合法与非法系数。它给出了满坐标支撑、全部切分满秩条件下的真正（22）证书，
+并允许末层任意复系数抵消。结论仍只针对这个明确配对来源族的指定可逆变换；
+没有证明任意低预算来源都能变成这类来源，也没有证明所有可能证书都必须
+同时使用合法与非法系数。
+
+证书也可独立核算：$\tau$ 与 $\varepsilon$ 的位长为 $O(\log k+\log n)$，
+乘积泛函只需 $O(kN)$ 个显式坐标存储；全部前驱响应可在同一实际 DAG 上
+代入这组探针后联合求值。目标值的 \eqref{g-eq-dense-target-value} 只含 $2^k$ 个边子集，
+可用 $O(k2^k)$ 次整数或有理数运算直接核对，在 $k=\Theta(\log n)$ 时为多项式成本。
+这项可核算性属于当前显式来源族的证书，不是对任意候选来源的多项式时间分离算法。
+证书的湮灭性与目标值并不依赖配对程序参数的正性，对任意复参数仍成立；
+选择正参数只用于同时展示最大切分秩与满坐标支撑这两个校准性质。

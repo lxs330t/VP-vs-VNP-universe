@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-25",
+  "repository_url": "https://github.com/lxs330t/VP-vs-VNP-universe",
+  "git_url": "https://github.com/lxs330t/VP-vs-VNP-universe.git",
+  "user_upload_authorized": true,
+  "remote_upload_status": "import_in_progress",
+  "remote_commit": null,
+  "observations": [
+    "2026-11-25: get_repo returned pull=true and push=true for lxs330t.",
+    "2026-11-25: contents API reported that the repository was empty."
+  ],
+  "required_next_step": "Complete import and verify the remote tree; record the resulting commit.",
+  "preservation": "Dated research directory contents are copied unchanged; only root coordination documents are new.",
+  "access_verified": true,
+  "repository_visibility": "private",
+  "default_branch": "main",
+  "initial_repository_empty": true
+}

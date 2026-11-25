@@ -1,0 +1,564 @@
+\section{共同秩冗余、斜投影与多路来源关系}
+\label{sec:rank-syzygies}
+
+本节精确分析局部抵消可以有多廉价，以及真实来源空间还允许哪些多路关系。首先给出共同切口上的完整秩恒等式，再分类两组标签核的全部提升。最后用三组二元变量构造一个实际入边形式的关系：三个来源空间两两交零，却具有二维的三路核。这些结论是相容流方法必须保留的校准，不构成扩张图的数值下界。
+
+\subsection{矩形共同秩缺陷}
+
+设 \(C_1,\ldots,C_m\in\C^{a\times b}\)，并记
+\[
+ M=\sum_{i=1}^m C_i,\qquad
+ d=\rank M,\qquad
+ r_i=\rank C_i,\qquad
+ r=\sum_{i=1}^m r_i.
+ \tag{RS1}
+\]
+取 \(M\) 的一个反身广义逆 \(G\in\C^{b\times a}\)，即
+\[
+ MGM=M,\qquad GMG=G.
+ \tag{RS2}
+\]
+这类 \(G\) 总是存在。例如，取满秩分解 \(M=U_0V_0\)，选择 \(U_0\) 的左逆 \(L_0\) 和 \(V_0\) 的右逆 \(R_0\)，则 \(G=R_0L_0\) 满足上述等式。由 \((\mathrm{RS2})\) 的两个方向分别比较秩，还得到
+\[
+ \rank G=\rank M=d.
+ \tag{RS3}
+\]
+
+\begin{theorem}[共同缺陷的精确秩]
+\label{thm:rank-common-defect}
+定义 \(ma\times mb\) 块矩阵
+\[
+ \mathcal D_G
+ =
+ \bigl[\delta_{ij}C_i-C_iGC_j\bigr]_{i,j=1}^m.
+ \tag{RS4}
+\]
+则
+\[
+ \boxed{\rank\mathcal D_G
+       =\sum_{i=1}^m\rank C_i-\rank M.}
+ \tag{RS5}
+\]
+特别地，右端是一个共同冗余空间的维数，而不是逐块缺陷秩之和。
+\end{theorem}
+
+\begin{proof}
+对每个 \(i\) 选满秩分解
+\[
+ C_i=U_iV_i,
+ \qquad
+ U_i:\C^{r_i}\hookrightarrow\C^a,
+ \qquad
+ V_i:\C^b\twoheadrightarrow\C^{r_i}.
+ \tag{RS6}
+\]
+当 \(r_i=0\) 时按零维空间理解。拼接
+\[
+ U=[\,U_1\ \cdots\ U_m\,],
+ \qquad
+ V=
+ \begin{bmatrix}V_1\\ \vdots\\ V_m\end{bmatrix},
+ \qquad UV=M.
+\]
+在 \(\C^r\) 上定义
+\[
+ P=VGU.
+ \tag{RS7}
+\]
+利用 \(GMG=G\)，
+\[
+ P^2=VGUVGU=VGMGU=VGU=P.
+\]
+因此 \(P\) 是幂等矩阵。一方面 \(\rank P\le\rank G=d\)；另一方面
+\[
+ UPV=MGM=M
+\]
+给出 \(\rank P\ge d\)。所以
+\[
+ \rank P=d,\qquad
+ E=I_r-P,\qquad
+ E^2=E,\qquad
+ \rank E=r-d.
+ \tag{RS8}
+\]
+
+令
+\[
+ U_{\mathrm{diag}}=\operatorname{diag}(U_1,\ldots,U_m),
+ \qquad
+ V_{\mathrm{diag}}=\operatorname{diag}(V_1,\ldots,V_m).
+\]
+前者单射，后者满射。逐块计算得到
+\[
+ \mathcal D_G
+ =U_{\mathrm{diag}}EV_{\mathrm{diag}}.
+ \tag{RS9}
+\]
+左右乘单射、满射分别不降低中间矩阵的秩，故
+\[
+ \rank\mathcal D_G=\rank E=r-d.
+ \qedhere
+\]
+\end{proof}
+
+\begin{remark}[文献归属]
+\label{rem:rank-literature}
+共同恒等矩阵情形的块秩公式，以及下文使用的二项幂等性秩公式，属于经典矩阵秩恒等式：Tian--Styan 的 Theorem~1.2、式 (1.1)--(1.4) 和式 (1.7) 给出了相应结论 \cite{TianStyan}。这里用共同因子与反身广义逆给出适合状态预算的矩形版本证明。本轮不对这些经典秩恒等式提出首创主张。
+\end{remark}
+
+\begin{corollary}[最小共同预算允许任意斜投影]
+\label{cor:rank-oblique}
+若 \(\sum_iC_i=I_N\)，则
+\[
+ \sum_i\rank C_i
+ =
+ N+\rank[\delta_{ij}C_i-C_iC_j]_{i,j}.
+ \tag{RS10}
+\]
+达到 \(\sum_i\rank C_i=N\) 当且仅当
+\[
+ C_iC_j=\delta_{ij}C_i
+ \qquad(1\le i,j\le m).
+ \tag{RS11}
+\]
+这些是代数意义的互补幂等投影，不必是正交投影或坐标投影。
+\end{corollary}
+
+\begin{proof}
+在定理 \ref{thm:rank-common-defect} 中取 \(M=G=I_N\)。总秩等于 \(N\) 当且仅当整个缺陷矩阵为零，而这逐块等价于 \((\mathrm{RS11})\)。
+\end{proof}
+
+更一般地，若 \(r=d\)，则
+\[
+ C_iGC_j=\delta_{ij}C_i.
+ \tag{RS12}
+\]
+对一个指标求和可得
+\[
+ MGC_i=C_i=C_iGM.
+ \tag{RS13}
+\]
+因此在秩完全可加的极限情形，各项自动落入目标的共同列、行支持。当 \(r>d\) 时，全部偏离都由同一个秩 \(r-d\) 的投影 \(E\) 控制。
+
+\begin{example}[一维共同冗余可以产生全部非零块缺陷]
+\label{ex:rank-one-joint-defect}
+取
+\[
+ U=[\,I_N\mid\mathbf1\,],
+ \qquad
+ V=U^{\mathsf T}(UU^{\mathsf T})^{-1},
+\]
+其中 \(\mathbf1\) 是全一列向量。将 \(U\) 分为 \(N+1\) 个列 \(U_i\)，将 \(V\) 分为相应行 \(V_i\)，令
+\[
+ C_i=U_iV_i.
+\]
+则
+\[
+ \sum_iC_i=UV=I_N,\qquad
+ \rank C_i=1.
+\]
+直接使用
+\[
+ (I_N+\mathbf1\mathbf1^{\mathsf T})^{-1}
+ =I_N-\frac{\mathbf1\mathbf1^{\mathsf T}}{N+1}
+\]
+可算出
+\[
+ E=I_{N+1}-VU
+   =\frac{ww^{\mathsf T}}{N+1},
+ \qquad
+ w=(1,\ldots,1,-1)^{\mathsf T}.
+ \tag{RS14}
+\]
+因此 \(\rank E=1\)，而每个 \(E_{ij}\) 都非零。由于
+\[
+ \delta_{ij}C_i-C_iC_j=U_iE_{ij}V_j
+\]
+且 \(U_i,V_j\) 均非零，全部 \((N+1)^2\) 个块的秩都为一。然而整个共同缺陷矩阵的秩只有一。这精确说明：分别收费每个局部修正的秩，会反复计算同一条共享冗余方向。
+\end{example}
+
+\subsection{两组标签核的全部提升及精确状态成本}
+
+现在取两组各含 \(N\) 个变量，固定
+\[
+ p_N=\sum_{a=1}^N x_ay_a.
+ \tag{RS15}
+\]
+每个每组恰读一次的非交换提升，均唯一写成
+\[
+ q_C=
+ \sum_{a,b=1}^N C_{ab}x_ay_b
+ +
+ \sum_{a,b=1}^N(I_N-C)_{ab}y_bx_a,
+ \qquad C\in\C^{N\times N}.
+ \tag{RS16}
+\]
+这是因为一个合法词只有 \(xy\)、\(yx\) 两种组顺序，交换化后每个 \(x_ay_b\) 的两个系数之和必须为 \(\delta_{ab}\)。
+
+\begin{proposition}[两组提升的完整成本分类]
+\label{prop:rank-two-group}
+对 \((\mathrm{RS16})\)，
+\[
+ \boxed{
+ \rR(q_C)
+ =
+ 2+\rank C+\rank(I_N-C)
+ =
+ N+2+\rank(C^2-C).
+ }
+ \tag{RS17}
+\]
+因此
+\[
+ \beta(p_N)=N+2,
+ \tag{RS18}
+\]
+最小值恰由幂等矩阵 \(C^2=C\) 达到。
+\end{proposition}
+
+\begin{proof}
+非零齐次二次多项式的源端、汇端 Hankel 秩各为一。中间次数层按已读组分成两个块，分别是 \(C\) 和 \((I_N-C)^{\mathsf T}\)。所以第一条等式直接给出完整最小状态数。
+
+下面自含证明所用的经典秩恒等式。首先
+\[
+ \ker C\cap\ker(I_N-C)=0.
+\]
+又有
+\[
+ \ker\bigl(C(I_N-C)\bigr)
+ =
+ \ker C\oplus\ker(I_N-C).
+ \tag{RS19}
+\]
+一侧包含显然成立。反过来，若 \(C(I_N-C)v=0\)，写成
+\[
+ v=(I_N-C)v+Cv.
+\]
+第一项属于 \(\ker C\)；因 \(C\) 与 \(I_N-C\) 可交换，第二项属于 \(\ker(I_N-C)\)。比较核维数可得
+\[
+ \rank(C^2-C)
+ =
+ \rank C+\rank(I_N-C)-N.
+ \tag{RS20}
+\]
+由此得到 \((\mathrm{RS17})\)。右端至少为 \(N+2\)，取 \(C=I_N\) 可以达到，且等号恰好要求 \(\rank(C^2-C)=0\)。
+\end{proof}
+
+若把两种顺序的系数差记为
+\[
+ K=C-(I_N-C)=2C-I_N,
+\]
+则
+\[
+ K^2-I_N=4(C^2-C),
+\]
+因而也有
+\[
+ \boxed{\rR(q_C)=N+2+\rank(K^2-I_N).}
+ \tag{RS21}
+\]
+因此最低状态成本对应的是 \(K^2=I_N\)，不是 \(K=0\)。此处的 \(K\) 是两种组顺序的系数矩阵差，不需要把它等同于任意更大表示中的某个未经观测的内部转移矩阵。
+
+\begin{example}[最优成本中的任意大非法标签抵消]
+\label{ex:rank-illegal-cancellation}
+令 \(N=2\)，并对任意 \(t\in\C\) 取
+\[
+ C_t=
+ \begin{pmatrix}1&t\\0&0\end{pmatrix}.
+\]
+有 \(C_t^2=C_t\)，所以其提升
+\[
+ q_{C_t}
+ =
+ x_1y_1+t\,x_1y_2-t\,y_2x_1+y_2x_2
+ \tag{RS22}
+\]
+具有最优总状态成本 \(4=N+2\)。交换化后，非法项 \(x_1y_2\) 的系数 \(t\) 与 \(-t\) 精确抵消，输出始终为
+\[
+ x_1y_1+x_2y_2.
+\]
+其顺序差为
+\[
+ K_t=
+ \begin{pmatrix}1&2t\\0&-1\end{pmatrix},
+ \qquad K_t^2=I_2.
+\]
+所以非法中间系数和顺序差范数可以任意大，而不付出任何额外最小状态成本。这阻止了从最优性直接推出纯标签、局部非负或小顺序差。
+\end{example}
+
+\subsection{双向饱和不等于整个提升纤维上的全局最小}
+\label{subsec:rank-local-not-global}
+
+\begin{example}[压缩已经停下，但仍存在更小的另一个提升]
+\label{ex:rank-local-not-global}
+在上面的两组模型中取
+\[
+ C=\tfrac12 I_N.
+\]
+一个实现 \(q_C\) 的程序具有
+\[
+ V_\varnothing=V_{\{x,y\}}=\C,\qquad
+ V_{\{x\}}=V_{\{y\}}=\C^N,
+\]
+以及
+\[
+ u_{\{x\}}=(x_1,\ldots,x_N)^{\mathsf T},
+ \qquad
+ u_{\{y\}}=(y_1,\ldots,y_N)^{\mathsf T},
+\]
+\[
+ h_{\{x\}}=\tfrac12(y_1,\ldots,y_N),
+ \qquad
+ h_{\{y\}}=\tfrac12(x_1,\ldots,x_N).
+\]
+具体取
+\[
+ B_{\varnothing,x}=u_{\{x\}},\quad
+ B_{\varnothing,y}=u_{\{y\}},\quad
+ B_{\{x\},y}=h_{\{x\}},\quad
+ B_{\{y\},x}=h_{\{y\}},
+\]
+即可得到上述共同响应。
+这些前向系数向量均满张成，后向坐标均线性无关。源汇同样可达且可观测。因此第 \ref{sec:compatible-flows} 节的两种语义压缩都不能再减少它的维数。
+
+然而
+\[
+ \rR(q_{\frac12 I_N})=2N+2,
+ \qquad
+ \beta(p_N)=N+2.
+ \tag{RS23}
+\]
+后者由只采用一种读取顺序的提升 \(q_{I_N}\) 达到。因此双向饱和只说明当前提升不存在这种局部可达性或可观测性冗余；它不保证已经在全部可能提升、前沿和转移之间完成全局优化。
+\end{example}
+
+\subsection{共同切口恒等式不能免除跨切口对齐成本}
+
+对一个实际相容流，固定层 \(j\) 后有
+\[
+ \sum_{|S|=j}F_S=p.
+\]
+再固定一个外部切口 \(A\subseteq E\)，并令
+\[
+ C_S^A=\Flat_A(F_S),\qquad
+ M_A=\Flat_A(p).
+\]
+取 \(M_A\) 的反身广义逆 \(G_A\)，定理 \ref{thm:rank-common-defect} 给出
+\[
+ \sum_{|S|=j}\rank C_S^A
+ =
+ \rank M_A+
+ \rank\bigl[
+ \delta_{ST}C_S^A-C_S^AG_AC_T^A
+ \bigr]_{S,T}.
+ \tag{RS24}
+\]
+这条等式使用完整系数矩阵，包含所有非法零系数。但实际状态预算控制的是
+\[
+ \sum_{|S|=j}\rank\Flat_S(F_S),
+ \tag{RS25}
+\]
+而不是把所有原生切口统一替换为 \(A\) 后的左端。式 \((\mathrm{RS24})\) 精确解决了\emph{已经位于共同切口之后}的冗余记账，并未证明跨切口重排的秩代价受到 \((\mathrm{RS25})\) 控制。相容流条件的作用正是保留每个原生切口，同时记录相邻节点的共同来源；不能在使用它之前把对齐代价设为免费。
+
+\subsection{真实入边空间的三路关系：两两交零仍不足够}
+
+取三组二维变量
+\[
+ \HH_x=\Span\{x_0,x_1\},\quad
+ \HH_y=\Span\{y_0,y_1\},\quad
+ \HH_z=\Span\{z_0,z_1\},
+\]
+并定义三个双线性子式
+\[
+ g_x=y_0z_1-y_1z_0,\qquad
+ g_y=z_0x_1-z_1x_0,\qquad
+ g_z=x_0y_1-x_1y_0.
+ \tag{RS26}
+\]
+令
+\[
+ \mathcal R_x=\HH_x\otimes\Span\{g_x\},\qquad
+ \mathcal R_y=\HH_y\otimes\Span\{g_y\},\qquad
+ \mathcal R_z=\HH_z\otimes\Span\{g_z\}.
+ \tag{RS27}
+\]
+这里三个空间都嵌入同一个 \(\HH_x\otimes\HH_y\otimes\HH_z\)。
+
+\begin{proposition}[完整三路核]
+\label{prop:rank-three-way-syzygy}
+每个 \(\mathcal R_e\) 的维数为 \(2\)，且
+\[
+ \mathcal R_x\cap\mathcal R_y
+ =\mathcal R_x\cap\mathcal R_z
+ =\mathcal R_y\cap\mathcal R_z=0.
+ \tag{RS28}
+\]
+然而和映射
+\[
+ \mu:\mathcal R_x\oplus\mathcal R_y\oplus\mathcal R_z
+       \longrightarrow
+       \HH_x\otimes\HH_y\otimes\HH_z
+\]
+具有二维核，恰由
+\[
+ (x_0g_x,\ y_0g_y,\ z_0g_z),
+ \qquad
+ (x_1g_x,\ y_1g_y,\ z_1g_z)
+ \tag{RS29}
+\]
+张成。因此
+\[
+ \boxed{\dim(\mathcal R_x+\mathcal R_y+\mathcal R_z)=4.}
+ \tag{RS30}
+\]
+\end{proposition}
+
+\begin{proof}
+三个 \(g_e\) 均非零，且各自与该侧两个独立变量相乘仍独立，所以 \(\dim\mathcal R_e=2\)。一个任意核向量对应于
+\[
+ (a_0x_0+a_1x_1)g_x+
+ (b_0y_0+b_1y_1)g_y+
+ (c_0z_0+c_1z_1)g_z=0.
+ \tag{RS31}
+\]
+按单项式 \(x_i y_j z_\ell\) 的字典序
+\[
+ 000,\ 001,\ 010,\ 011,\ 100,\ 101,\ 110,\ 111
+\]
+排列，其系数依次为
+\[
+ \bigl(
+ 0,\ a_0-b_0,\ -a_0+c_0,\ -b_1+c_1,\
+ b_0-c_0,\ a_1-c_1,\ -a_1+b_1,\ 0
+ \bigr).
+ \tag{RS32}
+\]
+它们全部为零当且仅当
+\[
+ a_0=b_0=c_0,\qquad a_1=b_1=c_1.
+ \tag{RS33}
+\]
+所以核的全部自由度就是这两个共同系数，给出 \((\mathrm{RS29})\) 及
+\[
+ x_0g_x+y_0g_y+z_0g_z=0,\qquad
+ x_1g_x+y_1g_y+z_1g_z=0.
+ \tag{RS34}
+\]
+核维数为 \(2\)，和映射的秩因而为 \(6-2=4\)。
+
+若某张量属于 \(\mathcal R_x\cap\mathcal R_y\)，则可以把它的两种表示移到同一边，得到一个第三分量为零的核向量。在 \((\mathrm{RS33})\) 中令 \(c_0=c_1=0\)，立刻得到所有系数为零。因此该交空间为零；其余两对同理。
+\end{proof}
+
+式 \((\mathrm{RS34})\) 是一个 \(2\times3\) 矩阵的子式所满足的线性关系。这里已经直接比较全部系数，不需要使用任何额外的几何分类定理。
+
+\subsubsection{为什么这是实际来源约束，而非任意空间打包}
+
+取三组全集 \(T=\{x,y,z\}\)，并设置前驱来源
+\[
+ \mathcal U_{T-x}=\Span\{g_x\},\qquad
+ \mathcal U_{T-y}=\Span\{g_y\},\qquad
+ \mathcal U_{T-z}=\Span\{g_z\}.
+\]
+则 \((\mathrm{RS27})\) 恰为实际前向递推产生的入边空间
+\[
+ \mathcal R_e=\HH_e\otimes\mathcal U_{T-e}.
+ \tag{RS35}
+\]
+三个 \(g_e\) 都有常数规模组多线性电路；两条关系由同一套前驱输出乘以下一个变量直接产生。所以这确实是一种门源之间可能出现的三路抵消。它不是声称扩张图目标有小电路，而是在否定一种不成立的正规化捷径。
+
+\begin{remark}[可嵌入已经双向饱和的非零程序]
+\label{rem:rank-syzygy-saturated}
+这个局部现象不依赖于整个输出为零。增加第四组
+\(\HH_w=\Span\{w_1,w_2,w_3,w_4\}\)，令
+\[
+ f_1=x_0g_x,\quad f_2=y_0g_y,\quad
+ f_3=x_1g_x,\quad f_4=y_1g_y.
+\]
+它们线性无关：前两项支持在指标和为一的三个单项式上且独立，
+后两项支持在指标和为二的三个单项式上且独立。
+在类型 \(T=\{x,y,z\}\) 取四维状态，三条入边转移取
+\[
+ B_{yz,x}=
+ \begin{pmatrix}x_0\\0\\x_1\\0\end{pmatrix},
+ \quad
+ B_{xz,y}=
+ \begin{pmatrix}0\\y_0\\0\\y_1\end{pmatrix},
+ \quad
+ B_{xy,z}=
+ \begin{pmatrix}2z_0\\2z_1\\0\\0\end{pmatrix}.
+\]
+由 \((\mathrm{RS34})\)，其聚合前向响应是
+\[
+ u_T=
+ \begin{pmatrix}
+ f_1+2z_0g_z\\ f_2+2z_1g_z\\ f_3\\ f_4
+ \end{pmatrix}
+ =
+ \begin{pmatrix}
+ -f_1-2f_2\\ f_2-2f_3-2f_4\\ f_3\\ f_4
+ \end{pmatrix},
+\]
+四个坐标仍独立。
+取到汇点的转移 \(B_{T,w}=(w_1,w_2,w_3,w_4)\)，则
+\(h_T=(w_1,w_2,w_3,w_4)\)，输出 \(h_Tu_T\ne0\)。
+三个一维前驱的后向响应分别为
+\[
+ h_{yz}=w_1x_0+w_3x_1,\quad
+ h_{xz}=w_2y_0+w_4y_1,\quad
+ h_{xy}=2w_1z_0+2w_2z_1,
+\]
+均非零。
+
+更低层取
+\(V_x=V_y=\C^2\)、\(V_z=0\)，
+\(u_x=(x_0,x_1)^{\mathsf T}\)、
+\(u_y=(y_0,y_1)^{\mathsf T}\)，再分别用
+\[
+ B_{x,y}=(y_1,-y_0),\qquad
+ B_{x,z}=(-z_1,z_0),\qquad
+ B_{y,z}=(z_1,-z_0)
+\]
+产生 \(u_{xy}=g_z,u_{xz}=g_y,u_{yz}=g_x\)。
+两个低层前向向量均满张成。
+后向响应
+\[
+ h_x=(y_1,-y_0)h_{xy}+(-z_1,z_0)h_{xz},
+ \qquad
+ h_y=(z_1,-z_0)h_{yz}
+\]
+也均有独立坐标：\(h_x\) 两个坐标中 \(w_4\) 的系数分别是
+\(-y_1z_1,y_1z_0\)，而 \(h_y\) 是同一非零多项式
+\(h_{yz}\) 乘以两个独立变量。
+其余类型设为零，得到一个总共 \(1+2+2+3+4+1=13\) 状态的程序。
+每个非零状态空间已经前向满张成且后向无核，但其三个真实入边来源仍具有
+命题 \ref{prop:rank-three-way-syzygy} 的二维三路核。
+\end{remark}
+
+具体而言，假设试图把一个非零核三元组分解成留在原来源空间内的两两转移：
+\[
+ Z_e=\sum_{f\ne e}C_{ef},\qquad
+ C_{ef}=-C_{fe},\qquad
+ C_{ef}\in\mathcal R_e\cap\mathcal R_f.
+ \tag{RS36}
+\]
+由 \((\mathrm{RS28})\)，所有 \(C_{ef}\) 都只能为零，因此不能重构 \((\mathrm{RS29})\) 中任何一个非零关系。结论是
+\[
+ \boxed{
+ \text{入边空间两两交零，仍不保证全部入边之和为直和。}
+ }
+ \tag{RS37}
+\]
+同样，单个状态前向满张成、后向无核，并不消除不同入边之间的这种系数关系。
+
+这里必须区别两类空间：
+\[
+ A_e\otimes\HH_{T-e}
+ \qquad\text{与}\qquad
+ \HH_e\otimes\mathcal U_{T-e}.
+ \tag{RS38}
+\]
+前者只限制一个坐标，允许在其余坐标上使用整个张量空间；后者限制的恰是由前驱门共同生成的互补部分。在前一类空间上通过坐标投影处理零和关系时，所用投影不必保持后一类空间中的 \(\mathcal U_{T-e}\)。因此不能把单侧 slice 关系的正规化直接解释为保留真实前驱来源的正规化。Karam 对固定单坐标因子的零 slice 分解给出了详细结构分析 \cite{Karam}；本例说明在迁移到实际共享门源时，保留哪些互补支持必须单独核查。
+
+\begin{remark}[数值下界还需要的内容]
+本节排除了三种自动推论：最小状态不强制纯标签或小顺序差；双向语义压缩不保证全局最优；入边空间两两交零不消除多路关系。共同秩恒等式又说明，许多局部缺陷可能共用极少的冗余方向。因此下一步必须利用整套相容流的跨层支持条件，约束这些关系能怎样共享和传播。本节没有把任何一个未证的共享成本估计当作既有结论。
+\end{remark}
+

@@ -1,0 +1,605 @@
+{
+  "status": "PASS",
+  "arithmetic": "Python standard library; exact integers and Fractions",
+  "degree_profile_cases": 210,
+  "profile_sample": [
+    {
+      "m": 1,
+      "E": 1,
+      "max_degree": 2,
+      "optimizers": [
+        [
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "m": 1,
+      "E": 2,
+      "max_degree": 2,
+      "optimizers": [
+        [
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "m": 2,
+      "E": 1,
+      "max_degree": 4,
+      "optimizers": [
+        [
+          1,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "m": 2,
+      "E": 2,
+      "max_degree": 4,
+      "optimizers": [
+        [
+          1,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "m": 2,
+      "E": 3,
+      "max_degree": 3,
+      "optimizers": [
+        [
+          1,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "m": 2,
+      "E": 4,
+      "max_degree": 2,
+      "optimizers": [
+        [
+          2,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "m": 3,
+      "E": 1,
+      "max_degree": 8,
+      "optimizers": [
+        [
+          1,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "m": 3,
+      "E": 2,
+      "max_degree": 8,
+      "optimizers": [
+        [
+          1,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "m": 3,
+      "E": 3,
+      "max_degree": 6,
+      "optimizers": [
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "m": 3,
+      "E": 4,
+      "max_degree": 4,
+      "optimizers": [
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "m": 3,
+      "E": 5,
+      "max_degree": 3,
+      "optimizers": [
+        [
+          2,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "m": 3,
+      "E": 6,
+      "max_degree": 2,
+      "optimizers": [
+        [
+          3,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "m": 4,
+      "E": 1,
+      "max_degree": 16,
+      "optimizers": [
+        [
+          1,
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "m": 4,
+      "E": 2,
+      "max_degree": 16,
+      "optimizers": [
+        [
+          1,
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "m": 4,
+      "E": 3,
+      "max_degree": 12,
+      "optimizers": [
+        [
+          1,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "m": 4,
+      "E": 4,
+      "max_degree": 8,
+      "optimizers": [
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "m": 4,
+      "E": 5,
+      "max_degree": 6,
+      "optimizers": [
+        [
+          2,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "m": 4,
+      "E": 6,
+      "max_degree": 4,
+      "optimizers": [
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          3,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "m": 4,
+      "E": 7,
+      "max_degree": 3,
+      "optimizers": [
+        [
+          3,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "m": 4,
+      "E": 8,
+      "max_degree": 2,
+      "optimizers": [
+        [
+          4,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "extremizers": [
+    {
+      "E": 1,
+      "m": 1,
+      "degree": 2,
+      "first_partial_rank": 1
+    },
+    {
+      "E": 1,
+      "m": 2,
+      "degree": 4,
+      "first_partial_rank": 1
+    },
+    {
+      "E": 1,
+      "m": 3,
+      "degree": 8,
+      "first_partial_rank": 1
+    },
+    {
+      "E": 2,
+      "m": 1,
+      "degree": 2,
+      "first_partial_rank": 2
+    },
+    {
+      "E": 2,
+      "m": 2,
+      "degree": 4,
+      "first_partial_rank": 2
+    },
+    {
+      "E": 2,
+      "m": 3,
+      "degree": 8,
+      "first_partial_rank": 2
+    },
+    {
+      "E": 3,
+      "m": 2,
+      "degree": 3,
+      "first_partial_rank": 3
+    },
+    {
+      "E": 3,
+      "m": 3,
+      "degree": 6,
+      "first_partial_rank": 3
+    },
+    {
+      "E": 3,
+      "m": 4,
+      "degree": 12,
+      "first_partial_rank": 3
+    },
+    {
+      "E": 4,
+      "m": 2,
+      "degree": 2,
+      "first_partial_rank": 4
+    },
+    {
+      "E": 4,
+      "m": 3,
+      "degree": 4,
+      "first_partial_rank": 4
+    },
+    {
+      "E": 4,
+      "m": 4,
+      "degree": 8,
+      "first_partial_rank": 4
+    },
+    {
+      "E": 5,
+      "m": 3,
+      "degree": 3,
+      "first_partial_rank": 5
+    },
+    {
+      "E": 5,
+      "m": 4,
+      "degree": 6,
+      "first_partial_rank": 5
+    },
+    {
+      "E": 5,
+      "m": 5,
+      "degree": 12,
+      "first_partial_rank": 5
+    },
+    {
+      "E": 6,
+      "m": 3,
+      "degree": 2,
+      "first_partial_rank": 6
+    },
+    {
+      "E": 6,
+      "m": 4,
+      "degree": 4,
+      "first_partial_rank": 6
+    },
+    {
+      "E": 6,
+      "m": 5,
+      "degree": 8,
+      "first_partial_rank": 6
+    },
+    {
+      "E": 7,
+      "m": 4,
+      "degree": 3,
+      "first_partial_rank": 7
+    },
+    {
+      "E": 7,
+      "m": 5,
+      "degree": 6,
+      "first_partial_rank": 7
+    },
+    {
+      "E": 7,
+      "m": 6,
+      "degree": 12,
+      "first_partial_rank": 7
+    },
+    {
+      "E": 8,
+      "m": 4,
+      "degree": 2,
+      "first_partial_rank": 8
+    },
+    {
+      "E": 8,
+      "m": 5,
+      "degree": 4,
+      "first_partial_rank": 8
+    },
+    {
+      "E": 8,
+      "m": 6,
+      "degree": 8,
+      "first_partial_rank": 8
+    }
+  ],
+  "architecture_counts": [
+    {
+      "N": 3,
+      "m": 5,
+      "d": 2,
+      "products": 5,
+      "scalar_parameters": 35
+    },
+    {
+      "N": 3,
+      "m": 5,
+      "d": 3,
+      "products": 10,
+      "scalar_parameters": 75
+    },
+    {
+      "N": 3,
+      "m": 5,
+      "d": 4,
+      "products": 20,
+      "scalar_parameters": 170
+    },
+    {
+      "N": 3,
+      "m": 5,
+      "d": 5,
+      "products": 30,
+      "scalar_parameters": 285
+    },
+    {
+      "N": 3,
+      "m": 5,
+      "d": 6,
+      "products": 45,
+      "scalar_parameters": 480
+    },
+    {
+      "N": 3,
+      "m": 5,
+      "d": 7,
+      "products": 60,
+      "scalar_parameters": 720
+    },
+    {
+      "N": 3,
+      "m": 5,
+      "d": 8,
+      "products": 80,
+      "scalar_parameters": 1090
+    },
+    {
+      "N": 3,
+      "m": 5,
+      "d": 9,
+      "products": 100,
+      "scalar_parameters": 1505
+    },
+    {
+      "N": 3,
+      "m": 5,
+      "d": 10,
+      "products": 125,
+      "scalar_parameters": 2075
+    },
+    {
+      "N": 3,
+      "m": 5,
+      "d": 11,
+      "products": 150,
+      "scalar_parameters": 2715
+    },
+    {
+      "N": 3,
+      "m": 5,
+      "d": 12,
+      "products": 180,
+      "scalar_parameters": 3560
+    }
+  ],
+  "trigrading": {
+    "coefficient_terms": [
+      {
+        "exponents": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "coefficient": 1
+      },
+      {
+        "exponents": [
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        "coefficient": 1
+      }
+    ],
+    "same_label_reuse": true,
+    "copy_checks": [
+      {
+        "D": 1,
+        "monomials": 2,
+        "trigrading": [
+          4,
+          2,
+          1
+        ]
+      },
+      {
+        "D": 2,
+        "monomials": 3,
+        "trigrading": [
+          8,
+          4,
+          2
+        ]
+      },
+      {
+        "D": 3,
+        "monomials": 4,
+        "trigrading": [
+          12,
+          6,
+          3
+        ]
+      },
+      {
+        "D": 4,
+        "monomials": 5,
+        "trigrading": [
+          16,
+          8,
+          4
+        ]
+      },
+      {
+        "D": 5,
+        "monomials": 6,
+        "trigrading": [
+          20,
+          10,
+          5
+        ]
+      },
+      {
+        "D": 6,
+        "monomials": 7,
+        "trigrading": [
+          24,
+          12,
+          6
+        ]
+      }
+    ]
+  },
+  "universal_embedding": {
+    "original_products": 7,
+    "universal_products": 63,
+    "degree": 6,
+    "target_terms": 25,
+    "gate_degrees_original_order": [
+      2,
+      2,
+      3,
+      3,
+      6,
+      4,
+      6
+    ],
+    "shared_registers_preserved": true,
+    "exact_difference": 0
+  },
+  "false_dimension_relaxation": {
+    "relaxed_dimensions": {
+      "U2": 3,
+      "U4": 1
+    },
+    "false_cost_claim": 4,
+    "coefficient_matrix_rank": 3,
+    "single_product_rank_upper_bound": 2,
+    "target": "x^4+y^4+z^4"
+  }
+}

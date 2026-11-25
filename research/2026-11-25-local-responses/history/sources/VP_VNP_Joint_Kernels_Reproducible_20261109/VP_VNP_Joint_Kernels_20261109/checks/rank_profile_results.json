@@ -1,0 +1,7 @@
+{
+  "k": 4,
+  "group_dimension": 2,
+  "restriction_cut_events": 256,
+  "all_maximal_rank": true,
+  "state_bound": 50
+}

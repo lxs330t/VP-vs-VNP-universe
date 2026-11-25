@@ -1,0 +1,136 @@
+{
+  "version": "R08",
+  "date": "2026-10-20",
+  "field": "C",
+  "complexity_model": "nonuniform arithmetic branching programs with affine-linear edge labels, edge-count size",
+  "main_theorem": {
+    "nonlinear_parameter": "rank(v -> D_v C), where C is the pure auxiliary homogeneous cubic part",
+    "degree_bound": "(M+3)*binom(2r+3,r)",
+    "abp_bound": "C0*(N+M+1)^14*binom(2r+3,r)^12",
+    "complete_polynomial_output_required": true,
+    "priority_claim": false,
+    "machine_formalization_claim": false
+  },
+  "claims": [
+    {
+      "id": "R08.1",
+      "statement": "仿射正规化保持辅助维数与纯辅助三次项的本质变量数。",
+      "proof_location": "Lemma 2.2 and Definition 2.3",
+      "scope": "复数域、非退化辅助 Hessian。",
+      "status": "proved_in_report"
+    },
+    {
+      "id": "R08.2",
+      "statement": "多项式辅助数的辅助二次完整驻值模型恰好刻画 VBP。",
+      "proof_location": "Theorem 3.1",
+      "scope": "完整多项式输出；ABP 边为仿射线性。",
+      "status": "proved_in_report"
+    },
+    {
+      "id": "R08.3",
+      "statement": "辅助二次模型满足 deg(p)+deg(det K)<=M+3；x^d 在 M=d-3 达界。",
+      "proof_location": "Theorem 3.2",
+      "scope": "完整输出；单阶 jet 不满足此次数下界。",
+      "status": "proved_in_report"
+    },
+    {
+      "id": "R08.4",
+      "statement": "实辅助二次模型有惯性下界 floor((d-3)/2)<=min(n_plus,n_minus)，定号 Hessian 时 d<=4。",
+      "proof_location": "Proposition 3.3",
+      "scope": "实数域、完整多项式、d>=4。",
+      "status": "proved_in_report"
+    },
+    {
+      "id": "R08.5",
+      "statement": "deg(p)<=(M+3)*binom(2r+3,r)。",
+      "proof_location": "Theorem 4.1",
+      "scope": "正则三次、完整多项式输出。",
+      "status": "proved_in_report"
+    },
+    {
+      "id": "R08.6",
+      "statement": "abp(p)<=C0*(N+M+1)^14*binom(2r+3,r)^12。",
+      "proof_location": "Theorem 4.1",
+      "scope": "非一致存在性上界；任意复常数；完整多项式。",
+      "status": "proved_in_report"
+    },
+    {
+      "id": "R08.7",
+      "statement": "N,M 为多项式且 r=O(log n) 的完整多项式族恰好是 VBP。",
+      "proof_location": "Corollary 4.3",
+      "scope": "输入次数由 Theorem 4.1 自动受控；反向可令 r=0。",
+      "status": "proved_in_report"
+    },
+    {
+      "id": "R08.8",
+      "statement": "没有单独输出次数预算时，对 r 的一般指数依赖不能普遍改为多项式。",
+      "proof_location": "Proposition 4.4",
+      "scope": "平方链输出 x^(2^h)，M=2h，r=2h-2；不是标准 VP/VNP 分离族。",
+      "status": "proved_in_report"
+    },
+    {
+      "id": "R08.9",
+      "statement": "同一二次启动理想 I=(Q_1,...,Q_M) 包含所有 Z_j，I^2 包含所有 j>=4 的齐次输出分量 p_j。",
+      "proof_location": "Theorem 5.1",
+      "scope": "不能把 p_j 的结论套给随基点变化的一般导数；也适用于有限 jet。",
+      "status": "proved_in_report"
+    },
+    {
+      "id": "R08.10",
+      "statement": "per_n 属于一个以 2n(n-1) 个二次式生成的理想的平方。",
+      "proof_location": "Equation (29) / Section 5.2",
+      "scope": "n>=4；仅证明该候选必要条件通过，不给共同 L,C。",
+      "status": "proved_in_report"
+    },
+    {
+      "id": "R08.11",
+      "statement": "四次齐次输出的最小辅助数等于整个复 Gram 纤维的最小秩；Fermat 四次的值为 N。",
+      "proof_location": "Theorem 5.2 and Corollary 5.3",
+      "scope": "复数平方和；不要求正半定；不能固定某个 Gram 矩阵。",
+      "status": "proved_in_report"
+    },
+    {
+      "id": "R08.12",
+      "statement": "最小辅助数至多一的完整多项式恰为 a+q^2，其中 deg(a)<=3、q 二次齐次。",
+      "proof_location": "Theorem 5.4",
+      "scope": "使用正规化；零 q 包含零辅助情况。",
+      "status": "proved_in_report"
+    },
+    {
+      "id": "R08.13",
+      "statement": "低阶交换响应消失不能强迫启动向量的系数像空间为固定各向同性空间。",
+      "proof_location": "Proposition 6.1",
+      "scope": "显式 Q=(x^2-y^2, i(x^2+y^2), 2xy)；不能逐树配对置零。",
+      "status": "proved_in_report"
+    },
+    {
+      "id": "R08.14",
+      "statement": "任意交换多项式的对称导数字级数之 Lie 秩至多 N。",
+      "proof_location": "Proposition 6.2",
+      "scope": "该秩不约束输出读出函数的计算成本。",
+      "status": "proved_in_report"
+    },
+    {
+      "id": "R08.15",
+      "statement": "一个零辅助三次作用量的选定代数相关响应观测也可要求 2^N 次非零消去关系。",
+      "proof_location": "Proposition 6.3",
+      "scope": "系数环 C；观测不包含输入 X；不是系数参数映射 Gamma 的核。",
+      "status": "proved_in_report"
+    },
+    {
+      "id": "R08.16",
+      "statement": "有限 d-jet 有 poly(N,M,d)*(d+1)^(O(r^2)) 型直接 ABP 上界。",
+      "proof_location": "Appendix A",
+      "scope": "不要求完整多项式；不把它等同于 Theorem 4.1。",
+      "status": "proved_in_report"
+    },
+    {
+      "id": "R08.17",
+      "statement": "nu_crit(per_n) 超多项式或 VP != VNP。",
+      "proof_location": "Section 7.2",
+      "scope": "本轮没有证明；也没有给永久式的超多项式一般电路下界。",
+      "status": "unproved"
+    }
+  ],
+  "validation_note": "四组共 35 条 JSON 记录；精确有限实例检查和交叉审查不替代一般数学证明，也不是形式化验证。"
+}

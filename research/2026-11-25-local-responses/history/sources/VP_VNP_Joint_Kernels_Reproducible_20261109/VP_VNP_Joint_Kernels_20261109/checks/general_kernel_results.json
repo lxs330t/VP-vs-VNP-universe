@@ -1,0 +1,352 @@
+{
+  "all_checks_passed": true,
+  "kernel_cases": [
+    {
+      "name": "zero_sources",
+      "t": 3,
+      "N": 2,
+      "source_dimensions": [
+        0,
+        0,
+        0
+      ],
+      "kernel": 0,
+      "bound": 0,
+      "observation_injective": true,
+      "first_jet_reconstruction": true
+    },
+    {
+      "name": "one_group",
+      "t": 1,
+      "N": 3,
+      "source_dimensions": [
+        1
+      ],
+      "kernel": 0,
+      "bound": 0,
+      "observation_dimension": 0,
+      "observation_injective": true,
+      "initial_jet_kernel": 0,
+      "extra_points_for_exact_kernel": 0,
+      "finite_jet_certificate_exact": true,
+      "first_jet_reconstruction": true,
+      "common_free_factor_support": true
+    },
+    {
+      "name": "one_active_source",
+      "t": 3,
+      "N": 2,
+      "source_dimensions": [
+        0,
+        2,
+        0
+      ],
+      "kernel": 0,
+      "bound": 0,
+      "observation_dimension": 0,
+      "observation_injective": true,
+      "initial_jet_kernel": 0,
+      "extra_points_for_exact_kernel": 0,
+      "finite_jet_certificate_exact": true,
+      "first_jet_reconstruction": true,
+      "common_free_factor_support": true
+    },
+    {
+      "name": "two_source_sharp",
+      "t": 2,
+      "N": 3,
+      "source_dimensions": [
+        2,
+        3
+      ],
+      "kernel": 6,
+      "bound": 6,
+      "observation_dimension": 6,
+      "observation_injective": true,
+      "initial_jet_kernel": 6,
+      "extra_points_for_exact_kernel": 0,
+      "finite_jet_certificate_exact": true,
+      "first_jet_reconstruction": true,
+      "common_free_factor_support": true
+    },
+    {
+      "name": "random_rank_one_spurious_jets",
+      "t": 3,
+      "N": 2,
+      "source_dimensions": [
+        1,
+        1,
+        1
+      ],
+      "kernel": 0,
+      "bound": 2,
+      "observation_dimension": 2,
+      "observation_injective": true,
+      "initial_jet_kernel": 2,
+      "extra_points_for_exact_kernel": 1,
+      "finite_jet_certificate_exact": true,
+      "first_jet_reconstruction": true,
+      "common_free_factor_support": true
+    },
+    {
+      "name": "random_3x2_222",
+      "t": 3,
+      "N": 2,
+      "source_dimensions": [
+        2,
+        2,
+        2
+      ],
+      "kernel": 4,
+      "bound": 8,
+      "observation_dimension": 8,
+      "observation_injective": true,
+      "initial_jet_kernel": 6,
+      "extra_points_for_exact_kernel": 2,
+      "finite_jet_certificate_exact": true,
+      "first_jet_reconstruction": true,
+      "common_free_factor_support": true
+    },
+    {
+      "name": "random_3x2_123",
+      "t": 3,
+      "N": 2,
+      "source_dimensions": [
+        1,
+        2,
+        3
+      ],
+      "kernel": 4,
+      "bound": 9,
+      "observation_dimension": 9,
+      "observation_injective": true,
+      "initial_jet_kernel": 4,
+      "extra_points_for_exact_kernel": 0,
+      "finite_jet_certificate_exact": true,
+      "first_jet_reconstruction": true,
+      "common_free_factor_support": true
+    },
+    {
+      "name": "all_full_sources",
+      "t": 3,
+      "N": 2,
+      "source_dimensions": [
+        4,
+        4,
+        4
+      ],
+      "kernel": 16,
+      "bound": 32,
+      "observation_dimension": 32,
+      "observation_injective": true,
+      "initial_jet_kernel": 16,
+      "extra_points_for_exact_kernel": 0,
+      "finite_jet_certificate_exact": true,
+      "first_jet_reconstruction": true,
+      "common_free_factor_support": true
+    },
+    {
+      "name": "random_4x2_2211",
+      "t": 4,
+      "N": 2,
+      "source_dimensions": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "kernel": 0,
+      "bound": 8,
+      "observation_dimension": 8,
+      "observation_injective": true,
+      "initial_jet_kernel": 2,
+      "extra_points_for_exact_kernel": 1,
+      "finite_jet_certificate_exact": true,
+      "first_jet_reconstruction": true,
+      "common_free_factor_support": true
+    },
+    {
+      "name": "hilbert_burch_t2",
+      "t": 2,
+      "N": 1,
+      "source_dimensions": [
+        1,
+        1
+      ],
+      "kernel": 1,
+      "bound": 1,
+      "observation_dimension": 1,
+      "observation_injective": true,
+      "initial_jet_kernel": 1,
+      "extra_points_for_exact_kernel": 0,
+      "finite_jet_certificate_exact": true,
+      "first_jet_reconstruction": true,
+      "common_free_factor_support": true
+    },
+    {
+      "name": "hilbert_burch_t3",
+      "t": 3,
+      "N": 2,
+      "source_dimensions": [
+        1,
+        1,
+        1
+      ],
+      "kernel": 2,
+      "bound": 2,
+      "observation_dimension": 2,
+      "observation_injective": true,
+      "initial_jet_kernel": 2,
+      "extra_points_for_exact_kernel": 0,
+      "finite_jet_certificate_exact": true,
+      "first_jet_reconstruction": true,
+      "common_free_factor_support": true
+    },
+    {
+      "name": "hilbert_burch_t4",
+      "t": 4,
+      "N": 3,
+      "source_dimensions": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "kernel": 3,
+      "bound": 3,
+      "observation_dimension": 3,
+      "observation_injective": true,
+      "initial_jet_kernel": 3,
+      "extra_points_for_exact_kernel": 0,
+      "finite_jet_certificate_exact": true,
+      "first_jet_reconstruction": true,
+      "common_free_factor_support": true
+    },
+    {
+      "name": "hilbert_burch_t5",
+      "t": 5,
+      "N": 4,
+      "source_dimensions": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "kernel": 4,
+      "bound": 4,
+      "observation_dimension": 4,
+      "observation_injective": true,
+      "initial_jet_kernel": 4,
+      "extra_points_for_exact_kernel": 0,
+      "finite_jet_certificate_exact": true,
+      "first_jet_reconstruction": true,
+      "common_free_factor_support": true
+    },
+    {
+      "name": "hilbert_burch_ambient_embedding",
+      "t": 3,
+      "N": 5,
+      "source_dimensions": [
+        1,
+        1,
+        1
+      ],
+      "kernel": 2,
+      "bound": 2,
+      "observation_dimension": 2,
+      "observation_injective": true,
+      "initial_jet_kernel": 2,
+      "extra_points_for_exact_kernel": 0,
+      "finite_jet_certificate_exact": true,
+      "first_jet_reconstruction": true,
+      "common_free_factor_support": true
+    }
+  ],
+  "gram_cases": [
+    {
+      "t": 2,
+      "N": 1,
+      "kernel": 1,
+      "source_rank": 1,
+      "all_proper_source_families_direct": true,
+      "exact_simplex_gram": true
+    },
+    {
+      "t": 3,
+      "N": 2,
+      "kernel": 2,
+      "source_rank": 4,
+      "all_proper_source_families_direct": true,
+      "exact_simplex_gram": true
+    },
+    {
+      "t": 4,
+      "N": 3,
+      "kernel": 3,
+      "source_rank": 9,
+      "all_proper_source_families_direct": true,
+      "exact_simplex_gram": true
+    },
+    {
+      "t": 5,
+      "N": 4,
+      "kernel": 4,
+      "source_rank": 16,
+      "all_proper_source_families_direct": true,
+      "exact_simplex_gram": true
+    },
+    {
+      "t": 3,
+      "N": 5,
+      "kernel": 2,
+      "source_rank": 13,
+      "all_proper_source_families_direct": true,
+      "exact_simplex_gram": true
+    }
+  ],
+  "true_abp_cases": [
+    {
+      "t": 2,
+      "states": 4,
+      "scalar_transitions": 4,
+      "determinant_output": true,
+      "forward_saturated": true,
+      "backward_saturated": true
+    },
+    {
+      "t": 3,
+      "states": 9,
+      "scalar_transitions": 13,
+      "determinant_output": true,
+      "forward_saturated": true,
+      "backward_saturated": true
+    },
+    {
+      "t": 4,
+      "states": 21,
+      "scalar_transitions": 40,
+      "determinant_output": true,
+      "forward_saturated": true,
+      "backward_saturated": true
+    },
+    {
+      "t": 5,
+      "states": 49,
+      "scalar_transitions": 117,
+      "determinant_output": true,
+      "forward_saturated": true,
+      "backward_saturated": true
+    }
+  ],
+  "joint_budget": {
+    "k": 3,
+    "N": 2,
+    "R": 14,
+    "forward_kernels": 16,
+    "backward_kernels": 16,
+    "johnson_pair_budget": 24,
+    "double_budget": 48,
+    "R_squared_minus_diagonal": 170
+  }
+}

@@ -1,0 +1,97 @@
+\section{共同线性恢复必须承载完整边界配对}
+\label{sec:recovery}
+上一轮把朗道--西格尔证明中的共同修正抽成了一个严格的复数域预算：
+若非零多项式行列式的各行次数为 $d_i$，且不同点的单位三角修正给出行消失阶 $m_i(a)$，则
+\[
+ \sum_a\sum_i m_i(a)\le\deg\det V\le\sum_i d_i.
+\]
+本节检查一个自然迁移：以局部变形与共同线性恢复，精确保留全部合法系数并删去全部非法系数。
+以下下界属于\emph{恢复表示}，并非一般来源下界。
+
+\subsection{先定义恢复模型}
+设 $\mathcal A$ 为有幺、交换、结合的复代数。对每个边坐标选
+\[
+ g_e(a,b)\in\mathcal A,
+\]
+并选一个共同线性泛函 $\Lambda:\mathcal A\to\C$。
+完整坐标 $\gamma$ 的响应为 $\prod_e g_e(\gamma_e)$。
+称恢复精确合法性，若
+\begin{equation}
+ \Lambda\left(\prod_{e\in E}g_e(\gamma_e)\right)
+ =\mathbf1_{\{\gamma\text{ 合法}\}}
+ \qquad\text{对全部坐标 }\gamma.
+ \label{eq:all-recovery}
+\end{equation}
+这同时记录应出现的1与应消失的0，并允许任意复系数。
+交换性允许按任意边切分重组乘积；它正适合标量变形、联合 Taylor 与逐点函数响应。
+
+\begin{theorem}[边界双正交配对强迫响应维数]
+对任意切分 $S\mid S^c$，记 $b=|\partial_HS|$。
+若式\eqref{eq:all-recovery}成立，则存在 $f_\alpha,h_\beta\in\mathcal A$，
+$\alpha,\beta\in[n]^{\partial_HS}$，满足
+\begin{equation}
+ \boxed{\Lambda(f_\alpha h_\beta)=\delta_{\alpha\beta}.}
+ \label{eq:biorthogonal}
+\end{equation}
+因此两族均线性独立，特别
+\begin{equation}
+ \boxed{\dim\mathcal A\ge n^{b}.}
+ \label{eq:algebra-cost}
+\end{equation}
+若 $\mathcal A$ 无限维，结论理解为相关部分响应的张成空间至少有此维数。
+\end{theorem}
+\begin{proof}
+固定所有非边界顶点的标签。对每个边界赋值 $\alpha$，在 $S$ 侧令同一顶点已读半边全取该标签，定义
+\[
+ f_\alpha=\prod_{e\in S}g_e(\gamma_e^S(\alpha)).
+\]
+补侧同理定义 $h_\beta$。两侧内部均合法，其拼接合法当且仅当 $\alpha=\beta$，所以式\eqref{eq:all-recovery}给出式\eqref{eq:biorthogonal}。
+若 $\sum_\alpha c_\alpha f_\alpha=0$，乘 $h_\beta$ 再应用 $\Lambda$，得到 $c_\beta=0$。
+对任意 $\beta$ 均成立，故 $f_\alpha$ 独立；交换两侧得另一族独立。
+\end{proof}
+
+该证明的关键不只是每个非法响应与合法响应不同，而是\emph{同一个恢复泛函必须在所有交叉拼接上给出单位矩阵}。
+边界标签数进入了一个精确双线性配对，复抵消不能消除这项表示成本。
+
+\subsection{联合 Taylor 恢复的准确后果}
+\begin{corollary}[多点联合 jets 的总预算]
+设 $g_e(a,b;z)$ 在不同采样点 $a_1,\ldots,a_Q$ 处正则。
+若使用这些点的 $0,\ldots,J_i-1$ 阶 Taylor 响应及共同线性泛函精确实现式\eqref{eq:all-recovery}，则
+\begin{equation}
+ \boxed{\sum_{i=1}^QJ_i\ge n^{|\partial_HS|}\quad\text{对每个 }S.}
+ \label{eq:jet-cost}
+\end{equation}
+\end{corollary}
+\begin{proof}
+联合 jet 代数为
+\[
+ \mathcal A=\bigoplus_{i=1}^Q\C[z]/(z-a_i)^{J_i},
+ \qquad \dim\mathcal A=\sum_iJ_i.
+\]
+对在采样点正则的函数，取 jet 是代数同态，乘法对应截断卷积。故前一定理适用。
+\end{proof}
+对 $q$ 个参数的单点总阶 $<J$ jet，代数维数为
+\[
+ \dim\C[z_1,\ldots,z_q]/(z_1,\ldots,z_q)^J
+ =\binom{q+J-1}{q},
+\]
+同理此数必须至少为 $n^b$。
+
+指定扩张图的平衡切分满足 $b\ge\gamma k$，所以任何此类完整恢复需
+\begin{equation}
+ \sum_iJ_i\ge n^{\gamma k}.
+ \label{eq:jet-expansion}
+\end{equation}
+当 $k=\Theta(\log n)$ 时，这是 $\exp(\Omega((\log n)^2))$。
+这是显式存储联合响应时无法忽略的维数。
+\textbf{它没有证明一般共享非线性电路必须支付同等门数。}
+高维响应可能有紧凑隐式表示；若要利用这种表示，仍需独立证明最终线性恢复的联合实现成本。
+
+\subsection{完整过滤与来源自适应证书的区别}
+第\ref{sec:evaluation}节的求值证书只要求
+\[
+ \ell(\im\mu_T)=0,\qquad\ell(u)\ne0,
+\]
+其权重允许依赖当前来源。
+它不要求把\emph{每个}非法标准坐标单独杀掉，故不受式\eqref{eq:jet-cost}的直接限制。
+这是两项结果可以同时成立的原因：给定一个小候选可廉价核验，并不意味着可以廉价构造对全环境通用的合法投影。

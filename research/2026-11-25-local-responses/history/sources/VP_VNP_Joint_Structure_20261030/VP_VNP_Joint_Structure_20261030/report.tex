@@ -1,0 +1,2042 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{microtype}
+\hypersetup{pdftitle={Joint Taylor Constraints and Their Limits for Regular Cubic Critical Values},pdfauthor={Research synthesis, 2026-10-30}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small VP/VNP: joint response constraints}
+\rhead{\small Research report, 2026-10-30}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=3pt,itemsep=2pt}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\K}{\mathbb K}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\size}{\operatorname{size}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\dc}{\operatorname{dc}}
+\newcommand{\Cat}{\operatorname{Cat}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\VP}{\mathrm{VP}}
+\newcommand{\VNP}{\mathrm{VNP}}
+\newcommand{\VBP}{\mathrm{VBP}}
+\newcommand{\VNC}{\mathrm{VNC}}
+\newcommand{\SoS}{\operatorname{SoS}}
+\newcommand{\PT}{\operatorname{PT\!-\!rank}}
+\title{\textbf{Joint Taylor Constraints and Their Limits\\
+for Regular Cubic Critical Values}\\[5pt]
+\large Common quadratic generators, simultaneous jet imitation,\\
+and the remaining VP versus VNP obstruction}
+\author{Research synthesis and explicit derivations}
+\date{30 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We seek an output-defined constraint on joint Taylor responses that is
+controlled by the auxiliary dimension \(M\) of every regular cubic
+critical-value realization. For an origin-preserving linear deformation
+\(\Theta(T,X)=C(T)X\) of parameter degree \(R\), we prove
+\[
+\rho_2\bigl(\{[z^j]p(C(t+z)X)\}_{t,j,\ \mathrm{degree}\ge4}\bigr)
+\le (2R+1)\nu(p).
+\]
+Here \(\rho_2\) is the minimum dimension of one space of homogeneous
+quadrics whose ideal square contains the entire response family.
+The bound is simultaneous in all nodes and all orders. Its exact
+limitation is also proved: \(\rho_2\le\binom{N+1}{2}\) for every family.
+It cannot alone certify a superpolynomial auxiliary lower bound.
+
+At degree four, the model is characterized exactly by minimum rank in
+the full symmetric Gram fiber. Ordinary middle flattenings do not
+measure this resource: one auxiliary can already give full
+catalecticant rank. More decisively, for any polynomially many
+fixed bounded-dimensional row-image spaces and any fixed Taylor length,
+one polynomial-size output reproduces the permanent's jets along
+every row curve whose constant image lies in one of these spaces.
+This includes arbitrary noncommuting projection paths. The proof
+combines polarization, thickened-subspace ideals, and a bounded-type
+coefficient dynamic program. A row-collision example shows where the
+missing difficulty goes: its highest response is permanent after an
+invertible linear shear.
+
+A second construction is stronger at rank one: a sparse,
+nonnegatively weighted sum of permutation monomials matches every
+partial derivative of order below \(J\) on the entire rank-at-most-one
+matrix variety. For fixed \(J\) it is a monotone VP family and matches
+all short matrix-curve jets through that variety, without a finite
+list of base spaces. At rank two the same sparse-sum approach already
+requires exponentially many monomials; this last statement concerns
+the sparse representation, not general circuits.
+
+We give complete proofs of these statements, a one-auxiliary
+classification, and resource audits for differential equations and
+other response measures. Recent determinantal lower bounds are kept
+within their stated model; cheap Fermat polynomials prevent a direct
+transfer of their degree-sensitive geometric estimate to general
+cubic auxiliary complexity. We prove no VP/VNP separation or equality
+and make no claim of literature priority for the reconstructions here.
+\end{abstract}
+\newpage
+\tableofcontents
+\newpage
+
+\section{Scope, conventions, and what has changed}
+
+The research question is whether all responses generated by the same
+finite cubic system obey a resource law that remains valid for powers,
+products, determinant, and every other small arithmetic circuit, yet
+forces superpolynomial cost for an explicit VNP family. The present
+report establishes a genuinely joint inequality and determines its
+ceiling. It also closes a specific possible escape from that ceiling:
+polynomially many bounded-rank, bounded-order row-degeneration tests
+of permanent can have a single easy completion.
+
+Throughout, \(\K\) is an infinite field of characteristic zero, except
+that the simultaneous-imitation theorem is stated over \(\C\), where
+a positive Hermitian inner product supplies a convenient complement.
+Field constants have unit cost. Circuit statements are nonuniform and
+division-free unless stated otherwise. Arithmetic-operation bounds do
+not assert bit-complexity bounds or a deterministic identity-testing
+algorithm.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Symbol & Meaning\\
+\midrule
+\(N\) & Number of external variables of a general output \(p\)\\
+\(M,\nu(p)\) & Auxiliary dimension and its minimum\\
+\(d\) & Promised total-degree bound for \(p\)\\
+\(R\) & Parameter degree of a linear deformation matrix \(C(T)\)\\
+\(Q\) & Number of prescribed row-image spaces or Taylor nodes\\
+\(J\) & Retained Taylor length: orders \(0,\ldots,J-1\)\\
+\(n\) & Matrix size in permanent and determinant examples\\
+\(r\) & Maximum dimension of the prescribed row-image spaces\\
+\(D_2=\binom{N+1}{2}\) & Dimension of homogeneous quadrics in \(X\)\\
+\(\rho_2\) & Common quadratic-ideal-square width\\
+\(\gamma(f)\) & Minimum symmetric Gram rank of a quartic \(f\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All Taylor coefficients are Hasse coefficients:
+\[
+[z^j]F(t+z)=\frac{1}{j!}\partial_T^jF(t).
+\]
+This convention fixes the factorials in the polarization and
+row-collision formulas below.
+
+\paragraph{Continuity with previous work.}
+The polynomial equivalence between regular cubic auxiliary complexity
+and bounded-degree arithmetic circuit complexity, finite-algebra
+lifting, and Hermite recovery were established in the preceding report
+\cite{PreviousReport}. The two simulation proofs are recalled here to
+make the quantifiers explicit. Earlier gradient-fiber and B\'ezout
+arguments are not presented as new results of this round. The present
+normal-form, Gram, and imitation arguments are self-contained
+reconstructions; their appearance here is not a priority claim.
+
+\paragraph{Meaning of the conclusion.}
+The inequality for \(\rho_2\) is a proved structural statement, and the
+simultaneous imitation theorem is a proved limitation on a specified
+class of tests. Neither supplies a superpolynomial lower bound on
+\(\nu(\per_n)\). The missing implication is stated precisely in
+Section~\ref{sec:remaining}.
+
+\section{The regular cubic model and its circuit interpretation}
+
+\begin{definition}[Regular cubic critical value]\label{def:model}
+A realization of \(p(X)\in\K[X_1,\ldots,X_N]\) consists of a polynomial
+\(A(X,Y)\), with \(Y\in\K^M\) and \(\deg A\le3\), and a point
+\(y_0\in\K^M\), such that
+\[
+A_Y(0,y_0)=0,\qquad H=A_{YY}(0,y_0)\in\mathrm{GL}_M(\K).
+\]
+The unique formal branch \(y(X)\), with \(y(0)=y_0\) and
+\(A_Y(X,y(X))=0\), must satisfy \(A(X,y(X))=p(X)\).
+The least allowable \(M\) is denoted by \(\nu(p)\).
+\end{definition}
+
+The branch is allowed to be a formal algebraic power series. Its
+critical value is required to be polynomial, and its degree bound is
+a separate promise. Local regularity does not imply regular
+continuation to every external basepoint.
+
+\begin{proposition}[Circuit simulations; recalled]\label{prop:simulations}
+A division-free \(s\)-gate circuit gives \(\nu(p)\le2s\).
+Conversely, if \(\deg p\le d\) and \(p\) has an \(M\)-auxiliary regular
+cubic realization, then
+\[
+\size(p)=O\bigl((N+M+1)^4(d+1)^2\bigr).
+\]
+\end{proposition}
+\begin{proof}
+Order circuit gates as \(z_i=f_i(X,z_{<i})\), where each \(f_i\) is
+affine or the product of two earlier wires. The cubic action
+\[
+A=z_s+\sum_{i=1}^s\lambda_i\bigl(z_i-f_i(X,z_{<i})\bigr)
+\]
+has \(2s\) auxiliary variables. The multiplier equations impose the
+gate relations. With \(J=\partial(z-f)/\partial z\), the remaining
+equations are \(e_s+J^{\mathsf T}\lambda=0\). Since \(J\) is unit
+triangular, all states are uniquely determined. The auxiliary Hessian
+is
+\[
+\begin{pmatrix}B&J^{\mathsf T}\\J&0\end{pmatrix}.
+\]
+Its kernel is zero: its second block equation gives \(Ju=0\), hence
+\(u=0\), and then \(J^{\mathsf T}v=0\) gives \(v=0\). The critical
+value is the circuit output.
+
+For the converse, shift \(Y=y_0+u\) and write
+\[
+A_Y(X,y_0+u)=Hu+EX+Q(X,u),
+\]
+where \(Q\) is homogeneous quadratic in the joint variables.
+Substitute \(X\mapsto tX\) and compute
+\(u(t)=\sum_{j=1}^d u_j(X)t^j\bmod t^{d+1}\) successively:
+\[
+u_1=-H^{-1}EX,\qquad
+u_j=-H^{-1}[t^j]Q(tX,u(t))\quad(j\ge2).
+\]
+Every factor has positive \(t\)-order, so only earlier \(u_i\) occur
+on the right. The number of quadratic coefficient entries is
+\(O(M(N+M+1)^2)\); truncated convolutions through degree \(d\) require
+polynomially many operations, bounded conservatively by the displayed
+quantity. Evaluate \(A(tX,y_0+u(t))\) in the same truncated ring.
+Its coefficients equal those of \(p(tX)\). Since \(\deg p\le d\),
+summing them recovers \(p(X)\) exactly.
+\end{proof}
+
+Thus, for polynomially bounded \(N,d\), a polynomial bound on \(\nu\)
+is equivalent to membership in VP. This is the reason a universal
+bound on \(\nu\) must preserve much more than determinants or linear
+state systems.
+
+\begin{lemma}[Invertible external coordinates]\label{lem:coordinates}
+If \(S\in\mathrm{GL}_N(\K)\), then
+\[
+\nu(p(SX))=\nu(p(X)).
+\]
+\end{lemma}
+\begin{proof}
+Replace \(A(X,Y)\) by \(A(SX,Y)\). Its degree and auxiliary Hessian
+at \((0,y_0)\) are unchanged, proving one inequality. Apply the same
+argument to \(S^{-1}\) for the reverse inequality.
+\end{proof}
+
+\begin{lemma}[Sums and nonzero scalar multiples]\label{lem:sums}
+For polynomials \(f,g\) in the same external variables and \(c\ne0\),
+\[
+\nu(f+g)\le\nu(f)+\nu(g),\qquad \nu(cf)=\nu(f).
+\]
+\end{lemma}
+\begin{proof}
+For the sum, add realizing potentials with disjoint auxiliary
+variables. The stationary equations separate and the auxiliary
+Hessian is block diagonal. For a nonzero scalar multiple, multiply
+the potential by \(c\); stationarity is unchanged and the Hessian
+is multiplied by \(c\). Applying the same argument to \(c^{-1}\)
+gives equality.
+\end{proof}
+
+\section{A common quadratic space for all Taylor layers}
+\label{sec:joint}
+
+\subsection{Normal form and one ideal for the complete output}
+
+\begin{lemma}[Cubic normal form]\label{lem:normal}
+Every realization in Definition~\ref{def:model} admits an affine
+change of auxiliary coordinates, without increasing \(M\), in which
+\begin{equation}\label{eq:normal}
+A(X,u)=a(X)+q(X)^{\mathsf T}u+
+\frac12u^{\mathsf T}(H+B(X))u+\frac16 C(u,u,u).
+\end{equation}
+Here \(\deg a\le3\), \(q_1,\ldots,q_M\) are homogeneous quadrics,
+\(B(X)\) is a symmetric matrix of homogeneous linear forms, \(C\) is
+a constant symmetric trilinear form, and the stationary branch is
+\(u(X)=O(X^2)\).
+\end{lemma}
+\begin{proof}
+Put \(E=A_{YX}(0,y_0)\) and set
+\[
+Y=y_0-H^{-1}EX+u.
+\]
+The transformed \(u\)-gradient vanishes at the origin, and its mixed
+\(uX\)-Hessian is \(E-HH^{-1}E=0\). Separate the resulting cubic
+polynomial according to its \(u\)-degree. The part linear in \(u\)
+has no constant or linear \(X\)-terms, so its coefficient is a vector
+of homogeneous quadrics. The coefficient of \(u^2\) is its constant
+Hessian plus a matrix linear in \(X\); the coefficient of \(u^3\) is
+constant. These are exactly the terms in \eqref{eq:normal}.
+The first derivative of the implicit branch at the origin vanishes
+because the mixed Hessian does.
+\end{proof}
+
+The stationary equation in this normal form is
+\begin{equation}\label{eq:state}
+Hu+q+Bu+\frac12C(u,u)=0,
+\end{equation}
+where \(v^{\mathsf T}C(u,u)=C(v,u,u)\). If
+\(u=\sum_{s\ge2}u_s\) is its homogeneous expansion, then
+\begin{align}
+u_2&=-H^{-1}q,\label{eq:u2}\\
+u_s&=-H^{-1}\left(Bu_{s-1}
++\frac12\sum_{\substack{i+j=s\\i,j\ge2}}C(u_i,u_j)\right)
+\qquad(s\ge3).\label{eq:recursion}
+\end{align}
+These formulas retain the shared nonlinear generator. They are not
+a finite-dimensional linear Hankel representation.
+
+\begin{theorem}[One quadratic ideal for every output layer]
+\label{thm:ideal}
+If \(p\) has a regular cubic realization with \(M\) auxiliaries,
+there exist homogeneous quadrics \(q_1,\ldots,q_M\) such that
+\begin{equation}\label{eq:ideal}
+p-p_{\le3}\in(q_1,\ldots,q_M)^2\subseteq\K[X].
+\end{equation}
+In particular, the same quadratic generators work for every
+homogeneous component of degree at least four.
+\end{theorem}
+\begin{proof}
+Let \(I=(q_1,\ldots,q_M)\) be obtained from
+Lemma~\ref{lem:normal}. Equations \eqref{eq:u2}--\eqref{eq:recursion}
+show inductively that every coordinate of every \(u_s\) belongs to
+\(I\): subsequent terms are linear-form multiples of previous
+coordinates or products of previous coordinates.
+
+In the critical value of \eqref{eq:normal}, every term of \(p-a\)
+therefore lies in \(I^2\), coefficient by coefficient. All these
+terms have degree at least four, so \(a=p_{\le3}\).
+Because \(I^2\) is homogeneous, each finite-degree component belongs
+to the polynomial ideal \(I^2\), using only finitely many \(u_s\).
+The value \(p\) is polynomial, so summing its finitely many components
+gives \eqref{eq:ideal} in \(\K[X]\), not merely in its completion.
+\end{proof}
+
+Equivalently, there are polynomial coefficients \(b_{ij}(X)\) with
+\(\deg b_{ij}\le d-4\), when \(d\ge4\), such that
+\begin{equation}\label{eq:ideal-coefficients}
+p-p_{\le3}=\sum_{i,j=1}^M q_iq_jb_{ij}(X).
+\end{equation}
+The existence statement does not charge the circuit complexity of
+the \(b_{ij}\). This loss of information will be decisive.
+
+\subsection{The joint inequality}
+
+\begin{definition}[Common quadratic-ideal-square width]
+For a family \(\mathcal G\) of polynomials having no homogeneous
+components below degree four, define
+\[
+\rho_2(\mathcal G)=
+\min\{\dim W:W\subseteq\K[X]_2,\ \mathcal G\subseteq(W)^2\},
+\]
+where \((W)\) is the ideal generated by \(W\).
+\end{definition}
+
+Fix a polynomial matrix \(C(T)\in\K[T]^{N\times N}\) whose entries
+have degree at most \(R\). It may be non-diagonal and may be singular
+at selected nodes. Define
+\[
+h_{t,j}(X)=[z^j]p(C(t+z)X),\qquad
+g_{t,j}=h_{t,j}-(h_{t,j})_{\le3}.
+\]
+The curve is homogeneous linear in the external variables and
+preserves the origin. The additional normalization \(C(0)=I\) is
+compatible with the theorem but is not required.
+
+\begin{theorem}[All nodes and all orders share a bounded quadratic space]
+\label{thm:joint}
+For every such \(C(T)\),
+\begin{equation}\label{eq:main-joint}
+\boxed{\quad
+\rho_2\bigl(\{g_{t,j}:t\in\K,\ j\ge0\}\bigr)
+\le(2R+1)\nu(p).
+\quad}
+\end{equation}
+In particular, the right side is independent of the number of
+Taylor nodes and the retained Taylor length.
+\end{theorem}
+\begin{proof}
+Use an \(M\)-auxiliary realization and its common quadrics from
+Theorem~\ref{thm:ideal}. Expand
+\[
+q_i(C(T)X)=\sum_{\ell=0}^{2R}q_{i,\ell}(X)T^\ell,
+\qquad
+W=\Span_{\K}\{q_{i,\ell}:1\le i\le M,\ 0\le\ell\le2R\}.
+\]
+Every \(q_{i,\ell}\) is homogeneous quadratic and
+\(\dim W\le(2R+1)M\). Substitute \(C(T)X\) into
+\eqref{eq:ideal-coefficients}. The resulting polynomial belongs to
+\((W)^2\K[T,X]\). Every ordinary coefficient in \(T\), and every
+Taylor coefficient at every scalar \(t\), still belongs to \((W)^2\).
+Homogeneous linear substitution preserves \(X\)-degree, so subtracting
+the degree-at-most-three part gives exactly \(g_{t,j}\).
+Minimize over realizations.
+\end{proof}
+
+This is a joint statement about the complete family, not the sum of
+separate ranks. It is output-defined once the deformation is fixed:
+the minimization ranges over quadratic spaces in the external
+variables, without referring to a chosen realization.
+
+If \(\deg p\le d\), the family has a finite encoding.
+The polynomial \(p(C(T)X)\) has \(T\)-degree at most \(dR\), so every
+Taylor coefficient is a scalar linear combination of its \(dR+1\)
+ordinary coefficients. Conversely, a Hermite collection whose total
+multiplicity is at least \(dR+1\) determines all ordinary coefficients.
+Indeed, a degree-at-most-\(dR\) polynomial vanishing to those
+multiplicities is divisible by their product and must be zero; the
+corresponding linear map is injective and has a linear left inverse.
+Ideal membership is preserved under scalar linear combinations.
+Thus the same common-ideal condition can be tested on a complete
+finite coefficient collection.
+
+For several curves \(C_\alpha(T)\) with degrees \(R_\alpha\), the
+same proof gives
+\[
+\rho_2(\text{their combined responses})
+\le\nu(p)\sum_\alpha(2R_\alpha+1).
+\]
+It does not produce one fixed quadratic space for arbitrary translated
+external basepoints. Nor does it apply unchanged to nonlinear
+external substitutions: even \(p_{\le3}(\Theta)\) can then contribute
+higher external degrees.
+
+\subsection{A universal polynomial ceiling}
+
+\begin{proposition}[Ambient quadratic-space ceiling]\label{prop:ceiling}
+Every family \(\mathcal G\) in the definition of \(\rho_2\) satisfies
+\begin{equation}\label{eq:ceiling}
+\boxed{\rho_2(\mathcal G)\le D_2=\binom{N+1}{2}.}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take \(W=\K[X]_2\). If \(\mathfrak m=(X_1,\ldots,X_N)\), then
+\((W)=\mathfrak m^2\), so \((W)^2=\mathfrak m^4\).
+Every monomial of total degree at least four belongs to
+\(\mathfrak m^4\); hence so does every member of \(\mathcal G\).
+\end{proof}
+
+Combining the two bounds gives
+\[
+\rho_2(\mathcal G)\le
+\min\left\{(2R+1)\nu(p),\binom{N+1}{2}\right\}.
+\]
+For \(\per_n\), \(N=n^2\). The certified lower bound
+\(\nu(\per_n)\ge\rho_2/(2R+1)\) can therefore never exceed a quantity
+of order \(n^4\). Increasing the number of responses cannot remove
+this ceiling. The missing resource is the shared construction of the
+coefficient polynomials in \eqref{eq:ideal-coefficients}, or some
+strictly stronger compatibility structure.
+
+\begin{corollary}[Singular-locus calibration]\label{cor:singular}
+If \(p\ne0\) is homogeneous of degree at least four, then, over an
+algebraic closure,
+\[
+\nu(p)\ge\codim\Sing(p).
+\]
+Moreover,
+\[
+\nu\left(\sum_{i=1}^N X_i^4\right)=N.
+\]
+\end{corollary}
+\begin{proof}
+If \(p\in I^2\), both \(p\) and all its first derivatives vanish on
+\(V(I)\). Thus \(V(I)\subseteq\Sing(p)\). An ideal generated by \(M\)
+elements has height at most \(M\), giving
+\(\codim\Sing(p)\le\codim V(I)\le M\).
+For \(\sum_iX_i^4\), the gradient vanishes only at the origin, so the
+lower bound is \(N\). The action
+\[
+A(X,Y)=\sum_{i=1}^N\left(Y_iX_i^2-\frac14Y_i^2\right)
+\]
+has stationary branch \(Y_i=2X_i^2\), Hessian \(-I_N/2\), and the
+required value, proving the matching upper bound.
+\end{proof}
+
+The height bound used here is the standard generalized principal
+ideal theorem. Related singular-locus bounds for affine determinantal
+representations have different hypotheses and quantifiers
+\cite{AlperBogartVelasco}; they are not being substituted for this proof.
+
+\section{The exact degree-four invariant}
+\label{sec:gram}
+
+Multiplying \eqref{eq:state} by \(u^{\mathsf T}\) gives two useful
+critical-value identities:
+\begin{equation}\label{eq:value}
+p-a=-\frac12u^{\mathsf T}(H+B)u-\frac13C(u,u,u)
+=\frac12q^{\mathsf T}u-\frac1{12}C(u,u,u).
+\end{equation}
+Taking its degree-four component and using \(u_2=-H^{-1}q\) gives
+\begin{equation}\label{eq:quartic}
+p_4=-\frac12q^{\mathsf T}H^{-1}q.
+\end{equation}
+
+Let \(v_2(X)\) list the \(D_2\) quadratic monomials. Define
+\[
+\gamma(f)=\min\{\rk G:G=G^{\mathsf T},\ f=v_2^{\mathsf T}Gv_2\}
+\qquad(f\in\K[X]_4).
+\]
+The minimization is over the entire symmetric Gram fiber. There is
+no positivity restriction. Over \(\C\), it is the minimum number of
+squares of homogeneous quadrics; over \(\R\), weighted squares of
+both signs are allowed. The Gram correspondence is classical
+\cite{GramSpectrahedra}.
+
+\begin{theorem}[Exact quartic critical-value complexity]\label{thm:gram}
+For every polynomial \(p=a_{\le3}+f_4\) of degree at most four,
+\begin{equation}\label{eq:exact-gram}
+\boxed{\nu(p)=\gamma(f_4).}
+\end{equation}
+\end{theorem}
+\begin{proof}
+For an \(M\)-state realization, write \(q=Pv_2\). By
+\eqref{eq:quartic},
+\[
+G=-\frac12P^{\mathsf T}H^{-1}P
+\]
+is a Gram matrix of \(f_4\) of rank at most \(M\).
+Thus \(\gamma(f_4)\le\nu(p)\).
+
+Conversely, a rank-\(r\) symmetric Gram matrix has a congruence
+factorization \(G=P^{\mathsf T}DP\), where \(D\) is an invertible
+symmetric \(r\times r\) matrix. Put \(q=Pv_2\) and take
+\[
+A(X,Y)=a(X)+q(X)^{\mathsf T}Y-\frac14Y^{\mathsf T}D^{-1}Y.
+\]
+Its auxiliary Hessian is \(-D^{-1}/2\), and its stationary branch is
+\(Y=2Dq\). Its value is \(a+q^{\mathsf T}Dq=p\), giving
+\(\nu(p)\le r\). For \(r=0\), simply take \(A=a\).
+\end{proof}
+
+\begin{example}[One auxiliary, maximal middle catalecticant]
+\label{ex:one-state-rank}
+Put \(q(X)=\sum_iX_i^2\). The action
+\[
+A(X,y)=yq(X)-\frac14y^2
+\]
+has critical value \(q^2\), so \(\nu(q^2)=1\). Nevertheless,
+\[
+\partial_i\partial_j(q^2)=8X_iX_j+4\delta_{ij}q.
+\]
+Off-diagonal quadratic monomials occur independently. On the
+diagonal-square span, the coefficient matrix is
+\(8I_N+4\mathbf1\mathbf1^{\mathsf T}\), with eigenvalues \(8\)
+and \(8+4N\). It is invertible in characteristic zero. Consequently
+\[
+\rk\Cat_2(q^2)=\binom{N+1}{2}.
+\]
+The same quartic has a rank-one Gram representation and a
+full-rank canonical catalecticant.
+\end{example}
+
+The fourth-derivative identity in Appendix~\ref{app:derivatives}
+explains this phenomenon: three pairing channels share the same
+state space, and their symmetrization need not have state-bounded
+middle flattening rank.
+
+\begin{remark}[A generic but polynomial-scale lower bound]
+The variety of symmetric \(D_2\times D_2\) matrices of rank at most
+\(r\) has dimension \(r(2D_2-r+1)/2\). Its linear image under the
+Gram map has at most that dimension. Thus a generic quartic requires
+\[
+\frac{r(2D_2-r+1)}2\ge\binom{N+3}{4},
+\]
+and therefore
+\[
+\nu(p)\ge
+\left(\frac{1-\sqrt{2/3}}2-o(1)\right)N^2.
+\]
+This uses the standard dimension formula, obtained by choosing an
+\(r\)-dimensional image and a nondegenerate symmetric form on it.
+It neither produces an explicit hard family nor exceeds the
+quadratic ambient ceiling.
+\end{remark}
+
+\section{One VP polynomial matches many families of low-rank row jets}
+\label{sec:simultaneous}
+
+We now permit arbitrary row curves, not only idempotent projection
+paths. A prescribed subspace \(E\subseteq\C^n\) constrains the image
+of the constant matrix of the curve. All higher curve coefficients
+are arbitrary. The resulting imitation holds for every such curve
+simultaneously.
+
+\begin{theorem}[Simultaneous imitation along thickened row-image spaces]
+\label{thm:imitation}
+Let \(E_1,\ldots,E_Q\subseteq\C^n\) be fixed linear subspaces of
+dimensions at most \(r\), where \(1\le r<n\), and let
+\(1\le J\le n+1\). Define
+\[
+D_{n,r,J}=
+\sum_{k=0}^{J-1}
+\binom{n-k+r-1}{r-1}\binom{n-r+k-1}{k}.
+\]
+There is a homogeneous degree-\(n\) polynomial
+\(f_{\mathrm{sim}}(X)\) in the \(n^2\) matrix variables with the
+following property: for every \(\alpha\) and every formal matrix
+curve \(C(z)\in\C[[z]]^{n\times n}\) such that
+\(\im C(0)\subseteq E_\alpha\),
+\begin{equation}\label{eq:imitation}
+f_{\mathrm{sim}}(C(z)X)
+\equiv\per_n(C(z)X)\pmod {z^J}.
+\end{equation}
+The same polynomial works for all these curves, and
+\begin{equation}\label{eq:imitation-cost}
+\size(f_{\mathrm{sim}})
+=O\left(Qn^3+
+QD_{n,r,J}(r+J)(n+1)^r2^J\right).
+\end{equation}
+For fixed \(r,J\) and polynomially bounded \(Q\), this gives a VP
+family with polynomial \(\nu\).
+\end{theorem}
+
+\begin{proof}
+We first solve all compatibility constraints in a smaller homogeneous
+polynomial space, then bound the cost of polarizing its selected
+representative.
+
+\paragraph{Step 1: polarization.}
+Let \(V=\C[a_1,\ldots,a_n]_n\), and define
+\[
+\Pi(v)(X)=[t_1\cdots t_n]v(Xt).
+\]
+For \(v_*=a_1\cdots a_n\),
+\begin{equation}\label{eq:polar-equivariance}
+\Pi(v_*)=\per_n(X),\qquad
+\Pi(v)(CX)=\Pi(v\circ C)(X).
+\end{equation}
+The first identity follows by choosing each \(t_j\) once in the
+product; the choices are precisely the permutations. The second
+is substitution. The map \(\Pi\) is injective, since
+\[
+\Pi(v)(a\mathbf1^{\mathsf T})
+=[t_1\cdots t_n]v(a)(t_1+\cdots+t_n)^n=n!v(a).
+\]
+
+\paragraph{Step 2: the orthogonal complement of a thickened
+subspace ideal.}
+Let \(I(E)\) be the ideal generated by the linear forms vanishing on
+\(E\). Equip \(V\) with the positive Hermitian Fischer inner product,
+linear in its first entry,
+\begin{equation}\label{eq:fischer}
+\left\langle\sum_\gamma f_\gamma a^\gamma,
+\sum_\gamma g_\gamma a^\gamma\right\rangle_F
+=\sum_{|\gamma|=n}\gamma!f_\gamma\overline{g_\gamma}.
+\end{equation}
+Write \(V_1=\C[a]_1\), and put
+\[
+U_E=\{\ell_{\overline e}:e\in E\}\subseteq V_1,
+\qquad \ell_b(a)=b^{\mathsf T}a.
+\]
+Thus the coefficient-vector space of \(U_E\) is \(\overline E\).
+We claim that
+\begin{equation}\label{eq:thickening-complement}
+\mathcal F_{E,J}:=(I(E)^J\cap V)^\perp
+=\Sym^{n-J+1}(U_E)\cdot\Sym^{J-1}(V_1),
+\end{equation}
+where the product denotes the linear span of products.
+
+To verify this, choose an orthonormal basis
+\(e_1,\ldots,e_s\) of \(E\) and extend it to an orthonormal basis
+of \(\C^n\). Let \(\ell_i(a)=e_i^*a\).
+The Fischer product is unchanged by this unitary coordinate change.
+Indeed,
+\[
+\langle\ell_b^n,\ell_c^n\rangle_F
+=n!(b^{\mathsf T}\overline c)^n,
+\]
+and this expression is unchanged by unitary substitution. Pure
+\(n\)-th powers span \(V\), as follows by inclusion-exclusion
+polarization of products of linear forms. Hence the same invariance
+holds on all of \(V\).
+
+In the \(\ell\)-coordinates, \(I(E)\) is generated by
+\(\ell_{s+1},\ldots,\ell_n\). Its \(J\)-th power in degree \(n\)
+is spanned by monomials having at least \(J\) factors among these
+last \(n-s\) variables. Fischer orthogonality shows that its
+orthogonal complement is spanned by the remaining monomials,
+which have at least \(n-J+1\) factors in \(U_E\). This is exactly
+\eqref{eq:thickening-complement}.
+
+For \(s\ge1\), its dimension is
+\[
+\dim\mathcal F_{E,J}
+=\sum_{k=0}^{J-1}
+\binom{n-k+s-1}{s-1}\binom{n-s+k-1}{k}.
+\]
+If \(s<r\), enlarge \(E\) to an \(r\)-dimensional space; the
+right side of \eqref{eq:thickening-complement} only increases.
+Thus we may assume that every prescribed space has dimension
+exactly \(r\), and then the dimension is \(D_{n,r,J}\).
+This enlargement also covers zero-dimensional prescribed spaces.
+
+\paragraph{Step 3: one vector matches all the ideals.}
+Set
+\[
+S=\sum_{\alpha=1}^Q\mathcal F_{E_\alpha,J},
+\qquad
+v_0=\operatorname{proj}_S(v_*).
+\]
+Since \(S\) is finite-dimensional and the inner product is positive
+Hermitian, the orthogonal projection exists. Its residual satisfies
+\begin{equation}\label{eq:common-residual}
+v_*-v_0\in S^\perp
+=\bigcap_{\alpha=1}^Q(I(E_\alpha)^J\cap V).
+\end{equation}
+Suppose \(\im C(0)\subseteq E_\alpha\). Every linear generator
+\(\ell\) of \(I(E_\alpha)\) obeys
+\[
+\ell(C(z)a)=O(z),
+\]
+because \(\ell(C(0)a)=0\). A product of \(J\) such generators is
+therefore divisible by \(z^J\); so is any member of \(I(E_\alpha)^J\)
+after the same substitution. Equation \eqref{eq:common-residual}
+implies
+\[
+(v_*-v_0)(C(z)a)\equiv0\pmod {z^J}.
+\]
+Apply \(\Pi\) and \eqref{eq:polar-equivariance}.
+The single polynomial \(f_{\mathrm{sim}}=\Pi(v_0)\) satisfies
+\eqref{eq:imitation} for every permitted curve. No idempotence,
+orthogonality, or commutativity of the curve matrices was assumed.
+
+\paragraph{Step 4: a small spanning list with bounded factor types.}
+For each \(E_\alpha\), choose bases
+\(\ell_1,\ldots,\ell_r\) of \(U_{E_\alpha}\) and
+\(w_1,\ldots,w_{n-r}\) of its orthogonal complement in \(V_1\).
+A basis of \(\mathcal F_{E_\alpha,J}\) consists of
+\begin{equation}\label{eq:projection-basis}
+b_{\mu,\beta}=
+\ell_1^{\mu_1}\cdots\ell_r^{\mu_r}
+w_1^{\beta_1}\cdots w_{n-r}^{\beta_{n-r}},
+\qquad |\mu|+|\beta|=n,\quad|\beta|<J.
+\end{equation}
+The union of these bases spans \(S\) and has at most
+\(QD_{n,r,J}\) members. The vector \(v_0\) is a linear combination
+of that many members; its coefficients are allowed complex circuit
+constants.
+
+\paragraph{Step 5: polarizing each basis member is cheap.}
+List the distinct linear factors of one basis member as
+\(\lambda_1,\ldots,\lambda_e\), of multiplicities
+\(m_1,\ldots,m_e\), where \(\sum_a m_a=n\) and \(e\le r+J-1\).
+Set \(A_{aj}(X)=\lambda_a(X_{:j})\). Then
+\begin{equation}\label{eq:factorial-polarization}
+\Pi(b)(X)=
+\left(\prod_{a=1}^e m_a!\right)
+[u_1^{m_1}\cdots u_e^{m_e}]
+\prod_{j=1}^n\left(\sum_{a=1}^e A_{aj}(X)u_a\right).
+\end{equation}
+For each assignment of the columns to factor types, there are
+\(\prod_a m_a!\) bijections between the identical factors and the
+columns assigned to them. This proves the factorial.
+
+For \(0\le\gamma_a\le m_a\), let \(R_j(\gamma)\) be the coefficient
+of \(u^\gamma\) after the first \(j\) columns. Only \(|\gamma|=j\)
+is relevant, and
+\[
+R_j(\gamma)=
+\sum_{\substack{1\le a\le e\\\gamma_a>0}}
+A_{aj}(X)R_{j-1}(\gamma-e_a),\qquad R_0(0)=1.
+\]
+Each vector \(\gamma\) occurs at its unique level \(j=|\gamma|\).
+The total number of states over all levels is therefore at most
+\[
+\prod_{a=1}^e(m_a+1)
+\le(n+1)^r\prod_{\beta_b>0}(\beta_b+1)
+\le(n+1)^r2^{|\beta|}
+\le(n+1)^r2^{J-1}.
+\]
+Every state costs \(O(r+J)\) operations. For each prescribed space,
+all \(n\) basis linear forms evaluated on all \(n\) columns can be
+shared at cost \(O(n^3)\). Summing the at most \(QD_{n,r,J}\)
+basis polarizations gives \eqref{eq:imitation-cost}.
+
+For fixed \(r,J\), \(D_{n,r,J}=n^{O(r+J)}\), so polynomial \(Q\)
+gives polynomial size. Proposition~\ref{prop:simulations} supplies
+the cubic realization.
+\end{proof}
+
+\begin{corollary}[Noncommuting projection paths]\label{cor:projections}
+Let \(P_1,\ldots,P_Q\) be idempotent \(n\times n\) matrices of ranks
+at most \(r<n\), with no assumption that they commute. The same
+cost bound yields one \(f_{\mathrm{sim}}\) satisfying
+\[
+f_{\mathrm{sim}}\bigl((P_\alpha+z(I-P_\alpha))X\bigr)
+\equiv
+\per_n\bigl((P_\alpha+z(I-P_\alpha))X\bigr)
+\pmod {z^J}
+\]
+for every \(\alpha\).
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:imitation} with \(E_\alpha=\im P_\alpha\).
+\end{proof}
+
+The stronger theorem also allows arbitrary higher coefficients in
+each row curve. Right multiplication by a formal matrix \(B(z)\)
+with no negative powers preserves the congruence, by substituting
+\(X\mapsto XB(z)\) into it. No general action on all \(n^2\) variables
+is asserted: the row-action structure is essential to
+\eqref{eq:polar-equivariance}.
+
+\paragraph{What this excludes.}
+A test depending only on the specified short responses and accepting
+every polynomial-size output on those same prescribed row-image
+spaces must also accept permanent: \(f_{\mathrm{sim}}\) has exactly
+those data, even over all the permitted curves. This is a joint
+completion, not a separate easy output for each path.
+It does not exclude lower bounds smaller than the explicit simulation
+cost, growing \(r\) or \(J\), superpolynomially many prescribed
+spaces, or other deformation geometries.
+At \(J=n+1\), \(\mathcal F_{E,J}=V\) and its dimension is already
+\(\binom{2n-1}{n}\); the construction then need not be efficient.
+If selecting the spaces uses extra information about the full output,
+that information is not included in this limitation.
+
+\paragraph{Geometric interpretation and constructivity.}
+For rank one, \(\mathcal F_{E,J}\) is the affine cone over an
+osculating space of the degree-\(n\) Veronese embedding. This is a
+standard interpolation and apolarity setting \cite{VeroneseOsculating};
+no priority attribution for Theorem~\ref{thm:imitation} is intended.
+Appendix~\ref{app:gram-computation} explains how to compute the
+projection coefficients by a small Gram system in the fixed-parameter
+regime. The nonuniform theorem requires only their existence.
+
+\section{A sparse VP polynomial matches jets on the entire rank-one variety}
+\label{sec:rank-one-design}
+
+The preceding construction selected finitely many row-image spaces.
+For rank one, a different construction removes that restriction and
+also removes the row-action restriction. Its basic object is a
+weighted collection of permutations with prescribed partial-matching
+marginals.
+
+\begin{theorem}[All rank-one basepoints and all ordinary short jets]
+\label{thm:rank-one}
+Let \(1\le J\le n+1\), and put
+\[
+L_{n,J}=\sum_{h=0}^{J-1}\binom nh^2h!.
+\]
+There are a set \(\mathcal S\subseteq\mathfrak S_n\) of at most
+\(L_{n,J}\) permutations and nonnegative rational numbers
+\(w_\sigma\), \(\sigma\in\mathcal S\), such that
+\[
+f_{1,J}(X)=
+\sum_{\sigma\in\mathcal S}w_\sigma
+\prod_{i=1}^n X_{i,\sigma(i)}
+\]
+has the following properties:
+\begin{enumerate}
+\item For every multi-index \(\alpha\) with \(|\alpha|<J\) and every
+matrix \(Y\) of rank at most one,
+\[
+\partial^\alpha f_{1,J}(Y)=\partial^\alpha\per_n(Y).
+\]
+\item For every formal matrix curve \(B(z)\) with
+\(\rk B(0)\le1\),
+\[
+f_{1,J}(B(z))\equiv\per_n(B(z))\pmod {z^J}.
+\]
+\item It has a monotone arithmetic circuit of size \(O(nL_{n,J})\).
+For fixed \(J\), this is a VP family, with polynomial \(\nu\).
+\end{enumerate}
+The assertions hold in characteristic zero. Here nonnegative refers
+to the chosen rational constants in their usual real ordering.
+\end{theorem}
+\begin{proof}
+We construct the weights first, verify their derivative data, and
+then account for the resulting circuit.
+
+\paragraph{Step 1: a small weighted permutation design.}
+A partial matching of size \(h\) is an injection
+\(\tau:S\hookrightarrow[n]\) with \(S\subseteq[n]\) and \(|S|=h\).
+There are \(\binom nh^2h!\) such matchings. Form a matrix with rows
+indexed by all partial matchings of sizes \(h<J\), columns indexed
+by permutations, and entry
+\[
+A_{\tau,\sigma}=
+\begin{cases}1,&\sigma|_S=\tau,\\0,&\text{otherwise}.\end{cases}
+\]
+The all-one vector of permutation weights satisfies
+\begin{equation}\label{eq:matching-marginal}
+\sum_{\sigma\supseteq\tau}w_\sigma=(n-h)!
+\qquad(|\tau|=h<J),
+\end{equation}
+because exactly \((n-h)!\) permutations extend \(\tau\).
+
+We can retain these equations with at most \(L_{n,J}\) positive
+weights. Start with all weights equal to one. Whenever the supported
+columns are linearly dependent, choose a nonzero rational dependence
+\(c\) among them. The empty-matching row consists entirely of ones,
+so \(\sum_\sigma c_\sigma=0\). Consequently \(c\) has both positive
+and negative entries. Put
+\[
+\varepsilon=\min_{c_\sigma>0}\frac{w_\sigma}{c_\sigma},
+\qquad w'_\sigma=w_\sigma-\varepsilon c_\sigma.
+\]
+All new weights are nonnegative rational numbers, all equations are
+preserved, and at least one positive weight becomes zero. Repeating
+this finite procedure leaves linearly independent supported columns.
+Their number is at most the row count \(L_{n,J}\), proving the
+required design.
+
+\paragraph{Step 2: ordinary derivatives at rank one.}
+Every monomial of both \(f_{1,J}\) and \(\per_n\) contains one
+variable from each row and from each column. A derivative using a
+variable twice, or two variables from the same row or column,
+therefore annihilates both polynomials. Every remaining derivative
+of order \(h\) corresponds to a partial matching
+\(\tau:S\hookrightarrow[n]\).
+
+Write \(Y=uv^{\mathsf T}\). For such a derivative,
+\[
+\begin{aligned}
+\partial_\tau f_{1,J}(uv^{\mathsf T})
+&=\sum_{\sigma\supseteq\tau}w_\sigma
+\prod_{i\notin S}u_i v_{\sigma(i)}\\
+&=\left(\sum_{\sigma\supseteq\tau}w_\sigma\right)
+\left(\prod_{i\notin S}u_i\right)
+\left(\prod_{j\notin\tau(S)}v_j\right).
+\end{aligned}
+\]
+The final product is independent of the extending permutation.
+Equation \eqref{eq:matching-marginal} makes this equal to
+\(\partial_\tau\per_n(uv^{\mathsf T})\). The calculation is a
+polynomial identity in \(u,v\), so it includes the zero matrix and
+symbolic rank-one basepoints.
+
+\paragraph{Step 3: arbitrary curves.}
+Put \(F=f_{1,J}-\per_n\), \(Y=B(0)\), and \(Z(z)=B(z)-Y\).
+The multivariate Taylor identity is
+\[
+F(Y+Z)=\sum_\alpha
+\frac{\partial^\alpha F(Y)}{\alpha!}Z^\alpha.
+\]
+All terms with \(|\alpha|<J\) vanish, and all remaining terms have
+\(z\)-order at least \(J\), because every coordinate of \(Z(z)\)
+has positive order. This proves the curve statement without
+restrictions on the higher coefficients or on the type of matrix
+deformation.
+
+\paragraph{Step 4: cost.}
+Each supported permutation monomial uses \(n-1\) multiplications.
+Its nonnegative weight and the final sum use \(O(1)\) operations
+per term. Thus \(\size(f_{1,J})=O(nL_{n,J})\), using only addition,
+multiplication, variables, and nonnegative rational constants.
+For fixed \(J\), \(L_{n,J}=n^{O(J)}\); the circuit-to-cubic
+simulation proves the last assertion.
+\end{proof}
+
+\begin{remark}[A sharper support count]
+It is enough to impose only the marginals of size \(k=J-1\), so
+the support can be bounded by
+\[
+\binom nk^2k!.
+\]
+Indeed, fix a smaller matching \(\tau:S\hookrightarrow[n]\) of size
+\(h<k\) and a fixed \(k\)-element row set containing \(S\). Sum the
+size-\(k\) equations over all extensions of \(\tau\) on that row
+set. Each permutation extending \(\tau\) is counted once. There
+are \((n-h)!/(n-k)!\) such matching extensions, giving the required
+right side \((n-h)!\). For the nonnegative support reduction, every
+permutation column has the same positive sum \(\binom nk\);
+hence every column dependence again has total coefficient zero.
+The preceding elimination proof applies verbatim.
+\end{remark}
+
+\begin{example}[Values and first derivatives with a cyclic design]
+For \(J=2\), index rows and columns modulo \(n\). The explicit
+polynomial
+\[
+f_{1,2}(X)=(n-1)!\sum_{s=0}^{n-1}
+\prod_{i=0}^{n-1}X_{i,i+s}
+\]
+has size \(O(n^2)\). Each matrix position occurs in exactly one
+cyclic permutation, so every one-edge marginal is \((n-1)!\);
+the total weight is \(n!\). It therefore matches the value and
+every first partial derivative of permanent on every rank-one
+matrix. For \(J=1\), the single monomial
+\(n!\prod_iX_{ii}\) already matches all rank-one values.
+\end{example}
+
+\begin{proposition}[The sparse permutation-sum method meets a rank-two
+obstruction]\label{prop:rank-two-support}
+Suppose
+\[
+q(X)=\sum_{\sigma\in\mathcal S}w_\sigma
+\prod_iX_{i,\sigma(i)}
+\]
+agrees with \(\per_n\) on every matrix of rank at most two, with
+arbitrary nonzero weights on its support. Then
+\[
+|\mathcal S|\ge\binom n{\lfloor n/2\rfloor}.
+\]
+This is a support lower bound for the displayed representation,
+not a lower bound for unrestricted arithmetic circuits.
+\end{proposition}
+\begin{proof}
+Substitute \(X_{ij}=u_i a_j+v_i b_j\), which has rank at most two.
+Fix a row set \(I\) of size \(k=\lfloor n/2\rfloor\).
+For every column set \(J\) of size \(k\), compare the coefficient of
+\[
+\prod_{i\in I}u_i\prod_{i\notin I}v_i
+\prod_{j\in J}a_j\prod_{j\notin J}b_j.
+\]
+In \(q\), it is \(\sum_{\sigma\in\mathcal S:\,\sigma(I)=J}w_\sigma\).
+In permanent, it is \(k!(n-k)!\ne0\).
+Thus at least one supported permutation must map \(I\) to each
+possible \(J\). A single permutation has only one image \(\sigma(I)\),
+so at least \(\binom nk\) are needed.
+\end{proof}
+
+The rank-one construction uses the freedom to choose a different
+output with the same local data. It need not preserve every global
+symmetry of permanent. A criterion that also uses such extra global
+information must account for that information explicitly. The
+rank-two support proposition does not establish hardness of the
+rank-two data for general VP outputs.
+
+\subsection{An exact high-order boundary within doubly set-multilinear outputs}
+
+Call a polynomial \emph{doubly set-multilinear} here if every monomial
+contains exactly one variable from each row and exactly one from each
+column. Such a polynomial has the form
+\[
+q(X)=\sum_{\sigma\in\mathfrak S_n}w_\sigma
+\prod_iX_{i,\sigma(i)}.
+\]
+Let \(\mathcal H_{n,k}\) be the affine space of these polynomials whose
+ordinary partial derivatives of every order at most \(k\) agree with
+permanent on the whole rank-at-most-one variety.
+
+\begin{proposition}[Rigidity at the last two nontrivial windows]
+\label{prop:high-window}
+For \(n\ge2\),
+\[
+\mathcal H_{n,n-2}=\per_n+\K\,\det_n,
+\qquad
+\mathcal H_{n,n-1}=\{\per_n\}.
+\]
+\end{proposition}
+\begin{proof}
+The derivative calculation in Theorem~\ref{thm:rank-one} shows that
+membership is equivalent to the partial-matching marginals
+\[
+\sum_{\sigma\supseteq\tau}w_\sigma=(n-h)!
+\qquad(h=|\tau|\le k).
+\]
+Necessity can already be checked at the all-one rank-one matrix;
+sufficiency is the rank-one factorization calculation.
+
+For \(k=n-2\), fix a permutation \(\sigma\) and two rows \(i\ne j\).
+The matching obtained by restricting \(\sigma\) to all other rows
+has exactly two completions: \(\sigma\) and the permutation obtained
+by swapping its values in those two rows. Write the latter as
+\(\sigma\circ(i\,j)\). The marginal equation is
+\[
+w_\sigma+w_{\sigma\circ(i\,j)}=2.
+\]
+With \(a_\sigma=w_\sigma-1\), this becomes
+\(a_{\sigma\circ(i\,j)}=-a_\sigma\).
+Transpositions generate the symmetric group, so
+\[
+a_\sigma=a_{\id}\operatorname{sgn}(\sigma).
+\]
+Hence \(q=\per_n+c\det_n\).
+Conversely, for any partial matching of size at most \(n-2\), at
+least two rows remain unassigned. Swapping their assigned columns
+pairs the completions with opposite signs. The determinant
+coefficients therefore have zero marginal, proving that every
+\(\per_n+c\det_n\) belongs to \(\mathcal H_{n,n-2}\).
+
+For \(k=n-1\), every matching of size \(n-1\) has a unique
+completion. Its marginal forces that permutation weight to be
+one, and therefore \(q=\per_n\).
+\end{proof}
+
+This proposition relies on the stated output class. It does not
+classify arbitrary, non-set-multilinear polynomial completions.
+Define the auxiliary completion cost
+\[
+\eta(n,k)=\min\{\nu(q):q\in\mathcal H_{n,k}\}.
+\]
+The proved endpoints are:
+\[
+\begin{aligned}
+&k\ \text{fixed}:
+&&\eta(n,k)\le O\!\left(n\binom nk^2k!\right),\\
+&k=n-1:
+&&\eta(n,n-1)=\nu(\per_n).
+\end{aligned}
+\]
+For \(k=n-2\), polynomially bounded \(\eta(n,n-2)\) is equivalent,
+at the level of families, to \(\per_n\in\VP\): one direction takes
+\(q=\per_n\); in the other, subtract \(c_n\det_n\) from the
+polynomial-size completion, using the known polynomial-size
+determinant circuit and Proposition~\ref{prop:simulations}.
+More quantitatively, Lemma~\ref{lem:sums} gives
+\[
+\boxed{\quad
+\nu(\per_n)-\nu(\det_n)
+\le\eta(n,n-2)\le\nu(\per_n).
+\quad}
+\]
+Indeed, for every \(q=\per_n+c\det_n\),
+\(\nu(\per_n)\le\nu(q)+\nu(c\det_n)\le\nu(q)+\nu(\det_n)\);
+the upper bound takes \(c=0\).
+By permanent's standard VNP-completeness theorem
+\cite{ValiantAlgebra}, this is equivalent to \(\VP=\VNP\) in the
+usual characteristic-zero setting.
+
+The window \(k=\lceil\log n\rceil\) gives a concrete intermediate
+question: the sparse construction has a quasipolynomial upper bound,
+but no superpolynomial lower bound for \(\eta(n,k)\) is proved here.
+The definition of \(\eta\) is a completion-cost formulation, not an
+independently evaluable lower-bound invariant.
+
+\section{A complete row-collision example}
+\label{sec:collision}
+
+Take \(P=\mathbf1e_1^{\mathsf T}\), an idempotent of rank one.
+Write the first row of \(X\) as \(a\), and put \(Y_i=X_i-a\)
+for \(i\ge2\). The rows of \((P+z(I-P))X\) are
+\[
+a,\quad a+zY_2,\quad\ldots,\quad a+zY_n.
+\]
+Let \(H_k=[z^k]\per_n((P+z(I-P))X)\).
+
+\begin{proposition}[Every collision layer, including the last]
+\label{prop:collision}
+For \(0\le k\le n-1\),
+\begin{equation}\label{eq:collision-formula}
+H_k=(n-k)!
+\sum_{\substack{I\subseteq\{2,\ldots,n\}\\|I|=k}}
+\sum_{\substack{J\subseteq[n]\\|J|=k}}
+\per(Y_{I,J})\prod_{j\notin J}a_j.
+\end{equation}
+In particular,
+\[
+H_0=n!\prod_j a_j,\qquad H_{n-1}=\per_n(SX),
+\]
+where \(S\) has first row \(e_1^{\mathsf T}\) and \(i\)-th row
+\(e_i^{\mathsf T}-e_1^{\mathsf T}\) for \(i\ge2\).
+Consequently
+\[
+\nu(H_{n-1})=\nu(\per_n).
+\]
+For determinant, the entire deformation is
+\[
+\det((P+z(I-P))X)=z^{n-1}\det X.
+\]
+\end{proposition}
+\begin{proof}
+Choose the \(k\) rows whose \(zY_i\) term is used; these form \(I\).
+Choose their assigned columns \(J\). Summing their bijections
+gives \(\per(Y_{I,J})\). All remaining rows equal \(a\), and their
+bijections to the remaining columns give
+\((n-k)!\prod_{j\notin J}a_j\). This proves
+\eqref{eq:collision-formula}.
+
+For \(k=n-1\), expand the permanent of the matrix with rows
+\(a,Y_2,\ldots,Y_n\) along its first row. That matrix is \(SX\).
+Subtracting the first row from every other row preserves determinant,
+so \(\det S=1\); Lemma~\ref{lem:coordinates} gives the equality of
+\(\nu\). Finally, \(P+z(I-P)\) has eigenvalue \(1\) on \(\im P\)
+and eigenvalue \(z\) on \(\ker P\). Its determinant is \(z^{n-1}\).
+\end{proof}
+
+The different lowest responses of determinant and permanent are real,
+but the lowest permanent response is an easy product. The final
+permanent response is exactly the original problem in invertible
+coordinates. This complete calculation is more informative than
+merely observing that row collision distinguishes the polynomials.
+
+\section{Literature boundaries and a necessary degree calibration}
+\label{sec:literature}
+
+\subsection{Determinantal lower bounds are a different model}
+
+The September 2026 OpenAI manuscript proves a cubic lower bound
+for complex border determinantal complexity of permanent
+\cite{OpenAICubic}. In its notation, Theorem 1.1 states
+\[
+\underline{\dc}(\per_m)\ge
+\frac{m^3}{5{,}529{,}600\,e}\qquad(m\ge1408).
+\]
+The repository also contains a proof-scope document and
+formalization material. The core geometric argument in the manuscript
+was read for this report; we do not claim to have independently
+checked every part of the formal development.
+
+The proof uses representation-specific incidence constraints.
+Its smooth-initial-form estimate has the form
+\[
+\text{determinant size}\ \ge\frac{(r-1)(d-1)}{4e}
+\]
+for a first nonzero homogeneous term of degree \(r\) in \(d\)
+variables having no nonzero singular zero, under the theorem's
+determinantal hypotheses. The determinant kernel and its incidence
+relations supply special bilinear structure.
+
+An affine determinantal representation is a more restricted resource
+than an arbitrary arithmetic circuit. A small regular cubic
+realization gives a small circuit by
+Proposition~\ref{prop:simulations}; it does not, by that proposition,
+give a comparably small affine determinant. Thus a determinantal or
+affine-linear branching-program lower bound cannot simply be
+relabelled as a lower bound on \(M\).
+
+\begin{proposition}[Fermat calibration]\label{prop:fermat}
+For \(d\ge4\), set \(F_{N,d}=\sum_{i=1}^N X_i^d\). Then
+\[
+\Sing(F_{N,d})=\{0\},\qquad
+N\le\nu(F_{N,d})=O(N\log d).
+\]
+In particular, no universal estimate of the form
+\(\nu(p)\ge c(d-1)(N-1)\), with \(c>0\) fixed, follows merely from
+having a degree-\(d\) first homogeneous term with no nonzero
+singular zero.
+\end{proposition}
+\begin{proof}
+The gradient coordinates are \(dX_i^{d-1}\), so they vanish
+simultaneously only at the origin. The lower bound follows from
+Corollary~\ref{cor:singular}. Binary exponentiation computes each
+\(X_i^d\) using \(O(\log d)\) multiplication gates, and summing the
+\(N\) powers uses \(N-1\) additions. Apply
+Proposition~\ref{prop:simulations}. For the final assertion, take
+\(d=N\to\infty\). The proposed lower bound would be of order \(N^2\),
+whereas the explicit auxiliary upper bound is \(O(N\log N)\).
+\end{proof}
+
+This calibration preserves polynomially bounded degree, so it is
+already a VP-family counterexample. The degree-sensitive singularity
+mechanism in a determinantal theorem must retain its representation
+hypotheses when one tries to transfer it.
+
+\subsection{Nearby structural tools and their present scope}
+
+The common quadratic generators in Section~\ref{sec:joint} are
+related to multiplication-frontier and restricted partition-rank
+arguments. Brand--Kaski--Wang give a common quadratic-frontier proof
+for their main homogeneous multiplicative-complexity lemma and
+derive lower bounds from specified restricted partition ranks
+\cite{BrandKaskiWang}. This helps identify what is retained and what
+is discarded by \eqref{eq:ideal-coefficients}; it does not remove
+the universal polynomial ceiling proved here.
+
+Rossman--Zhu relate multiquadratic sum-of-squares complexity to a
+partial-transpose rank \cite{RossmanZhu}. For a fully symmetric
+matrix \(A\) encoding a \(d\)-multiquadratic polynomial \(Q_A\), their
+comparison has the form
+\[
+\SoS(Q_A)-1\le\PT(A)\le2^{d-1}\SoS(Q_A)
+\]
+over their stated fields, and their main theorem lower-bounds
+set-multilinear formula size of an associated shifted tensor by
+\(\PT(A)/n^{d-\log_2d+1}\). This is a neighboring example of
+minimizing over compatible representations. It concerns formulas,
+not arbitrary circuits. Appendix~\ref{app:rank-controls} also shows
+that requiring hidden quadratic generators to respect the output's
+block grading can increase cost.
+
+Formal Legendre/tree formulas \cite{Meng} provide the appropriate
+language for the nonlinear recursion \eqref{eq:recursion}.
+Nonassociative Hankel characterizations \cite{FijalkowEtAl} concern
+a different output model. Ordinary multilinear tensor-network
+execution can be exponentially costly even for determinant
+\cite{AustrinKaskiKubjas}. None licenses replacing general shared
+nonlinear states by a polynomial-dimensional linear response space.
+
+Recent differential-equation work on border depth-three circuits
+\cite{BhatDuttaShringi} is used here only at the level of its official
+abstract and stated model, not as a fully audited proof.
+Appendix~\ref{app:ode} gives an independent coefficient-and-seed
+accounting theorem that identifies the resource such an ODE
+argument must control.
+
+
+\section{The remaining interface with a separation}
+\label{sec:remaining}
+
+The established joint inequality is
+\[
+\rho_2\le(2R+1)\nu(p),
+\]
+and its established universal ceiling is
+\[
+\rho_2\le\binom{N+1}{2}.
+\]
+The simultaneous imitation theorem additionally shows that all short
+row-curve responses through polynomially many fixed bounded-dimensional
+images have a common VP completion. These conclusions identify two
+different losses: ideal membership forgets the computation of its
+coefficients, while the selected low-order data forget enough of the
+output to allow an easy representative.
+
+At rank one, Theorem~\ref{thm:rank-one} strengthens this conclusion
+to all basepoints and arbitrary matrix curves, with a monotone
+completion at each fixed order. The high-window rigidity theorem
+then identifies an exact boundary inside doubly set-multilinear
+outputs: the last two windows recover permanent up to a determinant
+term, or recover it exactly. Raising the order can restore the
+original difficulty without yet providing a method to lower-bound it.
+
+A further separation-relevant theorem would need an output-defined
+class \(\mathcal C_M\) of complete compatible responses, together with
+both of the following statements:
+\begin{enumerate}
+\item Every \(M\)-auxiliary regular cubic output has its chosen joint
+responses in \(\mathcal C_M\), with the full shared nonlinear
+coefficient-generation cost accounted for.
+\item The permanent responses do not belong to
+\(\mathcal C_{n^c}\) for every fixed \(c\).
+\end{enumerate}
+The first statement must preserve cheap products, powers, determinant,
+and the appendix examples. Defining \(\mathcal C_M\) to mean the
+responses of an \(M\)-state realization is tautologically correct but
+does not provide an independently estimable obstruction.
+
+Growing jet orders, growing base ranks, or different adjoint
+jet-image geometries remain possible subjects. Their survival of the
+present tests is not evidence of a lower bound. A concrete next
+candidate should specify its shared coefficient generators, prove
+their universal cost bound, and state an inequality whose permanent
+side can be assessed without assuming the desired circuit lower bound.
+The intermediate completion quantity
+\(\eta(n,\lceil\log n\rceil)\) is one precise place to formulate
+that task. It presently has the quasipolynomial sparse-design upper
+bound and no superpolynomial lower bound in this report.
+
+\appendix
+
+\section{Higher responses and the four-derivative identity}
+\label{app:derivatives}
+
+The complete normal-form recursion is
+\eqref{eq:u2}--\eqref{eq:recursion}. Let \(v=H^{-1}q\). Its first
+terms are
+\[
+u_2=-v,\qquad u_3=H^{-1}Bv,\qquad
+u_4=-H^{-1}BH^{-1}Bv-\frac12H^{-1}C(v,v).
+\]
+Substituting into \eqref{eq:value} gives
+\begin{align*}
+p_4&=-\frac12q^{\mathsf T}H^{-1}q,\\
+p_5&=\frac12v^{\mathsf T}Bv,\\
+p_6&=-\frac12v^{\mathsf T}BH^{-1}Bv-\frac16C(v,v,v).
+\end{align*}
+For the last cubic coefficient, the contribution from
+\(\frac12q^{\mathsf T}u_4\) is \(-C(v,v,v)/4\), and that from
+\(-C(u_2,u_2,u_2)/12\) is \(+C(v,v,v)/12\), leaving
+\(-C(v,v,v)/6\).
+
+If the pure auxiliary cubic tensor is zero, the state equation is
+linear over \(\K(X)\):
+\[
+u=-(H+B)^{-1}q,\qquad
+p-a=-\frac12q^{\mathsf T}(H+B)^{-1}q.
+\]
+For general \(C\), the quadratic state term generates binary
+branching. Tree expansions of implicit critical values are familiar
+from formal Legendre-transform formulas \cite{Meng}; the displayed
+recursion is an elementary algebraic version sufficient here.
+
+\begin{proposition}[Three-channel fourth response]\label{prop:fourth}
+At any regular point of the same branch, let
+\[
+Z(x)=(x,y(x)),\quad L_xu=(u,Dy(x)u),\quad
+T=A''',\quad H(x)=A_{YY}(x,y(x)).
+\]
+Define the \(M\)-vector-valued symmetric bilinear form
+\[
+b_x(u,v)_a=T((0,e_a),L_xu,L_xv).
+\]
+Then
+\begin{align}
+D^2y(x)[u,v]&=-H(x)^{-1}b_x(u,v),\label{eq:ysecond}\\
+D^3p(x)[u,v,w]&=T(L_xu,L_xv,L_xw),\label{eq:pthird}\\
+D^4p(x)[u,v,w,z]
+&=-b_x(u,v)^{\mathsf T}H(x)^{-1}b_x(w,z)\nonumber\\
+&\quad-b_x(u,w)^{\mathsf T}H(x)^{-1}b_x(v,z)\nonumber\\
+&\quad-b_x(u,z)^{\mathsf T}H(x)^{-1}b_x(v,w).
+\label{eq:pfourth}
+\end{align}
+\end{proposition}
+\begin{proof}
+Differentiate stationarity once:
+\[
+A_{YX}+H\,Dy=0.
+\]
+Differentiating it again gives
+\(H D^2y[u,v]+b_x(u,v)=0\), proving \eqref{eq:ysecond}.
+
+In the chain rule for \(D^3(A\circ Z)\), the term with three first
+derivatives of \(Z\) is \(T(Lu,Lv,Lw)\). Every other term contains
+either \(A_Y\), which is zero, or a pure-state second variation
+paired under \(A''\) with a tangent lift. For every \(\eta,w\),
+\[
+A''((0,\eta),L_xw)
+=\eta^{\mathsf T}(A_{YX}w+HDy\,w)=0.
+\]
+Thus \eqref{eq:pthird} holds. Since \(T\) is constant, differentiating
+it introduces exactly three terms, one from each tangent lift.
+Use \eqref{eq:ysecond} in those three terms to obtain
+\eqref{eq:pfourth}.
+\end{proof}
+
+On the diagonal, the degree-four Taylor form is
+\[
+[p(x+X)]_4=-\frac18
+b_x(X,X)^{\mathsf T}H(x)^{-1}b_x(X,X).
+\]
+At the normalized origin, \(b_0(X,X)=2q(X)\), recovering
+\eqref{eq:quartic}. The three channels in \eqref{eq:pfourth}
+share one metric and one bilinear map. Summing their symmetrizations
+is precisely why a fixed middle flattening need not have rank at
+most \(M\).
+
+\begin{corollary}[Definite Hessians exclude cheap higher-degree outputs
+at the origin]
+Over \(\R\), if the auxiliary Hessian at the specified origin is
+positive or negative definite and \(p_4=0\), then \(\deg p\le3\).
+\end{corollary}
+\begin{proof}
+Equation \eqref{eq:quartic} and definiteness imply \(q(X)=0\) for
+every real \(X\), hence \(q=0\) as a polynomial vector.
+The unique formal branch of \eqref{eq:state} is then \(u=0\),
+so \(p=a\).
+\end{proof}
+
+In particular, a nonzero homogeneous polynomial of degree at least
+five, including \(X_1^5\), cannot have such a definite-Hessian
+realization at the origin. General VP-compatible constructions need
+the indefinite Hessians already present in the KKT simulation.
+
+\section{Complete classification with one auxiliary}
+\label{app:one-auxiliary}
+
+\begin{theorem}[Polynomial one-state values]
+If a polynomial has a one-auxiliary regular cubic realization, then
+\[
+p=a_{\le3}+c_0q_2^2
+\]
+for a homogeneous quadric \(q_2\) and a scalar \(c_0\).
+In particular, \(\deg p\le4\). Conversely, every such polynomial
+has a realization with at most one auxiliary.
+\end{theorem}
+\begin{proof}
+The normal form is
+\[
+A=a(X)+q(X)y+\frac12(h+\ell(X))y^2+\frac c6y^3,
+\qquad h\ne0,
+\]
+where \(q\) is homogeneous quadratic and \(\ell\) homogeneous linear.
+
+If \(c=0\), the critical value is
+\[
+p-a=-\frac{q^2}{2(h+\ell)}.
+\]
+If \(q\ne0\) and this is polynomial, then \(h+\ell\) divides \(q^2\).
+When \(\ell\ne0\), the affine-linear polynomial \(h+\ell\) is prime,
+so it divides \(q\). Its quotient has degree at most one. In
+\(q=(h+\ell)(r_0+r_1)\), comparing constant and linear homogeneous
+parts gives \(r_0=r_1=0\), a contradiction.
+Hence \(\ell=0\), giving the claimed form.
+
+If \(c\ne0\), put \(u=h+\ell\), \(\Delta=u^2-2cq\), and let
+\(s=\sqrt{\Delta}\) be the formal root with constant term \(h\).
+The stationary solution and its value are
+\[
+y=\frac{-u+s}{c},\qquad
+p-a=\frac{u^3}{3c^2}-\frac{uq}{c}-\frac{s^3}{3c^2}.
+\]
+The value identity follows by substituting the displayed \(y\)
+and using \(s^2=u^2-2cq\).
+Polynomiality of \(p\) implies \(s^3=R\in\K[X]\), and therefore
+\[
+s=R/\Delta\in\K(X),\qquad s^2=\Delta\in\K[X].
+\]
+Since the polynomial ring is integrally closed, \(s\) is polynomial.
+Its degree is at most one. Its constant and linear terms are \(h\)
+and \(\ell\), as follows by comparing those terms in \(s^2=\Delta\).
+Thus \(s=u\), forcing \(q=0\). The unique stationary branch is zero
+and \(p=a\).
+
+For the converse, if \(c_0\ne0\), the action
+\[
+A=a+q_2y-\frac{y^2}{4c_0}
+\]
+has branch \(y=2c_0q_2\) and value \(a+c_0q_2^2\).
+If \(c_0=0\), no auxiliary is needed.
+\end{proof}
+
+\section{Rank, grading, and relation-count calibrations}
+\label{app:rank-controls}
+
+\subsection{Exponential coefficient rank from a linear number of states}
+
+Let
+\[
+P_n(X,Y)=\prod_{i=1}^n(X_i+Y_i).
+\]
+For \(n\ge2\), put \(\ell_i=X_i+Y_i\) and use the action
+\[
+A=z_n+\lambda_2(z_2-\ell_1\ell_2)
++\sum_{k=3}^n\lambda_k(z_k-z_{k-1}\ell_k).
+\]
+It has \(2(n-1)\) auxiliaries. Its gate Jacobian is unit triangular,
+so the Hessian argument in Proposition~\ref{prop:simulations}
+proves regularity at every input. Its value is \(P_n\).
+
+Index a coefficient matrix by squarefree monomials \(X_S\) and
+\(Y_T\), for \(S,T\subseteq[n]\). Then
+\[
+[X_SY_T]P_n=
+\begin{cases}
+1,&T=[n]\setminus S,\\
+0,&\text{otherwise}.
+\end{cases}
+\]
+This is a permutation matrix of dimension \(2^n\). Hence
+\[
+\rk\operatorname{Coeff}_{X|Y}(P_n)=2^n,\qquad \nu(P_n)\le2n-2.
+\]
+There is no universal polynomial upper bound in \(N,d,M\) for
+this ordinary coefficient flattening.
+
+\subsection{The full derivative dimension agrees for determinant and permanent}
+
+For both polynomials,
+\[
+\dim\Span\{\partial^\alpha\det_n\}
+=\dim\Span\{\partial^\alpha\per_n\}
+=\sum_{k=0}^n\binom nk^2=\binom{2n}{n}.
+\]
+Every nonzero partial derivative is, up to sign in the determinant
+case, the polynomial of a complementary row/column submatrix.
+For each remaining size \(k\), there are \(\binom nk^2\) such
+polynomials. Different pairs of remaining row and column sets have
+disjoint monomial supports and are independent. Different sizes
+have different degrees. This proves the dimension assertion;
+the final equality is Vandermonde's identity.
+
+\subsection{Block grading is not a free restriction}
+
+For \(n\ge2\), take
+\[
+f(X,Y)=\left(\sum_iX_i^2\right)\left(\sum_jY_j^2\right)
+=q_Xq_Y.
+\]
+Its ordinary Gram rank is two: it is a difference of two quadratic
+squares, and it is not itself a scalar square. To see the latter,
+the two factors use disjoint variable sets; if their product were
+a square, unique factorization would force each to be a scalar
+square. But each has quadratic rank at least two.
+Theorem~\ref{thm:gram} gives \(\nu(f)=2\).
+
+If one instead requires \(f=\sum_{a=1}^s g_a(X,Y)^2\) with every
+\(g_a\) bilinear, setting \(X=e_1\) gives
+\[
+\sum_jY_j^2=\sum_{a=1}^s g_a(e_1,Y)^2.
+\]
+The left quadratic form has rank \(n\); the right is a sum of
+\(s\) rank-one forms. Hence \(s\ge n\). A block-homogeneous output
+does not automatically admit equally cheap block-homogeneous
+hidden generators. This is a concrete conversion cost when
+considering multiquadratic SoS or partial-transpose methods
+\cite{RossmanZhu}.
+
+\subsection{A cheap product has exponentially many apolar syzygies}
+
+Let \(f_N=\prod_{i=1}^N X_i\) and let \(R=\K[\partial_1,\ldots,\partial_N]\).
+Then
+\[
+\Ann(f_N)=(\partial_1^2,\ldots,\partial_N^2).
+\]
+Indeed, the displayed generators annihilate \(f_N\). Modulo them,
+every differential operator has a unique squarefree expression
+\(\sum_S c_S\partial_S\), and
+\[
+\sum_S c_S\partial_S(f_N)=\sum_S c_S\prod_{i\notin S}X_i.
+\]
+These monomials are distinct, so an annihilating expression has
+all \(c_S=0\).
+
+Tensor the one-variable resolutions of
+\(\K[\partial_i]/(\partial_i^2)\) over \(\K\). Exactness is
+preserved because \(\K\) is a field. The resulting minimal
+resolution has
+\[
+F_j=\bigoplus_{|S|=j}R(-2j)e_S,\qquad
+d_j(e_{\{i_1<\cdots<i_j\}})
+=\sum_{a=1}^j(-1)^{a-1}\partial_{i_a}^2
+e_{S\setminus\{i_a\}}.
+\]
+All differential entries have positive degree, so the resolution is
+minimal. Consequently
+\[
+\beta_{j,2j}=\binom Nj,\qquad \sum_j\beta_j=2^N,
+\]
+although \(f_N\) uses only \(N-1\) multiplications.
+
+Known apolar resolutions do distinguish determinant and permanent
+more finely than their identical derivative dimensions
+\cite{Shafiei,AlperRowlands}. For example, in characteristic zero,
+their second Betti numbers in internal degree four satisfy
+\[
+\beta_{2,4}(A_{\det_n})=0,\qquad
+\beta_{2,4}(A_{\per_n})=2\binom n2\binom n4.
+\]
+This is a genuine relation-level difference, but no bridge from it
+to a general auxiliary lower bound is proved here. The product
+example rules out simply charging every relation separately or
+requiring all relations of cheap outputs to be linear.
+
+\subsection{The tensor-network control must include determinant}
+
+In the multilinear-map tensor-network execution model of
+Austrin--Kaski--Kubjas, both determinant and permanent have cost at
+least \(\binom n{\lceil n/3\rceil}\)
+\cite{AustrinKaskiKubjas}. The shared obstruction is visible in a
+row-partition flattening. A balanced edge of a binary row-socket
+tree separates \(k\) rows with \(n/3\le k<2n/3\).
+For every \(k\)-element column set \(J\), choose assignments of those
+rows to \(J\) and of the other rows to \(J^c\).
+These choices select a \(\binom nk\)-square submatrix of the
+flattening. It is diagonal: a row choice indexed by \(J\) and a
+column choice indexed by \(J'\) give disjoint column assignments
+exactly when \(J=J'\). Its diagonal is \(1\) for permanent and
+\(\pm1\) for determinant. The cut rank is therefore at least
+\(\binom nk\).
+
+The cited execution model charges at least this cut rank. General
+arithmetic circuits may use nonlinear intermediates, reuse, and
+cancellation that do not constitute such a multilinear socket-tree
+execution. A proposed polynomial conversion from every small
+regular cubic realization to this restricted model would already
+fail for determinant.
+
+\section{Computing the projection representative without a huge monomial basis}
+\label{app:gram-computation}
+
+In Theorem~\ref{thm:imitation}, list the at most
+\(L=QD_{n,r,J}\) easy basis members spanning \(S\).
+For products of \(n\) linear forms, the Fischer product obeys
+\begin{equation}\label{eq:fischer-permanent}
+\left\langle\prod_{i=1}^n\lambda_i,
+\prod_{j=1}^n\eta_j\right\rangle_F
+=\per\bigl(\langle\lambda_i,\eta_j\rangle_F\bigr)_{i,j\le n}.
+\end{equation}
+To prove it, expand both products into monomials. A common exponent
+vector contributes its factorial from \eqref{eq:fischer}; this counts
+exactly the bijections between the factors whose coordinate choices
+match, which are the terms in the permanent.
+
+When the first product is a member of
+\eqref{eq:projection-basis}, the matrix on the right has at most
+\(r\) row types of unrestricted multiplicity and fewer than \(J\)
+other rows counted with multiplicity. The same coefficient dynamic
+program as \eqref{eq:factorial-polarization} computes its permanent
+with at most \((n+1)^r2^{J-1}\) states, up to the polynomial cost
+of its entries. Moreover,
+\[
+\langle v_*,b\rangle_F
+=\overline{[a_1\cdots a_n]b},
+\]
+which is another instance of the same bounded-type coefficient
+calculation.
+
+Thus every entry of the \(L\times L\) Gram matrix of the spanning
+list, and every target pairing, can be computed using polynomially
+many arithmetic operations when \(r,J\) are fixed and \(Q\) is
+polynomial. Select an independent sublist and solve
+\[
+\sum_a c_a\langle b_a,b_b\rangle_F
+=\langle v_*,b_b\rangle_F
+\]
+for its coefficients. The resulting \(v_0=\sum_a c_ab_a\) is the
+orthogonal projection used in the theorem.
+This construction uses conjugates of the supplied complex constants.
+It is an arithmetic-operation statement; no bit-complexity guarantee
+or uniform algorithm for arbitrary encoded transcendental constants
+is asserted.
+
+\section{Direct low-rank permanent coefficients}
+\label{app:low-rank}
+
+For arbitrary \(n\times n\) matrices \(A,B\), expanding the permanent
+by the rows using \(zB\) gives
+\begin{equation}\label{eq:per-coeff}
+[z^k]\per(A+zB)=
+\sum_{\substack{I,J\subseteq[n]\\|I|=|J|=k}}
+\per(B_{I,J})\per(A_{I^c,J^c}).
+\end{equation}
+Choose the row set \(I\), its image \(J\) under the permutation,
+and independent bijections between the two pairs of sets. This is
+a bijection of terms and introduces no extra factorial.
+
+If an \(m\times m\) matrix factors as \(UV\), with \(U\) of size
+\(m\times r\) and \(V\) of size \(r\times m\), put
+\[
+A_\alpha=[t^\alpha]\prod_{i=1}^m\left(\sum_{a=1}^rU_{ia}t_a\right),
+\qquad
+B_\alpha=[t^\alpha]\prod_{j=1}^m\left(\sum_{a=1}^rV_{aj}t_a\right).
+\]
+Then
+\begin{equation}\label{eq:rank-per}
+\per(UV)=\sum_{|\alpha|=m}\alpha!A_\alpha B_\alpha.
+\end{equation}
+For a fixed assignment of the intermediate index \(a\) to each row,
+its multiplicities form \(\alpha\). Summing the \(U\)-weights gives
+\(A_\alpha\); summing compatible column bijections gives
+\(\alpha!B_\alpha\). Summing \(\alpha\) proves the identity.
+Dynamic programming in the \(r\) count coordinates evaluates it in
+\(m^{O(r)}\) operations. Fixed-rank permanent algorithms are classical
+\cite{Barvinok}; the identity and cost needed here are explicit.
+
+For a fixed rank-\(r\) idempotent \(P\), combine
+\eqref{eq:per-coeff} with \(A=PX\), \(B=(I-P)X\). Every complementary
+\(A\)-submatrix has rank at most \(r\). A conservative joint circuit
+bound for the coefficients of orders \(k<J\) is
+\[
+O\left(n^3+
+\sum_{k=0}^{J-1}\binom nk^2
+\bigl(k\,k!+r\,n^{r+1}\bigr)\right).
+\]
+The initial term constructs the linear matrix entries. The small
+permanents can be expanded directly, and their complements use
+\eqref{eq:rank-per}. For fixed \(r,J\), this is polynomial.
+
+There is also an elementary single-projection completion. Write
+\[
+H_k(X)=[z^k]\per((P+z(I-P))X),\qquad
+q_{<J}(X)=\sum_{k<J}H_k(X).
+\]
+The semigroup identity
+\((P+z(I-P))(P+w(I-P))=P+zw(I-P)\) implies
+\[
+H_k((P+w(I-P))X)=w^kH_k(X).
+\]
+Therefore \(q_{<J}\) has exactly the permanent's jet modulo \(z^J\).
+Theorem~\ref{thm:imitation} proves a stronger simultaneous statement
+without requiring idempotence or keeping only one projected image.
+
+\section{Finite Taylor extraction and singular ODE seed costs}
+\label{app:ode}
+
+\subsection{Bounded external paths preserve joint circuit bounds}
+
+\begin{proposition}[All coefficients along a bounded-degree path]
+\label{prop:path-cost}
+Suppose \(\deg p\le d\), \(\size(p)\le s\), and
+\(\Theta(t,X)\) has a shared circuit of size \(a\), with every
+coordinate of \(t\)-degree at most \(R\). Put
+\(H(t,X)=p(\Theta(t,X))\) and \(D=dR\).
+At any fixed node \(t_0\), the coefficients of
+\(H(t_0+z,X)\) have a shared division-free circuit of size
+\[
+O\bigl((s+a+N)(D+1)^2\bigr).
+\]
+\end{proposition}
+\begin{proof}
+Compose the circuits and evaluate every gate in
+\(\K[X][z]/(z^{D+1})\). Store a vector of \(D+1\) coefficients.
+Addition is coordinatewise; multiplication uses
+\[
+(uv)_k=\sum_{i=0}^k u_i v_{k-i}.
+\]
+Each gate costs at most \(O((D+1)^2)\) operations.
+Evaluation in the quotient is a ring homomorphism, so high-degree
+intermediate terms cause no error. The actual output degree is at
+most \(D\), hence all its coefficients are recovered exactly.
+\end{proof}
+
+The lowest nonzero coefficient inherits the same nonuniform circuit
+bound. Locating that coefficient algorithmically from a supplied
+circuit is a separate identity-testing question. A path degree with
+polynomial binary description can still have exponentially large
+numerical value; the proposition depends on the latter.
+
+\subsection{A triangular recurrence including resonant indices}
+
+Let
+\[
+H(t,X)=\sum_{n\ge0}h_n(X)t^n
+\]
+satisfy a nonzero linear differential equation
+\[
+L(H)=0,\qquad
+L=\sum_{i=0}^{\ell}a_i(t,X)\partial_t^i,\qquad
+a_i(t,X)=\sum_{j=0}^b a_{ij}(X)t^j.
+\]
+Define
+\[
+\delta=\min\{j-i:a_{ij}\ne0\},\qquad
+I(z,X)=\sum_{i=0}^{\ell}a_{i,i+\delta}(X)(z)_i,
+\]
+where out-of-range coefficients are zero and
+\((z)_i=z(z-1)\cdots(z-i+1)\), with \((z)_0=1\).
+
+\begin{lemma}[Indicial polynomial and recurrence]\label{lem:ode-recurrence}
+The polynomial \(I(z,X)\in\K(X)[z]\) is nonzero and has degree at
+most \(\ell\). With \(h_j=0\) for \(j<0\), every \(n\ge0\) satisfies
+\begin{equation}\label{eq:ode-recurrence}
+I(n,X)h_n=
+-\sum_{i=0}^{\ell}
+\sum_{\substack{0\le j\le b\\j-i>\delta}}
+a_{ij}(X)(n+\delta+i-j)_i h_{n+\delta+i-j}.
+\end{equation}
+All nonzero coefficients on the right have index less than \(n\).
+The set
+\[
+\mathcal R_D=\{0\le n\le D:I(n,X)\equiv0\}
+\]
+has at most \(\ell\) members.
+\end{lemma}
+\begin{proof}
+Some coefficient attaining the minimum \(\delta\) is nonzero.
+The distinct falling factorials are linearly independent over
+\(\K(X)\), so their indicated linear combination is nonzero.
+Its degree is at most \(\ell\); characteristic zero gives the
+root bound for distinct integer indices.
+
+In \(t^j\partial_t^iH\), the contribution of \(h_m\) is
+\((m)_ih_m t^{m+j-i}\). Comparing the coefficient of
+\(t^{n+\delta}\) gives \(m=n+\delta+i-j\le n\), with equality
+exactly when \(j-i=\delta\). Separate those terms to obtain
+\eqref{eq:ode-recurrence}. Negative indices are zero by convention.
+If the compared exponent is negative, all relevant falling
+factorials vanish and the same identity remains valid.
+\end{proof}
+
+\begin{theorem}[ODE recovery charges coefficients and resonant seeds]
+\label{thm:ode-cost}
+Assume \(\deg_X h_n\le d_X\) for \(0\le n\le D\).
+Suppose all \(a_{ij}\) have a shared circuit of size \(A_{\rm coef}\),
+and the resonant coefficients
+\(\{h_n:n\in\mathcal R_D\}\) have a shared circuit of size
+\(B_{\rm seed}\). Then
+\begin{equation}\label{eq:ode-cost}
+\size_{\rm joint}(h_0,\ldots,h_D)
+=O\left(
+\bigl[A_{\rm coef}+B_{\rm seed}
++(D+1)(\ell+1)(b+1)+N\bigr](d_X+1)^2
+\right).
+\end{equation}
+If every nonzero \(I(n,X)\) is a field constant, the factor
+\((d_X+1)^2\) can be omitted.
+\end{theorem}
+\begin{proof}
+Use the resonant coefficients as supplied seeds. At every other
+index, divide the right side of \eqref{eq:ode-recurrence} by the
+nonzero polynomial \(I(n,X)\). Each step has at most
+\((\ell+1)(b+1)\) terms. Together with the shared coefficient and
+seed circuits, this gives a rational circuit of size
+\[
+T=O\bigl(A_{\rm coef}+B_{\rm seed}
++(D+1)(\ell+1)(b+1)+N\bigr).
+\]
+Its outputs are the genuine polynomial coefficients by induction,
+because \(H\) is assumed to exist and satisfy the equation.
+Resonant equations can impose additional compatibility conditions
+on earlier seeds; the given solution already satisfies them.
+
+To remove divisions, choose \(a\in\K^N\) at which every nonzero
+denominator \(I(n,X)\) is nonzero. Such a point exists because
+their finite product is a nonzero polynomial and \(\K\) is infinite.
+Substitute \(X\mapsto a+u(X-a)\), and evaluate the rational circuit
+in \(\K[X][u]/(u^{d_X+1})\). If
+\(b(u)=b_0+\cdots+b_{d_X}u^{d_X}\) has \(b_0\in\K^\times\), its
+inverse is computed by
+\[
+c_0=b_0^{-1},\qquad
+c_m=-b_0^{-1}\sum_{j=1}^m b_jc_{m-j}.
+\]
+Each multiplication or inversion costs \(O((d_X+1)^2)\)
+operations. The outputs
+\(h_n(a+u(X-a))\) have actual \(u\)-degree at most \(d_X\), so their
+truncations are exact. Set \(u=1\) to recover every \(h_n(X)\).
+When denominators are constants, the original recurrence is already
+division-free at unit constant cost.
+\end{proof}
+
+\subsection{Why a low-order ODE is insufficient}
+
+For any polynomial \(p(X)\), the constant family \(H(t,X)=p(X)\)
+satisfies \(\partial_tH=0\). Its entire complexity sits in the seed
+\(h_0=p\). More strikingly,
+\[
+H(t,X)=t^d p(X)
+\]
+satisfies the first-order equation
+\[
+(t\partial_t-d)H=0.
+\]
+Here \(\delta=0\), \(I(n)=n-d\), and the only resonant coefficient
+is \(h_d=p\). All earlier responses vanish, but the remaining seed
+is the whole unknown polynomial. The number of seeds and the
+complexity of their polynomial values are different resources.
+
+More generally, if \(h_k\ne0\) is the first nonzero coefficient,
+\eqref{eq:ode-recurrence} gives \(I(k,X)h_k=0\), hence
+\(I(k,X)\equiv0\). This constrains the appearance index, not the
+complexity of \(h_k\).
+Thus an ODE transfer must bound equation coefficients, resonant
+seed circuits, and recovery length simultaneously. The official
+abstract of the recent border-depth-three work
+\cite{BhatDuttaShringi} motivates this diagnostic but is not used
+as a proof of such a bound for general cubic states.
+
+\paragraph{Source-reading scope.}
+The accompanying source-reading log distinguishes inspected proofs
+from statements and abstracts. The bibliography is not a claim that
+every cited paper was read in full. In particular, the recent ODE
+preprint was available here through its official abstract; Barvinok's
+result was checked at the publisher-summary level, with the needed
+identity reproved in Appendix~\ref{app:low-rank}; and the Veronese
+reference supplies geometric context. The proofs of this report's
+normal-form, imitation, rigidity, and resource-accounting results are
+given explicitly above.
+
+\begin{thebibliography}{99}
+
+\bibitem{PreviousReport}
+Research synthesis.
+\emph{Intrinsic Taylor Jets, Hermite Recovery, and Regular Cubic
+Critical Values}.
+Previous project report, 30 October 2026.
+Cited for continuity; all simulation statements used here are
+reproved in Section~2. This is not an external publication.
+
+\bibitem{ValiantAlgebra}
+Leslie G. Valiant.
+\emph{Completeness classes in algebra}.
+Proceedings of the Eleventh Annual ACM Symposium on Theory of
+Computing (STOC), pp.\ 249--261, 1979.
+
+\bibitem{OpenAICubic}
+OpenAI.
+\emph{A cubic lower bound for border determinantal complexity of
+the permanent}.
+24 September 2026.
+\href{https://github.com/openai/math/tree/main/preprints/A-cubic-lower-bound-for-border-determinantal-complexity-of-the-permanent-September-24-2026}{Repository preprint and source files}.
+\href{https://github.com/openai/math/blob/main/lean/docs/108.md}{Formalization scope}.
+
+\bibitem{AlperBogartVelasco}
+Jarod Alper, Tristram Bogart, and Mauricio Velasco.
+\emph{A lower bound for the determinantal complexity of a hypersurface}.
+\url{https://arxiv.org/pdf/1505.02205}.
+
+\bibitem{BrandKaskiWang}
+Cornelius Brand, Petteri Kaski, and Jiaheng Wang.
+\emph{Partition Rank and Algebraic Circuit Lower Bounds}.
+ESA 2026, LIPIcs 388, article 63.
+\url{https://doi.org/10.4230/LIPIcs.ESA.2026.63}.
+Full version:
+\url{https://arxiv.org/pdf/2607.02241}.
+The homogeneous multiplicative-complexity and quadratic-frontier
+lemmas are Lemmas 3 and 5 in arXiv version 2; numbering in other
+versions should not be interchanged.
+
+\bibitem{GramSpectrahedra}
+Lynn Chua, Daniel Plaumann, Rainer Sinn, and Cynthia Vinzant.
+\emph{Gram Spectrahedra}.
+arXiv:1608.00234, version 3, 2018.
+\url{https://arxiv.org/pdf/1608.00234}.
+
+\bibitem{RossmanZhu}
+Benjamin Rossman and Davidson Zhu.
+\emph{Multi-Quadratic Sum-Of-Squares Lower Bounds Imply
+\(\VNC^1\ne\VNP\)}.
+ITCS 2026, LIPIcs 362, article 113.
+\url{https://doi.org/10.4230/LIPIcs.ITCS.2026.113}.
+Full version:
+\url{https://arxiv.org/abs/2512.01227}.
+
+\bibitem{Meng}
+Guowu Meng.
+\emph{Legendre Transform, Hessian Conjecture and Tree Formula}.
+arXiv:math-ph/0308035, revised 2005.
+\url{https://arxiv.org/pdf/math-ph/0308035}.
+
+\bibitem{FijalkowEtAl}
+Nathana\"el Fijalkow, Guillaume Lagarde, Pierre Ohlmann, and
+Olivier Serre.
+\emph{Lower Bounds for Arithmetic Circuits via the Hankel Matrix}.
+STACS 2020.
+\url{https://drops.dagstuhl.de/opus/volltexte/2020/11885/pdf/LIPIcs-STACS-2020-24.pdf}.
+The output model in its characterization is nonassociative.
+
+\bibitem{VeroneseOsculating}
+Alessandra Bernardi, Maria Virginia Catalisano, Alessandro Gimigliano,
+and Monica Id\`a.
+\emph{Osculating Varieties of Veronesean and Their Higher Secant
+Varieties}.
+\url{https://arxiv.org/abs/math/0403132}.
+
+\bibitem{Barvinok}
+Alexander I. Barvinok.
+\emph{Two Algorithmic Results for the Traveling Salesman Problem}.
+Mathematics of Operations Research 21(1), pp.\ 65--84, 1996.
+\url{https://doi.org/10.1287/moor.21.1.65}.
+
+\bibitem{Shafiei}
+S. M. Shafiei.
+\emph{Apolarity for determinants and permanents of generic matrices}.
+Journal of Commutative Algebra 7(1), pp.\ 89--123, 2015.
+\url{https://arxiv.org/pdf/1212.0515}.
+
+\bibitem{AlperRowlands}
+Jarod Alper and Rowan Rowlands.
+\emph{Syzygies of the apolar ideals of the determinant and permanent}.
+\url{https://sites.math.washington.edu/~jarod/papers/apolarity.pdf}.
+
+\bibitem{AustrinKaskiKubjas}
+Per Austrin, Petteri Kaski, and Kaie Kubjas.
+\emph{Tensor Network Complexity of Multilinear Maps}.
+Theory of Computing 18(16), pp.\ 1--54, 2022.
+\url{https://theoryofcomputing.org/articles/v018a016/v018a016.pdf}.
+
+\bibitem{BhatDuttaShringi}
+Meghana Bhat, Pranjal Dutta, and Devansh Shringi.
+\emph{Demystifying Border Depth-3 Circuits via Differential Equations}.
+ECCC TR26-245, October 2026.
+\url{https://eccc.weizmann.ac.il/report/2026/245/}.
+Used at official-abstract scope; no full-proof verification is
+claimed here.
+
+\end{thebibliography}
+\end{document}

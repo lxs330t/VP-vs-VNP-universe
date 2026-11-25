@@ -1,0 +1,153 @@
+\section{正面接口：全部反向响应与低阶共同门源}
+\label{sec:sources}
+
+本节把真实门图保留下来的信息写成明确对象，并证明一个无额外 $n^t$ 因子的条件预算。\textbf{预算定理已证；扩张图目标是否满足定理中的线性包含条件未证。}
+
+\subsection{完整反向响应具有线性联合门数}
+设原电路输出门为 $o$。令 $\bar h_o=1$，其余反向值初始为零。逆拓扑序处理每个门 $g$：
+\begin{equation}
+\begin{array}{lll}
+g=a+b:&\bar h_a\mathrel{+}=\bar h_g,&\bar h_b\mathrel{+}=\bar h_g,\\
+g=ab:&\bar h_a\mathrel{+}=\bar h_g f_b,&\bar h_b\mathrel{+}=\bar h_g f_a.
+\end{array}
+\label{eq:fullreverse}
+\end{equation}
+同一节点只维护一个累积结果，所有后继复用它。每个乘法门产生至多两个乘积；沿全部边的累加次数至多 $2L$，故原门输出和全部反向响应共同可用至多 $5L$ 门生成。
+
+\begin{lemma}
+每个非零 $\bar h_g$ 的组类型为 $E\setminus I_g$；输入变量节点 $x$ 满足 $\bar h_x=\partial T/\partial x$。
+\end{lemma}
+\begin{proof}
+链式法则给出式 \eqref{eq:fullreverse}。对类型作反向归纳：加法父门与子门同类型；若乘法父门类型为 $I_g=I_a\sqcup I_b$，则 $\bar h_gf_b$ 的类型是
+\[
+(E\setminus I_g)\sqcup I_b=E\setminus I_a.
+\]
+到达同一子门的项全为同一类型。每次乘法的两类型不交，故所有响应仍由组多线性电路计算。
+\end{proof}
+这是反向自动微分思想在本模型中的逐门证明。Baur--Strassen 原文 \cite{BS83} 使用非标量复杂度并证明常数因子梯度界；本文的 $5L$ 是按这里的二输入加乘计数自证，不把不同成本模型的常数混用。
+
+\subsection{真实反向抵消确实补出新的纯标签方向}
+回到第\ref{sec:stop}节的星图电路。对 $j\ge2$，完整反向响应是
+\begin{align}
+\bar h_{z_j}
+&=a_j+x_1(y_j-y_1)+x_1y_1\notag\\
+&=(x_j-x_1)y_j+x_1(y_j-y_1)+x_1y_1
+=x_jy_j.
+\label{eq:reversefix}
+\end{align}
+对 $j=1$，$\bar h_{z_1}=x_1y_1$。原停止空间没有的纯一致方向 $x_jy_j$，通过\emph{同一 DAG 的三条反向来源}精确抵消产生；所有这些方向联合花费 $O(L)$ 门。
+所以不能由冻结停止空间的失败推断真实共同生成无用。可用方向应允许来自完整反向响应，甚至更广的门对响应。
+
+一般图的输入响应为
+\begin{equation}
+\frac{\partial T_{H,n}}{\partial X^{(e)}_{a,b}}
+=\sum_{\substack{\phi:V\to[n]\\\phi(u)=a,\ \phi(w)=b}}
+\prod_{f\ne e}X^{(f)}_{\phi(\text{首端}(f)),\phi(\text{末端}(f))},\quad e=uw.
+\label{eq:cofactor}
+\end{equation}
+它确实固定两个端点标签，但次数为 $k-1$。当 $k\ge4$ 时，$k-1>2k/3$，不能直接作为平衡因子。进一步反复求导、枚举标签若付出 $L^{\Theta(k)}$，又会失去所需参数。星图的成功只是一个严格正例，不是一般闭合。
+
+\subsection{全部门对响应：仍可支付的共同源集合}
+为了容纳更多精确抵消，固定任意门 $u$，把它作为临时输出，在其祖先子 DAG 上执行式 \eqref{eq:fullreverse}。门 $g$ 的响应记为 $q_{u,g}$。
+这是\emph{形式门端口的路径导数}：暂把门 $g$ 的输出替换为独立端口，再对该端口求导并代回原值；也可直接定义为所有 $g\to u$ 路径的局部导数乘积之和。它不是把相互依赖的所有门值与原变量同时当成独立坐标求普通偏导。
+
+所有 $u$ 共需至多 $L$ 次反向累积，原 $f_g$ 始终共享。另将截断前沿乘数 $h_g$ 明确加入源集合；它未必等于完整响应 $q_{o,g}$。于是
+\begin{equation}
+|\mathcal Z|\le L^2+2L,\qquad
+\text{联合门数}\le6L^2,\qquad
+\mathcal Z:=\{f_g\}\cup\{q_{u,g}\}\cup\{h_g:g\in\mathcal F\}.
+\label{eq:pairsourcebudget}
+\end{equation}
+非祖先对的响应为零；其余非零响应具有类型 $I_u\setminus I_g$。零和空类型源在下面可忽略，空类型只提供标量。
+这与电路深度缩减中使用门商/门响应的思想相接，但不假设深度缩减能保留标签一致性。VSBR 的多项式并行化定理 \cite{VSBR83} 本身没有给出这种一致性保证。
+
+\subsection{固定门图上的有限线性检验}
+给定整数 $d\ge1$，对每个 $S\subseteq E$ 定义
+\begin{equation}
+\cV_S^{[d]}:=\Span\left\{
+z_{i_1}\cdots z_{i_m}:
+\begin{array}{l}
+1\le m\le d,\ z_{i_j}\in\mathcal Z,\ I(z_{i_j})\ne\varnothing,\\
+I(z_{i_j})\text{ 两两不交，且并集为 }S
+\end{array}\right\}.
+\label{eq:sourceproducts}
+\end{equation}
+不进行标签投影，也不先枚举 $n^t$ 个标签：这些都是原共同门源的实际乘积。
+对给定 $Q\subseteq\partial S$，定义
+\begin{equation}
+\cW_{S,Q}^{[d]}:=
+\bigoplus_{\alpha\in[n]^Q}
+\big(\cV_S^{[d]}\cap\HH_{S,\alpha}\big)
+\otimes
+\big(\cV_{S^c}^{[d]}\cap\HH_{S^c,\alpha}\big).
+\label{eq:sourceblocks}
+\end{equation}
+关键是\emph{交空间}，不是把 $\cV_S^{[d]}$ 投影到每个标签块后无代价地扩大它。
+
+\begin{theorem}[本轮推导：低阶共同门源的预算定理]
+令 $B_d(L)=(L+1)^{2d}$。对任意真实 $L$ 门组多线性电路，有
+\begin{equation}
+\sum_{S\subseteq E}\dim\cV_S^{[d]}\le B_d(L).
+\label{eq:sourcebound}
+\end{equation}
+若存在每切分一个 $t$ 元集 $Q_S\subseteq\partial S$，使
+\begin{equation}
+\boxed{T_{H,n}\in\sum_{S\in\BB}\cW_{S,Q_S}^{[d]},}
+\tag{可检验包含}\label{eq:membership}
+\end{equation}
+则原前沿存在零和修正，满足
+\begin{equation}
+\boxed{\rho(E)\le L+B_d(L).}
+\label{eq:sourcecorrection}
+\end{equation}
+而且修正后的分解因子可由一个门数为
+\[
+O\big(L^2+dB_d(L)+B_d(L)^2\big)
+\]
+的联合组多线性电路生成。这里为非一致存在性结论，不声称能高效找到所需交空间和系数。
+\end{theorem}
+\begin{proof}
+记 $m_0=|\mathcal Z|\le L^2+2L$。由于源类型非空且两两不交，同一个源索引不能在乘积中重复。每个允许乘积由至多 $d$ 个源索引的子集决定，而且只属于一个类型 $S$。因此
+\[
+\sum_S\dim\cV_S^{[d]}
+\le\sum_{j=0}^d\binom{m_0}{j}\le(m_0+1)^d\le(L+1)^{2d}=B_d(L).
+\]
+最后一个组合上界可把大小不超过 $d$ 的子集按递增次序写成长度 $d$ 的列表并以零补齐，嵌入 $(m_0+1)^d$ 个列表。
+
+由式 \eqref{eq:membership} 选择 $G_S\in\cW_{S,Q_S}^{[d]}$，其和为 $T$。每个 $G_S$ 的列空间包含于 $\cV_S^{[d]}$，故
+\[
+\rho(G)\le\sum_{S\in\BB}\dim\cV_S^{[d]}\le B_d(L).
+\]
+也可逐 $\alpha$ 块看此事：
+\[
+\bigoplus_\alpha(\cV_S^{[d]}\cap\HH_{S,\alpha})\subseteq\cV_S^{[d]},
+\]
+所以各块维数之和不会多出 $n^t$ 因子。令 $E_S=F_S-G_S$，则 $\sum_SE_S=0$，$G_S$ 具有所需一致性，而且
+\[
+\rho(E)\le\rho(F)+\rho(G)\le L+B_d(L).
+\]
+
+最后核算因子的实际联合生成：全部门对源花费 $O(L^2)$；至多 $B_d(L)$ 个源乘积各用至多 $d-1$ 个乘法。逐块秩分解共不超过 $B_d(L)$ 个项，两侧向量都是这些源乘积的线性组合。非一致模型允许把求得的线性组合系数作为常数，每个向量至多用 $2B_d(L)$ 个标量乘加门，两侧总计 $O(B_d(L)^2)$。所得表达式组类型均正确。证毕。
+\end{proof}
+
+\subsection{已闭合的是预算，不是所需包含}
+对给定电路、$d$ 和 $Q_S$，式 \eqref{eq:membership} 可通过如下确定对象核验：列出实际源乘积的系数向量；求各类型空间的基；用式 \eqref{eq:intersectioncheck} 求纯标签块交；将各 $\cW$ 的基并列，检验 $T$ 是否属于其列空间。这个检验可能很昂贵，但不再搜索“最小电路”，也不依赖一个未定义的复杂性量。
+
+\begin{conjecture}[一个更具体、但可能过强的充分命题]
+对主显式扩张图族，存在绝对常数 $c>0$，使每个精确计算 $T_{H,n}$ 的组多线性电路，在 $d=\lceil c\log k\rceil$ 时满足式 \eqref{eq:membership}，其中每个切分可自行选择一个 $|Q_S|=t$ 的集合。
+\label{conj:source}
+\end{conjecture}
+\textbf{该命题未证明，也未被本轮反例否定。}它限制新因子必须来自明确的门源乘积空间，因而比任意允许新因子的原修正目标更强；若未来构造其反例，不能据此宣布原目标不成立。
+
+若它成立，则
+\[
+n^t\le B_{\lceil c\log k\rceil}(L),\qquad
+\log_n L\ge\frac{t}{O(\log k)}=\Omega(\log k),
+\]
+预算不含隐藏的 $L^{\Theta(k)}$。若只证明 $d=\Theta(k)$，同一计算仅给 $\log_n L\ge\Omega(t/k)$，对 $t=\log^2k$ 趋于零，没有目标意义。
+
+目前能无条件保证的是 $d\ge\lceil2k/3\rceil$：完整 $T$ 依赖每个边变量，所以实际电路包含它们的输入节点。每个平衡 $S$ 的全部系数基单项式都是至多 $2k/3$ 个输入变量的乘积，故 $\cV_S^{[d]}=\HH_S$，任取一个有足够边界的切分即可包含 $T$。从线性阶降到对数阶，正是尚未证明的内容。
+
+本条件在若干校准例上的行为明确：星图反例加入全部输出反向响应后，$x_jy_j=\bar h_{z_j}$ 已是源，因而 $d=1$ 即可修复。对主图上的\emph{单调精确电路}，每个非零前沿乘积自身必须合法，否则非法坐标的非负贡献无法消去；它因此固定整个边界标签，$d=1$ 也足够。一般复电路恰好缺少这一步。
+
+反过来，该包含不能由图无关的 DAG 原理证明：取 $m\ge4$ 个互不相交三边星的张量乘积，先逐星计算，再按整星做乘法树。平衡停止门次数至少为 $m>3$，所以都位于整星乘法树中；其截断前沿乘数的类型也为整星的并。任何门对源的类型至多切开一个星中心，其余是整星的并；至多 $d$ 个不交源的乘积至多切开 $d$ 个中心。因此当 $t>d$ 时，所有有至少 $t$ 个边界点的相关 $\cV_S^{[d]}$ 都为零。这只否定不保留边界规模条件却统一要求固定 $t$ 的图无关包含结论；它不排除带有 $\min(t,b_H)$ 阈值的通用定理再在最后使用扩张性。

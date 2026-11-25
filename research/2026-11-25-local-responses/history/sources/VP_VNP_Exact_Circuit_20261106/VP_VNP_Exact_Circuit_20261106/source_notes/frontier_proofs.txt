@@ -1,0 +1,404 @@
+# 精确电路前沿、联合反向递推与共享预算
+
+内部证明笔记，2026-11-06。对象是复数域上、二输入、无除法、可复用中间结果的算术电路。本文未证明一般算术电路超多项式下界。齐次化、门商、反向微分和组多线性化均属标准技术；以下贡献是适合本项目的精确版本、联合预算和失效范围核算。
+
+## 1. 记号与计数口径
+
+变量分成 $k$ 个非空组 $X^{(e)}$，$e\in E$，$|E|=k\ge2$。所有电路输入为变量或任意复常数；$s=A_0+M_0$ 计二输入加法和乘法运算门，输入与连线不计。若原来的大小同时计输入，以下上界仍成立。减法可视为加法与常数 $-1$ 的乘法。
+
+对任意多项式 $p$ 和 $S\subseteq E$，$[p]_S$ 是恰在每个 $e\in S$ 内取一次、其余变量组取零次的部分。它不是将其他变量置零后得到的整段多项式。
+
+若一个电路语法组多线性，则每个非零门 $g$ 有标签 $S_g\subseteq E$：输入变量标签为其变量组，常数标签为空；加法两子标签与父标签相同；乘法两子标签不交，其并为父标签。写 $P_g$ 为门的输出，$d_g=|S_g|$。结构性零分量可作为空输出省略，不必给常数零输入伪造非空标签；发生非平凡抵消而得到零的门仍保留原有合法语法标签。
+
+## 2. 齐次化：明确的 $s(k+1)^2$ 上界
+
+在每个原门同步计算总次数 $0,\ldots,k$ 的分量。加法需要 $k+1$ 个加法门。乘法的次数 $d$ 分量是
+
+$$
+(pq)^{[d]}=\sum_{i=0}^{d}p^{[i]}q^{[d-i]}.
+$$
+
+因此一个乘法门需要 $(k+1)(k+2)/2$ 个乘法和 $k(k+1)/2$ 个加法，总计 $(k+1)^2$。得到齐次电路大小
+
+$$
+S\le(k+1)A_0+(k+1)^2M_0\le(k+1)^2s. \tag{2.1}
+$$
+
+这里所有门保留声明次数；不用解决多项式恒等零问题。高于 $k$ 的分量可以丢弃，因为无除法加乘不能使一个高次数单项式降回低次数。复系数抵消不影响此论证。
+
+文献：VSBR 1983 第 642 页 Fact 1 给出 $O(sd^2)$ 的同一构造；这里仅核算二输入门的常数表达式。
+
+## 3. 平衡前沿的选边法与联合 $2S$ 预算
+
+设齐次输出 $T=P_o$ 次数为 $k$。令阈值 $\theta=2k/3$。从输出向输入建立一个选边 DAG：
+
+1. 在次数大于 $\theta$ 的加法门，保留两条输入槽位，边权均为 $1$。
+2. 在次数大于 $\theta$ 的乘法门 $g=u v$，只选一条子边，例如 $g\to u$，边权为原电路计算的兄弟输出 $P_v$。
+3. 可一直选择次数最大的子门。等价的较灵活规则是：若有子门仍大于 $\theta$ 就选择它；否则选择任一个次数至少 $k/3$ 的子门。后一选择一定存在，因为 $d_u+d_v>2k/3$。
+4. 到达次数不超过 $\theta$ 的所选子门就停止。所有停止门的次数均在 $[k/3,2k/3]$；坚持最重子规则时实际下端严格大于 $k/3$。
+
+因为原图无环，次数不降的加法或标量乘法链也必终止。$k\ge2$ 排除了活动路径在次数为 $1$ 的变量输入处终止。加法 $u+u$ 的两个槽位须分开保留；乘法 $u^2$ 只选一个槽位。
+
+记活动加法门数为 $A$，活动乘法门数为 $M$，不同停止门数为 $F$。选边图的点数、边数为
+
+$$
+N=A+M+F,\qquad Q=2A+M.
+$$
+
+每个非根节点至少有一条入边。初始化 $H_o=1$，按根向叶的拓扑序累积：
+
+$$
+\begin{aligned}
+g=u+v &: \quad H_u\mathrel{+}=H_g,\quad H_v\mathrel{+}=H_g,\\
+g=u v,\ u\text{ 被选} &: \quad H_u\mathrel{+}=H_gP_v.
+\end{aligned} \tag{3.1}
+$$
+
+首个入边贡献直接作为连线，后来贡献才需相加。故新增乘法至多 $M$，新增加法恰可限制为
+
+$$
+\sum_{w\ne o}(\operatorname{indeg}w-1)=Q-(N-1)=A-F+1.
+$$
+
+新增门数至多 $A+M-F+1\le S$。将原电路保留一次，全部前向值和全部 $H_w$ 联合生成只需
+
+$$
+L_{\rm joint}\le2S. \tag{3.2}
+$$
+
+### 3.1 精确分解的证明
+
+对每个停止门 $v$ 引入独立标记 $Z_v$。令停止处 $Q_v=Z_v$，活动处递推
+
+$$
+Q_g=Q_u+Q_v\quad(g=u+v),\qquad Q_g=P_vQ_u\quad(g=u v,\ u\text{ 被选}).
+$$
+
+这里的 $P_v(X)$ 是原前向电路输出，必须冻结，不随标记替换而改变。因而 $Q_o$ 对全部 $Z_v$ 联合线性；路径展开和反向递推给出
+
+$$
+Q_o(X,Z)=\sum_{v\in\mathcal F}H_v(X)Z_v.
+$$
+
+代回 $Z_v=P_v(X)$，逐门归纳恢复 $Q_o=T$。故
+
+$$
+T=\sum_{v\in\mathcal F} f_vh_v,\qquad f_v=P_v,\quad h_v=H_v. \tag{3.3}
+$$
+
+每条递推边保持次数 $\deg H_w=k-d_w$，因此 $h_v$ 齐次次数为 $k-d_v$。停止门未必是原电路中的反链：一个停止门的原值可能仍位于另一个停止门的冻结兄弟计算中。这种依赖必须保留。
+
+### 3.2 不能将 $h_v$ 直接认作普通门导数
+
+令 $T=g^2$，$\deg g=k/2$。选边法只选择一个 $g$ 槽位，得到 $h_g=g$。若在原电路中把共享门 $g$ 全局替换为 $Z$，输出变为 $Z^2$，普通导数代回后为 $2g$，于是 $g\partial_gT=2T$。选边 $h_v$ 是上述冻结兄弟的线性辅助电路对 $Z_v$ 的导数，不能无条件与原电路导数混同。
+
+文献上的 gate quotient 也要指定唯一出现方式：Kumar–Oliveira–Saptharishi 2019 Definition 2.4 在乘法 $u=u_Lu_R$ 定义 $[u:v]=[u_L][u_R:v]$，只沿指定右子门递归。其 Lemma 4.1 为对应前沿边分解。VSBR 1983 第 642 页的门商定义和 Lemma 1 是较早来源。
+
+## 4. 全部组分量：$3^k$ 而非隐藏的 $s^{\Theta(k)}$
+
+在环
+
+$$
+\mathbb C[X,z_e:e\in E]/(z_e^2:e\in E)
+$$
+
+中将 $X^{(e)}$ 替换为 $z_eX^{(e)}$。结果唯一写为 $\sum_S[p]_S z_S$。因此逐门恒等式是
+
+$$
+[p+q]_S=[p]_S+[q]_S,\qquad
+[pq]_S=\sum_{A\sqcup B=S}[p]_A[q]_B. \tag{4.1}
+$$
+
+所有 $S$ 合计，一个加法需 $2^k$ 个加法；一个乘法需
+
+$$
+\sum_{S\subseteq E}2^{|S|}=3^k
+$$
+
+个乘法，以及 $3^k-2^k$ 个加法。所以全部门的全部分量同时计算的预算为
+
+$$
+L\le 2^kA_0+(2\cdot3^k-2^k)M_0\le2\cdot3^k s. \tag{4.2}
+$$
+
+每个新乘法的两组标签严格不交，每个新加法标签一致，故这给出语法组多线性 DAG。省略结构性零项只降低预算。
+
+两种适用于本轮的路线：
+
+* **先齐次前沿后取分量：** 由 (2.1)、(3.2)、(4.2)，所有 $[f_v]_S,[h_v]_{E\setminus S}$ 联合成本至多 $4\cdot3^k(k+1)^2s$；显示项数不超过 $2^kS$。由于 $T=[T]_E$，得到
+
+  $$T=\sum_{v\in\mathcal F}\ \sum_{|S|=d_v}[f_v]_S[h_v]_{E\setminus S}.$$
+
+* **先完整组多线性化再取前沿：** 先用 (4.2) 得大小 $L\le2\cdot3^k s$ 的语法组多线性 DAG，再做选边前沿。每个停止门已有唯一标签 $S_v$，逆向上下文有标签 $E\setminus S_v$。所有因子联合成本至多 $2L\le4\cdot3^k s$，项数至多 $L$。这条路线免去 $k^2$ 因子。
+
+若 $k\le c\log_2n$，则 $3^k\le n^{c\log_23}$，于是 $s\le n^C$ 转成
+
+$$
+L\le2n^{C+c\log_23}.
+$$
+
+因此在本轮对数次数窗口，一般电路与语法组多线性电路的多项式可计算性等价。转换保持任意复系数的精确抵消。
+
+### 4.3 更快的普通联合编译不保持语法组多线性
+
+根代理提出的快速子集卷积改进成立。对数组 $p_A,q_A$，定义有秩 zeta 变换
+
+$$
+P_i(U)=\sum_{\substack{A\subseteq U\\|A|=i}}p_A,\qquad
+Q_j(U)=\sum_{\substack{B\subseteq U\\|B|=j}}q_B,
+$$
+
+再令 $R_j(U)=\sum_{i=0}^jP_i(U)Q_{j-i}(U)$。Möbius 反演给出
+
+$$
+h_S=\sum_{U\subseteq S}(-1)^{|S\setminus U|}R_{|S|}(U)
+=\sum_{A\sqcup B=S}p_Aq_B. \tag{4.3}
+$$
+
+证明：固定 $A,B\subseteq S$ 且 $|A|+|B|=|S|$，该项的系数是 $\sum_{A\cup B\subseteq U\subseteq S}(-1)^{|S\setminus U|}$，它当且仅当 $A\cup B=S$ 时为 1，否则为 0。秩等式继而强迫 $A\cap B=\varnothing$。
+
+对每个原乘法，两个 zeta 变换共需 $k(k+1)2^k$ 次加法；逐点秩卷积需 $(k+1)^22^k$ 次加乘；所有秩的反演若把每次减法以乘 $-1$ 加一次加法实现，需 $k(k+1)2^k$ 个门。因此一个乘法门可取
+
+$$
+(k+1)(3k+1)2^k
+$$
+
+个二输入加乘门，所有分量联合预算改善为 $O(k^22^ks)$。所有中间门仍可按秩赋齐次次数，但通常不再拥有单一组支持：$P_i(U)$ 混合很多大小为 $i$ 的支持，乘积还包含组重叠，最后依靠 Möbius 抵消删除。
+
+例如两组的 $(x_1+x_2)(y_1+y_2)$ 中，$x_1,y_1$ 来自第一组，$x_2,y_2$ 来自第二组；正确双组分量靠减去 $x_1y_1,x_2y_2$ 获得。因此 **$O(k^22^ks)$ 是普通联合电路预算，$O(3^ks)$ 是本文确保每个中间门语法组多线性的预算**。不得混用。
+
+原文：Björklund–Husfeldt–Kaski–Koivisto，*Fourier meets Möbius: fast subset convolution*，STOC 2007，67–74；https://arxiv.org/pdf/cs/0611101 ，Theorem 1、§2.2–2.4，式 (9),(12),(14)。原文在任意环上证明，故可直接取环为 $\mathbb C[X]$。
+
+## 5. 语法组多线性电路中的普通反向上下文
+
+以下电路已经语法组多线性，大小 $L=A+M$。从输出 $q_o=1$ 出发，在原 DAG 的全部输入槽位反向累积：
+
+$$
+\begin{aligned}
+g=u+v &: q_u\mathrel{+}=q_g,\quad q_v\mathrel{+}=q_g,\\
+g=u v &: q_u\mathrel{+}=q_gP_v,\quad q_v\mathrel{+}=q_gP_u.
+\end{aligned} \tag{5.1}
+$$
+
+每个 $q_g$ 语法组多线性，标签为 $E\setminus S_g$：乘法贡献的两部分标签为 $E\setminus S_g$ 与 $S_g\setminus S_u$，它们不交且并为 $E\setminus S_u$；所有到同一子门的贡献标签相同。
+
+每个乘法产生至多两个新乘法，共 $2M$。若原可达图含 $I$ 个输入节点，所有贡献相加所需加法不超过
+
+$$
+2L-(L+I-1)=L-I+1\le L.
+$$
+
+因此原值和全部普通上下文联合可由至多
+
+$$
+L+2M+L\le4L \tag{5.2}
+$$
+
+门计算。只需非空支持门时可停止对空支持输入的反向传播，预算更小。
+
+### 5.1 非空支持门替换为何仿射线性
+
+固定 $S_g\ne\varnothing$。展开电路为 parse trees：加法选一个输入，乘法选两个输入。如果同一门 $g$ 在一个 parse tree 内出现两次，则这两次出现的最低共同祖先必是乘法门；两个子树的标签都包含 $S_g$，违背乘法两子标签不交。因此每个 parse tree 中 $g$ 至多出现一次。
+
+将原电路的 $g$ 全局替换为独立 $Z$，得到
+
+$$
+T^{(g\leftarrow Z)}=Zq_g+r_g, \tag{5.3}
+$$
+
+其中 $q_g$ 与 $r_g$ 不依赖 $Z$；$q_g$ 仅涉及 $E\setminus S_g$ 的变量组。代回给出 $T=P_gq_g+r_g$。普通伴随递推确实计算这个 $q_g$。条件 $S_g\ne\varnothing$ 不应省略：常数门可在同一 parse tree 中多次复用。
+
+这与第 3 节并不冲突：组多线性化之后 $g^2$ 形式不可能具有非空 $S_g$。但即使每个门单独仿射，也不能把任意平衡门的 $P_gq_g$ 直接相加；不同门可能在同一个 parse tree 中同时出现。
+
+文献：Arvind–Raja，arXiv:1511.02308，§2 第 4 页“Partial Derivative of $f_v$ by a gate $w$”定义和随后观察；Claim 3 给出大于阈值的乘法前沿恒等式。这里明确补上了非空支持门的边界条件。
+
+## 6. 伴随缺陷守恒：统一 Euler 与带符号剪切式
+
+本节其实对一般 DAG 也成立。对每个节点任意指定一个形式量 $\delta_g$。定义
+
+$$
+\Delta_g=
+\begin{cases}
+\delta_g-\delta_u-\delta_v,&g=u+v,\\
+\delta_g-P_v\delta_u-P_u\delta_v,&g=u v.
+\end{cases}
+$$
+
+反向量按 (5.1) 定义。把所有 $q_g\Delta_g$ 求和，每条输入槽位贡献与该子门上的相应项抵消，得到
+
+$$
+\boxed{\quad
+\delta_o=\sum_{\ell\text{ 输入}}q_\ell\delta_\ell+
+\sum_{g\text{ 运算}}q_g\Delta_g.
+\quad} \tag{6.1}
+$$
+
+这是纯多项式恒等式，允许任意精确抵消。
+
+取 $\delta_g=\lambda_gP_g$，得到
+
+$$
+\begin{aligned}
+\lambda_oT={}&\sum_{\ell}q_\ell\lambda_\ell P_\ell\\
+&+\sum_{g=u+v}q_g\big((\lambda_g-\lambda_u)P_u+(\lambda_g-\lambda_v)P_v\big)\\
+&+\sum_{g=u v}q_g(\lambda_g-\lambda_u-\lambda_v)P_g.
+\end{aligned} \tag{6.2}
+$$
+
+### 6.1 联合 Euler 恒等式
+
+在语法组多线性电路中取任意组权 $a_e\in\mathbb C$，令 $\lambda_g=\sum_{e\in S_g}a_e$。内部加法和乘法的缺陷全部为零，因此
+
+$$
+\left(\sum_{e\in E}a_e\right)T
+=\sum_{e\in E}a_e\sum_{x\in X^{(e)}}x\frac{\partial T}{\partial x}. \tag{6.3}
+$$
+
+该式确实来自共同 DAG 的正反配对；但消去 DAG 后仅为所有组多线性多项式自动满足的 Euler 恒等式，不能单独构成图目标的障碍。
+
+### 6.2 不可漏掉负项的剪切恒等式
+
+在齐次电路中取 $m\ge1$、$k>m$，令 $\lambda_g=1_{d_g>m}$。加法缺陷为零，输入贡献为零。乘法门只有两类非零缺陷：父门高而两子都低，系数 $+1$；两子都高，系数 $-1$。于是
+
+$$
+\boxed{
+T=\sum_{\substack{g=u v:\ d_g>m,\ d_u,d_v\le m}}q_gP_g
+-\sum_{\substack{g=u v:\ d_u,d_v>m}}q_gP_g.
+} \tag{6.4}
+$$
+
+当 $k\le2m$，第二和为空。特别取 $m=2k/3$，第一和每个 $P_g=P_uP_v$ 的重子满足 $k/3<d_u\le2k/3$，遂得到平衡分解 $T=\sum P_u(P_vq_g)$。同一停止子门可合并，其上下文仍由共同前向与反向 DAG 给出。
+
+当 $m<k/2$，负项不能省略。例如 $T=(ab)(cd)$、$k=4,m=1$。两个次数 2 的乘法门各贡献一次 $T$，而根的两子皆高，贡献 $-T$。正确总和为 $T+T-T=T$。
+
+式 (6.4) 是说明“所有门各自都有上下文”尚不足以合法求和的精确校准。它可视为 Arvind–Raja Claim 3 在不满足阈值条件时的带符号扩展；这里直接给出完全自足证明。
+
+### 6.3 任意支持势的联合守恒（根代理提出，已审计）
+
+在语法组多线性 DAG 中，任取 $\psi:2^E\to\mathbb C$、$\psi(\varnothing)=0$，在 (6.2) 令 $\lambda_g=\psi(S_g)$。加法缺陷仍为零；每组输入的 $\sum_{x\in X^{(e)}}xq_x=T$。移项得到
+
+$$
+\boxed{
+\sum_{g=a b}q_gP_g\bigl(\psi(S_a)+\psi(S_b)-\psi(S_g)\bigr)
+=\left(\sum_{e\in E}\psi(\{e\})-\psi(E)\right)T.
+} \tag{6.5}
+$$
+
+若 $V(S)$ 表示边集 $S$ 的关联顶点，取 $\psi(S)=|V(S)|$，在无自环图上有
+
+$$
+\sum_{g=a b}q_gP_g\,|V(S_a)\cap V(S_b)|=(2k-|V(E)|)T. \tag{6.6}
+$$
+
+只有无孤立顶点时可将 $|V(E)|$ 写成 $|V|$。
+
+全部 $\psi$ 等价于逐个支持类的流守恒。对每个非空 $U\subseteq E$，取 $\psi(S)=1_{S=U}$，得到
+
+$$
+\sum_{g=a b}q_gP_g(1_{S_a=U}+1_{S_b=U}-1_{S_g=U})
+=\bigl(\#\{e:\{e\}=U\}-1_{E=U}\bigr)T.
+$$
+
+这些公式精确保留共同反向生成，但它们对任意组多线性输出都成立，未用图目标的任何标签相等条件。局部数值权重 $|V(S_a)\cap V(S_b)|$ 非负，不意味着多项式流 $q_gP_g$ 的系数非负；任意复数抵消仍然允许。第 7 节的前沿嵌入会让任意已联合计算的因子族自动满足全部这些恒等式。要从中推出下界，必须再利用每条流的因式结构和共同生成预算；只保留线性守恒不够。
+
+## 7. 任意共享因子族都能嵌成真实前沿
+
+假设一个大小 $L$ 的联合齐次（或组多线性）DAG 已同时计算 $r$ 对因子 $f_i,h_i$，且
+
+$$
+\deg f_i=d_i\in[k/3,2k/3],\qquad \deg h_i=k-d_i.
+$$
+
+组多线性情形还要求两因子标签互补。为每个 $i$ 添加独立副本门 $f_i'=1\cdot f_i$，添加顶层乘法 $p_i=f_i'h_i$，最后把所有 $p_i$ 以二输入加法树求和。总大小为
+
+$$
+L+r+r+(r-1)=L+3r-1. \tag{7.1}
+$$
+
+在新增求和树上保留所有加法边；到每个 $p_i$ 时选 $f_i'$ 并停止。这是第 3 节允许的合法阈值选边规则，反向上下文恰为 $h_i$。副本保证停止节点不同，也保证副本不被原因子电路使用。若坚持“每次必选最重子门”，先交换每对因子的名称即可。
+
+更强地：在新增电路中将全部副本同时替换为独立标记 $Z_i$，输出恰为 $\sum_iZ_ih_i$。故这些因子对也拥有合法的普通伴随上下文，而不仅是选边上下文。
+
+**含义。** “这是一组真实电路前沿”“上下文由同一 DAG 反向计算”“上下文与停止因子共享中间结果”这些定性条件，不会对任意已联合计算的平衡因子族新增输出系数方程。它们的有效内容在于量化的共同门数 $L$、局部乘法来源以及复用方式。
+
+## 8. 同一对 $f,h$ 的分量打包为何无约束
+
+给定完全任意的组多线性 $A_S(X^S)$，$|S|=d$，令
+
+$$f=\sum_{|S|=d}A_S.$$
+
+不同 $S$ 的分量空间为直和，故 $[f]_S=A_S$。同理将任意 $B_{E\setminus S}$ 打包成 $h$，有
+
+$$
+[fh]_E=\sum_{|S|=d}A_SB_{E\setminus S}. \tag{8.1}
+$$
+
+因而从因子系数到一个共同 $f,h$ 的分量系数的映射是满射。若不限制联合生成成本，不存在非零多项式关系可仅由“它们是同一对 $f,h$ 的不同分量”推出。
+
+若每个因子各有大小至多 $q$ 的电路，则逐个计算再求和的总成本至多 $\binom{k}{d}q+\binom{k}{d}-1$ 每侧。$k=O(\log n)$ 时这仍为多项式。反向递推的存在性不能排除这种打包；第 7 节把它们直接嵌成真实前沿。
+
+## 9. 一个真正可核算、但只给多项式量级的联合约束
+
+令 $D_a,D_b$ 为任意常系数输入方向导数。在 (6.1) 中取 $\delta_g=D_aD_bP_g$。加法缺陷为零；乘法缺陷为
+
+$$
+\Delta_g=(D_aP_u)(D_bP_v)+(D_bP_u)(D_aP_v).
+$$
+
+输入变量与常数的二阶导数均为零，故
+
+$$
+\boxed{
+D_aD_bT=\sum_{g=u v}q_g\big((D_aP_u)(D_bP_v)+(D_bP_u)(D_aP_v)\big).
+} \tag{9.1}
+$$
+
+于是以全部输入变量为指标、在有理函数域 $\mathbb C(X)$ 上，
+
+$$
+\operatorname{Hess}(T)=\sum_{g=u v}q_g\big(\nabla P_u(\nabla P_v)^\top+\nabla P_v(\nabla P_u)^\top\big),
+$$
+
+每项秩至多 2，从而
+
+$$\operatorname{rank}_{\mathbb C(X)}\operatorname{Hess}(T)\le2M. \tag{9.2}$$
+
+这是真正从共享 DAG 推出的输出侧数值约束，不依赖单调性，也无需限制常数大小。然而本轮图多项式共有 $N=kn^2$ 个变量，Hessian 秩最多 $N$，所以该约束至多给 $\Omega(kn^2)$ 量级的下界；无论图端秩是否达到最大值，都无法排除所有固定 $C$ 的 $s\le n^C$。
+
+尝试用高阶响应加强时，必须重新计算按门组合的预算；把可能达到 $s^{\Theta(k)}$ 的展开损失忽略，会消耗 $n^{\Theta(k)}$ 目标优势。本文没有找到一个对一般 DAG 仍仅支付 $s^{o(k)}$、而图端可独立达到 $n^{\Omega(k)}$ 的新联合量。
+
+## 10. 本轮可用结论与缺口
+
+已严格得到：
+
+1. 一般 $s$ 门电路能以 $2\cdot3^ks$ 门转换为语法组多线性 DAG；在对数次数窗口此损失是多项式。
+2. 实际前沿所有因子与选边上下文可联合生成，齐次化后至多 $2S$ 门；先组多线性化时至多 $4\cdot3^ks$ 门。
+3. 非空支持门的普通上下文、其互补标签、完整反向预算、Euler 恒等式和带符号剪切恒等式均完全明确。
+4. 任意已低成本联合生成的平衡因子族可以加 $O(r)$ 门变成合法真实前沿，说明定性“真实来源”本身不足以破除一般混合切分抵消。
+5. Hessian 分解展示了真实 DAG 可以产生可独立核算的联合输出约束；其维数上限也准确揭示了二阶方法的参数不足。
+
+剩余问题不能只写成“证明这组响应不可能来自小 DAG”，因为这等价于原电路下界。需要一个独立定义的输出侧量 $\mathcal Q$，其小电路传播预算例如为
+
+$$
+\mathcal Q(T_C)\le F(k)\,s^{a(k)},\qquad a(k)=o(k),
+$$
+
+并能从扩张图的全部标签一致与不一致系数独立计算出
+
+$$
+\mathcal Q(T_{H,n})\ge n^{\Omega(k)},\qquad
+\log F(k)=o(k\log n).
+$$
+
+本文提供精确来源和校准反例，没有给出这样的 $\mathcal Q$。任何后续候选都应先通过第 7–9 节的检验。
+
+## 参考文献与精确定位
+
+1. Walter Baur and Volker Strassen. *The Complexity of Partial Derivatives*. Theoretical Computer Science 22(3):317–330, 1983. DOI: https://doi.org/10.1016/0304-3975(83)90110-X 。原文 PDF: https://web.vu.lt/mif/s.jukna/tropical/Baur-Strassen.pdf 。§2 Theorem 1 为非标量乘除法复杂度的三倍界；§4 Theorem 2，第 329–330 页，给出 $2A+M$ 加减、$2S$ 标量乘法、$3M$ 其他乘除，因而全部操作计数不超过四倍。勿把不同计数模型混写。
+2. L. G. Valiant, S. Skyum, S. Berkowitz, C. Rackoff. *Fast Parallel Computation of Polynomials Using Few Processors*. SIAM J. Comput. 12(4):641–644, 1983. DOI: https://doi.org/10.1137/0212043 。原文 PDF: https://www.cs.tau.ac.il/~amnon/Classes/2015-PRG/Papers/VSBR83.pdf 。第 642 页 Fact 1 齐次化；随后门商 Definition 与 Lemma 1 前沿分解。在线 OCR 中门商乘法式有误识别，阅读时应依原 PDF 排版及现代正确重述。
+3. V. Arvind and S. Raja. *Some Lower Bound Results for Set-Multilinear Arithmetic Computations*. arXiv:1511.02308. https://arxiv.org/pdf/1511.02308 。§2，Theorem 2 为保持组多线性的 $O(s^3\log d)$ 大小、$O(\log d)$ 深度的归约；第 4 页定义普通门导数，Claim 3 与 Claim 4 给出阈值条件下的前沿恒等式。
+4. Mrinal Kumar, Rafael Oliveira, Ramprasad Saptharishi. *Towards Optimal Depth Reductions for Syntactically Multilinear Circuits*. arXiv:1902.07063. https://arxiv.org/pdf/1902.07063 。§2.1 Definition 2.1–2.4 为 proof trees、右重规则与指定出现的 gate quotient；§3 Definition 3.1 定义前沿边；§4 Lemma 4.1 给出相应分解及证明。这里尤其有用的是唯一被选路径，不能混同普通导数。
+5. Ran Raz. *Separation of Multilinear Circuit and Formula Size*. Theory of Computing 2:121–135, 2006. https://www.theoryofcomputing.org/articles/v002a006/v002a006.pdf 。主定理给出多项式多线性电路与 $n^{\Omega(\log n)}$ 多线性公式的分离，是不能无成本消除复用的校准，而非本图族下界。
+6. Prashanth Amireddy, Ankit Garg, Neeraj Kayal, Chandan Saha, Bhargav Thankey. *Low-Depth Arithmetic Circuit Lower Bounds: Bypassing Set-Multilinearization*. ICALP 2023, LIPIcs 261,12:1–12:20. https://doi.org/10.4230/LIPIcs.ICALP.2023.12 。原文 https://drops.dagstuhl.de/storage/00lipics/lipics-vol261-icalp2023/LIPIcs.ICALP.2023.12/LIPIcs.ICALP.2023.12.pdf 。引言说明保持低深度的组多线性化损失，Remark 33 区分不要求保持深度时的 $2^{O(d)}$ 损失。这里不将固定深度结果宣称为一般电路结果。
+7. Andreas Björklund, Thore Husfeldt, Petteri Kaski, Mikko Koivisto. *Fourier meets Möbius: fast subset convolution*. STOC 2007,67–74. DOI: https://doi.org/10.1145/1250790.1250801 。原文 https://arxiv.org/pdf/cs/0611101 ，Theorem 1 与 §2.2–2.4，特别式 (9),(12),(14)。
+

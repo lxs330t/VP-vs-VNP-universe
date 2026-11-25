@@ -1,0 +1,95 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK SC}[ItalicFont=Noto Serif CJK SC,ItalicFeatures={FakeSlant=0.15}]
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,longtable,array,enumitem,xcolor,graphicx}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!55!black,citecolor=blue!45!black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small VP vs VNP：同源支撑与联合系数}
+\fancyhead[R]{\small 2026-11-05}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{1.5em}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=0.2em,topsep=0.3em}
+\allowdisplaybreaks[2]
+\newtheoremstyle{upright}{0.7em}{0.7em}{\normalfont}{}{\bfseries}{。}{0.5em}{}
+\theoremstyle{upright}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{定义}
+\newtheorem{example}[theorem]{例}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{说明}
+\renewcommand{\proofname}{证明}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\refname}{参考文献与查核位置}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\bpr}{\operatorname{bpr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{14mm}
+{\LARGE\bfseries 同源支撑、共同抵消与平衡分解\par}
+\vspace{6mm}
+{\Large 从低正谱兼容性到可检验的联合不等式\par}
+\vspace{12mm}
+{\large VP vs VNP 集中研究记录\par}
+{\large 2026 年 11 月 5 日\par}
+\vspace{13mm}
+\begin{minipage}{0.90\textwidth}
+\textbf{结论状态。}一般式 (52) 的超多项式项数下界仍未证明，VP 与 VNP 的分离也未证明。本轮闭合了以下结构结果：删块支撑的准确恢复成本；图目标上对所有方向成立的压缩不等式；共同消去的短接算子表示；全部固定大小删块测试的同源假阳性；层状分解的正交正规化；以生成森林改进的多块项数下界；以及对图目标的渐近谱点证书的 $n^{2+o(1)}$ 能力上限。
+
+\textbf{本轮的核心区分。}支撑中出现大量目标对齐的小正特征值，可以是分解存在性的必要条件；从这些条件恢复同一组系数的代价仍必须另证。谱点校准定理依赖并明确引用 GHZ 蒸馏的已知结果，其余应用步骤在文中逐项证明。本文不声称这些推导已经完成全球新颖性检索或同行评议。
+
+\textbf{阅读建议。}先读第 1 节的符号与结果表，再读共同支撑的精确恢复、图支撑统一压缩和共同消去。谱点校准一节解释为何一类很强的跨领域工具仍不能直接给出所需下界；最后的联合 Gram 不等式写明仍待解决的量词。
+\end{minipage}
+\vfill
+{\small 完整包包含 PDF、全部 TeX 源码、参考文献、可复算的有限维检查。\par}
+\end{titlepage}
+\begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\clearpage
+\input{sections/01_setup.tex}
+\input{sections/02_support_reconstruction.tex}
+\input{sections/03_uniform_graph_compression.tex}
+\input{sections/04_shorted_operator.tex}
+\input{sections/05_false_positive.tex}
+\input{sections/06_laminar_normalization.tex}
+\input{sections/07_weighted_graph_rank.tex}
+\input{sections/08_universal_spectral_probe.tex}
+\input{sections/08b_uniform_capacity_spectral.tex}
+\input{sections/09_original_graph_spectral_bridge.tex}
+\input{sections/10_joint_gram_outlook.tex}
+\input{sections/11_literature.tex}
+\appendix
+\input{sections/12_laminar_quantum_probe.tex}
+\input{sections/13_circuit_bridge.tex}
+\input{sections/14_checks.tex}
+\input{references.tex}
+\end{document}

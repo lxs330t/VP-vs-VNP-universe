@@ -1,0 +1,134 @@
+\section{对象、量词与原目标的精确位置}
+\label{sec:r-scope}
+
+\subsection{图张量与全部系数条件}
+所有空间均在 $\C$ 上，所有等式均精确成立。电路非一致、二输入、无除法，允许任意复常数和中间结果复用。代数对偶不取复共轭。令 $H=(V,E)$ 为指定的简单、无孤立顶点、有界度二分图，$k=|E|$。固定二分方向，每条 $e=uv$ 的变量组和系数空间为
+\[
+X^{(e)}=(X^{(e)}_{a,b})_{a,b\in[n]},\qquad
+\HH_e=\C^n\otimes\C^n,\qquad N=\dim\HH_e=n^2.
+\]
+记 $\HH_S=\bigotimes_{e\in S}\HH_e$，$\HH_\varnothing=\C$。目标为
+\begin{equation}
+p=T_{H,n}=\sum_{\phi:V\to[n]}\prod_{e=uv\in E}
+X^{(e)}_{\phi(u),\phi(v)}.
+\label{eq:r-target}
+\end{equation}
+图无孤立顶点时，一组合法半边标签唯一确定完整赋值。因此每个完整单项式的系数恰为
+\begin{equation}
+[X^\lambda]p=
+\begin{cases}
+1,&\text{每个顶点的全部关联半边具有同一标签},\\
+0,&\text{否则}.
+\end{cases}
+\label{eq:r-coefficients}
+\end{equation}
+这些 $1$ 与 $0$ 共同构成目标；不能仅保留合法单项式数量。
+
+对 $S\subseteq E$，令
+\[
+\partial_HS=\{v:0<|E(v)\cap S|<\deg_H(v)\},\qquad
+b_H(S)=|\partial_HS|.
+\]
+所需扩张性具体为存在常数 $\gamma>0$，使
+\begin{equation}
+b_H(S)\ge\gamma k\qquad(k/3\le |S|\le 2k/3).
+\label{eq:r-expansion}
+\end{equation}
+最终取 $k=\Theta(\log n)$；本文未注明底数的对数以 $2$ 为底，渐近结论不依赖此约定。第 3 节的完整核公式另外要求最小度至少三；可取三正则二分扩张图。
+
+该图族有直接的 $\VNP$ 表示。用每个顶点的 $\lceil\log_2n\rceil$ 个布尔位编码标签，令 $\chi_a$ 为编码 $a$ 的指示多项式。验证多项式
+\[
+\prod_{e=uv}\left(\sum_{a,b=1}^n
+\chi_a(y_u)\chi_b(y_v)X^{(e)}_{a,b}\right)
+\]
+有 $O(kn^2\log n)$ 大小的算术电路；对所有编码位求和就是 \eqref{eq:r-target}，无效编码的贡献为零。
+
+\subsection{来源模型、同一门图与预算}
+分类组多线性代数分支程序在类型 $S$ 上放置 $\rho_S$ 个状态，源、汇各一维；每条转移只增加一个尚未读取的变量组。写
+\[
+B_{S,e}(X_e):\C^{\rho_S}\longrightarrow\C^{\rho_{S+e}},
+\qquad e\notin S,
+\]
+矩阵元是第 $e$ 组的线性形式。不同路径可以按不同顺序读取变量组。其总状态数为 $R=\sum_S\rho_S$。同一组转移同时决定
+\begin{align}
+u_\varnothing&=1,&
+u_T&=\sum_{e\in T}B_{T-e,e}u_{T-e},\label{eq:r-forward}\\
+h_E&=1,&
+h_S&=\sum_{e\notin S}h_{S+e}B_{S,e}.\label{eq:r-backward}
+\end{align}
+输出为 $u_E=h_\varnothing=p$。定义 $\beta(p)$ 为精确计算 $p\ne0$ 所需的最小总状态数。
+
+给定任意来源族 $\UU_S\subseteq\HH_S$，定义
+\begin{equation}
+\DD_T=\bigoplus_{e\in T}(\HH_e\otimes\UU_{T-e}),
+\qquad
+\mu_T:\DD_T\longrightarrow\HH_T,\quad
+(z_e)_e\longmapsto\sum_ez_e .
+\tag{30}\label{eq:r-mu}
+\end{equation}
+不同张量因子的次序均用固定的自然置换识别。称来源族可行，如果
+\begin{equation}
+\UU_\varnothing=\C,\qquad \UU_E=\C p,\qquad
+\UU_T\subseteq\im\mu_T\quad(\varnothing\ne T\subseteq E).
+\label{eq:r-feasible}
+\end{equation}
+允许真中间类型为零。预算为 $R_{\UU}=\sum_S\dim\UU_S$。
+
+\begin{proposition}[继承的前向完成等价，附自含证明]
+\label{prop:r-source-equivalence}
+对任意非零 $p$，
+\begin{equation}
+\beta(p)=\min_{\UU\text{ 满足 }\eqref{eq:r-feasible}}\sum_S\dim\UU_S.
+\label{eq:r-source-beta}
+\end{equation}
+每个可行来源族都有同预算的实际程序；全部前后响应可在同一门图上以 $O(NR_{\UU}^2)$ 个标量算术门联合生成。
+\end{proposition}
+\begin{proof}
+为 $\UU_S$ 选基 $u_{S,1},\ldots,u_{S,r_S}$，端点为 $1,p$。包含关系给出复数 $b_{T-e,e;i,j,a}$，使
+\[
+u_{T,i}=\sum_{e\in T}\sum_{j=1}^{r_{T-e}}\sum_{a=1}^{N}
+b_{T-e,e;i,j,a}X^{(e)}_a u_{T-e,j}.
+\]
+把这些系数作为转移矩阵元，按 $|T|$ 归纳便得到实际前向输出恰为所选基；汇端为 $p$。反向响应由同一 DAG 上的有限反向递推自动得到。全部转移的标量系数数目不超过
+$N\sum_{S,e}r_Sr_{S+e}\le NR_{\UU}^2$，前后两遍递推只需常数倍这一预算。
+反过来，任意程序的实际前向坐标张成可行来源，且其维数不超过对应状态数。取最小即得等式。这里是存在性与精确域运算预算，不声称能从紧凑输入免费求出全部来源关系。
+\end{proof}
+
+\subsection{式（22）究竟要求证明什么}
+原（29）在本模型中就是
+\begin{equation}
+\boxed{\beta(T_{H,n})\ge n^{c(\log k)^2}.}
+\tag{29}\label{eq:r-goal29}
+\end{equation}
+由有限维分离，命题 \ref{prop:r-source-equivalence} 直接给出其等价形式：
+\begin{equation}
+\boxed{
+\begin{gathered}
+\UU_\varnothing=\C,\quad\UU_E=\C T_{H,n},\quad
+\sum_S\dim\UU_S<n^{c(\log k)^2}\\
+\Longrightarrow\
+\exists\,T\ne\varnothing,\ u\in\UU_T,\ \ell_T\in\HH_T^*:\\
+\ell_T(\HH_e\otimes\UU_{T-e})=0\quad(\forall e\in T),
+\qquad\ell_T(u)\ne0.
+\end{gathered}}
+\tag{22}\label{eq:r-goal22}
+\end{equation}
+精确量词是：存在一个与 $n,k$ 无关的 $c>0$，对指定图族、充分大的 $n$、该族对应的 $k=\Theta(\log n)$，对\emph{全部}来源族成立。这个全称命题仍待证。
+
+固定候选时，\eqref{eq:r-goal22} 只是检查 $u\notin\im\mu_T$ 的线性代数证书。困难不是给定矩阵后求其左核，而是仅凭总来源维数，排除所有递归地改变来源嵌入的可能性。环境维数为 $\dim\HH_T=N^{|T|}$，不能把直接展开所有系数后消元称作一个多项式规模下界机制。
+
+原（24）仍用于指定节点配对的共同流：当各单侧方程及层和通过时，某层障碍 $\omega_j(F)\ne0$ 等价于不存在那套指定共同边流。前向完成定理同时说明，若全部 \eqref{eq:r-feasible} 已通过，便能选择另一套同预算的后向响应与节点配对。因此（24）对固定候选很有用，却不能在允许重新配对的全称优化中额外收费。本轮不更改这一已经证明的量词关系。
+
+\subsection{本轮结论的分类}
+\begin{center}
+\begin{tabular}{p{0.19\textwidth}p{0.70\textwidth}}
+\toprule
+类别 & 本报告内容\\
+\midrule
+既有等价框架 & 前向完成、$\beta$ 的来源最小值、（22）与（29）的等价，以及一般电路编译方向。\\
+本轮完成推导 & 两种核的精确区别；最优 GHZ 反例；规范图来源核公式；廉价全切分满秩程序；针对该来源库的真实（22）证书。\\
+文献输入 & 平衡链族、Wick 公式、固定顺序/固定切分下界、仿射矩阵空间定理；每项注明原模型及参数。\\
+尚未解决 & 对任意低预算来源族构造（22）证书；扩张图的全称超多项式 $\beta$ 下界；$\VP$ 与 $\VNP$ 分离。\\
+\bottomrule
+\end{tabular}
+\end{center}

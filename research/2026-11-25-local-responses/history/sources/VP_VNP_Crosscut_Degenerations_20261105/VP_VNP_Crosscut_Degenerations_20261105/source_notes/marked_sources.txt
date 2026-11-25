@@ -1,0 +1,54 @@
+# 文献接口与适用条件（实际核查版本）
+
+本记录保存摘要、位置与适用边界，不保存第三方论文全文。本轮自含证明位于 `marked_order_algebra.tex` 与 `two_orders_span_defect.tex`。
+
+## 1. Unrestrictions 与固定点
+
+Jakub Jagiełła、Joachim Jelisiejew，*Unrestrictions and concise secant varieties*，arXiv:2604.24879 **v3**。
+
+原文：https://arxiv.org/html/2604.24879v3
+
+- **Theorem 2.4**：从一般纤维 concise 的张量退化构造 concise unrestriction，并保留给定的普通边界秩上界。
+- **Theorem 1.10**：在 concise secant 参数空间中取稳定群 Borel 固定的 unrestriction。
+- **Theorem 1.5 / Corollary 4.11**：cactus rank 与有限 scheme 及 Gorenstein 代数乘法张量的 regular restriction 联系起来；这里讨论的是单个固定 Segre 格式。
+
+本题可采用的部分是：在具有真实来源的射影参数空间中同时固定辅助资料。本题的允许原子是多个不同切分 Segre 的并，不能直接把其边界秩替换成单个 Segre 的普通张量边界秩。我们的作用核 μ 具有普通边界秩 r，但它不是物理图目标；这个核本身的存在也没有记全原切分嵌入。
+
+## 2. 最小边界秩的模与代数解释
+
+Joachim Jelisiejew、J. M. Landsberg、Arpan Pal，*Concise tensors of minimal border rank*，arXiv:2205.05713 **v4**；正式 DOI：10.1007/s00208-023-02569-y。
+
+原文：https://arxiv.org/html/2205.05713v4
+
+- **§2.2**：将含可逆切片、满足相应交换条件的张量解释为模的结构张量。
+- **Proposition 2.3**：在文中完整假设下，binding、循环模与交换代数乘法的联系。
+- **Proposition 9.1 / Theorem 9.2**：concise 立方格式张量取得最小 smoothable rank 的条件包含三个方向的 1-generic 性与相应 smoothable 111-algebra 条件。
+
+我们的作用核有恒等切片，但这一点不能自动升级成 Gorenstein 乘法张量。按切分分组时其尺寸是 (m,r,r)，m<r 时更不能忽略尺寸条件。书写时建议引用 §9 的明确表述，避免把导论 Theorem 1.8 的“1_*–degenerate”措辞误读为“1_*–generic”的简单逻辑否定。
+
+## 3. 代数平滑化与张量退化
+
+Markus Bläser、Vladimir Lysikov，*On Degeneration of Tensors and Algebras*，MFCS 2016，LIPIcs 58，19:1–19:11，DOI：10.4230/LIPIcs.MFCS.2016.19。
+
+正式论文：https://drops.dagstuhl.de/storage/00lipics/lipics-vol058-mfcs2016/LIPIcs.MFCS.2016.19/LIPIcs.MFCS.2016.19.pdf
+
+**Theorem 3.2、Corollaries 3.3 和 3.6** 把适当含单位的乘法退化与 smoothable 代数联系起来。我们的作用张量 μ 的最小边界秩由直接的 r 项一般纤维表达和恒等切片证明，属于这个技术背景；一般 faithful module 不应未经核查地替换为 regular module。更不能要求原切分幂等元在特殊纤维继续正交存在，否则会把边界问题缩回精确平衡秩模型。
+
+## 4. 饱和理想与真正的退化兼容性
+
+Joachim Jelisiejew、Tomasz Mańdziuk，*Limits of saturated ideals*，arXiv:2210.13579 **v3**；正式发表 JLMS 111(6), e70188，DOI：10.1112/jlms.70188。
+
+原文：https://arxiv.org/html/2210.13579v3
+
+**Theorem 3.1** 在 smooth projective toric Cox-ring 设定中，以
+`Ext^1(J/I,S/J)_0=0` 给出 flag 投影光滑性；若 `I ⊊ J ⊆ I^sat`，则 I 不能是饱和理想的极限。**Theorem 3.2** 给出相应 Hom 满射与 [J] 光滑的准则。
+
+这支持“必须保留真实来源，而不是只检查一个松弛的有限代数”的方法判断。双 order 附录把具体线性 span 损失写为 `ker(E/tE → B/tB)`；该 Tor 核不是文中的 Ext 群。对图目标尚未构造出可直接输入其定理的完整候选 graded ideal，更没有算出能排除所有允许退化的 Ext 消失。
+
+## 独立核查后的新接口
+
+1. 真源联合 Grassmann 闭包可以同时固定 W、作用代数、所有子集理想和子空间。
+2. 固定切分上的稳定有界矩阵秩空间，其零权图支撑至多占 q 个边界柱，得到 χ≤q n^{-b(S)}。
+3. 小代数本身遗漏赋值；其最低切分投影也可能遗漏整个 socle 的部分方向。
+4. 作用 order、评价格、坐标 order 是三个必须区分的对象。坐标 order 由至多 r−1 层乘法生成，但这不是 Taylor 阶数界。
+5. 无 scheme-span 丢维并不消除跨切分扭结；反之，单切分退化也可能有 scheme-span 丢维。

@@ -1,0 +1,255 @@
+\section{目标支撑上的精确下界，以及必须发生的抵消}
+\label{sec:support}
+
+本节把一个容易被混淆的边界完全算清：如果每个乘积项都保持目标张量的
+支撑，则允许不同切分、允许复系数以后，下界仍然精确等于最小边界的指数。
+一般复系数分解突破这个下界时，必然在目标支撑之外引入大量系数，并让它们
+逐项抵消。我们给出这种抵消所需位置数的下界；这个数本身还不是电路成本。
+
+记
+\[
+ \Omega=\prod_{e\in E(H)}[n]^2,
+ \qquad
+ \Gamma=\{\omega\in\Omega:\text{同一顶点的全部关联标签一致}\}.
+\]
+由于图没有孤立顶点，顶点赋值与 $\Gamma$ 一一对应，因而
+\begin{equation}
+ T_{H,n}(\omega)=\one_\Gamma(\omega),
+ \qquad N:=|\Gamma|=n^{|V(H)|}.
+ \label{eq:support-Gamma}
+\end{equation}
+本节始终把 $T_{H,n}$ 同时视为这个系数张量。设
+\begin{equation}
+ b=\min_{S\in\calB}|\partial_H S|,
+ \qquad L=\frac{N}{n^b}.
+ \label{eq:support-capacity}
+\end{equation}
+这里 $L$ 是计数容量；它与前文表示最大顶点度数的 $D$ 无关。
+
+\subsection{逐项保持支撑时，下界精确闭合}
+
+\begin{definition}[保持支撑的混合分解]
+在分解
+\[
+ T_{H,n}=\sum_{j=1}^r Z_j,
+ \qquad Z_j=A_j(X^{S_j})B_j(X^{S_j^c}),
+ \qquad S_j\in\calB
+\]
+中，如果每个 $Z_j$ 都满足 $\supp Z_j\subseteq\Gamma$，称该分解逐项保持
+目标支撑。其最小项数记为 $\bpr_\Gamma(T_{H,n})$。因子的系数仍可为任意复数。
+另外，$\bpr_+(T_{H,n})$ 表示要求各乘积项的系数均为非负实数时的最小项数。
+\end{definition}
+
+\begin{theorem}[保持支撑的精确复杂度]
+\label{thm:support-compatible-exact}
+对没有孤立顶点的图 $H$，有
+\begin{equation}
+ \boxed{\qquad
+ \bpr_\Gamma(T_{H,n})=\bpr_+(T_{H,n})=n^b.
+ \qquad}
+ \label{eq:support-exact}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+先证明下界。固定一个非零项 $Z=A(X^S)B(X^{S^c})$，并假设其支撑包含于
+$\Gamma$。由于两组变量不相交，乘积系数没有同一项内的合并歧义，而且
+\[
+ \supp Z=\supp A\times\supp B.
+\]
+$A$ 的每个非零系数对应的部分赋值都必须在 $S$ 内部一致：如果某个顶点在
+$S$ 中的两条关联使用不同标签，把它与 $B$ 的任一非零系数配对，就会得到
+$\Gamma$ 外的非零系数。$B$ 也满足同样的内部一致性。
+
+对每个边界顶点 $v\in\partial_H S$，令 $I_v$ 为 $\supp A$ 中出现的该顶点
+标签集合，$J_v$ 为 $\supp B$ 中出现的标签集合。两个集合非空。
+笛卡尔乘积支撑要求每一对 $i\in I_v,j\in J_v$ 都满足 $i=j$，所以
+\[
+ I_v=J_v=\{a_v\}
+\]
+必须是同一个单点。也就是说，一个保持支撑的乘积项必须固定其全部边界
+顶点的标签。因此
+\begin{equation}
+ |\supp Z|\le n^{|V(H)|-|\partial_H S|}\le N/n^b=L.
+ \label{eq:one-support-rectangle}
+\end{equation}
+任何分解的各项支撑都必须覆盖 $\Gamma$；目标支撑内部允许复数抵消也不影响
+这个必要条件。故 $N\le rL$，从而 $r\ge n^b$。
+
+如果分解中的每个乘积项系数都非负，则目标的每个零系数是若干非负数之和。
+这些数必须分别为零。因此非负分解自动逐项保持目标支撑，得到同一下界。
+
+再证明上界。取一个满足 $|\partial_H S|=b$ 的平衡切分。对每个边界赋值
+$\alpha:\partial_H S\to[n]$，令 $A_\alpha$ 为所有与 $\alpha$ 相容的
+$S$ 内部一致部分赋值所对应单项式之和，令 $B_\alpha$ 为补侧的相应和。
+固定边界标签后，两侧内部顶点的标签可以独立选择，所以
+\begin{equation}
+ T_{H,n}=\sum_{\alpha\in[n]^{\partial_H S}}A_\alpha B_\alpha.
+ \label{eq:support-boundary-enumeration}
+\end{equation}
+每个顶点赋值在右侧恰出现一次。各项系数非负、支撑包含于 $\Gamma$，项数
+恰为 $n^b$，证明完成。
+\end{proof}
+
+在具有 $b=\Omega(k)$ 的图族上，定理~\ref{thm:support-compatible-exact}
+给出 $n^{\Omega(k)}$。这是一个精确的受限模型结论。一般复系数分解不要求
+各项保持支撑，而是允许不同切分在 $\Gamma$ 外相互抵消；因此不能从
+\eqref{eq:support-exact} 直接删除下标 $\Gamma$ 或 $+$。
+
+\subsection{少于最小平衡边界秩时，需要多少支撑外的抵消？}
+
+现在完全取消支撑和系数符号限制，固定任意分解
+\begin{equation}
+ T_{H,n}=\sum_{j=1}^r Z_j,
+ \qquad Z_j=A_j(X^{S_j})B_j(X^{S_j^c}),
+ \qquad S_j\in\calB.
+ \label{eq:arbitrary-support-decomposition}
+\end{equation}
+定义
+\begin{align}
+ K_j&=|\supp Z_j\cap\Gamma|,&
+ Q_j&=|\supp Z_j\setminus\Gamma|,&
+ L_j&=\frac{N}{n^{|\partial_H S_j|}}\le L.
+ \label{eq:leakage-definitions}
+\end{align}
+$K_j$ 数出第 $j$ 项覆盖的合法系数位置，$Q_j$ 数出它引入的非法位置。
+这些量只记录系数是否为零，不对系数的绝对值作任何假设。
+
+\begin{theorem}[必须发生的支撑外抵消]
+\label{thm:leakage-count}
+每个乘积项都满足
+\begin{equation}
+ Q_j\ge\frac{K_j^2}{L_j}-K_j
+       \ge\frac{K_j^2}{L}-K_j.
+ \label{eq:one-atom-leakage}
+\end{equation}
+若 $r<n^b$，则
+\begin{equation}
+ \boxed{\quad
+ \sum_{j=1}^r Q_j\ge N\left(\frac{n^b}{r}-1\right).
+ \quad}
+ \label{eq:total-leakage}
+\end{equation}
+特别地，令
+\[
+ \mathcal U=\bigcup_{j=1}^r(\supp Z_j\setminus\Gamma),
+\]
+则
+\begin{equation}
+ \boxed{\quad
+ |\mathcal U|\ge\frac{N(n^b-r)}{r^2}.
+ \quad}
+ \label{eq:cancellation-location-count}
+\end{equation}
+$\mathcal U$ 中的每个位置都至少有两个非零乘积项系数参与抵消。
+\end{theorem}
+
+\begin{proof}
+固定 $j$，暂时省去下标。只考虑 $A,B$ 在各自一侧内部一致的部分赋值上的
+非零系数。对 $\alpha\in[n]^{\partial_H S}$，分别以 $a_\alpha,b_\alpha$
+表示两侧边界标签等于 $\alpha$ 的这类系数个数。于是
+\begin{equation}
+ K=\sum_\alpha a_\alpha b_\alpha.
+ \label{eq:legal-rectangle-blocks}
+\end{equation}
+
+令 $V_S^\circ$ 为仅关联 $S$ 中边的顶点集，$V_C^\circ$ 为仅关联 $S^c$
+中边的顶点集。固定边界标签以后，每一侧的内部一致部分赋值由其内部顶点
+标签唯一决定，故
+\[
+ a_\alpha\le n^{|V_S^\circ|},\qquad
+ b_\alpha\le n^{|V_C^\circ|},\qquad
+ a_\alpha b_\alpha\le n^{|V_S^\circ|+|V_C^\circ|}=L_j.
+\]
+
+将边界标签为 $\alpha$ 的左侧非零系数与标签为 $\beta$ 的右侧非零系数
+配对，仍然得到非零乘积系数。只要 $\alpha\ne\beta$，这个位置就不属于
+$\Gamma$。因此
+\begin{align}
+ Q&\ge\sum_{\alpha\ne\beta}a_\alpha b_\beta\notag\\
+  &=\left(\sum_\alpha a_\alpha\right)
+    \left(\sum_\alpha b_\alpha\right)-K.
+ \label{eq:offdiagonal-count}
+\end{align}
+由 Cauchy--Schwarz 不等式以及 $a_\alpha b_\alpha\le L_j$，有
+\begin{align}
+ \left(\sum_\alpha a_\alpha\right)
+ \left(\sum_\alpha b_\alpha\right)
+ &\ge\left(\sum_\alpha\sqrt{a_\alpha b_\alpha}\right)^2\notag\\
+ &\ge\left(\frac{\sum_\alpha a_\alpha b_\alpha}{\sqrt{L_j}}\right)^2
+ =\frac{K^2}{L_j}.
+ \label{eq:rectangle-spillage-cauchy}
+\end{align}
+这证明 \eqref{eq:one-atom-leakage}。
+
+设 $P=\sum_jK_j$。因为各项支撑必须覆盖 $\Gamma$，所以 $P\ge N$。
+对 \eqref{eq:one-atom-leakage} 求和，再使用一次 Cauchy--Schwarz，得到
+\[
+ \sum_jQ_j\ge\frac{\sum_jK_j^2}{L}-P
+             \ge\frac{P^2}{rL}-P.
+\]
+当 $r<n^b$ 时，$rL<N$。函数 $x\mapsto x^2/(rL)-x$ 在 $x\ge N$ 上
+递增，故
+\[
+ \sum_jQ_j\ge\frac{N^2}{rL}-N
+             =N\left(\frac{n^b}{r}-1\right).
+\]
+每个支撑外位置最多被 $r$ 个 $Q_j$ 计数，因此
+$r|\mathcal U|\ge\sum_jQ_j$，推出 \eqref{eq:cancellation-location-count}。
+最后，在 $\omega\in\mathcal U$ 处至少有一个 $Z_j(\omega)\ne0$，而
+$\sum_jZ_j(\omega)=T_{H,n}(\omega)=0$，所以不可能只有一个非零项。
+\end{proof}
+
+当 $b=\Omega(k)$ 而 $r$ 只有多项式大小时，
+\eqref{eq:total-leakage} 要求大量支撑外系数精确抵消。这是一个对任意复数
+分解有效的必要条件。但一个简短的因子电路也可能生成极多非零系数，因此
+这个计数还没有把抵消转化为算术操作数或三次驻值辅助规模。
+
+\subsection{支撑投影的精确代价}
+
+设 $\Pi_H$ 为逐系数投影
+\[
+ \Pi_H(Z)=\one_\Gamma\odot Z,
+\]
+其中 $\odot$ 表示逐系数乘积。给定跨 $S|S^c$ 的乘积项 $Z=A\otimes B$，
+令 $A_\alpha,B_\alpha$ 分别为原因子在内部一致、边界标签固定为 $\alpha$
+的系数位置上的限制，保留这些位置原有的复系数。直接逐系数检查给出
+\begin{equation}
+ \boxed{\quad
+ \Pi_H(A\otimes B)
+   =\sum_{\alpha\in[n]^{\partial_H S}}A_\alpha\otimes B_\alpha.
+ \quad}
+ \label{eq:exact-support-projection}
+\end{equation}
+右侧每一项都保持目标支撑。
+
+\begin{proposition}[投影后的固定切分秩]
+\label{prop:projected-atom-rank}
+记 $m_S(A,B)$ 为同时满足 $A_\alpha\ne0$ 和 $B_\alpha\ne0$ 的边界
+赋值个数。则
+\begin{equation}
+ \rk\Flat_S\bigl(\Pi_H(A\otimes B)\bigr)
+   =m_S(A,B)\le n^{|\partial_H S|}.
+ \label{eq:projected-block-rank}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+按边界标签对左右系数坐标分别分块。
+\eqref{eq:exact-support-projection} 在这个矩阵表示中是块对角矩阵：不同
+$\alpha$ 的行支撑和列支撑都不相交。每个非零对角块等于
+$A_\alpha\otimes B_\alpha$，其矩阵秩为一。块对角矩阵的秩等于各块秩之和。
+\end{proof}
+
+这个投影不能作为免费的预处理。取全一系数张量
+\[
+ J=\bigotimes_{e\in E(H)}\left(\sum_{i,j=1}^n e_{ij}^{(e)}\right).
+\]
+它对每个切分都是一个乘积项，但 $\Pi_H(J)=T_{H,n}$。
+定理~\ref{thm:support-compatible-exact} 表明，若要求投影结果逐项保持支撑，
+至少需要 $n^b$ 项。对固定切分 $S$，命题~\ref{prop:projected-atom-rank}
+更给出精确代价 $n^{|\partial_H S|}$。
+
+如果允许投影结果重新使用任意复系数和任意混合切分，那么
+$\bpr(\Pi_H(J))=\bpr(T_{H,n})$ 正是原问题。于是，先删掉全部非法系数，
+再应用矩形计数的方案，仍然需要证明这次投影在所研究成本模型中的代价。

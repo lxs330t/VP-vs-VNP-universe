@@ -1,0 +1,52 @@
+{
+  "arithmetic": "Python integers and fractions.Fraction; no floating-point tolerances",
+  "checks": [
+    {
+      "script": "verify_core.py",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "script": "repr_binary_quartic.py",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "script": "model_chain_quartic_audit.py",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "script": "repr_cost2.py",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "script": "model_cost2_audit.py",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "script": "hermite_gluing_check.py",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "script": "target_wick_moments.py",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "script": "target_cubic_projectors.py",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "script": "audit_three_color.py",
+      "exit_code": 0,
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "scope": "Finite identity checks plus separately supplied mathematical proofs; not a VP/VNP proof."
+}

@@ -1,0 +1,19 @@
+{
+  "repository": "https://github.com/openai/math",
+  "commit": "4eaee87548250b2682affda7d05d947c05554bae",
+  "commit_date": "2026-10-30T00:35:35Z",
+  "files": [
+    {
+      "url": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/preprints/Uniform-exclusion-of-Landau-Siegel-zeros-October-1-2026/paper.pdf",
+      "bytes": 404812,
+      "sha256": "fab9f6e84ece2a37d834b2c031d8eb14e81413d9f6270791e7b5468b295214ef",
+      "downloaded_filename": "openai_siegel_20261001.pdf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/preprints/Uniform-exclusion-of-Landau-Siegel-zeros-October-1-2026/build/paper.tex",
+      "bytes": 31166,
+      "sha256": "b011ba9c1f55ee2164292492c55e0c6d75c458eb30d4808808f9953823b8ded4",
+      "downloaded_filename": "openai_siegel_20261001.tex"
+    }
+  ]
+}

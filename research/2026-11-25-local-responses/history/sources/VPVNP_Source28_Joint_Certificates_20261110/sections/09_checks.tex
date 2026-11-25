@@ -1,0 +1,49 @@
+\section{精确复算与交付说明}
+\subsection{乘积求值证书}
+\texttt{checks/check\_evaluation.py} 使用 Python 整数与 SymPy 有理数消元，不用浮点秩。
+在 $C_4,n=2$ 上，取真类型来源为前缀各组变量和之积，末层端点改为图目标。
+其末层有4列，5个共同半边点给出矩阵秩4、增广秩5。
+程序实际返回原始整数权重
+\[
+ (443520,-4162725,1288800,2201472,-1048600),
+\]
+并精确核验
+\[
+ c^{\mathsf T}\widetilde M=0,\qquad
+ c^{\mathsf T}\widetilde p=-4668291936\ne0.
+\]
+点、矩阵、余子式及权重全部保存于 \texttt{results/evaluation\_check.json}。
+同一程序另核验规范固定顺序来源：16列的来源矩阵与目标增广矩阵秩均为16，且已知恢复系数给出完整符号恒等式。
+所有22个采样点上，按顶点乘积求值均与逐完整赋值求和一致。
+
+\subsection{退化与合法投影}
+\texttt{checks/check\_graph.py} 对 $n=2,3,4$ 和 $t=0,1,2$，以单个固定前缀块核验第\ref{sec:orbit}节。
+完整边空间维数始终是 $n^2$，保留非法邻点标签；只删除严格全零的行。
+核验了 $\rank\mu_E$、$\rank B_E$、两种核维数、合法像的\emph{实际位置}、目标包含及符号恢复恒等式。
+例如 $n=2$ 时：
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$t$ & $\rank\mu$ & $\rank B$ & $\dim\ker\mu$ & $\dim\ker B$ & 合法像\\
+\midrule
+1 & 8 & 7 & 0 & 1 & $\C(1,1)$\\
+0 & 7 & 6 & 1 & 2 & $\C(1,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+两者合法像维数都是1，但目标 $(1,1)$ 只属于前者。
+
+同一程序在 $C_4$ 三种切分及 $K_{3,3}$ 一个四边切分上穷举合法投影恒等式，共检查262912个坐标。
+$K_{3,3}$ 所选切分有5个边界顶点，$n=2$ 时 $r=32$，精确得到一般参数点的算子秩33。
+另核验匹配对匹配时 $r=16,z=-1/15$ 的秩为15。
+完整输出在 \texttt{results/graph\_check.json}。
+
+\paragraph{验证范围。}
+有限复算用于检查指标、符号与具体证书；一般性结论由正文的数学证明支撑。
+随机种子用于复现，不构成全称下界证明。任意复常数的算法预算是精确算术模型，不声称有限精度或统一位复杂度。
+
+\subsection{文件结构}
+主文档由 \texttt{report.tex}、\texttt{preamble.tex}、\texttt{sections/} 与 \texttt{references.tex} 构成。
+用 XeLaTeX 及 Noto CJK 字体编译两遍可重建 PDF。
+\texttt{checks/} 中的两个程序使用 SymPy；\texttt{results/} 保存本次实际运行的结果。
+交付包另含来源索引、说明与文件哈希，不重复分发外部论文全文。

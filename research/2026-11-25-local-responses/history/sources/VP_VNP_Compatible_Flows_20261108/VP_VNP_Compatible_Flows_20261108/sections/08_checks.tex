@@ -1,0 +1,34 @@
+\section{有限复算、文件组成与证明边界}
+
+复算程序使用整数或 SymPy 有理算术，没有用浮点奇异值阈值判断矩阵秩。它们针对指标和共同支撑实现的具体风险，不替代任意参数的证明。
+
+\begin{center}
+\small
+\begin{tabular}{p{0.43\textwidth}p{0.46\textwidth}}
+\toprule
+核验对象 & 精确结果\\
+\midrule
+伪前沿的完整相容流线性系统 & $112$ 条标量方程、$24$ 个未知数；系数矩阵秩 $24$，增广秩 $25$\\
+每层均匀分配 $p$ 的相容对照 & 同样 $112\times24$ 系统；系数秩与增广秩均为 $23$\\
+非不变语义核例 & 原词提升总秩 $6$，删除语义零分支后的提升总秩 $4$\\
+三词、全部类型局部独立例 & $xyz+yzx-zxy$ 的总秩为 $8$；同输出 $xyz$ 为 $4$\\
+矩形共同缺陷公式 & 四组不同矩形维数与目标秩的有理样例均满足完整等式\\
+三路子式关系 & $8\times6$ 系数矩阵秩 $4$、核维 $2$，三个两两拼接矩阵秩均为 $4$\\
+真实 $13$ 状态程序 & 所有非零类型的前后系数均满秩，输出非零；三条入边各自实际张成二维来源\\
+中心化投影 $n=3,4$ & Gram 等式逐项成立；投影前后秩分别 $1\to4$、$1\to9$\\
+局部 GHZ/EPR 映射 $m=2$ & 第一方向全部 $8$ 个输出坐标、第二方向全部 $64$ 个输出坐标相等，包括零系数\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+压缩包包含本报告、完整 LaTeX 源码、四项独立检查及统一执行入口。安装 Python 3 与 SymPy 后，从解压目录运行
+\begin{verbatim}
+python3 checks/run_all.py
+\end{verbatim}
+即可重新生成 \texttt{checks/results.json}。报告的普遍命题由正文的代数推导证明；程序所用的有限维数不支持外推任何一般超多项式下界。
+
+LaTeX 源码使用 XeLaTeX 与 Noto CJK 字体。通常执行两次
+\begin{verbatim}
+xelatex -interaction=nonstopmode -halt-on-error report.tex
+\end{verbatim}
+即可更新目录与交叉引用。生成环境若缺少 XeLaTeX 格式文件，需先完成常规 TeX 格式初始化；这不影响 PDF 阅读或数学复算。

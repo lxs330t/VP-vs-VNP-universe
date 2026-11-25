@@ -1,0 +1,50 @@
+下一轮集中研究说明（可直接复制到新 work）
+
+本轮已结束。必须先阅读 Research_Report.pdf、CLAIM_LEDGER.tsv 和全部审查意见。
+绝不把有限证书、理想成员放松、Gaussian moment 差异说成 VP≠VNP 进展。
+
+研究主目标：将同一小电路的共同 cofactor generation 变成输出系数限制。
+
+固定 C、division-free、free-affine/nonscalar-multiplication 模型。
+一般电路已被等预算地写成三角 rank-two quadric tower：
+  h_i=r_i(x,h_<i)，rank(symmetric matrix of r_i(x,z_<i))≤2。
+该 rank 条件等价于局部门的 3×3 minors / local S_(2,2,2) 约束。
+
+保留完整的共同参数：
+  H_2=Q；H_a=A H_(a−1)+sum_(u=2)^(a−2) B(H_u,H_(a−u))。
+  A_it=e_it L_i+b_it M_i，B_i(U,V)=(sum b_it U_t)(sum e_it V_t)。
+  A_i A_i^T−4q_i S_i=D_i D_i^T，rank S_i≤2。
+  H=(I−K)^−1 Q，K_it=b_it v_i+e_it L_i。
+K 条目本身是已计算多项式，并不是线性 determinantal representation。
+
+建议五个实际分工
+
+1. 联合拼接：在精确 copy-demand 空间中传播局部 S222 约束；必须保持
+   z_t=h_t 的同一次取值，不能把相同中间量的多次引用独立采样。
+   交付：完整 equivariant coefficient map 或 kernel 递推及复杂度参数。
+2. 规模化关系：从 routing map 的 automorphisms、三角局部秩关系或二者
+   组合提炼显式输出方程。交付：随 m,d,D 变化的命题及证明；找不到则给反例。
+3. 目标侧：对完全相同的候选计算 permanent、determinant、power sums、
+   products/squares；必须报告真实下界函数，不能只给目标非零的数值迹象。
+4. 精确计算：低预算 joint-image 与 multiplicity orientation；rank 下界用
+   有理/模素数证书，上界来自明确恒等式；优先测试已有方程是否被一个简单
+   复用电路破坏，避免长时间拟合固定矩阵。
+5. 独立审查：核验 all-topology coverage、相消、参数共享、projection 与
+   exact output 区别、border 量词、hidden global projector，以及既有上限。
+
+硬性已知边界
+
+- D-copy exact certificate 的实际 interaction order 必须 >m/ell(d)。
+- fixed balanced-word length 增大总 D 不能挽救。
+- 全部 uncosted prefix ideal-power flags 在 O(n²) 接受 permanent。
+- source length<=2m 的 occurrence 限制在 2m>=N 后消失。
+- jet graph-degree 方法只有 O(N log d) 容量。
+- source gauge weight 或 color Casimir 不自动与 target-color 算符交织。
+
+本轮可以接受的成果
+
+一个明确 restricted-model/fine-grained theorem；或者一个经过证明的
+共同参数恒等式及其真实适用范围；或者排除某条候选路线的最小反例。
+若指向 VP≠VNP，必须明确最终量词：对每个固定 c，无穷多 n 的同一预算
+m=n^c 全部电路都满足约束，而 permanent 不满足。
+证书阶数可以增长，不能预设有高效证书搜索算法。任何优先权需另做文献审核。

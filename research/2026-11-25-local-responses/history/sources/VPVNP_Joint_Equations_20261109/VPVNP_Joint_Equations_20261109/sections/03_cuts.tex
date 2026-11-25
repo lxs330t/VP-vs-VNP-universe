@@ -1,0 +1,139 @@
+\section{所有割条件仍会漏掉共同方程：四组精确反例}
+\label{sec:cuts}
+
+\subsection{向量割条件，以及一个准确的充分范围}
+把固定层看成二分图，左端需求为 $d_S=F_S$，右端为 $d_T=-F_T$，每条边的允许值空间为 $D_{S,T}\subseteq\HH_E$。任何共同流都满足：对任意节点集合 $A$，
+\begin{equation}
+\sum_{v\in A}d_v\in\sum_{e\in\delta A}D_e.
+\label{eq:all-cuts}
+\end{equation}
+这是逐边消去内部流得到的必要条件。边空间是复线性子空间，方向上的正负不改变右端。
+
+\begin{lemma}[共同坐标基情形下所有割充分]
+\label{lem:coordinate-cuts}
+若存在 $\HH_E$ 的一个基，使每条 $D_e$ 都由该基的一部分张成，则 \eqref{eq:all-cuts} 对所有 $A$ 成立，当且仅当共同流存在。
+\end{lemma}
+\begin{proof}
+必要性已证。固定一个基坐标 $a$，取只保留包含该坐标的边的子图 $\Gamma_a$。对其任一连通分量的顶点集 $A$，跨出 $A$ 的允许边都不含坐标 $a$。于是割条件强制 $\sum_{v\in A}d_v(a)=0$。每个分量上，关联矩阵的像恰为总和为零的向量：取生成树，逐个消去叶节点即可构造复数边流。因此每个坐标都可实现，逐坐标相加即得到允许边空间中的共同流。
+\end{proof}
+
+这与子空间格的分配性有关。共同坐标化的子空间族对和、交满足分配律；一般有限子空间族生成的格为分配格，当且仅当存在共同适应基，见 Hille 的讲义及 Maszczyk 对分配格上关系复形的研究 \cite{Hille,Maszczyk}。本报告实际使用的是上面已经自含证明的方向。
+
+\begin{proposition}[三组以内的边界]
+\label{prop:k3-cuts}
+对本报告最小两侧支持形成的流模型，当变量组数 $k\le3$ 时，在每层检验所有向量割条件足以得到共同流。
+\end{proposition}
+\begin{proof}
+首层只有一个左节点，末层只有一个右节点。各边流被另一端的需求强制确定，单点割保证它属于允许空间，总割保证需求和相等。
+
+当 $k=3$，唯一其余层为单组到双组。边空间具有形式
+\[
+D_{i,ij}=\UU_i\otimes\HH_j\otimes\WW_{ij},\qquad \{i,j,\ell\}=\{1,2,3\},
+\]
+其中 $\WW_{ij}\subseteq\HH_\ell$。每个物理组 $i$ 只涉及两个子空间 $\UU_i$ 与 $\WW_{E-i}$。任意两个子空间都能同时选坐标基：先取交的基，再各自补基，最后补至全空间。三组取张量积基后，所有 $D$ 同时坐标化，应用引理 \ref{lem:coordinate-cuts}。
+\end{proof}
+
+\subsection{四组节点族}
+取四组 $x,y,z,w$，每组二维，坐标编号为 $0,1$。令
+\[
+m=x_0y_0z_0,\qquad p=2m(w_0+w_1).
+\]
+参数 $\lambda\in\C$ 暂取 $\lambda\ne2$，使下列三个活动单组节点均非零。规定
+\begin{align}
+F_x&=m(w_0+\lambda w_1),&F_y&=mw_0,&F_z&=(2-\lambda)mw_1,&F_w&=0,\label{eq:four-left}\\
+F_{xy}&=mw_0,&F_{yz}&=mw_1,&F_{xz}&=m(w_0+w_1),\label{eq:four-right}
+\end{align}
+其余双组节点为零。三组层令
+\[
+F_{xyw}=F_{xy},\quad F_{yzw}=F_{yz},\quad F_{xzw}=F_{xz},\quad F_{xyz}=0.
+\]
+两个端点均为 $p$。每层之和都是 $p$。九个活动真节点的相应切分秩均为 $1$，故 $R=9+2=11$。
+
+关键层的最小支持为
+\[
+\UU_x=\C x_0,\quad\UU_y=\C y_0,\quad\UU_z=\C z_0,
+\]
+\[
+\WW_{xy}=\C(z_0w_0),\quad
+\WW_{yz}=\C(x_0w_1),\quad
+\WW_{xz}=\C(y_0(w_0+w_1)).
+\]
+因此中层的全部边空间与 $\lambda$ 无关。它们是一个六边形，每条边维数 $2$；例如
+\[
+D_{x,xy}=\C x_0\otimes\HH_y\otimes\C(z_0w_0),
+\quad
+D_{x,xz}=\C x_0\otimes\HH_z\otimes\C(y_0(w_0+w_1)).
+\]
+
+\subsection{前后分别可生成，全部割也成立}
+前向包含显然成立，例如 $\UU_{xy}=\C(x_0y_0)$ 同时属于来自 $x$、来自 $y$ 的一次扩展。后向在 $x$ 节点的唯一非平凡检查为
+\begin{equation}
+y_0z_0(w_0+\lambda w_1)
+=(1-\lambda)y_0z_0w_0+\lambda y_0z_0(w_0+w_1).
+\label{eq:four-local-back}
+\end{equation}
+$y,z$ 节点分别由 $xy,yz$ 方向生成。其余各层实际上已有共同流：首层取 $G_{\varnothing,S}=F_S$；双组到三组沿 $xy\to xyw$、$yz\to yzw$、$xz\to xzw$ 取相应 $F$；末层继续取这些 $F$。
+
+现在核对所有割，不能只核对单点割。所有非零需求都落在二维空间
+\[
+M=m\cdot\Span(w_0,w_1).
+\]
+每条允许边空间都包含它在 $M$ 中的一条方向。按其右端节点，三类方向为
+\begin{equation}
+J_{xy}=\C(mw_0),\quad J_{yz}=\C(mw_1),\quad
+J_{xz}=\C(m(w_0+w_1)).
+\label{eq:three-lines}
+\end{equation}
+若一个割跨过至少两种方向，其右端包含整个 $M$，故割条件自动满足。如果一个非空割只跨一种方向，则在六边形中它必须隔离相应的右端节点，或取其补集：割边数为偶数，而该颜色恰有两条相邻边。该右端需求恰在对应 $J$ 中，因此也满足。没有跨边的割需求总和为零。零需求的孤立节点不影响结论。
+
+由此，\emph{所有} \eqref{eq:all-cuts} 均成立。
+
+\subsection{共同方程却只在一个参数值成立}
+用 $[mw_a]$ 记相应系数泛函，取
+\begin{equation}
+\varphi_x=[mw_0]-[mw_1],\quad
+\varphi_y=[mw_0],\quad\varphi_z=0,
+\qquad
+\psi_{xy}=[mw_0],\quad\psi_{yz}=\psi_{xz}=0.
+\label{eq:four-dual}
+\end{equation}
+在 $xy$ 边上，$\varphi_x-\psi_{xy}=-[mw_1]$ 或 $\varphi_y-\psi_{xy}=0$；都在允许边空间上消失。在 $yz$ 边上，$[mw_0]$ 在 $w_1$ 方向消失。在 $xz$ 边上，$[mw_0]-[mw_1]$ 在 $w_0+w_1$ 方向消失。非 $m$ 坐标也全被这些泛函杀掉。
+
+所以这是对\emph{完整允许边空间}成立的对偶，不仅是投影后的示意关系。它对需求的配对值为
+\begin{equation}
+\sum\varphi_S(F_S)-\sum\psi_T(F_T)
+=(1-\lambda)+1-1=1-\lambda.
+\label{eq:four-gap}
+\end{equation}
+共同流存在必有 $\lambda=1$。此时取
+\[
+G_{x,xz}=m(w_0+w_1),\quad G_{y,xy}=mw_0,\quad G_{z,yz}=mw_1,
+\]
+其余边零，便得到共同流。因此相容当且仅当 $\lambda=1$。
+
+\begin{theorem}[全部局部条件与全部割仍不足]
+该四组族具有相同输出、相同节点秩向量、相同关键层允许边空间；每个参数都通过全部单侧生成与全部向量割条件，但共同方程可解当且仅当 $\lambda=1$。因此，限制完整对偶到割型势函数会严格丢失信息。结合命题 \ref{prop:k3-cuts}，四组是该现象在此模型中的最小组数。
+\end{theorem}
+
+\subsection{一维障碍的来源与非零类型扩展}
+中层有
+\[
+\dim\EE=12,\quad\rank A=9,\quad\rank C=12,\quad\rank\sigma=8.
+\]
+说明：每个入端的两个二维空间交于一条 $J$，故入端秩 $3+3+3=9$；每个出端涉及两个不同 $w$ 方向，和为四维，故出端秩 $12$；全部边之和包含 $M$ 以及三个单次 $x_1,y_1,z_1$ 偏离位置上的二维空间，故秩 $8$。因此 $c=0$、$\dim\OO=1$。障碍恰为 \eqref{eq:four-gap} 的标量。
+
+三条方向满足
+\[
+(J_{xy}+J_{yz})\cap J_{xz}=J_{xz}\ne0,
+\qquad
+(J_{xy}\cap J_{xz})+(J_{yz}\cap J_{xz})=0.
+\]
+这条非分配关系解释了为何割只看到“两条线已经张满”，却漏掉三条来源如何分配到不同节点的共同要求。
+
+若担心零类型导致反例，可给每组加坐标 $2$，令 $M_2=x_2y_2z_2w_2$，并对每个真类型设
+\[
+F'_S=F_S+\binom4{|S|}^{-1}M_2,\qquad p'=p+M_2.
+\]
+新单项式可在整个 Boolean 图上均匀发送：层 $j$ 每边系数取 $[\binom4j(4-j)]^{-1}$。于是所有局部条件、所有割条件仍成立；每个类型均非零。九个原活动真节点秩变成 $2$，五个原零真节点秩为 $1$，总预算 $R'=25$。把新坐标全部投影为零，任意共同流都会给出旧共同流；旧对偶也杀掉所有新分量。所以 $\lambda\ne1$ 仍不可解。
+
+\textbf{适用范围。}这不是图目标的低成本反例，也不反驳（29）。它排除的是把真实来源上的共同方程简化成全部向量割条件的方案；它不声称四组现象必须在每个小图目标候选中出现。

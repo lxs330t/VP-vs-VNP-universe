@@ -1,0 +1,315 @@
+\section{任意阶共同退化的无条件必要条件：前缀权数}
+\label{sec:prefix-weight}
+
+本节不假设单条曲线的 Taylor 系数属于最终极限平面。
+它给出一个对\emph{每一份}有限项 Laurent 退化证书都成立的图支撑约束。
+约束所计量的是被消去的低阶系数实际激活多少种环面权，
+而不是形式参数的次数；它在有限分歧重参数化下不变。
+但目前尚无由项数或一般算术电路规模控制该权数的定理。
+
+\subsection{单条乘积曲线的前缀计数}
+
+固定一个切分 $S\mid S^c$，写
+\[
+c(t)=a(t)\otimes b(t)=\sum_{j\ge0}c_jt^j,
+\qquad
+a(t)\in\mathcal H_S[[t]],\quad
+b(t)\in\mathcal H_{S^c}[[t]],
+\qquad a_0,b_0\ne0.
+\tag{P1}
+\]
+称这样的乘积曲线为本原的；这里仅指 $c_0\ne0$。
+按照图环面 $K_H$ 的字符格 $\Gamma$，记
+\[
+a(t)=\sum_{\lambda\in\Gamma}a_\lambda(t),\qquad
+b(t)=\sum_{\mu\in\Gamma}b_\mu(t),
+\]
+并令
+\[
+u_\lambda=\operatorname{ord}_t a_\lambda(t),\qquad
+v_\mu=\operatorname{ord}_t b_\mu(t).
+\tag{P2}
+\]
+零分量的阶数定义为 $+\infty$。
+所有有限阶数均为非负整数，且至少有一个 $u_\lambda$ 和一个 $v_\mu$ 等于 $0$。
+所有涉及的权集合有限，因为两侧表示有限维。
+
+对 $h\ge1$ 定义前缀权集合及其大小
+\[
+E_h(c)=\bigcup_{0\le j<h}\operatorname{wt}(c_j),
+\qquad
+\ell_h(c)=|E_h(c)|.
+\tag{P3}
+\]
+这里 $\operatorname{wt}(v)$ 包含 $v$ 的所有非零\emph{权分量}对应的字符；
+若零字符的分量非零，零字符也计入。
+为方便处理没有极点的项，另约定
+\[
+E_0(c)=\operatorname{wt}(c_0),\qquad \ell_0(c)=|E_0(c)|.
+\tag{P4}
+\]
+
+\begin{lemma}[前缀权对边界标签的控制]
+\label{lem:prefix-weight-cylinder}
+对于 $h\ge1$，$P_0c_h$ 的一致标签坐标支撑包含于至多
+\[
+\boxed{\ell_h(c)+1}
+\tag{P5}
+\]
+个 $\partial S$-赋值柱集。
+当 $h=0$ 时，该数量可取
+\[
+\boxed{\left\lfloor\frac{\ell_0(c)+1}{2}\right\rfloor.}
+\tag{P6}
+\]
+特别地，统一的上界 $\ell_h(c)+1$ 对全部 $h\ge0$ 成立。
+\end{lemma}
+
+\begin{proof}
+对 $h\ge1$，令
+\[
+P_{<h}=\{\lambda:u_\lambda<h\},\qquad
+Q_0=\{\mu:v_\mu=0\}.
+\]
+这两个集合非空。我们先证明
+\[
+P_{<h}+Q_0\subseteq E_h(c).
+\tag{P7}
+\]
+取 $\lambda\in P_{<h}$、$\mu\in Q_0$。
+在半侧权直和块
+$\mathcal H_{S,\lambda}\otimes\mathcal H_{S^c,\mu}$ 中，
+$c_{u_\lambda}$ 的分量为
+\[
+a_{\lambda,u_\lambda}\otimes b_{\mu,0}\ne0.
+\]
+其他半侧权对即使给出相同总权 $\lambda+\mu$，
+仍处于不同的半侧权直和块，因而不能消去上述分量。
+所以总权 $\lambda+\mu$ 确实出现于阶数小于 $h$ 的系数中，证明 (P7)。
+
+字符格 $\Gamma$ 是无挠自由阿贝尔群。
+其任意两个非空有限子集满足
+\[
+|P+Q|\ge |P|+|Q|-1.
+\tag{P8}
+\]
+一个直接证明是：选取实线性泛函，使其在 $P+Q$ 上取互异值；
+依该泛函排列 $p_1<\cdots<p_s$、$q_1<\cdots<q_t$，
+则严格递增链
+$p_1+q_1,\ldots,p_s+q_1,p_s+q_2,\ldots,p_s+q_t$
+给出 $s+t-1$ 个不同的和。
+由 (P7)--(P8)，
+\[
+\ell_h(c)\ge |P_{<h}|+|Q_0|-1.
+\tag{P9}
+\]
+
+零权部分 $P_0c_h$ 只能使用配对 $(\lambda,-\lambda)$，并须有
+$u_\lambda+v_{-\lambda}\le h$。
+这样的配对分为两类：
+若 $u_\lambda<h$，其数量至多 $|P_{<h}|$；
+若 $u_\lambda=h$，则必须 $v_{-\lambda}=0$，其数量至多 $|Q_0|$。
+因此潜在非零配对数至多
+\[
+|P_{<h}|+|Q_0|\le\ell_h(c)+1.
+\tag{P10}
+\]
+图环面的半侧权配对性质说明：每一个非零零权配对
+对应唯一的边界赋值 $\alpha\in[n]^{\partial S}$。
+它的标准坐标支撑因此落在一个柱集内，得到 (P5)。
+
+当 $h=0$，令 $P_0=\{\lambda:u_\lambda=0\}$，
+$Q_0=\{\mu:v_\mu=0\}$。
+由于 $c_0=a_0\otimes b_0$，其总权集合恰为 $P_0+Q_0$。
+零权配对数至多
+\[
+\min(|P_0|,|Q_0|)
+\le\left\lfloor\frac{|P_0+Q_0|+1}{2}\right\rfloor
+=\left\lfloor\frac{\ell_0(c)+1}{2}\right\rfloor,
+\]
+得到 (P6)。
+\end{proof}
+
+\paragraph{加一常数确实可能需要。}
+设 $\alpha\ne\beta$ 为两个边界赋值，选择相应的半侧一致基向量
+$u_\alpha,u_\beta$ 和补侧基向量 $v_\alpha,v_\beta$。
+曲线
+\[
+a(t)=u_\alpha+t u_\beta,
+\qquad b(t)=v_\beta+t v_\alpha
+\]
+具有一个非零权的中心 $c_0=u_\alpha\otimes v_\beta$，故 $\ell_1(c)=1$。
+而
+\[
+P_0c_1=u_\alpha\otimes v_\alpha+u_\beta\otimes v_\beta
+\]
+占据两个不同的边界柱集。因此一般不能把 (P5) 的 $\ell_h+1$ 改为 $\ell_h$。
+
+\subsection{对所有 Laurent 共同退化证书成立的图不等式}
+
+\begin{theorem}[任意阶前缀权必要条件]
+\label{thm:all-degeneration-prefix}
+设一份至多 $r$ 项的形式 Laurent 证书满足
+\[
+\Psi_H
+=\left.\sum_{i=1}^{r'}t^{-h_i}c_i(t)\right|_{t=0},
+\qquad r'\le r,\quad h_i\ge0,
+\tag{P11}
+\]
+其中右侧的全部负次幂系数相互消去，
+且 $c_i(t)=a_i(t)\otimes b_i(t)$ 是沿允许切分 $S_i\mid S_i^c$ 的本原曲线。
+记 $\ell_i=\ell_{h_i}(c_i)$。
+则
+\[
+\boxed{
+1\le\sum_{i=1}^{r'}(\ell_i+1)n^{-b_H(S_i)}.
+}
+\tag{P12}
+\]
+特别地，如果所有 $b_H(S_i)\ge b$，那么
+\[
+\boxed{
+\sum_{i=1}^{r'}\ell_i\ge n^b-r',
+\qquad
+\max_i\ell_i\ge \frac{n^b}{r'}-1\ge\frac{n^b}{r}-1.
+}
+\tag{P13}
+\]
+式 (P12) 中 $h_i=0$ 项的 $\ell_i+1$ 还可替换成
+$\lfloor(\ell_i+1)/2\rfloor$。
+\end{theorem}
+
+\begin{proof}
+取常数项得到精确恒等式
+\[
+\Psi_H=\sum_{i=1}^{r'}c_{i,h_i}
+=\sum_{i=1}^{r'}P_0c_{i,h_i}.
+\tag{P14}
+\]
+最后一步使用目标本身为零权。
+由引理 \ref{lem:prefix-weight-cylinder}，
+第 $i$ 项的零权支撑包含于至多 $\ell_i+1$ 个
+$\partial S_i$-赋值柱集。
+每个这样的柱集在均匀目标 $\Psi_H$ 中的平方质量为
+$n^{-b_H(S_i)}$。
+由于 (P14) 左侧在\emph{所有}一致赋值坐标上均非零，
+所有这些柱集的并必须覆盖全部一致赋值。
+并集计数给出 (P12)，再整理即得 (P13)。
+
+这一证明不要求单个 $c_{i,h_i}$ 或任何较低阶系数属于最终极限平面。
+不同切分之间任意复数抵消已经由精确恒等式 (P14) 容纳。
+\end{proof}
+
+\paragraph{证书的本原化与适用范围。}
+若原始曲线的系数或两侧因子属于 $\mathbb C((t))$，
+先抽出各自的最低 $t$ 次幂，再将非零标量单位吸收到一个因子中，
+即可得到 (P11) 的形式。
+最低输出次数为正的项趋于零，可从目标表达中删去；其余项对应 $h_i\ge0$。
+若使用 Puiseux 参数，有限次分歧代换后可变为整数指数形式。
+因此该定理适用于所有通常的有限项代数或形式边界秩证书，
+并非只适用于给定阶数的一类特殊证书。
+
+\paragraph{对参数代换的不变性。}
+对每个总权 $\chi$，有
+\[
+\chi\in E_h(c)
+\quad\Longleftrightarrow\quad
+\operatorname{ord}_t c_\chi(t)<h
+\qquad(h\ge1).
+\tag{P15}
+\]
+乘以标量单位 $u(t)$、$u(0)\ne0$，不改变任何权分量的阶数，
+所以不改变 $\ell_h$。
+若 $t=\varphi(s)$、$\operatorname{ord}_s\varphi=N\ge1$，
+各非零权分量的阶数乘以 $N$，而极点阶 $h$ 同时变为 $Nh$。
+因此
+\[
+\ell_{Nh}\bigl(c(\varphi(s))\bigr)=\ell_h(c)
+\qquad(h\ge1),
+\tag{P16}
+\]
+且 $h=0$ 的定义也保持不变。
+将 $\varphi(s)^{-h}$ 写成 $s^{-Nh}$ 乘一个标量单位不会改变此结论。
+所以仅用 $t\mapsto t^N$ 抬高形式接触阶，不能增加这里计量的前缀权成本。
+
+\subsection{在不变极限平面中必须出现多少被消去的新权}
+
+\begin{corollary}[小维极限平面中的跨切分权抵消]
+\label{cor:fixed-plane-many-prefix-weights}
+在定理 \ref{thm:all-degeneration-prefix} 的假设之外，
+设原子张成平面 $W(t)$ 收敛到一个 $K_H$-稳定空间 $W$，
+其中 $\Psi_H\in W$、$\dim W=d$。
+则各本原中心 $c_{i,0}$ 均属于 $W$，故
+\[
+|\operatorname{wt}(c_{i,0})|\le |\operatorname{wt}(W)|\le d.
+\tag{P17}
+\]
+若 $n^b/r-1>d$，则至少有一条曲线满足 $h_i\ge2$，并且
+\[
+\boxed{
+|E_{h_i}(c_i)\setminus\operatorname{wt}(W)|
+\ge \frac{n^b}{r}-d-1.
+}
+\tag{P18}
+\]
+这些权均为非零字符，并在负次输出系数中出现，因而必须在共同 Laurent 表达中消去。
+\end{corollary}
+
+\begin{proof}
+$c_i(t)\in W(t)$ 且 $c_i(t)\to c_{i,0}$，由 Grassmannian 包含关系的闭性，
+得到 $c_{i,0}\in W$。
+稳定空间按权分解；每个非零权分量至少占一维，所以
+$|\operatorname{wt}(W)|\le d$。
+由 (P13)，某个 $\ell_i\ge n^b/r-1>d$。
+当 $h_i=0$ 或 $1$ 时，$\ell_i=|\operatorname{wt}(c_{i,0})|\le d$，
+故该项必须 $h_i\ge2$。
+去掉 $W$ 至多 $d$ 个权之后，得到 (P18)。
+由于 $\Psi_H\in W$，零字符属于 $\operatorname{wt}(W)$，
+因此差集中的权都是非零字符。
+它们出现于 $c_{i,j}$ 的某个 $j<h_i$ 中，
+所以在 $t^{-h_i}c_i(t)$ 中对应严格负次幂；
+(P11) 有有限极限，故这些负次系数必须全部共同消去。
+\end{proof}
+
+\paragraph{它证明了什么，还没有证明什么。}
+对于 $r,d\le n^D$ 而 $b=\Omega(\log n)$ 的图族，
+(P18) 强迫任意这样的证书产生超多项式多种不在最终平面中的中间权，
+随后共同消去。
+这是对\emph{所有退化证书}成立的必要条件；
+它没有假设这些中间系数属于 $W$，也没有把重参数化造成的高阶当作成本。
+但一个任意非线性状态或任意算术电路可能共同生成许多权，
+目前尚未证明该权数能由 $r$ 或电路规模作足够小的上界。
+所以 (P18) 将尚缺的机制收紧为\emph{共同生成并消去大量前缀权的成本}，
+不能直接替代所需的一般平衡边界秩下界。
+
+\paragraph{必须优化证书：两项也能携带任意庞大的冗余共同前缀。}
+不能尝试给每一份任意选取的证书都证明只依赖项数的前缀权上界。
+沿同一个切分选择两侧权向量 $a_0,a_1,b_0$，
+使 $p_0=a_0\otimes b_0$ 与 $p_1=a_1\otimes b_0$ 线性独立。
+任取 $A\in\mathcal H_S$ 和 $h\ge2$，定义
+\[
+c_1(t)=(a_0+tA)\otimes b_0,
+\qquad
+c_2(t)=(a_0+tA+t^ha_1)\otimes b_0.
+\tag{P19}
+\]
+则两条原子曲线一般线性独立，并且
+\[
+\lim_{t\to0}\operatorname{span}\{c_1(t),c_2(t)\}
+=\operatorname{span}\{p_0,p_1\},
+\qquad
+t^{-h}(c_2(t)-c_1(t))=p_1.
+\tag{P20}
+\]
+极限平面是稳定的，因为由两个权向量张成。
+然而前缀中可以包含 $A$ 的任意多种权；
+增加 $A$ 的权支撑，会同时增加两条曲线的 $\ell_h$，
+而输出仍只是一个真实原子 $p_1$。
+在固定的有限维表示内，这种膨胀当然受到可用权总数的限制；
+随环境维数增长，不能由两项本身给出统一界。
+
+因此，未来所需的上界必须具有存在量词：
+从某个小项数边界证书出发，\emph{存在}一份经规范化或优化的证书，
+其不可消去的共同前缀权成本可控。
+(P12) 则具有全称量词：图目标的\emph{每一份}证书均须支付所给下界。
+二者量词相配，才可能推出一般分离。

@@ -1,0 +1,26 @@
+请解压我上传的 VP_VNP_Standalone_Research_Handoff_20261020.zip，以它为此前 work 的独立上下文继续研究 VP vs VNP。这里的 VPNP/vpnp 都是 VNP。
+
+请先实际读取，不要仅凭文件名猜测内容：
+1. README_FIRST.zh.md 和 00_START/READING_GUIDE.zh.md；
+2. 01_MASTER/MASTER_RESEARCH_NOTE.zh.md、CURRENT_CORRECTIONS.md；
+3. 02_METHODS 两份方法论稿；
+4. 06_OPEN 的证明链、反例控制和下一轮方案；
+5. 01_MASTER/UNIFIED_CLAIMS.json 以及即将使用的原始完整证明。
+
+这个 work 没有证明 VP≠VNP，也没有超多项式 permanent 一般电路下界。R05 的多项式推导不得遗漏，但须保留匹配子式几何和外部 smooth-slice 的不同依赖；未执行 Lean 不能写成通过形式化验证。历轮“proved”是内部证明状态，不是外部认证。
+
+原始启发来自我的离散→连续/CV 化方法，以及 O、G、f 组织的函数—表示论—算子框架。保留这种启发，但必须记录运算成本、复用、相消和所有拓扑。不得把一次基变换、generic source multiplicity 或某个易算族的大 rank 当成下界。
+
+统一约定：复数域、非一致、任意复常数、一般无除法算术电路。区分 MC、HMC、最小共享状态 r_st、内部状态 mu、完整三次驻值辅助数 nu_crit。区分物理次数 d、系数/copy 次数 k 和梯度切片维数。permanent 参数 N=n^2,d=n。
+
+已有可用接口至少有两个：R02 centered Psi，同预算参数数 2mN+m^2、参数次数≤2d−1；R07 normalized critical-jet Gamma，M=2m 覆盖 m-product circuits、参数次数≤2d−2。Gamma 不是首次低次数通用参数化，也不自动更强。完整 critical value 与有限 jet 在同一辅助预算下不可混同。
+
+最终需要排除每个多项式规模预算，而不是只证明固定幂次下界或区别 permanent 与 determinant。原始 canonical ranks、支持内计数、固定 copy/locality、raw syzygy counts、单一纤维容量等已经有明确反例或上限；查 06_OPEN/ADVERSARIAL_CONTROLS.zh.md，避免重走失败路线。
+
+先用自己的话准确恢复：模型、已证与条件性结果、尚未闭合的关键箭头、未来一轮对总目标的逻辑贡献。不要重新泛泛总结全部文献。对将使用的引理给出假设、结论、参数范围、证明、外部依赖和可推出的下界。
+
+后续研究优先固定一个真实 all-circuit image 或 Gamma 的具体候选兼容关系，再研究同一个对象的模型覆盖、实际拉回、重数/算符、permanent evaluation 和反例。若我授权 multi-agent，请按 06_OPEN/NEXT_ROUND_CONTRACT.zh.md 分工；在这条交接提示本身中不假定已经授权无限时间后台运行或任何对外操作。
+
+所有新数学结论请给详细公式推导，关键计算用精确有理数/符号或明确模素数证据。有限样本不证明一般命题；多人一致不代替证明。若候选被反例推翻，输出最小反例和失败范围，不把方向性期待写成定理。
+
+注意资料边界：本包保留七轮和 OGf 原始研究记录，但未恢复完整逐字聊天及全部早期检索长描述；不要编造这些缺失文字。文献须区分本包现有审阅与新近在线核查，尤其不得使用 Lenz 0801.0495 已撤回的主定理。

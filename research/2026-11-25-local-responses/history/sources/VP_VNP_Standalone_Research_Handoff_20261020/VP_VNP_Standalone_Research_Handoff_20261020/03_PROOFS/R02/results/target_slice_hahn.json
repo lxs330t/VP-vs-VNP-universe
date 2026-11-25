@@ -1,0 +1,1831 @@
+{
+  "slice_spectral_checks": [
+    {
+      "t": 2,
+      "h": 1,
+      "k": 1,
+      "rank": 2,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "t": 3,
+      "h": 1,
+      "k": 1,
+      "rank": 3,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 4,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 2
+        }
+      ]
+    },
+    {
+      "t": 3,
+      "h": 1,
+      "k": 2,
+      "rank": 3,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 2
+        }
+      ]
+    },
+    {
+      "t": 3,
+      "h": 2,
+      "k": 1,
+      "rank": 3,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 2
+        }
+      ]
+    },
+    {
+      "t": 4,
+      "h": 1,
+      "k": 1,
+      "rank": 4,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 9,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 3
+        }
+      ]
+    },
+    {
+      "t": 4,
+      "h": 1,
+      "k": 2,
+      "rank": 4,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 6,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 2,
+          "multiplicity": 3
+        }
+      ]
+    },
+    {
+      "t": 4,
+      "h": 1,
+      "k": 3,
+      "rank": 4,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 3
+        }
+      ]
+    },
+    {
+      "t": 4,
+      "h": 2,
+      "k": 1,
+      "rank": 4,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 6,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 2,
+          "multiplicity": 3
+        }
+      ]
+    },
+    {
+      "t": 4,
+      "h": 2,
+      "k": 2,
+      "rank": 6,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 3
+        },
+        {
+          "j": 2,
+          "sigma_squared": 1,
+          "multiplicity": 2
+        }
+      ]
+    },
+    {
+      "t": 4,
+      "h": 3,
+      "k": 1,
+      "rank": 4,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 3
+        }
+      ]
+    },
+    {
+      "t": 5,
+      "h": 1,
+      "k": 1,
+      "rank": 5,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 16,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 4
+        }
+      ]
+    },
+    {
+      "t": 5,
+      "h": 1,
+      "k": 2,
+      "rank": 5,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 18,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 3,
+          "multiplicity": 4
+        }
+      ]
+    },
+    {
+      "t": 5,
+      "h": 1,
+      "k": 3,
+      "rank": 5,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 8,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 3,
+          "multiplicity": 4
+        }
+      ]
+    },
+    {
+      "t": 5,
+      "h": 1,
+      "k": 4,
+      "rank": 5,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 4
+        }
+      ]
+    },
+    {
+      "t": 5,
+      "h": 2,
+      "k": 1,
+      "rank": 5,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 18,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 3,
+          "multiplicity": 4
+        }
+      ]
+    },
+    {
+      "t": 5,
+      "h": 2,
+      "k": 2,
+      "rank": 10,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 9,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 4,
+          "multiplicity": 4
+        },
+        {
+          "j": 2,
+          "sigma_squared": 1,
+          "multiplicity": 5
+        }
+      ]
+    },
+    {
+      "t": 5,
+      "h": 2,
+      "k": 3,
+      "rank": 10,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 4
+        },
+        {
+          "j": 2,
+          "sigma_squared": 1,
+          "multiplicity": 5
+        }
+      ]
+    },
+    {
+      "t": 5,
+      "h": 3,
+      "k": 1,
+      "rank": 5,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 8,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 3,
+          "multiplicity": 4
+        }
+      ]
+    },
+    {
+      "t": 5,
+      "h": 3,
+      "k": 2,
+      "rank": 10,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 4
+        },
+        {
+          "j": 2,
+          "sigma_squared": 1,
+          "multiplicity": 5
+        }
+      ]
+    },
+    {
+      "t": 5,
+      "h": 4,
+      "k": 1,
+      "rank": 5,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 4
+        }
+      ]
+    },
+    {
+      "t": 6,
+      "h": 1,
+      "k": 1,
+      "rank": 6,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 25,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 5
+        }
+      ]
+    },
+    {
+      "t": 6,
+      "h": 1,
+      "k": 2,
+      "rank": 6,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 40,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 4,
+          "multiplicity": 5
+        }
+      ]
+    },
+    {
+      "t": 6,
+      "h": 1,
+      "k": 3,
+      "rank": 6,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 30,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 6,
+          "multiplicity": 5
+        }
+      ]
+    },
+    {
+      "t": 6,
+      "h": 1,
+      "k": 4,
+      "rank": 6,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 10,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 4,
+          "multiplicity": 5
+        }
+      ]
+    },
+    {
+      "t": 6,
+      "h": 1,
+      "k": 5,
+      "rank": 6,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 5
+        }
+      ]
+    },
+    {
+      "t": 6,
+      "h": 2,
+      "k": 1,
+      "rank": 6,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 40,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 4,
+          "multiplicity": 5
+        }
+      ]
+    },
+    {
+      "t": 6,
+      "h": 2,
+      "k": 2,
+      "rank": 15,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 36,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 9,
+          "multiplicity": 5
+        },
+        {
+          "j": 2,
+          "sigma_squared": 1,
+          "multiplicity": 9
+        }
+      ]
+    },
+    {
+      "t": 6,
+      "h": 2,
+      "k": 3,
+      "rank": 15,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 12,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 6,
+          "multiplicity": 5
+        },
+        {
+          "j": 2,
+          "sigma_squared": 2,
+          "multiplicity": 9
+        }
+      ]
+    },
+    {
+      "t": 6,
+      "h": 2,
+      "k": 4,
+      "rank": 15,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 5
+        },
+        {
+          "j": 2,
+          "sigma_squared": 1,
+          "multiplicity": 9
+        }
+      ]
+    },
+    {
+      "t": 6,
+      "h": 3,
+      "k": 1,
+      "rank": 6,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 30,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 6,
+          "multiplicity": 5
+        }
+      ]
+    },
+    {
+      "t": 6,
+      "h": 3,
+      "k": 2,
+      "rank": 15,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 12,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 6,
+          "multiplicity": 5
+        },
+        {
+          "j": 2,
+          "sigma_squared": 2,
+          "multiplicity": 9
+        }
+      ]
+    },
+    {
+      "t": 6,
+      "h": 3,
+      "k": 3,
+      "rank": 20,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 5
+        },
+        {
+          "j": 2,
+          "sigma_squared": 1,
+          "multiplicity": 9
+        },
+        {
+          "j": 3,
+          "sigma_squared": 1,
+          "multiplicity": 5
+        }
+      ]
+    },
+    {
+      "t": 6,
+      "h": 4,
+      "k": 1,
+      "rank": 6,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 10,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 4,
+          "multiplicity": 5
+        }
+      ]
+    },
+    {
+      "t": 6,
+      "h": 4,
+      "k": 2,
+      "rank": 15,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 5
+        },
+        {
+          "j": 2,
+          "sigma_squared": 1,
+          "multiplicity": 9
+        }
+      ]
+    },
+    {
+      "t": 6,
+      "h": 5,
+      "k": 1,
+      "rank": 6,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 5
+        }
+      ]
+    },
+    {
+      "t": 7,
+      "h": 1,
+      "k": 1,
+      "rank": 7,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 36,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 6
+        }
+      ]
+    },
+    {
+      "t": 7,
+      "h": 1,
+      "k": 2,
+      "rank": 7,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 75,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 5,
+          "multiplicity": 6
+        }
+      ]
+    },
+    {
+      "t": 7,
+      "h": 1,
+      "k": 3,
+      "rank": 7,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 80,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 10,
+          "multiplicity": 6
+        }
+      ]
+    },
+    {
+      "t": 7,
+      "h": 1,
+      "k": 4,
+      "rank": 7,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 45,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 10,
+          "multiplicity": 6
+        }
+      ]
+    },
+    {
+      "t": 7,
+      "h": 1,
+      "k": 5,
+      "rank": 7,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 12,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 5,
+          "multiplicity": 6
+        }
+      ]
+    },
+    {
+      "t": 7,
+      "h": 1,
+      "k": 6,
+      "rank": 7,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 6
+        }
+      ]
+    },
+    {
+      "t": 7,
+      "h": 2,
+      "k": 1,
+      "rank": 7,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 75,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 5,
+          "multiplicity": 6
+        }
+      ]
+    },
+    {
+      "t": 7,
+      "h": 2,
+      "k": 2,
+      "rank": 21,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 100,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 16,
+          "multiplicity": 6
+        },
+        {
+          "j": 2,
+          "sigma_squared": 1,
+          "multiplicity": 14
+        }
+      ]
+    },
+    {
+      "t": 7,
+      "h": 2,
+      "k": 3,
+      "rank": 21,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 60,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 18,
+          "multiplicity": 6
+        },
+        {
+          "j": 2,
+          "sigma_squared": 3,
+          "multiplicity": 14
+        }
+      ]
+    },
+    {
+      "t": 7,
+      "h": 2,
+      "k": 4,
+      "rank": 21,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 15,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 8,
+          "multiplicity": 6
+        },
+        {
+          "j": 2,
+          "sigma_squared": 3,
+          "multiplicity": 14
+        }
+      ]
+    },
+    {
+      "t": 7,
+      "h": 2,
+      "k": 5,
+      "rank": 21,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 6
+        },
+        {
+          "j": 2,
+          "sigma_squared": 1,
+          "multiplicity": 14
+        }
+      ]
+    },
+    {
+      "t": 7,
+      "h": 3,
+      "k": 1,
+      "rank": 7,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 80,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 10,
+          "multiplicity": 6
+        }
+      ]
+    },
+    {
+      "t": 7,
+      "h": 3,
+      "k": 2,
+      "rank": 21,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 60,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 18,
+          "multiplicity": 6
+        },
+        {
+          "j": 2,
+          "sigma_squared": 3,
+          "multiplicity": 14
+        }
+      ]
+    },
+    {
+      "t": 7,
+      "h": 3,
+      "k": 3,
+      "rank": 35,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 16,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 9,
+          "multiplicity": 6
+        },
+        {
+          "j": 2,
+          "sigma_squared": 4,
+          "multiplicity": 14
+        },
+        {
+          "j": 3,
+          "sigma_squared": 1,
+          "multiplicity": 14
+        }
+      ]
+    },
+    {
+      "t": 7,
+      "h": 3,
+      "k": 4,
+      "rank": 35,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 6
+        },
+        {
+          "j": 2,
+          "sigma_squared": 1,
+          "multiplicity": 14
+        },
+        {
+          "j": 3,
+          "sigma_squared": 1,
+          "multiplicity": 14
+        }
+      ]
+    },
+    {
+      "t": 7,
+      "h": 4,
+      "k": 1,
+      "rank": 7,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 45,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 10,
+          "multiplicity": 6
+        }
+      ]
+    },
+    {
+      "t": 7,
+      "h": 4,
+      "k": 2,
+      "rank": 21,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 15,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 8,
+          "multiplicity": 6
+        },
+        {
+          "j": 2,
+          "sigma_squared": 3,
+          "multiplicity": 14
+        }
+      ]
+    },
+    {
+      "t": 7,
+      "h": 4,
+      "k": 3,
+      "rank": 35,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 6
+        },
+        {
+          "j": 2,
+          "sigma_squared": 1,
+          "multiplicity": 14
+        },
+        {
+          "j": 3,
+          "sigma_squared": 1,
+          "multiplicity": 14
+        }
+      ]
+    },
+    {
+      "t": 7,
+      "h": 5,
+      "k": 1,
+      "rank": 7,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 12,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 5,
+          "multiplicity": 6
+        }
+      ]
+    },
+    {
+      "t": 7,
+      "h": 5,
+      "k": 2,
+      "rank": 21,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 6
+        },
+        {
+          "j": 2,
+          "sigma_squared": 1,
+          "multiplicity": 14
+        }
+      ]
+    },
+    {
+      "t": 7,
+      "h": 6,
+      "k": 1,
+      "rank": 7,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 6
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 1,
+      "k": 1,
+      "rank": 8,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 49,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 7
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 1,
+      "k": 2,
+      "rank": 8,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 126,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 6,
+          "multiplicity": 7
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 1,
+      "k": 3,
+      "rank": 8,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 175,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 15,
+          "multiplicity": 7
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 1,
+      "k": 4,
+      "rank": 8,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 140,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 20,
+          "multiplicity": 7
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 1,
+      "k": 5,
+      "rank": 8,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 63,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 15,
+          "multiplicity": 7
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 1,
+      "k": 6,
+      "rank": 8,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 14,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 6,
+          "multiplicity": 7
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 1,
+      "k": 7,
+      "rank": 8,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 7
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 2,
+      "k": 1,
+      "rank": 8,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 126,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 6,
+          "multiplicity": 7
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 2,
+      "k": 2,
+      "rank": 28,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 225,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 25,
+          "multiplicity": 7
+        },
+        {
+          "j": 2,
+          "sigma_squared": 1,
+          "multiplicity": 20
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 2,
+      "k": 3,
+      "rank": 28,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 200,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 40,
+          "multiplicity": 7
+        },
+        {
+          "j": 2,
+          "sigma_squared": 4,
+          "multiplicity": 20
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 2,
+      "k": 4,
+      "rank": 28,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 90,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 30,
+          "multiplicity": 7
+        },
+        {
+          "j": 2,
+          "sigma_squared": 6,
+          "multiplicity": 20
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 2,
+      "k": 5,
+      "rank": 28,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 18,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 10,
+          "multiplicity": 7
+        },
+        {
+          "j": 2,
+          "sigma_squared": 4,
+          "multiplicity": 20
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 2,
+      "k": 6,
+      "rank": 28,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 7
+        },
+        {
+          "j": 2,
+          "sigma_squared": 1,
+          "multiplicity": 20
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 3,
+      "k": 1,
+      "rank": 8,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 175,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 15,
+          "multiplicity": 7
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 3,
+      "k": 2,
+      "rank": 28,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 200,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 40,
+          "multiplicity": 7
+        },
+        {
+          "j": 2,
+          "sigma_squared": 4,
+          "multiplicity": 20
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 3,
+      "k": 3,
+      "rank": 56,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 100,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 36,
+          "multiplicity": 7
+        },
+        {
+          "j": 2,
+          "sigma_squared": 9,
+          "multiplicity": 20
+        },
+        {
+          "j": 3,
+          "sigma_squared": 1,
+          "multiplicity": 28
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 3,
+      "k": 4,
+      "rank": 56,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 20,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 12,
+          "multiplicity": 7
+        },
+        {
+          "j": 2,
+          "sigma_squared": 6,
+          "multiplicity": 20
+        },
+        {
+          "j": 3,
+          "sigma_squared": 2,
+          "multiplicity": 28
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 3,
+      "k": 5,
+      "rank": 56,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 7
+        },
+        {
+          "j": 2,
+          "sigma_squared": 1,
+          "multiplicity": 20
+        },
+        {
+          "j": 3,
+          "sigma_squared": 1,
+          "multiplicity": 28
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 4,
+      "k": 1,
+      "rank": 8,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 140,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 20,
+          "multiplicity": 7
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 4,
+      "k": 2,
+      "rank": 28,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 90,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 30,
+          "multiplicity": 7
+        },
+        {
+          "j": 2,
+          "sigma_squared": 6,
+          "multiplicity": 20
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 4,
+      "k": 3,
+      "rank": 56,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 20,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 12,
+          "multiplicity": 7
+        },
+        {
+          "j": 2,
+          "sigma_squared": 6,
+          "multiplicity": 20
+        },
+        {
+          "j": 3,
+          "sigma_squared": 2,
+          "multiplicity": 28
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 4,
+      "k": 4,
+      "rank": 70,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 7
+        },
+        {
+          "j": 2,
+          "sigma_squared": 1,
+          "multiplicity": 20
+        },
+        {
+          "j": 3,
+          "sigma_squared": 1,
+          "multiplicity": 28
+        },
+        {
+          "j": 4,
+          "sigma_squared": 1,
+          "multiplicity": 14
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 5,
+      "k": 1,
+      "rank": 8,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 63,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 15,
+          "multiplicity": 7
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 5,
+      "k": 2,
+      "rank": 28,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 18,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 10,
+          "multiplicity": 7
+        },
+        {
+          "j": 2,
+          "sigma_squared": 4,
+          "multiplicity": 20
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 5,
+      "k": 3,
+      "rank": 56,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 7
+        },
+        {
+          "j": 2,
+          "sigma_squared": 1,
+          "multiplicity": 20
+        },
+        {
+          "j": 3,
+          "sigma_squared": 1,
+          "multiplicity": 28
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 6,
+      "k": 1,
+      "rank": 8,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 14,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 6,
+          "multiplicity": 7
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 6,
+      "k": 2,
+      "rank": 28,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 7
+        },
+        {
+          "j": 2,
+          "sigma_squared": 1,
+          "multiplicity": 20
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "h": 7,
+      "k": 1,
+      "rank": 8,
+      "eigenvalues": [
+        {
+          "j": 0,
+          "sigma_squared": 1,
+          "multiplicity": 1
+        },
+        {
+          "j": 1,
+          "sigma_squared": 1,
+          "multiplicity": 7
+        }
+      ]
+    }
+  ],
+  "root_of_unity_checks": [
+    {
+      "blocks": 2,
+      "rows_per_block": 3,
+      "degree": 3,
+      "lambdas": [
+        8,
+        1
+      ],
+      "minor_distribution": {
+        "(48, 0)": 1,
+        "(0, 0)": 18,
+        "(6, 0)": 1
+      },
+      "checked_minors": 20
+    },
+    {
+      "blocks": 3,
+      "rows_per_block": 3,
+      "degree": 3,
+      "lambdas": [
+        64,
+        8,
+        9
+      ],
+      "minor_distribution": {
+        "(2304, 0)": 1,
+        "(0, 0)": 81,
+        "(288, 0)": 1,
+        "(324, 0)": 1
+      },
+      "checked_minors": 84
+    },
+    {
+      "blocks": 2,
+      "rows_per_block": 4,
+      "degree": 3,
+      "lambdas": [
+        8,
+        1
+      ],
+      "minor_distribution": {
+        "(192, 0)": 4,
+        "(0, 0)": 48,
+        "(24, 0)": 4
+      },
+      "checked_minors": 56
+    }
+  ],
+  "fock_hesse_gradient_kernel_by_degree": {
+    "0": [
+      1,
+      3,
+      3,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "1": [
+      1,
+      3,
+      3,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "-1": [
+      1,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  "status": "All assertions passed. No new general circuit lower bound claimed."
+}

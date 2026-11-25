@@ -1,0 +1,40 @@
+主要原文及使用位置
+==================
+
+1. N. Nisan, Lower Bounds for Non-Commutative Computation, STOC 1991, 410–418. Theorem 1：有序系数 Hankel 秩与非交换 ABP。
+https://www.csa.iisc.ac.in/~chandan/courses/arithmetic_circuits/notes/noncomm.pdf
+
+2. S. Chien and A. Sinclair, Algebras with Polynomial Identities and Computing the Determinant, SIAM Journal on Computing 37(1):252–266, 2007. Theorem 3.2：恒等式纤维内的秩最小化。
+https://people.eecs.berkeley.edu/~sinclair/noncomm.pdf
+
+3. L. G. Valiant, S. Skyum, S. Berkowitz, C. Rackoff, Fast Parallel Computation of Polynomials Using Few Processors, SIAM J. Comput. 12(4):641–644, 1983.
+https://doi.org/10.1137/0212043
+
+4. Stefan Kiefer, Notes on Equivalence and Minimization of Weighted Automata, arXiv:2009.01217, 2020. 全文 14 页；Theorems 3.6–3.7 及可达/可观测空间算法。
+https://arxiv.org/pdf/2009.01217
+
+5. A. R. Kustin, Syzygies: Spring 2018 Class Notes. 作者公开 58 页讲义，Section 2 的 Hilbert–Burch 背景；本报告的具体行列式关系另行逐系数证明。
+https://people.math.sc.edu/kustin/teaching/Syzygies/Notes.pdf
+
+6. The Stacks Project, The Koszul complex, tag 0621. 实际转移不自动满足 D^2=0，故不能直接把门图当作 Koszul 复形。
+https://stacks.math.columbia.edu/tag/0621
+
+7. Théo Borém Fabris, Nutan Limaye, Srikanth Srinivasan, Amir Yehudayoff, Multilinear Algebraic Branching Programs and the Min-Partition Rank Method, ECCC TR26-001, 2026-01-01, 42 页。Theorems 1.3/1.6、Section 5、Section 5.6。
+https://eccc.weizmann.ac.il/report/2026/001/download/
+
+8. Deepanshu Kush, An Unconditional Barrier for Proving Multilinear Algebraic Branching Program Lower Bounds, ECCC TR26-043 / arXiv:2604.00746。2026-05-11 已撤回：Lemma 4.1 的无条件概率界不足以给出所需条件概率界。未使用其原主结论。
+https://eccc.weizmann.ac.il/report/2026/043/
+https://arxiv.org/abs/2604.00746
+
+9. Prateek Dwivedi, Benedikt Pago, Tim Seppelt, Lower Bounds in Algebraic Complexity via Symmetry and Homomorphism Polynomials, STOC 2026, 631–640. 完整稿 arXiv:2601.09343v1；Theorem 6.23、Definition 8.1、Lemma 8.2、Section 8.4。门图自同构意义的对称模型不能自动替代一般复系数模型。
+https://arxiv.org/html/2601.09343v1
+https://doi.org/10.1145/3798129.3800779
+
+10. Balagopal Komarath, Anurag Pandey, C. S. Rahul, Monotone Arithmetic Complexity of Graph Homomorphism Polynomials, ICALP 2022, LIPIcs 229, 83:1–83:20。图宽度分类及无抵消条件。
+https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2022.83
+
+11. Alastair Craw, Ryo Yamagishi, The Le Bruyn–Procesi theorem following Lusztig, arXiv:2312.08527v4, 2025-11-14。Theorem 2.2 冻结顶点的不变量生成定理及证明。保留其对 Lusztig 1998 Theorem 1.3 的归属。
+https://arxiv.org/html/2312.08527v4
+
+补充历史出处：L. Burch, On ideals of finite homological dimension in local rings, Proc. Cambridge Philos. Soc. 64 (1968), 941–948. 仅核对出版社元数据，不声称读到付费正文。
+https://doi.org/10.1017/S0305004100043620

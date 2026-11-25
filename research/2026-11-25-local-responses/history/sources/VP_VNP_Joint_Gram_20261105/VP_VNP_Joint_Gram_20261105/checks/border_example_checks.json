@@ -1,0 +1,88 @@
+{
+  "D": 9,
+  "local_dimension": 29,
+  "target_support_size": 108,
+  "target_norm_squared": 108,
+  "error_norm_squared": 243,
+  "target_error_inner_product": 0,
+  "all_leading_inner_products": [
+    [
+      "4",
+      "-2",
+      "-2"
+    ],
+    [
+      "-2",
+      "4",
+      "-2"
+    ],
+    [
+      "-2",
+      "-2",
+      "4"
+    ]
+  ],
+  "gram_checks": [
+    {
+      "t": "1/3",
+      "chi_exact": "4/5",
+      "target_formula_exact": "4/5",
+      "all_exact_checks_passed": true
+    },
+    {
+      "t": "1/10",
+      "chi_exact": "400/409",
+      "target_formula_exact": "400/409",
+      "all_exact_checks_passed": true
+    },
+    {
+      "t": "1/100",
+      "chi_exact": "40000/40009",
+      "target_formula_exact": "40000/40009",
+      "all_exact_checks_passed": true
+    }
+  ],
+  "flattening_checks": [
+    {
+      "cut": [
+        1,
+        2
+      ],
+      "compressed_shape": [
+        83,
+        83
+      ],
+      "rank": 74,
+      "max_spectrum_error": 3.552713678800501e-15,
+      "largest_normalized_weight": 0.1666666666666667
+    },
+    {
+      "cut": [
+        1,
+        3
+      ],
+      "compressed_shape": [
+        83,
+        83
+      ],
+      "rank": 74,
+      "max_spectrum_error": 3.552713678800501e-15,
+      "largest_normalized_weight": 0.1666666666666667
+    },
+    {
+      "cut": [
+        1,
+        4
+      ],
+      "compressed_shape": [
+        83,
+        83
+      ],
+      "rank": 74,
+      "max_spectrum_error": 3.552713678800501e-15,
+      "largest_normalized_weight": 0.16666666666666663
+    }
+  ],
+  "symbolic_gram_formula": "4/(delta + 4)",
+  "all_checks_passed": true
+}

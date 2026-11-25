@@ -1,0 +1,213 @@
+{
+  "canonical_graph": [
+    {
+      "T": [
+        0
+      ],
+      "n": 2,
+      "boundary": 2,
+      "closed": 0,
+      "boundary_degree_two": 0,
+      "source_rank": 4,
+      "domain_dimension": 4,
+      "image_rank": 4,
+      "kernel_dimension": 0,
+      "formula": 0
+    },
+    {
+      "T": [
+        0,
+        1
+      ],
+      "n": 2,
+      "boundary": 3,
+      "closed": 0,
+      "boundary_degree_two": 1,
+      "source_rank": 8,
+      "domain_dimension": 32,
+      "image_rank": 16,
+      "kernel_dimension": 16,
+      "formula": 16
+    },
+    {
+      "T": [
+        0,
+        3
+      ],
+      "n": 2,
+      "boundary": 3,
+      "closed": 0,
+      "boundary_degree_two": 1,
+      "source_rank": 8,
+      "domain_dimension": 32,
+      "image_rank": 16,
+      "kernel_dimension": 16,
+      "formula": 16
+    },
+    {
+      "T": [
+        0,
+        4
+      ],
+      "n": 2,
+      "boundary": 4,
+      "closed": 0,
+      "boundary_degree_two": 0,
+      "source_rank": 16,
+      "domain_dimension": 32,
+      "image_rank": 16,
+      "kernel_dimension": 16,
+      "formula": 16
+    },
+    {
+      "T": [
+        0,
+        1,
+        2
+      ],
+      "n": 2,
+      "boundary": 3,
+      "closed": 1,
+      "boundary_degree_two": 0,
+      "source_rank": 8,
+      "domain_dimension": 96,
+      "image_rank": 64,
+      "kernel_dimension": 32,
+      "formula": 32
+    },
+    {
+      "T": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "n": 2,
+      "boundary": 4,
+      "closed": 0,
+      "boundary_degree_two": 4,
+      "source_rank": 16,
+      "domain_dimension": 256,
+      "image_rank": 144,
+      "kernel_dimension": 112,
+      "formula": 112
+    },
+    {
+      "T": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "n": 2,
+      "boundary": 4,
+      "closed": 1,
+      "boundary_degree_two": 3,
+      "source_rank": 16,
+      "domain_dimension": 448,
+      "image_rank": 304,
+      "kernel_dimension": 144,
+      "formula": 144
+    },
+    {
+      "T": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "n": 2,
+      "boundary": 3,
+      "closed": 2,
+      "boundary_degree_two": 3,
+      "source_rank": 8,
+      "domain_dimension": 384,
+      "image_rank": 288,
+      "kernel_dimension": 96,
+      "formula": 96
+    },
+    {
+      "T": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "n": 2,
+      "boundary": 0,
+      "closed": 6,
+      "boundary_degree_two": 0,
+      "source_rank": 1,
+      "domain_dimension": 144,
+      "image_rank": 124,
+      "kernel_dimension": 20,
+      "formula": 20
+    }
+  ],
+  "ghz_minimal_sources": [
+    {
+      "n": 2,
+      "optimal_total_states": 6,
+      "last_domain_dimension": 4,
+      "last_kernel": 0,
+      "legal_image_dimension_before_and_after": 1,
+      "bad_image_rank_before_and_after": 3,
+      "original_endpoint_feasible": true,
+      "projected_endpoint_feasible": false,
+      "dual_gap": 1
+    },
+    {
+      "n": 3,
+      "optimal_total_states": 8,
+      "last_domain_dimension": 9,
+      "last_kernel": 0,
+      "legal_image_dimension_before_and_after": 2,
+      "bad_image_rank_before_and_after": 7,
+      "original_endpoint_feasible": true,
+      "projected_endpoint_feasible": false,
+      "dual_gap": 1
+    },
+    {
+      "n": 4,
+      "optimal_total_states": 10,
+      "last_domain_dimension": 16,
+      "last_kernel": 0,
+      "legal_image_dimension_before_and_after": 3,
+      "bad_image_rank_before_and_after": 13,
+      "original_endpoint_feasible": true,
+      "projected_endpoint_feasible": false,
+      "dual_gap": 1
+    }
+  ],
+  "bilinear": [
+    {
+      "a": 1,
+      "b": 1,
+      "optimal_states": 4,
+      "forward_parameter_dimension": 1,
+      "all_parameter_backward_rank": true
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "optimal_states": 7,
+      "forward_parameter_dimension": 6,
+      "all_parameter_backward_rank": true
+    },
+    {
+      "a": 3,
+      "b": 3,
+      "optimal_states": 8,
+      "forward_parameter_dimension": 9,
+      "all_parameter_backward_rank": true
+    }
+  ]
+}

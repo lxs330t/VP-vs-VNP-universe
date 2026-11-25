@@ -1,0 +1,47 @@
+ROUND 4 HANDOFF — VP vs VNP, shared substitution and terminal cancellation
+
+Research status: no VP/VNP separation, no superpolynomial permanent lower bound, no priority claim. Start by reading main.pdf, CLAIM_LEDGER.tsv, and agents/local_elimination3.md §§11–13. All proof work is over C with nonscalar multiplication count and free affine combinations.
+
+Main goal, with quantifiers
+For every constant c>0, for all sufficiently large n, exclude per_n from exact cost floor(n^c). An output coefficient equation excludes a closure and is stronger. Decide explicitly whether to study projected closure, homogeneous-output closure, ordinary full-output border, or exact parameter fibers. Do not interchange them.
+
+What is already fixed
+1. Same-budget centering covers all DAG topologies, reuse and cancellation.
+2. Local rank-two source J=ΣI_3(C_i) is prime; all minors are required.
+3. Projected degree-D coefficient kernel is exactly F(Ψ)∈J, with multiplier bidegree ((d−1)D−3,D).
+4. Exact terminal homogeneity uses K=J+(all unwanted O_e coefficients) and the reduced source A/sqrt(K). K can be nonradical.
+5. Complete homogenization costs at most binom(d,2) per original product.
+6. Source characters do not equal shared image multiplicities.
+7. An exact 2D multiplicity block and normalized annihilator exist for ternary cubics. See S_4,T_6,Δ, Gram and A in the files; use as regression for any general construction.
+
+Methods already at a ceiling
+Uncosted prefix ideals AND all mixed-prefix powers admit permanent after O(n²) products. The scalar critical-codimension profile yields at most n+O(log n) on the original permanent. Fixed-copy-local words cannot be rescued merely by increasing the total number of output copies. Do not rebrand any of these as an asymptotic separation.
+
+Priority A: a costed shared-image theorem
+Take a gate separator and retain shared edge labels in both operand branches. Derive a relation on costed cofactors or a joint substitution module which fails if the branches are independently chosen. It must still vary meaningfully with m after the target split-quadratic ideal is included in the prefix.
+Deliver: assumptions; exact map; a nonzero kernel vector or a proved full-rank counterexample; parameter range; lower bound it actually yields.
+Stress tests: sums of powers at cost r*ell(d), determinant, iterated matrix multiplication, the cheap quad-ideal permanent decomposition, all terminal-cancellation cases.
+
+Priority B: exact-output algebra, without silently strengthening to border
+Either derive effective syzygies/elimination in the full reduced homogeneous-output source (all components), or directly refute the target parameter fiber. A fiber refutation need not yield a separating output polynomial if the target is in the image closure. Explicitly state which implication is used and how description complexity grows.
+
+Priority C: actual multiplicity orientation
+Construct a budget-indexed module with the same physical GL(V) action. Compute the actual pullback matrix, not only the local source Hilbert function. Use the cubic det^12 example to validate the metric and kernel conventions. For a proposed target witness, prove F(per_n)≠0 using the very same F that vanishes universally.
+
+Closed finite calibration: MC5 quaternary quartics
+Established: unrestricted exact quartic MC≤4 implies a product of two quadrics; exact MC≤5 implies kappa<=3 in every variable count. Thus MC(Fermat3 quartic)=5 and MC(Fermat4 quartic)=6. The accepted full proof is agents/audit3_mc5_accepted.md; use it instead of the initial provisional working draft, which is excluded from the handoff.
+The five-product proof handles two independent high-degree registers canceling in a later operand, as well as connected high-degree paths and final cancellation. It closes the former bounded side question. Do not claim a general same-budget homogeneous normalization or an all-budget inequality kappa<=floor(2m/3).
+The next question is whether a useful filtered shared-image theorem scales to arbitrary m while retaining information beyond scalar kappa. Increasing one more small gate budget alone is not the primary success criterion for VP versus VNP.
+
+Five roles
+1. Model/elimination: exact reduced source or target fiber, all components, degree/description bounds.
+2. Shared gluing: costed common cofactors and routing identities; reject saturated relaxations.
+3. Representation/operator: actual block ranks, metric, normalized annihilator.
+4. Target: same-witness permanent value plus easy-family calibrations.
+5. Independent audit: coverage, cancellations, radicals, closures, quantifiers and growth.
+Root maintains one definitions file and one proof dependency ledger. Agreement is not proof. Exact finite checks support examples; general statements require mathematical proofs.
+
+Success conditions
+Strong success: budget-growing universal identity plus asymptotic permanent violation beyond a proved capacity ceiling.
+Useful partial success: a closed nontrivial shared-image theorem, an exact transfer theorem, or a minimal counterexample eliminating a specific proposal.
+Do not count a new source dimension, generic-map rank assumption, independent-cofactor relaxation, or a different witness for each side as a separation.

@@ -1,0 +1,877 @@
+{
+  "status": "PASS",
+  "arithmetic": "exact rational",
+  "cases": 144,
+  "identities": [
+    "Wick-Laguerre",
+    "OU eigenfunction",
+    "L W = W Euler",
+    "[Delta,Q]=4Euler+2N"
+  ],
+  "checked": [
+    {
+      "N": 2,
+      "harmonic_degree": 0,
+      "radial_order": 0,
+      "OU_eigenvalue": 0
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 0,
+      "radial_order": 1,
+      "OU_eigenvalue": 2
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 0,
+      "radial_order": 2,
+      "OU_eigenvalue": 4
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 0,
+      "radial_order": 3,
+      "OU_eigenvalue": 6
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 0,
+      "radial_order": 4,
+      "OU_eigenvalue": 8
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 0,
+      "radial_order": 5,
+      "OU_eigenvalue": 10
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 1,
+      "radial_order": 0,
+      "OU_eigenvalue": 1
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 1,
+      "radial_order": 1,
+      "OU_eigenvalue": 3
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 1,
+      "radial_order": 2,
+      "OU_eigenvalue": 5
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 1,
+      "radial_order": 3,
+      "OU_eigenvalue": 7
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 1,
+      "radial_order": 4,
+      "OU_eigenvalue": 9
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 1,
+      "radial_order": 5,
+      "OU_eigenvalue": 11
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 2,
+      "radial_order": 0,
+      "OU_eigenvalue": 2
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 2,
+      "radial_order": 1,
+      "OU_eigenvalue": 4
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 2,
+      "radial_order": 2,
+      "OU_eigenvalue": 6
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 2,
+      "radial_order": 3,
+      "OU_eigenvalue": 8
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 2,
+      "radial_order": 4,
+      "OU_eigenvalue": 10
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 2,
+      "radial_order": 5,
+      "OU_eigenvalue": 12
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 3,
+      "radial_order": 0,
+      "OU_eigenvalue": 3
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 3,
+      "radial_order": 1,
+      "OU_eigenvalue": 5
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 3,
+      "radial_order": 2,
+      "OU_eigenvalue": 7
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 3,
+      "radial_order": 3,
+      "OU_eigenvalue": 9
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 3,
+      "radial_order": 4,
+      "OU_eigenvalue": 11
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 3,
+      "radial_order": 5,
+      "OU_eigenvalue": 13
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 4,
+      "radial_order": 0,
+      "OU_eigenvalue": 4
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 4,
+      "radial_order": 1,
+      "OU_eigenvalue": 6
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 4,
+      "radial_order": 2,
+      "OU_eigenvalue": 8
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 4,
+      "radial_order": 3,
+      "OU_eigenvalue": 10
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 4,
+      "radial_order": 4,
+      "OU_eigenvalue": 12
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 4,
+      "radial_order": 5,
+      "OU_eigenvalue": 14
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 5,
+      "radial_order": 0,
+      "OU_eigenvalue": 5
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 5,
+      "radial_order": 1,
+      "OU_eigenvalue": 7
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 5,
+      "radial_order": 2,
+      "OU_eigenvalue": 9
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 5,
+      "radial_order": 3,
+      "OU_eigenvalue": 11
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 5,
+      "radial_order": 4,
+      "OU_eigenvalue": 13
+    },
+    {
+      "N": 2,
+      "harmonic_degree": 5,
+      "radial_order": 5,
+      "OU_eigenvalue": 15
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 0,
+      "radial_order": 0,
+      "OU_eigenvalue": 0
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 0,
+      "radial_order": 1,
+      "OU_eigenvalue": 2
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 0,
+      "radial_order": 2,
+      "OU_eigenvalue": 4
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 0,
+      "radial_order": 3,
+      "OU_eigenvalue": 6
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 0,
+      "radial_order": 4,
+      "OU_eigenvalue": 8
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 0,
+      "radial_order": 5,
+      "OU_eigenvalue": 10
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 1,
+      "radial_order": 0,
+      "OU_eigenvalue": 1
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 1,
+      "radial_order": 1,
+      "OU_eigenvalue": 3
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 1,
+      "radial_order": 2,
+      "OU_eigenvalue": 5
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 1,
+      "radial_order": 3,
+      "OU_eigenvalue": 7
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 1,
+      "radial_order": 4,
+      "OU_eigenvalue": 9
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 1,
+      "radial_order": 5,
+      "OU_eigenvalue": 11
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 2,
+      "radial_order": 0,
+      "OU_eigenvalue": 2
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 2,
+      "radial_order": 1,
+      "OU_eigenvalue": 4
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 2,
+      "radial_order": 2,
+      "OU_eigenvalue": 6
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 2,
+      "radial_order": 3,
+      "OU_eigenvalue": 8
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 2,
+      "radial_order": 4,
+      "OU_eigenvalue": 10
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 2,
+      "radial_order": 5,
+      "OU_eigenvalue": 12
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 3,
+      "radial_order": 0,
+      "OU_eigenvalue": 3
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 3,
+      "radial_order": 1,
+      "OU_eigenvalue": 5
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 3,
+      "radial_order": 2,
+      "OU_eigenvalue": 7
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 3,
+      "radial_order": 3,
+      "OU_eigenvalue": 9
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 3,
+      "radial_order": 4,
+      "OU_eigenvalue": 11
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 3,
+      "radial_order": 5,
+      "OU_eigenvalue": 13
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 4,
+      "radial_order": 0,
+      "OU_eigenvalue": 4
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 4,
+      "radial_order": 1,
+      "OU_eigenvalue": 6
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 4,
+      "radial_order": 2,
+      "OU_eigenvalue": 8
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 4,
+      "radial_order": 3,
+      "OU_eigenvalue": 10
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 4,
+      "radial_order": 4,
+      "OU_eigenvalue": 12
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 4,
+      "radial_order": 5,
+      "OU_eigenvalue": 14
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 5,
+      "radial_order": 0,
+      "OU_eigenvalue": 5
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 5,
+      "radial_order": 1,
+      "OU_eigenvalue": 7
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 5,
+      "radial_order": 2,
+      "OU_eigenvalue": 9
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 5,
+      "radial_order": 3,
+      "OU_eigenvalue": 11
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 5,
+      "radial_order": 4,
+      "OU_eigenvalue": 13
+    },
+    {
+      "N": 3,
+      "harmonic_degree": 5,
+      "radial_order": 5,
+      "OU_eigenvalue": 15
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 0,
+      "radial_order": 0,
+      "OU_eigenvalue": 0
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 0,
+      "radial_order": 1,
+      "OU_eigenvalue": 2
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 0,
+      "radial_order": 2,
+      "OU_eigenvalue": 4
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 0,
+      "radial_order": 3,
+      "OU_eigenvalue": 6
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 0,
+      "radial_order": 4,
+      "OU_eigenvalue": 8
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 0,
+      "radial_order": 5,
+      "OU_eigenvalue": 10
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 1,
+      "radial_order": 0,
+      "OU_eigenvalue": 1
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 1,
+      "radial_order": 1,
+      "OU_eigenvalue": 3
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 1,
+      "radial_order": 2,
+      "OU_eigenvalue": 5
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 1,
+      "radial_order": 3,
+      "OU_eigenvalue": 7
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 1,
+      "radial_order": 4,
+      "OU_eigenvalue": 9
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 1,
+      "radial_order": 5,
+      "OU_eigenvalue": 11
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 2,
+      "radial_order": 0,
+      "OU_eigenvalue": 2
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 2,
+      "radial_order": 1,
+      "OU_eigenvalue": 4
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 2,
+      "radial_order": 2,
+      "OU_eigenvalue": 6
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 2,
+      "radial_order": 3,
+      "OU_eigenvalue": 8
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 2,
+      "radial_order": 4,
+      "OU_eigenvalue": 10
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 2,
+      "radial_order": 5,
+      "OU_eigenvalue": 12
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 3,
+      "radial_order": 0,
+      "OU_eigenvalue": 3
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 3,
+      "radial_order": 1,
+      "OU_eigenvalue": 5
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 3,
+      "radial_order": 2,
+      "OU_eigenvalue": 7
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 3,
+      "radial_order": 3,
+      "OU_eigenvalue": 9
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 3,
+      "radial_order": 4,
+      "OU_eigenvalue": 11
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 3,
+      "radial_order": 5,
+      "OU_eigenvalue": 13
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 4,
+      "radial_order": 0,
+      "OU_eigenvalue": 4
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 4,
+      "radial_order": 1,
+      "OU_eigenvalue": 6
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 4,
+      "radial_order": 2,
+      "OU_eigenvalue": 8
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 4,
+      "radial_order": 3,
+      "OU_eigenvalue": 10
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 4,
+      "radial_order": 4,
+      "OU_eigenvalue": 12
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 4,
+      "radial_order": 5,
+      "OU_eigenvalue": 14
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 5,
+      "radial_order": 0,
+      "OU_eigenvalue": 5
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 5,
+      "radial_order": 1,
+      "OU_eigenvalue": 7
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 5,
+      "radial_order": 2,
+      "OU_eigenvalue": 9
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 5,
+      "radial_order": 3,
+      "OU_eigenvalue": 11
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 5,
+      "radial_order": 4,
+      "OU_eigenvalue": 13
+    },
+    {
+      "N": 4,
+      "harmonic_degree": 5,
+      "radial_order": 5,
+      "OU_eigenvalue": 15
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 0,
+      "radial_order": 0,
+      "OU_eigenvalue": 0
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 0,
+      "radial_order": 1,
+      "OU_eigenvalue": 2
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 0,
+      "radial_order": 2,
+      "OU_eigenvalue": 4
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 0,
+      "radial_order": 3,
+      "OU_eigenvalue": 6
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 0,
+      "radial_order": 4,
+      "OU_eigenvalue": 8
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 0,
+      "radial_order": 5,
+      "OU_eigenvalue": 10
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 1,
+      "radial_order": 0,
+      "OU_eigenvalue": 1
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 1,
+      "radial_order": 1,
+      "OU_eigenvalue": 3
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 1,
+      "radial_order": 2,
+      "OU_eigenvalue": 5
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 1,
+      "radial_order": 3,
+      "OU_eigenvalue": 7
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 1,
+      "radial_order": 4,
+      "OU_eigenvalue": 9
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 1,
+      "radial_order": 5,
+      "OU_eigenvalue": 11
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 2,
+      "radial_order": 0,
+      "OU_eigenvalue": 2
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 2,
+      "radial_order": 1,
+      "OU_eigenvalue": 4
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 2,
+      "radial_order": 2,
+      "OU_eigenvalue": 6
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 2,
+      "radial_order": 3,
+      "OU_eigenvalue": 8
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 2,
+      "radial_order": 4,
+      "OU_eigenvalue": 10
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 2,
+      "radial_order": 5,
+      "OU_eigenvalue": 12
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 3,
+      "radial_order": 0,
+      "OU_eigenvalue": 3
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 3,
+      "radial_order": 1,
+      "OU_eigenvalue": 5
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 3,
+      "radial_order": 2,
+      "OU_eigenvalue": 7
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 3,
+      "radial_order": 3,
+      "OU_eigenvalue": 9
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 3,
+      "radial_order": 4,
+      "OU_eigenvalue": 11
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 3,
+      "radial_order": 5,
+      "OU_eigenvalue": 13
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 4,
+      "radial_order": 0,
+      "OU_eigenvalue": 4
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 4,
+      "radial_order": 1,
+      "OU_eigenvalue": 6
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 4,
+      "radial_order": 2,
+      "OU_eigenvalue": 8
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 4,
+      "radial_order": 3,
+      "OU_eigenvalue": 10
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 4,
+      "radial_order": 4,
+      "OU_eigenvalue": 12
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 4,
+      "radial_order": 5,
+      "OU_eigenvalue": 14
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 5,
+      "radial_order": 0,
+      "OU_eigenvalue": 5
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 5,
+      "radial_order": 1,
+      "OU_eigenvalue": 7
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 5,
+      "radial_order": 2,
+      "OU_eigenvalue": 9
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 5,
+      "radial_order": 3,
+      "OU_eigenvalue": 11
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 5,
+      "radial_order": 4,
+      "OU_eigenvalue": 13
+    },
+    {
+      "N": 5,
+      "harmonic_degree": 5,
+      "radial_order": 5,
+      "OU_eigenvalue": 15
+    }
+  ]
+}

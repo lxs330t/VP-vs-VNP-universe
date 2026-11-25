@@ -1,0 +1,81 @@
+\section{图目标的全部标签条件：精确合法化及其费用}
+\label{sec:labels}
+
+本节把图标签条件接回实际门图。得到的是一项可准确收费的操作，并再次检查为何其输出侧大维数还不能代替原状态下界。
+
+\subsection{边界标签监视器保留同一转移系数}
+对 $S\subseteq E$、$\alpha\in[n]^{\partial S}$，令 $P_{S,\alpha}$ 保留且仅保留：$S$ 内同顶点的已读标签一致，且边界标签为 $\alpha$ 的系数。定义
+\begin{equation}
+c_S(\UU_S)=\sum_{\alpha\in[n]^{\partial S}}\dim P_{S,\alpha}\UU_S,
+\qquad c_S(\UU_S)\le n^{b(S)}r_S.
+\label{eq:charge-cost}
+\end{equation}
+这里是投影像，而不是 $\UU_S$ 与纯标签子空间的交。不能把投影当成免费地产生原空间中的纯方向。
+
+为每个状态增添边界记忆 $\alpha$。读边 $e=uv$ 的局部标签 $(a,b)$ 时，已有记忆必须一致；首次出现而尚未结束的顶点写入记忆；最后一次出现的顶点校验后删除。令 $K_{S,e}^{a,b}$ 为这个确定性 $0/1$ 记忆更新矩阵。共同转移为
+\begin{equation}
+\widetilde B_{S,e}(X_e)
+=\sum_{a,b}B_{S,e}^{a,b}\otimes K_{S,e}^{a,b}\,X^{(e)}_{a,b}.
+\label{eq:monitor}
+\end{equation}
+沿路径检查可知，该程序输出为完整合法系数投影 $\Pi_Hp$，类型 $S$ 前向响应恰为全部 $P_{S,\alpha}u_{S,i}$。其初始状态预算为 $n^{b(S)}r_S$。
+
+设 $A_S$ 为前向坐标的系数矩阵。各 $\alpha$ 块的前向状态张成维数为 $\rank(P_{S,\alpha}A_S)$；不同块坐标不交，所以前向语义压缩恰需 $c_S(\UU_S)$ 维。选择这些前向状态子空间的包含 $\iota_S$ 与左逆 $\theta_S$，统一令
+\[
+B'_{S,e}=\theta_{S+e}\widetilde B_{S,e}\iota_S.
+\]
+由 $\iota_S\theta_S\widetilde u_S=\widetilde u_S$ 按层归纳，新前向为 $\theta_S\widetilde u_S$，源汇输出不变。新的后向必须沿同一个 $B'$ 递推；并非对每个切分单独选择另一个程序。
+
+\subsection{覆盖式的准确强度}
+对图目标，$\Pi_Hp=p$。每个完整合法赋值的系数为 $1$，故至少有一条非零路径生成它。监视器中的一个第 $j$ 层状态，至多覆盖固定某个 $S$ 边界标签的 $n^{|V|-b(S)}$ 个合法赋值。因此
+\begin{equation}
+\sum_{|S|=j}c_S(\UU_S)n^{-b(S)}\ge1,\qquad
+\sum_{|S|=j}c_S(\UU_S)\ge n^{\gamma k}\ \text{（平衡层）}.
+\label{eq:charge-cover}
+\end{equation}
+复系数抵消不影响“非零输出系数至少有一条非零生成路径”这个必要条件。
+
+必须保留一个审计结论：\eqref{eq:charge-cover} 本身从层恒等式 $\sum_{|S|=j}F_S=p$ 就能推出，并没有额外使用共同递推。若 $P_{S,\alpha}\UU_S=0$，该项不可能贡献该标签；非零标签数至多 $c_S$，直接并集计数即得。共同生成方面真正已证的是 \eqref{eq:monitor} 及其压缩费用，而不是一个新的覆盖下界机制。
+
+完整标签条件也能写成第 \ref{sec:tangent} 节各导子对应的对角代数群的零权条件。若每个实际 $\UU_S$ 已按该群的权分解，则可以选权基，将转移条目替换为恰好连接源、目标权差的线性分量；对前向递推取同一权分量即证明全部 $u_S$ 不变。这是不增状态的一个准确范围。一般来源并不自动按权分解，获得该性质的费用正是不能省略的部分。
+
+\subsection{双向饱和也不能保证给定提升的合法化廉价}
+在同一图上置
+\[
+m=\prod_eX^{(e)}_{1,1},\qquad P=\prod_e\left(\sum_{a,b}X^{(e)}_{a,b}\right).
+\]
+取 $\pi=(e_1,\ldots,e_k)$、$\sigma=(e_2,\ldots,e_k,e_1)$，二者没有共同真前缀组集。以 $\operatorname{Lift}_\pi$ 表示按 $\pi$ 写每个单项式，定义
+\[
+q=\operatorname{Lift}_\pi(m)+\operatorname{Lift}_\pi(P)
+-\operatorname{Lift}_\sigma(P).
+\]
+它是源汇共享的三条路径，交换输出为合法单项式 $m$。每个 $\pi$ 真前缀的两侧响应分别为 $(m_S,P_S)$、$(m_{\bar S},P_{\bar S})$，两侧都无关；每个 $\sigma$ 真前缀各一维。因此程序已双向饱和，且
+\begin{equation}
+\mathfrak r(q)=3k-1.
+\label{eq:small-zero-lift}
+\end{equation}
+完整合法投影满足 $\Pi_HP=T_{H,n}$，所以
+\[
+\Pi_Hq=\operatorname{Lift}_\pi(m+T_{H,n})-
+\operatorname{Lift}_\sigma(T_{H,n}).
+\]
+在任意平衡 $\pi$ 前缀 $S$，另一顺序不贡献该有类型 Hankel 块。$\Flat_S(m+T)$ 按边界标签的每个块都非零，故
+\begin{equation}
+\mathfrak r(\Pi_Hq)\ge\rank\Flat_S(m+T)\ge n^{b(S)}\ge n^{\gamma k}.
+\label{eq:mask-explosion}
+\end{equation}
+若边界全为 $1$，加上的单项式可能提高该块秩，所以这里正确写成下界，而非处处等号。
+
+在 $k=\Theta(\log n)$ 时，该操作从 $O(\log n)$ 状态变为 $n^{\Omega(\log n)}$。系数只有 $1,-1$，不涉及退化。其输出是单项式 $m$，不是整个图目标；且 $m$ 有 $k+1$ 状态的另一合法实现。所以它排除的是对\emph{给定}双向饱和流的通用投影预算，不排除允许更换提升的目标专有重构，也不反驳（29）。
+
+\subsection{一般精确模型的固定幂基线}
+若 $H$ 含圈，则
+\begin{equation}
+\beta(T_{H,n})\ge n^2+2.
+\label{eq:baseline}
+\end{equation}
+证明先核对组常数限制的单调性：将部分组设为常数，原 typed ABP 的这些边成为常数边。它们组成无环图，按拓扑顺序把所有常数路径的权合入下一条变量边。将具有相同剩余已读类型的状态合到同一类型，源汇处吸收常数闭包，即得不增加总状态的剩余组 ABP。因此 $\beta$ 在这种限制下不增。
+
+在圈上保留两条边，其余圈边设为 Kronecker delta；圈外边设为 $1$。两段 delta 路径使剩余输出为两组 $n^2$ 维满配对，至多差一个非零 $n$ 次幂因子和坐标置换。用允许的常数吸收该因子即可。两组满配对的最低成本在上一节已证为 $n^2+2$，得到 \eqref{eq:baseline}。
+
+这只是固定幂基线。不能把它和仅适用于合法或对称提升的 $n^{\Omega(k)}$ 下界拼接为一般超多项式下界。

@@ -1,0 +1,106 @@
+{
+  "README.md": {
+    "bytes": 3854,
+    "sha256": "3ec025571ff2c72fbf04baaad09a5c72de7373b32bf50b7d5e4b50436fb6f29d"
+  },
+  "VP_VNP_Partial_Pin_20261106.pdf": {
+    "bytes": 458541,
+    "sha256": "edf44fcf5fa50dbe79b3de9c41eacd27aee4141bb5fe1529c477e6a996a257ab"
+  },
+  "checks/check_circuit_normalization.py": {
+    "bytes": 8828,
+    "sha256": "a7c0a992af700d214c4963488c61be7dffc4d9eb0c74d8271e7d475312bc787d"
+  },
+  "checks/check_circuit_normalization_results.json": {
+    "bytes": 1476,
+    "sha256": "2cfb93bce8e4af21a47dccd4b6a98aac788624416a85332875ba59b3660bdc59"
+  },
+  "checks/check_ideal_power_lifts.py": {
+    "bytes": 4728,
+    "sha256": "667b8e4ed0d2d731fcf894c9f0f573b0210654019ae0176dab4d3b59761fe5b5"
+  },
+  "checks/check_ideal_power_lifts_results.json": {
+    "bytes": 778,
+    "sha256": "a9f31d46eb58cd7887a2ce9f6adefed690fce9cfd4ddcb89fc335f3046ba2939"
+  },
+  "checks/check_pinned_geometry.py": {
+    "bytes": 8895,
+    "sha256": "b1de4801228082bb6b7b837892775df4d43b3bcf08f7d67cb136ea220bb089bf"
+  },
+  "checks/check_pinned_geometry_results.json": {
+    "bytes": 2214,
+    "sha256": "d255ead7458e54f26ee366dd96854c75eb33db657934ec2347b80ee2c6d59f81"
+  },
+  "checks/pdf_build_check.json": {
+    "bytes": 615,
+    "sha256": "7e6a41ed33796322537635646fc09562a1b37cab61336a830063b02c297a9887"
+  },
+  "preamble.tex": {
+    "bytes": 2359,
+    "sha256": "e7eabe52e5836c67ba609544a686253492a93bc3e3479193b966a2d43c1c3a57"
+  },
+  "prior_work/VP_VNP_Exact_Circuit_20261106.pdf": {
+    "bytes": 432160,
+    "sha256": "f0d0fc5fa55f7884eb22957886bf7f6dda106f293902ee0ff61376ab04711567"
+  },
+  "references.tex": {
+    "bytes": 4034,
+    "sha256": "43b790d5f15d28d9c0bcdfcbb0982cca752226abb3addb21c063ff24460c7776"
+  },
+  "report.tex": {
+    "bytes": 1765,
+    "sha256": "8c2c308d58b01a390ccd82713dfce8089b8a11a6820e94105fc732452f808a2c"
+  },
+  "result_status.json": {
+    "bytes": 8621,
+    "sha256": "852904f088c9ae8ff1cfc90f4155517484bc7bce7bc6f2c6d1518f3ea26ebe9f"
+  },
+  "sections/01_model.tex": {
+    "bytes": 5077,
+    "sha256": "1a831847b5d462dde36f6918616182064cd91f2b251bd421a2d0a4f4c1a26e20"
+  },
+  "sections/02_cover.tex": {
+    "bytes": 6600,
+    "sha256": "9bf84d84617b7c2b0c3c8222a1f8e4456c80d7525cd97a5cfa9fae26e23b4437"
+  },
+  "sections/03_grouped_frontier.tex": {
+    "bytes": 3619,
+    "sha256": "5aee82a2786bcc33e4d4231d8b7ab6b9b3956b58027b79f2b1baf543106583e7"
+  },
+  "sections/04_formula.tex": {
+    "bytes": 15050,
+    "sha256": "e2fa550fef98829e4da51d63db420c57147afd581e810a99ce48f5aa4451b42e"
+  },
+  "sections/05_ideal_lifts.tex": {
+    "bytes": 15007,
+    "sha256": "f3f05ddf3090b89dd4f4afe54aa660f6b29a1118da7c5f36bd90294491e63680"
+  },
+  "sections/06_projection_cost.tex": {
+    "bytes": 6508,
+    "sha256": "f30c25d51bcfe24970845982ae223bf653d78e5a9b5a532a0cfd729551dfddfa"
+  },
+  "sections/07_counterexamples.tex": {
+    "bytes": 9857,
+    "sha256": "f759e3ba589e8270e6714bc355f0c115098198eec93d2a0a61947390d9c24d9b"
+  },
+  "sections/08_literature.tex": {
+    "bytes": 7232,
+    "sha256": "0841997990326f02a687cd5551f539c1d21567a9748c47c8e71892426d83fcae"
+  },
+  "sections/09_next.tex": {
+    "bytes": 4987,
+    "sha256": "a5e7dc7dbc4b6753d7afbaccfe17ba5021d8c8ebf527137871492c45f6de0900"
+  },
+  "source_notes/circuit_results_zh.md": {
+    "bytes": 18743,
+    "sha256": "ed69c0ffded18d892e93961f99eb3e821dc71de0923113c2a864e95dff25ce05"
+  },
+  "source_notes/defect_results_zh.md": {
+    "bytes": 21296,
+    "sha256": "b7695f74396cd0d066d1d4ccafe716fa65ff3c1da93f09c1191e4ee06b08e531"
+  },
+  "source_notes/pinned_geometry_results.md": {
+    "bytes": 20663,
+    "sha256": "64ae6c9f008b2371fe512049ac70e18b28ada0bed9ff9785a59bcae66ea35991"
+  }
+}

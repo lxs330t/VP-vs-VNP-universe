@@ -1,0 +1,47 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "script": "centered_checks.py",
+      "exit_code": 0,
+      "seconds": 0.078
+    },
+    {
+      "script": "constraint_locality.py",
+      "exit_code": 0,
+      "seconds": 0.035
+    },
+    {
+      "script": "operator_locality_quartic.py",
+      "exit_code": 0,
+      "seconds": 0.056
+    },
+    {
+      "script": "operator_chow_foulkes.py",
+      "exit_code": 0,
+      "seconds": 0.896
+    },
+    {
+      "script": "operator_chow_hessian.py",
+      "exit_code": 0,
+      "seconds": 0.406
+    },
+    {
+      "script": "target_slice_hahn.py",
+      "exit_code": 0,
+      "seconds": 0.195
+    },
+    {
+      "script": "target_prefix_ceiling.py",
+      "exit_code": 0,
+      "seconds": 0.112
+    },
+    {
+      "script": "audit_exact_checks.py",
+      "exit_code": 0,
+      "seconds": 0.086
+    }
+  ],
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "meaning": "Exact finite regression checks; general proofs are in the report. No VP/VNP separation asserted."
+}

@@ -1,0 +1,248 @@
+{
+  "seed": 20261105,
+  "numpy_version": "2.3.5",
+  "absolute_tolerance": 1e-08,
+  "purpose": "Independent small finite-dimensional sanity checks; not a proof or a lower-bound experiment.",
+  "shorted_operator": {
+    "cases": [
+      {
+        "name": "full_row_rank",
+        "ambient_dimension": 7,
+        "coefficient_dimension": 11,
+        "target_dimension": 3,
+        "rank_A": 7,
+        "rank_A_perp": 4,
+        "rank_C": 4,
+        "C_dimension": 4,
+        "rank_Z": 3,
+        "kernel_dimension_difference": 3,
+        "independent_intersection_dimension": 3,
+        "schur_vs_kernel_error": 6.472734725308234e-15,
+        "range_intersection_projector_error": 1.6977817331068514e-15,
+        "target_range_inclusion_error": 1.966236787149676e-15,
+        "minimum_Z_eigenvalue": 3.519465019378363,
+        "compressed_pseudoinverse_error": 2.3995374363834916e-16
+      },
+      {
+        "name": "singular_C_but_target_contained",
+        "ambient_dimension": 8,
+        "coefficient_dimension": 9,
+        "target_dimension": 3,
+        "rank_A": 5,
+        "rank_A_perp": 2,
+        "rank_C": 2,
+        "C_dimension": 5,
+        "rank_Z": 3,
+        "kernel_dimension_difference": 3,
+        "independent_intersection_dimension": 3,
+        "schur_vs_kernel_error": 4.8469850251071806e-15,
+        "range_intersection_projector_error": 1.6954912508496898e-15,
+        "target_range_inclusion_error": 1.7848887589327654e-15,
+        "minimum_Z_eigenvalue": 2.6270052738417964,
+        "compressed_pseudoinverse_error": 1.2614762834165067e-15
+      },
+      {
+        "name": "proper_nonzero_target_intersection",
+        "ambient_dimension": 6,
+        "coefficient_dimension": 5,
+        "target_dimension": 3,
+        "rank_A": 3,
+        "rank_A_perp": 2,
+        "rank_C": 2,
+        "C_dimension": 3,
+        "rank_Z": 1,
+        "kernel_dimension_difference": 1,
+        "independent_intersection_dimension": 1,
+        "schur_vs_kernel_error": 4.022353318277526e-15,
+        "range_intersection_projector_error": 4.01991463941838e-16,
+        "target_range_inclusion_error": 1.224744871391589,
+        "minimum_Z_eigenvalue": -2.183040810090605e-16,
+        "compressed_pseudoinverse_identity_asserted": false
+      }
+    ],
+    "necessity_of_range_inclusion": {
+      "S": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "target": "span(e_1)",
+      "shorted_Z": 0.0,
+      "compressed_S_pseudoinverse": 0.24999999999999992,
+      "would_fail_if_inclusion_assumption_were_omitted": true
+    }
+  },
+  "uniform_graph_compression": {
+    "original_graph": "cycle C4",
+    "edge_party_dimension": 4,
+    "incidence_dimension_n": 2,
+    "erased_edges": [
+      0
+    ],
+    "remaining_ambient_dimension": 64,
+    "target_support_rank": 4,
+    "flat_marginal_error": 1.289181396668279e-16,
+    "cases": [
+      {
+        "V_edges": [
+          1
+        ],
+        "local_V_dimension": 4,
+        "untouched_crossing_vertex_count": 1,
+        "projector_rank": 1,
+        "sharp_theoretical_bound": 0.5,
+        "random_projector_compression_norm": 0.4165916284048937,
+        "sharp_projector_compression_norm": 0.5000000000000003,
+        "sharpness_error": 3.3306690738754696e-16,
+        "max_schmidt_square_in_three_random_target_directions": 0.4751038938737638
+      },
+      {
+        "V_edges": [
+          1
+        ],
+        "local_V_dimension": 4,
+        "untouched_crossing_vertex_count": 1,
+        "projector_rank": 2,
+        "sharp_theoretical_bound": 1.0,
+        "random_projector_compression_norm": 0.5612437372586602,
+        "sharp_projector_compression_norm": 1.0000000000000007,
+        "sharpness_error": 6.661338147750939e-16,
+        "max_schmidt_square_in_three_random_target_directions": 0.4751038938737638
+      },
+      {
+        "V_edges": [
+          1
+        ],
+        "local_V_dimension": 4,
+        "untouched_crossing_vertex_count": 1,
+        "projector_rank": 3,
+        "sharp_theoretical_bound": 1.0,
+        "random_projector_compression_norm": 0.8536018015768548,
+        "sharp_projector_compression_norm": 1.0000000000000007,
+        "sharpness_error": 6.661338147750939e-16,
+        "max_schmidt_square_in_three_random_target_directions": 0.4751038938737638
+      },
+      {
+        "V_edges": [
+          1,
+          3
+        ],
+        "local_V_dimension": 16,
+        "untouched_crossing_vertex_count": 2,
+        "projector_rank": 1,
+        "sharp_theoretical_bound": 0.25,
+        "random_projector_compression_norm": 0.16443419928849884,
+        "sharp_projector_compression_norm": 0.25,
+        "sharpness_error": 0.0,
+        "max_schmidt_square_in_three_random_target_directions": 0.2500000000000002
+      },
+      {
+        "V_edges": [
+          1,
+          3
+        ],
+        "local_V_dimension": 16,
+        "untouched_crossing_vertex_count": 2,
+        "projector_rank": 2,
+        "sharp_theoretical_bound": 0.5,
+        "random_projector_compression_norm": 0.21850891961719562,
+        "sharp_projector_compression_norm": 0.5000000000000002,
+        "sharpness_error": 2.220446049250313e-16,
+        "max_schmidt_square_in_three_random_target_directions": 0.2500000000000002
+      },
+      {
+        "V_edges": [
+          1,
+          3
+        ],
+        "local_V_dimension": 16,
+        "untouched_crossing_vertex_count": 2,
+        "projector_rank": 4,
+        "sharp_theoretical_bound": 1.0,
+        "random_projector_compression_norm": 0.3701677379771199,
+        "sharp_projector_compression_norm": 1.0000000000000007,
+        "sharpness_error": 6.661338147750939e-16,
+        "max_schmidt_square_in_three_random_target_directions": 0.2500000000000002
+      },
+      {
+        "V_edges": [
+          1,
+          3
+        ],
+        "local_V_dimension": 16,
+        "untouched_crossing_vertex_count": 2,
+        "projector_rank": 6,
+        "sharp_theoretical_bound": 1.0,
+        "random_projector_compression_norm": 0.4998802753698476,
+        "sharp_projector_compression_norm": 1.0000000000000004,
+        "sharpness_error": 4.440892098500626e-16,
+        "max_schmidt_square_in_three_random_target_directions": 0.2500000000000002
+      }
+    ]
+  },
+  "laminar_normalization": {
+    "party_dimensions": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "laminar_sets": [
+      [
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "original_support_ranks": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "normalized_support_ranks": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "sum_module_rank": 56,
+    "sum_module_preservation_error": 1.5668520045680615e-14,
+    "max_projector_commutator_error": 1.1337636326414097e-15,
+    "boolean_projection_sum_error": 1.1628395916520947e-14,
+    "max_boolean_projection_overlap": 6.422282989965855e-16,
+    "piece_cut_ranks": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "sum_piece_squared_norms": 1.0000000000000002,
+    "sum_piece_nuclear_norms": 1.9218405623173753,
+    "sqrt_total_rank_times_F_norm": 1.9999999999999998,
+    "target": "AME(4,3): (a,b,a+b,a+2b) over F3",
+    "target_support_overlap": 0.696471001937468,
+    "spectral_union_bound": 0.8888888888888888,
+    "target_marginal_operator_norms": [
+      0.3333333333333333,
+      0.1111111111111111,
+      0.3333333333333333,
+      0.1111111111111111
+    ]
+  },
+  "all_checks_passed": true
+}

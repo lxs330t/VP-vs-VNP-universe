@@ -1,0 +1,60 @@
+Verification of Round 4
+=======================
+
+All nine scripts in code/run_all.py passed on 17 October 2026.
+See results/verification_summary.json and results/verification_logs/.
+
+The finite checks are regressions for written mathematical proofs. They are
+not extrapolated to parameter-uniform theorems and do not certify novelty.
+
+model4_profile.py
+  Integer degree/essential-variable optimization; exact derivative ranks of
+  extremizers; actual DAG embedding and source trigrading.
+
+model4_state_architecture.py
+  Exact rational internal gauge transformations of all intermediate states;
+  parameter bidegree and Ward balance; source invariance versus actual image.
+
+shared4_interfaces.py
+  Joint graph-image Gram ranks; independent-edge saturation; permanent
+  composition/projection; shared quadratic monomial factorization;
+  Boolean exact-one/permutation verifier checks.
+
+target4_exact_checks.py
+  Gaussian moment/Fischer spectrum; permanent/determinant derivative and
+  flattening ranks; Walsh spans; reused-power and IMM checks.
+
+target4_state_rank.py
+  Exact rational tree-Hankel upper witnesses for powers, Gaussian dyadic
+  families, and Fermat cubics/quartics. Lower bounds are proved symbolically.
+
+representation4_shared_powers.py
+  Exact covariant identities, factorial constants, Fischer matrices and
+  nonorthogonal projectors; deterministic finite-field ranks of actual
+  coefficient maps, with weight blocks and structural matching upper bounds.
+
+audit4_rank_counterexamples.py
+  Independent cheap raw-rank counterexamples and exact integer profile checks.
+
+audit4_tree_hankel.py
+  Independent finite tree/context Hankel checks and all-lift benchmark witnesses.
+
+root_wick_bridge.py
+  144 rational cases of the Wick/Laguerre formula, OU intertwining and sl2
+  commutator, with no floating-point mathematical calculations.
+
+Interpretation of modular ranks
+-------------------------------
+A nonzero integer minor modulo a prime is a rigorous nonzero rational minor.
+It gives a lower rank. A matching upper rank comes from the proved structural
+factorizations or dimensions, not from numerical agreement. Tests explicitly
+label modular arithmetic where used. They are not random-sampling claims.
+
+Independent review
+-------------------
+The audit report and synthesis audit record separately checked general
+proofs, model assumptions, endpoint cases, metric constants, closures and
+quantifiers. Agent agreement is not used as a substitute for the derivations.
+
+The final report was compiled with resolved references and no overfull or
+underfull warnings. Every rendered page was inspected before delivery.

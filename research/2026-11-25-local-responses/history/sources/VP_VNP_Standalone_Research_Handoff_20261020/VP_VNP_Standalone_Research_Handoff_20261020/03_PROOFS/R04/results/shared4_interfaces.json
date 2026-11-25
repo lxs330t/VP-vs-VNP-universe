@@ -1,0 +1,1106 @@
+{
+  "arithmetic": "exact integers; distinct exponent ranks over characteristic zero",
+  "scope": "graph family has fixed scalar edge coefficients; not an all-type circuit constraint",
+  "graph_moment_checks": [
+    {
+      "k": 2,
+      "weighted_block_gram": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "moment_ranks": [
+        {
+          "R": 0,
+          "columns": 1,
+          "rank": 1,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 1,
+          "columns": 3,
+          "rank": 3,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 2,
+          "columns": 6,
+          "rank": 5,
+          "nullity": 1,
+          "collisions": {
+            "2": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "k": 3,
+      "weighted_block_gram": [
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "moment_ranks": [
+        {
+          "R": 0,
+          "columns": 1,
+          "rank": 1,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 1,
+          "columns": 3,
+          "rank": 3,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 2,
+          "columns": 6,
+          "rank": 6,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 3,
+          "columns": 10,
+          "rank": 9,
+          "nullity": 1,
+          "collisions": {
+            "3": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "k": 4,
+      "weighted_block_gram": [
+        [
+          24,
+          24
+        ],
+        [
+          24,
+          24
+        ]
+      ],
+      "moment_ranks": [
+        {
+          "R": 0,
+          "columns": 1,
+          "rank": 1,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 1,
+          "columns": 3,
+          "rank": 3,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 2,
+          "columns": 6,
+          "rank": 6,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 3,
+          "columns": 10,
+          "rank": 10,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 4,
+          "columns": 15,
+          "rank": 14,
+          "nullity": 1,
+          "collisions": {
+            "4": [
+              [
+                4,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "k": 5,
+      "weighted_block_gram": [
+        [
+          120,
+          120
+        ],
+        [
+          120,
+          120
+        ]
+      ],
+      "moment_ranks": [
+        {
+          "R": 0,
+          "columns": 1,
+          "rank": 1,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 1,
+          "columns": 3,
+          "rank": 3,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 2,
+          "columns": 6,
+          "rank": 6,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 3,
+          "columns": 10,
+          "rank": 10,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 4,
+          "columns": 15,
+          "rank": 15,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 5,
+          "columns": 21,
+          "rank": 20,
+          "nullity": 1,
+          "collisions": {
+            "5": [
+              [
+                5,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "k": 6,
+      "weighted_block_gram": [
+        [
+          720,
+          720
+        ],
+        [
+          720,
+          720
+        ]
+      ],
+      "moment_ranks": [
+        {
+          "R": 0,
+          "columns": 1,
+          "rank": 1,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 1,
+          "columns": 3,
+          "rank": 3,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 2,
+          "columns": 6,
+          "rank": 6,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 3,
+          "columns": 10,
+          "rank": 10,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 4,
+          "columns": 15,
+          "rank": 15,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 5,
+          "columns": 21,
+          "rank": 21,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 6,
+          "columns": 28,
+          "rank": 27,
+          "nullity": 1,
+          "collisions": {
+            "6": [
+              [
+                6,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "k": 7,
+      "weighted_block_gram": [
+        [
+          5040,
+          5040
+        ],
+        [
+          5040,
+          5040
+        ]
+      ],
+      "moment_ranks": [
+        {
+          "R": 0,
+          "columns": 1,
+          "rank": 1,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 1,
+          "columns": 3,
+          "rank": 3,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 2,
+          "columns": 6,
+          "rank": 6,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 3,
+          "columns": 10,
+          "rank": 10,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 4,
+          "columns": 15,
+          "rank": 15,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 5,
+          "columns": 21,
+          "rank": 21,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 6,
+          "columns": 28,
+          "rank": 28,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 7,
+          "columns": 36,
+          "rank": 35,
+          "nullity": 1,
+          "collisions": {
+            "7": [
+              [
+                7,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "k": 8,
+      "weighted_block_gram": [
+        [
+          40320,
+          40320
+        ],
+        [
+          40320,
+          40320
+        ]
+      ],
+      "moment_ranks": [
+        {
+          "R": 0,
+          "columns": 1,
+          "rank": 1,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 1,
+          "columns": 3,
+          "rank": 3,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 2,
+          "columns": 6,
+          "rank": 6,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 3,
+          "columns": 10,
+          "rank": 10,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 4,
+          "columns": 15,
+          "rank": 15,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 5,
+          "columns": 21,
+          "rank": 21,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 6,
+          "columns": 28,
+          "rank": 28,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 7,
+          "columns": 36,
+          "rank": 36,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 8,
+          "columns": 45,
+          "rank": 44,
+          "nullity": 1,
+          "collisions": {
+            "8": [
+              [
+                8,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "k": 9,
+      "weighted_block_gram": [
+        [
+          362880,
+          362880
+        ],
+        [
+          362880,
+          362880
+        ]
+      ],
+      "moment_ranks": [
+        {
+          "R": 0,
+          "columns": 1,
+          "rank": 1,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 1,
+          "columns": 3,
+          "rank": 3,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 2,
+          "columns": 6,
+          "rank": 6,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 3,
+          "columns": 10,
+          "rank": 10,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 4,
+          "columns": 15,
+          "rank": 15,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 5,
+          "columns": 21,
+          "rank": 21,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 6,
+          "columns": 28,
+          "rank": 28,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 7,
+          "columns": 36,
+          "rank": 36,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 8,
+          "columns": 45,
+          "rank": 45,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 9,
+          "columns": 55,
+          "rank": 54,
+          "nullity": 1,
+          "collisions": {
+            "9": [
+              [
+                9,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "k": 10,
+      "weighted_block_gram": [
+        [
+          3628800,
+          3628800
+        ],
+        [
+          3628800,
+          3628800
+        ]
+      ],
+      "moment_ranks": [
+        {
+          "R": 0,
+          "columns": 1,
+          "rank": 1,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 1,
+          "columns": 3,
+          "rank": 3,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 2,
+          "columns": 6,
+          "rank": 6,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 3,
+          "columns": 10,
+          "rank": 10,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 4,
+          "columns": 15,
+          "rank": 15,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 5,
+          "columns": 21,
+          "rank": 21,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 6,
+          "columns": 28,
+          "rank": 28,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 7,
+          "columns": 36,
+          "rank": 36,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 8,
+          "columns": 45,
+          "rank": 45,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 9,
+          "columns": 55,
+          "rank": 55,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 10,
+          "columns": 66,
+          "rank": 65,
+          "nullity": 1,
+          "collisions": {
+            "10": [
+              [
+                10,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "k": 11,
+      "weighted_block_gram": [
+        [
+          39916800,
+          39916800
+        ],
+        [
+          39916800,
+          39916800
+        ]
+      ],
+      "moment_ranks": [
+        {
+          "R": 0,
+          "columns": 1,
+          "rank": 1,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 1,
+          "columns": 3,
+          "rank": 3,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 2,
+          "columns": 6,
+          "rank": 6,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 3,
+          "columns": 10,
+          "rank": 10,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 4,
+          "columns": 15,
+          "rank": 15,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 5,
+          "columns": 21,
+          "rank": 21,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 6,
+          "columns": 28,
+          "rank": 28,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 7,
+          "columns": 36,
+          "rank": 36,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 8,
+          "columns": 45,
+          "rank": 45,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 9,
+          "columns": 55,
+          "rank": 55,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 10,
+          "columns": 66,
+          "rank": 66,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 11,
+          "columns": 78,
+          "rank": 77,
+          "nullity": 1,
+          "collisions": {
+            "11": [
+              [
+                11,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "k": 12,
+      "weighted_block_gram": [
+        [
+          479001600,
+          479001600
+        ],
+        [
+          479001600,
+          479001600
+        ]
+      ],
+      "moment_ranks": [
+        {
+          "R": 0,
+          "columns": 1,
+          "rank": 1,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 1,
+          "columns": 3,
+          "rank": 3,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 2,
+          "columns": 6,
+          "rank": 6,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 3,
+          "columns": 10,
+          "rank": 10,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 4,
+          "columns": 15,
+          "rank": 15,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 5,
+          "columns": 21,
+          "rank": 21,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 6,
+          "columns": 28,
+          "rank": 28,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 7,
+          "columns": 36,
+          "rank": 36,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 8,
+          "columns": 45,
+          "rank": 45,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 9,
+          "columns": 55,
+          "rank": 55,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 10,
+          "columns": 66,
+          "rank": 66,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 11,
+          "columns": 78,
+          "rank": 78,
+          "nullity": 0,
+          "collisions": {}
+        },
+        {
+          "R": 12,
+          "columns": 91,
+          "rank": 90,
+          "nullity": 1,
+          "collisions": {
+            "12": [
+              [
+                12,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "paired_row_permanent_checks": [
+    {
+      "s": 1,
+      "n": 2,
+      "prefix_products": 4,
+      "P_s_terms": 2,
+      "projected_terms": 1,
+      "composition_equals_permanent": true,
+      "linear_projection_equals_smaller_permanent": true
+    },
+    {
+      "s": 2,
+      "n": 4,
+      "prefix_products": 32,
+      "P_s_terms": 24,
+      "projected_terms": 2,
+      "composition_equals_permanent": true,
+      "linear_projection_equals_smaller_permanent": true
+    },
+    {
+      "s": 3,
+      "n": 6,
+      "prefix_products": 108,
+      "P_s_terms": 720,
+      "projected_terms": 6,
+      "composition_equals_permanent": true,
+      "linear_projection_equals_smaller_permanent": true
+    },
+    {
+      "s": 4,
+      "n": 8,
+      "prefix_products": 256,
+      "P_s_terms": 40320,
+      "projected_terms": 24,
+      "composition_equals_permanent": true,
+      "linear_projection_equals_smaller_permanent": true
+    }
+  ],
+  "quadratic_algebra_checks": [
+    {
+      "N": 1,
+      "d": 2,
+      "quadratic_prefix_cost": 1,
+      "monomials_checked": 1,
+      "all_have_common_prefix_factorization": true
+    },
+    {
+      "N": 1,
+      "d": 4,
+      "quadratic_prefix_cost": 1,
+      "monomials_checked": 1,
+      "all_have_common_prefix_factorization": true
+    },
+    {
+      "N": 1,
+      "d": 6,
+      "quadratic_prefix_cost": 1,
+      "monomials_checked": 1,
+      "all_have_common_prefix_factorization": true
+    },
+    {
+      "N": 1,
+      "d": 8,
+      "quadratic_prefix_cost": 1,
+      "monomials_checked": 1,
+      "all_have_common_prefix_factorization": true
+    },
+    {
+      "N": 2,
+      "d": 2,
+      "quadratic_prefix_cost": 3,
+      "monomials_checked": 3,
+      "all_have_common_prefix_factorization": true
+    },
+    {
+      "N": 2,
+      "d": 4,
+      "quadratic_prefix_cost": 3,
+      "monomials_checked": 5,
+      "all_have_common_prefix_factorization": true
+    },
+    {
+      "N": 2,
+      "d": 6,
+      "quadratic_prefix_cost": 3,
+      "monomials_checked": 7,
+      "all_have_common_prefix_factorization": true
+    },
+    {
+      "N": 2,
+      "d": 8,
+      "quadratic_prefix_cost": 3,
+      "monomials_checked": 9,
+      "all_have_common_prefix_factorization": true
+    },
+    {
+      "N": 3,
+      "d": 2,
+      "quadratic_prefix_cost": 6,
+      "monomials_checked": 6,
+      "all_have_common_prefix_factorization": true
+    },
+    {
+      "N": 3,
+      "d": 4,
+      "quadratic_prefix_cost": 6,
+      "monomials_checked": 15,
+      "all_have_common_prefix_factorization": true
+    },
+    {
+      "N": 3,
+      "d": 6,
+      "quadratic_prefix_cost": 6,
+      "monomials_checked": 28,
+      "all_have_common_prefix_factorization": true
+    },
+    {
+      "N": 3,
+      "d": 8,
+      "quadratic_prefix_cost": 6,
+      "monomials_checked": 45,
+      "all_have_common_prefix_factorization": true
+    },
+    {
+      "N": 4,
+      "d": 2,
+      "quadratic_prefix_cost": 10,
+      "monomials_checked": 10,
+      "all_have_common_prefix_factorization": true
+    },
+    {
+      "N": 4,
+      "d": 4,
+      "quadratic_prefix_cost": 10,
+      "monomials_checked": 35,
+      "all_have_common_prefix_factorization": true
+    },
+    {
+      "N": 4,
+      "d": 6,
+      "quadratic_prefix_cost": 10,
+      "monomials_checked": 84,
+      "all_have_common_prefix_factorization": true
+    },
+    {
+      "N": 4,
+      "d": 8,
+      "quadratic_prefix_cost": 10,
+      "monomials_checked": 165,
+      "all_have_common_prefix_factorization": true
+    },
+    {
+      "N": 5,
+      "d": 2,
+      "quadratic_prefix_cost": 15,
+      "monomials_checked": 15,
+      "all_have_common_prefix_factorization": true
+    },
+    {
+      "N": 5,
+      "d": 4,
+      "quadratic_prefix_cost": 15,
+      "monomials_checked": 70,
+      "all_have_common_prefix_factorization": true
+    },
+    {
+      "N": 5,
+      "d": 6,
+      "quadratic_prefix_cost": 15,
+      "monomials_checked": 210,
+      "all_have_common_prefix_factorization": true
+    },
+    {
+      "N": 5,
+      "d": 8,
+      "quadratic_prefix_cost": 15,
+      "monomials_checked": 495,
+      "all_have_common_prefix_factorization": true
+    }
+  ],
+  "VNP_indicator_checks": {
+    "exactly_one_bitstrings_tested": 510,
+    "VNP_witness_sums": [
+      {
+        "n": 2,
+        "Boolean_witnesses": 16,
+        "nonzero_witnesses": 2,
+        "equals_P_s": true
+      },
+      {
+        "n": 4,
+        "Boolean_witnesses": 65536,
+        "nonzero_witnesses": 24,
+        "equals_P_s": true
+      }
+    ]
+  },
+  "all_checks_passed": true
+}

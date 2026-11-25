@@ -1,0 +1,102 @@
+{
+  "field": "exact rational arithmetic",
+  "scope": "Finite verification of construction and all source categories; the arbitrary-graph theorem is proved separately.",
+  "k33_all_binary_flows": {
+    "graph": "K_3,3",
+    "vertices": 6,
+    "edges": 9,
+    "statistics": {
+      "flows": 4096,
+      "forward_nodes": 69632,
+      "nested_differences": 308680,
+      "single_edge_deletions": 189156,
+      "single_edge_replacements": 756624,
+      "frontier_stops": 4096
+    },
+    "maxima": {
+      "forward_weight": 2,
+      "nested_difference_weight": 4,
+      "single_edge_deletion_weight": 4,
+      "single_edge_replacement_weight": 4,
+      "frontier_context_weight": 1
+    },
+    "all_passed": true
+  },
+  "actual_DAGs": [
+    {
+      "graph": "C4",
+      "n": 2,
+      "edges": 4,
+      "vertices": 4,
+      "nodes": 785,
+      "forward_max_character_weight": 2,
+      "output": {
+        "legal_coefficients_checked": 16,
+        "illegal_coefficients_checked": 240,
+        "all_exact": true
+      },
+      "all_original_gate_pair_responses": {
+        "statistics": {
+          "nonzero_pairs": 9187
+        },
+        "by_port_type": {
+          "input": 1604,
+          "const": 2870,
+          "mul": 2946,
+          "add": 1767
+        },
+        "maxima": {
+          "all_pairs": 4,
+          "input_port": 4,
+          "const_port": 4,
+          "mul_port": 4,
+          "add_port": 4
+        }
+      },
+      "actual_frontier": {
+        "stop_count": 16,
+        "max_multiplier_character_weight": 2,
+        "exact_reconstruction": true
+      },
+      "all_passed": true
+    },
+    {
+      "graph": "P4_edges",
+      "n": 2,
+      "edges": 4,
+      "vertices": 5,
+      "nodes": 401,
+      "forward_max_character_weight": 2,
+      "output": {
+        "legal_coefficients_checked": 32,
+        "illegal_coefficients_checked": 224,
+        "all_exact": true
+      },
+      "all_original_gate_pair_responses": {
+        "statistics": {
+          "nonzero_pairs": 4211
+        },
+        "by_port_type": {
+          "input": 808,
+          "const": 1306,
+          "mul": 1319,
+          "add": 778
+        },
+        "maxima": {
+          "all_pairs": 3,
+          "input_port": 3,
+          "const_port": 3,
+          "mul_port": 3,
+          "add_port": 3
+        }
+      },
+      "actual_frontier": {
+        "stop_count": 8,
+        "max_multiplier_character_weight": 1,
+        "exact_reconstruction": true
+      },
+      "all_passed": true
+    }
+  ],
+  "elapsed_seconds": 1.737
+}

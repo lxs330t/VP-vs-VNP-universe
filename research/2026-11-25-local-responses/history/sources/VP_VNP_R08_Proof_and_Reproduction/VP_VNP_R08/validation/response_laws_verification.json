@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "checks": [
+    "coupled M=3,N=2 p4 through p8",
+    "complete linear-mixed normalization identity",
+    "isotropic diagonal, cross pairing, full coefficient image",
+    "one-state value formula modulo quadratic equation",
+    "exact sixth and eighth power stationary branches",
+    "off-multidegree cancellation in two-square product"
+  ],
+  "arithmetic": "exact rational sparse polynomials; Python standard library",
+  "scope": "finite consistency checks; full statements rely on written proofs"
+}

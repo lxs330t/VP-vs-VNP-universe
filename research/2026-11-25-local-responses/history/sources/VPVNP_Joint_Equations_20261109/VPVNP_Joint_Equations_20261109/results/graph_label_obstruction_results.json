@@ -1,0 +1,26 @@
+{
+  "graph": "3-star, physical dimensions 4, n=2",
+  "target_support_count": 16,
+  "all_target_legal_coefficients": 1,
+  "node_ranks": {
+    "(0,)": 2,
+    "(1,)": 2,
+    "(2,)": 1,
+    "(0, 1)": 1,
+    "(0, 2)": 2,
+    "(1, 2)": 2
+  },
+  "source_sink_inclusive_candidate_budget": 12,
+  "edge_coefficient_unknowns": 64,
+  "forward_rank": 52,
+  "forward_augmented_rank": 52,
+  "backward_rank": 52,
+  "backward_augmented_rank": 52,
+  "joint_rank": 60,
+  "joint_augmented_rank": 61,
+  "joint_homogeneous_kernel_dimension": 4,
+  "dual_annihilates_every_edge_column": true,
+  "dual_gap": "-1/2",
+  "same_support_repaired_rhs_feasible": true,
+  "explicit_repaired_legal_edge_flow_verified": true
+}

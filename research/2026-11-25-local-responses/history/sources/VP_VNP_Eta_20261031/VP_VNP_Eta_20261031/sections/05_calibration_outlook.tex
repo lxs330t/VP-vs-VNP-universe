@@ -1,0 +1,197 @@
+\section{Cost calibrations and the remaining lower-bound target}
+\label{sec:outlook}
+
+\subsection{A determinant can reproduce the entire first response layer}
+
+The size of a permutation-monomial expansion is not a substitute for
+arithmetic circuit size. An explicit calibration also shows why a real
+restriction on a particular determinant model should not be mistaken
+for a restriction on general VP computations.
+
+\begin{proposition}[Hadamard-twisted determinant calibration]
+\label{prop:twisted-det}
+For every $n\ge2$ there is an invertible matrix $A$ and a nonzero constant
+$c$ such that
+\[
+ g(X)=c\det(A\mathbin{\odot}X)\in\HH_{n,1},
+\]
+where $\odot$ is entrywise multiplication. All $n!$ permutation
+coefficients are nonzero, yet $g$ has a polynomial-size circuit.
+For $n\ge3$, no polynomial of this particular form belongs to
+$\HH_{n,2}$.
+\end{proposition}
+\begin{proof}
+Index rows and columns by $0,\ldots,n-1$, take a primitive $n$th root of
+unity $\omega$, and set $A_{ij}=\omega^{ij}$. Then
+\[
+ (A^{-1})_{ji}=\frac1n\omega^{-ij},\qquad
+ A_{ij}(A^{-1})_{ji}=\frac1n.
+\]
+With $c=n!/\det A$, the value at $J_n$ is $n!$, and
+\[
+ \partial_{ij}g(J_n)
+ =c\det(A)A_{ij}(A^{-1})_{ji}=(n-1)!.
+\]
+The marginal equivalence proves $g\in\HH_{n,1}$. Each coefficient is
+$c\sgn(\sigma)\prod_iA_{i,\sigma(i)}$, which is nonzero. Entrywise
+constant scaling followed by a determinant circuit proves the cost
+statement.
+
+Conversely, suppose $c\det(A\odot X)$ belongs to $\HH_{n,2}$.
+Its value and first marginals imply $c\det A=n!$ and
+$A_{ij}(A^{-1})_{ji}=1/n$ for every $i,j$. In particular all the
+entries appearing in these products are nonzero. Write $B=A^{-1}$.
+For $i\ne q$ and $j\ne\ell$, the second derivative of determinant is
+\[
+ \partial_{ij}\partial_{q\ell}g(J_n)
+ =c\det A\,A_{ij}A_{q\ell}
+       (B_{ji}B_{\ell q}-B_{jq}B_{\ell i}).
+\]
+The required second marginal is $(n-2)!$. Substituting the first
+marginals gives
+\[
+ \frac1{n^2}
+ \left(1-\frac{A_{ij}A_{q\ell}}{A_{qj}A_{i\ell}}\right)
+ =\frac1{n(n-1)}.
+\]
+Thus the displayed cross ratio equals $-1/(n-1)$. Applying the same
+equation to the matching $(i,\ell),(q,j)$ says its reciprocal also
+equals $-1/(n-1)$. Consequently $(n-1)^2=1$, impossible for $n\ge3$.
+\end{proof}
+
+This last obstruction applies to one determinant with an entrywise
+constant twist. It does not apply to arbitrary affine determinantal
+representations, sums of determinants, general circuits, or general
+cubic realizations. Conversely, the first part proves that factorial
+support alone is compatible with a cheap output already within a
+nontrivial completion space.
+
+\subsection{Efficient sampling and efficient generating polynomials}
+
+Exact permutation designs, approximate permutation designs, and unitary
+design constructions are useful neighboring subjects
+\cite{FPY2015,HeODonnell2024,ChenEtAl2024}. Their computational object
+must be distinguished from the generating polynomial required here.
+For an exact distribution $\mu$ on permutations, the relevant polynomial
+is
+\[
+ G_\mu(X)=\mathbb E_{\sigma\sim\mu}
+              \prod_iX_{i,\sigma(i)}.
+\]
+Sampling a uniform permutation requires only a sequence of random
+choices and swaps, whereas its generating polynomial is exactly
+$\per_n(X)/n!$. A general procedure converting every efficient exact
+sampler into a polynomial-size circuit for $G_\mu$ would therefore put
+permanent in VP. Sampling cost alone supplies no such procedure.
+
+Our spectral construction has signed rational coefficients. For fixed
+$k$ and large $n$, signs are necessary for a design supported on
+permutations moving only $O(k^3)$ points. It is not a probability
+distribution or a monotone circuit construction. The earlier
+nonnegative sparse-design construction remains valid, with a different
+cost bound.
+
+\subsection{A consolidated quantitative statement}
+
+\begin{theorem}[The proved bounds on completion cost]
+\label{thm:combined}
+For $n\ge2$ and $0\le k\le n-1$, put $P_n=\prod_{i=1}^n x_i$.
+With the convention that the smaller-permanent term is omitted for
+$k=0$, all the following bounds hold over $\C$:
+\begin{align*}
+ \eta(n,k)&\ge\nu(P_n),\\
+ \eta(n,k)&\ge\nu(\per_k),\\
+ \eta(n,k)&\ge
+      \max_{0\le h\le k}\frac{\nu(R_{n,h})}{h+1},\\
+ \eta(n,k)&\ge2^{-(n-k-1)}\nu(\per_n),\\
+ \eta(n,k)&\le\min\left\{\nu(\per_n),\ O\bigl(nR(n,k)\bigr)\right\}.
+\end{align*}
+Moreover, $\eta(n,0)=\nu(P_n)$ and
+$\eta(n,n-1)=\nu(\per_n)$.
+\end{theorem}
+\begin{proof}
+The first two inequalities and the zero-window equality follow from
+the projections proved in the model section. The matching-response
+inequality is Theorem~\ref{thm:rook-state-bound}. The full-permanent
+inequality is the sign-polarization formula. For the upper bound,
+permanent itself is admissible, while elimination of dependent columns
+of the marginal incidence matrix gives a nonnegative rational
+completion with at most $R(n,k)$ monomials. Computing their products
+and sum uses $O(nR(n,k))$ gates and hence the same order of auxiliary
+states. A matching of size $n-1$ has a unique extension, proving the
+last endpoint.
+\end{proof}
+
+Every quantity on the lower-bound side has a proved transfer to
+$\eta$. None of the formulas supplies its own superpolynomial numerical
+estimate. In particular, replacing a missing lower bound by the name
+of another difficult polynomial would not finish the separation.
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.26\textwidth}
+                >{\raggedright\arraybackslash}p{0.66\textwidth}}
+\toprule
+Window or cost requirement & Precisely established consequence\\
+\midrule
+$k$ fixed & A nonnegative completion with cost $n^{O(k)}$ exists.\\
+$k=\lceil\log_2n\rceil$ & Known sparse upper bound is quasipolynomial. A polynomial bound would give single-exponential fixed-parameter circuits for all matching polynomials.\\
+$k=\lceil n^\alpha\rceil$, fixed $0<\alpha\le1$ & Polynomial completion cost is equivalent to $\VP=\VNP$, with the endpoint $k\ge n-1$ interpreted as permanent itself.\\
+$n-k=O(\log n)$ & The explicit sign-polarization recovery has polynomial overhead.\\
+$\eta(n,k)\le f(k)n^C$ for all $n,k$ & Exactly equivalent to $\VFPT=\VW[1]$.\\
+Some nondecreasing unbounded window with polynomial cost & Also equivalent to that parameterized collapse; the existential window may be noncomputable.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{What to focus on next}
+
+The output-side target can now be stated without an unspecified family
+of hidden responses. It is the all-row matching polynomial
+\[
+ R_{n,k}(X)=\sum_{|I|=k}\ sum_{\tau:I\hookrightarrow[n]}
+                 \prod_{i\in I}X_{i,\tau(i)}.
+\]
+Any superpolynomial lower bound on
+$\nu(R_{n,\lceil\log_2n\rceil})$ transfers to the desired completion
+lower bound with only a logarithmic factor. More generally, proving
+that the matching family has no bound $f(k)n^C$ is precisely a known
+parameterized algebraic separation, which already implies
+$\VP\ne\VNP$. This is a well-defined route, not a proved shortcut.
+
+The distinction between fixed and variable selected rows gives a useful
+test for a proposed mechanism. If the $k$ rows are specified, the
+rectangular permanent has a $2^k\operatorname{poly}(n,k)$ circuit by
+subset dynamic programming. For $R_{n,k}$ both the row set and its
+injective column assignment are summed. Charging each row set
+separately produces an $n^{O(k)}$ expansion, but does not prove that
+every circuit must pay that expansion cost.
+
+The highest matching response already generates the lower response
+prefix with polynomial overhead. Thus merely increasing the number of
+separately listed derivatives is not the missing step. The needed new
+inequality must bound the cost of jointly generating these correlated
+coefficients by nonlinear arithmetic computation. It must remain valid
+for determinant circuits, products, powers, and cancellation.
+
+The exact Fourier spectrum, symbolic-ideal membership, support lower
+bounds, and higher-rank orders developed here locate the constraints
+precisely. Their calibrated limitations are equally precise: the
+kernel has cheap determinant-product generators; its sharp vanishing
+orders are attained by those generators; and exponentially many
+completion directions can coexist with constant-cost recovery of
+permanent. No further lower bound follows from their dimensions or
+orders alone.
+
+\subsection{Reproducible finite checks}
+
+The accompanying dependency-free Python script uses integer and
+rational arithmetic. It verifies explicit spectral designs and every
+partial-matching marginal for the tested parameters; the universal
+matching-response coefficients; recovery of the lower prefix from its
+highest coefficient; sign-polarization normalizations; the cycle-type
+to clique automorphism factor; small incidence ranks; Catalan dimensions;
+sharp determinant-product vanishing orders; and the twisted-determinant
+first-order example and second-order failure. Every recorded check
+passed. These computations audit formulas and examples. The general
+theorems rest on the proofs in this report.
+

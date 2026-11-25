@@ -1,0 +1,15 @@
+{
+  "pages": 13,
+  "compiler": "XeLaTeX",
+  "compile_success": true,
+  "warnings": [],
+  "visual_qa": {
+    "all_pages_reviewed_as_contact_sheets": true,
+    "full_size_pages_reviewed": [
+      6,
+      10
+    ],
+    "observations": "No clipping, overlap, missing glyphs or formula overflow observed. Header, mathematical fonts, Chinese text and references legible."
+  },
+  "mathematical_review": "Independent reviews of actual source audit, counting asymptotics and source-repair limitations incorporated."
+}

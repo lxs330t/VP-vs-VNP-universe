@@ -1,0 +1,99 @@
+\section{第二项结构结果：不损失精确难度的中心化}
+
+令
+\[
+Q_n=I-\frac1n\one\one^{\mathsf T},\quad U_n=\one^\perp,\quad
+u_a=Q_ne_a,\quad
+\Delta_{d,n}=\sum_{a=1}^ne_a^{\otimes d},\quad
+D_{d,n}=\sum_{a=1}^nu_a^{\otimes d}.
+\]
+系数张量按顶点重组后是 $\mathbf T_{H,n}=\bigotimes_{u\in V}\Delta_{\deg u,n}$。定义
+\begin{equation}\label{eq:center}
+T^\circ_{H,n}(X)=T_{H,n}\bigl((Q_nX^{(e)}Q_n)_{e\in E}\bigr),\qquad
+\mathbf T^\circ_{H,n}=\bigotimes_{u\in V}D_{\deg u,n}.
+\end{equation}
+粗略地说，它逐半边去掉均匀常数模。关键问题不是这种分解是否漂亮，而是它是否把原来的精确困难一起删掉。下面的双向归约回答了这个问题。
+
+\begin{theorem}[两个额外标签的恢复]\label{thm:center}
+若 $H$ 最小度至少为 $2$，则 $T_{H,n}$ 是 $T^\circ_{H,n+2}$ 的逐边线性投影。该投影以及式 \eqref{eq:center} 的联合二输入算术成本均为 $O(kn^2)$。对最小总状态数，有
+\begin{equation}\label{eq:centersandwich}
+\beta_H^\circ(n)\le\beta_H(n)\le\beta_H^\circ(n+2).
+\end{equation}
+这里每次比较保持同一个图 $H$。
+\end{theorem}
+\begin{proof}
+对度数 $d\ge2$，选择 $\zeta^d=-1$ 且 $\zeta\ne-1$，并令
+\[
+a_d=-\frac1{1+\zeta},\qquad b_d=-\frac\zeta{1+\zeta}.
+\]
+于是 $a_d+b_d=-1$、$a_d^d+b_d^d=0$。当 $d=3$ 可取
+\[
+a_3=\frac{-1+i/\sqrt3}{2},\qquad b_3=\frac{-1-i/\sqrt3}{2}.
+\]
+记 $N=n+2$。对每个顶点 $u$ 定义 $\Lambda_u:\C^N\to\C^n$，其前 $n$ 列为单位阵，最后两列为 $a_{\deg u}\one$、$b_{\deg u}\one$。由于 $\Lambda_u\one_N=0$，
+\[
+\Lambda_uQ_N=\Lambda_u,
+\]
+并且
+\begin{align*}
+\Lambda_u^{\otimes d}D_{d,N}
+&=\sum_{i=1}^{N}(\Lambda_uQ_Ne_i)^{\otimes d}\\
+&=\sum_{i=1}^ne_i^{\otimes d}+(a_d^d+b_d^d)\one^{\otimes d}
+=\Delta_{d,n}.
+\end{align*}
+逐顶点作用，再将两个半边指标合并为一个边变量组，得到精确恒等式
+\begin{equation}\label{eq:recovercenter}
+T_{H,n}(X)=T^\circ_{H,n+2}(Y(X)),\qquad
+Y^{(e)}=\Lambda_u^{\mathsf T}X^{(e)}\Lambda_v\quad(e=uv).
+\end{equation}
+这里是代数转置，没有复共轭。$Y$ 的原 $n\times n$ 块就是 $X$；新增行、列为列和、行和的常数倍，右下四项为总和的常数倍。每条边共同计算这些和只需 $O(n^2)$ 门。$QXQ$ 也只需行和、列和、总和。
+
+最后，每组内的线性字母替换使每个 Hankel 矩阵变为原矩阵的左右线性像，故不增加其秩。也可直接在原 ABP 的边线性形式中替换，而不增加状态。对两种投影取最小状态数，得到 \eqref{eq:centersandwich}。
+\end{proof}
+
+该定理不是说固定 $n$ 上中心化在全部多项式空间中可逆；它是图目标族的两个方向精确投影，其中一个方向将标签数增加 $2$。因此在双参数窗口 $k=\Theta(\log n)$ 内，不改变本题所需指数。
+
+\subsection{与新的 BS/GBS 输入相接的具体位置}
+
+三价时直接展开，得到
+\begin{equation}\label{eq:Dcoordinates}
+D_{3,n}(a,b,c)=\mathbf1_{a=b=c}
+-\frac{\mathbf1_{a=b}+\mathbf1_{a=c}+\mathbf1_{b=c}}n
++\frac2{n^2}.
+\end{equation}
+若 $A$ 为均匀随机标签，$D_{3,n}=n\mathbb E[(e_A-\one/n)^{\otimes3}]$。因而这是精确的局部中心矩/ANOVA 消除：含一个独立常数槽的相等模式被消掉。这与 Möbius 分解中寻找真正共同关联的思路一致，但此处没有使用平均近似或丢弃误差尾项。
+
+更强的是，对 $n\ge3$，\eqref{eq:Dcoordinates} 的三种值
+\[
+\frac{(n-1)(n-2)}{n^2},\qquad -\frac{n-2}{n^2},\qquad\frac2{n^2}
+\]
+分别对应三标签全等、恰好两个相等、三者全异，均不为零。因此三正则图的中心化系数张量具有\emph{完整支撑}。原问题的精确难度可以保留在一个没有零系数的目标族中。真正需保留的是全部系数关系；零支撑只是原坐标中的表达形式。
+
+\subsection{三价给出的结构优势}
+
+令 $S_n$ 同时置换一个顶点的三个标签槽。对 $n\ge3$，三槽不变张量由五种相等模式张成，可选基
+\[
+\Delta_{3,n},\quad\Delta_{2,n}\otimes\one\text{ 的三个位置},\quad\one^{\otimes3}.
+\]
+在每槽施加 $Q_n$ 后，后四项消失。因此
+\begin{equation}\label{eq:localinvariant}
+(U_n^{\otimes3})^{S_n}=\C D_{3,n}.
+\end{equation}
+为验证它非零并计算切分秩，定义
+\[
+J:U_n\to U_n^{\otimes2},\qquad Jx=\sum_a x_a u_a\otimes u_a.
+\]
+利用 $\langle u_a,u_b\rangle=\delta_{ab}-1/n$ 和 $\sum_a x_a=0$，
+\begin{align*}
+\langle Jx,Jy\rangle
+&=\sum_{a,b}\overline{x_a}y_b(\delta_{ab}-1/n)^2\\
+&=(1-2/n)\langle x,y\rangle.
+\end{align*}
+于是
+\begin{equation}\label{eq:localrank}
+J^*J=(1-2/n)I_{U_n},\quad
+\rank\Flat_{1|2}(D_{3,n})=n-1,\quad
+\|D_{3,n}\|^2=\frac{(n-1)(n-2)}n.
+\end{equation}
+度数 $2$ 时相应生成元为 $D_{2,n}=Q_n$，切分秩同样是 $n-1$。度数 $1$ 的中心化张量为零；四价及以上在全中心化后还可能保留 pair-pair 等多种不变方向。因此选择三正则扩张图有一个明确的结构理由，而非只为简化记号。
+

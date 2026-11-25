@@ -1,0 +1,128 @@
+\begin{abstract}
+For a polynomial $p$, let $\nu(p)$ be the least number of auxiliary
+variables in a locally regular cubic critical-value realization. Let
+$\eta(n,k)$ minimize this cost among homogeneous polynomials of degree one
+in every row and every column whose derivatives through order $k$ agree
+with $\per_n$ on all matrices of rank at most one. We prove an exact
+parameterized classification:
+\[
+ \exists f,C\ \forall n,k:\quad \eta(n,k)\le f(k)n^C
+ \quad\Longleftrightarrow\quad \VFPT=\VW[1].
+\]
+Here the classes and the function $f$ are nonuniform, in the sense of
+Bl\"aser--Engels. The forward implication identifies the forced response
+polynomials as the generating polynomials $R_{n,h}$ of all $h$-edge
+bipartite matchings and proves the exact cost transfer
+$\nu(R_{n,h})\le(h+1)\eta(n,k)$ for $h\le k$. The reverse implication
+constructs signed permutation designs by an explicit polynomial in the
+transposition Laplacian. Its degree is at most $(k^3+2k)/3$, so only
+permutations moving a parameter-bounded number of points occur. Their
+cycle-type generating polynomials reduce to parameterized clique, with
+explicit polynomial-cost removal of diagonal denominators.
+
+We also prove the pointwise reductions
+\[
+ \nu(\per_k)\le\eta(n,k),\qquad
+ \nu(\per_n)\le2^{n-k-1}\eta(n,k),
+\]
+including the local-regularity issue in affine specialization. The latter
+recovery uses an optimal number of queries in a precisely stated
+diagonal-evaluation model. A sharp propagation theorem determines exactly
+which higher-rank vanishing orders are forced by the original rank-one
+responses; products of determinants attain the boundary.
+
+These are reductions and a complexity classification. No unconditional
+superpolynomial lower bound on $\eta(n,\lceil\log_2n\rceil)$, and no
+separation of VP from VNP, is established. Known representation-theoretic
+and geometric ingredients are explicitly attributed; independently
+reconstructed consequences are not claimed to have publication priority.
+\end{abstract}
+
+\section*{What is closed in this round}
+\addcontentsline{toc}{section}{What is closed in this round}
+
+The preceding round established that fixed-order rank-one responses admit
+one polynomial-size completion. It also identified the last two windows:
+$\HH_{n,n-2}=\per_n+\C\det_n$ and
+$\HH_{n,n-1}=\{\per_n\}$. The unresolved issue was whether a growing
+response window forces the cost of \emph{every} completion to grow beyond
+polynomial auxiliary size.
+
+This report gives that issue a precise parameterized interpretation.
+The exponent of $n$ in a bound $f(k)n^C$ is required to be independent of
+$k$. This is substantially stronger than the already established
+$n^{O(k)}$ bound for each fixed $k$. The completed equivalence identifies
+exactly the known algebraic counting class associated with the stronger
+requirement. It does not decide whether the requirement holds.
+
+For the specified logarithmic window, we prove the one-way consequence
+\[
+ \eta(n,\lceil\log_2n\rceil)\le n^{O(1)}
+ \quad\Longrightarrow\quad
+ \size(R_{N,h})\le 2^{O(h)}(N+1)^{O(1)}.
+\]
+In particular, such a completion bound collapses $\VFPT$ and $\VW[1]$.
+The converse is not proved for this specified window. The converse
+classification guarantees only some sufficiently slowly growing window,
+which need not be computable in the nonuniform model.
+
+\subsection*{Notation and conventions}
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.20\textwidth}
+                >{\raggedright\arraybackslash}p{0.72\textwidth}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$n$, $X=(X_{ij})$ & Matrix size and an $n\times n$ matrix of independent variables.\\
+$k$ & Response order, normally $0\le k\le n-1$.\\
+$\D_n$ & Span of the permutation monomials $\prod_iX_{i,\sigma(i)}$.\\
+$\HH_{n,k}$ & The affine space of admissible common completions.\\
+$M$, $\nu(p)$ & Auxiliary dimension of a regular cubic realization, and its minimum.\\
+$\eta(n,k)$ & $\min\{\nu(g):g\in\HH_{n,k}\}$.\\
+$J_n$ & The all-one matrix; it has rank one.\\
+$R_{n,h}$ & Sum of the monomials of \emph{all} $h$-edge bipartite matchings.\\
+$R(n,k)$ & Rank of the partial-matching incidence matrix; not the polynomial $R_{n,k}$.\\
+$m=n-k$ & Number of rows collapsed together in the recovery formula.\\
+$b=n-k-1$ & Number of determinant factors in the kernel generators.\\
+$D_k=(k^3+2k)/3$ & A degree bound for the explicit spectral filter.\\
+$\size(p)$ & Division-free arithmetic circuit size, with field constants of unit cost.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We work over $\C$ unless another field is explicitly specified. All
+circuits are nonuniform. A choice of complex constants does not assert
+an algorithm for finding them or a bound on their bit descriptions.
+Taylor coefficients use $[t^h]F(a+t)=F^{(h)}(a)/h!$.
+
+The phrase ``degree one in every row and every column'' is essential:
+the admissible outputs are exactly $\D_n$, homogeneous of degree $n$.
+Merely being multilinear without this degree requirement defines a
+different completion problem.
+
+\subsection*{Reading map and proof status}
+
+The matching-response and classification section is the main new
+interface with the lower-bound question. The representation section
+supplies its spectral construction and carefully distinguishes standard
+facts from their use here. The geometric recovery section gives exact
+costs and sharpness statements. The last section calibrates these facts
+against easy determinant circuits and states the remaining target.
+
+\begin{center}
+\begin{tabular}{p{0.48\textwidth}p{0.44\textwidth}}
+\toprule
+Statement & Status\\
+\midrule
+Matching-response cost transfer; parameterized classification & Proved here from stated standard inputs.\\
+Specht decomposition of the response space & Established in the permutation-design literature; reconstructed with attribution.\\
+Matching and clique parameterized completeness & External established theorem of Bl\"aser--Engels, with the exact model stated.\\
+Spectral signed completion; cycle-type cost transfer & Explicit construction and full derivation.\\
+Polarization recovery and sharp rank propagation & Full derivations; Waring and prolongation antecedents attributed.\\
+Superpolynomial logarithmic-window lower bound & Not proved.\\
+VP versus VNP separation & Not proved.\\
+\bottomrule
+\end{tabular}
+\end{center}
+

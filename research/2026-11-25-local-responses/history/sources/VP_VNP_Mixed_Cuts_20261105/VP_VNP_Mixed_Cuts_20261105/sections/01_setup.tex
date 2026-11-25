@@ -1,0 +1,150 @@
+\section{对象、量词与可用的图族}\label{sec:setup}
+
+\subsection{式（52）究竟要求什么}
+令 $H=(V_L\sqcup V_R,E)$ 是没有孤立点的有限二分多重图，$k=|E|$，最大顶点度为 $D\ge2$。
+每条边 $e=uv$ 有自己的变量组 $X^{(e)}=(X^{(e)}_{ab})_{a,b\in[n]}$。
+定义
+\begin{equation}\label{eq:graphpoly}
+ T_{H,n}(X)=\sum_{\phi:V(H)\to[n]}
+                 \prod_{e=uv\in E}X^{(e)}_{\phi(u),\phi(v)}.
+\end{equation}
+它对 $k$ 个边变量组逐组一次，总次数为 $k$，变量总数为 $kn^2$。
+在本报告中，系数域始终为 $\C$，没有系数高度、符号、范数或正交性限制。
+
+一个允许的平衡切分是无序二分 $\{S,S^c\}$，其中
+\[
+  k/3\le |S|\le 2k/3,
+  \qquad S^c=E\setminus S.
+\]
+所有此类切分组成 $\calB$。平衡分割秩定义为
+\begin{equation}\label{eq:bpr}
+ \bpr(T)=\min\left\{r:T=\sum_{j=1}^{r}A_j(X^{S_j})B_j(X^{S_j^c}),
+                      \{S_j,S_j^c\}\in\calB\right\}.
+\end{equation}
+每一项可以使用不同切分。因子的电路复杂度不计入 $r$。
+因此，这个下界比只限制某种张量收缩顺序、某种网络拓扑或某一固定展开更强。
+
+即使原式允许任意多项式因子，也可不增加项数地回到系数张量模型。
+记 $\pi_S$ 为提取在 $S$ 中每个边变量组次数均为 $1$ 的多齐次分量，则
+\[
+ \pi_E\bigl(A(X^S)B(X^{S^c})\bigr)
+   =\pi_S(A)\,\pi_{S^c}(B).
+\]
+对分解取 $\pi_E$，右端仍至多 $r$ 项，左端不变。
+下文遂把 $T_{H,n}$ 同时视为多项式和它的系数张量。
+
+式（52）的完整目标，是对适当显式有界度图族、$k=\Theta(\log n)$，证明
+\[
+                    \bpr(T_{H_k,n})=n^{\omega(1)}.
+\]
+本报告证明的是带有切分分布信息的联合下界，以及若干严格受限模型的精确答案；
+\textbf{没有证明上述不受限命题}。
+
+\subsection{符号表}
+\begin{longtable}{p{0.20\textwidth}p{0.72\textwidth}}
+\toprule
+符号 & 含义\\\midrule
+$n,k,D$ & 标号集大小、图边数、最大顶点度；$D$ 是固定常数。\\
+$\partial_H S$ & 同时邻接 $S$ 和 $S^c$ 中边的图顶点。\\
+$h$ & 全部边子集的边界扩张常数，见式~\eqref{eq:edge-expansion}。\\
+$b$ & $\min_{\{S,S^c\}\in\calB}|\partial_H S|$。\\
+$r,m$ & 分解项数、实际使用的不同无序切分数。\\
+$g$ & 这些切分的共同细分中非空单元的个数。\\
+$q$ & $\lfloor n^{1/[2(D-1)]}\rfloor$，精确图化时的 EPR 维数。\\
+$N$ & $n^{|V(H)|}$，目标系数张量的非零坐标数。\\
+$B$ & $n^b$，最小平衡 Schmidt 秩。\\
+$\Psi$ & $N^{-1/2}T_{H,n}$，单位 Hilbert 范数张量。\\
+$\gamma_{\calB}$ & 单位平衡乘积张量所生成的原子范数。\\
+\bottomrule
+\end{longtable}
+
+\subsection{把每条边拆成两个 incidence 因子}
+每个边空间写成
+\[
+ V_e=\C^n_{(u,e)}\otimes\C^n_{(v,e)}.
+\]
+把这些 incidence 因子重新按图顶点排列，即得精确恒等式
+\begin{equation}\label{eq:ghz-product}
+ T_{H,n}=\bigotimes_{v\in V(H)}
+ \left(\sum_{a=1}^{n}\bigotimes_{e\ni v}|a\rangle_{(v,e)}\right).
+\end{equation}
+括号内是一个 $\deg(v)$ 方、局部维数为 $n$ 的未归一化 GHZ 张量。
+这不是近似或物理类比：逐项展开右端，独立选择每个顶点标号，正好得到式~\eqref{eq:graphpoly}。
+但实际的张量各方仍是完整的边空间 $V_e$；拆开的两个 incidence 因子不能被任意分到一个允许切分的两侧。
+
+这个表示把我们的对象精确嵌入 Naslund 的对角张量乘积问题，以及 Karam 的指定切分族秩框架~\cite{Naslund,KaramInterplay}。
+它也解释了 GHZ 份额的局部限制和纠缠蒸馏为什么能进入本问题~\cite{VranaChristandl}。
+后者的渐近定理并不直接给出我们需要的、在 $k$ 增长时统一有效的有限规模下界；第~\ref{sec:diversity} 节逐步构造有限规模限制。
+
+\subsection{固定切分的精确谱}
+对 $S\subsetneq E$，把图顶点分成 $I_S$、$I_{S^c}$、$\partial_H S$：
+前三类分别表示仅邻接 $S$、仅邻接 $S^c$、两侧均邻接。
+固定边界赋值 $\alpha\in[n]^{\partial_H S}$ 后，两侧内部赋值独立。
+于是
+\begin{equation}\label{eq:schmidt-raw}
+ T_{H,n}=\sum_{\alpha\in[n]^{\partial_H S}} U_\alpha\otimes V_\alpha,
+\end{equation}
+其中 $U_\alpha$ 是左侧全部内部一致赋值的基向量之和，$V_\alpha$ 同理。
+不同 $\alpha$ 的支持互不相交，且
+\[
+ \langle U_\alpha,U_\beta\rangle
+   =\delta_{\alpha\beta}n^{|I_S|},\qquad
+ \langle V_\alpha,V_\beta\rangle
+   =\delta_{\alpha\beta}n^{|I_{S^c}|}.
+\]
+因此 $\|T_{H,n}\|^2=N$，归一化后得到 Schmidt 分解
+\begin{equation}\label{eq:flat-spectrum}
+ \Psi=n^{-|\partial_H S|/2}
+       \sum_{\alpha\in[n]^{\partial_H S}}
+               u_\alpha\otimes v_\alpha,
+ \qquad
+ \rk\Flat_S(T_{H,n})=n^{|\partial_H S|}.
+\end{equation}
+这里 $u_\alpha,v_\alpha$ 各自构成正交归一族。
+这一精确谱是后续范数计算的依据，但它本身不把不同切分的项数相加。
+
+\subsection{需要的是全部边子集的扩张}
+主定理使用条件
+\begin{equation}\label{eq:edge-expansion}
+ |\partial_H S|\ge h\min(|S|,|S^c|)
+ \quad(\varnothing\ne S\subsetneq E),\qquad h>0.
+\end{equation}
+它比只对平衡切分给出边界下界更明确，因为森林打包还要检查隔开少量终端的切分。
+对通常的常度扩张图，这一条件有统一常数。
+
+具体地，设 $H$ 为 $D$ 正则图，且图顶点的边扩张满足
+\[
+ |E(A,V\setminus A)|\ge a\min(|A|,|V\setminus A|).
+\]
+令 $s=\min(|S|,|S^c|)$，$B_S=\partial_H S$，$L=I_S$，$R=I_{S^c}$。
+由于每一侧边的两个端点都属于该侧内部点和边界点，
+\[
+ |L|+|B_S|\ge 2|S|/D,\qquad
+ |R|+|B_S|\ge 2|S^c|/D.
+\]
+故 $\min(|L|,|R|)\ge2s/D-|B_S|$。
+$L$ 和 $R$ 之间没有边；取两者中较小者，其大小至多 $|V|/2$，所以
+\[
+ D|B_S|\ge a\min(|L|,|R|)
+             \ge a(2s/D-|B_S|).
+\]
+整理得
+\begin{equation}\label{eq:h-from-a}
+ |B_S|\ge \frac{2a}{D(D+a)}s.
+\end{equation}
+因此可取 $h=2a/[D(D+a)]$，并且 $b\ge hk/3$。
+
+显式常度扩张图可采用 zig-zag 构造~\cite{RVW}，再取二分双覆盖。
+若原图非平凡邻接特征值绝对值不超过 $(1-\delta)D$，双覆盖的邻接矩阵是
+\[
+ \begin{pmatrix}0&A\\A&0\end{pmatrix},
+\]
+特征值为原图特征值的正负两份，除平凡的 $D,-D$ 外保持同一绝对值界。
+对任意顶点集 $A_0$，令 $f=\one_{A_0}-(|A_0|/|V|)\one$，则
+\[
+ |E(A_0,A_0^c)|=\langle f,(DI-A)f\rangle
+ \ge\delta D\,|A_0|\bigl(1-|A_0|/|V|\bigr).
+\]
+当 $|A_0|\le|V|/2$ 时可取 $a=\delta D/2$。
+沿一个大小比有统一上界的显式序列，选取边数 $k(n)=\Theta(\log n)$ 即可。
+本轮全部主下界只使用式~\eqref{eq:edge-expansion} 和常数度界，不依赖某一特定扩张图的代数构造细节。

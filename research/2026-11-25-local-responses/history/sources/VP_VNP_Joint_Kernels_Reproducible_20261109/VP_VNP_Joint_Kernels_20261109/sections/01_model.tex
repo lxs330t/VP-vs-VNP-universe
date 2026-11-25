@@ -1,0 +1,102 @@
+\section{固定对象、量词与原目标}
+
+\subsection{图张量及精确系数条件}
+取无孤立顶点的简单有界度二分图 $H=(V,E)$，$k=|E|$。每条边 $e=uv$ 对应变量组 $X^{(e)}=(X^{(e)}_{a,b})_{a,b\in[n]}$，并记
+\[
+\HH_e=\C^n\otimes\C^n,\quad N=n^2,\quad
+\HH_S=\bigotimes_{e\in S}\HH_e,\quad\HH_\varnothing=\C.
+\]
+目标是
+\begin{equation}
+p=T_{H,n}=\sum_{\phi:V\to[n]}\prod_{e=uv}X^{(e)}_{\phi(u),\phi(v)}.
+\label{eq:graph}
+\end{equation}
+以完整半边标签 $\lambda$ 标记系数，记 $\delta_H(\lambda)$ 为所有顶点处关联半边标签一致的指示量。则 $[X^\lambda]p=\delta_H(\lambda)$：合法系数全为 $1$，非法系数全为 $0$。任何只保留前一半条件的结论，都不能作为本题精确计算结论。
+
+边界为 $\partial_HS=\{v:0<|E(v)\cap S|<\deg(v)\}$，记 $b(S)=|\partial_HS|$。所选扩张图族满足某个绝对常数 $\gamma>0$ 的条件
+\begin{equation}
+b(S)\ge\gamma k\qquad(k/3\le |S|\le2k/3).
+\label{eq:expansion}
+\end{equation}
+最后代入 $k=\Theta(\log n)$；本报告的 $\log$ 固定为以 $2$ 为底。图张量的标准标签分块给出
+\begin{equation}
+\rank\Flat_S(p)=n^{b(S)}.
+\label{eq:graph-flat}
+\end{equation}
+证明是按边界标签 $\alpha\in[n]^{\partial S}$ 分块：不同块的行、列支持互不相交；每块是内部顶点标签求和的一个非零外积，秩恰为 $1$。
+
+\subsection{同一门图上的状态与前后向递推}
+类型 $S\subseteq E$ 的状态空间为 $V_S$，源汇为 $V_\varnothing=V_E=\C$。转移
+\[
+B_{S,e}(X_e)=\sum_{a=1}^{N}B_{S,e}^{a}X_{e,a}:V_S\longrightarrow V_{S+e},\qquad e\notin S
+\]
+只读一个新组；$S+e=S\cup\{e\}$。把组内双标签暂合写成 $a\in[N]$。共同前向列向量和后向行向量满足
+\begin{align}
+u_\varnothing&=1,&u_T&=\sum_{e\in T}B_{T-e,e}u_{T-e},\label{eq:forward}\\
+h_E&=1,&h_S&=\sum_{e\notin S}h_{S+e}B_{S,e}.\label{eq:backward}
+\end{align}
+输出为 $u_E=h_\varnothing=p$。记 $r_S=\dim V_S$，$R=\sum_Sr_S$。同一套转移的全部前后响应有联合标量门预算
+\begin{equation}
+O\!\left(N\sum_{S,e\notin S}r_Sr_{S+e}\right)\le O(NR^2).
+\label{eq:scalar-budget}
+\end{equation}
+不同路径可以用不同组顺序，允许任意复常数和精确抵消。
+
+既有的语义压缩定理允许不增加 $R$，使所有 $u_S$ 的系数向量张成 $V_S$，所有 $h_S$ 的坐标多项式线性无关。以下称为\emph{双向饱和}。取
+\[
+F_S=h_Su_S,\qquad G_{S,e}=h_{S+e}B_{S,e}u_S.
+\]
+其最小两侧支持记为 $\UU_S\subseteq\HH_S$、$\WW_S\subseteq\HH_{E\setminus S}$。满秩因子分解给出
+\[
+\dim\UU_S=\dim\WW_S=\rank\Flat_S(F_S)=r_S.
+\]
+并有 $F_\varnothing=F_E=p$，以及
+\begin{align}
+\sum_{e\notin S}G_{S,e}&=F_S,&
+\sum_{e\in T}G_{T-e,e}&=F_T,\label{eq:flow}\\
+G_{S,e}&\in\UU_S\otimes\HH_e\otimes\WW_{S+e}.\label{eq:support}
+\end{align}
+特别地，每层 $\sum_{|S|=j}F_S=p$。反向重构也成立：对满足这些式子的 $F,G$ 选最小秩分解，边支持给出 $G=h_TBu_S$，两条流守恒式分别恢复 \eqref{eq:forward}、\eqref{eq:backward} 中同一个 $B$。这就是原来的全部相容流集合 $\mathcal F(p)$。
+
+\subsection{保持不动的（29）与（30）}
+每组恰读一次的非交换提升记为 $q$；其有序词系数为 $a_\pi(\lambda)$。精确输出条件为
+\begin{equation}
+\sum_{\pi\in\mathfrak S_E}a_\pi(\lambda)=\delta_H(\lambda)\quad\text{对每个 }\lambda.
+\label{eq:all-coefficients}
+\end{equation}
+Nisan 的 Hankel 秩刻画及其按组类型的版本给出最小状态数；在恒等式纤维中最小化的思想也见 Chien--Sinclair \cite{Nisan,CS}。本题固定量为
+\begin{equation}
+\boxed{\beta(p)=\min_{(F,G)\in\mathcal F(p)}\sum_S\rank\Flat_S(F_S).}
+\label{eq:beta}
+\end{equation}
+要证明的仍是
+\begin{equation}
+\boxed{\beta(T_{H,n})\ge n^{c(\log k)^2}\quad\text{对某个固定 }c>0.}
+\tag{29}
+\end{equation}
+局部对象仍是
+\begin{equation}
+\boxed{\mu_T^+:\bigoplus_{e\in T}(\HH_e\otimes\UU_{T-e})\longrightarrow\HH_T,
+\quad(z_e)_e\longmapsto\sum_ez_e.}
+\tag{30}
+\end{equation}
+同时保留后向对应 $\mu_S^-:\bigoplus_{e\notin S}(\HH_e\otimes\WW_{S+e})\to\HH_{E\setminus S}$。即使某个节点状态为零，也可按该定义讨论它的邻居来源；这对后文全门图预算有用。
+
+\subsection{编译方向与复杂度门槛}
+一般二输入无除法电路大小为 $s$。对所有组集合取多线性分量，乘法门使用
+\[
+[fg]_S=\sum_{A\sqcup B=S}[f]_A[g]_B,
+\]
+全部项数为 $\sum_S2^{|S|}=3^k$，所以组多线性编译规模 $L\le2\cdot3^k(s+1)$。平衡前沿展开和公式到 ABP 的标准转化给出绝对常数 $A$ 使
+\begin{equation}
+\beta(p)\le(L+1)^{A\log(k+1)}.
+\label{eq:compile}
+\end{equation}
+前沿每个补因子沿同一截断 DAG 反向累加，联合成本为 $O(L)$；递归深度为 $O(\log k)$。这里使用交换电路的标准平衡化，不是把一般有序提升免费重排 \cite{VSBR}。
+
+若对全部相容流得到 $\beta(p)\ge n^{g(k)}$，则
+\begin{equation}
+\log_n(s+1)\ge\frac{g(k)}{A\log(k+1)}-O\!\left(\frac{k}{\log n}\right).
+\label{eq:threshold}
+\end{equation}
+目标族属于 $\VNP$：用每顶点 $\lceil\log_2n\rceil$ 个布尔位编码标签，边因子为 $\sum_{a,b}\chi_a(y_u)\chi_b(y_v)X^{(e)}_{a,b}$，将边因子相乘后对所有编码求和即可。验证多项式规模 $O(kn^2\log n)$，次数 $O(k\log n)$。因此 \eqref{eq:threshold} 的全称超多项式下界才足以分离。

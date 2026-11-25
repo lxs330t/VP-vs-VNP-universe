@@ -1,0 +1,110 @@
+\section{直接影响量、坐标压缩与所有限制的参数检查}
+\subsection{直接对图多项式应用 AA：方差已经很小}
+把全部 $kn^2$ 个边变量独立均匀取 $\pm1$。因为 $H$ 无孤立点，不同顶点赋值给不同单项式，而它们是互相正交的 Fourier 字符。因此
+\begin{equation}
+\E T_{H,n}=0,\qquad
+\Var(T_{H,n})=n^v,\qquad
+\|T_{H,n}\|_\infty=n^v.\label{eq:variance-target}
+\end{equation}
+最后一式的上界由三角不等式得到，所有输入为 $+1$ 时取到。对固定变量 $X^{(e)}_{a,b}$，含它的单项式有 $n^{v-2}$ 个，仍互相正交，故
+\[
+I_{e,a,b}(T_{H,n})=n^{v-2}.
+\]
+所以合法的有界归一化 $f=T_{H,n}/n^v$ 满足
+\begin{equation}
+\Var(f)=n^{-v},\qquad I_{e,a,b}(f)=n^{-v-2}.
+\end{equation}
+AA 只给出
+\[
+n^{-v-2}\ge c_0n^{-5v/2}/k^6,
+\]
+这是一个自动成立、没有电路大小信息的弱比较。若改把方差归一化为 1，就必须支付 $\|f\|_\infty=n^{v/2}$。一般缩放形式是
+\begin{equation}
+\max_jI_j(F)\ge c_0\frac{\Var(F)^{5/2}}{\|F\|_\infty^3d^6}.
+\end{equation}
+因此不能把有界条件省去后声称得到强影响量。
+
+\subsection{只看半边一致性函数会遗失边组配对}
+将系数合法性写成 $2k$ 个半边标签上的 Boolean 函数 $\delta_H$。在均匀半边标签下
+\begin{equation}
+\Pr[\delta_H=1]=n^{v-2k}.
+\end{equation}
+对三正则图 $v=2k/3$，此比例为 $n^{-4k/3}$。忽略原来的边组配对后，$\delta_H$ 只是每个顶点的三个标签相等指示之积。
+
+同度数序列的两个图，其这些函数在半边坐标重命名后完全相同。因此，任何只依赖这个 Boolean 函数、且对全部输入坐标重命名不变的指标，都不能识别原图扩张性。这个范围限定不可省略：若还保留哪些半边被配为同一个变量组，结构就不再相同。
+
+例如，三正则二分扩张图可与由 $K_{3,3}$ 和立方体图 $Q_3$ 的不交并组成的同规模三正则二分图比较。对所有充分大的 $k=3N$，选 $r\in\{0,1,2\}$ 使 $r\equiv N\pmod3$，令 $q=(N-4r)/3\ge0$，就有 $k=9q+12r$。后者每个连通分量至多 8 个顶点，所以直接求和并相乘只需 $O(kn^8)$ 门。但两者的未分组半边一致性函数互为坐标重命名。复杂性差别必须从原来的边组与实际来源递推共同出现。
+
+\subsection{完整核是组局部的，标签过滤不是免费操作}
+完整算符 $\mathcal K(z)=\prod_j(z_jI+J_j)$ 按原边组分解成局部算符。若每组算符可逆，则对所有实际来源和输出施加该变换，所有原生切分秩与 $\dim\ker\mu_T$ 均不变。
+
+AA 的主子矩阵额外压到一个配置点集。若在我们这里压到合法标签集，就使用了系数过滤算符 $\Pi_H$。它的成本不能由上述组局部可逆性支付。取系数全一的乘积
+\[
+P(X)=\prod_{e\in E}\left(\sum_{a,b}X^{(e)}_{a,b}\right).
+\]
+它的每个原生切分秩均为 1，但
+\begin{equation}
+\Pi_HP=T_{H,n},\qquad
+\rank\Flat_S(\Pi_HP)=n^{|\partial_HS|}.\label{eq:mask-cost}
+\end{equation}
+第二式来自每个边界顶点的一个 $n$ 维相等块；各顶点的块相乘，内部顶点只贡献非零行或列因子。扩张图的平衡切分有线性多个边界顶点，因此这个过滤可以将秩提高到 $n^{\Omega(k)}$。这正是此前 Hadamard/一致性投影反例校准出的成本，不能由新 AA 定理绕过。
+
+\subsection{所有限制：每次廉价不等于合起来廉价}
+AA 证明对所有子立方体求和是数学计数操作。对我们的来源，单个标签位限制同样是组局部线性投影，确实不会增加任何原生切分秩。但若固定 $q$ 个位并把不同赋值的来源维数相加，就只有
+\begin{equation}
+\sum_{\alpha\in\{0,1\}^q}\dim(\Pi_\alpha\UU)
+\le2^q\dim\UU,\label{eq:restriction-sum}
+\end{equation}
+且这个损失在一维空间上就达到。取
+\[
+\UU=\Span\{|+\rangle^{\otimes q}\otimes w\},\qquad w\ne0.
+\]
+每个 $\Pi_\alpha\UU=\Span\{|\alpha\rangle\otimes w\}$ 都是一维，故左边为 $2^q$。这些方向来自同一个简单乘积，并非图目标困难的证据。
+
+固定 $t$ 个顶点的 $\ell$ 位标签，会产生 $n^t$ 种值；直接按它们收费就可能把欲得的 $n^{c(\log k)^2}$ 优势用完。全部 $2k\ell$ 位的三态子立方体数为
+\[
+3^{2k\ell}=n^{2k\log_2 3}.
+\]
+这只是排除朴素枚举和秩相加，不证明所有联合限制方法都必须支付这个成本。若有新的加权全限制恒等式，它仍可能更有效；目前尚未从相容流推出。
+
+\subsection{保留真实来源的有界探针仍可能没有方差}
+给 $\UU\subseteq\HH_T$ 取正交投影 $P_\UU$。在每组 $\HH_e$ 上取随机单位向量 $\xi_e$，每个坐标独立为 $\pm1/n$，并令 $\xi=\bigotimes_{e\in T}\xi_e$。这是一个真正依赖来源的有界实函数：
+\[
+f_\UU(\xi)=\langle\xi,P_\UU\xi\rangle\in[0,1],\qquad
+\deg f_\UU\le2|T|.
+\]
+因为 $\E\xi\xi^*=I/n^{2|T|}$，有
+\begin{equation}
+\E f_\UU=\frac{\dim\UU}{n^{2|T|}},\qquad
+\Var(f_\UU)\le\frac{\dim\UU}{n^{2|T|}}
+\left(1-\frac{\dim\UU}{n^{2|T|}}\right).
+\end{equation}
+若 $\UU$ 是任意坐标子空间，则 $f_\UU$ 恰为常数 $\dim\UU/n^{2|T|}$，因为 $\xi$ 的每个系数绝对值相同。因而“已将真实来源转成有界低次函数”仍不保证 AA 所需的非退化方差。
+
+\subsection{对复振幅取绝对值也有真实电路反例}
+取两个二维组，
+\[
+p=x_0y_0+x_1y_1,
+\quad F_{\{x\}}=x_0(y_0+t y_1),\quad
+F_{\{y\}}=(x_1-tx_0)y_1.
+\]
+两项都在其原切分秩为 1，且和精确为 $p$。它们由两个不同读取顺序的四状态 ABP 实现：
+\[
+q_t=x_0y_0+t x_0y_1+y_1x_1-t y_1x_0.
+\]
+原生总状态预算恒为 4，而系数绝对值总和为 $2+2|t|$。目标系数绝对值总和仅为 2。令 $|t|\to\infty$，不存在单由状态维数控制的绝对振幅预算。此例可嵌入更大的边变量组。它排除把来源系数取绝对值后当作廉价 AA 非负证书的做法。
+
+\subsection{量子影响量文献不能替换精确秩缺陷}
+量子 Talagrand、KKL 与子空间等周定理提供了相关视角 \cite{RWZ}，但使用局域退极化导子及归一化 Schatten 范数。式 \eqref{eq:rank-influence} 使用一个指定对合的精确秩，两者不是同一对象。
+
+最小例子是在 $J$ 的正负特征基下取
+\[
+\ZZ_\varepsilon=\Span\{(1,\varepsilon)^\mathsf T\},\qquad
+J=\operatorname{diag}(1,-1),\qquad\varepsilon\in\R\setminus\{0\}.
+\]
+其秩缺陷恒为 1，但
+\begin{equation}
+\frac12\|[P_{\ZZ_\varepsilon},J]\|_{\mathrm F}^2
+=\frac{4\varepsilon^2}{(1+\varepsilon^2)^2}\longrightarrow0.
+\end{equation}
+任意复常数电路没有阻止这种趋近的条件数假设。另一方面，一维全 $+$ 字符空间在所有位翻转下都不变，全部 $\delta_j$ 为零；局域退极化影响则不会全部为零。因此不能把两个领域中都叫“影响量”的量直接相认。

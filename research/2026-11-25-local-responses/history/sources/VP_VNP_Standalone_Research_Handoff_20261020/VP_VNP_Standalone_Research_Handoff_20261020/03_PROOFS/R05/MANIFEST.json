@@ -1,0 +1,200 @@
+{
+  "files": [
+    {
+      "path": "VP_VNP_FRO_Round5/main.tex",
+      "bytes": 52723,
+      "sha256": "17b54bac180e14d4b117ff96ff68ca016f831161af6363837de7c4d7022f69c0"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/main.pdf",
+      "bytes": 494732,
+      "sha256": "a931a8a2a769be63bfff712d0e6c0c9176541371db22f350d5cef9a8ffc63350"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/references.bib",
+      "bytes": 2699,
+      "sha256": "a74d856427a1233f9c23621508ae58408c5a7c6395b04f8ff386b4fd3e7e47f1"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/requirements.txt",
+      "bytes": 15,
+      "sha256": "a38bca44b819e31f6c8e8f04d35ef10628166a9f21c561d4eba7f08a6342730c"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/verify_all.py",
+      "bytes": 1244,
+      "sha256": "fb4e6f43279526a7ec3ace64095d1cbbab863ea8ba4f203689301503d604b3dc"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/build_package.py",
+      "bytes": 2368,
+      "sha256": "791895c1db6b4e54dcfe55dd97995fe2961cc71c1e984268f27a6a0ae0381624"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/README_CN.txt",
+      "bytes": 4005,
+      "sha256": "4beeaa9db54c52a4e802254ed57cdabefd7c1b959df1ac586ab550d791c4414b"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/NEXT_ROUND_BRIEF.txt",
+      "bytes": 3387,
+      "sha256": "db16c8edc26e924bfddd761cb62ab704a77737fcc2634456431ae2809a9754fd"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/SHARED_OBJECTS.txt",
+      "bytes": 3112,
+      "sha256": "511e3657b38ce8be04004a6115beb4d4ed89609f9688478e7df0bbfb40252bf6"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/CLAIM_LEDGER.tsv",
+      "bytes": 5235,
+      "sha256": "ac95f4126db0061247f3842fd0f50c5c45de96f999fdf1aecaaad26c49a170a8"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/SOURCES.tsv",
+      "bytes": 2941,
+      "sha256": "71e9bbbebed1a794e9072ca5c7026280487958b739c788ca3ec23a1f7caaaf72"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/VERIFICATION_NOTES.txt",
+      "bytes": 2339,
+      "sha256": "d366e45888d619957ffa32be0451a6d84188eff9cd13933d228b9958fd1e44b9"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/agents/adversarial5.md",
+      "bytes": 24613,
+      "sha256": "00456084c8f69188539d0d50c2c60f10399e8b5ad7ccd240fcceebd2b942218f"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/agents/coherent5.md",
+      "bytes": 24399,
+      "sha256": "71d1e334f97a173f6ed9e7396834e83df29bfd2f81d1c333b3f0c32a3e9549c3"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/agents/cost5.md",
+      "bytes": 23126,
+      "sha256": "3dacfe80fc0433747c26695f4fa1017f1e59f5a732928c1425ba980ddcf5c8a1"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/agents/final_audit5.md",
+      "bytes": 12797,
+      "sha256": "e6b5c18d2bf0fcb6ba41f5734c3b1b505d4bf7a6cb43a6c29331d851204c2f5f"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/agents/final_cost_audit5.md",
+      "bytes": 11426,
+      "sha256": "a74a37ed360cd2622288f1e98bd889e4d933172ea2304ce5f3155962538ca796"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/agents/final_target_audit5.md",
+      "bytes": 10160,
+      "sha256": "8f122619314fc60de62e2ed33a880d2d4d7830f901ddfef365ccd10c4700c2c1"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/agents/representation5.md",
+      "bytes": 30178,
+      "sha256": "686d756231e989932e4399ded00aa88c00d838c6b87c6fcc22b0cf7c87f71286"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/agents/smooth_slice5.md",
+      "bytes": 14735,
+      "sha256": "127afecb0aaa77cb9cb05777cf23f6a002aff055405961443d7987edf21c5d52"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/agents/target5.md",
+      "bytes": 31262,
+      "sha256": "0f52481d71cf8b9059521388f290739156c4dbb75b423fda100c7593483d1cb5"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/agents/target5_sources.json",
+      "bytes": 3358,
+      "sha256": "1cd04e3190b2fde0b2465c2dac3c2ff892d44c984f948cccd3be4f52969d95e9"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/code/adversarial5.py",
+      "bytes": 8458,
+      "sha256": "aef3d927d7e0547a02a86283d846f05f1153909963a7b41a2e227517d5378f9b"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/code/coherent5.py",
+      "bytes": 7570,
+      "sha256": "7093a995372444b38c98cfbc1e7b77d1aed26db3eb4a6982835b15795534fc3a"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/code/cost5.py",
+      "bytes": 8707,
+      "sha256": "fd0e40338e8c8764a3e4e318ea96c14f6f00b6114840f1f7d21d9aaa3998e3a0"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/code/representation5.py",
+      "bytes": 8948,
+      "sha256": "b9db3b47a3d9b96c9b8acaadbb3bc84ef2fb6f4fb3b3bb40d21a1aab47377977"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/code/smooth_slice5.py",
+      "bytes": 3685,
+      "sha256": "0b73923610bcf54e006339ed53ab1da555417a53548e066f67aba15a55f8eaec"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/code/smooth_slice5_fetch.py",
+      "bytes": 1466,
+      "sha256": "f8e4df6c9326f72d636c40fa9e18668e209174c32de2ed84893557b3387d84a7"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/code/target5.py",
+      "bytes": 11772,
+      "sha256": "75dae33e7f05cc7e16505d1125f6f20e6eda7f7d4cb2a5250e1b3bf977d68f45"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/results/adversarial5.json",
+      "bytes": 1619,
+      "sha256": "c9a30c667c27ff7d10417e9268ca20408aef022fa46b02c981bdfa93881b1c03"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/results/coherent5.json",
+      "bytes": 19145,
+      "sha256": "6cbcb030cb9aadee79268487e19d72250643175873c917dc28140c53a9a61f29"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/results/cost5.json",
+      "bytes": 10289,
+      "sha256": "a6051a9bce527097980bdf39825f6e2d544f9226060d1df1d9cfd70f7bf478ed"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/results/pdf_qa.json",
+      "bytes": 321,
+      "sha256": "420ab8538bfbe7b41367d94347fcf6688a830ffe686d3f75dffe71047b049aad"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/results/representation5.json",
+      "bytes": 4489,
+      "sha256": "e791ad5931a31739a752e85f33be30fb335c1c8560e9437377ec2aba9b6e7c29"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/results/smooth_slice5.json",
+      "bytes": 7951,
+      "sha256": "73037e50bb91056297177537aefe41d6f3306ab0d1583933074bdb638e1dd5bd"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/results/smooth_slice5_parameters.json",
+      "bytes": 1380,
+      "sha256": "6bface94851891954da04c27100e4e1ebc91e9295d50bdfa9db5078067d58f96"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/results/target5.json",
+      "bytes": 16750,
+      "sha256": "1bb339e059c46af83cab116ac32ff4a49f1ab309115bd9cc1f9d25e67f1adbf2"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/results/verification_summary.json",
+      "bytes": 6797,
+      "sha256": "2b9edaf62541cfd96ade61efb065e7185b55cf5886888ed393c7793661245fe8"
+    },
+    {
+      "path": "VP_VNP_FRO_Round5/previous/VP_VNP_FRO_Round4_20261017.zip",
+      "bytes": 2360453,
+      "sha256": "a248918f1b2a3eb075877f09bcbee73f974ba274bcedeeb2d9b5d9c657a02af3"
+    }
+  ],
+  "scope": "Full current report/code/audits; primary third-party sources by URL and pinned fetch/hashes; prior rounds nested."
+}

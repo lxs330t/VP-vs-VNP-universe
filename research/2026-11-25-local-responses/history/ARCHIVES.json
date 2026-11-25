@@ -1,0 +1,152 @@
+[
+  {
+    "archive": "VPVNP_Forward_Completion_Obstructions_20261109.zip",
+    "sha256": "dbd2ea10be117b41159059d1227cc829d4b623f62f5f42f3394e77d02599098f",
+    "bytes": 486584,
+    "extracted_files": 30
+  },
+  {
+    "archive": "VPVNP_Joint_Equations_20261109.zip",
+    "sha256": "c1be3e8b81fccb379c03447fb57aff8e6558888752e81decf2e948ad297f105d",
+    "bytes": 478911,
+    "extracted_files": 28
+  },
+  {
+    "archive": "VPVNP_Source22_Coefficient_Cancellation_20261109.zip",
+    "sha256": "697b6960b6627d35ff5077391ee948c410b747f49629d01afe0c76c69dee21b5",
+    "bytes": 560170,
+    "extracted_files": 39
+  },
+  {
+    "archive": "VPVNP_Source22_Siegel_Methods_20261109.zip",
+    "sha256": "824281e25594434018ac508f4c630f014d173cfad28e9ca1f286d35c3d7552d3",
+    "bytes": 332673,
+    "extracted_files": 14
+  },
+  {
+    "archive": "VPVNP_Source28_Joint_Certificates_20261110.zip",
+    "sha256": "2285904ea0527cd51e9c4de2270ffc63b7fe042a295600bd30fb1cc7171e3bad",
+    "bytes": 1199798,
+    "extracted_files": 23
+  },
+  {
+    "archive": "VP_VNP_AA_Transfer_20261108.zip",
+    "sha256": "d8cf6f2476c14b21ef6aa133bd8be78432598671a3eab4fe76797c3939dd998a",
+    "bytes": 427514,
+    "extracted_files": 16
+  },
+  {
+    "archive": "VP_VNP_Compatible_Flows_20261108.zip",
+    "sha256": "33d3f49b474b386e2a9bf702037777f0d08313a1d156d4650114ce97182aec52",
+    "bytes": 541172,
+    "extracted_files": 19
+  },
+  {
+    "archive": "VP_VNP_Cross_Order_States_20261108.zip",
+    "sha256": "e7d90ea74a6d781d50b4f6b74360076d911d2a2f16678a69b0b738efb4d4bb6f",
+    "bytes": 394002,
+    "extracted_files": 16
+  },
+  {
+    "archive": "VP_VNP_Full_Label_Structure_20261107.zip",
+    "sha256": "8c4db7f4117c4dd244a70fcb2c528cc8e1aecd1d1c2181879ec63955587e29e4",
+    "bytes": 768109,
+    "extracted_files": 18
+  },
+  {
+    "archive": "VP_VNP_Homologous_Supports_20261105.zip",
+    "sha256": "fe2a471273a840443879bda29e33c328aa953afa64bf6dd603f26ad58e3680dd",
+    "bytes": 653462,
+    "extracted_files": 27
+  },
+  {
+    "archive": "VP_VNP_Jet_Recovery_20261030.zip",
+    "sha256": "91920b65dec937875ad6fadb45a01b930ac4810fa7bede05da93beb95272587e",
+    "bytes": 416685,
+    "extracted_files": 8
+  },
+  {
+    "archive": "VP_VNP_Joint_Kernels_Reproducible_20261109.zip",
+    "sha256": "a75386166275d14e82dd1df9573d5f55b5993d96fbc17310e9b2027361bbee04",
+    "bytes": 447295,
+    "extracted_files": 24
+  },
+  {
+    "archive": "VP_VNP_Joint_Structure_20261030.zip",
+    "sha256": "8b553a0a7bbfe5e2c449409a307b7092f46ecde13588a12ccb4ba392a4fa4a65",
+    "bytes": 510477,
+    "extracted_files": 9
+  },
+  {
+    "archive": "VP_VNP_Mixed_Cuts_20261105.zip",
+    "sha256": "d4d1f457f6b4671be6550985008533ee1e21d968582b80e4f187c33888c235ec",
+    "bytes": 581152,
+    "extracted_files": 21
+  },
+  {
+    "archive": "VP_VNP_Partial_Pin_20261106.zip",
+    "sha256": "64f3b641c09d599fc612ab2de1a04a7a60772c21def82f827cf7a8e73b5d58c2",
+    "bytes": 975087,
+    "extracted_files": 27
+  },
+  {
+    "archive": "VP_VNP_R08_Proof_and_Reproduction.zip",
+    "sha256": "db9e96f6e38a319d1f76f896c8f1574861eacc74a7d93bf2d6ec762609d2582c",
+    "bytes": 20401722,
+    "extracted_files": 20
+  },
+  {
+    "archive": "VP_VNP_Rook_Log_20261104.zip",
+    "sha256": "6369d8e085af6d7941b65edba0e8e17d02ae0debab676cc6bac3caff1be463d4",
+    "bytes": 720075,
+    "extracted_files": 31
+  },
+  {
+    "archive": "VP_VNP_Single_Side_20261107.zip",
+    "sha256": "33aa22df58cba46f39a7fedd8b35477d8165d615bd3ad12e114e12a35af8345e",
+    "bytes": 780511,
+    "extracted_files": 23
+  },
+  {
+    "archive": "VP_VNP_Crosscut_Degenerations_20261105.zip",
+    "sha256": "ace619c631f51790e52fb2af7569862dfa46337b129daed34948ab7cab28432f",
+    "bytes": 683856,
+    "extracted_files": 35
+  },
+  {
+    "archive": "VP_VNP_Eta_20261031.zip",
+    "sha256": "683d0ade79b47fb091ffcb008a5077039bc52a193fa00b2c60c58e818700eaaa",
+    "bytes": 619893,
+    "extracted_files": 18
+  },
+  {
+    "archive": "VP_VNP_Exact_Circuit_20261106.zip",
+    "sha256": "a7309f7feceac4959c8cb98d859c4d2c4df954bc53d15345ffb4ef324f019485",
+    "bytes": 529447,
+    "extracted_files": 33
+  },
+  {
+    "archive": "VP_VNP_General_Cuts_20261105.zip",
+    "sha256": "5466159ac2be5261110037bad76d7fd12d52e73c379f3d41368437b2635ece4e",
+    "bytes": 522812,
+    "extracted_files": 15
+  },
+  {
+    "archive": "VP_VNP_Joint_Correction_20261107.zip",
+    "sha256": "81a29e1f7362ba0c88cf8277ff59687f89d5afd3a3e4879c614a20f669259735",
+    "bytes": 936043,
+    "extracted_files": 29
+  },
+  {
+    "archive": "VP_VNP_Joint_Gram_20261105.zip",
+    "sha256": "454bfba32cb67e6100ccde6f0fc89564578c1c97f2db942bdaacae928229e64c",
+    "bytes": 604688,
+    "extracted_files": 31
+  },
+  {
+    "archive": "VP_VNP_Standalone_Research_Handoff_20261020.zip",
+    "sha256": "5b7f31e79576fce36df1074ddb1369840d7c1154aa5fa298e81575e567dca706",
+    "bytes": 38201214,
+    "extracted_files": 525
+  }
+]

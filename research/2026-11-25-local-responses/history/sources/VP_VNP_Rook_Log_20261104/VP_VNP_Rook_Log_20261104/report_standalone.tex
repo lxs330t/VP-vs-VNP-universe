@@ -1,0 +1,2819 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,longtable,array,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{fancyhdr}
+\hypersetup{pdftitle={The Logarithmic Matching Polynomial},
+ pdfauthor={Research synthesis and independently checked derivations},
+ pdfsubject={Joint cost constraints, exact quadrature lower bounds, and rigorous calibrations},
+ pdfkeywords={VP,VNP,matching polynomial,apolarity,cubic critical value,partition rank}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small The logarithmic matching polynomial}
+\fancyhead[R]{\small 4 November 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=3pt,topsep=5pt}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\K}{\mathbb K}
+\newcommand{\N}{\mathbb N}
+\newcommand{\D}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\VP}{\mathrm{VP}}
+\newcommand{\VNP}{\mathrm{VNP}}
+\newcommand{\VFPT}{\mathrm{VFPT}}
+\newcommand{\VW}{\mathrm{VW}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\size}{\operatorname{size}}
+\newcommand{\Id}{\operatorname{id}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\bpr}{\operatorname{bpr}}
+\title{The Logarithmic Matching Polynomial\\[4pt]
+\large Exact joint-cost transfers, determinant quadrature lower bounds,\\
+and calibrations for shared nonlinear computation}
+\author{Research synthesis and self-contained derivations}
+\date{4 November 2026}
+\begin{document}
+\maketitle
+% BEGIN sections/00_overview
+\begin{abstract}
+We study the matching polynomial
+\[
+ Q_n=R_{n,\lceil\log_2 n\rceil},\qquad
+ R_{n,k}=\sum_{|I|=|J|=k}\per(X_{I,J}),
+\]
+with regular cubic auxiliary size \(\nu\). The aim is a constraint on
+joint nonlinear generation that permits determinant computation and could
+imply \(\nu(Q_n)=n^{\omega(1)}\).
+
+The unconditional numerical lower bound obtained here concerns exact
+sign-determinant quadrature: even with arbitrary complex weights, it needs
+at least
+\(\sum_{j=0}^{\lfloor k/2\rfloor}\binom njD_j\) measurements, hence
+\(n^{\Omega(\log n)}\) in the logarithmic window. Here \(D_j\) counts
+derangements. This is a lower bound for a specified representation, not
+for arbitrary arithmetic circuits.
+
+For unrestricted circuits we prove explicit cost transfers to balanced
+partition rank of edge-coloured graph contractions, and reconstruct the
+epsilon-sensitive monotone simulation in the cubic-state model.
+The independent numerical lower estimates needed on these two measures
+remain open. We also establish exact calibrations: a cheap determinant
+coefficient has the whole derivative Hilbert function of \(R_{n,k}\);
+every fixed apolar truncation of \(R_{n,k}\) is realized by a cheap
+polynomial of the same degree; and a polynomial-size monotone circuit can
+have quasipolynomial rank across every balanced cut while its mixed-cut
+partition rank is only logarithmic. These statements locate the missing
+step without equating an expanded response space with generation cost.
+
+No superpolynomial unrestricted lower bound for \(Q_n\), and no separation
+of VP from VNP, is claimed. The report distinguishes proofs derived here,
+classical inputs, restricted-model bounds, and unproved targets.
+\end{abstract}
+
+\subsection*{How to read the result}
+
+The central question is whether an independently estimable quantity
+\(\mathcal I(f)\) satisfies both
+\[
+ \mathcal I(f)\le\operatorname{poly}(N,\deg f,\nu(f))
+ \quad\text{for every allowed realization},\qquad
+ \mathcal I(Q_n)=n^{\omega(1)}.
+\]
+One must prove both assertions for the same quantity and the same model.
+A restricted numerical bound cannot be substituted for the second
+assertion of an unrelated unrestricted cost inequality.
+
+The main conclusions are as follows.
+\begin{enumerate}
+\item \textbf{An exact complexity classification.}
+Polynomial circuits for \(Q_n\) are equivalent to bounds
+\(2^{O(k)}n^{O(1)}\) for all \(R_{n,k}\), with constants independent
+of \(n,k\). This is quantitatively stronger than allowing an arbitrary
+parameter factor \(f(k)\). See Theorem~\ref{thm:diagonal}.
+\item \textbf{A closed lower bound for determinant measurements.}
+Fixed sign matrices and input-independent weights representing
+\(R_{n,k}(Z^{\odot2})\) by a sum of squared-minor determinant
+coefficients obey the lower bound above. The proof builds a common
+Gram identity from all nearby permutations. Positivity of weights is
+unnecessary. Coefficientwise approximation has a different complexity,
+which is quantified in Section~\ref{sec:quadrature}.
+\item \textbf{A concrete unrestricted route.}
+A \(k\)-edge bipartite contraction reduces to \(R_{kn,k}\) by at most
+\(2^{3k-1}\) linear projections. Balanced partition rank is bounded by
+\(2^k(k+1)^2\) times circuit size. Both losses are polynomial at logarithmic
+degree. The remaining task is a mixed-partition numerical lower bound,
+not another fixed-cut rank computation. See Section~\ref{sec:tensor}.
+\item \textbf{Strong calibrations at the target degree.}
+All ordinary derivative dimensions, a full distinguished Lefschetz profile,
+and every fixed truncation of the matching apolar multiplication have
+polynomial-cost calibrations. The full apolar multiplication rank is itself
+too expensive even for the determinant coefficient. See
+Section~\ref{sec:apolar}.
+\item \textbf{A second unrestricted bridge and its quantifier.}
+Hrube\v{s}'s epsilon-sensitive framework gives a state-cost inequality,
+but would require a coefficient-sensitive lower bound valid for every
+positive epsilon. Support covers cannot supply it. See
+Section~\ref{sec:robust}.
+\end{enumerate}
+
+Appendix~\ref{app:jucys} records a secondary improvement for the preceding
+completion problem: a noncentral Jucys--Murphy filter of degree \(3k-1\).
+Its short spectral formula does not by itself give a small arithmetic
+implementation.
+
+The accompanying package contains the full source, small exact-arithmetic
+checks, a Chinese guide, and a reading-scope log. Finite computations check
+normalizations and examples; the general theorems are supported by the
+proofs in this report. They have not undergone external peer review.
+No priority claim is made for a theorem merely because it is derived here.
+
+
+% END sections/00_overview
+
+\setcounter{tocdepth}{1}
+\hypersetup{bookmarksdepth=2}
+\begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\newpage
+% BEGIN sections/01_model
+\section{The target and the resources that must be counted}
+\label{sec:model}
+
+All circuits are division-free and nonuniform, with arbitrary constants
+in \(\C\). The number of arithmetic gates is denoted by \(\size(p)\).
+Neither coefficient height nor an algorithm for discovering constants
+is part of this measure. When positivity is required we will explicitly
+use real constants and the notation \(C_+\).
+
+For \(0\le k\le n\), define
+\begin{equation}\label{eq:rook}
+ R_{n,k}(X)=
+ \sum_{\substack{I,J\subseteq[n]\\ |I|=|J|=k}}
+       \per(X_{I,J})
+ =\sum_{\substack{I\subseteq[n],\,|I|=k\\
+                   \tau:I\hookrightarrow[n]}}
+       \prod_{i\in I}X_{i,\tau(i)}.
+\end{equation}
+In particular \(R_{n,0}=1\). Set
+\[
+ \ell(n)=\lceil\log_2 n\rceil,\qquad Q_n=R_{n,\ell(n)}
+ \quad(n\ge2).
+\]
+Finitely many small indices can be defined arbitrarily. The number of
+variables is \(N=n^2\), whereas the degree of \(Q_n\) is only
+\(\ell(n)\).
+
+\subsection{Regular cubic auxiliary size}
+
+\begin{definition}\label{def:nu}
+The quantity \(\nu(p)\) is the least \(M\) for which there are a
+polynomial \(A(X,Y)\) of total degree at most three and a point
+\(y_0\in\C^M\) satisfying
+\[
+ A_Y(0,y_0)=0,\qquad H=A_{YY}(0,y_0)\text{ invertible},
+\]
+such that the unique formal branch \(y(X)\), based at \(y_0\), obeys
+\[
+ A_Y(X,y(X))=0,\qquad A(X,y(X))=p(X).
+\]
+The state series can be nonpolynomial; the output must be a polynomial.
+\end{definition}
+
+The potential can have arbitrary dense coefficients. In particular,
+every polynomial of degree at most three has \(\nu(p)=0\). This
+distinguishes state count from a gate count even though the two measures
+are polynomially related when the input dimension is included.
+
+\begin{proposition}[Cost comparison]\label{prop:cost}
+For a polynomial in \(N\) variables of degree at most \(d\),
+\begin{equation}\label{eq:cost}
+ \nu(p)\le2\size(p),\qquad
+ \size(p)\le C_0(N+\nu(p)+1)^4(d+1)^2
+\end{equation}
+for an absolute constant \(C_0\). Moreover,
+\begin{equation}\label{eq:elementary}
+ \nu(p(LX))\le\nu(p),\qquad
+ \nu(cp)=\nu(p)\ (c\ne0),\qquad
+ \nu(p+q)\le\nu(p)+\nu(q).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write an \(s\)-gate circuit as \(z_i=f_i(X,z_{<i})\), where each
+\(f_i\) is affine or a product of two wires. The potential
+\[
+ A=z_s+\sum_{i=1}^s\lambda_i(z_i-f_i)
+\]
+uses \(2s\) states. If \(J=\partial(z-f)/\partial z\), its auxiliary
+Hessian has block form
+\(\left(\begin{smallmatrix}B&J^{\mathsf T}\\J&0\end{smallmatrix}\right)\).
+Here \(J\) is unit triangular; the block matrix is therefore invertible,
+and the stationary value is the circuit output.
+
+Conversely, after translating \(Y=y_0+u\), the stationarity equation is
+\[
+ Hu+EX+\mathcal Q(X,u)=0,
+\]
+with \(\mathcal Q\) homogeneous quadratic. Substitute \(X\mapsto tX\)
+and recursively compute \(u(t)=\sum_{j=1}^d u_jt^j\):
+\[
+ u_1=-H^{-1}EX,\qquad
+ u_j=-H^{-1}[t^j]\mathcal Q(tX,u(t))\quad(j\ge2).
+\]
+Each quadratic factor has positive \(t\)-order, so the coefficient of
+order \(j\) uses only earlier states. Dense matrix operations and
+truncated convolutions, followed by evaluating \(A(tX,y_0+u(t))\),
+give the conservative second bound in \eqref{eq:cost}. The degree
+promise allows the coefficients through \(d\) to be summed. Inverses
+of \(H\) are constant field elements.
+
+Linear substitution preserves the regular basepoint. Scaling the
+potential proves the scalar identity. Adding potentials with disjoint
+states gives a block-diagonal auxiliary Hessian and proves subadditivity.
+\end{proof}
+
+Thus a polynomial-size realization of \(Q_n\) exists exactly when
+\((Q_n)\in\VP\). No positivity, acyclicity, or linearity restriction
+has been added to the hidden states.
+
+\subsection{Two exact coefficient transfers}
+
+\begin{lemma}[Regular extraction of a directional Taylor coefficient]
+\label{lem:jet}
+For a homogeneous polynomial \(p\) over \(\C\), a constant vector \(a\),
+a linear map \(L\), and \(0\le h\le\deg p\),
+\begin{equation}\label{eq:jet}
+ \nu\bigl([t^h]p(a+tLX)\bigr)\le(h+1)\nu(p).
+\end{equation}
+The statement also holds for \(a=0\).
+\end{lemma}
+\begin{proof}
+Let \(A\) be a realization with \(M\) states. The analytic implicit
+function theorem gives a neighborhood of zero where its stationary
+branch and invertible Hessian persist. If \(a\ne0\), choose a nonzero
+constant \(c\) with \(ca\) in that neighborhood. Replace \(A(X,Y)\) by
+\(c^{-d}A(cX,Y)\), where \(d=\deg p\); homogeneity preserves the
+critical value \(p(X)\), and the new realization is regular over \(a\).
+If \(a=0\), this step is unnecessary.
+
+Put \(Y(t)=\sum_{j=0}^hY_jt^j\), and form the cubic potential
+\[
+ B(X,Y_0,\ldots,Y_h)=[t^h]A(a+tLX,Y(t)).
+\]
+Its equations with respect to \(Y_j\) are
+\([t^{h-j}]A_Y=0\). At \(X=0\), choose \(Y_0=y(a)\) and \(Y_j=0\)
+for \(j>0\). The Hessian block in positions \(i,j\) is \(H_a\) when
+\(i+j=h\), and zero otherwise. This anti-diagonal block matrix is
+invertible. Uniqueness identifies the stationary branch with the
+truncated Taylor coefficients of \(y(a+tLX)\). Its value is the
+desired coefficient, with exactly \((h+1)M\) states.
+\end{proof}
+
+Direct counting gives, for \(h\le k\le n\),
+\begin{equation}\label{eq:prefix}
+ [t^{k-h}]R_{n,k}(X+tJ_n)
+ =\binom{n-h}{k-h}^{\!2}(k-h)!\,R_{n,h}(X).
+\end{equation}
+Indeed, after fixing the \(h\) edges supplying the \(X\) factors, choose
+the remaining rows, columns, and bijection. Equivalently,
+\begin{equation}\label{eq:prefix2}
+ [t^h]R_{n,k}(aJ_n+tX)
+ =a^{k-h}\binom{n-h}{k-h}^{\!2}(k-h)!\,R_{n,h}(X).
+\end{equation}
+Consequently, if \(m\ge n\) and \(0\le h\le\min(n,\ell(m))\),
+\begin{equation}\label{eq:q-to-rook}
+ \nu(R_{n,h})\le(h+1)\nu(Q_m).
+\end{equation}
+Use zero padding on \(X\), a nonzero \(a\), and Lemma~\ref{lem:jet}.
+The nonzero constant multiplier in \eqref{eq:prefix2} is immaterial.
+
+For continuity with the previous round, let \(\D_n\) consist of
+polynomials of degree exactly one in every row and column. Let
+\(\HH_{n,k}\subset\D_n\) contain those \(g\) whose derivatives through
+order \(k\) agree with \(\per_n\) on every rank-at-most-one matrix,
+and set \(\eta(n,k)=\min_{g\in\HH_{n,k}}\nu(g)\).
+Writing \(g=\sum_{\sigma}w_\sigma\prod_iX_{i,\sigma(i)}\), the defining
+condition is precisely
+\[
+ \sum_{\sigma\supseteq\tau}w_\sigma=(n-h)!
+ \quad\text{for every partial matching }\tau\text{ of size }h\le k.
+\]
+Expansion at \(aJ_n\) therefore gives
+\[
+ [t^h]g(aJ_n+tX)=a^{n-h}(n-h)!\,R_{n,h}(X).
+\]
+Applying the same extraction proof, with a sufficiently small nonzero
+\(a\) for the chosen realization, recovers the established transfer
+\begin{equation}\label{eq:eta-transfer}
+ \boxed{\eta(n,k)\ge\frac{\nu(R_{n,k})}{k+1}.}
+\end{equation}
+This transfer is valid for every completion, including those with
+arbitrary complex coefficients.
+
+\subsection{The exact complexity meaning of the logarithmic diagonal}
+
+\begin{theorem}[A single-exponential parameter characterization]
+\label{thm:diagonal}
+The following are equivalent:
+\begin{enumerate}
+\item \(Q_n\) has arithmetic circuits of size \(n^{O(1)}\);
+\item \(\nu(Q_n)=n^{O(1)}\);
+\item there are constants \(a,b,c>0\), independent of \(n,h\), such that
+\begin{equation}\label{eq:single-exp}
+ \size(R_{n,h})\le c\,2^{ah}(n+1)^b
+ \qquad(0\le h\le n).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The first two assertions are equivalent by Proposition~\ref{prop:cost}.
+Assertion 3 gives assertion 1 by substituting \(h=\ell(n)\).
+
+For the reverse direction, fix \(n,h\), and let \(m=\max(n,2^h,2)\).
+Then \(h\le\ell(m)\). Evaluate a circuit for \(Q_m\) at
+\(aJ_m+tX^\uparrow\) over \(\C[X][t]/(t^{h+1})\), where
+\(X^\uparrow\) is zero outside the first \(n\) rows and columns.
+Truncated convolution costs \(O((h+1)^2)\) operations per original
+multiplication. The coefficient of \(t^h\), divided by its nonzero
+constant in \eqref{eq:prefix2}, is \(R_{n,h}\). If
+\(\size(Q_m)\le Cm^B\), the total is
+\[
+ O((h+1)^2(m^B+m^2))=2^{O(h)}(n+1)^{O(1)}.
+\]
+All constants in the exponents are absolute with respect to \(n,h\).
+\end{proof}
+
+The parameterized class \(\VFPT\) allows an arbitrary factor \(f(h)\),
+not necessarily \(2^{O(h)}\). The known \(\VW[1]\)-completeness of
+all-row matching polynomials \cite{BE2019,Curticapean2021} therefore
+implies
+\[
+ (Q_n)\in\VP\ \Longrightarrow\ \VFPT=\VW[1].
+\]
+No converse from the latter equality alone is proved here. In
+particular the logarithmic diagonal imposes a stronger quantitative
+requirement than an unspecified fixed-parameter bound.
+
+\begin{proposition}[Unconditional upper class and implications]
+\label{prop:upper}
+The family \(Q_n\) is in \(\VNP\), and has circuits of quasipolynomial
+size. A superpolynomial lower bound for \(\nu(Q_n)\) would imply
+\(\VP\ne\VNP\). The converse implication is not established.
+\end{proposition}
+\begin{proof}
+There is an exact permanent projection:
+\begin{equation}\label{eq:augmented-per}
+ R_{n,k}(X)=\frac{1}{((n-k)!)^2}
+ \per\begin{pmatrix}
+ X&\one_{n\times(n-k)}\\
+ \one_{(n-k)\times n}&0_{(n-k)\times(n-k)}
+ \end{pmatrix}.
+\end{equation}
+A nonzero permutation of this \((2n-k)\)-square block matrix uses
+exactly \(k\) entries of \(X\). Each such matching has
+\(((n-k)!)^2\) completions. Thus \(Q\in\VNP\) by the standard
+permanent completeness theorem \cite{Valiant1979}.
+
+For a fixed set of \(k\) rows, process columns with a subset dynamic
+program:
+\[
+ D_j(S)=D_{j-1}(S)+\sum_{i\in S}X_{ij}D_{j-1}(S\setminus\{i\}),
+ \qquad D_0(\varnothing)=1,\quad D_0(S)=0\ (S\ne\varnothing).
+\]
+It has \(O(nk2^k)\) gates. Sum over the \(\binom nk\) choices of rows:
+\begin{equation}\label{eq:rook-upper}
+ \size(R_{n,k})=O\!\left(\binom nk\,nk2^k\right).
+\end{equation}
+For \(k=\ell(n)\), this is \(\exp(O((\log n)^2))\).
+Finally, polynomial \(\nu\) and polynomial circuit size are equivalent,
+so a superpolynomial \(\nu(Q)\) lower bound separates this VNP family
+from VP.
+\end{proof}
+
+% END sections/01_model
+
+% BEGIN sections/02_apolar
+\section{Apolar structure and determinant calibrations}
+\label{sec:apolar}
+
+This section calculates the entire ordinary derivative profile of the matching
+polynomial.  A polynomial-size determinant construction has exactly the same
+profile.  The multiplication laws do distinguish the two examples, but we then
+show that every fixed truncation of the matching polynomial's apolar algebra
+also has a polynomial-size calibration of the \emph{same degree}.  These are
+precise restrictions on possible lower-bound invariants, not unrestricted
+circuit lower bounds.
+
+\subsection{Two polynomials and their derivative algebras}
+
+For \(0\leq k\leq n\), set
+\[
+ R_{n,k}(X)=
+ \sum_{\substack{I,J\subseteq[n]\\ |I|=|J|=k}}
+       \per(X_{I,J}),
+ \qquad
+ E_{n,k}(X)=[z^k]\det(I_n+zX)
+       =\sum_{|I|=k}\det(X_{I,I}).
+\]
+Let \(T=\mathbb C[d_{ij}:i,j\in[n]]\), acting by ordinary
+differentiation, and write
+\[
+ A_f=T/\Ann(f),\qquad
+ H_f(t)=\dim (A_f)_t
+       =\dim\Span\{\partial^\alpha f:|\alpha|=t\}.
+\]
+Thus \(H_f(t)\) is the rank of the order-\(t\) catalecticant.
+We include the constant polynomial case by taking \(H_1(0)=1\) and
+\(H_1(t)=0\) for \(t>0\).
+
+\begin{theorem}[An exact all-order calibration]
+\label{thm:apolar-hilbert}
+For \(0\leq t\leq k\leq n\),
+\[
+ \boxed{\quad
+ H_{R_{n,k}}(t)=H_{E_{n,k}}(t)
+       =\binom n{\min(t,k-t)}^2 .
+ \quad}                                                     \tag{A1}
+\]
+Both Hilbert functions vanish in degrees greater than \(k\).
+Moreover, \(E_{n,k}\) has an arithmetic circuit of size
+\(O(kn^3+k^2)\), and hence
+\[
+ \nu(E_{n,k})=O(kn^3+k^2).
+                                                               \tag{A2}
+\]
+\end{theorem}
+
+We give two descriptions of the matching side and a self-contained proof of
+the determinant side.  The underlying quadratic apolar presentations are
+classical \cite{Shafiei2013}; the inclusion-matrix rank principle is also
+classical \cite{Gottlieb1966}.
+
+First, a differential monomial repeating a row or a column kills \(R_{n,k}\).
+For a matching \(\tau:I\to J\), with \(|I|=|J|=t\),
+\[
+ \partial_\tau R_{n,k}
+       =R_{n-t,k-t}(X_{I^c,J^c}).                              \tag{A3}
+\]
+The answer depends only on \(I,J\), not on their bijection.  If
+\(s=k-t\), the coefficient of an \(s\)-matching with row set \(P\) and column
+set \(Q\) in (A3) is
+\[
+ \mathbf 1_{I\cap P=\varnothing}\,
+ \mathbf 1_{J\cap Q=\varnothing}.                            \tag{A4}
+\]
+Consequently the catalecticant, after deleting zero rows and identifying
+repeated row and column labels, is the tensor square of the subset-disjointness
+matrix
+\[
+ D_{n;t,s}(I,P)=\mathbf 1_{I\cap P=\varnothing}.
+\]
+Its characteristic-zero rank is \(\binom n{\min(t,s)}\) when \(t+s\leq n\).
+The elementary Lefschetz argument below proves this rank statement as well
+as the determinant calibration.
+
+\subsection{Unsigned and signed subset multiplication}
+
+Let
+\[
+ C_n=\mathbb C[u_1,\ldots,u_n]/(u_1^2,\ldots,u_n^2),
+ \qquad
+ B^+=\bigoplus_{t=0}^n(C_n)_t\otimes(C_n)_t,
+\]
+using \(u_i\) and \(v_j\) for the two sets of variables.  A basis is
+\(b_{I,J}=u_Iv_J\), where \(|I|=|J|\), and
+\[
+ b_{I,J}b_{P,Q}=
+ \begin{cases}
+ b_{I\cup P,J\cup Q},&I\cap P=J\cap Q=\varnothing,\\
+ 0,&\text{otherwise}.
+ \end{cases}                                                  \tag{A5}
+\]
+For two \(n\)-dimensional vector spaces \(U,V\), with ordered bases
+\(u_i,v_j\), define
+\[
+ B^-=\bigoplus_{t=0}^n\Lambda^t U\otimes\Lambda^t V.
+\]
+Exterior multiplication in both factors makes \(B^-\) a commutative algebra:
+interchanging factors of degrees \(a,b\) introduces \((-1)^{ab}\) twice.
+Its subset basis satisfies
+\[
+ b_{I,J}b_{P,Q}=
+ \begin{cases}
+ \epsilon(I,P)\epsilon(J,Q)b_{I\cup P,J\cup Q},
+       &I\cap P=J\cap Q=\varnothing,\\
+ 0,&\text{otherwise},
+ \end{cases}                                                  \tag{A6}
+\]
+where \(\epsilon(I,P)\) sorts the concatenation of the two increasing lists.
+
+\begin{lemma}[Quadratic apolar presentations]
+\label{lem:apolar-subset}
+The maps \(d_{ij}\mapsto u_iv_j\) and
+\(d_{ij}\mapsto u_i\otimes v_j\), respectively, identify
+\[
+ A_{\per_n}\simeq B^+,\qquad A_{\det_n}\simeq B^-.
+                                                               \tag{A7}
+\]
+Their kernels are generated by repeated-row or repeated-column quadratic
+monomials and, respectively,
+\[
+ d_{ij}d_{rs}-d_{is}d_{rj},
+ \qquad
+ d_{ij}d_{rs}+d_{is}d_{rj}
+ \quad(i\ne r,\ j\ne s).                                      \tag{A8}
+\]
+\end{lemma}
+
+\begin{proof}
+The stated relations hold in (A5) and (A6).  Every surviving degree-\(t\)
+monomial is a matching.  Exchanges in (A8) reduce it, with the appropriate
+sign, to one basis vector for its row and column sets.  Thus the quotient
+has dimension at most \(\binom nt^2\); its map onto the displayed subset
+basis shows equality.
+
+Both algebras have a nondegenerate top pairing: \(b_{I,J}\) pairs only with
+\(b_{I^c,J^c}\), with coefficient \(1\) or a sign.  A full permutation
+product has top coefficient \(1\) in \(B^+\) and its permutation sign in
+\(B^-\).  These are exactly the coefficients obtained by differentiating
+\(\per_n\) and \(\det_n\) to constants.  The top pairing therefore identifies
+the kernel with the respective apolar ideal in every degree.
+\end{proof}
+
+This proof also specifies the convention behind the signs in (A8).
+It is the generic, nonsymmetric matrix case of the quadratic presentations
+in \cite[Theorems 2.12--2.13]{Shafiei2013}.
+
+\subsection{Elementary Lefschetz strings}
+
+We record the linear algebra rather than invoke a geometric hard Lefschetz
+theorem.
+On \(C_n\), give subset monomials the orthonormal inner product and define
+\[
+ Uu_I=\sum_{j\notin I}u_{I\cup\{j\}},\qquad
+ Du_I=\sum_{i\in I}u_{I\setminus\{i\}}.
+\]
+Then \(D=U^*\), and on degree \(t\)
+\[
+ [D,U]=(n-2t)\Id.                                            \tag{A9}
+\]
+Indeed, terms exchanging two distinct indices cancel in the commutator,
+and the diagonal contributions are \(n-t\) and \(t\).
+For a primitive vector \(p\) of degree \(i\), meaning \(Dp=0\), induction gives
+\[
+ DU^jp=j(n-2i-j+1)U^{j-1}p,
+ \quad
+ \|U^jp\|^2=j!\prod_{a=0}^{j-1}(n-2i-a)\,\|p\|^2.             \tag{A10}
+\]
+It follows that its nonzero string occupies degrees \(i,\ldots,n-i\).
+These strings span: choose a lowest-degree vector in an invariant
+orthogonal complement; it is killed by \(D\), its string is invariant under
+both operators by (A10), and the new orthogonal complement remains invariant
+because the operators are adjoint.  Repeat in finite dimension.  The
+primitive weight is nonnegative by the first norm identity.
+In particular
+\[
+ U^r:(C_n)_t\longrightarrow(C_n)_{t+r}
+ \text{ is injective if }2t+r\leq n.                          \tag{A11}
+\]
+Complementing subsets identifies \(D_{n;t,s}\), up to transpose, with
+\(U^{n-t-s}/(n-t-s)!\).  The symmetric strings therefore give precisely the
+disjointness rank used in (A4).
+
+For the signed algebra, let \(W=U\oplus V\), and put
+\[
+ \Omega=\sum_i u_i\wedge v_i,\qquad
+ L(\alpha)=\Omega\wedge\alpha,\qquad
+ C=\sum_i\iota_{v_i^*}\iota_{u_i^*}.
+\]
+Again \(C=L^*\).  On exterior degree \(p\),
+\[
+ [C,L]=(n-p)\Id.                                            \tag{A12}
+\]
+For each pair \((u_i,v_i)\), the local commutator contributes \(1,0,-1\)
+when the pair is empty, singly occupied, or doubly occupied.  Summing gives
+\(n-p\).  The same computation as (A10), now increasing exterior degree by
+two at each step, gives strings
+\[
+ p_0,p_0+2,\ldots,2n-p_0.
+\]
+Hence \(L^r\) is injective on exterior degree \(p\) whenever \(p+r\leq n\).
+The embedding
+\[
+ B^-_t\longrightarrow\Lambda^{2t}W,\qquad
+ u_I\otimes v_J\longmapsto
+       (-1)^{t(t-1)/2}u_I\wedge v_J                         \tag{A13}
+\]
+is an algebra homomorphism.  The sign compensates for moving the first
+\(V\)-factor past the next \(U\)-factor.  Under (A13),
+\(\sum_i d_{ii}\) maps to \(\Omega\).
+
+\begin{proof}[Completion of Theorem \ref{thm:apolar-hilbert}]
+Write
+\[
+ L_+=\sum_{i,j}d_{ij},\qquad L_-=\sum_i d_{ii}.
+\]
+Expanding \(\per(X+zJ_n)\) and \(\det(X+zI_n)\) gives
+\[
+ R_{n,k}=\frac{L_+^{\,n-k}\per_n}{((n-k)!)^2},
+ \qquad
+ E_{n,k}=\frac{L_-^{\,n-k}\det_n}{(n-k)!}.                    \tag{A14}
+\]
+The first factorial is squared because each remaining matching has
+\((n-k)!\) completions, and converting a coefficient to a derivative supplies
+the other factorial.
+Since \(\Ann(Df)=\Ann(f):D\),
+\[
+ A_{R_{n,k}}\simeq B^+/(0:L_+^{\,n-k}),
+ \qquad
+ A_{E_{n,k}}\simeq B^-/(0:L_-^{\,n-k}).                      \tag{A15}
+\]
+The degree-\(t\) dimensions are the ranks of the indicated multiplication
+maps from degree \(t\).  In \(B^+\), \(L_+=(\sum_i u_i)(\sum_jv_j)\);
+the map is \(U^{n-k}\otimes U^{n-k}\), injective when \(2t\leq k\)
+by (A11).  In \(B^-\), (A12)--(A13) give the same injectivity condition,
+because the exterior degree is \(2t\).
+Thus both dimensions equal \(\binom nt^2\) in the lower half.  The
+nondegenerate apolar pairing gives \(H_f(t)=H_f(k-t)\), proving (A1).
+
+For the circuit upper bound, compute \(X,X^2,\ldots,X^k\) and their traces
+using \(O(kn^3)\) scalar gates.  Newton's identities give
+\[
+ E_{n,0}=1,\qquad
+ rE_{n,r}=\sum_{i=1}^r(-1)^{i-1}E_{n,r-i}\tr(X^i),            \tag{A16}
+\]
+with \(O(k^2)\) additional gates and only divisions by nonzero scalar
+integers.  The circuit-to-cubic-potential construction proves (A2).
+\end{proof}
+
+\begin{corollary}[A whole one-direction profile also agrees]
+\label{cor:apolar-jordan}
+Multiplication by \(L_+\) in \(A_{R_{n,k}}\) and by \(L_-\) in
+\(A_{E_{n,k}}\) is strong Lefschetz.  With
+\[
+ H_t=\binom n{\min(t,k-t)}^2,\qquad H_{-1}=0,
+\]
+both operators have Jordan blocks of length \(k-2t+1\), with multiplicity
+\(H_t-H_{t-1}\), for \(0\leq t\leq\lfloor k/2\rfloor\).
+\end{corollary}
+
+\begin{proof}
+For \(t\leq k/2\), if \(L^{k-2t}b\) vanishes in (A15), then
+\(L^{n-2t}b=0\) in \(B^\pm\).  The middle-degree maps established above
+are injective, so \(b=0\).  Symmetry of the Hilbert function makes
+\[
+ L^{k-2t}:(A_f)_t\longrightarrow(A_f)_{k-t}
+\]
+an isomorphism.  Splitting into strings gives one new string for each
+dimension in \(H_t-H_{t-1}\), of the stated length.
+\end{proof}
+
+\subsection{Consequences for proposed state-cost inequalities}
+
+At \(k=\lceil\log_2n\rceil\), the central value in (A1) is
+\(\binom n{\lfloor k/2\rfloor}^2=n^{\Omega(k)}\), even though \(E_{n,k}\)
+has polynomial auxiliary size.  Thus any proposed lower-bound invariant
+depending only on the full list of ordinary derivative dimensions has the
+same value on this cheap family.  Corollary \ref{cor:apolar-jordan} extends
+the calibration to a complete distinguished Lefschetz Jordan profile.
+
+Even replacing these ranks by the bilinear complexity of the \emph{entire}
+apolar multiplication does not give a direct auxiliary-size bound.
+Let \(\mu(A)\) be the tensor rank of the multiplication map
+\(A\times A\to A\).  Every finite-dimensional unital algebra satisfies
+\[
+ \mu(A)\geq\dim A.                                          \tag{A17}
+\]
+To prove this, set one input equal to \(1\) in a rank decomposition of the
+multiplication tensor; the identity map becomes a sum of at most
+\(\mu(A)\) rank-one linear maps.  In our examples,
+\[
+ \dim A_f=
+ \begin{cases}
+ 2\displaystyle\sum_{t=0}^{r-1}\binom nt^2+\binom nr^2,
+       & k=2r,\\[2mm]
+ 2\displaystyle\sum_{t=0}^{r}\binom nt^2,
+       & k=2r+1,
+ \end{cases}
+ \qquad f=R_{n,k},E_{n,k}.                                  \tag{A18}
+\]
+Consequently \(\mu(A_{E_{n,k}})\) is superpolynomial in the logarithmic
+window, despite (A2).  There can be no universal bound
+\[
+ \mu(A_f)\leq (N+\deg f+\nu(f)+1)^C
+\]
+with a fixed constant \(C\).
+The apolar multiplication measure studied by Brand--Pratt is useful for
+computing apolar contractions \cite[Section 4]{BrandPratt2020}; that
+algorithmic task must be distinguished from evaluating \(f\) itself.
+
+\subsection{The multiplication laws are genuinely different}
+
+The identical ranks do not make the apolar algebras isomorphic.  For
+\(2q\leq k\), (A15) is injective through degree \(q\).  The truncated
+multiplication is therefore exactly (A5) for \(R\), and (A6) for \(E\).
+In particular, for \(n\geq k\geq4\), all quadratic relations are those in
+Lemma \ref{lem:apolar-subset}.
+
+\begin{proposition}[Different square-zero cones]
+\label{prop:apolar-squarezero}
+For \(n\geq k\geq4\), let \(\ell_A=\sum_{i,j}a_{ij}d_{ij}\).  Then
+\[
+ \ell_A^2=0\text{ in }A_{R_{n,k}}
+ \quad\Longleftrightarrow\quad
+ a_{ij}a_{rs}+a_{is}a_{rj}=0
+       \quad(i\ne r,\ j\ne s),                              \tag{A19}
+\]
+whereas
+\[
+ \ell_A^2=0\text{ in }A_{E_{n,k}}
+ \quad\Longleftrightarrow\quad
+ \rk(A)\leq1.                                              \tag{A20}
+\]
+The affine dimensions of these two cones are \(n\) and \(2n-1\),
+respectively.  Thus the multiplication truncated through degree two is not
+isomorphic, even allowing arbitrary linear changes in degree one.
+\end{proposition}
+
+\begin{proof}
+Equations (A19)--(A20) follow by expanding \(\ell_A^2\) with (A5)--(A6).
+For (A19), if the nonzero support has no two entries in distinct rows and
+columns, it lies in a single row or column.  Otherwise two such nonzero
+entries force all four entries of their \(2\times2\) rectangle to be
+nonzero.  There cannot be a third occupied column in these two rows:
+the three ratios between the rows would have to be pairwise negatives.
+The transposed argument excludes a third occupied row.  An entry outside
+both rows and columns would force an excluded extension by pairing it with
+an entry in the rectangle.  Hence the support lies in that \(2\times2\)
+block, whose permanent is zero.
+
+The cone in (A19) is therefore the union of the \(n\) single-row spaces,
+the \(n\) single-column spaces, and the \(\binom n2^2\) supported
+\(2\times2\) permanent-zero quadrics.  Their dimensions are \(n,n,3\).
+Since here \(n\geq4\), the union has dimension \(n\).
+The rank-one cone in (A20) has dimension \(2n-1\).
+\end{proof}
+
+This set-theoretic classification is a special case of the classical
+minimal-prime theorem for \(2\times2\) permanental ideals
+\cite[Theorem 4.1]{LaubenbacherSwanson2000}; the elementary proof is included
+to specify exactly what is used.  At the more restricted level of entrywise
+rescaling, changing all exchange signs would require
+\(c_{ij}c_{rs}=-c_{is}c_{rj}\).  Two rows and three columns already make
+these equations inconsistent when all \(c_{ij}\) are nonzero.
+Neither observation is a lower bound for a general circuit.
+
+\subsection{A fixed-order barrier at exactly the same degree}
+
+One might hope to exploit the unsigned multiplication in (A5), rather than
+its dimensions.  The next theorem shows why a fixed truncation cannot by
+itself supply the desired superpolynomial bound.
+
+\begin{theorem}[Same-degree sparse subpermanent calibration]
+\label{thm:apolar-sparse}
+Suppose \(n\geq k\geq1\), \(0\leq q\leq k/2\), and
+\(r=\binom nq^2\).  There exist \(m\leq r\) pairs of \(k\)-subsets
+\((I_a,J_a)\) and positive integers \(1\leq c_a\leq r+1\) such that
+\[
+ P_{n,k,q}(X)=\sum_{a=1}^{m}c_a\per(X_{I_a,J_a})              \tag{A21}
+\]
+has exactly the same apolar ideal as \(R_{n,k}\) in every degree at most
+\(q\).  In particular their entire multiplication truncated through degree
+\(q\) agrees in the given coordinates.  Moreover,
+\[
+ \size(P_{n,k,q}),\ \nu(P_{n,k,q})
+       =O\!\left(\binom nq^2 k2^k+\binom nq^2\right).         \tag{A22}
+\]
+For \(k=\lceil\log_2n\rceil\) and fixed \(q\), this is polynomial in \(n\),
+while the output degree and ambient variables are unchanged.
+\end{theorem}
+
+\begin{proof}
+Index the \(k\times k\) subpermanents by \(B=(I,J)\), writing \(p_B\).
+Every \(p_B\) is killed by \(I^+=\Ann(\per_n)\): the collision monomials and
+the \(2\times2\) determinant generators kill every subpermanent.
+Consider
+\[
+ P(z)=\sum_B z_Bp_B,\qquad R_{n,k}=P(\mathbf1).
+\]
+Its order-\(q\) catalecticant factors through \(B^+_q\), of dimension \(r\).
+At \(z=\mathbf1\) the rank is \(r\) by Theorem
+\ref{thm:apolar-hilbert}.  Select a nonzero \(r\times r\) minor
+\(\Delta(z)\).  Its entries are linear in \(z\), so \(\Delta\) is a
+nonzero homogeneous polynomial of degree \(r\).
+One of its nonzero monomials involves at most \(r\) distinct \(z_B\)'s.
+Set every other \(z_B\) equal to zero.  That monomial survives with its
+unchanged coefficient, so the restricted polynomial remains nonzero.
+Choose constants on this support with \(\Delta\ne0\).
+They may be taken in the integer grid \(\{1,\ldots,r+1\}^m\).
+Indeed, a nonzero polynomial of total degree at most \(r\) cannot vanish
+on that grid: induct on the number of variables, viewing it as a
+univariate polynomial of degree at most \(r\) and using its \(r+1\)
+distinct values.  Thus each chosen constant has
+\(O(1+q\log(n+1))\) bits.
+We have obtained
+\[
+ \Ann(P)_q=I^+_q.                                          \tag{A23}
+\]
+
+For \(t<q\), suppose a nonzero class \(u\in B^+_t\) annihilates \(P\).
+The top pairing of \(B^+\) supplies a complementary basis monomial
+\(w\in B^+_{n-t}\) with \(uw\ne0\).  Split its row and column support sets
+to factor \(w=vz\), where \(\deg v=q-t\) and \(\deg z=n-q\).
+Then \(uv\ne0\) in \(B^+_q\), but \(uv\) annihilates \(P\), contrary to
+(A23).  Therefore \(\Ann(P)_t=I^+_t\) for all \(t\leq q\).
+The same equality holds for \(R_{n,k}\) by (A15).
+
+Ryser's subset formula computes a \(k\times k\) permanent with
+\(O(k2^k)\) gates: form subset row sums incrementally, multiply one sum
+from each row, and take the alternating sum over subsets.  Summing at
+most \(r\) such circuits proves the circuit bound in (A22); the regular
+cubic realization of a circuit proves its auxiliary-size version.
+\end{proof}
+
+\begin{corollary}[What a fixed truncation cannot certify]
+\label{cor:apolar-fixed-order}
+Fix \(q\).  Suppose a numerical invariant depends only on the ambient
+variable count, the output degree, and the apolar algebra truncated through
+degree \(q\), and is universally bounded above by a polynomial in
+\(N,\deg f,\nu(f)\).
+Its value on \(R_{n,\lceil\log_2n\rceil}\) is polynomially bounded in \(n\).
+It cannot therefore certify a superpolynomial auxiliary-size lower bound
+for this family.
+\end{corollary}
+
+\begin{proof}
+Replace \(R_{n,k}\) by (A21), which has identical invariant data and
+polynomial auxiliary size when \(q\) is fixed and \(k=\lceil\log_2n\rceil\).
+\end{proof}
+
+The conclusion concerns apolar relations and their products, not equality
+of the actual derivative polynomials.  The coefficients and blocks in
+(A21) are existential, which is sufficient in the nonuniform arithmetic
+model.  We do not claim that (A21) is a completion in the earlier
+\(\eta\)-problem.  A constraint involving a growing portion of joint
+multiplication remains possible; a valid connection from that information
+to arbitrary shared nonlinear-state cost is still required.
+
+% END sections/02_apolar
+
+% BEGIN sections/03_quadrature
+\section{An exact lower bound for shared signed-determinant quadrature}
+\label{sec:quadrature}
+
+The Godsil--Gutman identity expresses matching quantities as expectations
+of signed determinants. Related identities underlie the theory of
+matching polynomials and interlacing families
+\cite{GodsilGutman1981,Amini2019}. The expectation identity alone does
+not bound the cost of computing its exact polynomial coefficients.
+Here a joint moment argument gives a quantitative obstruction for one
+precisely specified recovery scheme. The individual determinant
+calculations are cheap; the number of required exact measurements is
+large.
+
+\subsection{The determinant identity and the model}
+
+For \(S\in\{1,-1\}^{n\times n}\), write \(A=S\odot Z\), where
+\(\odot\) means entrywise product, and define
+\begin{equation}\label{eq:sign-F}
+ F_{S,k}(Z)=[t^k]\det(I_n+tAA^{\mathsf T}).
+\end{equation}
+The transpose is algebraic, with no complex conjugation. Cauchy--Binet
+and the principal-minor expansion give
+\begin{equation}\label{eq:cauchy-binet}
+ F_{S,k}(Z)=
+ \sum_{\substack{I,J\subseteq[n]\\ |I|=|J|=k}}
+                  \det((S\odot Z)_{I,J})^2 .
+\end{equation}
+Every such polynomial has a circuit of size \(O(kn^3+k^2)\):
+compute \(AA^{\mathsf T}\), its first \(k\) powers and traces, and use
+Newton identities to extract the elementary characteristic coefficient.
+
+For independent uniform signs,
+\begin{equation}\label{eq:sign-expectation}
+ \mathbb E_S F_{S,k}(Z)=R_{n,k}(Z^{\odot2}).
+\end{equation}
+Indeed, expand each squared determinant into pairs of matchings.
+Identical matchings survive with coefficient one. If two matchings
+differ, an edge in their symmetric difference has an independent sign
+to an odd power, so its expectation is zero.
+
+\begin{definition}[Exact signed quadrature]
+Let \(\mathsf{DQ}(n,k)\) be the least \(q\) for which there are fixed
+sign matrices \(S_1,\ldots,S_q\) and input-independent scalar weights
+\(w_1,\ldots,w_q\in\C\) such that
+\begin{equation}\label{eq:quadrature}
+ R_{n,k}(Z^{\odot2})=\sum_{\alpha=1}^q
+                         w_\alpha F_{S_\alpha,k}(Z)
+\end{equation}
+as an exact polynomial identity. The matrices may depend on \(n,k\);
+weights may be negative or complex. They may not depend on \(Z\).
+\end{definition}
+
+This model includes arbitrary cancellations between the chosen
+determinant evaluations. It does not include nonlinear postprocessing
+of those evaluations, input-dependent weights, arbitrary edge
+scalings in place of signs, or an arbitrary shared circuit for the
+final polynomial.
+
+\subsection{The coefficient constraints force orthogonal characters}
+
+For a matching \(\sigma:I\to J\) write
+\[
+ z_\sigma=\prod_{i\in I}Z_{i,\sigma(i)},\qquad
+ \chi_\sigma(S)=\prod_{i\in I}S_{i,\sigma(i)}.
+\]
+The sign of \(\sigma\) is taken relative to the increasing orders on
+\(I,J\).
+
+\begin{lemma}[Exact moment equations]\label{lem:sign-moments}
+Every quadrature \eqref{eq:quadrature} with \(1\le k\le n\) satisfies
+\begin{equation}\label{eq:orthogonality-small}
+ \sum_\alpha w_\alpha=1,\qquad
+ \sum_\alpha w_\alpha
+       \chi_\sigma(S_\alpha)\chi_\tau(S_\alpha)=0
+\end{equation}
+for any distinct size-\(k\) matchings \(\sigma,\tau\) with the same
+row set and the same column set.
+\end{lemma}
+\begin{proof}
+The coefficient of \(z_\sigma^2\) in \eqref{eq:cauchy-binet} is
+\(\chi_\sigma(S)^2=1\). Its coefficient in the target is one, proving
+the normalization.
+
+For the second assertion, the union of \(\sigma,\tau\) consists of
+common doubled edges and \(c\ge1\) disjoint alternating cycles.
+Let \(d\) be the number of rows on those cycles; each cycle has at
+least two such rows. The monomial \(z_\sigma z_\tau\) records precisely
+this multigraph. It can be decomposed into an \emph{ordered} pair of
+matchings in exactly \(2^c\) ways, one choice for each cycle.
+Every decomposition has the same product of determinant signs:
+\[
+ \sgn(\sigma)\sgn(\tau)=(-1)^{d-c}.
+\]
+It also has the same sign character, namely the product of \(S_{ij}\)
+over the edges occurring to odd power. Thus its full coefficient in
+\(F_{S,k}\) is
+\begin{equation}\label{eq:cycle-coefficient}
+ 2^c(-1)^{d-c}\chi_\sigma(S)\chi_\tau(S).
+\end{equation}
+This integer multiplier is nonzero. No other pair of row and column
+sets contributes to the same monomial: its row and column degrees are
+two on exactly \(I\) and \(J\). The target \(R(Z^{\odot2})\) contains
+only monomials whose edge exponents are all even, so the coefficient
+in question is zero. Comparing coefficients proves
+\eqref{eq:orthogonality-small}. The cycle analysis is needed: simply
+selecting a pair in a determinant expansion without accounting for
+coincident monomials would not suffice.
+\end{proof}
+
+For a full permutation \(\pi\in S_n\), define
+\(\chi_\pi(S)=\prod_{i=1}^nS_{i,\pi(i)}\). Let
+\[
+ d_H(\pi,\rho)=|\{i:\pi(i)\ne\rho(i)\}|
+\]
+be the permutation Hamming distance.
+
+\begin{lemma}[All nearby permutations share the same moment system]
+\label{lem:sign-pad}
+If \(0<d_H(\pi,\rho)\le k\), every exact quadrature satisfies
+\[
+ \sum_\alpha w_\alpha\chi_\pi(S_\alpha)\chi_\rho(S_\alpha)=0 .
+\]
+\end{lemma}
+\begin{proof}
+Let \(D=\{i:\pi(i)\ne\rho(i)\}\). Since the permutations agree outside
+\(D\), they have the same column-image set on \(D\).
+Extend \(D\) to any \(k\)-element set \(K\). They still have the same
+image set on \(K\); their restrictions are distinct \(k\)-matchings
+to which Lemma~\ref{lem:sign-moments} applies. The factors on all
+shared edges, including those outside \(K\), square to one. Therefore
+\[
+ \chi_\pi(S)\chi_\rho(S)
+ =\chi_{\pi|_K}(S)\chi_{\rho|_K}(S),
+\]
+which proves the claim.
+\end{proof}
+
+\subsection{A superpolynomial exact quadrature lower bound}
+
+\begin{theorem}[Permutation-diameter lower bound]
+\label{thm:quadrature}
+For every family \(\mathcal F\subseteq S_n\) of Hamming diameter at most
+\(k\), and \(1\le k\le n\),
+\[
+ \mathsf{DQ}(n,k)\ge|\mathcal F|.
+ \]
+In particular, writing \(r=\lfloor k/2\rfloor\) and \(D_j\) for the
+number of derangements of \(j\) labels, with \(D_0=1,D_1=0\),
+\begin{equation}\label{eq:dq-lower}
+ \boxed{\mathsf{DQ}(n,k)\ge
+ \max\left\{k!,\,\sum_{j=0}^r\binom njD_j\right\}.}
+\end{equation}
+For \(k=\ell(n)\), the second quantity is
+\begin{equation}\label{eq:dq-log}
+ \exp\bigl(\Omega((\log n)^2)\bigr)
+ =n^{\Omega(\log n)}.
+\end{equation}
+The bound holds for arbitrary complex weights.
+\end{theorem}
+\begin{proof}
+Let \(V\) have rows indexed by \(\pi\in\mathcal F\), columns by the
+chosen sign matrices, and entries \(V_{\pi,\alpha}=\chi_\pi(S_\alpha)\).
+The preceding lemmas imply the exact matrix identity
+\begin{equation}\label{eq:gram}
+ V\diag(w_1,\ldots,w_q)V^{\mathsf T}=I_{|\mathcal F|}.
+\end{equation}
+Consequently \(|\mathcal F|\le\rk V\le q\). No positive-semidefinite
+argument or positivity of the weights has been used.
+
+One diameter-\(k\) family consists of all permutations of a fixed
+\(k\)-element set, fixing its complement, and has size \(k!\).
+Another consists of all permutations moving at most \(r\) labels.
+The support of the difference of two such permutations is contained
+in the union of their moved supports, of size at most \(2r\le k\).
+Choosing the moved set and a derangement on it gives the second count.
+
+For \(r\ge2\), the elementary bound \(D_r\ge r!/3\) gives
+\[
+ \sum_{j=0}^r\binom njD_j
+ \ge\frac{(n)_r}{3}\ge\frac{(n-r+1)^r}{3}.
+\]
+Here \((n)_r=n(n-1)\cdots(n-r+1)\). At \(r=\lfloor\ell(n)/2\rfloor\)
+this proves \eqref{eq:dq-log}. More precisely, since
+\(r\to\infty\) and \(r^2/n\to0\),
+\[
+ \sum_{j=0}^r\binom njD_j\sim \frac{n^r}{e}.
+\]
+The last term has this asymptotic value; earlier terms are smaller
+by a geometric factor tending to zero.
+\end{proof}
+
+\begin{remark}[What the theorem establishes]
+This is an exact obstruction to compressing the expectation
+\eqref{eq:sign-expectation} into polynomially many evaluations of
+the specified determinant family. It is not a lower bound for
+\(\nu(R)\): a shared circuit could calculate the final polynomial
+without explicitly representing that many evaluations. Even the
+chosen evaluations might admit common subcomputations. Equation
+\eqref{eq:gram} is a rank bound on this measurement representation,
+not on every nonlinear realization.
+\end{remark}
+
+The appearance of squared variables is not a general complexity
+loophole. For homogeneous \(p\) of degree \(k\), a circuit for \(p\)
+gives one for \(p(Z_1^2,\ldots,Z_N^2)\) at an additional \(N\) gates.
+Conversely, suppose the latter polynomial has a circuit of size \(s\).
+Substitute into it the truncated series
+\[
+ Z_i=\sum_{j=0}^k\binom{1/2}{j}t^jX_i^j
+      \pmod{t^{k+1}}.
+\]
+Their squares equal \(1+tX_i\) modulo \(t^{k+1}\). The resulting
+output is \(p(\one+tX)\) modulo that ideal, and its coefficient of
+\(t^k\) is \(p(X)\). This gives
+\begin{equation}\label{eq:square-input}
+ \size(p)\le O((k+1)^2s+N(k+1)^2)
+\end{equation}
+from a circuit for the squared-input polynomial. Thus their
+polynomial-size circuit questions, and hence their polynomial-size
+auxiliary questions, are equivalent in our degree range.
+
+\subsection{An exact-versus-approximate precision gap}
+
+The preceding obstruction is genuinely sensitive to exactness. The
+norm in the next statement is \emph{coefficientwise}:
+\[
+ \|p\|_{\mathrm{coef},\infty}=\max_\alpha |[Z^\alpha]p|.
+\]
+It is not a bound on values over a continuous domain, nor a relative
+approximation to matching counts.
+
+\begin{proposition}[Polynomially many samples give coefficient accuracy]
+\label{prop:approx-quadrature}
+For every \(1\le k\le n\), \(\epsilon>0\), and \(0<\delta<1\), there
+exist \(q\) sign matrices with uniform positive weights \(1/q\) such
+that
+\[
+ \left\|\frac1q\sum_{\alpha=1}^qF_{S_\alpha,k}
+               -R_{n,k}(Z^{\odot2})\right\|_{\mathrm{coef},\infty}
+ \le\epsilon ,
+\]
+provided
+\begin{equation}\label{eq:approx-q}
+ q\ge\frac{2\,2^{2\lfloor k/2\rfloor}}{\epsilon^2}
+            \log\!\left(\frac{2(n)_k^2}{\delta}\right).
+\end{equation}
+In particular \(q=O(2^k(k\log(n+1)+\log(1/\delta))/\epsilon^2)\)
+suffices. At \(k=\ell(n)\), fixed coefficient accuracy admits
+polynomial-size circuits of this form.
+\end{proposition}
+\begin{proof}
+The number of monomials appearing in any \(F_{S,k}\) is at most the
+number of ordered matching pairs:
+\[
+ M=\binom nk^2(k!)^2=(n)_k^2.
+\]
+By \eqref{eq:cycle-coefficient}, a non-square monomial has coefficient
+a sign times \(2^c\), where \(c\le\lfloor k/2\rfloor\); its mean
+is zero. Square monomials have deterministic coefficient one.
+Let \(B=2^{\lfloor k/2\rfloor}\). For independent uniform sign
+samples, the usual exponential-moment bound for independent variables
+in \([-B,B]\) gives
+\[
+ \Pr\!\left(\left|\frac1q\sum_{\alpha=1}^q W_\alpha
+                        -\mathbb EW_\alpha\right|>\epsilon\right)
+ \le2\exp(-q\epsilon^2/(2B^2)).
+\]
+For completeness, this follows from
+\(\mathbb E e^{t(W-\mathbb EW)}\le e^{t^2B^2/2}\), Markov's
+inequality, and optimization at \(t=\epsilon/B^2\), with the same
+argument for the negative tail.
+The union bound over at most \(M\) monomials proves that
+\eqref{eq:approx-q} succeeds with probability at least \(1-\delta\).
+Each sample has the polynomial-size circuit already described.
+\end{proof}
+
+There is a complementary necessary precision relation. Suppose the
+weights are normalized, \(\sum_\alpha w_\alpha=1\), and the same
+coefficient error is at most \(\epsilon\). For any diameter-\(k\)
+permutation family of size \(D\), form \(G=V\diag(w)V^{\mathsf T}\).
+Its diagonal is one. Every off-diagonal entry has magnitude at most
+\(\epsilon/2\), by \eqref{eq:cycle-coefficient}. Therefore
+\[
+ \|G\|_F^2\le D+D(D-1)\epsilon^2/4.
+\]
+For any complex matrix \(G\),
+\(|\tr G|^2\le\rk(G)\|G\|_F^2\): if \(P\) is the Hermitian
+orthogonal projection onto the column image of \(G\), then \(PG=G\)
+and Cauchy--Schwarz gives
+\(|\tr(P^*G)|\le\sqrt{\rk(G)}\|G\|_F\).
+Since \(\tr G=D\) and \(\rk G\le q\), we obtain
+\begin{equation}\label{eq:precision-rank}
+ \boxed{q\ge\frac{D}{1+(D-1)\epsilon^2/4}.}
+\end{equation}
+For the bound \eqref{eq:precision-rank} to retain a constant fraction
+of \(D\), the accuracy must be on the scale \(D^{-1/2}\).
+Fixed accuracy does not retain that conclusion from this inequality.
+
+These approximation circuits do not establish bounded-size border
+complexity: their size grows as the accuracy parameter tends to zero.
+Nor can one round every polynomial coefficient inside an arithmetic
+circuit for free. Extracting and rounding the full coefficient array
+would itself require accounting for its many entries. The exact and
+approximate statements are compatible, and together isolate the cost
+of enforcing all shared sign moments exactly.
+
+% END sections/03_quadrature
+
+% BEGIN sections/04_tensor
+\section{Graph contractions and mixed partitions}
+\label{sec:tensor}
+
+The matching polynomial contains a useful family of joint computations with a
+quantitatively controlled reduction.  The computations are contractions of
+edge-coloured pair interactions on a graph.  The reduction below uses only
+origin-preserving linear substitutions, scalar multiples, and sums, and costs
+\(2^{O(k)}\) copies when the graph has \(k\) edges.  This dependence matters:
+it is polynomial in the ambient dimension in the logarithmic window.
+
+The general relationship between matching, subgraph, and homomorphism
+polynomials is established in \cite{BE2019,CDM2017}; recent developments include
+\cite{DPS2026,DwivediEtAl2026}.  We give the required reduction in full rather
+than importing an unspecified fixed-parameter overhead.  We subsequently give
+a general circuit inequality for a balanced partition rank.  Its lower-bound
+evaluation remains open, and an explicit inexpensive counterexample explains
+why even all balanced flattening ranks do not evaluate it.
+
+\subsection{Edge-coloured contractions from matching polynomials}
+
+Let \(H=(U\sqcup V,E)\) be a bipartite multigraph without isolated vertices.
+Its \(k\geq1\) edges are individually labelled, including parallel edges.
+For each \(e=uv\in E\), introduce an independent \(n\times n\) variable matrix
+\(X^{(e)}\).  Define
+\begin{equation}
+ T_{H,n}(X)=
+ \sum_{\phi:U\sqcup V\longrightarrow[n]}
+ \prod_{e=uv\in E} X^{(e)}_{\phi(u),\phi(v)}.
+ \label{eq:coloured-contraction}
+\end{equation}
+Thus \(T_{H,n}\) is set-multilinear in the \(k\) edge-variable groups.  There
+is no injectivity condition on \(\phi\).  Write \(d_v=\deg_H(v)\), and put
+\begin{equation}
+ \gamma_H=\prod_{v\in U\sqcup V}(-1)^{d_v-1}(d_v-1)!,\qquad
+ B_H=2^{k-1}\prod_{v\in U\sqcup V}d_v.
+ \label{eq:hom-transfer-constants}
+\end{equation}
+All these constants are nonzero in characteristic zero.
+
+\begin{lemma}[Two elementary coefficient functionals]
+\label{lem:two-coeff-functionals}
+If \(F(z_1,\ldots,z_k)\) is homogeneous of degree \(k\), then
+\begin{equation}
+ [z_1\cdots z_k]F
+ =2^{1-k}\sum_{\substack{\epsilon\in\{-1,1\}^k\\\epsilon_1=1}}
+       \Bigl(\prod_{e=1}^k\epsilon_e\Bigr)F(\epsilon).
+ \label{eq:colour-polarization}
+\end{equation}
+If \(P(t)\) has degree at most \(d\geq1\) and \(P(0)=0\), then
+\begin{equation}
+ [t]P(t)=\sum_{q=1}^d\alpha_{d,q}P(q),\qquad
+ \alpha_{d,q}=\frac{(-1)^{q-1}}q\binom dq.
+ \label{eq:linear-coeff-evaluation}
+\end{equation}
+Both formulas hold when the coefficients belong to another polynomial ring.
+\end{lemma}
+
+\begin{proof}
+For a degree-\(k\) monomial \(z_1^{a_1}\cdots z_k^{a_k}\), averaging in
+\eqref{eq:colour-polarization} vanishes unless \(a_2,\ldots,a_k\) are odd.
+They are then all at least one.  Since their sum is at least \(k-1\), the
+total-degree constraint and parity force every \(a_e=1\).  This proves the
+first formula, including its normalization.
+
+For the second formula use Lagrange interpolation at \(0,1,\ldots,d\).
+For \(q\geq1\), the derivative at zero of its Lagrange basis polynomial is
+\[
+ \left.\frac{d}{dt}
+ \prod_{\substack{0\leq r\leq d\\r\ne q}}
+ \frac{t-r}{q-r}\right|_{t=0}
+ =\frac{(-1)^{q-1}}q\binom dq.
+\]
+The basis polynomial at zero contributes a multiple of \(P(0)=0\).
+\end{proof}
+
+\begin{theorem}[A singly exponential linear-projection reduction]
+\label{thm:hom-to-rook}
+The polynomial \(T_{H,n}\) is a scalar linear combination of \(B_H\)
+origin-preserving linear projections of \(R_{kn,k}\).  Consequently,
+\begin{equation}
+ \boxed{\quad \nu(T_{H,n})\leq B_H\,\nu(R_{kn,k}).\quad}
+ \label{eq:hom-rook-state}
+\end{equation}
+In particular,
+\begin{equation}
+ B_H\leq 2^{3k-|U|-|V|-1}\leq 2^{3k-1}.
+ \label{eq:B-H-bound}
+\end{equation}
+For ordinary division-free circuits, there is an absolute constant \(C\) such
+that
+\begin{equation}
+ \operatorname{size}(T_{H,n})
+ \leq C B_H\bigl(\operatorname{size}(R_{kn,k})+k^3n^2+1\bigr).
+ \label{eq:hom-rook-circuit}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For each \(v\in U\sqcup V\), choose an integer \(q_v\in\{1,\ldots,d_v\}\).
+Use rows indexed by triples \((u,i,a)\), with \(u\in U\), \(i\in[n]\), and
+\(a\in[d_u]\), and columns indexed by \((v,j,b)\), with \(v\in V\),
+\(j\in[n]\), and \(b\in[d_v]\).  There are exactly \(kn\) rows and \(kn\)
+columns.  For edge-colour variables \(z_e\), define a matrix by
+\begin{equation}
+ \mathcal X_{\mathbf q}(z,X)_{(u,i,a),(v,j,b)}
+ =\boldsymbol{1}_{a\leq q_u}\boldsymbol{1}_{b\leq q_v}
+   \sum_{\substack{e\in E\\e=uv}}z_eX^{(e)}_{ij}.
+ \label{eq:clone-matrix}
+\end{equation}
+Unused clone slots have zero incident weights.  Define
+\[
+ C_H(\mathbf q,X)
+   =[\prod_{e\in E}z_e]R_{kn,k}(\mathcal X_{\mathbf q}(z,X)).
+\]
+Taking this coefficient assigns every edge colour exactly once.  Each chosen
+edge therefore carries its own label, so there is no additional \(k!\)
+normalization.
+
+To calculate this coefficient, first assign a value in \([n]\) independently
+to each incidence \((v,e)\), and write that assignment as \(\psi(v,e)\).
+Let
+\[
+ m_{v,i}=|\{e\ni v:\psi(v,e)=i\}|,\qquad
+ (q)_a=q(q-1)\cdots(q-a+1),\quad(q)_0=1.
+\]
+For a fixed incidence assignment, the labels at \((v,i)\) must use distinct
+clones.  Their number of choices is \((q_v)_{m_{v,i}}\).  Therefore the
+integer-query function has the following polynomial extension in the
+formal variables \(q_v\), which we also denote by \(C_H\):
+\begin{equation}
+ C_H(\mathbf q,X)=
+ \sum_\psi
+ \left(\prod_{e=uv}X^{(e)}_{\psi(u,e),\psi(v,e)}\right)
+ \prod_v\prod_{i=1}^n(q_v)_{m_{v,i}}.
+ \label{eq:falling-factorial-hom}
+\end{equation}
+For each \(v\), this polynomial has degree at most \(d_v\) in \(q_v\) and
+is divisible by \(q_v\), because \(\sum_i m_{v,i}=d_v>0\).
+
+Every nonzero falling factorial \((q)_a\), \(a\geq1\), is divisible by
+\(q\).  Consequently, the coefficient of \(q_v\) in
+\(\prod_i(q_v)_{m_{v,i}}\) vanishes unless exactly one \(m_{v,i}\) is
+nonzero.  In that case it equals
+\[
+ [q_v](q_v)_{d_v}=(-1)^{d_v-1}(d_v-1)!.
+\]
+Thus extracting one power of each clone-count variable forces all the
+incidences at each vertex to use a common label.  Explicitly,
+\begin{equation}
+ [\prod_vq_v]C_H(\mathbf q,X)=\gamma_H T_{H,n}(X).
+ \label{eq:clone-coherence}
+\end{equation}
+Equations \eqref{eq:linear-coeff-evaluation} and
+\eqref{eq:colour-polarization} give the fully explicit identity
+\begin{align}
+ T_{H,n}(X)
+ &=\frac{2^{1-k}}{\gamma_H}
+   \sum_{\mathbf q\in\prod_v[d_v]}
+      \left(\prod_v\alpha_{d_v,q_v}\right)
+   \sum_{\substack{\epsilon\in\{-1,1\}^k\\\epsilon_1=1}}
+      \left(\prod_e\epsilon_e\right)
+      R_{kn,k}(\mathcal X_{\mathbf q}(\epsilon,X)).
+ \label{eq:full-hom-reduction}
+\end{align}
+Every matrix entry in each summand is a linear form in the original variables,
+with zero constant term.  Origin-preserving linear substitution does not
+increase \(\nu\); scalar multiplication and taking a direct sum of regular
+cubic potentials establish \eqref{eq:hom-rook-state}.
+
+The inequality \(d\leq2^{d-1}\) for integers \(d\geq1\), together with
+\(\sum_v d_v=2k\), gives \eqref{eq:B-H-bound}.  Finally, one can form a
+substituted matrix in at most \(O(k^3n^2)\) arithmetic operations, including
+parallel-edge sums.  Copying the circuit and adding the \(B_H\) outputs proves
+\eqref{eq:hom-rook-circuit}.
+\end{proof}
+
+\begin{remark}[What is being transferred]
+The expression \eqref{eq:full-hom-reduction} allows negative constants and
+shared computations inside every oracle circuit.  It gives a reduction in the
+unrestricted arithmetic model; it does not give a monotone reduction.  The
+mechanism is exact local consistency: the lowest clone-count coefficient
+converts distinct physical clones into one common logical label at a vertex.
+For \(k=O(\log n)\), its entire copying cost is polynomial in \(n\).
+\end{remark}
+
+\begin{corollary}[A direct route from clique to matching]
+\label{cor:direct-clique-rook}
+The weighted \(r\)-clique polynomial has a fixed-parameter circuit reduction
+to \(R_{N,k}\) with \(k=r(r-1)\), \(N=kn^2\), and at most
+\(2^{O(r^2)}\) oracle copies.  Together with the clique completeness theorem
+of \cite{BE2019}, this gives a direct proof of the matching hardness used
+here, without requiring the compressed matching-gadget argument in that
+paper's Section~8.1.
+\end{corollary}
+
+\begin{proof}
+Assume \(r\geq2\), and subdivide every edge of \(K_r\) once.  The resulting
+bipartite graph \(H\) has original vertices \(a\in[r]\) on one side,
+subdivision vertices \(\{a,b\}\) on the other, and \(k=r(r-1)\) incidence
+edges.  Apply Theorem~\ref{thm:hom-to-rook} with label-domain size \(n^2\).
+At original vertices, restrict the permitted labels to \([n]\); at each
+subdivision vertex encode a label as an ordered pair \((i,j)\in[n]^2\).
+For \(a<b\), substitute into its two incidence matrices
+\[
+ X^{(a,\{a,b\})}_{\ell,(i,j)}
+       =\boldsymbol{1}_{\ell=i}\,E_{ij},\qquad
+ X^{(b,\{a,b\})}_{\ell,(i,j)}
+       =\boldsymbol{1}_{\ell=j},
+\]
+with entries zero for original labels outside \([n]\), with
+\(E_{ij}=E_{ji}\), and with \(E_{ii}=0\).  For each original vertex select
+one incident edge and multiply its entries by the vertex variable
+\(W_\ell\).  This introduces only degree-two entries, implemented by a
+polynomial number of extra gates.
+
+The equality constraints determine every subdivision label uniquely from
+the labels of its two original neighbours.  The diagonal zeros force the
+\(r\) original labels to be pairwise distinct.  Therefore the specialized
+contraction is exactly
+\[
+ \sum_{\substack{i_1,\ldots,i_r\in[n]\\\text{pairwise distinct}}}
+        \prod_{a=1}^r W_{i_a}\prod_{a<b}E_{i_ai_b}
+ =r!\sum_{\substack{S\subseteq[n]\\|S|=r}}
+        \prod_{i\in S}W_i\prod_{\{i,j\}\subseteq S}E_{ij}.
+\]
+Divide by \(r!\).  The host size and query bound follow from
+Theorem~\ref{thm:hom-to-rook}.  This last substitution is a circuit reduction
+with constants and degree-two entries; no origin-preserving linear
+\(\nu\)-monotonicity is asserted for this particular corollary.
+\end{proof}
+
+\subsection{A balanced partition rank that bounds all circuits}
+
+Let \(f\) be set-multilinear in groups \(X^{(1)},\ldots,X^{(k)}\), where
+\(k\geq2\).  For \(S\subseteq[k]\), let \(\Pi_S p\) be the component of a
+polynomial \(p\) that has degree one in every group in \(S\) and degree zero
+in every other group.
+
+\begin{definition}[Balanced partition rank]
+\label{def:bpr}
+Write \(\operatorname{bpr}(f)\) for the minimum \(r\) for which
+\begin{equation}
+ f=\sum_{j=1}^r A_j(X^{(e)}:e\in S_j)
+                    B_j(X^{(e)}:e\notin S_j),\qquad
+ \frac{k}{3}\leq |S_j|\leq\frac{2k}{3},
+ \label{eq:bpr-definition}
+\end{equation}
+with \(A_j\) and \(B_j\) set-multilinear in their respective groups.  The
+sets \(S_j\) may differ from term to term.  The factors are otherwise
+arbitrary and their own computation costs are not charged in this definition.
+This is the partition rank associated with the family of all balanced
+bipartitions.
+\end{definition}
+
+\begin{lemma}[Set-multilinearization with explicit overhead]
+\label{lem:set-multilinearization}
+A circuit of size \(s\) computing a \(k\)-group set-multilinear polynomial
+can be converted into a syntactically set-multilinear circuit of size
+\(O(3^k s)\).
+\end{lemma}
+
+\begin{proof}
+At every gate retain all \(2^k\) components \(\Pi_S p\).  At an addition
+gate add equal components.  At a multiplication gate use
+\[
+ \Pi_S(pq)=\sum_{A\sqcup B=S}(\Pi_Ap)(\Pi_Bq).
+\]
+Across all \(S\), there are exactly \(3^k\) ordered pairs \((A,B)\) of
+disjoint subsets.  Every product uses disjoint groups.  Components with
+degree greater than one in a group can never contribute to the desired
+component later, since all degrees are nonnegative.  This establishes both
+correctness and the size bound, including circuits with cancellation.
+\end{proof}
+
+For a slightly stronger numerical inequality, let \(L(f)\) denote the
+number of essential multiplications in a shortest division-free multiplication
+sequence, with arbitrary scalar linear combinations free.  This is the
+multiplicative-complexity model used in \cite{BKW2026}.
+
+\begin{theorem}[Balanced frontier inequality]
+\label{thm:balanced-frontier}
+For every \(k\)-group set-multilinear \(f\),
+\begin{equation}
+ \boxed{\quad
+ \operatorname{bpr}(f)
+ \leq 2^k(k+1)^2 L(f)
+ \leq 2^k(k+1)^2\operatorname{size}(f).
+ \quad}
+ \label{eq:balanced-frontier}
+\end{equation}
+The inequality applies to circuits with arbitrary reuse and arbitrary field
+constants.  It is an explicit specialization of the usual homogeneous frontier
+principle, rather than a formula-only argument.
+\end{theorem}
+
+\begin{proof}
+Homogenize a multiplication sequence by retaining degrees \(0,\ldots,k\).
+For each original multiplication, the products of two retained components
+require at most \((k+1)^2\) essential multiplications.  Thus there is a
+homogeneous circuit with at most
+\(H\leq(k+1)^2L(f)\) essential multiplications, and no retained degree
+exceeds \(k\).  Scalar additions and multiplications can be inserted freely.
+
+Call a gate heavy if its homogeneous degree exceeds \(k/2\).  Let
+\(\mathcal F\) consist of heavy gates whose children are not heavy.  Such a
+gate is an essential product gate: an addition gate of positive homogeneous
+degree has children of that same degree.  The gates in \(\mathcal F\) have
+no heavy descendants, so none is a descendant of another.
+
+Replace each \(g\in\mathcal F\) by an independent variable \(z_g\) of
+weight \(\deg g\).  The output remains weighted homogeneous of degree
+\(k\).  Since every \(z_g\) has weight greater than \(k/2\), each output
+monomial contains at most one such variable, with exponent one.  Also, setting
+all \(z_g=0\) makes every heavy gate vanish, inductively through the circuit;
+the output therefore vanishes.  Consequently,
+\begin{equation}
+ f=\sum_{g\in\mathcal F}p_gq_g,
+ \qquad \deg q_g=k-\deg p_g,
+ \label{eq:heavy-frontier}
+\end{equation}
+where \(p_g\) is the original polynomial at \(g\).  This proof permits
+arbitrary fan-out: the weighted-degree statement itself forbids two frontier
+occurrences in an output monomial.
+
+If \(\deg p_g\leq2k/3\), the product in
+\eqref{eq:heavy-frontier} is already balanced.  Otherwise write
+\(p_g=a_gb_g\), where both children have degree at most \(k/2\).  The
+larger-degree child has degree greater than \(k/3\) and at most \(k/2\).
+Use that child as one factor and absorb the other child into \(q_g\).
+We have expressed \(f\) as at most \(|\mathcal F|\leq H\) products
+\(AB\) whose factor degrees lie between \(k/3\) and \(2k/3\).
+
+Finally, if \(\deg A=a\) and \(\deg B=k-a\), then
+\[
+ \Pi_{[k]}(AB)=
+    \sum_{\substack{S\subseteq[k]\\|S|=a}}
+           (\Pi_S A)(\Pi_{[k]\setminus S}B).
+\]
+There are at most \(2^k\) summands, all with balanced sets \(S\).
+Since \(\Pi_{[k]}f=f\), this proves
+\(\operatorname{bpr}(f)\leq2^k H\).  The comparison with ordinary size
+follows because every essential multiplication is a circuit gate.
+\end{proof}
+
+\begin{corollary}[An explicit joint-cost inequality]
+\label{cor:bpr-state-cost}
+There is an absolute constant \(C_1\), depending only on the circuit-to-state
+conventions of this report, such that
+\begin{equation}
+ \operatorname{bpr}(T_{H,n})
+ \leq C_1 2^k B_H(k+1)^4
+           \bigl((kn)^2+\nu(R_{kn,k})+1\bigr)^4.
+ \label{eq:bpr-state-cost}
+\end{equation}
+Equivalently, with \([a]_+=\max(a,0)\),
+\begin{equation}
+ \nu(R_{kn,k})\geq
+ \left[
+ \left(\frac{\operatorname{bpr}(T_{H,n})}
+ {C_1 2^k B_H(k+1)^4}\right)^{1/4}
+ -(kn)^2-1
+ \right]_+.
+ \label{eq:bpr-state-cost-inverted}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The regular cubic simulation gives
+\[
+ \operatorname{size}(R_{kn,k})\leq
+ C_0\bigl((kn)^2+\nu(R_{kn,k})+1\bigr)^4(k+1)^2.
+\]
+Combine this with \eqref{eq:hom-rook-circuit} and
+\eqref{eq:balanced-frontier}.  The linear-substitution and output-addition
+costs are bounded by the displayed polynomial after increasing its absolute
+constant.  Taking a fourth root gives the second assertion.
+\end{proof}
+
+The consequence in the logarithmic window is precise.  A superpolynomial
+lower bound for \(\operatorname{bpr}(T_{H,n})\), with \(|E(H)|=O(\log n)\),
+would imply a superpolynomial unrestricted state lower bound for the
+corresponding matching family.  The usual shift-and-coefficient identity
+then transfers it to the logarithmic diagonal \(Q_m\).  This implication
+does not yet give the required numerical lower bound for
+\(\operatorname{bpr}(T_{H,n})\).
+
+\subsection{Exact flattening ranks and their failure to bound mixed partitions}
+
+For a subset \(S\subseteq E(H)\), define its edge boundary in the vertex set
+by
+\[
+ \partial_H S=\{v:\text{some incident edge lies in }S
+                    \text{ and some incident edge lies in }E(H)\setminus S\}.
+\]
+Let \(\operatorname{Flat}_S(T_{H,n})\) be the coefficient matrix with the
+edge-variable groups in \(S\) indexing rows and the other groups indexing
+columns.
+
+\begin{proposition}[Exact cut rank]
+\label{prop:exact-graph-cut-rank}
+For every edge subset \(S\),
+\begin{equation}
+ \operatorname{rank}\operatorname{Flat}_S(T_{H,n})
+       =n^{|\partial_H S|}.
+ \label{eq:exact-graph-cut-rank}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The coefficient of an assignment of endpoint labels to all edges is one
+precisely when all endpoint labels incident with any fixed vertex agree.
+After permuting the endpoint coordinates within the row and column indices,
+the flattening is a tensor product of one matrix for each vertex.
+An internal vertex, with all incident edges on the same side, contributes a
+nonzero vector and hence rank one.  A boundary vertex contributes
+\[
+ \sum_{i=1}^n
+     e_i^{\otimes a_v}\bigl(e_i^{\otimes b_v}\bigr)^{\!\top},
+ \qquad a_v,b_v\geq1,
+\]
+which has rank \(n\), since the indicated vectors on either side are
+independent.  Matrix rank is multiplicative under tensor products, proving
+the formula.
+\end{proof}
+
+For example, suppose \(H\) is \(D\)-regular on \(v\) vertices and satisfies
+\(|E(A,A^c)|\geq\varepsilon|A|\) whenever \(|A|\leq v/2\).
+For \(k/3\leq|S|\leq2k/3\), let \(B=\partial_H S\), and let \(I_S,I_{S^c}\)
+be the vertices incident exclusively with their respective edge sets.
+Since \(k=Dv/2\), counting edge ends gives
+\[
+ |I_S|,|I_{S^c}|\geq v/3-|B|.
+\]
+If \(|B|\geq v/6\), a linear lower bound is immediate.  Otherwise both
+internal sets have size at least \(v/6\); choose the smaller, of size at most
+\(v/2\).  All its edges to its complement enter \(B\), so
+\(D|B|\geq\varepsilon v/6\).  In either case
+\begin{equation}
+ |\partial_H S|\geq
+ \min\left(\frac1{3D},\frac{\varepsilon}{3D^2}\right)k.
+ \label{eq:expander-edge-boundary}
+\end{equation}
+Thus such patterns have exponentially large ranks at every balanced cut.
+
+For a decomposition using one fixed cut \(S\),
+\eqref{eq:exact-graph-cut-rank} is a valid lower bound on its number of terms.
+In \eqref{eq:bpr-definition}, however, different summands use different
+cuts.  The following counterexample establishes that controlling every
+balanced flattening separately cannot bridge this distinction.
+
+\begin{theorem}[All balanced cut ranks can be large for an inexpensive sum]
+\label{thm:all-cuts-countermodel}
+For every even \(m\geq4\) and every integer \(q\geq2\), there is an
+\(m\)-group set-multilinear polynomial \(F_{m,q}\), with \(q\) variables per
+group and nonnegative integer coefficients, for which
+\begin{align}
+ \operatorname{bpr}(F_{m,q})&\leq m-1,\label{eq:counter-small-bpr}\\
+ \operatorname{size}_{+}(F_{m,q})&=O(m^2q),\label{eq:counter-small-circuit}\\
+ \operatorname{rank}\operatorname{Flat}_S(F_{m,q})
+ &\geq q^{\lceil |S|(m-|S|)/(m-1)\rceil}
+ \geq q^{2m/9}
+ \quad\left(m/3\leq|S|\leq2m/3\right).
+ \label{eq:counter-large-cuts}
+\end{align}
+Here \(\operatorname{size}_{+}\) denotes ordinary monotone circuit size,
+with nonnegative constants of unit arithmetic cost.  The construction uses
+\(m-1\) positive integer constants, each of bit length
+\(O(m\log(q+1))\).
+\end{theorem}
+
+\begin{proof}
+Partition the edges of \(K_m\) into \(m-1\) perfect matchings
+\(M_1,\ldots,M_{m-1}\).  An explicit construction uses the vertex set
+\(\{\infty\}\sqcup\mathbb Z_{m-1}\): for each residue \(r\), take
+\(\{\infty,r\}\) and the pairs \(\{r+j,r-j\}\),
+\(1\leq j\leq(m-2)/2\).  Every finite pair has unique midpoint because
+\(m-1\) is odd, proving that this is a partition.
+
+For each matching define
+\[
+ P_\ell=\prod_{\{a,b\}\in M_\ell}
+            \left(\sum_{i=1}^q x_i^{(a)}x_i^{(b)}\right),
+ \qquad
+ F_{m,q}=\sum_{\ell=1}^{m-1}c_\ell P_\ell,
+\]
+where the positive integer constants \(c_\ell\) will be selected below.
+Choose \(\lfloor m/4\rfloor\) pairs of any \(M_\ell\) for one factor,
+and the remaining pairs for the other.  The number of groups in the first
+factor is \(2\lfloor m/4\rfloor\), which lies between \(m/3\) and
+\(2m/3\).  Hence each \(P_\ell\) has balanced partition rank one.
+Their sum proves \eqref{eq:counter-small-bpr}, and computing all displayed
+inner products and their products costs \(O(m^2q)\) monotone gates.
+
+Fix a cut \(S\).  If \(r_\ell(S)\) matching pairs cross the cut, then
+\[
+ \operatorname{rank}\operatorname{Flat}_S(P_\ell)=q^{r_\ell(S)}:
+\]
+each crossing pair contributes an identity matrix of rank \(q\), and each
+internal pair contributes a vector.  Since the matchings partition
+\(E(K_m)\),
+\[
+ \sum_{\ell=1}^{m-1}r_\ell(S)=|S|(m-|S|).
+\]
+Some \(\ell=\ell(S)\) therefore has
+\(r_\ell(S)\geq\lceil|S|(m-|S|)/(m-1)\rceil\).
+Choose a nonzero minor of order \(q^{r_\ell(S)}\) in the flattening of
+\(P_\ell\).  The same minor of the flattening of
+\(\sum_j c_jP_j\) is a nonzero polynomial in \(c_1,\ldots,c_{m-1}\):
+its coefficient of \(c_\ell^{q^{r_\ell(S)}}\) is the chosen nonzero
+determinant.
+
+There are at most \(2^m\) cuts and each chosen minor has order at most
+\(q^{m/2}\).  The product of the nonzero minor polynomials is therefore a
+nonzero polynomial of total degree at most \(D=2^m q^{m/2}\).  A nonzero
+polynomial of total degree at most \(D\) cannot vanish on all of
+\(\{1,\ldots,D+1\}^{m-1}\): this follows by repeated univariate
+interpolation, since its degree in each variable is at most \(D\).
+Choose \(\mathbf c\) at a grid point where the product is nonzero.
+Every \(c_\ell\) is a positive integer with
+\(\log_2 c_\ell\leq m+(m/2)\log_2q+1\), and all the asserted ranks hold
+simultaneously.  For a balanced cut,
+\(|S|(m-|S|)\geq2m^2/9\), completing
+\eqref{eq:counter-large-cuts}.
+\end{proof}
+
+The selection of constants in this theorem is a nonuniform existence
+statement with a small bit-length bound; no efficient uniform search is
+claimed.  It is sufficient for calibration against the arithmetic model used
+by \(\nu\).  When \(m=\Theta(\log q)\), every balanced flattening has
+quasipolynomial rank, while the circuit is polynomial and the mixed-cut rank
+is only logarithmic.  Even nonnegativity of all coefficients does not
+repair a flattening-only argument.
+
+\subsection{What recent partition-rank bounds do and do not supply}
+
+The recent theorem of Brand--Kaski--Wang \cite[Theorem~2]{BKW2026} is a
+genuine unrestricted-circuit lower-bound mechanism.  In their notation, for
+a \(k\)-tensor \(f\), \(k\geq3\),
+\begin{equation}
+ R_{k-2,1,1}(f)\leq (k+1)^2k(k-1)L(f).
+ \label{eq:BKW-two-slice}
+\end{equation}
+Here each rank-one summand separates two singleton groups and the remaining
+\(k-2\) groups.  Their proof first homogenizes a multiplication sequence;
+the degree-two products persist as generators of the ideal containing every
+higher-degree output.  Set-multilinearization of these products then gives
+the \(k(k-1)\) factor.  This permits cancellation and sharing.
+
+There is nevertheless a numerical ceiling for this particular application.
+Each edge group of \(T_{H,n}\) has dimension \(n^2\).  Expanding in any
+two fixed edge groups shows
+\begin{equation}
+ R_{k-2,1,1}(T_{H,n})\leq n^4.
+ \label{eq:two-slice-ceiling}
+\end{equation}
+Indeed, write \(f=\sum_{a,b=1}^{n^2}x_a^{(1)}x_b^{(2)}f_{ab}\); every
+summand is of the permitted partition type.  The symmetric analogue also
+has a polynomial ceiling.  For any degree-\(k\) form \(p\) in \(N\)
+variables, Euler's identity gives
+\begin{equation}
+ p=\frac1{k(k-1)}\sum_{a,b=1}^N
+          x_ax_b\frac{\partial^2p}{\partial x_a\partial x_b}.
+ \label{eq:euler-two-slice}
+\end{equation}
+Thus its two-slice strength is at most \(N^2\), and for \(R_{n,k}\) this
+is at most \(n^4\).  No lower estimate for these particular ranks, however
+sharp, can itself be superpolynomial in \(n\).  Balanced partition rank
+avoids this two-singleton ceiling by requiring both blocks to contain a
+linear fraction of the groups.  Theorem~\ref{thm:all-cuts-countermodel}
+shows why this change also creates a real mixed-partition problem.
+
+The distinction between arithmetic cost and a tensor representation is also
+central to \cite{BrandEtAl2026}.  In particular, that paper's
+submultiplicativity implications show that small circuits for tensors cannot
+simply be assumed to remain small after arbitrary Kronecker recombinations.
+We use no such closure assumption here: every cost transfer has been written
+as an explicit circuit operation.
+
+\subsection{The exact remaining inequality and the symmetry caveat}
+
+A sufficiently strong estimate to seek is
+\begin{equation}
+ \operatorname{bpr}(T_{H_k,n})\geq
+       \frac{n^{c k}}{2^{O(k)}}
+ \qquad(k=\Theta(\log n)),
+ \label{eq:missing-bpr-lower}
+\end{equation}
+for an explicit bounded-degree bipartite pattern family with suitable
+expansion, and a fixed \(c>0\).  The weaker conclusion
+\(\operatorname{bpr}(T_{H_k,n})=n^{\omega(1)}\) would already suffice.
+Neither estimate is proved in this report.  The requirements are now
+concrete: the estimate must hold for arbitrary sums of balanced products
+using different edge cuts, with arbitrary complex coefficients.  It must
+use more of \(T_{H_k,n}\) than the list of the ranks in
+\eqref{eq:exact-graph-cut-rank}.  Applying
+\eqref{eq:bpr-state-cost-inverted} would then supply the missing numerical
+state lower bound, followed by the established transfer to \(\eta\).
+
+Symmetric arithmetic circuits offer another rigorous, but restricted, source
+of lower bounds.  The characterizations in
+\cite{DPS2026,DwivediEtAl2026} connect polynomial orbit size to homomorphism
+expansions of bounded treewidth.  The symmetry restriction is a restriction
+on the actual circuit, not just on its output polynomial.  Moreover, the
+independent row/column action \(S_n\times S_n\) and the simultaneous action
+of \(S_n\) must be distinguished: the determinant has the latter symmetry,
+not the former.  An arbitrary small regular cubic realization need not
+inherit either circuit symmetry.  Averaging a circuit over a symmetry group
+is a sum over group elements and can multiply the cost by the group order.
+No polynomial-cost symmetrization theorem is established here.  Consequently,
+the symmetric-circuit results cannot be inserted as unrestricted lower
+bounds for \(\nu(R_{n,k})\).
+
+\subsection{A weighted M\"obius expansion and a certified upper bound}
+\label{subsec:weighted-moebius}
+
+The homomorphism viewpoint also gives an upper calibration.  We spell out
+the weighted-polynomial transfer of the method in \cite{CDM2017}; no Boolean
+counting algorithm is silently identified with an arithmetic circuit.
+Let \(\Pi_k\) be the set of partitions of \([k]\), and define
+\[
+ \mu(\pi)=\prod_{B\in\pi}(-1)^{|B|-1}(|B|-1)!.
+\]
+For \(\pi,\sigma\in\Pi_k\), form the bipartite multigraph
+\(H_{\pi,\sigma}\) with one left vertex per block of \(\pi\), one right
+vertex per block of \(\sigma\), and an edge labelled \(a\in[k]\) between
+the two blocks containing \(a\).  Define its shared-matrix homomorphism
+polynomial by
+\[
+ \operatorname{Hom}_{H,n}(X)=
+       \sum_{\phi:V(H)\to[n]}\prod_{uv\in E(H)}X_{\phi(u),\phi(v)},
+\]
+with the ordered bipartition specifying row and column positions.
+
+\begin{proposition}[Weighted partition-lattice identity]
+\label{prop:weighted-moebius}
+Over characteristic zero,
+\begin{equation}
+ \boxed{\quad
+ R_{n,k}(X)=\frac1{k!}
+     \sum_{\pi,\sigma\in\Pi_k}
+          \mu(\pi)\mu(\sigma)
+          \operatorname{Hom}_{H_{\pi,\sigma},n}(X).
+ \quad}
+ \label{eq:weighted-moebius-rook}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For a map \(a:[k]\to[n]\), let \(\ker a\) be the partition into its
+fibres.  We claim
+\[
+ \boldsymbol{1}_{a\ \mathrm{injective}}
+       =\sum_{\pi\leq\ker a}\mu(\pi),
+\]
+where \(\leq\) denotes refinement.  The sum factors over the fibres
+\(C\) of \(a\).  On a fibre of size \(r\), its factor is
+\[
+ \sum_{\pi\in\Pi_r}
+       (-1)^{r-|\pi|}\prod_{B\in\pi}(|B|-1)!
+       =\sum_{\rho\in S_r}\operatorname{sgn}(\rho).
+\]
+The equality follows by partitioning permutations according to their cycle
+blocks: a block of size \(s\) supports \((s-1)!\) cycles.  The last sum
+is one for \(r=1\), and zero for \(r\geq2\), by pairing permutations
+using a fixed transposition.  This proves the indicator identity.
+
+An ordered list of \(k\) edges forms a matching exactly when its row map
+and column map are both injective, and every matching has \(k!\) orderings.
+Insert the two indicator identities into
+\[
+ k!R_{n,k}(X)=\sum_{a,b:[k]\to[n]}
+       \boldsymbol{1}_{a\ \mathrm{injective}}
+       \boldsymbol{1}_{b\ \mathrm{injective}}
+       \prod_{t=1}^k X_{a(t),b(t)}.
+\]
+Exchanging the finite sums gives \eqref{eq:weighted-moebius-rook}:
+requiring \(a\) to be constant on blocks of \(\pi\), and \(b\) on
+blocks of \(\sigma\), is precisely a homomorphism assignment for
+\(H_{\pi,\sigma}\).  Parallel edges correctly contribute repeated
+powers of the same matrix entry.
+\end{proof}
+
+\begin{proposition}[Ring-valued tree-decomposition evaluation]
+\label{prop:weighted-hom-dp}
+If the underlying simple graph of a bipartite multigraph \(H\) without
+isolated vertices and with \(k\) edges has treewidth \(w\), then
+\(\operatorname{Hom}_{H,n}(X)\) has a division-free arithmetic circuit of
+size \(k^{O(1)}n^{w+1}\).
+\end{proposition}
+
+\begin{proof}
+Use a rooted nice tree decomposition of width \(w\), with empty root and
+with each edge assigned to exactly one bag containing both endpoints.
+Such a decomposition can be obtained by inserting single-vertex
+introductions and removals between adjacent bags, making join nodes binary,
+and inserting an edge-introduction node for every underlying simple edge;
+the number of nodes is polynomial in \(k\).
+
+For a bag \(B_t\) and a label assignment \(\alpha:B_t\to[n]\), let
+\(D_t(\alpha)\) be the sum of the edge-weight products for all extensions
+to the vertices in the subtree, counting exactly the edges assigned there.
+At a vertex introduction, copy the child table entry with the new label
+forgotten.  At a vertex removal, sum the child entries over that vertex's
+\(n\) possible labels.  At the introduction of an underlying edge \(uv\)
+of multiplicity \(m_{uv}\), multiply by
+\(X_{\alpha(u),\alpha(v)}^{m_{uv}}\).  At a join with identical bags,
+multiply the two entries.  The two subtrees have disjoint internal vertex
+sets and disjoint assigned edge sets, so this product counts each extension
+once.  The empty-root entry is the desired polynomial.
+
+Each transition requires at most a polynomial in \(k\) times
+\(n^{w+1}\) operations: at a removal, the extra sum over one label is
+already included in the number of assignments to the larger child bag.
+Powers of entries can be precomputed in \(O(kn^2)\) operations.  All table
+operations are additions and multiplications in \(\mathbb Q[X]\), so
+unrolling them gives an arithmetic circuit with the stated size.
+\end{proof}
+
+Let \(\operatorname{tw}^{*}(k)\) be the maximum treewidth of a simple graph
+with at most \(k\) edges.  Since \(|\Pi_k|\leq k^k\), the last two
+propositions yield the unconditional bound
+\begin{equation}
+ \operatorname{size}(R_{n,k})
+    \leq k^{O(k)} n^{\operatorname{tw}^{*}(k)+1}.
+ \label{eq:rook-treewidth-upper}
+\end{equation}
+The external graph-theoretic estimate used here is
+\[
+ \operatorname{tw}^{*}(k)\leq\frac{13}{75}k+o(k).
+\]
+This is Scott--Sorkin's Corollary~21 in
+\emph{Linear-programming design and analysis of fast algorithms for Max
+2-CSP}, \emph{Discrete Optimization} 4 (2007), 260--287,
+\url{https://doi.org/10.1016/j.disopt.2007.08.001}, as stated and applied
+in \cite[Theorem~4.2 and Corollary~1.2]{CDM2017}.  The graph-theoretic proof
+of this constant is imported, not reproved here; the polynomial identity
+and the arithmetic dynamic program above have been proved explicitly.
+Consequently, for \(k=\lceil\log_2n\rceil\), one certified upper bound is
+\begin{equation}
+ \operatorname{size}(R_{n,k})
+ \leq 2^{(13/75+o(1))(\log_2 n)^2}.
+ \label{eq:rook-log-certified-upper}
+\end{equation}
+It remains quasipolynomial.  Neither this bound nor a uniform ETH-based
+lower bound on graph-counting algorithms supplies a lower bound for
+nonuniform arithmetic circuits with arbitrary complex constants.
+
+% END sections/04_tensor
+
+% BEGIN sections/05_robust
+\section{A cancellation-tolerant inequality and two precisely bounded relaxations}
+\label{sec:robust}
+
+This section separates three resources that should not be conflated: arbitrary
+shared arithmetic computation, positive support covers, and linear information
+passing across a prescribed row cut.  A known bridge of Hrube\v{s}
+\cite{Hrubes2020}, reconstructed below in homogeneous form, gives a valid
+inequality for the first resource.  We do not prove that its left-hand side is
+large on the rook polynomial.  The other two resources can be analyzed exactly,
+and their limitations can be exhibited explicitly.
+
+\subsection{Homogeneous epsilon-sensitive monotone complexity}
+
+For a real homogeneous polynomial $f$ of degree $d\ge1$ in $N$ variables, write
+$L=x_1+\cdots+x_N$.  Let $C_{\mathbb R}(f)$, $C_{\mathbb C}(f)$ and $C_+(f)$
+denote binary, division-free arithmetic circuit sizes over the indicated fields,
+with the last model allowing only nonnegative real constants.  Constants have
+unit cost.  Define
+\begin{equation}
+ \mathfrak m(f)=\min_{\epsilon>0}C_+(L^d+\epsilon f).
+ \label{eq:robust-definition}
+\end{equation}
+An impossible monotone computation is assigned size $+\infty$.  The minimum
+is nevertheless finite: sufficiently small positive $\epsilon$ makes every
+coefficient nonnegative, and an expanded circuit then exists.  The minimum is
+attained because circuit sizes are integers.
+
+\begin{proposition}[Homogeneous epsilon-sensitive simulation]
+\label{prop:robust-simulation}
+For absolute implicit constants,
+\begin{equation}
+ C_{\mathbb R}(f)-O(N+\log(d+1))
+ \le \mathfrak m(f)
+ \le O(d^2 C_{\mathbb R}(f)+N+1).
+ \label{eq:robust-equivalence}
+\end{equation}
+More precisely, a circuit witnessing the upper bound supplies a number
+$\epsilon_0>0$ such that every $0<\epsilon\le\epsilon_0$ admits that upper bound.
+No lower bound on $\epsilon_0$ in terms of bit complexity is asserted.
+\end{proposition}
+
+\begin{proof}
+First extract all homogeneous components of every gate through degree $d$.
+At a product gate the rule is
+\[
+ (uv)_j=\sum_{a+b=j}u_a v_b,\qquad 0\le j\le d.
+\]
+At addition the components add.  A size-$s$ circuit becomes a homogeneous
+circuit of size $O(sd^2)$ for the degree-$d$ output $f$.  This truncation does
+not require computing or enumerating the higher-degree components.
+
+For each gate $v$ of homogeneous degree $d_v$ and value $f_v$, we construct
+two nonnegative circuits simultaneously:
+\begin{equation}
+ F_v^+=L^{d_v}+\delta_v f_v,\qquad
+ F_v^-=L^{d_v}-\delta_v f_v,
+ \qquad \delta_v>0.
+ \label{eq:paired-invariant}
+\end{equation}
+At variable input $x_i$ set $\delta_v=1$.  The expressions $L+x_i$ and $L-x_i$
+are nonnegative sums; all the latter sums share prefix and suffix sums, using
+$O(N)$ gates in total.  At a real constant input $c$, of degree zero, set
+$\delta_v=(1+|c|)^{-1}$ and use the two nonnegative constants $1\pm\delta_vc$.
+Thus the displayed subtraction in the invariant is never implemented as a
+subtraction in the constructed circuit.
+
+If $v=u+w$, the two input degrees agree.  Put
+\[
+ \delta_v=(\delta_u^{-1}+\delta_w^{-1})^{-1},\qquad
+ \alpha=\delta_v/\delta_u,\qquad \beta=\delta_v/\delta_w.
+\]
+Then $\alpha,\beta>0$, $\alpha+\beta=1$, and
+\begin{equation}
+ F_v^\pm=\alpha F_u^\pm+\beta F_w^\pm.
+ \label{eq:paired-addition}
+\end{equation}
+If $v=uw$, put $\delta_v=\delta_u\delta_w$ and compute
+\begin{align}
+ F_v^+&=\tfrac12(F_u^+F_w^++F_u^-F_w^-),\nonumber\\
+ F_v^-&=\tfrac12(F_u^+F_w^-+F_u^-F_w^+).
+ \label{eq:paired-multiplication}
+\end{align}
+Expanding these formulas proves \eqref{eq:paired-invariant}.  There are only
+a constant number of operations per homogeneous gate.  Negative scalars in
+the original circuit are constant inputs and cause no difficulty.  Shared
+subcircuits remain shared.  Zero components may be dropped or kept with their
+assigned homogeneous degree.
+
+At the output take $\epsilon_0=\delta_{\rm out}$.  For smaller $\epsilon$,
+\[
+ L^d+\epsilon f=
+ (\epsilon/\epsilon_0)F_{
+ \rm out}^++(1-\epsilon/\epsilon_0)L^d.
+\]
+The additional power costs $O(N+\log(d+1))$ gates, or can be obtained as
+$(F_{\rm out}^++F_{\rm out}^-)/2$.  All coefficients used are nonnegative.
+
+Conversely, from a circuit for $G=L^d+\epsilon f$ compute
+$f=\epsilon^{-1}(G-L^d)$ using $O(N+\log(d+1))$ additional ordinary gates.
+This proves the lower inequality.
+\end{proof}
+
+This is a homogeneous consequence of the epsilon-sensitive framework of
+\cite{Hrubes2020}; the paired proof is included to make sharing, constants and
+the quantifier on $\epsilon$ explicit.  It does not claim a new separation.
+
+Complex realizations do not invalidate the bridge for a real output.  Replace
+every complex gate value by its real and imaginary parts.  Multiplication uses
+\[
+ (a+ib)(c+id)=(ac-bd)+i(ad+bc),
+\]
+so $C_{\mathbb R}(f)\le O(C_{\mathbb C}(f))$.  The real and imaginary parts of
+the original constants remain permitted scalar constants.
+
+\begin{corollary}[A valid inequality for arbitrary regular cubic states]
+\label{cor:robust-nu}
+There is an absolute $C_1>0$ such that every real homogeneous $f$ satisfies
+\begin{equation}
+ \mathfrak m(f)\le C_1(N+\nu(f)+1)^4(d+1)^4.
+ \label{eq:robust-state-upper}
+\end{equation}
+Consequently,
+\begin{equation}
+ \nu(f)\ge
+ \left[\left(\frac{\mathfrak m(f)}{C_1(d+1)^4}\right)^{1/4}
+ -N-1\right]_+.
+ \label{eq:robust-state-lower}
+\end{equation}
+Here $\nu$ may use complex potentials and auxiliary states.
+\end{corollary}
+
+\begin{proof}
+Combine the regular-state simulation
+$C_{\mathbb C}(f)=O((N+\nu(f)+1)^4(d+1)^2)$, the real-pair simulation,
+and Proposition~\ref{prop:robust-simulation}.  The additive $O(N+1)$ term is
+absorbed in the displayed bound.  Rearrangement proves the second statement.
+\end{proof}
+
+For $R_{n,k}$ this uses $N=n^2$ and $d=k$.  Thus a superpolynomial lower
+bound on $\mathfrak m(R_{n,\lceil\log_2n\rceil})$ would give the desired
+superpolynomial state lower bound.  Polynomial-size determinant families pass
+this test automatically.  The inequality is valid for arbitrary sharing and
+cancellation, but no independent estimate of its left side is obtained here:
+\eqref{eq:robust-equivalence} explains why simply renaming that quantity would
+not solve the problem.
+
+Two details are decisive.  First, the required lower bound must hold for
+\emph{every} positive $\epsilon$.  Existing epsilon-sensitive hierarchy
+separations, for example \cite{ChattopadhyayEtAl2022}, impose a positive
+lower threshold on $\epsilon$ for their particular polynomial families.
+Such a statement does not cover the unknown circuit-dependent $\epsilon_0$
+above.  Second, $L^k+\epsilon R_{n,k}$ has exactly the full homogeneous support
+of the cheap power $L^k$ for all $\epsilon>0$.  A support-only statistic cannot
+detect the needed difference; it must be sensitive to coefficient structure
+arbitrarily close to that power.
+
+\subsection{The exact strength of balanced support covers}
+
+Let $\mathcal M_{n,k}$ be the matching monomials of $R_{n,k}$, and set
+\[
+ T_{n,k}=|\mathcal M_{n,k}|=\binom nk^2k!.
+\]
+Fix $a+b=k$ with $a,b\ge1$.  A positive product rectangle is
+$\operatorname{supp}(FG)$, where $F,G$ are nonzero homogeneous polynomials
+of degrees $a,b$ with nonnegative coefficients, and
+$\operatorname{supp}(FG)\subseteq\mathcal M_{n,k}$.  This definition records
+only support; it does not demand a coefficientwise decomposition of $R_{n,k}$.
+
+\begin{proposition}[Largest matching rectangle]
+\label{prop:rectangle-max}
+Define
+\[
+ q(n,k,a)=\max_{0\le r\le n}
+ \frac{\binom ra\binom{n-r}b}{\binom nk},
+\]
+where invalid binomial coefficients are zero.  Then
+\begin{equation}
+ \max_{F,G}\frac{|\operatorname{supp}(FG)|}{T_{n,k}}
+ =\frac{q(n,k,a)^2}{\binom ka}.
+ \label{eq:rectangle-exact}
+\end{equation}
+The maximum defining $q$ is attained at
+$r_* =\lfloor a(n+1)/k\rfloor$; when $a(n+1)/k$ is an integer, $r_*-1$
+is also a maximizer.
+\end{proposition}
+
+\begin{proof}
+All factor monomials are themselves matchings.  The unions of row vertices
+used by $F$ and by $G$ are disjoint: otherwise some pair of factor monomials
+would reuse a row and produce a forbidden monomial with positive coefficient.
+The same argument applies to column vertices.  If $F$ uses $r$ rows and $c$
+columns, the two support sizes are therefore at most
+\[
+ \binom ra\binom ca a!,\qquad
+ \binom{n-r}b\binom{n-c}b b!.
+\]
+Products are distinct because their row supports separate the two factors.
+The upper bound is attained by complete matching polynomials on complementary
+rectangular submatrices.  Divide their product by $T_{n,k}$ and maximize over
+$r,c$ independently to obtain \eqref{eq:rectangle-exact}.
+Finally, the ratio of successive nonzero values of
+$\binom ra\binom{n-r}b$ is
+\[
+ \frac{r+1}{r+1-a}\frac{n-r-b}{n-r}.
+\]
+It is at least one exactly when $r\le a(n+1)/k-1$, proving the assertion
+about the maximizer.
+\end{proof}
+
+\begin{proposition}[Matching support has a small balanced cover]
+\label{prop:rectangle-cover}
+Let $\theta(n,k,a)$ be the minimum number of these rectangles covering
+$\mathcal M_{n,k}$.  Put $p=a/k$ and
+$\rho_{k,a}=\binom ka p^{2a}(1-p)^{2b}$.  Then
+\begin{equation}
+ \frac{\binom ka}{q(n,k,a)^2}
+ \le\theta(n,k,a)
+ \le\left\lceil\frac{\log T_{n,k}+1}{\rho_{k,a}}\right\rceil.
+ \label{eq:rectangle-cover}
+\end{equation}
+For $k/3\le a\le2k/3$, in particular,
+\begin{equation}
+ 2^{\Omega(k)}\le\theta(n,k,a)
+ \le O(2^k k^2\log(n+1)).
+ \label{eq:rectangle-log-barrier}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The lower bound follows from Proposition~\ref{prop:rectangle-max}.  For the
+upper bound color every row and every column independently red with
+probability $p$, blue otherwise.  Use the product of the complete degree-$a$
+matching polynomial on the red--red submatrix and the degree-$b$ matching
+polynomial on the blue--blue submatrix.  A fixed matching is covered precisely
+when $a$ edges have two red endpoints and $b$ edges have two blue endpoints.
+Its probability is exactly $\rho_{k,a}$, since all endpoints are distinct.
+With $s$ independent cuts, a union bound bounds the probability that any
+matching is missed by
+\[
+ T_{n,k}(1-\rho_{k,a})^s\le T_{n,k}e^{-s\rho_{k,a}}.
+\]
+The stated choice makes this less than one, proving existence of a cover.
+
+The binomial probability at its mode $a=kp$ is at least $1/(k+1)$, giving
+$\binom ka\ge e^{kH(p)}/(k+1)$, where
+$H(p)=-p\log p-(1-p)\log(1-p)$.  Therefore
+\[
+ \rho_{k,a}\ge\frac{e^{-kH(p)}}{k+1}
+ \ge\frac{2^{-k}}{k+1},\qquad
+ \log T_{n,k}\le2k\log n.
+\]
+The lower estimate uses $q\le1$ and the balanced binomial coefficient.
+\end{proof}
+
+A monotone circuit for a homogeneous output has homogeneous useful gates after
+pruning: two distinct degrees at a useful gate would both propagate through a
+positive context to the output.  Such a circuit yields $O(s+1)$ positive products with a factor
+degree in $[k/3,2k/3]$: cut the gates in that degree range, expand the remaining
+nonnegative expression in the cut-gate variables, and group each monomial by
+one cut variable it contains.  Every parse tree meets such a gate, as seen by
+following its largest-degree child until its degree first falls below $2k/3$.
+Thus the corresponding cover number is a valid circuit lower-bound
+relaxation.  But at $k=\lceil\log_2n\rceil$,
+\eqref{eq:rectangle-log-barrier} bounds this relaxation by
+$O(n(\log n)^3)$.  This conclusion concerns the cover relaxation only; it
+does not bound true monotone circuit complexity or the costs of its factors.
+
+There is even an exact averaging identity, with the notation for the random
+cut used above:
+\begin{equation}
+ R_{n,k}=\rho_{k,a}^{-1}
+ \mathbb E\!\left[
+ R_{U_{\rm red},V_{\rm red},a}
+ R_{U_{\rm blue},V_{\rm blue},b}\right].
+ \label{eq:cut-average}
+\end{equation}
+It follows by checking the coefficient of each matching.  The small covering
+family need not realize this expectation: covering gives positive
+multiplicity, whereas \eqref{eq:cut-average} needs exactly the same weighted
+multiplicity for every matching.  No small exact quadrature is inferred.
+
+\begin{remark}[A sharp degree-two calibration]
+Already at $k=2$ the support cover above has size $O(\log n)$, whereas any
+exact expression $R_{n,2}=\sum_{s=1}^q\ell_s m_s$ as a sum of products of
+linear forms requires $q\ge n^2/2$, even over $\mathbb C$ with signed
+coefficients.  Indeed, indexing variables by edges,
+\[
+ \nabla^2R_{n,2}=(J_n-I_n)\otimes(J_n-I_n)
+\]
+has rank $n^2$ for $n\ge2$, since $J_n-I_n$ has eigenvalues $n-1$ and $-1$.
+The Hessian of each product $\ell_s m_s$ has rank at most two.  Nevertheless
+$\nu(R_{n,2})=0$ under the usual convention allowing no auxiliary variables:
+take the quadratic polynomial itself as the potential.  Exact decomposition
+counts, support covers, and auxiliary-state counts are three different costs.
+\end{remark}
+
+\subsection{An exact row-cut rank and its restricted-model lower bound}
+
+Split the rows into $U$ of size $m$ and $V$ of size $n-m$, with
+$k\le\min(m,n-m)$.  For any polynomial $f$, its coefficient matrix
+$\operatorname{CM}_{U|V}(f)$ is indexed by monomials in the two variable sets;
+an entry is the coefficient of the product of its row and column monomials.
+Only finitely many entries are nonzero.
+
+\begin{lemma}[Subset disjointness rank]
+\label{lem:rowcut-disjointness}
+If $a+b\le n$, the matrix
+\[
+ D_{a,b}^{(n)}[A,B]=\mathbf1[A\cap B=\varnothing],
+ \qquad |A|=a,\quad |B|=b,
+\]
+has rank $\binom n{\min(a,b)}$ over a field of characteristic zero.
+\end{lemma}
+
+\begin{proof}
+By transposition assume $a\le b$.  Complementing $B$ gives the inclusion
+matrix from $a$-sets to $c=n-b$ sets, with $a\le c\le n-a$.  Suppose
+\begin{equation}
+ \sum_{A\subseteq C,\ |A|=a}u_A=0\qquad\text{for every }|C|=c.
+ \label{eq:rowcut-null}
+\end{equation}
+Induct on $a$, starting with the immediate case $a=0$.  For distinct $i,j$,
+subtract the equations for $C=T\cup\{i\}$ and $T\cup\{j\}$, with $T$ a
+$(c-1)$-set avoiding both.  This gives
+\[
+ \sum_{B\subseteq T,\ |B|=a-1}
+ (u_{B\cup\{i\}}-u_{B\cup\{j\}})=0.
+\]
+The induction applies on $n-2$ elements because
+$a-1\le c-1\le(n-2)-(a-1)$.  Thus every difference is zero.  Single-element
+exchanges connect all $a$-sets, so all $u_A$ equal one constant $u$.
+Equation~\eqref{eq:rowcut-null} now gives $\binom ca u=0$, hence $u=0$.
+The rows are independent.  This is the relevant case of the classical
+inclusion-rank theorem of Gottlieb~\cite{Gottlieb1966}.
+\end{proof}
+
+\begin{proposition}[Complete row-cut coefficient rank]
+\label{prop:rowcut-rank}
+Under the stated row-size condition,
+\begin{equation}
+ \operatorname{rank}\operatorname{CM}_{U|V}(R_{n,k})
+ =\sum_{a=0}^k\binom n{\min(a,k-a)}.
+ \label{eq:rowcut-rank}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Homogeneity splits the matrix into blocks of degree $a$ on the left and
+$k-a$ on the right.  Invalid matching monomials give zero rows or columns.
+For valid monomials, row disjointness across $U,V$ is automatic, and their
+union is a matching exactly when their used column sets are disjoint.  Every
+column set of the relevant size is realized, since both row blocks have at
+least $k$ rows.  Deleting duplicate rows and columns leaves
+$D_{a,k-a}^{(n)}$ and does not change rank.  Apply
+Lemma~\ref{lem:rowcut-disjointness} and sum the block ranks.
+\end{proof}
+
+Any row-oblivious algebraic branching program reading the rows in order has,
+at a cut of width $w$, a factorization
+\[
+ f(X_U,X_V)=\sum_{j=1}^w p_j(X_U)q_j(X_V).
+\]
+Therefore its width is at least \eqref{eq:rowcut-rank}.  The same conclusion
+holds for an ordinary read-once oblivious ABP whose variable order keeps rows
+contiguous.  For $r=\lfloor k/2\rfloor$ and $k=\lceil\log_2n\rceil$ this gives
+\begin{equation}
+ w\ge\binom nr\ge(n/r)^r
+ =\exp(\Omega((\log n)^2)).
+ \label{eq:row-oblivious-lower}
+\end{equation}
+This is an actual lower bound, with an essential restriction on the model.
+
+For a precise calibration, in a $2n\times2n$ matrix define
+\begin{equation}
+ P_{n,r}=e_r(X_{11}X_{n+1,n+1},\ldots,X_{nn}X_{2n,2n}).
+ \label{eq:paired-diagonal-calibration}
+\end{equation}
+It is homogeneous of degree $2r$, multilinear in every row and column, and
+has nonnegative coefficients.  Its coefficient matrix across the first and
+last $n$ rows is the identity on $r$-subsets, hence has rank $\binom nr$.
+Yet the recurrence
+\[
+ E_{i,j}=E_{i-1,j}+X_{ii}X_{n+i,n+i}E_{i-1,j-1},
+ \quad E_{i,0}=1,\quad E_{0,j}=0\ (j>0),
+\]
+uses $O(nr)$ gates to compute $P_{n,r}$, and therefore
+$\nu(P_{n,r})=O(nr)$.  For odd degree one may multiply by an extra diagonal
+variable.  Even within row- and column-multilinear polynomials, the large
+rank in \eqref{eq:row-oblivious-lower} need not require many shared nonlinear
+states.
+
+\begin{remark}[A recent calibration at logarithmic degree]
+The separation between ordinary monotone and unrestricted size can be much
+stronger still.  Let $G$ be a bounded-degree expander on $q^2$ bit positions,
+divided into $q$ blocks $B_i$ of size $q$.  With $N=q2^q$ variables $x_{i,b}$,
+define
+\[
+ Q_G=\sum_{a\in\{0,1\}^{q^2}}
+ \left(\sum_{\{u,v\}\in E(G)}a_ua_v-1\right)^2
+ \prod_{i=1}^q x_{i,a|_{B_i}}.
+\]
+Its coefficients are nonnegative and its degree is $q=\Theta(\log N)$.
+Expanding the square reduces it to $O(|E(G)|^2)$ terms.  Each term fixing a
+set $T$ of at most four bit positions factors as
+\[
+ \sum_a\left(\prod_{u\in T}a_u\right)\prod_i x_{i,a|_{B_i}}
+ =\prod_i\left(\sum_{b\in\{0,1\}^q}
+ \prod_{u\in T\cap B_i}b_u\,x_{i,b}\right).
+\]
+Thus it has a $\Sigma\Pi\Sigma$ circuit of size $O(Nq^4)$.  The expander
+polynomial lower bound of Cavalar et al.~\cite{CavalarEtAl2025},
+Corollary 2.8, implies $C_+(Q_G)\ge2^{\Omega(q^2)}$: substitute each
+$x_{i,b}$ by the product of its $q$ separate bit-choice variables to obtain
+their ungrouped polynomial, at additional monotone cost $O(Nq)$.  For large
+$q$, subtracting that cost from $2^{c q^2}$ preserves the bound.  Hence
+$C_+(Q_G)=N^{\Omega(\log N)}$ while its unrestricted size is polynomial.
+The cited expander lower bound is an external theorem; the grouping and size
+transfer are displayed here.  This calibration explains why even a strong
+ordinary monotone lower bound would not replace the all-$\epsilon$ task in
+\eqref{eq:robust-state-lower}.
+\end{remark}
+
+% END sections/05_robust
+
+% BEGIN sections/06_outlook
+\section{The remaining step, with its quantifiers exposed}
+\label{sec:outlook}
+
+\subsection{What has and has not closed}
+
+The results fit into four logically distinct groups.
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.23\textwidth}>{\raggedright\arraybackslash}p{.36\textwidth}>{\raggedright\arraybackslash}p{.32\textwidth}}
+\toprule
+Object & Established statement & What it does not establish\\
+\midrule
+Sign-determinant quadrature
+& Exact measurement count \(n^{\Omega(\log n)}\), even with complex weights
+& A lower bound for arbitrary nonlinear postprocessing or shared circuits\\[3pt]
+Graph contraction and balanced partition rank
+& A \(2^{O(k)}\) reduction and an all-circuit cost inequality
+& A superpolynomial mixed-partition rank for the proposed patterns\\[3pt]
+Epsilon-sensitive monotone complexity
+& A polynomial equivalence with ordinary arithmetic cost, including arbitrary constants
+& An independent estimate for \(R_{n,k}\), uniformly over all positive epsilon\\[3pt]
+Derivative, apolar and cut information
+& Exact high-rank formulas and explicit cheap calibrations
+& A universal state lower bound from those data alone\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In particular, the report does not prove
+\(\nu(R_{n,\lceil\log_2n\rceil})=n^{\omega(1)}\).
+This is a mathematical gap, not a missing constant or a remaining
+finite computation. The current unconditional upper class remains
+\(\VNP\cap\mathrm{VQP}\), and the previous transfer
+\(\eta(n,k)\ge\nu(R_{n,k})/(k+1)\) remains valid.
+
+The weighted homomorphism expansion in
+\eqref{eq:rook-log-certified-upper} sharpens the quantitative upper
+calibration to
+\[
+ \size(Q_n)\le 2^{(13/75+o(1))(\log_2 n)^2},
+ \qquad
+ \operatorname{DQ}(n,\ell(n))
+       \ge 2^{(1/2+o(1))(\log_2 n)^2}.
+\]
+The first bound imports a stated graph-theoretic treewidth estimate;
+its weighted polynomial reduction is proved here. The second bound
+concerns the specified sign-determinant representation. Their different
+leading exponents show concretely that this representation can require
+more measurements than the number of gates in an available unrestricted
+circuit. The comparison persists on the squared input by the
+polynomial-cost substitutions in Section~\ref{sec:quadrature}.
+More quantitatively, these estimates rule out any universal transfer
+\[
+ \nu(R_{n,k})\ge
+ \frac{\operatorname{DQ}(n,k)^\alpha}{2^{O(k)}n^{O(1)}}
+ \quad\text{with a fixed }\alpha>\frac{26}{75},
+\]
+because its logarithmic leading exponent would exceed the certified
+upper exponent \(13/75\). They do not rule out all smaller-power
+transfers; none of those is proved here either.
+
+\subsection{The most sharply specified next target}
+
+A useful next theorem would concern the exact tensor
+\[
+ T_{H,n}=\sum_{\phi:V(H)\to[n]}
+                 \prod_{e=uv\in E(H)}X^{(e)}_{\phi(u),\phi(v)}
+\]
+for a bounded-degree bipartite pattern \(H=H_k\) with \(k\) edges.
+A constant-degree expansion hypothesis ensures
+\[
+ \operatorname{rank}\operatorname{Flat}_S(T_{H_k,n})
+      =n^{|\partial_{H_k}S|}\ge n^{c k}
+ \qquad(k/3\le|S|\le2k/3),
+\]
+but the all-cuts counterexample shows why this calculation is only a
+necessary diagnostic. The desired statement is instead
+\begin{equation}\label{eq:outlook-mixed}
+ T_{H_k,n}=\sum_{j=1}^{r} A_j(X^{S_j})B_j(X^{S_j^c}),
+ \quad k/3\le|S_j|\le2k/3
+ \quad\Longrightarrow\quad r=n^{\omega(1)}
+\end{equation}
+when \(k=\Theta(\log n)\). The field is \(\C\); the cuts \(S_j\),
+factor coefficients, and factors themselves are arbitrary. Neither
+positivity nor a common cut may be inserted into the conclusion.
+
+The cost of a hypothetical proof is already accounted for. Put
+\(m=\max(kn,2^k,2)\); for \(k=O(\log n)\), this is polynomial in \(n\).
+Equations \eqref{eq:bpr-state-cost} and \eqref{eq:q-to-rook} give
+\begin{equation}\label{eq:final-cost-chain}
+ \operatorname{bpr}(T_{H_k,n})
+ \le C\,2^k B_{H_k}(k+1)^4
+       \bigl((kn)^2+(k+1)\nu(Q_m)+1\bigr)^4 .
+\end{equation}
+Because \(2^kB_{H_k}\le2^{4k-1}=n^{O(1)}\), a
+superpolynomial lower bound in \eqref{eq:outlook-mixed} would force a
+superpolynomial lower bound for \(\nu(Q_m)\). The transfer to the
+completion problem would then cost only another factor
+\(\ell(m)+1\). It would suffice to establish such lower bounds along
+an infinite sequence of indices to rule out one polynomial size bound
+for the entire family.
+
+This route suggests a concrete compatibility question. Each nonzero
+coefficient of \(T_{H,n}\) enforces the same vertex label on all incident
+edges. A summand with one cut can meet these constraints using boundary
+information; a sum can choose a different cut in every term and can
+cancel inconsistent coefficients. One must prove that these varying
+cuts cannot collectively implement the vertex equalities cheaply.
+The exact equalities, not just the dimensions of their marginal spaces,
+are the information still available after the fixed-cut calibrations.
+
+Equation \eqref{eq:outlook-mixed} is a research target, not a proved
+consequence of expansion. A proof would already have major circuit
+lower-bound consequences. Its appeal is that the target, the allowed
+decompositions, and the cost transfer are now explicit.
+
+\subsection{An alternative route that must retain all positive epsilon}
+
+The second candidate is
+\[
+ \inf_{\epsilon>0}
+ C_+\!\left((\sum_{i,j}X_{ij})^k+\epsilon R_{n,k}\right)
+       =n^{\omega(1)}
+ \qquad(k=\lceil\log_2n\rceil).
+\]
+The infimum can be written as a minimum because gate counts are integers.
+The state-cost inequality in Section~\ref{sec:robust} is already sufficient.
+What remains is a numerical monotone lower bound that detects the
+matching coefficient perturbation however small its positive amplitude.
+The entire support is that of the power, and that power is cheap.
+A lower bound for the unperturbed \(R_{n,k}\), or for epsilon above a
+specified threshold, does not settle this statement.
+
+This formulation is useful as a test of a proposed coefficient invariant:
+does it survive adding a dense, cheaply generated background and scaling
+the signal by an arbitrarily small constant? It is not an independent
+simplification merely to give this complexity measure a name.
+
+\subsection{What the exact quadrature result teaches}
+
+The sign-determinant construction makes many matching terms cheap at once,
+but every pair of nearby permutations contributes to one common moment
+system. Exactness forces
+\[
+ V\operatorname{diag}(w)V^{\mathsf T}=I_D.
+\]
+The identity matrix is large for a reason tied to all pairs simultaneously,
+and its rank bounds the number of permitted measurements. This is a
+successful example of a joint compatibility lower bound.
+
+There are two essential qualifications. First, an arbitrary arithmetic
+circuit need not factor its responses through this evaluation matrix.
+Second, constant coefficient error destroys the large exact-rank
+obstruction, as quantified by
+\[
+ q\ge\frac{D}{1+(D-1)\epsilon^2/4}.
+\]
+To transfer this proof idea, one would need a cost-controlled common
+response factorization for every permitted nonlinear realization, together
+with a normalization that cannot be evaded by free constants or nonlinear
+reuse. No such factorization is established in this report. Declaring
+the finite state count to be the rank of a response space would contradict
+the determinant and low-order calibrations.
+
+\subsection{A disciplined next round}
+
+A focused continuation should begin with the mixed-cut decompositions of
+the specific graph contractions, and treat the following as mandatory
+mathematical tests:
+\begin{enumerate}
+\item Verify that the proposed quantity is bounded for an arbitrary
+balanced product, including products using cuts unrelated to the target
+cut.
+\item Verify the bound for sums with arbitrary complex coefficients;
+a termwise positivity argument is not sufficient.
+\item Estimate the quantity on the common vertex-label tensor itself,
+using more than its individual flattening ranks.
+\item Substitute the resulting estimate into
+\eqref{eq:final-cost-chain} before claiming an auxiliary-state lower bound.
+Keep the losses \(2^{O(k)}\), \(k+1\), and the ambient variable count.
+\end{enumerate}
+The inexpensive all-cuts polynomial in
+Theorem~\ref{thm:all-cuts-countermodel}, the determinant coefficient
+\(E_{n,k}\), and the same-degree sparse subpermanent comparator should
+remain explicit calibration cases. These tests do not rule out joint
+structure methods. They identify exactly which information and cost
+control a successful such method still has to add.
+
+
+% END sections/06_outlook
+
+\appendix
+% BEGIN sections/07_jucys
+\section{A linear-degree spectral completion for the earlier \texorpdfstring{\(\eta\)}{eta} problem}
+\label{app:jucys}
+
+The present round focuses on \(Q_n\), but the literature review and
+representation-theoretic audit also give a useful improvement of the
+previous completion construction. It is recorded here so that the
+improvement is not lost or confused with a circuit upper bound.
+
+Let \(e\) be the identity element in \(\Q[S_n]\), and let
+\[
+ \mathsf J_n=\sum_{i=1}^{n-1}(i\,n)
+\]
+be the last Jucys--Murphy element. For \(1\le k\le n-1\), set
+\begin{equation}\label{eq:jucys-filter}
+ P_{n,k}(z)=
+ \prod_{h=1}^k\frac{z-(n-h-1)}{h}
+ \prod_{c=-k}^{k-2}\frac{z-c}{n-1-c}.
+\end{equation}
+Empty products are one; define \(P_{n,0}=1\) separately.
+
+\begin{theorem}[A short noncentral spectral filter]\label{thm:jucys}
+For \(0\le k\le n-1\), put
+\[
+ w_\sigma=n!\,[\sigma]P_{n,k}(\mathsf J_n),\qquad
+ G_{n,k}(X)=\sum_{\sigma\in S_n}w_\sigma
+                         \prod_iX_{i,\sigma(i)}.
+\]
+Then \(G_{n,k}\in\HH_{n,k}\). For \(k\ge1\), the filter degree is
+\(3k-1\), and every permutation with nonzero weight moves at most
+\(\min(n,3k)\) labels. The coefficients are rational and are invariant
+under conjugation by \(S_{n-1}\), fixing label \(n\).
+Centrality in the whole \(S_n\) is not asserted.
+\end{theorem}
+\begin{proof}
+We spell out the representation input and the resulting marginal
+equations. In the Young branching basis of an irreducible module
+indexed by \(\lambda\vdash n\), \(\mathsf J_n\) acts diagonally with
+eigenvalue equal to the content \(j-i\) of the removable box occupied
+by \(n\). This is the standard Young--Jucys--Murphy spectral theorem
+\cite{VershikOkounkov2005}.
+
+The recurrence explains the normalization directly. Let
+\(\mathsf J_m=\sum_{i<m}(i\,m)\) and \(s_m=(m\,m+1)\); then
+\[
+ \mathsf J_{m+1}=s_m\mathsf J_m s_m+s_m.
+\]
+On the two tableaux differing by an admissible exchange of \(m,m+1\),
+write their contents as \(a,b\) and \(\delta=b-a\). Young's
+orthogonal form gives
+\[
+ s_m=\begin{pmatrix}
+  1/\delta&\sqrt{1-\delta^{-2}}\\
+  \sqrt{1-\delta^{-2}}&-1/\delta
+ \end{pmatrix},\qquad
+ \mathsf J_m=\diag(a,b).
+\]
+Multiplying these matrices in the recurrence gives \(\diag(b,a)\).
+The off-diagonal entry vanishes because
+\[
+ \sqrt{1-\delta^{-2}}\bigl((a-b)/\delta+1\bigr)=0.
+\]
+If the exchange is not admissible, \(\delta=\pm1\) and the same
+calculation is one-dimensional. Starting with \(\mathsf J_1=0\)
+recovers the content rule.
+
+The permutation representation on ordered injective \(k\)-tuples is
+\(\operatorname{Ind}_{S_{n-k}}^{S_n}\one\). By the branching rule its
+irreducible constituents are precisely those \(\lambda\) with
+\(\lambda_1\ge n-k\): a sequence of \(k\) box removals must leave the
+single row \((n-k)\), and this is possible exactly when that row is
+contained in \(\lambda\). This is also the representation underlying
+the usual \(k\)-wise permutation marginal space
+\cite[Section 3.4]{KLP2017}.
+
+Consider a nontrivial such constituent, and write
+\(\lambda=(n-h,\mu)\), where \(1\le h\le k\) and \(|\mu|=h\).
+A removable box in the first row has content \(n-h-1\).
+For a removable box \((i,j)\) below the first row, we have
+\[
+ -h\le j-i\le h-2.
+\]
+Indeed \(i\le h+1\), \(j\ge1\), \(i\ge2\), and \(j\le h\).
+Thus every eigenvalue of \(\mathsf J_n\) on this constituent is a
+root of \eqref{eq:jucys-filter}. The whole constituent, rather than
+one chosen vector in it, is killed.
+
+On the trivial representation \((n)\), the content is \(n-1\).
+None of the displayed denominators vanishes when \(k\le n-1\), and
+\(P_{n,k}(n-1)=1\). Therefore \(P_{n,k}(\mathsf J_n)\) acts on the
+ordered-tuple representation exactly as the averaging projector
+\((n!)^{-1}\sum_{\sigma\in S_n}\sigma\).
+For any ordered distinct row tuple \((i_1,\ldots,i_k)\) and column
+tuple \((j_1,\ldots,j_k)\), comparison of their matrix entry gives
+\[
+ \sum_{\sigma:\,\sigma(i_a)=j_a\ \forall a}w_\sigma=(n-k)!.
+\]
+Summing extensions gives the lower-order marginals as well. These
+are precisely the conditions defining \(\HH_{n,k}\).
+
+There are \(k+(2k-1)=3k-1\) linear factors. A word of length \(d\) in
+star transpositions \((i\,n)\) moves only \(n\) and at most \(d\)
+other labels, hence at most \(d+1\) points. This proves the support
+bound for the polynomial in \(\mathsf J_n\).
+Finally, conjugation by a permutation fixing \(n\) merely permutes
+the star transpositions, proving the stated invariance.
+For \(k=0\), \(G_{n,0}=n!\prod_iX_{ii}\) has the required value on
+rank-one matrices directly.
+\end{proof}
+
+The preceding round's central transposition filter used degree
+\((k^3+2k)/3\) and permitted \(O(k^3)\) moved labels. The new filter
+reduces that particular support radius to \(3k\) at the cost of
+distinguishing one label. Neither support estimate by itself yields
+a \(2^{O(k)}n^{O(1)}\) generating circuit. Naive enumeration of
+permutations with at most \(3k\) moved labels still costs \(n^{O(k)}\).
+In particular the theorem does not prove polynomial
+\(\eta(n,\ell(n))\), and it does not close the reverse logarithmic
+cost transfer from \(Q\) to \(\eta\).
+
+% END sections/07_jucys
+
+% BEGIN sections/08_bibliography
+\begin{thebibliography}{99}
+\raggedright
+\addcontentsline{toc}{section}{References}
+
+\bibitem{Valiant1979}
+L. G. Valiant.
+Completeness classes in algebra.
+\emph{STOC}, 249--261, 1979.
+\href{https://doi.org/10.1145/800135.804419}{doi:10.1145/800135.804419}.
+
+\bibitem{BE2019}
+M. Bl\"aser and C. Engels.
+Parameterized Valiant's Classes.
+\emph{IPEC 2019}, Article 3.
+\href{https://doi.org/10.4230/LIPIcs.IPEC.2019.3}{doi:10.4230/LIPIcs.IPEC.2019.3};
+extended version \href{https://arxiv.org/abs/1907.12287}{arXiv:1907.12287}.
+
+\bibitem{Curticapean2021}
+R. Curticapean.
+A full complexity dichotomy for immanant families.
+2021.
+\href{https://arxiv.org/abs/2102.04340}{arXiv:2102.04340}.
+
+\bibitem{Gottlieb1966}
+D. H. Gottlieb.
+A certain class of incidence matrices.
+\emph{Proceedings of the American Mathematical Society} 17 (1966), 1233--1237.
+\href{https://doi.org/10.1090/S0002-9939-1966-0204305-9}{doi:10.1090/S0002-9939-1966-0204305-9}.
+
+\bibitem{Shafiei2013}
+M. (S.) Shafiei.
+Apolarity for determinants and permanents of generic matrices.
+2013 version.
+\href{https://arxiv.org/abs/1212.0515}{arXiv:1212.0515}.
+
+\bibitem{LaubenbacherSwanson2000}
+R. Laubenbacher and I. Swanson.
+Permanental ideals.
+\emph{Journal of Symbolic Computation} 30 (2000), 195--205.
+\href{https://arxiv.org/abs/math/9812112}{arXiv:math/9812112}.
+
+\bibitem{BrandPratt2020}
+C. Brand and K. Pratt.
+An Algorithmic Method of Partial Derivatives.
+2020.
+\href{https://arxiv.org/abs/2005.05143}{arXiv:2005.05143}.
+
+\bibitem{GodsilGutman1981}
+C. D. Godsil and I. Gutman.
+On the theory of the matching polynomial.
+\emph{Journal of Graph Theory} 5 (1981), 137--144.
+\href{https://doi.org/10.1002/jgt.3190050203}{doi:10.1002/jgt.3190050203}.
+
+\bibitem{Amini2019}
+N. Amini.
+Spectrahedrality of hyperbolicity cones of multivariate matching polynomials.
+\emph{Journal of Algebraic Combinatorics} 50 (2019), 165--190.
+\href{https://doi.org/10.1007/s10801-018-0848-9}{doi:10.1007/s10801-018-0848-9}.
+
+\bibitem{CDM2017}
+R. Curticapean, H. Dell, and D. Marx.
+Homomorphisms Are a Good Basis for Counting Small Subgraphs.
+\emph{STOC 2017}.
+\href{https://doi.org/10.1145/3055399.3055502}{doi:10.1145/3055399.3055502};
+\href{https://arxiv.org/abs/1705.01595}{arXiv:1705.01595}.
+
+\bibitem{ScottSorkin2007}
+A. D. Scott and G. B. Sorkin.
+Linear-programming design and analysis of fast algorithms for Max 2-CSP.
+\emph{Discrete Optimization} 4 (2007), 260--287.
+\href{https://doi.org/10.1016/j.disopt.2007.08.001}{doi:10.1016/j.disopt.2007.08.001}.
+The treewidth consequence is used as stated in \cite[Theorem 4.2]{CDM2017}.
+
+\bibitem{BKW2026}
+C. Brand, P. Kaski, and J. Wang.
+Partition Rank and Algebraic Circuit Lower Bounds.
+\emph{ESA 2026}, Article 63, 1--13.
+\href{https://doi.org/10.4230/LIPIcs.ESA.2026.63}{doi:10.4230/LIPIcs.ESA.2026.63}.
+
+\bibitem{BrandEtAl2026}
+C. Brand, R. Curticapean, P. Kaski, B. Li, I. Orzel, T. Seppelt, and J. Wang.
+Beyond Bilinear Complexity: What Works and What Breaks with Many Modes?
+2026.
+\href{https://arxiv.org/abs/2602.11975}{arXiv:2602.11975}.
+
+\bibitem{DPS2026}
+A. Dawar, B. Pago, and T. Seppelt.
+Symmetric Algebraic Circuits and Homomorphism Polynomials.
+\emph{ITCS 2026}, Article 46.
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2026.46}{doi:10.4230/LIPIcs.ITCS.2026.46};
+extended version \href{https://arxiv.org/abs/2502.06740}{arXiv:2502.06740}.
+
+\bibitem{DwivediEtAl2026}
+P. Dwivedi, B. Pago, and T. Seppelt.
+Lower Bounds in Algebraic Complexity via Symmetry and Homomorphism Polynomials.
+\emph{STOC 2026}, 631--640.
+\href{https://doi.org/10.1145/3798129.3800779}{doi:10.1145/3798129.3800779};
+\href{https://arxiv.org/abs/2601.09343}{arXiv:2601.09343}.
+
+\bibitem{Hrubes2020}
+P. Hrube\v{s}.
+On \(\epsilon\)-sensitive monotone computations.
+\emph{Computational Complexity}, 2020.
+\href{https://doi.org/10.1007/s00037-020-00196-6}{doi:10.1007/s00037-020-00196-6};
+\href{https://users.math.cas.cz/~hrubes/PDFs/Epsilon.pdf}{author manuscript}.
+
+\bibitem{ChattopadhyayEtAl2022}
+A. Chattopadhyay, U. Ghosal, and P. Mukhopadhyay.
+Robustly Separating the Arithmetic Monotone Hierarchy via Graph Inner-Product.
+\emph{FSTTCS 2022}, Article 12, 1--20.
+\href{https://doi.org/10.4230/LIPIcs.FSTTCS.2022.12}{doi:10.4230/LIPIcs.FSTTCS.2022.12}.
+
+\bibitem{CavalarEtAl2025}
+B. P. Cavalar, T. Fabris, P. Mukhopadhyay, S. Srinivasan, and A. Yehudayoff.
+Negations are powerful even in small depth.
+\emph{ECCC TR25-219}, 2025.
+\href{https://eccc.weizmann.ac.il/report/2025/219/}{Electronic Colloquium on Computational Complexity}.
+
+\bibitem{VershikOkounkov2005}
+A. M. Vershik and A. Yu. Okounkov.
+A New Approach to the Representation Theory of the Symmetric Groups. II.
+2005 revised version.
+\href{https://arxiv.org/abs/math/0503040}{arXiv:math/0503040}.
+
+\bibitem{KLP2017}
+G. Kuperberg, S. Lovett, and R. Peled.
+Probabilistic existence of regular combinatorial structures.
+\emph{Geometric and Functional Analysis} 27 (2017), 919--972.
+\href{https://doi.org/10.1007/s00039-017-0416-9}{doi:10.1007/s00039-017-0416-9};
+\href{https://arxiv.org/abs/1302.4295}{arXiv:1302.4295}.
+
+\end{thebibliography}
+
+
+% END sections/08_bibliography
+
+\end{document}

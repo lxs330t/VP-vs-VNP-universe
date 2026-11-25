@@ -1,0 +1,3 @@
+PASS catalecticants R and E: all n<=5, all 0<=t<=k<=n; 55 parameter triples; exact finite-field ranks agree with characteristic-zero theorem.
+PASS Newton-circuit coefficient identity: n<=5, all k.
+PASS supported 2x2 square-zero example and every one-entry extension obstruction.

@@ -1,0 +1,102 @@
+\section{针对同一图目标的障碍：二倍成本使全部最低项平凡化}\label{sec:obstruction}
+本节是本轮最有约束力的否定结果。它不构造图目标的小电路；它证明某个拟用的下界量对任意实际精确实现都能被廉价归零。
+
+\subsection{一个二元对称性足够}
+暂取 $n=2^\ell$，令 $\bar a$ 是标签 $a$ 的逐位取反，定义
+\[
+g_eX^{(e)}_{a,b}=X^{(e)}_{\bar a,\bar b},\qquad
+g_S=\bigotimes_{e\in S}g_e.
+\]
+$g_S$ 是自伴随对合。因为 $\phi\mapsto\bar\phi$ 置换全部顶点赋值，
+\begin{equation}
+g_ET_{H,n}=T_{H,n}.\label{eq:target-symmetry}
+\end{equation}
+这一事实与扩张性无关。对一般 $n$，以 $a\mapsto n+1-a$ 替代逐位取反，下面的二倍状态定理仍成立；二进制假设只用于将 $g_T$ 写为前节所有编码位翻转的乘积。
+
+\begin{theorem}[同一精确目标的二倍状态对称化]\label{thm:twofold}
+设 $p\ne0$ 满足 $g_Ep=p$。如果 $p$ 有预算 $R$ 的相容流，则它有一个预算至多 $2R-2$ 的相容流，使每个最小两侧支持都满足
+\begin{equation}
+g_S\UU_S=\UU_S,\qquad
+g_{E\setminus S}\WW_S=\WW_S.\label{eq:support-equivariant}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\textbf{第一步：在同一有类型图上并行两个副本。}
+由相容流重构总状态数 $R$ 的 ABP，转移为 $B_{S,e}(X_e)$。真中间类型改成 $V_S\oplus V_S$，两份分别使用 $B_{S,e}(X_e)$ 和 $B_{S,e}(g_eX_e)$。源、汇仍各一维，源并行送入两份，汇将两份结果乘 $1/2$ 后相加。输出精确为 $(p+g_Ep)/2=p$，状态数为 $2(R-2)+2=2R-2$。当 $k=1$ 时直接平均线性边条目即可。
+
+令中间 $J_S$ 交换两份状态，源、汇上 $J=1$。它们都是自伴随对合，并满足
+\begin{equation}
+\widetilde B_{S,e}(g_eX_e)=J_{S+e}\widetilde B_{S,e}(X_e)J_S.\label{eq:equivariant-transition}
+\end{equation}
+从共同递推归纳得到
+\begin{equation}
+\widetilde u_S(g_SX)=J_S\widetilde u_S(X),\qquad
+\widetilde h_S(g_{E\setminus S}X)=\widetilde h_S(X)J_S.\label{eq:equivariant-responses}
+\end{equation}
+
+\textbf{第二步：保持等变性的双向语义压缩。}
+对任意当前程序，后向语义核是 $N_S=\{v:h_Sv=0\}$。令 $Q_S$ 为到 $N_S^\perp$ 的正交投影。压缩转移为
+\[
+B'_{S,e}=Q_{S+e}B_{S,e}\big|_{N_S^\perp},\qquad
+h'_S=h_S\big|_{N_S^\perp}.
+\]
+由于 $h_TQ_T=h_T$，有
+\[
+\sum_e h'_{S+e}B'_{S,e}
+=\sum_e h_{S+e}Q_{S+e}B_{S,e}\big|_{N_S^\perp}
+=h_S\big|_{N_S^\perp}=h'_S.
+\]
+反向归纳表明这些确实是新程序的后向响应。源、汇不被压缩，因为 $p\ne0$；输出保持不变。注意并没有假设每条原转移分别保持后向核。
+
+前向压缩类似：令 $A_S$ 是 $u_S$ 的全部系数向量的张成空间，投影到 $A_S$，转移改为 $P_{A_{S+e}}B_{S,e}|_{A_S}$。共同前向递推的和本来等于 $u_{S+e}\in A_{S+e}$，所以投影后仍等于它。输出也不变。
+
+交替这两种压缩。若某处不饱和，总维数严格下降，因此有限步终止。终止时前向系数向量张成整个状态空间，后向坐标多项式线性独立。两侧系数矩阵都满秩，故 $\rank\Flat_S(h_Su_S)=\dim V_S$。由 $F_S=h_Su_S$、$G_{S,e}=h_{S+e}B_{S,e}u_S$ 得到真正以最小支持定义的相容流。
+
+现在验证等变性不会丢失。式 \eqref{eq:equivariant-responses} 表明 $N_S$ 和 $A_S$ 都在 $J_S$ 下不变；$J_S$ 酉，故这些空间的正交补也不变。所有投影与包含均可与 $J_S$ 交织，压缩后的转移继续满足 \eqref{eq:equivariant-transition}。于是终止时仍有 \eqref{eq:equivariant-responses}。前向坐标多项式张成的 $\UU_S$ 以及后向坐标多项式张成的 $\WW_S$ 就满足 \eqref{eq:support-equivariant}。
+\end{proof}
+
+\subsection{所有局部初始项同时成为常数}
+\begin{corollary}[固定目标的最低项障碍]\label{cor:constant}
+对 $n=2^\ell$，任意预算 $R$ 的图目标相容流都可换为预算至多 $2R-2$ 的相容流，使前向来源空间 $\ZZ_T=\im\mu_T$ 及后向对应的所有压缩一致性行列式均满足
+\begin{equation}
+\boxed{\Delta_{\ZZ_T}(0)\ne0.}\label{eq:allconstant}
+\end{equation}
+因此它们的最低总次数全部为 0。
+\end{corollary}
+\begin{proof}
+在定理 \ref{thm:twofold} 的程序中，
+\[
+g_T\mathcal R_{T,e}=g_e\HH_e\otimes g_{T-e}\UU_{T-e}=\mathcal R_{T,e}.
+\]
+故 $g_T\ZZ_T=\ZZ_T$。而 $\mathcal K_T(0)=g_T$。若基矩阵为 $B_T$，写 $g_TB_T=B_TA_T$，则 $A_T^2=I$，所以
+\[
+\Delta_{\ZZ_T}(0)=
+\frac{\det(B_T^*g_TB_T)}{\det(B_T^*B_T)}
+=\det A_T\in\{1,-1\}.
+\]
+后向来源空间同样处理；零维情形按行列式 1 约定成立。
+\end{proof}
+
+更强地，每个来源 $\mathcal R_{T,e}$ 都在 $g_T$ 下不变。从这些来源各自的 $g_T$ 特征基的并集中抽取 $\ZZ_T$ 的基，则每个基向量 $b_a$ 满足 $g_Tb_a=\pm b_a$。因此定理 \ref{thm:wing-general} 的结论可以直接由
+\begin{equation}
+\tau=\mathrm{id},\qquad B_a=\emptyset,
+\qquad \langle b_a,g_Tb_a\rangle=\pm\|b_a\|^2\ne0\label{eq:trivial-matching}
+\end{equation}
+满足。所有坐标拥塞都为零。
+
+这不是因选错了一个规范基造成的假象。式 \eqref{eq:allconstant} 与基无关，式 \eqref{eq:trivial-matching} 进一步给出实际来源允许的基。配置点匹配的语义不能无损地改成任意复向量之间的重叠匹配。
+
+\subsection{目标终点本身的精确公式}
+令 $\Psi=T_{H,n}/\|T_{H,n}\|_2$。只重新排列半边因子，可写为
+\[
+\Psi=\bigotimes_{v\in V}\frac1{\sqrt n}\sum_{a\in[n]}|a\rangle^{\otimes\deg(v)}.
+\]
+当 $n=2^\ell$ 时，每个顶点因子是 $\ell$ 个二元 GHZ 张量的乘积。对 $W=\C\Psi$，
+\begin{equation}
+\boxed{\Delta_W(z)=
+\prod_{v\in V}\prod_{b=1}^{\ell}
+\left(1+\prod_{h\ni v}z_{h,b}\right).}\label{eq:endpoint-kernel}
+\end{equation}
+因为一个 GHZ 向量与被部分位翻转后的自身有非零内积，当且仅当这些关联位全翻转或全不翻转。两项分别给 1 和所有 $z$ 的乘积。
+
+\textbf{被排除的准确范围。} 本节排除了仅利用未受限制的 $\Delta_{\ZZ_T}$ 最低次数、或仅利用其非零重叠匹配，要求每个小预算实现都付出正的标签增长成本的方案。它没有排除包含标签限制、指定子式或实际转移系数的更精细联合论证，也没有反驳式（29）。

@@ -1,0 +1,98 @@
+\section{关键原文的实际作用与目标上的参数核对}
+
+本节不把文献中的受限模型结论改写成一般电路结论。对用于推进的接口，既写小电路端的定理，也核算本题目标端能提供多少量。
+
+\subsection{两片 partition rank：有真实门来源，但目标量本身太小}
+Brand--Kaski--Wang 的 ESA 2026 Theorem 2 对任意 $d\ge3$ 的 $d$ 组多线性张量 $f$ 给出 \cite{BKW}
+\begin{equation}\label{eq:two-slice}
+L_{\rm mult}(f)\ge
+\frac{R_{d-2,1,1}(f)}{(d+1)^2d(d-1)}.
+\end{equation}
+其中 $L_{\rm mult}$ 只数本质乘法，$R_{d-2,1,1}$ 是允许任意选择两个单组、其余组作为第三块的 partition rank。论文的关键步骤是从同一个计算序列的二次乘法源提取理想生成表示，再转成两片分解；它确实保留了电路来源。分母是 $d$ 的四次量级，不是指数损失，$d=3$ 时等于 $96$。
+
+但对我们的目标，取相邻边 $e=uv$、$f=uw$。把坐标定向为共同顶点标签在第一位置，则有精确展开
+\begin{equation}\label{eq:two-slice-upper}
+T_{H,n}=\sum_{a,b,c\in[n]}X^{(e)}_{a,b}X^{(f)}_{a,c}
+R_{a,b,c}(X^{E\setminus\{e,f\}}),
+\end{equation}
+其中
+\[
+R_{a,b,c}=\sum_{\substack{\phi:V\to[n]\\
+\phi(u)=a,\ \phi(v)=b,\ \phi(w)=c}}
+\prod_{g=rs\ne e,f}X^{(g)}_{\phi(r),\phi(s)}.
+\]
+每项都恰是一个 $(k-2,1,1)$ 分块张量，因此
+\begin{equation}\label{eq:two-slice-cap}
+\boxed{R_{k-2,1,1}(T_{H,n})\le n^3.}
+\end{equation}
+这不是说目标有 $n^3$ 电路，而是说 \eqref{eq:two-slice} 单独使用时，其下界证书不可能超出一个固定幂。残余 $R_{a,b,c}$ 的共同生成成本没有被这个秩收费。固定 $t$ 个单组时，同理可按至多 $2t$ 个端点标签展开，得到 $n^{2t}$ 的通用上限。
+
+\subsection{PT-rank 与 SoS：须保留 shifted-tensor 的分母}
+Rossman--Zhu 的 ITCS 2026 工作把多二次 SoS 问题连接到交换算术公式下界 \cite{RZ}。对 $n^d\times n^d$ 矩阵 $M$，令 $T_\kappa$ 交换 $\kappa\subseteq[d]$ 中对应的行列指标。其定义等价地为
+\[
+\operatorname{PT-rank}(M)=
+\min_{M=\sum_\kappa M_\kappa}
+\sum_\kappa\rank(M_\kappa^{T_\kappa}).
+\]
+“PT-basic”的准确含义是\emph{存在}一个 $\kappa$ 使部分转置后秩一；不是要求对所有 $\kappa$ 都秩一。可由完整稿 Definition 3.4 核对。特别有
+$\operatorname{PT-rank}(M)\le\rank M$。
+
+原文 Theorem 1.5 的 shifted tensor 为
+\[
+\widetilde Q_M=
+\sum_{\vec i,\vec j\in[n]^d}M_{\vec i,\vec j}
+Y^{(0)}_{i_1}
+Y^{(1)}_{j_1,i_2}\cdots
+Y^{(d-1)}_{j_{d-1},i_d}Y^{(d)}_{j_d},
+\]
+并有组多线性\emph{公式}下界
+\begin{equation}\label{eq:pt-literature}
+\operatorname{Formula}_{\rm sm}(\widetilde Q_M)ge
+\frac{\operatorname{PT-rank}(M)}{n^{d-\log d+1}}.
+\end{equation}
+这个分母不能删掉；公式下界也不是未经转换的一般电路下界。
+
+本轮对目标做两项自含校准。第一，把所有左顶点半边标签置于行侧，所有右顶点半边标签置于列侧。因为合法性函数分解为左星与右星两部分，所得矩阵为
+\[
+M_{\rm bip}=a_{\rm left}a_{\rm right}^{\mathsf T}.
+\]
+故该最自然半边定向的 $\operatorname{PT-rank}$ 恰为 $1$。中心化以后，按左右星分解仍成立（$n\ge3$ 时目标非零）。这并不矛盾于物理边切分的高秩，因为两种切分不是同一个重组。
+
+第二，尝试先固定两个端点半边指标，把 $k$ 个物理组排成上述路径形式，取 $d=k-1$，再反向定义 $M$。在全部 $2k$ 个细半边上，目标本来就是至多 $n^{v}=n^{2k/3}$ 个纯张量之和：每个完整顶点赋值贡献一个纯张量。固定指标、重排细半边以及逐半边线性变换，都不增加这个纯张量项数。因此任何这样得到的 $M$ 满足
+\[
+\operatorname{PT-rank}(M)\le\rank M\le n^{2k/3}.
+\]
+\eqref{eq:pt-literature} 在这类直接接法上的数值证书至多
+\begin{equation}\label{eq:pt-cap}
+\frac{n^{2k/3}}{n^{k-\log(k-1)}}
+=n^{-k/3+\log(k-1)},
+\end{equation}
+对大 $k$ 已经平凡。此处排除的是上述明确的接法，不是证明任何 PT-rank 改造都不可能有用；例如纠缠一个完整物理边内两个半边的重新编码，不在这个细半边秩论证中。
+
+\subsection{多模式张量：廉价因子的同步不能免费}
+Brand 等的 CCC 2026 完整稿 \cite{BCKLOW} 研究普通 EPR graph tensor、张量秩与多模式电路成本的差异。其 Theorem 2 给出特定显式张量族：若逐模式 Kronecker 产品的电路规模总能被因子规模和模式数的一个固定多项式控制，则 $\VP=\VNP$。Theorem 4 在非一致 Hyperclique 假设下已经于八个模式排除某种次乘性；这是有假设的结论。
+
+所以，“左右标签检查各自便宜，因此逐模式合并也便宜”不能作为自动算法规则。本报告的 $T_{H,n}=A\boxtimes B$ 和 GHZ/EPR 限制，把这一文献现象接到本题上；它们没有借用任何假设给出无条件下界。读到的关键原文是完整稿 \S4.1 的 Lemma 25（permanent 到网格 EPR 张量的精确投影）与 Theorem 2，而非仅据摘要作类比。
+
+\subsection{slice 零分解、对称 MPS 与加权自动机}
+Karam 的 ITCS 2024 工作 \cite{Karam} 中，Proposition 3.2 处理单坐标来源的零 slice 分解，后续 sunflower 定理需要关于来源子空间家族的明确假设。本报告的三路入边关系说明，真实前驱空间限制在\emph{其余组}上，不能直接把单坐标投影规则迁移过去。有限域上的分解计数也不是复数域任意相消的结论。
+
+Singh--Vidal \cite{SV} 对已具有全局对称性的树张量网络证明，可以在不增加 bond dimension 的前提下选用对称局部张量；有环时给出反例。本题只先知道 $\comm(q)$ 对称，而不是有序物理词张量 $q$ 对称。前提相差一个完整的交换化纤维。部分平均的显式 $r^2$ 放大正好暴露这项差别。
+
+Arvind--Joglekar--Srinivasan \cite{AJS} 的非交换 Hadamard 乘积构造把两个 ABP 的共同状态张量化。这支持本报告投影核的\emph{同一套转移}实现；但要求词顺序被同步。普通加权自动机的可达、可观测最小化处理一个固定词级数 \cite{Kiefer}，而本轮的语义压缩允许在保持交换输出的同时改变词级数。二者不能混同。
+
+\begin{center}
+\small
+\begin{tabular}{p{0.26\textwidth}p{0.31\textwidth}p{0.32\textwidth}}
+\toprule
+技术 & 可以严格使用的部分 & 当前不能跨过的部分\\
+\midrule
+Hankel 状态刻画 & 固定提升的联合状态成本 & 对全部提升取最小后的下界\\
+两片 partition rank & 实际电路的二次门来源 & 目标该秩至多 $n^3$\\
+PT-rank / SoS & shifted tensor 的公式证书 & 本题直接编码的分母耗损\\
+slice 零分解 & 单坐标来源的共享零关系 & 两端实际支持和三路 syzygy\\
+对称张量网络 & 已对称词张量的虚拟作用 & 从交换输出对称推出词张量对称\\
+EPR graph tensor & 逐组精确限制与图操作 & 普通张量秩不等于自由顺序状态成本\\
+\bottomrule
+\end{tabular}
+\end{center}

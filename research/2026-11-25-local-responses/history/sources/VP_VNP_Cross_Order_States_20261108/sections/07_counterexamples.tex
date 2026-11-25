@@ -1,0 +1,95 @@
+\section{不可忽略的成本与反例}
+
+\subsection{一次相邻重排的代价可以精确计算}
+
+设 $A_x:U\to V$、$B_y:V\to W$，希望换成先读 $y$ 后读 $x$，即寻找
+\[
+E_y:U\to V',\quad D_x:V'\to W,\qquad B_yA_x=D_xE_y\quad(\forall x,y).
+\]
+定义重新排列指标的矩阵
+\[
+\mathcal M_{(w,x),(u,y)}=(B_yA_x)_{w,u}.
+\]
+\begin{lemma}\label{lem:realign}
+所需最小中间维数为 $\min\dim V'=\rank\mathcal M$。
+\end{lemma}
+\begin{proof}
+反向实现恰好给出矩阵分解 $\mathcal M=DE$，其中 $D_{(w,x),t}=(D_x)_{w,t}$、$E_{t,(u,y)}=(E_y)_{t,u}$。任意秩分解也逐块给出所求映射。
+\end{proof}
+取 $U=W=\C^N$、$V=\C$、$A_x=e_x^{\mathsf T}$、$B_y=e_y$，则原中间维数为 $1$，但
+\[
+\mathcal M_{(w,x),(u,y)}=\delta_{w,y}\delta_{x,u}
+\]
+是 $N^2$ 阶置换矩阵。故一次重排可能强制 $1\to N^2$ 的增长。此引理是 tensor train / MPS 展开秩刻画 \cite{Oseledets} 的局部精确形式，不需要近似 SVD 假设。
+
+\subsection{平坦化等于退回普通偏导闭包}
+
+称最小响应表示平坦，是指 \eqref{eq:K} 中全部 $K$ 为零。相邻交换生成全部排列，所以同一组字母的所有顺序系数相等。对给定组多线性 $p$，唯一平坦提升就是完全顺序对称的 $q_{\rm sym}$：每种词顺序系数等于原交换系数除以 $k!$。
+
+反方向也成立：若词系数已经顺序对称，所有可达前缀、可观测后缀夹住 $K$ 后均为零；可达性张成源空间，可观测性分离终空间，故 $K=0$。
+
+对任意 $S$，$M_S(q_{\rm sym})$ 只是 $\Flat_S(p)/k!$ 按内部排列重复行列，故
+\begin{equation}\label{eq:apolar}
+\rR(q_{\rm sym})=\sum_{S\subseteq E}\rank\Flat_S(p)
+=\dim\Span\{Dp:D\in\C[\partial]\}.
+\end{equation}
+最后一个等号的证明：恰在 $S$ 中每组作一次偏导，得到 $\Flat_S(p)$ 的行空间；不同 $S$ 留下不同组多次数，因而是直和。重复对同一组求导为零。该维数也就是 $\C[\partial]/\Ann(p)$ 的长度，因为 $D\mapsto Dp$ 的核为 $\Ann(p)$。
+
+\begin{example}[廉价家族的精确平坦化爆炸]\label{ex:pair}
+令 $k=2m$，
+\[
+P_{m,n}=\prod_{i=1}^m\Bigl(\sum_{a=1}^nx_{i,a}y_{i,a}\Bigr).
+\]
+它有 $O(mn)$ 门电路。按 $x_1,y_1,\ldots,x_m,y_m$ 的顺序提升，偶数层秩为 $1$、奇数层秩为 $n$，所以
+\[
+\rR(q_{\rm pair})=mn+m+1.
+\]
+若 $s(S)$ 为被 $S$ 分开的配对数，$\rank\Flat_S(P)=n^{s(S)}$。于是
+\begin{equation}\label{eq:flatpair}
+\rR(q_{\rm sym})=\sum_Sn^{s(S)}=[2(n+1)]^m.
+\end{equation}
+每对组的四种归属贡献 $1,1,n,n$，即得到最后一个等号。
+\end{example}
+在 $k=\Theta(\log n)$ 时，\eqref{eq:flatpair} 远超 $\exp(O(k\log k))\rR(q_{\rm pair})^{O(\log k)}$。因此不能普遍要求小表示廉价消掉全部顺序差异。它不是扩张图目标的小电路，只是对普遍正规化的严格反例。
+
+这个例子还准确校准了谱投影直觉。以所有词为正交基，位置置换平均是正交投影，而且
+\[
+\|q_{\rm pair}\|_2^2=n^m,\qquad
+\|q_{\rm sym}\|_2^2=\frac{n^m}{(2m)!}.
+\]
+范数大幅下降，却伴随状态秩从 $O(mn)$ 到 $[2(n+1)]^m$ 的增长。收缩性或谱集中不保证共同算术实现的成本小。
+
+\subsection{全部状态维数及通用切割界仍然不足}
+
+固定物理边切分 $A\subseteq E$。对顺序 $\pi$，令
+\[
+C_A(\pi)=\{j:\pi_j,\pi_{j+1}\text{ 分属 }A,A^c\}.
+\]
+固定顺序贡献为 $T_\pi$。切断其链上全部颜色变化位置的状态指标后，固定这些指标的每一项都是一个 $A$ 因子乘一个 $A^c$ 因子，故
+\[
+\rank\Flat_A(T_\pi)\le\prod_{j\in C_A(\pi)}\rho_{S_j(\pi)}.
+\]
+对全部顺序求和，得到允许任意复抵消的必要条件
+\begin{equation}\label{eq:dimensiononly}
+n^{b(A)}\le\sum_\pi\prod_{j\in C_A(\pi)}\rho_{S_j(\pi)}.
+\end{equation}
+然而令 $\rho_\varnothing=\rho_E=1$、其余 $\rho_S=n^2$，总状态预算仅为
+\[
+R=2+(2^k-2)n^2=\operatorname{poly}(n).
+\]
+记 $a=\min(|A|,|A^c|)$。选一个交替读取两侧的顺序，它至少有 $a$ 次颜色变化；而每条较小侧边最多触及两个边界顶点，所以 $b(A)\le2a$。于是右侧一个项已至少为 $n^{2a}\ge n^{b(A)}$。空切分也自动满足。
+
+因此所有 \eqref{eq:dimensiononly} 同时成立，仍与多项式状态预算相容。\emph{这不是构造出了这些维数上的目标转移矩阵。}恰恰相反，它证明这族只依赖维数和通用链切割的必要条件无法排除小预算；剩下必须使用共同矩阵的数值内容。
+
+\subsection{对称性文献中的 determinant 校准}
+
+文献中另有一个应保留的范围警告。正则行列式表示要求仿射矩阵常数部分的秩等于矩阵阶数减一。Landsberg--Ressayre 的 Theorem 2.13 给出
+\[
+\operatorname{erdc}(\det_m)=\binom{2m}{m}-1,
+\]
+其中再要求表示尊重指定的全部输出对称性 \cite{LR}。Ikenmeyer--Landsberg 的 Proposition 2.3 则给出
+\[
+\operatorname{rdc}(\det_m)\le(m^3-m)/3+1
+\]
+\cite{IL}。它们的模型和群与本报告不同，不能当作本题直接反例；但已充分说明不能凭输出对称性就假设表示也可廉价等变。
+

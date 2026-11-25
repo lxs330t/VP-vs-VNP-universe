@@ -1,0 +1,62 @@
+Primary literature and evidence scope — Round 2, 2026-10-16
+
+1. Cornelius Brand, Petteri Kaski, Jiaheng Wang.
+   Partition Rank and Algebraic Circuit Lower Bounds.
+   arXiv:2607.02241v2, 5 August 2026; ESA 2026 article 63.
+   https://arxiv.org/html/2607.02241v2
+   https://doi.org/10.4230/LIPIcs.ESA.2026.63
+   Both arXiv and official proceedings were inspected for multiplication-sequence
+   definitions, S<=H, H<=(d+1)^2 L, and R_lambda<=d!/lambda! S_lambda.
+   The report's centered/prefix proof is self-contained and applies directly to L.
+   Its priority relative to all literature is NOT established.
+
+2. Ran Raz. Elusive Functions and Lower Bounds for Arithmetic Circuits.
+   Theory of Computing 6 (2010), 135–177.
+   https://www.theoryofcomputing.org/articles/v006a007/v006a007.pdf
+   Universal-map context. Generic proper-image dimension is not an explicit
+   permanent lower bound. Prior-round record is preserved in prior_round1/.
+
+3. Yonghui Guan. Brill's equations as a GL(V)-module.
+   arXiv:1508.02293v2, 17 April 2016.
+   https://arxiv.org/abs/1508.02293
+   Classical Chow/Brill equation module. Our finite coefficient matrices,
+   annihilation, rational metric normalization and permanent restriction are
+   supplied as executable exact computations; the module is not claimed new.
+
+4. Yuval Filmus. Orthogonal basis for functions over a slice of the Boolean hypercube.
+   Electronic Journal of Combinatorics 23(1), P1.23 (2016).
+   arXiv:1406.0142v2.
+   https://arxiv.org/abs/1406.0142
+   Slice-harmonic/Johnson/Kneser background. The report independently derives
+   the particular disjointness intertwiner singular values and rank formula.
+
+5. Jizhou Guo. An n² log log n Lower Bound for Permanent Circuits with Valid Division.
+   arXiv:2609.29568v2, 8 October 2026.
+   https://arxiv.org/html/2609.29568v2
+   Relevant recent affine root-of-unity/matching-minor gradient-graph route.
+   Its full asymptotic construction and stronger conditional inputs were NOT
+   independently completely audited. None of its claimed asymptotic bounds is
+   reported as an achievement of this round. We check finite block identities
+   and prove the exact Hahn/gradient dictionary separately.
+
+6. OpenAI math preprint.
+   Quadratic Stabilization of the Canonical Foulkes–Howe Map.
+   25 September 2026.
+   https://github.com/openai/math/tree/main/preprints/Quadratic-Stabilization-of-the-Canonical-Foulkes-Howe-Map-September-25-2026
+   Primary statement and Fischer-adjoint weight-shift mechanism inspected.
+   Optional methodological precedent; NO main theorem depends on this source.
+   Surjectivity orientation and target/source parameter switch must be retained.
+
+7. Claudiu Raicu. Secant varieties of Segre–Veronese varieties.
+   Algebra & Number Theory 6 (2012), 1817ff.
+   https://msp.org/ant/2012/6-8/ant-v6-n8-p06-p.pdf
+   General secant low-degree equation background. Our needed Veronese-cone
+   polarization lemma is proved in full and does not depend on an external citation.
+
+Novelty policy
+
+The research package distinguishes: classical facts; internally derived and fully
+proved consequences; exact finite calculations; unreviewed literature claims;
+and open conjectural directions. A search not finding a result is not proof of
+novelty. There is no priority claim for the prefix bound, locality theorem,
+Walsh flag ceiling, or elementary gradient/Fock correspondence.

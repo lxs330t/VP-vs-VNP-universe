@@ -1,0 +1,238 @@
+\section{删块支撑的精确重建成本与仍须保留的系数兼容性}
+\label{sec:support-reconstruction}
+
+本节给出当前谱放松的精确含义。它没有给出一般式 (52) 的新项数下界，但可以防止将单侧支撑、部分迹支撑和真正的共同系数混为一谈。全文底域为 $\mathbb C$。
+
+\subsection{全局单侧支撑本身并未丢失分解存在性}
+
+设 $\mathcal H=\bigotimes_{a=1}^k\mathcal H_a$。固定允许切分的一个定向 $I_i\mid I_i^c$，以及子空间
+\[
+A_i\subseteq\mathcal H_{I_i},\qquad \dim A_i=p_i.
+\]
+定义柱形子空间
+\[
+\mathcal W=\sum_i A_i\otimes\mathcal H_{I_i^c}.
+\]
+对给定张量 $F$，条件 $F\in\mathcal W$ 等价于存在
+\[
+F=\sum_i\sum_{\alpha=1}^{p_i}a_{i,\alpha}\otimes b_{i,\alpha},
+\qquad a_{i,\alpha}\in A_i,
+\]
+其中每个乘积都使用原来的允许切分。证明只需为每个 $A_i$ 取一组基，展开相应柱形分量。因此，只要保留完整的全局值域条件，单侧支撑已经足够表达总项数不超过 $\sum_i p_i$ 的分解存在性。
+
+\subsection{任意删块条件的精确线性重建}
+
+固定 $U\subseteq[k]$，置
+\[
+W_i=U\cap I_i,\qquad V_i=I_i\setminus U,
+\qquad d_i=\dim\mathcal H_{W_i}.
+\]
+令 $P_{A_i}$ 为 $A_i$ 上的正交投影，定义
+\[
+A_i^{(U)}=\operatorname{ran}\left(\operatorname{tr}_{W_i}P_{A_i}\right),
+\qquad q_i=\dim A_i^{(U)}.
+\]
+对 $A_i$ 的正交基逐 $W_i$ 坐标展开，可直接得到
+\[
+q_i\le p_i d_i.
+\]
+令 $\widehat P_i^{(U)}$ 为 $A_i^{(U)}$ 的投影在 $\mathcal H_{\bar U}$ 上的恒等扩张，并记
+\[
+Q_U=\operatorname{supp}\left(\sum_i\widehat P_i^{(U)}\right),
+\qquad
+\mathcal W_U=\mathcal H_U\otimes\operatorname{ran}Q_U.
+\]
+
+\begin{proposition}[删块值域的实际重建成本]\label{prop:erasure-reconstruction}
+有精确等式
+\begin{equation}\label{eq:erasure-module-identity}
+\mathcal W_U
+=\sum_i\left(\mathcal H_{W_i}\otimes A_i^{(U)}\right)
+\otimes\mathcal H_{I_i^c}.
+\end{equation}
+因此每个 $F\in\mathcal W_U$ 都有使用原切分的乘积和分解，其总项数至多
+\begin{equation}\label{eq:erasure-reconstruction-cost}
+\sum_i d_iq_i\le\sum_i p_i d_i^2.
+\end{equation}
+对任意目标 $\Psi$，其到这个放松空间的精确距离为
+\begin{equation}\label{eq:erasure-reconstruction-distance}
+\operatorname{dist}(\Psi,\mathcal W_U)^2
+=\left\|\bigl(I_U\otimes(I-Q_U)\bigr)\Psi\right\|_2^2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\operatorname{ran}Q_U$ 是各 $\widehat P_i^{(U)}$ 的值域之和。把 $\mathcal H_U$ 张量乘入每个分量，并按 $I_i=V_i\sqcup W_i$ 重新排序，即得 \eqref{eq:erasure-module-identity}。其第 $i$ 个分量在原切分的 $I_i$ 侧被限制在维数 $d_iq_i$ 的子空间中，因此展开该侧的一组基，至多需 $d_iq_i$ 个乘积。最后，$I_U\otimes Q_U$ 正是 $\mathcal W_U$ 上的正交投影，故正交投影定理给出 \eqref{eq:erasure-reconstruction-distance}。
+\end{proof}
+
+图模型的每个原始 party 维数为 $n^2$，故 $d_i=n^{2\ell_i}$，$\ell_i=|U\cap I_i|$。因此重建成本是
+\[
+\sum_i d_iq_i\le\sum_i p_i n^{4\ell_i}.
+\]
+若按上一轮的规则选择与 $U$ 交集较小的一侧，$\ell_i\le|U|/2$，则成本至多 $rn^{2|U|}$。这与谱能量预算中的 $n^{4\ell_i}$ 是同一个损失：删块后的支撑不再限制被删坐标与剩余支撑之间原有的配对。
+
+特别地，当 $U=\{a\}$ 时，可以总是选择不含 $a$ 的一侧，因而 $d_i=1$、$q_i=p_i$。此时任何精确的目标值域包含就已经给出总项数至多 $r$ 的原平衡分解；近似包含也直接给出相同项数的近似分解。不能把单点值域问题误认为原分解问题的廉价替代。
+
+\subsection{删块支撑作为局部算子误差闭包}
+
+\begin{lemma}[局部算子闭包恒等式]
+\label{lem:local-error-closure}
+设 $A\subseteq\mathcal H_W\otimes\mathcal H_{W^c}$ 为线性子空间，
+$P_A$ 为其正交投影。则
+\begin{equation}\label{eq:local-error-closure}
+\mathcal H_W\otimes
+\operatorname{ran}\!\left(\operatorname{tr}_W P_A\right)
+=
+\operatorname{span}\left\{
+(M_W\otimes I)a:
+M_W\in\operatorname{End}(\mathcal H_W),\ a\in A
+\right\}.
+\end{equation}
+右侧简记为 $\operatorname{End}(\mathcal H_W)A$，其中表示线性张成，而非单个算子的像。
+\end{lemma}
+\begin{proof}
+取 $A$ 的正交基 $a_1,\ldots,a_p$，以及 $\mathcal H_W$ 的正交基
+$e_1,\ldots,e_d$，写成
+\[
+a_j=\sum_{t=1}^d e_t\otimes a_{jt}.
+\]
+则
+\[
+\operatorname{tr}_W P_A
+=\sum_{j,t}|a_{jt}\rangle\langle a_{jt}|,
+\qquad
+\operatorname{ran}\!\left(\operatorname{tr}_W P_A\right)
+=\operatorname{span}\{a_{jt}:j,t\}.
+\]
+矩阵单位 $E_{st}=|e_s\rangle\langle e_t|$ 满足
+$(E_{st}\otimes I)a_j=e_s\otimes a_{jt}$，故右侧包含左侧。反向包含由任意 $M_W$ 的矩阵单位展开立即得到。
+\end{proof}
+
+对固定定向的全局柱形空间和
+\[
+\mathcal W=\sum_i A_i\otimes\mathcal H_{I_i^c},
+\]
+令 $P_{\mathcal W}$ 为其正交投影，定义
+\[
+M_U(\mathcal W)
+=\operatorname{ran}\!\left(\operatorname{tr}_U P_{\mathcal W}\right).
+\]
+任何正定于 $\mathcal W$ 的正算子都可用于计算这个边缘支撑：若正算子 $C,D$ 的值域均为 $\mathcal W$，有限维中存在 $c_1,c_2>0$ 使
+$c_1C\le D\le c_2C$；部分迹保序，故边缘值域相同。特别可取
+$C=\sum_iP_{A_i}\otimes I_{I_i^c}$。
+由正算子和的值域等于各值域之和，得到
+\[
+M_U(\mathcal W)
+=\sum_i
+\operatorname{ran}\!\left(
+\operatorname{tr}_{U\cap I_i}P_{A_i}
+\right)\otimes
+\mathcal H_{\bar U\setminus I_i}.
+\]
+于是全部固定大小的删块值域条件等价于
+\begin{equation}\label{eq:all-local-error-closures}
+\Psi\in\mathcal W^{[u]}
+:=\bigcap_{|U|=u}
+\left(\mathcal H_U\otimes M_U(\mathcal W)\right)
+=\bigcap_{|U|=u}\operatorname{End}(\mathcal H_U)\mathcal W.
+\end{equation}
+其正交补是
+\[
+(\mathcal W^{[u]})^\perp
+=\sum_{|U|=u}
+\mathcal H_U\otimes M_U(\mathcal W)^\perp.
+\]
+其中每个加数恰为 $\mathcal W^\perp$ 内具有完整 $\mathcal H_U$ 自由因子的最大柱形子空间。
+
+式 \eqref{eq:local-error-closure} 表明，删块放松允许在被删位置使用完整局部算子代数；其维数为
+$(\dim\mathcal H_W)^2$，这给出
+\eqref{eq:erasure-reconstruction-cost} 中平方维数开销的线性代数解释。
+式 \eqref{eq:all-local-error-closures} 要求所有 $I_i$ 的定向固定。原谱测试会随 $U$ 重新选择与它交集较少的一侧，不能未经说明将这种重新定向的数据识别成同一个 $\mathcal W$ 的闭包。
+
+\subsection{部分迹后被忘掉的关系是一套共同等距映射}
+
+令 $L_i:\mathbb C^{p_i}\to\mathcal H_{V_i}\otimes\mathcal H_{W_i}$ 是到 $A_i$ 的等距嵌入。在 $A_i^{(U)}$ 中取正交基 $v_{i,1},\ldots,v_{i,q_i}$，则存在唯一线性映射
+\[
+R_{i,j}:\mathbb C^{p_i}\to\mathcal H_{W_i}
+\]
+使
+\begin{equation}\label{eq:erasure-stinespring}
+L_i=\sum_{j=1}^{q_i}|v_{i,j}\rangle\otimes R_{i,j},
+\qquad
+\sum_{j=1}^{q_i}R_{i,j}^*R_{i,j}=I_{p_i}.
+\end{equation}
+最后一个等式来自 $L_i^*L_i=I_{p_i}$ 和 $v_{i,j}$ 的正交性。
+
+原柱形分量中的任意张量都写成
+\begin{equation}\label{eq:shared-coefficient-recovery}
+(L_i\otimes I)B_i
+=\sum_{j=1}^{q_i}|v_{i,j}\rangle
+\otimes(R_{i,j}\otimes I)B_i,
+\qquad
+B_i\in\mathbb C^{p_i}\otimes\mathcal H_{I_i^c}.
+\end{equation}
+各 $j$ 必须使用同一个 $B_i$。删块值域放松则允许
+\[
+\sum_{j=1}^{q_i}|v_{i,j}\rangle\otimes Y_{i,j},
+\qquad
+Y_{i,j}\in\mathcal H_{W_i}\otimes\mathcal H_{I_i^c},
+\]
+而不要求 $Y_{i,j}=(R_{i,j}\otimes I)B_i$。这准确定位了需要恢复的兼容性，并没有声称完整的全局单侧支撑会丢失分解存在性。
+
+也可把这个约束写成一个显式投影。定义等距映射
+\[
+J_iB=\bigoplus_{j=1}^{q_i}(R_{i,j}\otimes I)B,
+\]
+则 $J_i^*J_i=I$。给定一组 $Y_i=(Y_{i,j})_j$，它能由同一原系数 $B_i$ 生成，当且仅当
+\begin{equation}\label{eq:exact-coefficient-compatibility}
+(I-J_iJ_i^*)Y_i=0.
+\end{equation}
+这是一条确定的线性兼容方程。
+
+取 $J=\bigoplus_iJ_i$。令 $\widetilde A_U$ 把所有放松系数 $Y_i$ 合成为完整张量；其第 $i$ 个块用正交基 $v_{i,j}$ 嵌入并重新排序。原始全局合成映射为
+\[
+A_U=\widetilde A_UJ,
+\qquad
+A_U^*A_U=J^*\widetilde A_U^*\widetilde A_UJ.
+\]
+所以原分解问题要求目标属于 $\operatorname{ran}(\widetilde A_UJ)$，而仅保留删块支撑要求目标属于 $\operatorname{ran}\widetilde A_U$。对每个 $U$ 分别检查后一个条件，不会自动提供一个同时满足所有 \eqref{eq:exact-coefficient-compatibility} 的系数选择。
+
+\subsection{保留两侧支撑后的有限 Gram 等价式}
+
+如果同时给定第 $i$ 个切分两侧的支撑 $A_i,B_i$，维数均不超过 $p_i$，令
+\[
+E_i=A_i\otimes B_i,
+\qquad M=\sum_i\dim A_i\dim B_i\le\sum_i p_i^2\le r^2.
+\]
+各 $E_i$ 取乘积正交基，定义合成映射
+\[
+\Phi:\bigoplus_i E_i\longrightarrow\mathcal H,
+\qquad \Phi((x_i)_i)=\sum_i x_i,
+\]
+Gram 矩阵 $G=\Phi^*\Phi\in\mathbb C^{M\times M}$ 和目标相关向量 $z=\Phi^*\Psi$。则
+\begin{equation}\label{eq:finite-gram-distance}
+\operatorname{dist}(\Psi,\operatorname{ran}\Phi)^2
+=\|\Psi\|_2^2-z^*G^+z.
+\end{equation}
+这是因为 $\Phi G^+\Phi^*$ 是 $\operatorname{ran}\Phi$ 上的正交投影。特别地，对单位目标，存在这些两侧支撑下的精确分解，当且仅当 $z^*G^+z=1$。每个 $x_i\in E_i$ 的原切分秩至多 $p_i$，所以这个判据保留了真实的项数预算。
+
+图目标的平坦谱还给
+\[
+\|z\|_2^2
+=\sum_i\langle\Psi,(P_{A_i}\otimes P_{B_i})\Psi\rangle
+\le\sum_i p_i n^{-b(S_i)}\le rn^{-b}.
+\]
+若 $\Psi\in\operatorname{ran}\Phi$，令 $c=\Phi^+\Psi$ 是最小欧氏范数系数。由 $S=\Phi\Phi^*$ 以及 Cauchy--Schwarz，
+\[
+1\le\langle\Psi,S\Psi\rangle\langle\Psi,S^+\Psi\rangle
+=\|z\|_2^2\|c\|_2^2.
+\]
+于是
+\begin{equation}\label{eq:finite-gram-coefficient-demand}
+\|c\|_2^2\ge n^b/r,
+\qquad
+\lambda_{\min}^+(G)\le rn^{-b}.
+\end{equation}
+近似距离至多 $\zeta$ 时，第一式改为
+$\|\Phi^+\Psi\|_2^2\ge(1-\zeta^2)^2n^b/r$，只需 $\zeta<1$。
+
+这消除了辅助 Gram 矩阵中的巨大恒等自由因子，但并未闭合复杂性下界：复系数可任意大，$M\le r^2$ 的小矩阵也可有任意小的正特征值，而其条目来自仍然很复杂的张量收缩。式 \eqref{eq:finite-gram-distance} 是精确等价与成本核算，不是已经独立估计出的下界机制。

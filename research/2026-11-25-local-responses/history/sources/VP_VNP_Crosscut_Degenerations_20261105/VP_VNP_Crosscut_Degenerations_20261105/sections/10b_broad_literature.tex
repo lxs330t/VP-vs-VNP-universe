@@ -1,0 +1,35 @@
+\subsection{割簇、饱和化与分划方法：哪些结论没有直接迁移}
+
+本轮检索覆盖算术复杂性、割簇与有限代数、饱和理想、代数统计中的累积量，以及分划张量秩。下面记录各接口，而不把主题相似当成定理可以直接套用。
+
+\paragraph{最小边界秩核心与真实来源。}
+{\latintext Jagie\l\l a}--Jelisiejew 的 \emph{Unrestrictions and concise secant varieties} \cite{JJ} 构造最小边界秩核心的射影参数空间，并讨论固定点及 finite scheme 的线性 span。本文的作用张量 $\mu$ 确实有最小普通边界秩 $r$，这是一个实在的接口；但 $\mu$ 的输出腿仍须通过 $W\hookrightarrow\mathcal H$ 满足全部原切分条件。七方三原子例已经表明，单生成核心本身不控制这个物理嵌入。本文采用真实标记联合闭包，未宣称该文对单一 Segre 的完整刻画自动适用于不同 Segre 的并。
+
+\paragraph{饱和理想与可实现性。}
+Jelisiejew--Ma\'ndziuk 的 \emph{Limits of saturated ideals} \cite{JM} 研究候选理想是否为饱和理想的极限。其纤维障碍群为
+\[
+\operatorname{ObFib}(I,J)=
+\operatorname{Ext}^1_S(J/I,S/J)_{\mathbf0}.
+\]
+例如原文 Theorem 3.3 在对应多分次设置中说明，若 $I$ 非饱和且
+$\operatorname{ObFib}(I,I^{\rm sat})=0$，则它不能来自所需的饱和极限。
+本轮的 $\operatorname{Tor}$ 评价格缺陷明确展示了“先取 span”与“先取特殊 scheme”的区别，因此提供一个可定位的输入。但尚未构造并计算排除图目标所有候选的多分次 $\operatorname{Ext}$ 障碍。更不能把零障碍方向与通常“形变无障碍”的直觉混用；该文判断的是特定 flag 投影及饱和性。
+
+\paragraph{不同切分的交与普通 partition rank。}
+Gesmundo--Han--Lovitz \cite{GHL} 的 partition varieties 框架系统组织不同二分对应的 Segre 簇。本文直接用单位枢轴公式证明所需的概形交集与 clean intersection，并在有限截断环上完成提升。
+Baily--Danelon \cite{BD} 证明普通 partition rank 至多二的集合闭合，至多三一般不闭合。普通模型允许所有非平凡切分；本题只允许平衡切分。四比二例在普通模型里可用两个 $1|3$ 项表达，因此没有矛盾。
+
+\paragraph{分划 fragmentation 的量化差距。}
+Karam \cite{Karam} 的 fragmentation 方法控制不同分划秩之间的关系，并对恒等张量乘积给出显式的维数依赖幂次下界。本题在半边坐标上是逐顶点恒等张量的乘积，但允许分划仍须由完整边组成。这为比较其假设提供了精确映射。其通用量化随张量方数退化，不能直接产生我们在 $k=\Theta(\log n)$ 时所需的超多项式界；精确分划秩结论也不能未经闭包论证当成边界秩结论。
+
+\paragraph{最新电路桥的资源类型不同。}
+Brand--Kaski--Wang \cite{BKW} 的 Theorem 2 给出
+\[
+R_{(d-2,1,1)}(f)\le(d+1)^2d(d-1)L(f).
+\]
+该秩记录两个 singleton 块。本题每个原始方维数为 $n^2$，任意张量按两个固定 singleton 的基展开已给 $R_{(d-2,1,1)}\le n^4$。因此这条桥本身不能在本参数窗产生超多项式下界。本报告末节独立证明保留平衡切分的 $O(2^k(k+1)^2)$ 电路桥，避免混用两个模型。
+
+\paragraph{累积量能准确线性化什么。}
+Sturmfels--Zwiernik \cite{SZ} 的矩--累积量变换把独立性条件化为特定累积量的消失；{\latintext Micha\l ek}--Oeding--Zwiernik \cite{MOZ} 进一步研究单个 Segre 的二割簇的局部坐标。本轮将有限平方零代数直接推广到任意局部维数与所有相关切分，补出图连通响应恒等式。然而取对数不保持原来的求和和线性 span；廉价线性多项式也有全部高阶累积量。因此可迁移的是共同坐标与相容方程，而非“响应项数多就昂贵”的结论。
+
+上述预印本均按已检索版本引用；没有将预印本地位与外部同行验证混为一谈。对于没有逐页复核的长文，报告只使用已定位且核读的定义、定理和相关证明步骤。

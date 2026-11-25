@@ -1,0 +1,364 @@
+\section{任意多切分的共同支撑正规化}
+\label{sec:support}
+
+本节首先证明一个纯粹的投影张成引理。它把许多子空间张成后的投影控制，转化为成对支撑的实际重叠。随后把它用于任意多切分的和：原始各项的范数可以任意大，所有系数可以是复数，证明始终只以最终输出的范数为尺度。
+
+\subsection{投影张成引理：不要求最小正特征值有下界}
+
+\begin{lemma}[投影张成与 Gram 缺陷]
+\label{lem:span}
+设 $Q_1,\ldots,Q_t$ 是有限维复 Hilbert 空间上的正交投影，记
+\[
+\mathsf S=\sum_{j=1}^t Q_j,\qquad
+Q=\text{投影到 }\sum_{j=1}^t\ran Q_j,\qquad
+\Omega=\sum_{j<\ell}\tr(Q_jQ_\ell).
+\]
+对任意 $0<\tau<1$，存在正交投影 $R_\tau$，使
+\begin{equation}
+Q\preceq\tau^{-1}\mathsf S+R_\tau,
+\qquad
+\rank R_\tau\le\frac{2\Omega}{(1-\tau)^2}.
+\label{eq:span-order}
+\end{equation}
+因此，对任意正交投影 $P$，有
+\begin{equation}
+\tr(PQ)\le
+\tau^{-1}\sum_j\tr(PQ_j)
++\frac{2\Omega}{(1-\tau)^2}.
+\label{eq:span-trace-general}
+\end{equation}
+特别地，取 $\tau=1/2$ 得
+\begin{equation}
+\boxed{\tr(PQ)\le
+2\sum_j\tr(PQ_j)+8\sum_{j<\ell}\tr(Q_jQ_\ell).}
+\label{eq:span-trace}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+令
+\[
+\mathcal K=\bigoplus_{j=1}^t\ran Q_j,
+\qquad
+A:\mathcal K\longrightarrow\HH,
+\quad A(x_1,\ldots,x_t)=\sum_jx_j.
+\]
+则 $AA^*=\mathsf S$。Gram 算子 $\Gamma=A^*A$ 的第 $j$ 个对角块是 $\ran Q_j$ 上的恒等算子，非对角块是相应子空间之间的投影限制。因此
+\begin{align}
+\norm{\Gamma-I_{\mathcal K}}_{\HS}^2
+&=\sum_{j\ne\ell}\norm{Q_jQ_\ell}_{\HS}^2\notag\\
+&=\sum_{j\ne\ell}\tr(Q_jQ_\ell)
+=2\Omega.
+\label{eq:gram-defect}
+\end{align}
+这里 $\norm{Q_jQ_\ell}_{\HS}^2
+=\tr(Q_\ell Q_jQ_\ell)=\tr(Q_jQ_\ell)$；故所有重叠均为实数且非负。
+
+$AA^*$ 与 $A^*A$ 的非零特征值及其重数相同。取
+\[
+R_\tau=\one_{(0,\tau)}(\mathsf S).
+\]
+每个落在 $(0,\tau)$ 内的特征值 $\lambda$，都在
+\eqref{eq:gram-defect} 中贡献至少 $(1-\tau)^2$。所以
+\[
+(1-\tau)^2\rank R_\tau\le2\Omega.
+\]
+$\Gamma$ 的零特征值也会给 \eqref{eq:gram-defect} 增加非负贡献；上面的估计并未将这些零特征值误算成 $\mathsf S$ 的小正特征值。
+
+最后，在 $\mathsf S$ 的特征空间上逐点比较：当 $\lambda=0$ 时 $Q=0$；当 $0<\lambda<\tau$ 时 $R_\tau=1$；当 $\lambda\ge\tau$ 时 $\tau^{-1}\lambda\ge1$。这证明 \eqref{eq:span-order}。对它与 $P$ 的乘积取迹，再用
+\[
+\tr(PR_\tau)\le\tr R_\tau=\rank R_\tau,
+\]
+即得 \eqref{eq:span-trace-general}。
+\end{proof}
+
+这个引理允许投影之间几乎线性相关。它不把最小正特征值的倒数放入常数，而是将小正谱所占的维数记入实际支撑重叠。一般情形仍可能有很大的重叠预算；后文会精确指出其中的自由维数因子。
+
+\subsection{分解、实际秩与支撑预算}
+
+设
+\[
+\HH=\bigotimes_{a=1}^g\HH_a,
+\qquad
+F=\sum_{i=1}^m X_i,
+\qquad
+p_i:=\rank_{S_i\mid S_i^c}(X_i)\le r_i.
+\]
+所有 $X_i$ 均非零，$S_i\subset[g]$ 为非平凡切分，$r_i$ 是给定的整数上界，$p_i$ 是实际 Schmidt 秩。记
+\[
+p=\sum_i p_i,\qquad r=\sum_i r_i.
+\]
+应用于原来的 $r$ 项乘积分解时，可以先合并具有同一切分的项；这时 $r_i$ 为被合并的项数，故 $m\le p\le r$。本节抽象证明并不要求不同 $S_i$ 必须互异。
+
+记 $\CC$ 为实际使用的切分族。若 $\BB$ 是包含 $\CC$ 的允许切分族，$\gamma_{\BB}$ 表示以这些切分上的单位乘积向量为原子的原子范数。对任何允许的 $S$，普通矩阵奇异值分解给出
+\begin{equation}
+\gamma_{\BB}(Y)\le\norm{Y}_{*,S}
+\le\sqrt{\rank_S(Y)}\,\norm Y_2.
+\label{eq:nuclear-upper}
+\end{equation}
+以下涉及 $\BB$ 的维数乘积时，先将 $\BB$ 视为这些组的切分族。若原问题还允许切开某个组的切分，直接使用 $\CC$ 给上界，再用 $\gamma_{\BB}\le\gamma_{\CC}$ 即可。
+
+对每个组 $a$，令 $I_{i,a}$ 为第 $i$ 个切分中不含 $a$ 的一侧。令 $P_{i,a}$ 为 $X_i$ 在 $\HH_{I_{i,a}}$ 上的 Schmidt 支撑投影。于是
+\[
+\rank P_{i,a}=p_i.
+\]
+将其用恒等算子扩张到 $\HH_{\bar a}$，记为
+\[
+\widehat P_{i,a}
+=P_{i,a}\otimes I_{\bar a\setminus I_{i,a}},
+\qquad \bar a=[g]\setminus\{a\}.
+\]
+有 $(I_a\otimes\widehat P_{i,a})X_i=X_i$。定义实际支撑重叠预算
+\begin{equation}
+\boxed{\Omega_a=\sum_{i<j}\tr(\widehat P_{i,a}\widehat P_{j,a}).}
+\label{eq:local-omega}
+\end{equation}
+这个量记录所选分解的实际系数子空间；将一个非零 $X_i$ 乘以任意非零标量，不会改变其支撑。它不是仅由输出 $F$ 决定的复杂性指标。
+
+\begin{theorem}[任意多切分的共同局部支撑]
+\label{thm:joint-support}
+若 $m\ge2$，则存在各组上的正交投影 $\Pi_a$，实际秩记为 $L_a$，满足
+\begin{equation}
+L_a\le\min\bigl\{\dim\HH_a,
+\lfloor(16m-24)\Omega_a\rfloor\bigr\}.
+\label{eq:local-support-budget}
+\end{equation}
+令 $\Pi=\bigotimes_a\Pi_a$，则对所有 $i$ 同时有
+\begin{equation}
+\norm{X_i-\Pi X_i}_2\le\sqrt{2g}\,\norm F_2,
+\qquad
+\rank_{S_i}(X_i-\Pi X_i)\le2p_i.
+\label{eq:joint-support-tail}
+\end{equation}
+定义
+\[
+D_{\BB}(L)
+=\min_{S\in\BB}
+\sqrt{\min\left\{\prod_{a\in S}L_a,
+\prod_{a\notin S}L_a\right\}}.
+\]
+则
+\begin{equation}
+\boxed{\gamma_{\BB}(F)\le
+\left[D_{\BB}(L)+2\sqrt g\sum_i\sqrt{p_i}\right]\norm F_2.}
+\label{eq:many-cut-norm}
+\end{equation}
+此外，$F$ 有一个至多 $D_{\BB}(L)^2+2p$ 项的允许乘积分解，其系数绝对值之和满足 \eqref{eq:many-cut-norm}。
+\end{theorem}
+
+\begin{proof}
+固定 $i,a$。令 $Q_{-i,a}$ 是 $\sum_{j\ne i}\ran\widehat P_{j,a}$ 上的正交投影，并令
+\[
+K_{i,a}=\widehat P_{i,a}Q_{-i,a}\widehat P_{i,a}.
+\]
+这是 $\HH_{\bar a}$ 上满足 $0\preceq K_{i,a}\preceq I$ 的算子。由于 $Q_{-i,a}$ 固定所有 $X_j$ 的对应补系统支撑，$j\ne i$，有
+\begin{align}
+&\ip{X_i}{\bigl(I_a\otimes(I-K_{i,a})\bigr)X_i}\notag\\
+&\quad=\norm{\bigl(I_a\otimes(I-Q_{-i,a})\bigr)X_i}_2^2\notag\\
+&\quad=\norm{\bigl(I_a\otimes(I-Q_{-i,a})\bigr)F}_2^2
+\le\norm F_2^2.
+\label{eq:residual-identity}
+\end{align}
+这里用到了 $\widehat P_{i,a}$ 固定 $X_i$，并未估计任何原始 $\norm{X_j}_2$。
+
+将引理 \ref{lem:span} 用于其余投影，得到
+\begin{align}
+\tr K_{i,a}&\le T_{i,a},\notag\\
+T_{i,a}
+&:=2\sum_{j\ne i}\tr(\widehat P_{i,a}\widehat P_{j,a})\notag\\
+&\quad+8\sum_{\substack{j<\ell\\j,\ell\ne i}}
+\tr(\widehat P_{j,a}\widehat P_{\ell,a}).
+\label{eq:individual-trace-budget}
+\end{align}
+取 $E_{i,a}=\one_{[1/2,1]}(K_{i,a})$。则
+\[
+\rank E_{i,a}\le2T_{i,a},
+\qquad
+I-E_{i,a}\preceq2(I-K_{i,a}).
+\]
+结合 \eqref{eq:residual-identity}，
+\begin{equation}
+\norm{\bigl(I_a\otimes(I-E_{i,a})\bigr)X_i}_2
+\le\sqrt2\,\norm F_2.
+\label{eq:opposite-truncation}
+\end{equation}
+向量 $(I_a\otimes E_{i,a})X_i$ 在 $a\mid\bar a$ 上的 Schmidt 秩不超过 $\rank E_{i,a}$。由普通矩阵最佳低秩逼近的变分性质，存在作用于 $\HH_a$ 的正交投影 $\Pi_{i,a}$，使
+\begin{equation}
+\rank\Pi_{i,a}\le\lfloor2T_{i,a}\rfloor,
+\qquad
+\norm{\bigl((I_a-\Pi_{i,a})\otimes I_{\bar a}\bigr)X_i}_2
+\le\sqrt2\,\norm F_2.
+\label{eq:local-truncation}
+\end{equation}
+如果右侧秩预算大于 $\dim\HH_a$，直接取全空间投影即可。这里 $E_{i,a}$ 只用于证明单组投影 $\Pi_{i,a}$ 的存在；后续没有把可能跨越原切分的 $E_{i,a}$ 当作允许的局部操作。
+
+令 $\Pi_a$ 投影到 $\sum_i\ran\Pi_{i,a}$。对固定的无序对 $\{j,\ell\}$，它在 $\sum_iT_{i,a}$ 的第一行贡献 $4\tr(\widehat P_{j,a}\widehat P_{\ell,a})$，在第二行贡献 $8(m-2)$ 倍同一重叠。因此
+\[
+\sum_iT_{i,a}=(8m-12)\Omega_a,
+\]
+从而得到 \eqref{eq:local-support-budget}。
+
+各 $\Pi_a$ 作用在不同组上，提升到全空间后彼此交换。因此
+\[
+I-\Pi\preceq
+\sum_a\bigl((I_a-\Pi_a)\otimes I_{\bar a}\bigr).
+\]
+对 $X_i$ 取期望，结合 \eqref{eq:local-truncation}，得到
+\[
+\norm{X_i-\Pi X_i}_2^2\le2g\norm F_2^2.
+\]
+$\Pi$ 在每个原切分 $S_i\mid S_i^c$ 上均分解为两侧算子的张量积，所以
+\[
+\rank_{S_i}(\Pi X_i)\le p_i,
+\qquad
+\rank_{S_i}(X_i-\Pi X_i)\le2p_i.
+\]
+这证明 \eqref{eq:joint-support-tail}。
+
+最后写为
+\[
+F=F_0+\sum_iY_i,
+\qquad F_0=\Pi F,
+\quad Y_i=X_i-\Pi X_i.
+\]
+对每个允许切分 $S$，共同核心 $F_0$ 的矩阵秩不超过
+\[
+\min\left\{\prod_{a\in S}L_a,
+\prod_{a\notin S}L_a\right\},
+\]
+且 $\norm{F_0}_2\le\norm F_2$。由 \eqref{eq:nuclear-upper}，
+\[
+\gamma_{\BB}(F_0)\le D_{\BB}(L)\norm F_2,
+\qquad
+\gamma_{\BB}(Y_i)\le2\sqrt{gp_i}\,\norm F_2.
+\]
+相加即得 \eqref{eq:many-cut-norm}。对核心和各尾项分别取矩阵奇异值分解，项数至多为 $D_{\BB}(L)^2+2\sum_i p_i$，且系数和恰由相应核范数控制。若某个 $L_a=0$，核心为零，维数乘积公式按零解释即可。
+\end{proof}
+
+\begin{remark}[只压缩允许切分的一侧]
+\label{rem:one-side}
+若只对某个允许切分的一侧 $U\subset[g]$ 应用上述局部投影，则同一证明给出
+\begin{equation}
+\gamma_{\BB}(F)\le
+\left[\left(\prod_{a\in U}L_a\right)^{1/2}
++2\sqrt{|U|}\sum_i\sqrt{p_i}\right]\norm F_2.
+\label{eq:one-side-bound}
+\end{equation}
+相应新分解的项数至多 $\prod_{a\in U}L_a+2p$。可在所有允许切分的两种定向中取最优值。这个改进不改变一般细分情形中维数乘积随组数增长的主要困难。
+\end{remark}
+
+\subsection{自由交集维数的精确位置}
+
+\begin{lemma}[嵌入支撑的迹公式]
+\label{lem:overlap-factor}
+在 $\HH_{\bar a}$ 上，设两个支撑分别作用于 $I,J\subseteq\bar a$。记
+\[
+R=I\cap J,\quad A=I\setminus J,\quad B=J\setminus I,
+\quad C=\bar a\setminus(I\cup J).
+\]
+若 $P$ 作用于 $\HH_{R\cup A}$，$Q$ 作用于 $\HH_{R\cup B}$，则其恒等扩张满足
+\begin{equation}
+\boxed{\tr(\widehat P\widehat Q)
+=\dim\HH_C\,
+\tr_{\HH_R}\left[
+(\tr_{\HH_A}P)(\tr_{\HH_B}Q)\right].}
+\label{eq:free-factor-exact}
+\end{equation}
+若 $P,Q$ 是秩分别为 $p,q$ 的投影，则
+\begin{equation}
+\tr(\widehat P\widehat Q)\le\dim\HH_C\,pq.
+\label{eq:free-factor-upper}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+在 $R,A,B,C$ 的乘积基中展开乘积的迹。$C$ 上两个算子均为恒等算子，先给出 $\dim\HH_C$。对 $A$ 与 $B$ 的独立指标求和，分别得到 $\tr_A P$ 与 $\tr_B Q$，剩余的 $R$ 指标正是 \eqref{eq:free-factor-exact}。对正半定算子 $U,V$，
+\[
+\tr(UV)\le\norm V_{\rm op}\tr U\le\tr V\,\tr U.
+\]
+令 $U=\tr_A P$、$V=\tr_B Q$，利用其迹分别为 $p,q$，即得上界。
+\end{proof}
+
+如果 $C=\varnothing$，预算为维数无关的 $pq$。如果 $R=\varnothing$，则 \eqref{eq:free-factor-upper} 实际取等号。图张量的每个原始边系统维数为 $n^2$，故自由因子为 $n^{2|C|}$。一般切分中不能将这个因子省去。
+
+\subsection{四块的三种配对切分：完整闭合的校准情形}
+
+\begin{corollary}[三种配对切分的正规化]
+\label{cor:three-pairings}
+在四组空间 $\HH_1\otimes\HH_2\otimes\HH_3\otimes\HH_4$ 上，允许切分为
+\[
+12\mid34,\qquad13\mid24,\qquad14\mid23.
+\]
+设
+\[
+F=X_{12\mid34}+X_{13\mid24}+X_{14\mid23},
+\]
+三项在对应切分上的实际秩分别为 $p_1,p_2,p_3$，零项可删去。若 $r\ge p_1+p_2+p_3$，则
+\begin{equation}
+\boxed{\gamma_{\CC}(F)\le10r^2\norm F_2.}
+\label{eq:three-pair-norm}
+\end{equation}
+可以取新分解的项数不超过 $64r^4+2r$。
+\end{corollary}
+
+\begin{proof}
+先设三项均非零。对任何一个局部组，三个相反侧支撑作用在其余三组的三个二元子集上。任意两个这样的二元子集覆盖其余三组，故引理 \ref{lem:overlap-factor} 中 $C=\varnothing$。于是对每个 $a$，
+\[
+\Omega_a\le p_1p_2+p_1p_3+p_2p_3,
+\qquad
+L_a\le L:=24(p_1p_2+p_1p_3+p_2p_3).
+\]
+每个允许切分有两组在各侧，因此 $D_{\CC}(L)\le L$。定理 \ref{thm:joint-support} 给出更精确的式子
+\begin{equation}
+\gamma_{\CC}(F)
+\le\left[24\sum_{i<j}p_ip_j
++4\sum_i\sqrt{p_i}\right]\norm F_2.
+\label{eq:three-pair-precise}
+\end{equation}
+因为 $\sum_{i<j}p_ip_j\le r^2/3$、$\sum_i\sqrt{p_i}\le r$，且 $r\ge3$，右侧不超过 $10r^2\norm F_2$。核心秩至多 $L^2\le64r^4$，尾项总秩至多 $2r$。
+
+如果恰有两项非零，同一支撑计算给 $L_a\le8p_1p_2$。使用说明 \ref{rem:one-side}，
+\[
+\gamma_{\CC}(F)\le
+\left[8p_1p_2+2\sqrt2(\sqrt{p_1}+\sqrt{p_2})\right]\norm F_2
+\le4r^2\norm F_2,
+\]
+其中 $r\ge2$。仅有一项时，直接由 \eqref{eq:nuclear-upper} 得 $\gamma_{\CC}(F)\le\sqrt{p_1}\norm F_2$。故统一的常数 $10$ 覆盖所有情况。
+\end{proof}
+
+这里的“三切分”指四个固定组的三种配对。三个任意切分可以产生八个共同细分组，并不自动属于本推论。
+
+\begin{corollary}[图目标的近似与边界版本]
+\label{cor:three-pair-target}
+设上述三种配对都属于原问题允许的平衡切分，归一化图目标为 $\Psi$，并记
+\[
+b=\min_{S\text{ 平衡}}|\partial_H S|.
+\]
+若 $F$ 有至多 $r$ 项的三配对分解且 $\norm{F-\Psi}_2\le\zeta<1$，则
+\begin{equation}
+r\ge
+\sqrt{\frac{1-\zeta}{10(1+\zeta)}}\,n^{b/4}.
+\label{eq:three-pair-approx-lower}
+\end{equation}
+特别地，精确分解与固定三配对族的边界分解均满足
+\[
+r\ge\frac1{\sqrt{10}}n^{b/4}.
+\]
+\end{corollary}
+
+\begin{proof}
+对任意平衡切分上的单位乘积原子 $Z$，图目标平坦 Schmidt 谱给出 $|\ip{\Psi}{Z}|\le n^{-b/2}$。因此
+\[
+\gamma_{\BB}(F)\ge n^{b/2}|\ip{\Psi}{F}|
+\ge(1-\zeta)n^{b/2}.
+\]
+另一方面，$\gamma_{\BB}(F)\le\gamma_{\CC}(F)$，而
+\[
+\gamma_{\CC}(F)\le10r^2\norm F_2\le10r^2(1+\zeta).
+\]
+两式合并即得近似界。
+
+对边界分解，取同一固定三配对族中至多 $r$ 项的序列 $F_j\to\Psi$，再令 $\zeta_j\to0$。等价地，也可使用有限维原子范数的连续性，对 \eqref{eq:three-pair-norm} 直接取极限。原始系数可以发散；论证不要求原分解以相同项数正交化，也不声称原来的秩集合因此闭合。
+\end{proof}
+
+允许增加原子数的范数正规化，与保持原项数的正交分解是不同的命题。多体 partition rank 的归一化问题在近期量子信息工作中也被明确区分\cite{denker}。本节的结论来自共同核心与尾项的显式分解，其适用范围由前述证明给出。

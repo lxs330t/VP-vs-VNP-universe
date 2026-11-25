@@ -1,0 +1,432 @@
+\section{所有适当小块同时要求的低正谱空间}
+\label{sec:target-spectrum}
+
+上一节的支撑预算适用于任意输出。本节使用图目标的额外结构：它在每个边集合上的非零 Schmidt 谱都平坦。由此可把一般多切分的抵消要求，写成一族同时成立的谱约束。关键尺度不是单条边，而是大小与最小平衡边界成比例的小块；在这个尺度上，目标要求的低正谱维数为 $n^{\Omega(k)}$。
+
+下面的定理是必要条件。谱维数属于由候选分解构造的辅助算子，并不等同于候选分解的项数。证明这一谱需求无法由多项式项数共同实现，仍是尚未完成的下一步。
+
+\subsection{抽象目标能量引理}
+
+对 Hermitian 算子 $A$，用 $A_+$ 表示其正部分。特别地，若 $Q$ 是正算子 $\mathsf S$ 的值域投影，则
+\[
+(Q-\mathsf S)_+
+\]
+只在 $0<\lambda(\mathsf S)<1$ 的谱上非零，在 $\ker\mathsf S$ 以及 $\lambda\ge1$ 的谱上均为零。这一点将区分精确零模与小正谱。
+
+\begin{lemma}[目标承载的低正谱缺陷]
+\label{lem:target-energy}
+设 $Q_1,\ldots,Q_m$ 为正交投影，记
+\[
+\mathsf S=\sum_iQ_i,\qquad Q=\one_{(0,\infty)}(\mathsf S),
+\qquad H=(Q-\mathsf S)_+,
+\]
+以及
+\[
+\Omega=\sum_{i<j}\tr(Q_iQ_j),\qquad
+N=\tr\mathsf S,\qquad D=\rank Q.
+\]
+对任意密度算子 $\rho$，令 $q=\tr(\rho Q)$、$e=\tr(\rho\mathsf S)$。则
+\begin{equation}
+\boxed{\tr H^2\ge
+\frac{(q-e)_+^2}{\tr\rho^2}.}
+\label{eq:abstract-negative-defect}
+\end{equation}
+并且
+\begin{equation}
+\boxed{2\Omega\ge N-D+
+\frac{(q-e)_+^2}{\tr\rho^2}.}
+\label{eq:abstract-overlap-target}
+\end{equation}
+对任意 $\tau>0$，若 $E_\tau=\one_{(0,\tau)}(\mathsf S)$，则
+\begin{equation}
+\tr(\rho E_\tau)\ge q-e/\tau,
+\qquad
+\rank E_\tau\ge\frac{(q-e/\tau)_+}{\norm\rho_{\rm op}}.
+\label{eq:abstract-low-occupation}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+由 $Q-\mathsf S\preceq H$ 和 $\rho\succeq0$，
+\[
+q-e=\tr\bigl(\rho(Q-\mathsf S)\bigr)
+\le\tr(\rho H)
+\le\norm\rho_{\HS}\norm H_{\HS}.
+\]
+当 $q-e>0$ 时平方；其余情况使用 $\tr H^2\ge0$，即得
+\eqref{eq:abstract-negative-defect}。
+
+因为 $Q\mathsf S=\mathsf S$，且
+\[
+\tr\mathsf S^2
+=\sum_i\tr Q_i+2\sum_{i<j}\tr(Q_iQ_j)
+=N+2\Omega,
+\]
+故有精确恒等式
+\begin{equation}
+\norm{Q-\mathsf S}_{\HS}^2
+=D-2N+(N+2\Omega)
+=2\Omega-(N-D).
+\label{eq:physical-defect-identity}
+\end{equation}
+又因 $\norm H_{\HS}^2\le\norm{Q-\mathsf S}_{\HS}^2$，得到
+\eqref{eq:abstract-overlap-target}。$N-D\ge0$ 正是合成映射的定义域维数减去其秩；它包括精确线性依赖，不能把它误认为目标所需的小正谱。
+
+最后令 $E_{\ge\tau}=\one_{[\tau,\infty)}(\mathsf S)$。有
+\[
+Q=E_\tau+E_{\ge\tau},\qquad
+\mathsf S\succeq\tau E_{\ge\tau}.
+\]
+于是 $\tr(\rho E_{\ge\tau})\le e/\tau$，证明第一式。再由
+\[
+\tr(\rho E_\tau)\le\norm\rho_{\rm op}\rank E_\tau,
+\]
+得到秩下界。
+\end{proof}
+
+特别地，当 $\rho=R/d$、$R$ 为秩 $d$ 的投影时，$\tr\rho^2=1/d$，$\norm\rho_{\rm op}=1/d$。若目标的支撑包含于 $\ran Q$，则 $q=1$。若只能保证 $q\ge1-\zeta^2$、$e\le\delta$，引理给出
+\begin{align}
+\tr H^2&\ge d(1-\zeta^2-\delta)_+^2,
+\label{eq:flat-target-defect}\\
+\rank E_\tau&\ge d(1-\zeta^2-\delta/\tau)_+.
+\label{eq:flat-target-count}
+\end{align}
+在精确情形，$\delta=0$ 与非零目标同时成立是不可能的：能量为零迫使目标支撑落入 $\ker\mathsf S$，而 $q=1$ 又要求它落入 $\ran\mathsf S$。
+
+\subsection{图目标在任意块上的平坦支撑}
+
+设 $H$ 有 $k$ 条边，无需在本节限制实际分解使用多少种切分。每条边系统为 $\C^n\otimes\C^n$。归一化图目标记为 $\Psi$。对边集合 $U$，记
+\[
+b(U)=|\partial_HU|,
+\qquad
+\rho_{\bar U}=\tr_U\proj\Psi,
+\qquad
+R_{\bar U}=\supp\rho_{\bar U}.
+\]
+按每个顶点的关联半边重新分组，$\Psi$ 是各顶点的归一化复制态
+\[
+\frac1{\sqrt n}\sum_{x=1}^n\ket{x}^{\otimes\deg(v)}
+\]
+的张量积。对一个顶点，若其关联边都在 $U$ 的同一侧，部分迹后的非平凡因子是纯态；若该顶点位于 $\partial_HU$，记 $d_{\bar U}(v)$ 为其在 $\bar U$ 中的关联边数，其补侧的约化态为
+\[
+\frac1n\sum_{x=1}^n
+\proj{x^{\otimes d_{\bar U}(v)}}.
+\]
+因此所有边界顶点独立贡献一个秩 $n$ 的平坦因子，得到
+\begin{equation}
+\boxed{\rho_{\bar U}=\frac{R_{\bar U}}{d_U},\qquad
+d_U=\rank R_{\bar U}=n^{b(U)}.}
+\label{eq:flat-every-subset}
+\end{equation}
+同样的结论对 $U$ 一侧成立。纯态因子的具体基不影响秩和非零谱。
+
+\subsection{从原切分支撑到任意块：部分迹的完整成本}
+
+考虑一个候选分解
+\begin{equation}
+F=\sum_{i=1}^mX_i,
+\qquad
+p_i:=\rank_{S_i\mid S_i^c}(X_i)\le r_i,
+\qquad r=\sum_i r_i,
+\qquad\norm{F-\Psi}_2\le\zeta.
+\label{eq:target-candidate}
+\end{equation}
+这里每个 $S_i$ 都是允许的平衡切分，$X_i$ 非零。精确分解对应 $\zeta=0$；近似情形不要求 $F$ 自身归一化。
+
+固定任意 $U\subseteq E(H)$。对每个 $i$，从 $S_i,S_i^c$ 中选择一侧 $I_i=I_i(U)$，使
+\[
+\ell_i(U):=|U\cap I_i|
+=\min\{|U\cap S_i|,|U\cap S_i^c|\}.
+\]
+令 $P_{i,I_i}$ 为 $X_i$ 在 $\HH_{I_i}$ 上的支撑投影，其秩为 $p_i$。记
+\[
+W_i=U\cap I_i,\qquad V_i=I_i\setminus U,
+\]
+并定义
+\begin{equation}
+P_i^{(U)}=\supp\bigl(\tr_{W_i}P_{i,I_i}\bigr),
+\qquad q_i(U)=\rank P_i^{(U)}.
+\label{eq:partial-support-definition}
+\end{equation}
+$P_i^{(U)}$ 作用在 $\HH_{V_i}$ 上；用恒等算子扩张到 $\HH_{\bar U}$，所得投影记为 $\widehat P_i^{(U)}$。
+
+\begin{lemma}[部分支撑提升]
+\label{lem:partial-support}
+以上投影满足
+\begin{equation}
+q_i(U)\le p_i n^{2\ell_i(U)},
+\qquad
+\bigl(I_U\otimes\widehat P_i^{(U)}\bigr)X_i=X_i.
+\label{eq:partial-support-cost}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+在 $\ran P_{i,I_i}$ 中取标准正交基 $e_1,\ldots,e_{p_i}$，并在 $\HH_{W_i}$ 中取标准正交基 $w_1,\ldots,w_{D_i}$，其中 $D_i=n^{2\ell_i(U)}$。写成
+\[
+e_\alpha=\sum_{\beta=1}^{D_i}v_{\alpha\beta}\otimes w_\beta.
+\]
+则
+\[
+\tr_{W_i}P_{i,I_i}
+=\sum_{\alpha,\beta}\proj{v_{\alpha\beta}}.
+\]
+它的支撑正是这些 $v_{\alpha\beta}$ 的张成空间，维数不超过 $p_iD_i$。每个 $e_\alpha$ 都属于该支撑与 $\HH_{W_i}$ 的张量积，因此新投影固定原支撑中的所有向量，进而固定 $X_i$。当 $V_i$ 为空时，将 $\HH_{V_i}$ 解释为一维空间，同一证明仍成立。
+\end{proof}
+
+现在定义任意块上的支撑和与预算：
+\begin{align}
+\mathsf S_U&=\sum_i\widehat P_i^{(U)},
+&Q_U&=\one_{(0,\infty)}(\mathsf S_U),\notag\\
+H_U&=(Q_U-\mathsf S_U)_+,
+&\Omega_U&=\sum_{i<j}\tr(\widehat P_i^{(U)}\widehat P_j^{(U)}),
+\label{eq:subset-frame}
+\end{align}
+以及
+\begin{equation}
+\delta_U:=\sum_iq_i(U)n^{-b(V_i)}.
+\label{eq:actual-delta}
+\end{equation}
+这里 $q_i(U)$ 是部分迹后支撑的实际秩，与原来的实际切分秩 $p_i$、外部上界 $r_i$ 含义不同。三个层次的成本满足
+\begin{align}
+\delta_U
+&\le\sum_i p_i n^{2\ell_i(U)-b(V_i)}\notag\\
+&\le\sum_i r_i n^{-b(S_i)+4\ell_i(U)}.
+\label{eq:delta-cost-chain}
+\end{align}
+第二步的理由是：移除一条边只可能改变其两个端点是否属于边界，所以
+\[
+|b(V_i)-b(I_i)|\le2\ell_i(U),
+\qquad b(I_i)=b(S_i).
+\]
+因而部分迹的秩扩张与目标边界的减少各付出至多 $n^{2\ell_i(U)}$，总损失不能省略。
+
+\begin{theorem}[任意块上的目标承载谱约束]
+\label{thm:arbitrary-subset-spectrum}
+对 \eqref{eq:target-candidate} 中任意多切分的候选分解，每个边集合 $U$ 都满足
+\begin{equation}
+\boxed{\tr H_U^2\ge
+n^{b(U)}(1-\zeta^2-\delta_U)_+^2.}
+\label{eq:subset-negative-defect}
+\end{equation}
+若 $N_U=\tr\mathsf S_U$、$D_U=\rank Q_U$，则还有
+\begin{equation}
+\boxed{2\Omega_U\ge N_U-D_U+
+n^{b(U)}(1-\zeta^2-\delta_U)_+^2.}
+\label{eq:subset-overlap-demand}
+\end{equation}
+对每个 $\tau>0$，记 $E_{U,\tau}=\one_{(0,\tau)}(\mathsf S_U)$，则
+\begin{align}
+\tr(\rho_{\bar U}E_{U,\tau})
+&\ge1-\zeta^2-\delta_U/\tau,
+\label{eq:subset-low-occupation}\\
+\rank E_{U,\tau}
+&\ge n^{b(U)}(1-\zeta^2-\delta_U/\tau)_+,
+\label{eq:subset-low-count}\\
+\norm{(I-E_{U,\tau})R_{\bar U}}_{\HS}^2
+&\le n^{b(U)}(\zeta^2+\delta_U/\tau).
+\label{eq:subset-target-alignment}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+由引理 \ref{lem:partial-support}，$I_U\otimes Q_U$ 固定每个 $X_i$，因而固定 $F$。所以
+\[
+\norm{\bigl(I_U\otimes(I-Q_U)\bigr)\Psi}_2
+=\norm{\bigl(I_U\otimes(I-Q_U)\bigr)(\Psi-F)}_2
+\le\zeta.
+\]
+这等价于
+\begin{equation}
+\tr(\rho_{\bar U}Q_U)\ge1-\zeta^2.
+\label{eq:target-range-mass}
+\end{equation}
+另一方面，新投影实际上只在 $V_i$ 上施加秩 $q_i(U)$ 的限制。利用图目标在 $V_i$ 上的平坦谱，
+\begin{align}
+\tr(\rho_{\bar U}\widehat P_i^{(U)})
+&=\tr(\rho_{V_i}P_i^{(U)})\notag\\
+&\le\norm{\rho_{V_i}}_{\rm op}\rank P_i^{(U)}
+=q_i(U)n^{-b(V_i)}.
+\end{align}
+相加得到
+\begin{equation}
+\tr(\rho_{\bar U}\mathsf S_U)\le\delta_U.
+\label{eq:target-frame-energy}
+\end{equation}
+将 \eqref{eq:flat-every-subset}、\eqref{eq:target-range-mass}、\eqref{eq:target-frame-energy} 代入引理 \ref{lem:target-energy}，即得前四个结论。最后，$R_{\bar U}$ 与 $E_{U,\tau}$ 虽未必交换，但两者均为正交投影，因此
+\[
+\norm{(I-E_{U,\tau})R_{\bar U}}_{\HS}^2
+=\tr R_{\bar U}-\tr(R_{\bar U}E_{U,\tau})
+=n^{b(U)}\bigl[1-\tr(\rho_{\bar U}E_{U,\tau})\bigr],
+\]
+得到 \eqref{eq:subset-target-alignment}。
+\end{proof}
+
+\subsection{统一选择块大小：每一个小块都要求指数级谱维数}
+
+\begin{corollary}[一般多切分的全小块谱需求]
+\label{cor:uniform-small-subsets}
+设图满足全尺度的边集合边界扩张
+\[
+b(W)\ge h\min\{|W|,k-|W|\},\qquad h>0.
+\]
+定义
+\begin{equation}
+b=\min_{S\text{ 平衡}}b(S),\qquad
+u=\lfloor b/4\rfloor,
+\qquad
+\Delta=r n^{-b/2}.
+\label{eq:uniform-scale}
+\end{equation}
+那么，对每个满足 $|U|=u$ 的边集合，同时有
+\begin{equation}
+\boxed{\tr H_U^2\ge
+(1-\zeta^2-\Delta)_+^2n^{b(U)}
+\ge(1-\zeta^2-\Delta)_+^2n^{hu}.}
+\label{eq:uniform-defect-demand}
+\end{equation}
+在固定阈值 $1/2$ 处，还有
+\begin{equation}
+\boxed{
+\begin{aligned}
+\tr(\rho_{\bar U}E_{U,1/2})&\ge1-\zeta^2-2\Delta,\\
+\rank E_{U,1/2}&\ge(1-\zeta^2-2\Delta)_+n^{b(U)},\\
+\norm{(I-E_{U,1/2})R_{\bar U}}_{\HS}^2
+&\le(\zeta^2+2\Delta)n^{b(U)}.
+\end{aligned}}
+\label{eq:uniform-occupation}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+对任意 $|U|=u$，选取交集较小的一侧保证 $\ell_i(U)\le u/2$。由 \eqref{eq:delta-cost-chain}，
+\[
+\delta_U\le\sum_i r_i n^{-b+4\ell_i(U)}
+\le r n^{-b+2u}\le r n^{-b/2}=\Delta.
+\]
+任意边切分的顶点边界数至多为较小一侧边数的两倍，故 $b\le k$，从而 $u\le k/4\le k/2$。扩张假设因此给出 $b(U)\ge hu$。代入定理 \ref{thm:arbitrary-subset-spectrum} 即得所有结论。
+\end{proof}
+
+这给出完全显式的统一参数。平衡切分满足 $\min(|S|,k-|S|)\ge k/3$，所以
+\begin{equation}
+b\ge hk/3,
+\qquad
+hu=h\lfloor b/4\rfloor\ge h^2k/12-h.
+\label{eq:uniform-exponent}
+\end{equation}
+若 $k=\Theta(\log n)$ 且候选项数 $r\le n^C$，其中 $C$ 固定，则
+\[
+\Delta\le n^{C-b/2}=o(1).
+\]
+也可使用更直接的显式门槛：若 $r\le n^{b/4}$，则 $\Delta\le n^{-b/4}$。因此在精确情形，每一个大小为 $\lfloor b/4\rfloor$ 的 $U$ 都要求
+\begin{equation}
+\tr H_U^2\ge(1-o(1))n^{b(U)},
+\qquad
+\rank E_{U,1/2}\ge(1-o(1))n^{b(U)}=n^{\Omega(k)}.
+\label{eq:exponential-simultaneous-demand}
+\end{equation}
+更强的是 \eqref{eq:uniform-occupation} 的目标对齐要求：这些小正谱空间必须承载几乎整个 $R_{\bar U}$，并非只需在无关方向拥有足够多的特征向量。
+
+还可以指定随参数缩小的谱窗口。当 $0<\Delta<1$ 时，取 $\tau=\sqrt\Delta$，则所有这些 $U$ 同时满足
+\begin{equation}
+\boxed{\begin{aligned}
+\tr(\rho_{\bar U}E_{U,\sqrt\Delta})
+&\ge1-\zeta^2-\sqrt\Delta,\\
+\rank E_{U,\sqrt\Delta}
+&\ge(1-\zeta^2-\sqrt\Delta)_+n^{b(U)}.
+\end{aligned}}
+\label{eq:shrinking-positive-window}
+\end{equation}
+若 $r\le n^{b/4}$，则 $\sqrt\Delta\le n^{-b/8}$。因此目标需要的不仅是指数多个低于某个固定阈值的模态，还包括指数多个落在随 $n,k$ 缩小的正谱窗口内、并与目标支撑对齐的模态。必须保留这种谱占据陈述：单独的 Hilbert--Schmidt 缺陷总和可能分摊在更多、较小的缺陷上。
+
+所有 $\mathsf S_U$ 都由同一组 $X_i$ 的两侧支撑投影通过部分迹生成。随着 $U$ 改变，可以重新选择切分的一侧，但不能独立指定新的支撑数据。这正是下一步可以利用的共同兼容性。结论同样适用于任意固定 $\zeta<1$ 的近似分解，只需保留公式中的 $\zeta^2$ 损失。
+
+\begin{remark}[边界极限中的不连续处]
+当一列近似分解趋于目标时，小正特征值可能趋于零，$Q_U=\one_{(0,\infty)}(\mathsf S_U)$ 可能发生不连续变化。因此，逐个近似分解上的 \eqref{eq:uniform-occupation} 不能直接改写成极限支撑和上的相同正谱陈述。重叠预算的必要下界可以对具体连续投影子列另作分析，但本节没有据此证明一般边界秩分离。
+\end{remark}
+
+\subsection{为什么指数级谱需求还不是项数下界}
+
+第一处损失是恒等自由因子。令 $V_i,V_j$ 为部分迹后两个支撑的作用集合，则引理 \ref{lem:overlap-factor} 给出
+\begin{equation}
+\tr(\widehat P_i^{(U)}\widehat P_j^{(U)})
+\le n^{2|\bar U\setminus(V_i\cup V_j)|}\,q_i(U)q_j(U).
+\label{eq:subset-free-volume}
+\end{equation}
+再加上 $q_i(U)\le p_i n^{2\ell_i(U)}$，这个上界本身就可能大到足以承担 \eqref{eq:exponential-simultaneous-demand} 的谱数量。必须进一步分析这些大空间能否对所有 $U$ 同时与目标支撑对齐。
+
+\begin{example}[自由因子复制小正谱]
+\label{ex:free-replication}
+取二维空间中的单位向量
+\[
+v=c e_0+s e_1,\qquad 0<c<1,\quad c^2+s^2=1,
+\]
+以及任意维数为 $D_0$ 的自由空间。令
+\[
+Q_1=\proj{e_0}\otimes I_{D_0},\qquad
+Q_2=\proj v\otimes I_{D_0}.
+\]
+其和 $\mathsf S=Q_1+Q_2$ 有特征值 $1-c$ 与 $1+c$，各有重数 $D_0$。两条活动方向线性独立，故值域投影为全空间恒等算子。于是
+\[
+\tr(Q_1Q_2)=D_0c^2,
+\qquad
+\tr(I-\mathsf S)_+^2=D_0c^2.
+\]
+让 $c\to1$，可以在每个自由坐标上复制一个任意小的正特征值；$D_0$ 可以任意大，而两个活动支撑本身仍各为一维。此例证明，仅发现大量小正谱并不足以阻止由自由坐标产生的复制。它没有构造图目标的小项数分解，目标对齐与全体 $U$ 的兼容性仍是额外要求。
+\end{example}
+
+第二处损失即使在去掉自由因子后仍存在。假设将来能够证明所有单组预算均满足 $\Omega_a\le\operatorname{poly}(r)$，则定理 \ref{thm:joint-support} 至多先给出 $L_a\le\operatorname{poly}(r)$。若共同细分已经细到 $g=k$，核心估计还要在一个平衡切分的一侧乘起 $\Theta(k)$ 个局部维数，通常只能得到
+\[
+\gamma_{\BB}(F)\le C(k)r^{O(k)}\norm F_2.
+\]
+与目标 $\gamma_{\BB}(\Psi)=n^{\Omega(k)}$ 比较，这类界一般只能推出固定幂次的 $n^{\Omega(1)}$ 下界。
+
+所以，一条足以完成当前目标的继续推进必须做到以下两种事情之一：建立跨组共同核心的压缩，使 $r$ 的总指数降到 $o(k)$；或者直接证明，同一个多项式规模的原始切分支撑族，无法在所有大小为 $\lfloor b/4\rfloor$ 的 $U$ 上提供 \eqref{eq:uniform-occupation} 所需的目标对齐小正谱空间。本节证明了第二种表述中的必要需求，尚未证明它不可满足。
+
+\subsection{与共同局部核心相连的全子集维数约束}
+
+最后保留一条互补的约束：它不仅要求每个块上的谱，还要求第 \ref{sec:support} 节构造出的同一组局部投影同时保留目标的大部分质量。
+
+令 $C_1,\ldots,C_g$ 是所有实际切分的共同细分边块。设 $F=\Psi$、$m\ge2$，并令 $\Pi_a,L_a,\Pi$ 为定理 \ref{thm:joint-support} 的投影与实际秩。定义
+\[
+\varepsilon_{\rm cell}
+=2\sqrt g\sum_i\sqrt{p_i}\,n^{-b(S_i)/2}.
+\]
+则对任意 $A\subseteq[g]$，记 $U_A=\bigcup_{a\in A}C_a$，有
+\begin{equation}
+\boxed{\norm{\Pi\Psi}_2^2\ge1-\varepsilon_{\rm cell},\qquad
+\prod_{a\in A}L_a\ge(1-\varepsilon_{\rm cell})_+n^{b(U_A)}.}
+\label{eq:all-cell-products}
+\end{equation}
+
+\begin{proof}
+记 $Y_i=X_i-\Pi X_i$。对任意 $Y$，图目标在 $S_i$ 上的平坦谱以及矩阵迹对偶给出
+\[
+|\ip{\Psi}{Y}|
+\le n^{-b(S_i)/2}\norm Y_{*,S_i}
+\le n^{-b(S_i)/2}\sqrt{\rank_{S_i}(Y)}\norm Y_2.
+\]
+由 \eqref{eq:joint-support-tail}，
+\[
+|\ip{\Psi}{Y_i}|
+\le2\sqrt{gp_i}\,n^{-b(S_i)/2}.
+\]
+另一方面，$\sum_iY_i=(I-\Pi)\Psi$，故
+\[
+1-\norm{\Pi\Psi}_2^2
+=\ip{\Psi}{(I-\Pi)\Psi}
+=\sum_i\ip{\Psi}{Y_i}
+\le\varepsilon_{\rm cell}.
+\]
+对任意 $A$，令 $\Pi_A=\bigotimes_{a\in A}\Pi_a$。由
+$\Pi\preceq\Pi_A\otimes I$ 和 $\norm{\rho_{U_A}}_{\rm op}=n^{-b(U_A)}$，
+\[
+1-\varepsilon_{\rm cell}
+\le\norm{\Pi\Psi}_2^2
+\le\tr(\rho_{U_A}\Pi_A)
+\le n^{-b(U_A)}\prod_{a\in A}L_a.
+\]
+这证明全部子集的共同维数约束。
+\end{proof}
+
+式 \eqref{eq:all-cell-products} 与 \eqref{eq:uniform-occupation} 都保留了“同一组支撑必须共同完成任务”的量词。前者把这种要求写在同一个局部核心上，后者把它写在由同一原始支撑族产生的整族小块低谱空间上。它们为下一轮提供了可精确检查的共同对象，而最终的生成成本不等式仍需另行证明。

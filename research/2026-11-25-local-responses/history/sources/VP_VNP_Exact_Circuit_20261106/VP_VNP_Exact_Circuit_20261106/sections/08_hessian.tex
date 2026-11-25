@@ -1,0 +1,82 @@
+\section{一个真正闭合的小电路端约束：Hessian 及其封顶}
+本节完整示范“实际 DAG $\to$ 联合约束 $\to$ 显式图计算”的链条。结果只到变量数阶，不应包装成新的超多项式进展。
+
+\subsection{一般 DAG 的二阶共同分解}
+在任意一般算术 DAG 上，令 $q_g$ 为式 \eqref{eq:ordinary-adjoint} 的普通伴随。则
+\begin{equation}
+\boxed{
+\Hess p=
+\sum_{g=ab}q_g\left(
+\nabla P_a(\nabla P_b)^T+\nabla P_b(\nabla P_a)^T
+\right).}
+\label{eq:dag-hessian}
+\end{equation}
+这里用代数转置，不取复共轭。证明可在
+$\C[X,U,V,\epsilon,\delta]/(\epsilon^2,\delta^2)$ 中代入 $X+\epsilon U+\delta V$。写门展开为
+$P_g+\epsilon u_g+\delta v_g+\epsilon\delta w_g$。乘法给
+\[
+w_g=P_bw_a+P_aw_b+u_av_b+v_au_b.
+\]
+输入二阶项为零，二阶未知量沿同一 DAG 线性传播；每个局部源到输出的总传递系数正是 $q_g$。所以
+$w_o=\sum_{g=ab}q_g(u_av_b+v_au_b)$，比较 $U,V$ 系数即得式 \eqref{eq:dag-hessian}。共享门重复作为输入时自动计入两个槽位。
+
+每项矩阵秩至多二，一侧为常数时贡献为零。因此在每个点 $x_0$，或在有理函数域 $\C(X)$ 上，
+\begin{equation}
+\rank\Hess p(x_0)\le2\mu(p).
+\label{eq:hessian-bound}
+\end{equation}
+这是一条真实的、输出侧可独立核算的小电路约束，允许任意复抵消。
+
+\subsection{图目标的一个显式非退化主块}
+设简单图 $H$ 含长度 $\ell$ 的简单环 $C$。把环外每组矩阵置为 $J_n$，则
+\[
+T_{H,n}\big|_{X^e=J_n,\ e\notin C}
+=n^{|V|-\ell}T_{C,n}.
+\]
+环外边，包括弦，权重均为一；环外顶点各有 $n$ 种自由标签。按环方向转置必要矩阵，只是变量置换，于是
+\[
+T_{C,n}(A_1,\ldots,A_\ell)=\tr(A_1\cdots A_\ell).
+\]
+在全部 $A_i=I_n$ 处，同组 Hessian 块为零，异组块是 $\tr(UV)$ 的配对矩阵
+\[
+K_{(a,b),(c,d)}=\delta_{bc}\delta_{ad},\qquad K^2=I_{n^2}.
+\]
+整个环变量主块因而为
+\begin{equation}
+n^{|V|-\ell}(J_\ell-I_\ell)\otimes K.
+\label{eq:cycle-hessian}
+\end{equation}
+$J_\ell-I_\ell$ 的特征值是 $\ell-1,-1,\ldots,-1$，故该块秩恰为 $\ell n^2$。取环上 $I_n$、环外 $J_n$ 这个明确的 $0/1$ 点，得到
+\begin{equation}
+\rank\Hess T_{H,n}(x_0)\ge\ell n^2,
+\qquad \mu(T_{H,n})\ge\ell n^2/2.
+\label{eq:cycle-lower}
+\end{equation}
+
+\subsection{扩张图的长环：无需 Hamiltonian 假设}
+假设最大度 $\Delta$，并对 $0<|A|\le |V|/2$ 满足
+$|E(A,V\setminus A)|\ge\varepsilon |A|$。令 $v=|V|$。在一棵无向 DFS 树中，选最深的后代子树大小大于 $v/2$ 的节点 $z$。其每个孩子子树大小都至多 $v/2$，而总和大于 $v/2-1$；孩子数至多 $\Delta$，故某孩子子树 $W$ 满足
+\[
+(v/2-1)/\Delta\le |W|\le v/2.
+\]
+当 $v\ge6$ 时，$|W|\ge v/(3\Delta)$。扩张和度上界给
+\[
+t=|N(W)\setminus W|\ge\varepsilon v/(3\Delta^2).
+\]
+无向 DFS 不存在不同后代分支的横叉边，所以这些外邻居都在 $W$ 根的祖先链上。取最高外邻居 $a$ 及一条 $a$ 到 $W$ 内顶点的边；当 $t\ge2$ 时，它与树路径构成长度至少 $t+1$ 的简单环。因为 $2k\le\Delta v$，
+\[
+\ell\ge\frac{2\varepsilon k}{3\Delta^3}+1\qquad\text{（对充分大的 $k$）}.
+\]
+式 \eqref{eq:cycle-lower} 因而给出 $\mu(T_{H,n})=\Omega(kn^2)$。
+
+\subsection{为什么这不是新的数值突破}
+Hessian 的阶数仅为 $N=kn^2$，所以该量最多给 $N/2$ 的乘法下界。代入 $k=\Theta(\log n)$，只有 $\Omega(n^2\log n)$。对于总门数，输出依赖全部 $N$ 个变量，二输入图的连通性本来就给出 $s\ge N-1$。
+
+对最小度至少二的图，连 $\mu(T)\ge N/2$ 也可以由标准 conciseness 论证得到。允许所有仿射运算免费后，$m$ 个乘法门的两个输入分别是原输入仿射形式与以前乘法值的线性组合，所以非线性部分只依赖至多 $2m$ 个原输入线性形式。若齐次输出次数至少二，沿这些形式共同核的方向导数既为常数又为正次数齐次多项式，只能为零；输出也只依赖这些形式。因此其一阶偏导张成维数至多 $2m$。而 $T$ 的 $kn^2$ 个偏导线性独立：不同边的偏导缺失不同组；同一边不同 $(a,b)$ 的偏导由两个端点的其他邻边标签区分，支持互不相交。故 $N\le2m$。
+
+显式 Hessian 点的价值在于展示共同生成约束如何\emph{确实}落到图目标，而不是改进上述数值量级。自然全 $J$ 点还有一个精确校准：对简单图、$k\ge2$，
+\[
+\rank\Hess T_{H,n}(J,\ldots,J)
+=k+(n-1)\sum_{v:d_v\ge2}d_v.
+\]
+将每条边空间按 $\C^n=\langle\one\rangle\oplus\one^\perp$ 分解，双边均在 $\one^\perp$ 的部分被消去；全常数部分形成 $J_k-I_k$；每个顶点的单个零和方向形成 $(J_{d_v}-I_{d_v})\otimes I_{n-1}$，即得上式。最小度至少二时为 $k(2n-1)$，比长环点少一个 $n$ 因子。这一取点改善也没有跨越变量数封顶。

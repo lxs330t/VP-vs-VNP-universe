@@ -1,0 +1,26 @@
+n=2 k=0: domain=1 rank=1 mixed=0
+n=2 k=1: domain=2 rank=2 mixed=0
+n=2 k=2: domain=3 rank=3 mixed=0
+n=2 k=3: domain=4 rank=4 mixed=0
+n=2 k=4: domain=5 rank=5 mixed=0
+n=2 k=5: domain=6 rank=6 mixed=0
+n=2 k=6: domain=7 rank=7 mixed=0
+n=2 k=7: domain=8 rank=8 mixed=0
+n=2 k=8: domain=9 rank=9 mixed=0
+n=3 k=0: domain=1 rank=1 mixed=0
+n=3 k=1: domain=6 rank=6 mixed=0
+n=3 k=2: domain=21 rank=21 mixed=0
+n=3 k=3: domain=56 rank=55 mixed=1
+n=3 k=4: domain=126 rank=120 mixed=6
+n=3 k=5: domain=252 rank=231 mixed=21
+n=3 k=6: domain=462 rank=406 mixed=55
+n=3 k=7: domain=792 rank=666 mixed=120
+n=3 k=8: domain=1287 rank=1035 mixed=231
+n=4 k=0: domain=1 rank=1 mixed=0
+n=4 k=1: domain=24 rank=24 mixed=0
+n=4 k=2: domain=300 rank=282 mixed=0
+n=4 k=3: domain=2600 rank=2008 mixed=160
+n=4 k=4: domain=17550 rank=10147 mixed=2088
+n=4 k=5: domain=98280 rank=40176 mixed=13896
+n=4 k=6: domain=475020 rank=132724 mixed=62746
+Wrote /workspace/scratch/5725246c02c5/vp_round6/tests/r6_exact_results.json; 1.672 seconds

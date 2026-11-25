@@ -1,0 +1,40 @@
+PROOF STATUS — 2026-11-05 (Asia/Shanghai)
+
+PROVED IN THE REPORT, WITH EXPLICIT HYPOTHESES
+  - Common-cell / terminal-connectivity lower bound, Section 2.
+  - Hamming cut-profile inequality, Section 2.
+  - Exact support-compatible and nonnegative balanced rank, Section 3.
+  - Necessary off-support leakage and support-projection costs, Section 3.
+  - Exact atomic norm and approximate atomic norm, Section 4.
+  - Coefficient-energy and Gram-conditioning necessary conditions, Section 4.
+  - Two-cut dimension-free regularization and one-exception refinement, Appendix B.
+  - Torus-orbit necessary dimension and large rank-two decomposition fibers, Appendix C.
+  - Limits of the specified coarse-graining, multiplicative and codimension approaches.
+
+CLASSICAL IMPORTS USED WITH CITATIONS
+  - Chekuri–Shepherd's Eulerian integer forest-packing lemma;
+    the terminal-set case is explained through Mader and Nash–Williams–Tutte.
+  - Naslund's diagonal partition-rank lemma; a complete characteristic-zero proof
+    is reproduced in Appendix A.
+  - Explicit constant-degree expander existence/construction.
+  - Baily–Danelon's finite-dimensional nonclosedness existence theorem;
+    the Laurent identities alone do not prove the limit tensor has rank four.
+  - Other comparison theorems are used only to establish stated scope limits.
+
+NOT PROVED
+  - Equation (52) with unrestricted numbers of arbitrary balanced cuts.
+  - Any n^{omega(1)} general arithmetic-circuit / cubic-state lower bound from
+    the restricted mixed-cut theorems in this report.
+  - A dimension-free polynomial atomic-norm bound for three crossing cuts.
+  - A uniform all-cut bound gamma(F) <= 2^{O(k)} rank(F)^{O(1)} ||F||.
+  - VP != VNP.
+
+FINITE VERIFICATION
+  - Exact integer/symbolic tests: PASS.
+  - Four targeted deterministic complex numerical tests: PASS.
+  - Full PDF cross-references and font/layout checks completed.
+  These checks are not formal proof verification.
+
+NOVELTY
+  Independent derivations are marked in the report. No claim of confirmed
+  global novelty or external peer review is made.

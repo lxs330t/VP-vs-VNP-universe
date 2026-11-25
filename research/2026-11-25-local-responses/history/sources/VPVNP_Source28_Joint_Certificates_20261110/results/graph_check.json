@@ -1,0 +1,531 @@
+{
+  "scope": "Finite exact checks only. No universal source lower bound is established.",
+  "arithmetic": "SymPy exact integers, rationals, and symbolic expressions; no floating-point rank tests.",
+  "ghz_block_scope": "One fixed-prefix assignment. Full edge dimension n^2 is retained, including illegal neighbor labels. Zero rows omitted exactly.",
+  "ghz_blocks": [
+    {
+      "n": 2,
+      "edge_dimension": 4,
+      "parameter_t": 0,
+      "full_ambient_rows": 64,
+      "nonzero_or_target_rows_retained": 14,
+      "columns": 8,
+      "rank_mu": 7,
+      "rank_B": 6,
+      "dim_ker_mu": 1,
+      "dim_ker_B": 2,
+      "legal_image_dimension": 1,
+      "legal_image_equals_claimed_span": true,
+      "claimed_legal_basis": [
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "augmented_rank": 8,
+      "target_generated": false,
+      "symbolic_terminal_solution_verified_for_nonzero_t": true
+    },
+    {
+      "n": 2,
+      "edge_dimension": 4,
+      "parameter_t": 1,
+      "full_ambient_rows": 64,
+      "nonzero_or_target_rows_retained": 14,
+      "columns": 8,
+      "rank_mu": 8,
+      "rank_B": 7,
+      "dim_ker_mu": 0,
+      "dim_ker_B": 1,
+      "legal_image_dimension": 1,
+      "legal_image_equals_claimed_span": true,
+      "claimed_legal_basis": [
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "augmented_rank": 8,
+      "target_generated": true,
+      "symbolic_terminal_solution_verified_for_nonzero_t": true
+    },
+    {
+      "n": 2,
+      "edge_dimension": 4,
+      "parameter_t": 2,
+      "full_ambient_rows": 64,
+      "nonzero_or_target_rows_retained": 14,
+      "columns": 8,
+      "rank_mu": 8,
+      "rank_B": 7,
+      "dim_ker_mu": 0,
+      "dim_ker_B": 1,
+      "legal_image_dimension": 1,
+      "legal_image_equals_claimed_span": true,
+      "claimed_legal_basis": [
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "augmented_rank": 8,
+      "target_generated": true,
+      "symbolic_terminal_solution_verified_for_nonzero_t": true
+    },
+    {
+      "n": 3,
+      "edge_dimension": 9,
+      "parameter_t": 0,
+      "full_ambient_rows": 729,
+      "nonzero_or_target_rows_retained": 43,
+      "columns": 27,
+      "rank_mu": 26,
+      "rank_B": 24,
+      "dim_ker_mu": 1,
+      "dim_ker_B": 3,
+      "legal_image_dimension": 2,
+      "legal_image_equals_claimed_span": true,
+      "claimed_legal_basis": [
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "augmented_rank": 27,
+      "target_generated": false,
+      "symbolic_terminal_solution_verified_for_nonzero_t": true
+    },
+    {
+      "n": 3,
+      "edge_dimension": 9,
+      "parameter_t": 1,
+      "full_ambient_rows": 729,
+      "nonzero_or_target_rows_retained": 43,
+      "columns": 27,
+      "rank_mu": 27,
+      "rank_B": 25,
+      "dim_ker_mu": 0,
+      "dim_ker_B": 2,
+      "legal_image_dimension": 2,
+      "legal_image_equals_claimed_span": true,
+      "claimed_legal_basis": [
+        [
+          "1",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "augmented_rank": 27,
+      "target_generated": true,
+      "symbolic_terminal_solution_verified_for_nonzero_t": true
+    },
+    {
+      "n": 3,
+      "edge_dimension": 9,
+      "parameter_t": 2,
+      "full_ambient_rows": 729,
+      "nonzero_or_target_rows_retained": 43,
+      "columns": 27,
+      "rank_mu": 27,
+      "rank_B": 25,
+      "dim_ker_mu": 0,
+      "dim_ker_B": 2,
+      "legal_image_dimension": 2,
+      "legal_image_equals_claimed_span": true,
+      "claimed_legal_basis": [
+        [
+          "1",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "augmented_rank": 27,
+      "target_generated": true,
+      "symbolic_terminal_solution_verified_for_nonzero_t": true
+    },
+    {
+      "n": 4,
+      "edge_dimension": 16,
+      "parameter_t": 0,
+      "full_ambient_rows": 4096,
+      "nonzero_or_target_rows_retained": 94,
+      "columns": 64,
+      "rank_mu": 63,
+      "rank_B": 60,
+      "dim_ker_mu": 1,
+      "dim_ker_B": 4,
+      "legal_image_dimension": 3,
+      "legal_image_equals_claimed_span": true,
+      "claimed_legal_basis": [
+        [
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "augmented_rank": 64,
+      "target_generated": false,
+      "symbolic_terminal_solution_verified_for_nonzero_t": true
+    },
+    {
+      "n": 4,
+      "edge_dimension": 16,
+      "parameter_t": 1,
+      "full_ambient_rows": 4096,
+      "nonzero_or_target_rows_retained": 94,
+      "columns": 64,
+      "rank_mu": 64,
+      "rank_B": 61,
+      "dim_ker_mu": 0,
+      "dim_ker_B": 3,
+      "legal_image_dimension": 3,
+      "legal_image_equals_claimed_span": true,
+      "claimed_legal_basis": [
+        [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "augmented_rank": 64,
+      "target_generated": true,
+      "symbolic_terminal_solution_verified_for_nonzero_t": true
+    },
+    {
+      "n": 4,
+      "edge_dimension": 16,
+      "parameter_t": 2,
+      "full_ambient_rows": 4096,
+      "nonzero_or_target_rows_retained": 94,
+      "columns": 64,
+      "rank_mu": 64,
+      "rank_B": 61,
+      "dim_ker_mu": 0,
+      "dim_ker_B": 3,
+      "legal_image_dimension": 3,
+      "legal_image_equals_claimed_span": true,
+      "claimed_legal_basis": [
+        [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "augmented_rank": 64,
+      "target_generated": true,
+      "symbolic_terminal_solution_verified_for_nonzero_t": true
+    }
+  ],
+  "projection_checks": [
+    {
+      "graph": "C4",
+      "n": 2,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "side_edge_indices": [
+        0,
+        1
+      ],
+      "boundary_vertices": [
+        2,
+        3
+      ],
+      "b": 2,
+      "r": 4,
+      "complete_coordinates_enumerated": 256,
+      "legal_coordinates": 16,
+      "full_projector_identity_verified": true,
+      "left_witness_submatrix_rank": 4,
+      "right_witness_submatrix_rank": 4,
+      "operator_schmidt_rank_P": 4,
+      "D_coefficient_case": "neither_identity_in_projector_span",
+      "D_generic_operator_schmidt_rank": 5,
+      "D_exact_ranks": [
+        {
+          "z": "0",
+          "coefficient_matrix_rank": 4
+        },
+        {
+          "z": "1",
+          "coefficient_matrix_rank": 1
+        },
+        {
+          "z": "2",
+          "coefficient_matrix_rank": 5
+        }
+      ],
+      "all_ones_projection_is_graph_tensor": true,
+      "scope": "Full diagonal action enumerated; OSR lower bound certified by identity witness submatrices."
+    },
+    {
+      "graph": "C4",
+      "n": 2,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "side_edge_indices": [
+        0,
+        3
+      ],
+      "boundary_vertices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "b": 4,
+      "r": 16,
+      "complete_coordinates_enumerated": 256,
+      "legal_coordinates": 16,
+      "full_projector_identity_verified": true,
+      "left_witness_submatrix_rank": 16,
+      "right_witness_submatrix_rank": 16,
+      "operator_schmidt_rank_P": 16,
+      "D_coefficient_case": "both_identities_in_projector_spans",
+      "D_generic_operator_schmidt_rank": 16,
+      "D_exact_ranks": [
+        {
+          "z": "0",
+          "coefficient_matrix_rank": 16
+        },
+        {
+          "z": "1",
+          "coefficient_matrix_rank": 1
+        },
+        {
+          "z": "2",
+          "coefficient_matrix_rank": 16
+        },
+        {
+          "z": "-1/15",
+          "coefficient_matrix_rank": 15
+        }
+      ],
+      "all_ones_projection_is_graph_tensor": true,
+      "scope": "Full diagonal action enumerated; OSR lower bound certified by identity witness submatrices."
+    },
+    {
+      "graph": "C4",
+      "n": 2,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "side_edge_indices": [
+        0
+      ],
+      "boundary_vertices": [
+        0,
+        2
+      ],
+      "b": 2,
+      "r": 4,
+      "complete_coordinates_enumerated": 256,
+      "legal_coordinates": 16,
+      "full_projector_identity_verified": true,
+      "left_witness_submatrix_rank": 4,
+      "right_witness_submatrix_rank": 4,
+      "operator_schmidt_rank_P": 4,
+      "D_coefficient_case": "only_side_identity_in_projector_span",
+      "D_generic_operator_schmidt_rank": 4,
+      "D_exact_ranks": [
+        {
+          "z": "0",
+          "coefficient_matrix_rank": 4
+        },
+        {
+          "z": "1",
+          "coefficient_matrix_rank": 1
+        },
+        {
+          "z": "2",
+          "coefficient_matrix_rank": 4
+        }
+      ],
+      "all_ones_projection_is_graph_tensor": true,
+      "scope": "Full diagonal action enumerated; OSR lower bound certified by identity witness submatrices."
+    },
+    {
+      "graph": "K3,3",
+      "n": 2,
+      "edges": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "side_edge_indices": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "boundary_vertices": [
+        0,
+        1,
+        3,
+        4,
+        5
+      ],
+      "b": 5,
+      "r": 32,
+      "complete_coordinates_enumerated": 262144,
+      "legal_coordinates": 64,
+      "full_projector_identity_verified": true,
+      "left_witness_submatrix_rank": 32,
+      "right_witness_submatrix_rank": 32,
+      "operator_schmidt_rank_P": 32,
+      "D_coefficient_case": "neither_identity_in_projector_span",
+      "D_generic_operator_schmidt_rank": 33,
+      "D_exact_ranks": [
+        {
+          "z": "0",
+          "coefficient_matrix_rank": 32
+        },
+        {
+          "z": "1",
+          "coefficient_matrix_rank": 1
+        },
+        {
+          "z": "2",
+          "coefficient_matrix_rank": 33
+        }
+      ],
+      "all_ones_projection_is_graph_tensor": true,
+      "scope": "Full diagonal action enumerated; OSR lower bound certified by identity witness submatrices."
+    }
+  ],
+  "passed": true
+}

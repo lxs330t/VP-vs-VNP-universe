@@ -1,0 +1,84 @@
+\section{剩余缺口的一个可直接检验的充分命题}
+
+\subsection{逐项一致时，图目标端可以精确核算}
+定义边切分的顶点边界
+\[
+\partial_HS=\{v:\exists e\in S,e'\in E\setminus S,\ e,e'\ni v\},
+\quad
+b_H=\min_{k/3\le|S|\le2k/3}|\partial_HS|.
+\]
+沿用 Mixed Cuts 的支持兼容结论，下面给出本轮需要的完整证明形式。设
+\begin{equation}
+T_{H,n}=\sum_{i=1}^rA_i(X^{S_i})B_i(X^{E\setminus S_i}),
+\qquad k/3\le|S_i|\le2k/3,
+\label{eq:legal-decomp}
+\end{equation}
+其中 $A_i\in\HH_{S_i}$、$B_i\in\HH_{E\setminus S_i}$，且\emph{每个非零整项}都全局一致。则
+\begin{equation}
+r\ge n^{b_H}.
+\label{eq:legal-cover-lower}
+\end{equation}
+事实上，不交支持的乘积没有因子分解歧义，故每项内部的每一对非零单项式必须相容。在 $\partial_HS_i$ 上，这迫使两侧都固定同一个标签元组。因此该项只能覆盖至多 $n^{|V|-|\partial_HS_i|}$ 个合法单项式。目标有 $n^{|V|}$ 个非零合法系数，所有支持必须覆盖它们，即使允许复数相消，也有
+\[
+n^{|V|}\le\sum_i|\supp(A_iB_i)|\le r n^{|V|-b_H}.
+\]
+这证明式 \eqref{eq:legal-cover-lower}。
+
+反向，取达到 $b_H$ 的切分，逐个固定边界标签，再独立对两侧内部顶点求和，就把 $T$ 写成恰 $n^{b_H}$ 个合法平衡乘积。因此最少\emph{逐项一致}平衡乘积数精确等于 $n^{b_H}$。这不表示这些因子的联合电路成本已由项数控制。
+
+\subsection{扩张给出明确线性边界}
+若最大度 $\Delta$、外顶点扩张率 $\rho>0$，即
+$|N(A)\setminus A|\ge\rho|A|$ 对 $|A|\le|V|/2$ 成立，则
+\begin{equation}
+b_H\ge\beta k,\qquad
+\beta=\frac{2\rho}{3\Delta(1+\rho)}.
+\label{eq:boundary-beta}
+\end{equation}
+证明如下。写 $B=\partial_HS$，$I_S,I_{S^c}$ 为仅关联各自一侧的内部顶点。由两侧边数至少 $k/3$，
+$|I_S|,|I_{S^c}|\ge2k/(3\Delta)-|B|$。两内部集合之间没有边。若 $|B|\ge2k/(3\Delta)$ 已足够；否则取较小的内部集合 $A$，它大小至多 $|V|/2$，且外邻居都在 $B$，于是
+$|B|\ge\rho(2k/(3\Delta)-|B|)$，整理即得。边扩张 $\varepsilon$ 蕴含 $\rho\ge\varepsilon/\Delta$，也可直接代入。
+
+\subsection{必须证明的不是“所有门合法”}
+\begin{conjecture}[真实电路的一致前沿正规化 $\mathcal N$]
+对固定的显式扩张图族，存在与 $n$ 无关的函数 $F(k)\ge1$、$a(k)\ge1$，满足
+\[
+\log F(k)=O(k\log k),\qquad a(k)=o(k),
+\]
+使每个大小 $L$、精确计算 $T_{H,n}$ 的语法组多线性电路，都能对应一个形如式 \eqref{eq:legal-decomp} 的分解，满足
+\[
+r\le F(k)L^{a(k)},
+\]
+并且所有因子有不超过同一预算的联合普通电路。每个整项全局一致；内部算法门仍允许非法项、抵消和复用。
+\label{conj:normalization}
+\end{conjecture}
+这是一个\emph{未证明的充分条件}。只证明项数界已经足够得到下界；额外的联合电路条件让提出的转换保持真实可核算的生成含义。先将联合因子电路齐次化，至多增加一个 $O(k^2)$ 因子，该因子可吸收到 $F(k)=\exp(O(k\log k))$ 中；再由定理 \ref{thm:frontier-universality} 增加 $O(r)$ 个门，该因子族便成为一个实际前沿。它要求存在另一个合适的共同边界，不要求已有前沿、全部前沿或全部内部门都一致。
+
+四环的式 \eqref{eq:C4-legal-frontier} 通过这一校准，仍保留内部快速矩阵乘法。第 7 节的 $13$ 门反例则严格否定了将该命题简化为“各门局部一致，所以已有前沿自动一致”的证明步骤。旧 Gram、共同支撑和退化反例也没有消失：不能把精确算术电路擅自转成稳定、非负或固定共同切分的模型。
+
+\subsection{代回原参数，检查哪种损失还能支付}
+一般大小 $s$ 的电路由式 \eqref{eq:sm-budget} 转成 $L\le2\cdot3^ks$。若待证命题成立，式 \eqref{eq:legal-cover-lower} 给
+\begin{equation}
+\boxed{
+s\ge\frac{1}{2\cdot3^k}
+\left(\frac{n^{b_H}}{F(k)}\right)^{1/a(k)}.}
+\label{eq:conditional-superpoly}
+\end{equation}
+取以 $n$ 为底的对数：
+\[
+\log_ns\ge
+\frac{\beta k}{a(k)}
+-\frac{O(k\log k)}{a(k)\log n}
+-k\log_n3-\log_n2.
+\]
+因为 $k=\Theta(\log n)$，第二项是 $O(\log k/a(k))$，第三项为 $O(1)$。若 $a(k)=o(k)$，右端趋于无穷；若 $a(k)=O(\log k)$，则
+\[
+s\ge n^{\Omega(\log n/\log\log n)}.
+\]
+反之，若只得到 $a(k)=\Theta(k)$，这条推导至多给固定幂次量级的下界，某些常数下甚至是平凡界。这精确说明为何 $s^{\Theta(k)}$ 的一般高阶响应或消去损失会耗尽目标的 $n^{\Theta(k)}$ 优势。
+
+上述充分命题并不是唯一可能路线，也没有证据表明它比原分离容易。它的价值是将一条具体证明链分为两端：逐项一致后的目标端完全可计算；从真实小 DAG 到这一形式的小电路端尚未完成。不能把这个剩余转换称为已经解决框架中的例行正规化。
+
+\subsection{本轮真正增加了什么}
+真实小电路供应的是\emph{少量共享前向值、补集伴随、子集卷积及反向缺陷传播的共同有限生成}。其中 Hessian 分解已经成为一个可独立核算的输出约束，但量级封顶；完整 Ward/循环条件已经成为精确目标检验，但没有给小电路一个被目标违反的预算；缺陷 syzygy 保留了生成来源，却仍须支付投影和共同消去的成本。
+
+因此，\textbf{本轮没有找到一条同时通过小电路端和扩张图端、并在对数窗口产生超多项式下界的新联合量。}最有推进价值的成果是：准确的联合门数、完整系数检验定理、局部一致却前沿不一致的反例，以及 Hadamard/半边重组两处严格的成本断点。这些结果减少了错误路线，并把今后必须证明的数值内容明确出来；它们不等同于已经接近完成 $\VP\ne\VNP$。

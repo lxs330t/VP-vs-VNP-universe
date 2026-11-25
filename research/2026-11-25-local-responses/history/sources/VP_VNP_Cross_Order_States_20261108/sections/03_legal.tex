@@ -1,0 +1,68 @@
+\section{第一项精确计算：合法提升的最优成本}
+
+定义边界及路径成本
+\begin{equation}\label{eq:pathcost}
+\partial_H S=\{u:\exists e\in S,f\in E\setminus S,\ e,f\ni u\},\quad
+b(S)=|\partial_HS|,\quad
+\Path_H(x)=\min_{\pi\in\Sym(E)}\sum_{j=0}^k x^{b(S_j(\pi))}.
+\end{equation}
+称 $q$ 为合法提升，是指每个系数非零的有序词都满足顶点标签一致性。词的系数可以为任意复数，同一合法单项式也可以分配给许多不同顺序。
+
+\begin{theorem}[合法提升的精确加权路径成本]\label{thm:legal}
+对任意非负权重 $w_S$，
+\begin{equation}\label{eq:weightedlegal}
+\min_{\substack{\comm q=T_{H,n}\\q\text{ 合法}}}
+\sum_{S\subseteq E}w_S\rho_S(q)
+=\min_\pi\sum_{j=0}^kw_{S_j(\pi)}n^{b(S_j(\pi))}.
+\end{equation}
+特别地，$\min_{q\text{ 合法}}\rR(q)=\Path_H(n)$。
+\end{theorem}
+\begin{proof}
+固定一个合法提升。对每个完整顶点赋值 $\phi$，式 \eqref{eq:allcoeff} 保证至少有一个系数非零的词；从中选一个，记其顺序为 $\pi_\phi$。这里没有把复振幅解释为概率。概率只来自均匀选择 $\phi\in[n]^V$。
+
+设
+\[
+f_S=\Pr_\phi[S=S_j(\pi_\phi)\text{ 对某个 }j].
+\]
+这些数是 Boolean 格上最大链分布的占用概率。
+
+矩阵 $M_S(q)$ 的行、列分别记录前缀、后缀的全部半边标签。合法性要求两侧内部一致，并要求每个边界顶点的两侧标签相同。因此在删去零行列后，$M_S(q)$ 按 $\alpha\in[n]^{\partial_HS}$ 分成互不交叠的对角块。若非零块数为 $m_S$，则
+\[
+m_S\le\rho_S(q).
+\]
+若所选路径经过 $S$，赋值 $\phi|_{\partial S}$ 必然属于这些非零块。每个边界标签对应恰好 $n^{|V|-b(S)}$ 个完整赋值，于是
+\begin{equation}\label{eq:flowcapacity}
+f_S\le m_Sn^{-b(S)}\le\rho_S(q)n^{-b(S)}.
+\end{equation}
+乘以 $w_Sn^{b(S)}$ 并求和，得到
+\begin{align*}
+\sum_Sw_S\rho_S(q)
+&\ge\sum_Sw_Sn^{b(S)}f_S\\
+&=\mathbb E_\phi\sum_{j=0}^kw_{S_j(\pi_\phi)}n^{b(S_j(\pi_\phi))}\\
+&\ge\min_\pi\sum_{j=0}^kw_{S_j(\pi)}n^{b(S_j(\pi))}.
+\end{align*}
+
+反方向，固定一个达到右侧最小值的顺序 $\pi$，把所有合法赋值都按这个顺序写成词，系数均取 $1$。非前缀类型的矩阵为零。在每个前缀类型 $S_j$，每个边界标签块是非零全 $1$ 矩阵，恰好秩 $1$；内部标签可任取，故所有 $n^{b(S_j)}$ 个块都出现。于是精确达到右侧。
+\end{proof}
+
+这比逐层取一个平衡切分更强：同一批合法赋值选择出的全部顺序形成一个真实路径分布，所有层同时被收费。图同态多项式的单调复杂性文献已经揭示 pathwidth、treewidth 与计算成本的联系 \cite{KPR}；这里重构的是允许合法词之间任意复抵消的\emph{精确状态成本}，不是宣称发现了新的复杂性模型。
+
+\paragraph{扩张性的唯一使用位置。}
+若每个平衡边集 $k/3\le|S|\le2k/3$ 满足 $b(S)\ge\gamma k$，则每条顺序路径都经过这样的集合，故
+\[
+\Path_H(n)\ge n^{\gamma k}.
+\]
+例如对三正则图，若所有 $|A|\le|V|/2$ 的顶点集有至少 $h|A|$ 条离开它的边，则可取 $\gamma=2h/[9(3+h)]$。证明如下：将顶点分为所有关联边都在 $S$ 的 $I$、都在补集的 $O$，以及边界 $B$。$I$ 与 $O$ 间无边，且 $|I|,|O|\ge|V|/3-|B|$。对较小者应用扩张性，$h(|V|/3-|B|)\le3|B|$；若右侧下界本来非正则 $|B|\ge|V|/3$ 已足够。再用 $|V|=2k/3$ 即得。
+
+\begin{corollary}[非法修正必须承担的秩]
+一般提升逐词分为 $q=q_{\rm good}+q_{\rm bad}$。因为输出的非法系数都为零，
+\[
+\comm q_{\rm good}=T_{H,n},\qquad\comm q_{\rm bad}=0.
+\]
+由秩的次可加性和定理 \ref{thm:legal}，
+\begin{equation}\label{eq:badbudget}
+\rR(q)+\rR(q_{\rm bad})\ge\Path_H(n).
+\end{equation}
+加权版本也成立。
+\end{corollary}
+这不是 $q$ 的下界。逐词删除合法部分的操作，可能把小状态表示变成极大状态表示；不能把 $q_{\rm bad}$ 的生成成本当作原电路的免费子成本。下一节给出一个真正廉价且不损失目标族精确难度的规范化。

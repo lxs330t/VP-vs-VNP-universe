@@ -1,0 +1,79 @@
+{
+  "space": "Sym^3(Sym^4 C^2)",
+  "dimension": 35,
+  "sectors": [
+    [
+      12,
+      0
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      9,
+      3
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      6,
+      6
+    ]
+  ],
+  "local_commutant_eigenvalue_rows": [
+    [
+      "1",
+      "216",
+      "15552"
+    ],
+    [
+      "1",
+      "172",
+      "10448"
+    ],
+    [
+      "1",
+      "156",
+      "8592"
+    ],
+    [
+      "1",
+      "144",
+      "7872"
+    ],
+    [
+      "1",
+      "132",
+      "5808"
+    ]
+  ],
+  "columns": [
+    "identity",
+    "sum_pair_Casimir",
+    "sum_pair_Casimir_squared"
+  ],
+  "local_span_rank": 3,
+  "augmented_with_target_projector_rank": 4,
+  "left_null_relations": [
+    [
+      "4/11",
+      "-15/11",
+      "1",
+      "0",
+      "0"
+    ],
+    [
+      "10/11",
+      "-21/11",
+      "0",
+      "0",
+      "1"
+    ]
+  ],
+  "conclusion": "P_(9,3) is not compressed two-copy-local; exactly three-copy-local on this D=3 space.",
+  "arithmetic": "exact rational",
+  "limitation": "Finite interaction-order calibration, not a scalable arithmetic lower bound."
+}

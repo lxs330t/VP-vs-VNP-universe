@@ -1,0 +1,44 @@
+[
+  {
+    "N": 3,
+    "physical_degree_d": 3,
+    "certificate_degree_D": 3,
+    "shape": [
+      220,
+      220
+    ],
+    "rank_mod_prime": 220,
+    "prime": 1000003,
+    "kernel_dim_upper_bound_over_Q": 0,
+    "full_column_rank_over_Q": true
+  },
+  {
+    "N": 3,
+    "physical_degree_d": 3,
+    "certificate_degree_D": 4,
+    "shape": [
+      680,
+      715
+    ],
+    "rank_mod_prime": 680,
+    "prime": 1000003,
+    "kernel_dim_upper_bound_over_Q": 35,
+    "full_column_rank_over_Q": false,
+    "rank_over_Q": 680,
+    "kernel_dim_over_Q": 35,
+    "known_characteristic_zero_kernel_module": "S_(7,3,2)(C^3), dimension35 (classical Brill equations)"
+  },
+  {
+    "N": 3,
+    "physical_degree_d": 4,
+    "certificate_degree_D": 3,
+    "shape": [
+      715,
+      680
+    ],
+    "rank_mod_prime": 680,
+    "prime": 1000003,
+    "kernel_dim_upper_bound_over_Q": 0,
+    "full_column_rank_over_Q": true
+  }
+]

@@ -1,0 +1,142 @@
+\section{仍待闭合的目标：目标相关的联合 Gram 不等式}
+\label{sec:joint-gram}
+
+\subsection{用一个有限矩阵保留真正的共同系数}
+
+给定原始允许切分 $I_i\mid I_i^c$，以及两侧子空间 $A_i\subseteq\mathcal H_{I_i}$、$B_i\subseteq\mathcal H_{I_i^c}$，其维数均不超过 $p_i$。令
+\[
+\mathcal E_i=A_i\otimes B_i,\qquad
+r=\sum_i p_i,\qquad
+M=\sum_i\dim\mathcal E_i\le\sum_i p_i^2\le r^2.
+\]
+在每个 $\mathcal E_i$ 中选乘积正交基。它们合成的映射为
+\[
+\Phi:\bigoplus_i\mathcal E_i\longrightarrow\mathcal H,
+\qquad \Phi(c_1,\ldots,c_m)=\sum_i c_i.
+\]
+定义
+\begin{equation}\label{eq:joint-gram-def}
+\mathsf G=\Phi^*\Phi\in\mathbb C^{M\times M},\qquad
+z=\Phi^*\Psi,\qquad
+\chi(\Phi,\Psi)=z^*\mathsf G^+z.
+\end{equation}
+由于 $\ker\mathsf G=\ker\Phi$，必有 $z\perp\ker\mathsf G$。矩阵 $\Phi\mathsf G^+\Phi^*$ 是 $\ran\Phi$ 上的正交投影，因而
+\begin{equation}\label{eq:chi-projection}
+\boxed{\chi(\Phi,\Psi)=\|P_{\ran\Phi}\Psi\|_2^2\in[0,1].}
+\end{equation}
+精确分解存在当且仅当 $\chi=1$；距离不超过 $\zeta$ 当且仅当 $\chi\ge1-\zeta^2$。这是一条精确等价式，不是已经独立求出的下界。
+
+每个 $c_i\in A_i\otimes B_i$ 的原切分秩至多 $p_i$，所以该表示没有丢掉真实的项数预算。矩阵规模 $M\le r^2$ 也没有巨大的恒等自由因子。但其条目是不同切分的因子之间的收缩，生成这些条目的代价可能很大；不能从矩阵的行列数推断它可用同样规模的算术电路计算。
+
+\subsection{一个足以完成分离、同时可准确检验的候选不等式}
+
+对任意 $\tau\ge0$，有
+\begin{equation}\label{eq:gram-domination-equivalence}
+zz^*\preceq\tau\mathsf G
+\quad\Longleftrightarrow\quad
+z^*\mathsf G^+z\le\tau.
+\end{equation}
+证明是在 $\ran\mathsf G$ 上以 $\mathsf G^{-1/2}$ 做合同变换。左边等价于
+\[
+(\mathsf G^{+1/2}z)(\mathsf G^{+1/2}z)^*\preceq\tau I,
+\]
+该秩一算子的唯一非零特征值就是 $z^*\mathsf G^+z$。在 $\ker\mathsf G$ 上双方均为零。
+
+因此，可以把尚未证明的充分目标写为：存在只依赖 $k$ 的 $C(k)\ge1$、$a(k)>0$，对每个允许的切分族和每组原始两侧支持成立
+\begin{equation}\label{eq:desired-joint-gram}
+\boxed{zz^*\preceq C(k)\,r^{a(k)}n^{-b}\mathsf G,}
+\qquad
+a(k)=o(k),\quad \log C(k)=o(k\log n).
+\end{equation}
+\textbf{式 \eqref{eq:desired-joint-gram} 在一般情形下是未证明目标。}本报告的谱校准、短接公式或局部恢复定理都没有证明它。
+
+若将来能证明此式，精确分解时 $\chi=1$，立即有
+\begin{equation}\label{eq:desired-gram-consequence}
+r\ge\left(\frac{n^b}{C(k)}\right)^{1/a(k)}.
+\end{equation}
+在 $b=\Omega(k)$、$k=\Theta(\log n)$ 下，上述增长条件使右侧为 $n^{\omega(1)}$。例如 $a(k)=O(\log k)$、$C(k)=\exp(O(k\log k))$ 将给出
+\[
+r\ge n^{\Omega(k/\log k)}
+=n^{\Omega(\log n/\log\log n)}.
+\]
+这些只是正确的条件推论，不是本轮已经取得的数值下界。
+
+这里需要控制的是\emph{目标方向相关的放大}。不能用一个与目标无关的 $\lambda_{\min}^+(\mathsf G)$ 下界替代：任意精度的近线性依赖可以让它趋于零，而复杂算术模型不对复常数的精度收费。
+
+\subsection{已证端点对这个目标的校准}
+
+层状切分正规化给出
+\[
+\chi(\Phi,\Psi)\le\sum_i p_i\|\rho_{I_i}\|_\infty
+\le r n^{-b},
+\]
+所以式 \eqref{eq:desired-joint-gram} 在该范围成立，取 $C=1,a=1$。
+
+更一般地，若对一类切分已证明
+\[
+\gamma_{\mathcal B}(F)\le K(r,k)\|F\|_2
+\quad\text{对所有 }F\in\ran\Phi,
+\]
+令 $F=P_{\ran\Phi}\Psi$，则 $\|F\|_2^2=\langle\Psi,F\rangle=\chi$。由图目标的原子重叠界，
+\[
+\chi\le n^{-b/2}\gamma_{\mathcal B}(F)
+\le n^{-b/2}K(r,k)\sqrt\chi.
+\]
+故
+\begin{equation}\label{eq:norm-to-gram}
+\chi\le K(r,k)^2n^{-b}.
+\end{equation}
+这解释了上一轮两切分及四块三配对正规化为何能给出真正的受限下界，也精确指出一般交叉切分缺少哪一种控制。本轮的层状证明是自足的；其他先前正规化不作为本轮新增定理的输入。
+
+\subsection{为何小正谱与共同来源仍不自动完成这一步}
+
+最小的线性代数例子已说明危险。取正交单位向量 $e_0,e_1$，令
+\[
+a_\pm=\frac{e_0\pm\varepsilon e_1}{\sqrt{1+\varepsilon^2}},
+\qquad \Psi=e_1.
+\]
+两个单项与目标的重叠都只有 $\varepsilon^2/(1+\varepsilon^2)$，但
+\[
+e_1=\frac{\sqrt{1+\varepsilon^2}}{2\varepsilon}(a_+-a_-).
+\]
+其 Gram 矩阵及目标向量为
+\[
+\mathsf G=\begin{pmatrix}1&c\\c&1\end{pmatrix},\quad
+c=\frac{1-\varepsilon^2}{1+\varepsilon^2},\qquad
+z=\frac{\varepsilon}{\sqrt{1+\varepsilon^2}}\binom{1}{-1}.
+\]
+反对称方向的特征值是 $1-c=2\varepsilon^2/(1+\varepsilon^2)$，而 $\|z\|^2$ 恰好等于该值，故 $z^*\mathsf G^{-1}z=1$。小相关量被相同尺度的小谱完全放大。
+
+第 \ref{sec:false-positive} 节把这一机制放入同源部分迹支持，并同时通过所有固定大小的 $U$ 测试。其目标是廉价族，因此不否定图目标的候选不等式；它证明了必须使用图目标额外结构，不能只使用同源性、最小性或测试数量。特别是
+\[
+\binom{k}{u}=2^{O(k)}=\operatorname{poly}(n)
+\quad\text{在 }k=\Theta(\log n)\text{ 时},
+\]
+逐个测试分配少量根在数量上仍可能廉价。
+
+\subsection{短接算子给出的一个更局部、但尚未解决的筛选问题}
+
+对每个 $U$，令 $\mathcal A_U$ 合成派生支持，$R=R_{\bar U}$，并定义
+\[
+Z_U=R\mathcal A_U
+P_{\ker((I-R)\mathcal A_U)}\mathcal A_U^*R.
+\]
+真分解必须同时满足
+\begin{equation}\label{eq:joint-shorted-demand}
+\rank Z_U=n^{b_H(U)},\qquad
+0<Z_U\le r n^{-b+3u}I_{\ran R_{\bar U}}
+\quad (|U|=u).
+\end{equation}
+第一式是全目标支撑能在消去目标外方向后生成；第二式是本轮图专属统一压缩。一个可检验的\emph{候选加强}是：对每个固定 $C$，若 $r\le n^C$，是否必有一个这样的 $U$ 使 $\rank Z_U<n^{b_H(U)}$？这个加强是否成立，本轮也没有证明；它可能仍比实际分解问题更强，因为局部部分迹支持放松允许各个 $U$ 重新选择系数。
+
+若该局部加强失败，必须保留第 \ref{sec:support-reconstruction} 节的方程
+\[
+Y_{i,j}^{(U)}=(R_{i,j}^{(U)}\otimes I)B_i
+\]
+及跨 $U$ 的同一 $B_i$。在固定全局定向时，原合成映射为 $\widetilde{\mathcal A}_UJ_U$，删块放松只保留 $\widetilde{\mathcal A}_U$。这套共同提升关系才记录了同一组原始系数。若允许 $I_i(U)$ 随 $U$ 换边，则应固定原始两侧嵌入与同一系数矩阵 $C_i$；换边只改变它的转置和坐标重排，不能把不同定向下的 $B_i$ 未加说明地认作同一向量。
+
+\subsection{本轮对继续研究的明确约束}
+
+一般式 (52) 仍是目标。已完成的结果要求接下来的方法同时通过三项检验：能否容纳任意小正谱和任意大复系数；能否区别同源局部误差闭包与全局系数可行性；能否避免把对张量 Kronecker 乘法友好的谱点值，当成对任意平衡乘积和同样有效的生成成本。
+
+新森林不等式提供可用的多块终点；层状正规化提供精确的无交叉端点；统一图压缩保留了全部方向的扩张信息。真正剩下的数学工作，是把这些端点连接到一般交叉切分，证明类似 \eqref{eq:desired-joint-gram} 的目标相关不等式。这里没有用一种新的等价表示替代尚未完成的下界。

@@ -1,0 +1,353 @@
+\section{Row collisions, exact recovery, and propagation to higher rank}
+\label{sec:geometry}
+
+The same response constraints have two useful geometric
+interpretations. One gives an exact recovery formula and its
+restricted-model cost. The other determines which higher-rank
+responses are already forced, with a sharpness example built from
+determinants. Neither interpretation by itself lower-bounds the
+shared circuit cost of a completion.
+
+\subsection{The row-collision arrangement}
+
+Fix \(0\le k\le n-1\) and write \(m=n-k\). For a \(k\)-element row
+set \(I\), let \(L_I\) be the linear subspace of matrices in which
+all \(m\) rows outside \(I\) are equal. The rows in \(I\) are
+arbitrary.
+
+\begin{theorem}[Equivalent collision data]
+\label{thm:row-collision}
+For \(g\in\D_n\),
+\begin{equation}\label{eq:row-collision}
+ g\in\HH_{n,k}
+ \quad\Longleftrightarrow\quad
+ g|_{L_I}=\per_n|_{L_I}\quad\text{for every }|I|=k.
+\end{equation}
+Thus, inside the specified multidegree \(\D_n\), the kernel of the
+rank-one response map is also the vanishing space of a union of
+row-diagonal linear subspaces.
+\end{theorem}
+\begin{proof}
+Let \(a=(a_1,\ldots,a_n)\) be the common row outside \(I\). Grouping
+the monomials of \(g\) by their restriction
+\(\tau:I\hookrightarrow[n]\) gives
+\[
+ g|_{L_I}
+ =\sum_{\tau:I\hookrightarrow[n]}
+  \left(\sum_{\sigma\supset\tau}w_\sigma\right)
+  \prod_{i\in I}X_{i,\tau(i)}
+  \prod_{j\notin\tau(I)}a_j.
+\]
+The displayed monomials in the independent row variables and \(a\)
+are distinct. Equality with the permanent therefore holds exactly
+when every size-\(k\) marginal on this row set is \(m!\). Requiring
+this for all \(I\) is equivalent to
+Proposition~\ref{prop:marginals}. For \(m=1\), the collision
+restriction is vacuous as a condition on the matrix, and the
+conclusion correctly says \(g=\per_n\).
+\end{proof}
+
+If \(\mathcal A_m=\bigcup_{|I|=k}L_I\), this can be written as
+\[
+ \HH_{n,k}=\per_n+\bigl(\D_n\cap I(\mathcal A_m)\bigr).
+\]
+The intersection with \(\D_n\) is essential. We are not identifying
+the full ideal of this arrangement with a determinantal symbolic
+power in every degree or multidegree.
+
+\subsection{Recovery by polarization and the exact cost of diagonal queries}
+
+\begin{theorem}[Sign-polarization recovery]
+\label{thm:sign-recovery}
+Let \(g\in\HH_{n,k}\) and \(m=n-k\ge1\). Keep the first \(k\)
+rows of \(X\), and call its last \(m\) rows \(v_1,\ldots,v_m\).
+For \(\varepsilon\in\{\pm1\}^m\) with \(\varepsilon_1=1\), set
+\[
+ y_\varepsilon=\sum_{j=1}^m\varepsilon_jv_j,
+ \qquad
+ g_\varepsilon(X)
+ =g(X_{1,:},\ldots,X_{k,:},
+       y_\varepsilon,\ldots,y_\varepsilon).
+\]
+Then
+\begin{equation}\label{eq:sign-recovery}
+ \boxed{\displaystyle
+ \per_n(X)=\frac{1}{2^{m-1}m!}
+ \sum_{\substack{\varepsilon\in\{\pm1\}^m\\\varepsilon_1=1}}
+ \left(\prod_{j=1}^m\varepsilon_j\right)g_\varepsilon(X).}
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:eta-recovery-bound}
+ \boxed{\nu(\per_n)\le2^{n-k-1}\eta(n,k)
+        \qquad(0\le k\le n-1).}
+\end{equation}
+\end{theorem}
+\begin{proof}
+With the first \(k\) rows regarded as fixed external arguments, put
+\[
+ F(v_1,\ldots,v_m)=g(X_{1,:},\ldots,X_{k,:},v_1,\ldots,v_m).
+\]
+This is multilinear in the displayed row arguments, though it need
+not be symmetric. Its symmetrization is the permanent:
+\begin{equation}\label{eq:row-symmetrization}
+ \frac1{m!}\sum_{\pi\in S_m}
+ F(v_{\pi(1)},\ldots,v_{\pi(m)})=\per_n(X).
+\end{equation}
+Indeed, the coefficient of any permutation monomial in the average
+is the average of all weights extending its first \(k\) row
+assignments, which is \(m!/m!=1\).
+
+Expand \(F(y_\varepsilon,\ldots,y_\varepsilon)\) multilinearly. If a
+term uses \(v_j\) exactly \(a_j\) times, its signed sum over
+\(\varepsilon_2,\ldots,\varepsilon_m\) is zero unless every
+\(a_j\), \(j\ge2\), is odd. Since \(\sum_j a_j=m\), the remaining
+\(a_1\) must also be odd; nonnegativity then forces
+\(a_1=\cdots=a_m=1\). Each surviving term has sign sum
+\(2^{m-1}\). Thus the numerator in \eqref{eq:sign-recovery} equals
+\(2^{m-1}\sum_{\pi\in S_m}F(v_{\pi(1)},\ldots,v_{\pi(m)})\),
+which proves the identity by \eqref{eq:row-symmetrization}.
+
+Every query is a homogeneous linear substitution into \(g\), so it
+has auxiliary cost at most \(\nu(g)\). Scale its action by the
+corresponding nonzero coefficient and add the actions with disjoint
+states. There are \(2^{m-1}\) queries, proving
+\eqref{eq:eta-recovery-bound} after minimizing over \(g\).
+\end{proof}
+
+Together with Theorem~\ref{thm:per-projection}, this gives the exact
+pointwise necessary bounds
+\begin{equation}\label{eq:eta-two-permanents}
+ \eta(n,k)\ge
+ \max\left\{\nu(\per_k),\,
+            2^{-(n-k-1)}\nu(\per_n)\right\}
+ \qquad(1\le k\le n-1).
+\end{equation}
+These reductions import permanent complexity; they do not supply an
+unconditional superpolynomial lower bound. The second bound is
+particularly direct when \(n-k=O(\log n)\).
+
+The number of queries in \eqref{eq:sign-recovery} is optimal within
+the stated diagonal-query format. This fact has a classical
+explanation in Waring rank, whose monomial case is covered by
+Carlini--Catalisano--Geramita~\cite{CCG2012}. We give the relevant
+special-case proof so that the resource being bounded is explicit.
+
+\begin{proposition}[Optimality for a fixed diagonal-query format]
+\label{prop:query-optimality}
+Fix the same \(k\) rows in every query. Suppose a recovery formula
+uses scalar linear combinations of values of \(g\) obtained by
+replacing all other \(m=n-k\) rows by one scalar linear combination
+of those \(m\) rows. The coefficients of the queries and their row
+combinations are independent of the input matrix. If the formula
+recovers \(\per_n\) identically, it uses at least \(2^{m-1}\)
+nonzero queries.
+\end{proposition}
+\begin{proof}
+The case \(m=1\) is immediate. In general, specialize the kept rows
+to the first \(k\) standard basis vectors. Set the first \(k\)
+columns in all remaining rows to zero, and put \(B_{ij}=z_i\) in
+their remaining \(m\times m\) block. The target permanent becomes
+\(m!z_1\cdots z_m\). A query with row-combination coefficients
+\(a_1,\ldots,a_m\) has value
+\(m!(a_1z_1+\cdots+a_mz_m)^m\), by the size-\(k\) marginal.
+Thus a \(T\)-query formula gives
+\[
+ z_1\cdots z_m=\sum_{\ell=1}^T c_\ell L_\ell(z)^m.
+\]
+We show that every such decomposition has at least \(2^{m-1}\)
+terms.
+
+Let \(S=\C[D_1,\ldots,D_m]\) act by constant-coefficient
+differentiation. The annihilator of \(z_1\cdots z_m\) is
+\(J=(D_1^2,\ldots,D_m^2)\): differential monomials with exponents
+zero or one give distinct nonzero residual monomials, while all
+others annihilate the product. Combine repeated projective linear
+forms in the decomposition and discard zero terms. Their coefficient
+vectors define a finite reduced set \(Z\) of at most \(T\) projective
+points, whose homogeneous ideal \(I\) satisfies \(I\subseteq J\).
+To verify this inclusion directly, for a homogeneous operator \(Q\)
+of degree \(e\le m\),
+\[
+ Q(D)L(z)^m=(m)_e Q(a)L(z)^{m-e},
+\]
+where \(a\) is the coefficient vector of \(L\). If \(Q\) vanishes
+at every point of \(Z\), this annihilates every summand. Operators
+of degree greater than \(m\) annihilate the whole polynomial
+automatically.
+
+Set \(I'=I:D_1\). This removes the points whose first coordinate is
+zero. Some point remains, since otherwise the original decomposition
+would be independent of \(z_1\). If \(s'\) is the number of remaining
+points, then \(s'\le T\), and \(D_1\) is a nonzerodivisor on
+\(S/I'\). The exact sequence for multiplication by \(D_1\) shows
+\[
+ s'=\dim_\C S/(I'+(D_1)).
+\]
+For completeness, the Hilbert function of this quotient is the
+successive difference of the Hilbert function of \(S/I'\); its sum
+telescopes to the eventual constant \(s'\). But
+\[
+ I'+(D_1)\subseteq J:D_1+(D_1)
+   =(D_1,D_2^2,\ldots,D_m^2).
+\]
+The quotient by the last ideal has the \(2^{m-1}\) squarefree
+monomials in \(D_2,\ldots,D_m\) as a basis. Hence
+\(T\ge s'\ge2^{m-1}\), as required.
+\end{proof}
+
+\begin{remark}[What this optimality does not say]
+This is a bound on the number of scalar evaluations in one specified
+linear recovery format. It does not bound the cost of computing all
+queries with a shared circuit, allow arbitrary changes of the kept
+row set, or cover nonlinear recovery formulas. In particular it is
+not a lower bound on \(\eta\). Its role is to identify where the
+exponential factor in this particular polarization strategy comes
+from.
+\end{remark}
+
+\subsection{A general secant-propagation principle}
+
+The next lemma is an elementary formulation of the polarization and
+prolongation principle used in secant-variety theory. Its proof is
+the same pigeonhole mechanism as the prolongation theorem of
+Sidman--Sullivant~\cite[Theorem~4.1]{SidmanSullivant2009}, applied
+also to derivatives. We use it as established geometric structure,
+not as a claim of a new general principle.
+
+\begin{lemma}[Response multiplicity on sums of cone points]
+\label{lem:secant-propagation}
+Let \(V\) be an affine cone in a finite-dimensional complex vector
+space. Let \(f\) be homogeneous of degree \(d\), and assume
+\[
+ D^j f(v)=0\quad(v\in V,\ 0\le j\le k),
+ \qquad 0\le k\le d-1.
+\]
+Let \(\operatorname{Sec}_r(V)\) be the Zariski closure of sums of
+\(r\) points of \(V\). Then
+\begin{equation}\label{eq:secant-propagation}
+ D^h f(x)=0\quad\text{for every }x\in\operatorname{Sec}_r(V)
+ \quad\text{whenever}\quad
+ 0\le h<d-r(d-k-1).
+\end{equation}
+If the rightmost bound is nonpositive, the statement imposes no
+vanishing condition.
+\end{lemma}
+\begin{proof}
+Let \(F\) be the symmetric \(d\)-linear polarization normalized by
+\(F(x,\ldots,x)=f(x)\). Then
+\[
+ D^h f(x)[u_1,\ldots,u_h]
+ =(d)_h F(x^{d-h},u_1,\ldots,u_h).
+\]
+The hypothesis at order \(k\) says that \(F\) is zero whenever at
+least \(d-k\) of its arguments are the same point \(v\in V\).
+
+Take \(x=v_1+\cdots+v_r\), with \(v_i\in V\), and expand the
+\(d-h\) copies of \(x\) by multilinearity. If
+\(d-h>r(d-k-1)\), some \(v_i\) occurs at least \(d-k\) times in
+each term. That term is zero by the preceding observation. Thus the
+derivative vanishes on all sums of \(r\) points. Since its
+coefficients are polynomial functions of \(x\), they also vanish
+on their Zariski closure.
+\end{proof}
+
+For the rank-one matrix cone, \(\operatorname{Sec}_r(V)\) is exactly
+the variety of matrices of rank at most \(r\): a rank-\(r\) matrix
+is a sum of \(r\) rank-one matrices, and rank at most \(r\) is a
+closed determinantal condition.
+
+\begin{theorem}[All higher-rank responses forced by the window]
+\label{thm:rank-propagation}
+Let \(0\le k\le n-2\), put \(b=n-k-1\), and let
+\(g\in\HH_{n,k}\). For \(1\le r\le n\), define
+\[
+ e_r=\max\{n-rb,0\}.
+\]
+Then
+\begin{equation}\label{eq:rank-propagation}
+ \boxed{D^h(g-\per_n)(A)=0
+ \quad\text{for }\rk A\le r\text{ and }0\le h<e_r.}
+\end{equation}
+This order is sharp, including if completion weights are required
+to be nonnegative.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:secant-propagation} to
+\(f=g-\per_n\), with \(d=n\) and the rank-one cone. This proves
+the vanishing assertion.
+
+Here is also a proof directly within the permutation-monomial
+space. A possibly nonzero order-\(h\) partial derivative is indexed
+by a matching \(\tau\). After deleting its rows and columns, the
+derivative of \(g-\per_n\) has zero marginals through order
+\(k-h\). By Theorem~\ref{thm:row-collision}, it vanishes whenever
+\(n-k=b+1\) of its remaining rows are equal. At a rank-\(r\)
+matrix, expand every remaining row in a common set of \(r\) row
+vectors. Multilinearity gives a sum of evaluations whose rows have
+\(r\) colors. If \(n-h>rb\), one color occurs at least \(b+1\)
+times, so each evaluation is zero. The inequality also implies
+\(h\le k\), as needed. Derivatives repeating a row or column are
+identically zero from the outset.
+
+For sharpness, partition both the rows and the columns into \(b\)
+paired blocks \(R_i,C_i\), of positive sizes \(a_i\) differing by
+at most one, with \(\sum_i a_i=n\). Define
+\begin{equation}\label{eq:block-determinant-witness}
+ P_b(X)=\prod_{i=1}^b\det X_{R_i,C_i}.
+\end{equation}
+This is in \(\D_n\). If \(b+1\) rows of the full matrix are equal,
+two belong to one row block; the corresponding determinant vanishes.
+Theorem~\ref{thm:row-collision} therefore gives
+\(\per_n+P_b\in\HH_{n,k}\).
+
+Choose a rank-\(r\) matrix \(A=UV^{\mathsf T}\) generically, with
+\(U,V\in\C^{n\times r}\). Each selected block then has rank
+\(\min(a_i,r)\), simultaneously. These are finitely many nonempty
+open conditions on the irreducible parameter space of \(U,V\).
+For a square matrix \(B\) of size \(a\) and rank \(s\),
+\(\det(B+zC)\) has order at least \(a-s\) in \(z\), and some
+choice of \(C\) attains that order. To see the latter claim, choose
+invertible left and right changes putting \(B\) into
+\(\diag(I_s,0)\), and choose the transformed perturbation to be
+\(\diag(0,I_{a-s})\). The transformed determinant is exactly
+\(z^{a-s}\).
+
+The perturbation blocks are disjoint, so these choices can be made
+simultaneously in one matrix \(C\). It follows that
+\[
+ \ord_{z=0}P_b(A+zC)
+ =\sum_{i=1}^b\max(a_i-r,0)
+ =\max(n-rb,0)=e_r.
+\]
+The penultimate equality uses balanced block sizes: if \(n\ge rb\),
+every \(a_i\ge r\); if \(n\le rb\), every \(a_i\le r\).
+Thus the derivative of order \(e_r\) can be nonzero; when
+\(e_r=0\), even the values need not agree.
+
+Finally, every permutation coefficient of \(P_b\) is in
+\(\{0,1,-1\}\). Hence every coefficient of \(\per_n+P_b\) is in
+\(\{0,1,2\}\), proving sharpness also for nonnegative completions.
+\end{proof}
+
+At the origin the order is \(n\), simply by homogeneity. The
+excluded endpoint \(k=n-1\) has zero response kernel and exact
+equality \(g=\per_n\). Some useful instances of
+Theorem~\ref{thm:rank-propagation} are
+\[
+\begin{array}{c|c|c}
+\text{window}&\text{forced order at rank }r&\text{sharp difference}\\ \hline
+k&\max\{n-r(n-k-1),0\}&P_{n-k-1}\\
+n-2&n-r&\det_n\\
+n-3&\max\{n-2r,0\}&\text{two balanced determinant blocks}.
+\end{array}
+\]
+
+The difference \(P_b\) has a polynomial-size circuit, since it is a
+product of determinants. This does \emph{not} assert that the full
+completion \(\per_n+P_b\) is in \(\VP\). Indeed, subtracting the
+cheap difference from such a completion recovers the permanent.
+The sharpness example establishes a different point: neither
+positivity nor a universally stronger order of vanishing can remove
+these determinant-product directions. Any further lower-bound
+mechanism must use more than the vanishing orders already forced by
+the response window.

@@ -1,0 +1,99 @@
+\section{真实最小实现的校准：共同自由度、相位与对称性}
+\label{sec:fibers}
+
+\subsection{固定节点后，齐次修正可以完全积分}
+\begin{proposition}[固定来源纤维是准确仿射空间]
+固定所有满秩因子 $u_S,h_S$。若共同转移 $B^0$ 存在，则全部共同转移为一个仿射空间，其维数为 $\sum_jc_j$。任一齐次方向 $\Delta$ 给出的 $B(t)=B^0+t\Delta$，对所有 $t\in\C$ 都精确实现同一 $u,h,F,p$。
+\end{proposition}
+\begin{proof}
+共同方程对 $B$ 线性，其齐次核在边张量坐标中为 $\bigoplus_j(K_j^+\cap K_j^-)$。因此给定的 $u,h$ 对每个 $B(t)$ 仍满足前后向递推。无环图上的前向递推由源端唯一决定，后向递推由汇端唯一决定，所以实际程序响应就是这组固定 $u,h$。无需验证额外高阶导数，输出恒等保持。
+\end{proof}
+这不表示所有同交换输出程序构成仿射空间；变化节点来源以后，秩条件和来源之间的关系仍是非线性的。它只定位了非线性难点所在。
+
+\subsection{固定节点的共同自由度可达总状态的三次量级}
+取三组各 $d$ 维，$p_d=\sum_{a=1}^d x_ay_az_a$，所有六个真类型节点取 $F_S=p_d/3$，端点取 $p_d$。每个真节点的相应切分秩为 $d$，故 $R=6d+2$。
+
+中层六条边的允许空间均为 $\HH_x\otimes\HH_y\otimes\HH_z$。一个同时保持所有行和、列和为零的六边形边修正，必须沿环交替为 $V,-V,V,-V,V,-V$；$V$ 可任取整个 $d^3$ 维张量空间。因此
+\begin{equation}
+c_1=d^3=\Theta(R^3).
+\label{eq:cubic-fiber}
+\end{equation}
+更一般地，三组中层有
+\[
+c_1=\dim(\UU_1\cap\WW_{23})\,
+\dim(\UU_2\cap\WW_{13})\,
+\dim(\UU_3\cap\WW_{12}).
+\]
+因为环上共同修正的 $V$ 必须属于全部六个边空间，其交就是上面三个交空间的张量积。
+
+可把该族完整写为有序提升。对 $V\in\HH_x\otimes\HH_y\otimes\HH_z$，令
+\begin{equation}
+q_V=\frac16\sum_{\pi\in\mathfrak S_3}\operatorname{Lift}_\pi(p_d)
++\sum_{\pi\in\mathfrak S_3}\operatorname{sgn}(\pi)\operatorname{Lift}_\pi(V).
+\label{eq:qV}
+\end{equation}
+交换化后第二项六个符号相消，故输出 $p_d$。固定第一组或最后一组，两个排列的符号相反，故每个单组、双组语义节点恰为 $p_d/3$。
+
+每个有序类型 Hankel 块的单组侧或剩余单组侧维数为 $d$，因此秩至多 $d$；交换后的节点矩阵有秩 $d$，因此有序块秩至少 $d$。所以每个 $q_V$ 的最小有序实现成本恰为 $6d+2$，且不同 $V$ 给不同有序词系数。
+
+\textbf{重要限制。}这证明固定节点的 $R^3$ 量级自由度真实存在；没有证明全局最优交换提升也必须有这自由度。事实上 $p_d$ 的一个固定顺序程序只需 $2d+2$ 状态，因此这些 $q_V$ 并非全局 $\beta(p_d)$ 最优。不能由 \eqref{eq:cubic-fiber} 宣称任何最优候选都存在三次维的共同退化。
+
+\subsection{逐箭头正数据会丢掉全局最优程序中的关键相位}
+\label{subsec:phase}
+取两组各二维，四个一维节点 $s,x,y,t$，转移为
+\[
+B_{s,x}=x_1+x_2,\quad B_{x,t}=(y_1+y_2)/2,
+\quad B_{s,y}=y_1-y_2,\quad B_{y,t}=\lambda(x_1-x_2)/2.
+\]
+实际有序输出及交换系数矩阵为
+\begin{align}
+q_\lambda&=\tfrac12(x_1+x_2)(y_1+y_2)
++\tfrac\lambda2(y_1-y_2)(x_1-x_2),\label{eq:phase-q}\\
+M_\lambda&=\frac12\begin{pmatrix}1+\lambda&1-\lambda\\1-\lambda&1+\lambda\end{pmatrix},
+\qquad\det M_\lambda=\lambda.
+\label{eq:phase-matrix}
+\end{align}
+任何两组相容流都有 $p=F_x+F_y$，因此 $\rank M_p\le r_x+r_y$。两个端点各秩一，故 $\beta(p)\ge2+\rank M_p$。当 $\lambda\ne0$，当前四状态实现达到等号，是\emph{全局}最优。
+
+对 $\lambda=1$ 与 $\lambda=i$，每条箭头的物理系数向量 $b_e$ 的完整 Choi 矩阵 $J_e=b_eb_e^*$ 相同，因为整条 $y\to t$ 箭头只乘了单位相位。对任意同一节点规范 $g$，逐箭头缩放范数也相同：
+\[
+\|g_{\mathrm{head}(e)}(ib_e)g_{\mathrm{tail}(e)}^{-1}\|_F
+=\|g_{\mathrm{head}(e)}b_eg_{\mathrm{tail}(e)}^{-1}\|_F.
+\]
+此外，一维节点的所有非零箭头给出同一批后继封闭子表示，所以整个 King 权稳定锥相同。
+
+但是 $\lambda=1$ 时输出恰为 $x_1y_1+x_2y_2$；$\lambda=i$ 时四个系数均非零。被丢掉的是\emph{两条完整路径的相对相位}。路径乘积在内部规范变换下不变，故该相位不是可消掉的节点基选择。
+
+此例否定的是只依赖逐箭头正数据、相应缩放量或 King 锥来恢复精确标签零条件的推理。保留不同路径相干的 Gram 或完全正方法不在排除范围内；本例也不是图目标的小程序。
+
+\subsection{对称化不会自动保持成本；精确有序不变性的正面接口}
+\label{subsec:torus}
+在 \eqref{eq:phase-q} 取 $\lambda=1$。中间节点为
+\[
+F_x=\tfrac12(x_1+x_2)(y_1+y_2),\qquad
+F_y=\tfrac12(x_1-x_2)(y_1-y_2).
+\]
+目标 $p=x_1y_1+x_2y_2$ 对环面作用 $x_i\mapsto t_ix_i,y_i\mapsto t_i^{-1}y_i$ 不变。Reynolds 投影到零权部分给出
+\[
+\mathcal R(F_x)=\mathcal R(F_y)=p/2.
+\]
+两中间秩均从 $1$ 增至 $2$，总节点预算从全局最优的 $4$ 变为 $6$。因此逐节点平均不保秩。
+
+取一参数 $t_i=\tau^{a_i}$，$a_1\ne a_2$。每个 $F$ 都有权 $a_1-a_2$ 与 $a_2-a_1$ 的非零交叉项，所以至少一个负权项发散；两节点各自没有有限仿射极限。内部节点基变换不改变 $F_S$，不能消除发散。若统一乘一个幂使极限有限，两个最低项又相互抵消，和为零而非 $p$。
+
+这只排除自动、无损的投影或直接极限步骤，没有排除存在另一个同预算对称实现：本例确有 $F'_x=x_1y_1,F'_y=x_2y_2$。一般可控成本重构仍未证明。
+
+有一个可严格使用的正面接口。若\emph{完整有序提升} $q$ 本身对某环面不变，则各节点有序 Hankel 的行、列按后缀、前缀字符分块，只有互逆权可配对。因此核与像都是分级空间，canonical 最小实现的追加字母映射保持对应权移；可在不增加任何节点秩下选权分级实现。这个结论依赖 $q$ 本身不变，而不是仅有 $\comm(q)$ 不变。
+
+对图标签可选如下环面：顶点 $v$ 的半边编号 $1,\ldots,d_v$，对每个 $i<d_v$、标签 $a$ 设参数 $t_{v,i,a}$。第 $i$ 条半边标签 $a$ 乘 $t_{v,i,a}$，最后半边标签 $a$ 乘 $\prod_{i<d_v}t_{v,i,a}^{-1}$。一个完整半边单项式为零权，当且仅当每个顶点标签全相等。故该环面下有序 $q$ 不变，等价于每个非法\emph{有序词}系数都为零。
+
+这正是已知易于证明大秩的子类。若一层平衡节点 $F_S$ 都合法，则按 $\partial S$ 标签分块，$\rank\Flat_S(F_S)$ 至少为其非零标签块数。每块最多覆盖 $n^{|V|-b(S)}$ 个合法赋值；而层和为 $p$ 要覆盖全部 $n^{|V|}$ 个赋值。于是
+\begin{equation}
+n^{|V|}\le\sum_{|S|=j}r_Sn^{|V|-b(S)}
+\le n^{|V|-\gamma k}\sum_{|S|=j}r_S,
+\quad\text{即 }\sum r_S\ge n^{\gamma k}.
+\label{eq:legal-bound}
+\end{equation}
+全程允许复系数；问题在于一般相容流的节点不必合法。
+
+简单逐标签过滤的已知实现需把边界标签作为附加状态，成本至多 $r_Sn^{b(S)}$，总损失可为 $n^{O(k)}$。在 $k=\Theta(\log n)$ 时，这个损失足以吞掉 \eqref{eq:legal-bound}。前轮对指定提升的合法化爆炸反例也仍须保留。故输出对称性不能作为（29）全称量词中的免费正规形。

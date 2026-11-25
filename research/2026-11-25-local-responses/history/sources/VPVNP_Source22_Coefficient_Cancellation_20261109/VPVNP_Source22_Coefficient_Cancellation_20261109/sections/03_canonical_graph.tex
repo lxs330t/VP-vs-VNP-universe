@@ -1,0 +1,168 @@
+\section{规范图来源的局部映射可以完整计算}
+\label{q-sec-canonical}
+
+本节直接计算图目标的规范来源。结论说明：扩张图的规范状态成本很高，但其局部关系仍具有简单而完整的共同基结构。不能把后者的复杂性当作尚未证明的下界来源。
+
+设 $H=(V,E)$ 是简单图，每个顶点的度数 $d_v\ge3$。这包括指定的三正则二分扩张图族。固定非空 $T\subseteq E$，记
+\begin{align*}
+q_v&=|T\cap E(v)|,\qquad
+B(T)=\{v:0<q_v<d_v\},\qquad b(T)=|B(T)|,\\
+C(T)&=\{v:q_v=d_v\},\qquad
+B_2(T)=\{v:q_v=2<d_v\}.
+\end{align*}
+$C(T)$ 是已闭合顶点，$B_2(T)$ 是恰已读两条关联边的边界顶点。
+
+\subsection{按顶点分解规范来源}
+把 $\HH_T$ 的半边物理因子按顶点重排。对 $q\ge1$，令
+\[
+D_q=\Span\{|a\rangle^{\otimes q}:a\in[n]\},
+\qquad \omega_q=\sum_{a=1}^n|a\rangle^{\otimes q}.
+\]
+图目标在 $T\mid E\setminus T$ 切分的规范左最小支持为
+\begin{equation}
+\UU_T^{\rm can}=\bigotimes_{v\in V}A_v(T),
+\qquad
+A_v(T)=
+\begin{cases}
+\C,&q_v=0,\\
+D_{q_v},&0<q_v<d_v,\\
+\C\omega_{q_v},&q_v=d_v.
+\end{cases}
+\label{q-eq-canonical-factorization}
+\end{equation}
+理由是：闭合顶点的标签只在左侧求和，贡献固定向量 $\omega_{d_v}$；每个边界顶点的标签还要与右侧配对，留下 $n$ 个独立方向。不同完整边界赋值的左右系数向量均线性独立。因此
+\begin{equation}
+r_T:=\dim\UU_T^{\rm can}=n^{b(T)}.
+\label{q-eq-canonical-rank}
+\end{equation}
+
+对每个 $e\in T$ 定义
+\begin{equation}
+V_e=\HH_e\otimes\UU_{T-e}^{\rm can}\subseteq\HH_T,
+\qquad
+\mu_T:\bigoplus_{e\in T}V_e\to\HH_T,\quad
+(z_e)_e\mapsto\sum_ez_e.
+\label{q-eq-canonical-mu}
+\end{equation}
+每个 $V_e$ 都包含 $\UU_T^{\rm can}$，所以这整套规范来源确实满足前向生成。
+
+\subsection{共同基与全部关系的生成}
+\begin{theorem}[规范前驱空间的共同基]
+\label{q-thm-common-basis}
+存在 $\HH_T$ 的一组基，使全部 $V_e$ 都由其中的基向量子集张成。因此
+\begin{equation}
+\boxed{
+\ker\mu_T=
+\Span\{\iota_e(w)-\iota_f(w):e\ne f,\ w\in V_e\cap V_f\},}
+\label{q-eq-pairwise-syzygies}
+\end{equation}
+其中 $\iota_e$ 表示放入第 $e$ 个直和分量。全部更高交空间组成的增广 \v{C}ech 链复形也正合。
+\end{theorem}
+\begin{proof}
+先构造每个顶点上的共同分解。不关联 $e$ 的顶点在 $V_e$ 中保持因子 $A_v(T)$。若 $v\in e$，该因子是
+\[
+E_{v,e}=
+\begin{cases}
+\C^n_{v,e}\otimes D_{q_v-1},&q_v\ge2,\\
+\C^n,&q_v=1.
+\end{cases}
+\]
+当 $q_v\ge3$，令 $O_{v,e}$ 为以下坐标向量的张成空间：除 $e$ 半边以外的所有已读半边标签同为 $a$，$e$ 半边标签为 $b\ne a$。于是
+\[
+E_{v,e}=D_{q_v}\oplus O_{v,e}.
+\]
+不同 $e$ 的 $O_{v,e}$ 支撑两两不交。若一个标签串同时属于 $O_{v,e}$ 和 $O_{v,f}$，取第三条已读半边；其标签迫使 $e,f$ 半边的标签也相等，与异常标签条件矛盾。
+
+现在分四种情况：
+\begin{enumerate}
+\item $q_v=1$：$E_{v,e}=A_v(T)=\C^n$，没有扩展。
+\item $q_v=2<d_v$：两条前驱都允许全部 $(\C^n)^{\otimes2}$。写成
+$D_2\oplus O_v$，其中 $O_v$ 为两个标签不相等的坐标空间，维数 $n^2-n$。
+\item $3\le q_v<d_v$：$A_v(T)=D_{q_v}$，每条前驱仅增加自己独有的 $O_{v,e}$。
+\item $q_v=d_v\ge3$：选一个补空间
+$D_{q_v}=\C\omega_{q_v}\oplus Z_v$，$\dim Z_v=n-1$。所有关联前驱共享 $Z_v$，各自另有 $O_{v,e}$。
+\end{enumerate}
+在每个顶点选适应这些直和分解的基，再补齐环境基。取所有顶点基的张量积，便得到全部 $V_e$ 的共同基。
+
+固定其中一个被至少一个 $V_e$ 包含的基向量，设包含它的前驱指标集为 $I$，$|I|=m$。该坐标上的 $\mu_T$ 就是 $\C^m\to\C$ 的求和映射，其核由两个坐标之差生成，维数 $m-1$。逐基向量直和即得 \eqref{q-eq-pairwise-syzygies}。
+
+更明确地，交空间链群为
+\[
+C_j=\bigoplus_{\substack{J\subseteq T\\|J|=j+1}}\bigcap_{e\in J}V_e,
+\]
+边界为交空间的交替包含映射，增广映射为 $C_0\to\sum_eV_e$。在固定共同基坐标上，该复形恰是顶点集 $I$ 的增广单形链复形。选 $e_0\in I$，对不含 $e_0$ 的单形以交替符号插入 $e_0$，对已含 $e_0$ 的单形取零，得到收缩同伦；边界与该同伦之和为恒等映射。因此逐坐标正合，整个复形正合。
+\end{proof}
+
+这与分配子空间格的同调消失机制一致 \cite[§2.1, Theorem 1]{Maszczyk2008}。本节直接给出了共同基，并未对任意候选来源假定分配性。
+
+\subsection{核维数的精确计数}
+\begin{theorem}[一般度数与三正则公式]
+\label{q-thm-kernel-formula}
+对任意非空 $T$，有
+\begin{equation}
+\boxed{
+\dim\ker\mu_T
+=r_T\left[
+|T|-1+(n-1)
+\left(\sum_{v\in C(T)}(d_v-1)+|B_2(T)|\right)
+\right].}
+\label{q-eq-kappa-general}
+\end{equation}
+对三正则图，简化为
+\begin{equation}
+\dim\ker\mu_T
+=n^{b(T)}\bigl[|T|-1+(n-1)(2|C(T)|+|B_2(T)|)\bigr].
+\label{q-eq-kappa-cubic}
+\end{equation}
+\end{theorem}
+\begin{proof}
+利用定理 \ref{q-thm-common-basis} 的共同基。一个基向量若出现于 $m$ 个前驱，恰贡献 $m-1$ 个核维数。只有以下三类会出现在至少两个前驱中。
+
+第一类完全位于 $\UU_T^{\rm can}$，共有 $r_T$ 个，出现于全部 $|T|$ 个前驱，贡献 $(|T|-1)r_T$。
+
+第二类只在一个闭合顶点 $v$ 使用 $Z_v$，其余顶点均使用 $A_w(T)$。因原 $A_v$ 为一维，这一类有 $(n-1)r_T$ 个基向量，出现于全部 $d_v$ 条关联前驱，贡献
+$(d_v-1)(n-1)r_T$。
+
+第三类只在一个 $v\in B_2(T)$ 使用 $O_v$。原 $A_v=D_2$ 维数为 $n$，故该类共有
+\[
+\frac{r_T}{n}(n^2-n)=(n-1)r_T
+\]
+个基向量，出现于两条关联前驱，贡献相同数量的核维数。
+
+没有其他贡献：若使用某个 $O_{v,e}$（$q_v\ge3$），它仅属于指定前驱 $e$；若在两个不同顶点均使用非 $A_v$ 的扩展，允许它的前驱必须同时关联这两个顶点。因为图简单，至多一条边满足。三个以上顶点扩展不属于任何单个前驱。将三类贡献相加即得公式。
+\end{proof}
+
+还可直接写出像维数。令 $c_e(T)$ 为 $e$ 两端中闭合顶点的数量，$l_e(T)$ 为两端中 $q_v=1$ 的数量，则
+\begin{equation}
+\dim V_e=n^2 n^{b(T-e)}
+=r_Tn^{2+c_e(T)-l_e(T)}.
+\label{q-eq-predecessor-dimension}
+\end{equation}
+因此
+\begin{equation}
+\rank\mu_T
+=r_T\sum_{e\in T}n^{2+c_e(T)-l_e(T)}-\dim\ker\mu_T.
+\label{q-eq-canonical-image-rank}
+\end{equation}
+式 \eqref{q-eq-predecessor-dimension} 的指数变化逐端点可核查：删边使 $q_v=1$ 的边界顶点消失，使闭合顶点成为边界，其余顶点的边界状态不变。
+
+\subsection{末层只有线性量级的关系维数}
+当 $T=E$，$r_E=1$、$B_2(E)=\varnothing$，所以
+\begin{equation}
+\boxed{\dim\ker\mu_E=(k-1)+(n-1)(2k-|V|).}
+\label{q-eq-terminal-kappa}
+\end{equation}
+因为删去一条边后恰有两个边界顶点，每个末层前驱维数为 $n^4$，故
+\[
+\rank\mu_E=kn^4-(k-1)-(n-1)(2k-|V|).
+\]
+三正则图满足 $|V|=2k/3$，得到
+\begin{equation}
+\dim\ker\mu_E=(k-1)+\frac{4k}{3}(n-1)=O(kn).
+\label{q-eq-terminal-cubic}
+\end{equation}
+另一方面，扩张性使每个平衡类型的规范来源维数为 $n^{b(T)}\ge n^{\gamma k}$。
+
+这两种现象完全相容：规范计算的高成本由边界状态维数承担，末层局部关系仍很少、且全部由两项关系生成。不能由局部核简单推断计算便宜，也不能预设图目标必须依赖高阶不可分解 syzygy。
+
+本节只分析一个规范的高预算来源族，没有证明任意低预算来源必须包含它、投影到它，或者支付同样的边界成本。第 \ref{q-sec-kernels} 节已经说明，即使给定来源全局最优，逐类型规范投影也可能制造假的生成失败。度数至少 $3$ 与简单图条件同样不能省略：度数 $2$ 的闭合顶点以及平行边会增加共享扩展项，需另行计数。

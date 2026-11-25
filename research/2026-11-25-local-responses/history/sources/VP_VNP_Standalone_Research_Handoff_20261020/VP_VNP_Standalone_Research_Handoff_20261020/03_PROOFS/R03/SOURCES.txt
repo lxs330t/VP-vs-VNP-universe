@@ -1,0 +1,28 @@
+Primary sources consulted for scope and context (retrieved 16 October 2026)
+
+Ying Xie. Dimensions of permanental varieties in arbitrary size.
+arXiv:2609.27320v1, 23 September 2026.
+https://arxiv.org/html/2609.27320v1
+Use: recent critical-locus codimension statement, Sections 2–3 checked. The main capacity ceiling needs only the elementary two-zero-row subspace and does not depend on this preprint. Reducedness claims are not independently re-proved here.
+
+Joshua A. Grochow, Toniann Pitassi. Circuit complexity, proof complexity, and polynomial identity testing.
+arXiv:1404.3820, 2014.
+https://arxiv.org/abs/1404.3820
+Use: context for algebraic proof systems; our displayed fiber Nullstellensatz conversion is derived directly. No claim that finding a certificate or its size is settled.
+
+Peter Bürgisser, Christian Ikenmeyer, Greta Panova. No occurrence obstructions in geometric complexity theory.
+arXiv:1604.06431v3, 2018.
+https://arxiv.org/abs/1604.06431
+Use: scope of the occurrence obstruction result for padded permanent/determinant orbit closures. It does not rule out general multiplicity directions or solve all-circuit VP versus VNP.
+
+Joshua A. Grochow, Ketan D. Mulmuley, Youming Qiao. Boundaries of VP and VNP.
+arXiv:1605.02815, 2016.
+https://arxiv.org/abs/1605.02815
+Use: exact versus border distinctions. Our finite homogeneous-output closure terminology is explicitly distinguished from ordinary full-output border.
+
+Michael A. Forbes, Amir Shpilka, Ben Lee Volk. Succinct Hitting Sets and Barriers to Proving Lower Bounds for Algebraic Circuits.
+Theory of Computing 14(18), 2018.
+https://theoryofcomputing.org/articles/v014a018/
+Use: conditional algebraic-natural-proof/PIT context; not an unconditional ban on every coefficient equation.
+
+The mathematical finite derivations and standard symmetric-determinantal facts in this research package have not undergone a comprehensive novelty search. Missing search results are not evidence of priority. Prior-round references remain inside prior_round2/.

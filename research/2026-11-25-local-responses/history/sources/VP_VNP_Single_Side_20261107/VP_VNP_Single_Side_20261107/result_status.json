@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-07 Asia/Shanghai",
+  "language": "zh-CN",
+  "proved": [
+    "unrestricted-size actual-circuit counterexample on the same graph",
+    "all original forward, all-path reverse, and truncated-frontier sources have character weight at most 4",
+    "one-sided coverage is zero for even n and t>4d",
+    "stable angle bound 2^(-t) sum_{j<=4d} binom(t,j)",
+    "odd-n coverage tends to zero",
+    "product-depth-balanced variant with constant 8",
+    "affordable bit-restriction source budget and complete repair of this counterexample"
+  ],
+  "counterexample_size": "n^{Theta(k)} in the stated bounded-degree k=Theta(log n) regime",
+  "not_proved": [
+    "coverage lower bound under L<=n^C",
+    "general coverage theorem for enlarged sources",
+    "arbitrary-factor joint correction rank conjecture",
+    "VP != VNP"
+  ],
+  "scope_warning": "This is not a polynomial-size algorithm or a counterexample to an explicitly small-size-only hypothesis.",
+  "finite_checks": "Exact rational audit; independent of the arbitrary-graph analytic proof",
+  "report_pages": 13,
+  "report_sha256": "26b29de5e72a50fc0180271df1440f7d7cc72fc785dda3501a7c9ab26aa6f5b1"
+}

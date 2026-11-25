@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-07",
+  "vp_vnp_separated": false,
+  "candidate_35_proved": false,
+  "candidate_35_small_exact_circuit_counterexample": false,
+  "main_proved_claims": [
+    {
+      "claim": "Minimum maximum forward-gate full-cyclic character width is max(2, branchwidth(H))",
+      "assumptions": ["loopless graph without isolates", "k >= 6", "n >= max(2, Delta(H))", "complex syntactic set-multilinear binary division-free circuits", "raw variable inputs counted"],
+      "not_implied": ["circuit size lower bound", "same classification for all reverse port responses"]
+    },
+    {
+      "claim": "An explicit weighted product circuit has zero enhanced one-sided pure-label coverage when t > 2d",
+      "size": "4*k*n^2 - 1",
+      "assumptions": ["n = 2^ell, ell >= 2", "all local weights nonzero", "private weight constants", "at most one encoding bit per vertex per source restriction", "disjoint source types"],
+      "stable_version": "The stated Euclidean bound additionally requires unit-modulus weights (or scalar-unitary diagonal scaling)",
+      "not_implied": "The product is not the exact target T; its illegal coefficients are nonzero"
+    },
+    {"claim": "Exact source Schur-mask form and column-deletion rank criterion"},
+    {"claim": "Coarse-label normalization has a real circuit of size at most R*(L+1) and controlled source inclusion"},
+    {"claim": "Restricted target flattening rank and independent-input label join bilinear rank equal the product of remaining boundary alphabet sizes"},
+    {"claim": "Actual frontier obeys a joint weighted Fourier identity; support-only charging admits a cheap crosscut zero-circuit counterexample"},
+    {"claim": "Full translation invariants are functions of 2k-v label differences, of dimension n^(2k-v); all legal original labels form one orbit. Illegal original zeros and nonconserved Fourier zeros are different constraints"},
+    {"claim": "Candidate 35 with fixed-C-dependent constants is equivalent to eventual exclusion of every fixed polynomial size for this family, and does not itself give a uniform n^{Omega(log k)} rate"}
+  ],
+  "unproved_step": "Derive a positive column-rank drop on enough label blocks from the actual small circuit and all illegal zero-coefficient equations",
+  "literature_status": "Primary results and their model restrictions are distinguished from self-contained derivations; no claim of literature priority",
+  "finite_checks_replace_proofs": false
+}

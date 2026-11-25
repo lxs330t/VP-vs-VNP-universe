@@ -1,0 +1,26 @@
+Coefficient/moment check n=2, k=1: 4 monomials, 0 nonzero characters; PASS
+Permutation-anticover Gram check n=2, k=1: D=1; PASS
+Coefficient/moment check n=2, k=2: 3 monomials, 1 nonzero characters; PASS
+Permutation-anticover Gram check n=2, k=2: D=1; PASS
+Coefficient/moment check n=3, k=2: 27 monomials, 9 nonzero characters; PASS
+Permutation-anticover Gram check n=3, k=2: D=1; PASS
+Coefficient/moment check n=3, k=3: 21 monomials, 15 nonzero characters; PASS
+Permutation-anticover Gram check n=3, k=3: D=1; PASS
+Coefficient/moment check n=4, k=2: 108 monomials, 36 nonzero characters; PASS
+Permutation-anticover Gram check n=4, k=2: D=1; PASS
+Coefficient/moment check n=4, k=3: 336 monomials, 132 nonzero characters; PASS
+Permutation-anticover Gram check n=4, k=3: D=1; PASS
+Coefficient/moment check n=4, k=4: 282 monomials, 222 nonzero characters; PASS
+Permutation-anticover Gram check n=4, k=4: D=7; PASS
+Coefficient/moment check n=5, k=4: 7050 monomials, 2950 nonzero characters; PASS
+Permutation-anticover Gram check n=5, k=4: D=11; PASS
+Coefficient/moment check n=6, k=4: 63450 monomials, 22875 nonzero characters; PASS
+Permutation-anticover Gram check n=6, k=4: D=16; PASS
+Permutation-anticover Gram check n=8, k=6: D=141; PASS
+Log-window lower-count sample: n=16, k=4, D=121
+Log-window lower-count sample: n=32, k=5, D=497
+Log-window lower-count sample: n=64, k=6, D=85345
+Log-window lower-count sample: n=128, k=7, D=690881
+Log-window lower-count sample: n=256, k=8, D=1578693441
+Log-window lower-count sample: n=1024, k=10, D=409222446333185
+ALL EXACT STRUCTURAL CHECKS PASSED

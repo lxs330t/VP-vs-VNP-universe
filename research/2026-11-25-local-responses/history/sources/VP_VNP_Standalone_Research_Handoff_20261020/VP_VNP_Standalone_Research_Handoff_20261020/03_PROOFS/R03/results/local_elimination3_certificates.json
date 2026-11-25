@@ -1,0 +1,359 @@
+{
+  "status": "Exact calibrations; no asymptotic VP separation",
+  "symbolic_integer_variable_count": 12,
+  "general_ternary_hessian_identity": "H(ell q)=-8(b^T adj(C)b)ell q+32det(C)ell^3",
+  "hessian_expanded_monomials": 206,
+  "gradient_Brill_identity": "p grad H-H grad p=64det(C)ell^3(qb-ell Cx)",
+  "gradient_component_expanded_monomials": [
+    340,
+    340,
+    340
+  ],
+  "wedge_Brill_identity": "(ell q) wedge H(ell q)=32det(C)((ell q) wedge ell^3)",
+  "all_wedge_coordinate_pairs_checked": 45,
+  "nonzero_wedge_coordinate_pairs": 45,
+  "quadratic_local_minor_certificate_checks": [
+    {
+      "m": 1,
+      "minor_order": 3,
+      "seed": 2,
+      "lhs": 56,
+      "rhs": 56,
+      "laplace_terms": 1,
+      "nonzero_local_minor_terms": 1
+    },
+    {
+      "m": 1,
+      "minor_order": 3,
+      "seed": 3,
+      "lhs": -32,
+      "rhs": -32,
+      "laplace_terms": 1,
+      "nonzero_local_minor_terms": 1
+    },
+    {
+      "m": 2,
+      "minor_order": 5,
+      "seed": 2,
+      "lhs": -896,
+      "rhs": -896,
+      "laplace_terms": 10,
+      "nonzero_local_minor_terms": 7
+    },
+    {
+      "m": 2,
+      "minor_order": 5,
+      "seed": 3,
+      "lhs": -53876,
+      "rhs": -53876,
+      "laplace_terms": 320,
+      "nonzero_local_minor_terms": 253
+    },
+    {
+      "m": 3,
+      "minor_order": 7,
+      "seed": 2,
+      "lhs": -19307236,
+      "rhs": -19307236,
+      "laplace_terms": 4480,
+      "nonzero_local_minor_terms": 4055
+    },
+    {
+      "m": 3,
+      "minor_order": 7,
+      "seed": 3,
+      "lhs": -153464979,
+      "rhs": -153464979,
+      "laplace_terms": 4480,
+      "nonzero_local_minor_terms": 4127
+    }
+  ],
+  "hilbert_dimensions": [
+    {
+      "s": 1,
+      "t": 0,
+      "rank2_quotient_dimension": 1
+    },
+    {
+      "s": 1,
+      "t": 1,
+      "rank2_quotient_dimension": 1
+    },
+    {
+      "s": 1,
+      "t": 2,
+      "rank2_quotient_dimension": 1
+    },
+    {
+      "s": 1,
+      "t": 3,
+      "rank2_quotient_dimension": 1
+    },
+    {
+      "s": 1,
+      "t": 4,
+      "rank2_quotient_dimension": 1
+    },
+    {
+      "s": 1,
+      "t": 5,
+      "rank2_quotient_dimension": 1
+    },
+    {
+      "s": 1,
+      "t": 6,
+      "rank2_quotient_dimension": 1
+    },
+    {
+      "s": 1,
+      "t": 7,
+      "rank2_quotient_dimension": 1
+    },
+    {
+      "s": 2,
+      "t": 0,
+      "rank2_quotient_dimension": 1
+    },
+    {
+      "s": 2,
+      "t": 1,
+      "rank2_quotient_dimension": 3
+    },
+    {
+      "s": 2,
+      "t": 2,
+      "rank2_quotient_dimension": 6
+    },
+    {
+      "s": 2,
+      "t": 3,
+      "rank2_quotient_dimension": 10
+    },
+    {
+      "s": 2,
+      "t": 4,
+      "rank2_quotient_dimension": 15
+    },
+    {
+      "s": 2,
+      "t": 5,
+      "rank2_quotient_dimension": 21
+    },
+    {
+      "s": 2,
+      "t": 6,
+      "rank2_quotient_dimension": 28
+    },
+    {
+      "s": 2,
+      "t": 7,
+      "rank2_quotient_dimension": 36
+    },
+    {
+      "s": 3,
+      "t": 0,
+      "rank2_quotient_dimension": 1
+    },
+    {
+      "s": 3,
+      "t": 1,
+      "rank2_quotient_dimension": 6
+    },
+    {
+      "s": 3,
+      "t": 2,
+      "rank2_quotient_dimension": 21
+    },
+    {
+      "s": 3,
+      "t": 3,
+      "rank2_quotient_dimension": 55
+    },
+    {
+      "s": 3,
+      "t": 4,
+      "rank2_quotient_dimension": 120
+    },
+    {
+      "s": 3,
+      "t": 5,
+      "rank2_quotient_dimension": 231
+    },
+    {
+      "s": 3,
+      "t": 6,
+      "rank2_quotient_dimension": 406
+    },
+    {
+      "s": 3,
+      "t": 7,
+      "rank2_quotient_dimension": 666
+    },
+    {
+      "s": 4,
+      "t": 0,
+      "rank2_quotient_dimension": 1
+    },
+    {
+      "s": 4,
+      "t": 1,
+      "rank2_quotient_dimension": 10
+    },
+    {
+      "s": 4,
+      "t": 2,
+      "rank2_quotient_dimension": 55
+    },
+    {
+      "s": 4,
+      "t": 3,
+      "rank2_quotient_dimension": 210
+    },
+    {
+      "s": 4,
+      "t": 4,
+      "rank2_quotient_dimension": 630
+    },
+    {
+      "s": 4,
+      "t": 5,
+      "rank2_quotient_dimension": 1596
+    },
+    {
+      "s": 4,
+      "t": 6,
+      "rank2_quotient_dimension": 3570
+    },
+    {
+      "s": 4,
+      "t": 7,
+      "rank2_quotient_dimension": 7260
+    },
+    {
+      "s": 5,
+      "t": 0,
+      "rank2_quotient_dimension": 1
+    },
+    {
+      "s": 5,
+      "t": 1,
+      "rank2_quotient_dimension": 15
+    },
+    {
+      "s": 5,
+      "t": 2,
+      "rank2_quotient_dimension": 120
+    },
+    {
+      "s": 5,
+      "t": 3,
+      "rank2_quotient_dimension": 630
+    },
+    {
+      "s": 5,
+      "t": 4,
+      "rank2_quotient_dimension": 2485
+    },
+    {
+      "s": 5,
+      "t": 5,
+      "rank2_quotient_dimension": 8001
+    },
+    {
+      "s": 5,
+      "t": 6,
+      "rank2_quotient_dimension": 22155
+    },
+    {
+      "s": 5,
+      "t": 7,
+      "rank2_quotient_dimension": 54615
+    },
+    {
+      "s": 6,
+      "t": 0,
+      "rank2_quotient_dimension": 1
+    },
+    {
+      "s": 6,
+      "t": 1,
+      "rank2_quotient_dimension": 21
+    },
+    {
+      "s": 6,
+      "t": 2,
+      "rank2_quotient_dimension": 231
+    },
+    {
+      "s": 6,
+      "t": 3,
+      "rank2_quotient_dimension": 1596
+    },
+    {
+      "s": 6,
+      "t": 4,
+      "rank2_quotient_dimension": 8001
+    },
+    {
+      "s": 6,
+      "t": 5,
+      "rank2_quotient_dimension": 31878
+    },
+    {
+      "s": 6,
+      "t": 6,
+      "rank2_quotient_dimension": 106953
+    },
+    {
+      "s": 6,
+      "t": 7,
+      "rank2_quotient_dimension": 314028
+    },
+    {
+      "s": 7,
+      "t": 0,
+      "rank2_quotient_dimension": 1
+    },
+    {
+      "s": 7,
+      "t": 1,
+      "rank2_quotient_dimension": 28
+    },
+    {
+      "s": 7,
+      "t": 2,
+      "rank2_quotient_dimension": 406
+    },
+    {
+      "s": 7,
+      "t": 3,
+      "rank2_quotient_dimension": 3570
+    },
+    {
+      "s": 7,
+      "t": 4,
+      "rank2_quotient_dimension": 22155
+    },
+    {
+      "s": 7,
+      "t": 5,
+      "rank2_quotient_dimension": 106953
+    },
+    {
+      "s": 7,
+      "t": 6,
+      "rank2_quotient_dimension": 427350
+    },
+    {
+      "s": 7,
+      "t": 7,
+      "rank2_quotient_dimension": 1473186
+    }
+  ],
+  "formal_bidegree": {
+    "output_F_degree": "D",
+    "pullback_C_degree": "(d-1)D",
+    "pullback_k_degree": "D",
+    "minor_multiplier_C_degree": "(d-1)D-3"
+  }
+}

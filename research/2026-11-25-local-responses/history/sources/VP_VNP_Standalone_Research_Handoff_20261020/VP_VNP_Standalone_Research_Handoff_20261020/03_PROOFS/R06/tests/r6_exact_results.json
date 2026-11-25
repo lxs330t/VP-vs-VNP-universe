@@ -1,0 +1,2109 @@
+{
+  "arithmetic": "Python standard library only; exact integers and Fractions throughout",
+  "rank_method": "Each monomial test maps to a single nonzero exponent-basis vector, so rank equals the exact number of nonempty fibers.",
+  "pullback_ranks": [
+    {
+      "n": 2,
+      "k": 0,
+      "permutation_coordinates": 2,
+      "test_dimension": 1,
+      "per_rank": 1,
+      "det_rank": 1,
+      "kernel_dimension_each": 0,
+      "mixed_sign_fibers": 0,
+      "rank_joint_per_det": 1,
+      "common_kernel_dimension": 0,
+      "fiber_size_histogram": {
+        "1": 1
+      },
+      "maximum_fiber_size": 1
+    },
+    {
+      "n": 2,
+      "k": 1,
+      "permutation_coordinates": 2,
+      "test_dimension": 2,
+      "per_rank": 2,
+      "det_rank": 2,
+      "kernel_dimension_each": 0,
+      "mixed_sign_fibers": 0,
+      "rank_joint_per_det": 2,
+      "common_kernel_dimension": 0,
+      "fiber_size_histogram": {
+        "1": 2
+      },
+      "maximum_fiber_size": 1
+    },
+    {
+      "n": 2,
+      "k": 2,
+      "permutation_coordinates": 2,
+      "test_dimension": 3,
+      "per_rank": 3,
+      "det_rank": 3,
+      "kernel_dimension_each": 0,
+      "mixed_sign_fibers": 0,
+      "rank_joint_per_det": 3,
+      "common_kernel_dimension": 0,
+      "fiber_size_histogram": {
+        "1": 3
+      },
+      "maximum_fiber_size": 1
+    },
+    {
+      "n": 2,
+      "k": 3,
+      "permutation_coordinates": 2,
+      "test_dimension": 4,
+      "per_rank": 4,
+      "det_rank": 4,
+      "kernel_dimension_each": 0,
+      "mixed_sign_fibers": 0,
+      "rank_joint_per_det": 4,
+      "common_kernel_dimension": 0,
+      "fiber_size_histogram": {
+        "1": 4
+      },
+      "maximum_fiber_size": 1
+    },
+    {
+      "n": 2,
+      "k": 4,
+      "permutation_coordinates": 2,
+      "test_dimension": 5,
+      "per_rank": 5,
+      "det_rank": 5,
+      "kernel_dimension_each": 0,
+      "mixed_sign_fibers": 0,
+      "rank_joint_per_det": 5,
+      "common_kernel_dimension": 0,
+      "fiber_size_histogram": {
+        "1": 5
+      },
+      "maximum_fiber_size": 1
+    },
+    {
+      "n": 2,
+      "k": 5,
+      "permutation_coordinates": 2,
+      "test_dimension": 6,
+      "per_rank": 6,
+      "det_rank": 6,
+      "kernel_dimension_each": 0,
+      "mixed_sign_fibers": 0,
+      "rank_joint_per_det": 6,
+      "common_kernel_dimension": 0,
+      "fiber_size_histogram": {
+        "1": 6
+      },
+      "maximum_fiber_size": 1
+    },
+    {
+      "n": 2,
+      "k": 6,
+      "permutation_coordinates": 2,
+      "test_dimension": 7,
+      "per_rank": 7,
+      "det_rank": 7,
+      "kernel_dimension_each": 0,
+      "mixed_sign_fibers": 0,
+      "rank_joint_per_det": 7,
+      "common_kernel_dimension": 0,
+      "fiber_size_histogram": {
+        "1": 7
+      },
+      "maximum_fiber_size": 1
+    },
+    {
+      "n": 2,
+      "k": 7,
+      "permutation_coordinates": 2,
+      "test_dimension": 8,
+      "per_rank": 8,
+      "det_rank": 8,
+      "kernel_dimension_each": 0,
+      "mixed_sign_fibers": 0,
+      "rank_joint_per_det": 8,
+      "common_kernel_dimension": 0,
+      "fiber_size_histogram": {
+        "1": 8
+      },
+      "maximum_fiber_size": 1
+    },
+    {
+      "n": 2,
+      "k": 8,
+      "permutation_coordinates": 2,
+      "test_dimension": 9,
+      "per_rank": 9,
+      "det_rank": 9,
+      "kernel_dimension_each": 0,
+      "mixed_sign_fibers": 0,
+      "rank_joint_per_det": 9,
+      "common_kernel_dimension": 0,
+      "fiber_size_histogram": {
+        "1": 9
+      },
+      "maximum_fiber_size": 1
+    },
+    {
+      "n": 3,
+      "k": 0,
+      "permutation_coordinates": 6,
+      "test_dimension": 1,
+      "per_rank": 1,
+      "det_rank": 1,
+      "kernel_dimension_each": 0,
+      "mixed_sign_fibers": 0,
+      "rank_joint_per_det": 1,
+      "common_kernel_dimension": 0,
+      "fiber_size_histogram": {
+        "1": 1
+      },
+      "maximum_fiber_size": 1
+    },
+    {
+      "n": 3,
+      "k": 1,
+      "permutation_coordinates": 6,
+      "test_dimension": 6,
+      "per_rank": 6,
+      "det_rank": 6,
+      "kernel_dimension_each": 0,
+      "mixed_sign_fibers": 0,
+      "rank_joint_per_det": 6,
+      "common_kernel_dimension": 0,
+      "fiber_size_histogram": {
+        "1": 6
+      },
+      "maximum_fiber_size": 1
+    },
+    {
+      "n": 3,
+      "k": 2,
+      "permutation_coordinates": 6,
+      "test_dimension": 21,
+      "per_rank": 21,
+      "det_rank": 21,
+      "kernel_dimension_each": 0,
+      "mixed_sign_fibers": 0,
+      "rank_joint_per_det": 21,
+      "common_kernel_dimension": 0,
+      "fiber_size_histogram": {
+        "1": 21
+      },
+      "maximum_fiber_size": 1
+    },
+    {
+      "n": 3,
+      "k": 3,
+      "permutation_coordinates": 6,
+      "test_dimension": 56,
+      "per_rank": 55,
+      "det_rank": 55,
+      "kernel_dimension_each": 1,
+      "mixed_sign_fibers": 1,
+      "rank_joint_per_det": 56,
+      "common_kernel_dimension": 0,
+      "fiber_size_histogram": {
+        "1": 54,
+        "2": 1
+      },
+      "maximum_fiber_size": 2,
+      "first_relation": {
+        "exponent_matrix": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "factorizations": [
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              0
+            ]
+          ]
+        ],
+        "det_signs": [
+          1,
+          -1
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "k": 4,
+      "permutation_coordinates": 6,
+      "test_dimension": 126,
+      "per_rank": 120,
+      "det_rank": 120,
+      "kernel_dimension_each": 6,
+      "mixed_sign_fibers": 6,
+      "rank_joint_per_det": 126,
+      "common_kernel_dimension": 0,
+      "fiber_size_histogram": {
+        "1": 114,
+        "2": 6
+      },
+      "maximum_fiber_size": 2
+    },
+    {
+      "n": 3,
+      "k": 5,
+      "permutation_coordinates": 6,
+      "test_dimension": 252,
+      "per_rank": 231,
+      "det_rank": 231,
+      "kernel_dimension_each": 21,
+      "mixed_sign_fibers": 21,
+      "rank_joint_per_det": 252,
+      "common_kernel_dimension": 0,
+      "fiber_size_histogram": {
+        "1": 210,
+        "2": 21
+      },
+      "maximum_fiber_size": 2
+    },
+    {
+      "n": 3,
+      "k": 6,
+      "permutation_coordinates": 6,
+      "test_dimension": 462,
+      "per_rank": 406,
+      "det_rank": 406,
+      "kernel_dimension_each": 56,
+      "mixed_sign_fibers": 55,
+      "rank_joint_per_det": 461,
+      "common_kernel_dimension": 1,
+      "fiber_size_histogram": {
+        "1": 351,
+        "2": 54,
+        "3": 1
+      },
+      "maximum_fiber_size": 3
+    },
+    {
+      "n": 3,
+      "k": 7,
+      "permutation_coordinates": 6,
+      "test_dimension": 792,
+      "per_rank": 666,
+      "det_rank": 666,
+      "kernel_dimension_each": 126,
+      "mixed_sign_fibers": 120,
+      "rank_joint_per_det": 786,
+      "common_kernel_dimension": 6,
+      "fiber_size_histogram": {
+        "1": 546,
+        "2": 114,
+        "3": 6
+      },
+      "maximum_fiber_size": 3
+    },
+    {
+      "n": 3,
+      "k": 8,
+      "permutation_coordinates": 6,
+      "test_dimension": 1287,
+      "per_rank": 1035,
+      "det_rank": 1035,
+      "kernel_dimension_each": 252,
+      "mixed_sign_fibers": 231,
+      "rank_joint_per_det": 1266,
+      "common_kernel_dimension": 21,
+      "fiber_size_histogram": {
+        "1": 804,
+        "2": 210,
+        "3": 21
+      },
+      "maximum_fiber_size": 3
+    },
+    {
+      "n": 4,
+      "k": 0,
+      "permutation_coordinates": 24,
+      "test_dimension": 1,
+      "per_rank": 1,
+      "det_rank": 1,
+      "kernel_dimension_each": 0,
+      "mixed_sign_fibers": 0,
+      "rank_joint_per_det": 1,
+      "common_kernel_dimension": 0,
+      "fiber_size_histogram": {
+        "1": 1
+      },
+      "maximum_fiber_size": 1
+    },
+    {
+      "n": 4,
+      "k": 1,
+      "permutation_coordinates": 24,
+      "test_dimension": 24,
+      "per_rank": 24,
+      "det_rank": 24,
+      "kernel_dimension_each": 0,
+      "mixed_sign_fibers": 0,
+      "rank_joint_per_det": 24,
+      "common_kernel_dimension": 0,
+      "fiber_size_histogram": {
+        "1": 24
+      },
+      "maximum_fiber_size": 1
+    },
+    {
+      "n": 4,
+      "k": 2,
+      "permutation_coordinates": 24,
+      "test_dimension": 300,
+      "per_rank": 282,
+      "det_rank": 282,
+      "kernel_dimension_each": 18,
+      "mixed_sign_fibers": 0,
+      "rank_joint_per_det": 282,
+      "common_kernel_dimension": 18,
+      "fiber_size_histogram": {
+        "1": 264,
+        "2": 18
+      },
+      "maximum_fiber_size": 2
+    },
+    {
+      "n": 4,
+      "k": 3,
+      "permutation_coordinates": 24,
+      "test_dimension": 2600,
+      "per_rank": 2008,
+      "det_rank": 2008,
+      "kernel_dimension_each": 592,
+      "mixed_sign_fibers": 160,
+      "rank_joint_per_det": 2168,
+      "common_kernel_dimension": 432,
+      "fiber_size_histogram": {
+        "1": 1464,
+        "2": 520,
+        "4": 24
+      },
+      "maximum_fiber_size": 4
+    },
+    {
+      "n": 4,
+      "k": 4,
+      "permutation_coordinates": 24,
+      "test_dimension": 17550,
+      "per_rank": 10147,
+      "det_rank": 10147,
+      "kernel_dimension_each": 7403,
+      "mixed_sign_fibers": 2088,
+      "rank_joint_per_det": 12235,
+      "common_kernel_dimension": 5315,
+      "fiber_size_histogram": {
+        "1": 5304,
+        "2": 3408,
+        "3": 882,
+        "4": 216,
+        "5": 264,
+        "8": 72,
+        "24": 1
+      },
+      "maximum_fiber_size": 24
+    },
+    {
+      "n": 4,
+      "k": 5,
+      "permutation_coordinates": 24,
+      "test_dimension": 98280,
+      "per_rank": 40176,
+      "det_rank": 40176,
+      "kernel_dimension_each": 58104,
+      "mixed_sign_fibers": 13896,
+      "rank_joint_per_det": 54072,
+      "common_kernel_dimension": 44208,
+      "fiber_size_histogram": {
+        "1": 14616,
+        "2": 13080,
+        "3": 5544,
+        "4": 2448,
+        "5": 1848,
+        "6": 1248,
+        "7": 72,
+        "8": 144,
+        "9": 720,
+        "11": 288,
+        "16": 144,
+        "31": 24
+      },
+      "maximum_fiber_size": 31
+    },
+    {
+      "n": 4,
+      "k": 6,
+      "permutation_coordinates": 24,
+      "test_dimension": 475020,
+      "per_rank": 132724,
+      "det_rank": 132724,
+      "kernel_dimension_each": 342296,
+      "mixed_sign_fibers": 62746,
+      "rank_joint_per_det": 195470,
+      "common_kernel_dimension": 279550,
+      "fiber_size_histogram": {
+        "1": 33672,
+        "2": 36720,
+        "3": 19888,
+        "4": 12306,
+        "5": 7464,
+        "6": 8400,
+        "7": 2448,
+        "8": 720,
+        "9": 2448,
+        "10": 2136,
+        "11": 888,
+        "12": 2016,
+        "13": 288,
+        "14": 864,
+        "15": 288,
+        "17": 576,
+        "19": 648,
+        "24": 576,
+        "29": 96,
+        "32": 24,
+        "38": 72,
+        "42": 96,
+        "50": 72,
+        "58": 18
+      },
+      "maximum_fiber_size": 58
+    }
+  ],
+  "ehrhart": {
+    "2": {
+      "margins_k": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "counts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "interpolated_polynomial_coefficients_ascending": [
+        "1",
+        "1"
+      ],
+      "expected_ehrhart_degree": 1,
+      "additional_exact_check_indices": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "qualification": "Interpolation and finite validation only; the global Ehrhart theorem requires a separate mathematical proof."
+    },
+    "3": {
+      "margins_k": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "counts": [
+        1,
+        6,
+        21,
+        55,
+        120,
+        231,
+        406,
+        666,
+        1035,
+        1540,
+        2211
+      ],
+      "interpolated_polynomial_coefficients_ascending": [
+        "1",
+        "9/4",
+        "15/8",
+        "3/4",
+        "1/8"
+      ],
+      "expected_ehrhart_degree": 4,
+      "additional_exact_check_indices": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "qualification": "Interpolation and finite validation only; the global Ehrhart theorem requires a separate mathematical proof."
+    },
+    "4": {
+      "margins_k": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "counts": [
+        1,
+        24,
+        282,
+        2008,
+        10147,
+        40176,
+        132724,
+        381424,
+        981541,
+        2309384,
+        5045326
+      ],
+      "interpolated_polynomial_coefficients_ascending": [
+        "1",
+        "65/18",
+        "379/63",
+        "35117/5670",
+        "43/10",
+        "1109/540",
+        "2/3",
+        "19/135",
+        "11/630",
+        "11/11340"
+      ],
+      "expected_ehrhart_degree": 9,
+      "additional_exact_check_indices": [
+        10
+      ],
+      "qualification": "Interpolation and finite validation only; the global Ehrhart theorem requires a separate mathematical proof."
+    }
+  },
+  "cubic_coherent_countermodel": {
+    "internal_state_count": 1,
+    "linear_factor": "x11+x12+x13",
+    "shared_quadratic_state": "b01*x21*x32+b02*x21*x33+b10*x22*x31+b12*x22*x33+b20*x23*x31+b21*x23*x32",
+    "permutations_zero_based": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ],
+    "permutation_coefficient_vector": [
+      "b12",
+      "b21",
+      "b02",
+      "b20",
+      "b01",
+      "b10"
+    ],
+    "coefficient_map": [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "jacobian_determinant": 1,
+    "F_plus_on_shared_state": "b12*b20*b01+b21*b02*b10",
+    "F_minus_on_shared_state": "b12*b20*b01-b21*b02*b10",
+    "F_plus_at_all_one_b": 2,
+    "F_minus_at_selected_even_b_equals_2": 1,
+    "consequence": "Permutation-coordinate projection of mu<=1 is surjective C^6; every finite coefficient test space on these coordinates has full pullback rank."
+  },
+  "quartic_projection_surjectivity": {
+    "n": 4,
+    "quadratic_states": 4,
+    "cubic_states": 1,
+    "total_internal_states": 5,
+    "independent_target_coefficients": 24,
+    "coefficient_to_parameter_permutation": [
+      9,
+      11,
+      15,
+      17,
+      21,
+      23,
+      3,
+      5,
+      13,
+      16,
+      19,
+      22,
+      1,
+      4,
+      7,
+      10,
+      18,
+      20,
+      0,
+      2,
+      6,
+      8,
+      12,
+      14
+    ],
+    "consequence": "For every test space depending only on the 24 permutation coefficients, the full coherent mu<=5 class attains full pullback rank."
+  },
+  "easy_row_product_mask": [
+    {
+      "n": 2,
+      "state_profile": {},
+      "internal_states": 0,
+      "full_nonzero_row_product_coefficients": 4,
+      "selected_permutation_coefficients": 2,
+      "off_support_nonzero_coefficients": 2,
+      "all_selected_coefficient_functions_match_weighted_permanent": true,
+      "example_off_support_assignment_zero_based": [
+        0,
+        0
+      ],
+      "example_off_support_coefficient": "t1,1*t2,1",
+      "consequence": "Any coherent or monomial coefficient test depending only on permutation coordinates has exactly the same pullback along this easy family and the target."
+    },
+    {
+      "n": 3,
+      "state_profile": {
+        "2": 1
+      },
+      "internal_states": 1,
+      "full_nonzero_row_product_coefficients": 27,
+      "selected_permutation_coefficients": 6,
+      "off_support_nonzero_coefficients": 21,
+      "all_selected_coefficient_functions_match_weighted_permanent": true,
+      "example_off_support_assignment_zero_based": [
+        0,
+        0,
+        0
+      ],
+      "example_off_support_coefficient": "t1,1*t2,1*t3,1",
+      "consequence": "Any coherent or monomial coefficient test depending only on permutation coordinates has exactly the same pullback along this easy family and the target."
+    },
+    {
+      "n": 4,
+      "state_profile": {
+        "2": 1,
+        "3": 1
+      },
+      "internal_states": 2,
+      "full_nonzero_row_product_coefficients": 256,
+      "selected_permutation_coefficients": 24,
+      "off_support_nonzero_coefficients": 232,
+      "all_selected_coefficient_functions_match_weighted_permanent": true,
+      "example_off_support_assignment_zero_based": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "example_off_support_coefficient": "t1,1*t2,1*t3,1*t4,1",
+      "consequence": "Any coherent or monomial coefficient test depending only on permutation coordinates has exactly the same pullback along this easy family and the target."
+    }
+  ],
+  "row_product_full_space_ranks": [
+    {
+      "n": 2,
+      "internal_state_budget": 0,
+      "test_space": "Full Sym^k(W_n*) including off-support coordinates",
+      "rows": [
+        {
+          "k": 0,
+          "target_rank": 1,
+          "row_product_full_coefficient_test_rank": 1
+        },
+        {
+          "k": 1,
+          "target_rank": 2,
+          "row_product_full_coefficient_test_rank": 4
+        },
+        {
+          "k": 2,
+          "target_rank": 3,
+          "row_product_full_coefficient_test_rank": 9
+        },
+        {
+          "k": 3,
+          "target_rank": 4,
+          "row_product_full_coefficient_test_rank": 16
+        },
+        {
+          "k": 4,
+          "target_rank": 5,
+          "row_product_full_coefficient_test_rank": 25
+        },
+        {
+          "k": 5,
+          "target_rank": 6,
+          "row_product_full_coefficient_test_rank": 36
+        },
+        {
+          "k": 6,
+          "target_rank": 7,
+          "row_product_full_coefficient_test_rank": 49
+        }
+      ],
+      "formula_proof": "Every output parameter exponent matrix with row sums k can be decomposed into k independent row assignments; column sums need not be k.",
+      "limitation": "Arbitrary specially selected coherent subspaces involving off-support coordinates can reverse this comparison; the quadratic Segre test is an explicit example."
+    },
+    {
+      "n": 3,
+      "internal_state_budget": 1,
+      "test_space": "Full Sym^k(W_n*) including off-support coordinates",
+      "rows": [
+        {
+          "k": 0,
+          "target_rank": 1,
+          "row_product_full_coefficient_test_rank": 1
+        },
+        {
+          "k": 1,
+          "target_rank": 6,
+          "row_product_full_coefficient_test_rank": 27
+        },
+        {
+          "k": 2,
+          "target_rank": 21,
+          "row_product_full_coefficient_test_rank": 216
+        },
+        {
+          "k": 3,
+          "target_rank": 55,
+          "row_product_full_coefficient_test_rank": 1000
+        },
+        {
+          "k": 4,
+          "target_rank": 120,
+          "row_product_full_coefficient_test_rank": 3375
+        },
+        {
+          "k": 5,
+          "target_rank": 231,
+          "row_product_full_coefficient_test_rank": 9261
+        },
+        {
+          "k": 6,
+          "target_rank": 406,
+          "row_product_full_coefficient_test_rank": 21952
+        }
+      ],
+      "formula_proof": "Every output parameter exponent matrix with row sums k can be decomposed into k independent row assignments; column sums need not be k.",
+      "limitation": "Arbitrary specially selected coherent subspaces involving off-support coordinates can reverse this comparison; the quadratic Segre test is an explicit example."
+    },
+    {
+      "n": 4,
+      "internal_state_budget": 2,
+      "test_space": "Full Sym^k(W_n*) including off-support coordinates",
+      "rows": [
+        {
+          "k": 0,
+          "target_rank": 1,
+          "row_product_full_coefficient_test_rank": 1
+        },
+        {
+          "k": 1,
+          "target_rank": 24,
+          "row_product_full_coefficient_test_rank": 256
+        },
+        {
+          "k": 2,
+          "target_rank": 282,
+          "row_product_full_coefficient_test_rank": 10000
+        },
+        {
+          "k": 3,
+          "target_rank": 2008,
+          "row_product_full_coefficient_test_rank": 160000
+        },
+        {
+          "k": 4,
+          "target_rank": 10147,
+          "row_product_full_coefficient_test_rank": 1500625
+        },
+        {
+          "k": 5,
+          "target_rank": 40176,
+          "row_product_full_coefficient_test_rank": 9834496
+        },
+        {
+          "k": 6,
+          "target_rank": 132724,
+          "row_product_full_coefficient_test_rank": 49787136
+        }
+      ],
+      "formula_proof": "Every output parameter exponent matrix with row sums k can be decomposed into k independent row assignments; column sums need not be k.",
+      "limitation": "Arbitrary specially selected coherent subspaces involving off-support coordinates can reverse this comparison; the quadratic Segre test is an explicit example."
+    }
+  ],
+  "support_conditional_cubic": {
+    "qualification": "The computation checks the plane union and its Hilbert function; the theorem identifying the support-conditioned mu<=1 class with this union is separately proved by multigraded factorization.",
+    "permutations_zero_based": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ],
+    "even_coordinate_indices": [
+      0,
+      3,
+      4
+    ],
+    "odd_coordinate_indices": [
+      1,
+      2,
+      5
+    ],
+    "nine_common_edge_coordinate_planes": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "six_quadratic_monomial_ideal_generators": [
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "all_64_squarefree_supports_verified": true,
+    "hilbert_degree_k_counts": [
+      1,
+      6,
+      15,
+      24,
+      33,
+      42,
+      51,
+      60,
+      69
+    ],
+    "target_degree2_pullback_rank": 21,
+    "conditional_budget1_degree2_pullback_rank": 15,
+    "gap_degree2": 6,
+    "budget2_ideal_generators": [
+      [
+        0,
+        3,
+        4
+      ],
+      [
+        1,
+        2,
+        5
+      ]
+    ],
+    "budget2_hilbert_degree_k_counts": [
+      1,
+      6,
+      21,
+      54,
+      114,
+      210,
+      351,
+      546,
+      804
+    ],
+    "budget2_degree3_rank": 54,
+    "target_degree3_rank": 55,
+    "budget2_degree3_gap": 1,
+    "all_64_coordinate_edge_cover_costs": [
+      {
+        "active_mask": 0,
+        "minimum_coordinate_edge_cover": 0,
+        "max_active_even_odd": 0
+      },
+      {
+        "active_mask": 1,
+        "minimum_coordinate_edge_cover": 1,
+        "max_active_even_odd": 1
+      },
+      {
+        "active_mask": 2,
+        "minimum_coordinate_edge_cover": 1,
+        "max_active_even_odd": 1
+      },
+      {
+        "active_mask": 3,
+        "minimum_coordinate_edge_cover": 1,
+        "max_active_even_odd": 1
+      },
+      {
+        "active_mask": 4,
+        "minimum_coordinate_edge_cover": 1,
+        "max_active_even_odd": 1
+      },
+      {
+        "active_mask": 5,
+        "minimum_coordinate_edge_cover": 1,
+        "max_active_even_odd": 1
+      },
+      {
+        "active_mask": 6,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 7,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 8,
+        "minimum_coordinate_edge_cover": 1,
+        "max_active_even_odd": 1
+      },
+      {
+        "active_mask": 9,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 10,
+        "minimum_coordinate_edge_cover": 1,
+        "max_active_even_odd": 1
+      },
+      {
+        "active_mask": 11,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 12,
+        "minimum_coordinate_edge_cover": 1,
+        "max_active_even_odd": 1
+      },
+      {
+        "active_mask": 13,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 14,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 15,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 16,
+        "minimum_coordinate_edge_cover": 1,
+        "max_active_even_odd": 1
+      },
+      {
+        "active_mask": 17,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 18,
+        "minimum_coordinate_edge_cover": 1,
+        "max_active_even_odd": 1
+      },
+      {
+        "active_mask": 19,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 20,
+        "minimum_coordinate_edge_cover": 1,
+        "max_active_even_odd": 1
+      },
+      {
+        "active_mask": 21,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 22,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 23,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 24,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 25,
+        "minimum_coordinate_edge_cover": 3,
+        "max_active_even_odd": 3
+      },
+      {
+        "active_mask": 26,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 27,
+        "minimum_coordinate_edge_cover": 3,
+        "max_active_even_odd": 3
+      },
+      {
+        "active_mask": 28,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 29,
+        "minimum_coordinate_edge_cover": 3,
+        "max_active_even_odd": 3
+      },
+      {
+        "active_mask": 30,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 31,
+        "minimum_coordinate_edge_cover": 3,
+        "max_active_even_odd": 3
+      },
+      {
+        "active_mask": 32,
+        "minimum_coordinate_edge_cover": 1,
+        "max_active_even_odd": 1
+      },
+      {
+        "active_mask": 33,
+        "minimum_coordinate_edge_cover": 1,
+        "max_active_even_odd": 1
+      },
+      {
+        "active_mask": 34,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 35,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 36,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 37,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 38,
+        "minimum_coordinate_edge_cover": 3,
+        "max_active_even_odd": 3
+      },
+      {
+        "active_mask": 39,
+        "minimum_coordinate_edge_cover": 3,
+        "max_active_even_odd": 3
+      },
+      {
+        "active_mask": 40,
+        "minimum_coordinate_edge_cover": 1,
+        "max_active_even_odd": 1
+      },
+      {
+        "active_mask": 41,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 42,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 43,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 44,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 45,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 46,
+        "minimum_coordinate_edge_cover": 3,
+        "max_active_even_odd": 3
+      },
+      {
+        "active_mask": 47,
+        "minimum_coordinate_edge_cover": 3,
+        "max_active_even_odd": 3
+      },
+      {
+        "active_mask": 48,
+        "minimum_coordinate_edge_cover": 1,
+        "max_active_even_odd": 1
+      },
+      {
+        "active_mask": 49,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 50,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 51,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 52,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 53,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 54,
+        "minimum_coordinate_edge_cover": 3,
+        "max_active_even_odd": 3
+      },
+      {
+        "active_mask": 55,
+        "minimum_coordinate_edge_cover": 3,
+        "max_active_even_odd": 3
+      },
+      {
+        "active_mask": 56,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 57,
+        "minimum_coordinate_edge_cover": 3,
+        "max_active_even_odd": 3
+      },
+      {
+        "active_mask": 58,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 59,
+        "minimum_coordinate_edge_cover": 3,
+        "max_active_even_odd": 3
+      },
+      {
+        "active_mask": 60,
+        "minimum_coordinate_edge_cover": 2,
+        "max_active_even_odd": 2
+      },
+      {
+        "active_mask": 61,
+        "minimum_coordinate_edge_cover": 3,
+        "max_active_even_odd": 3
+      },
+      {
+        "active_mask": 62,
+        "minimum_coordinate_edge_cover": 3,
+        "max_active_even_odd": 3
+      },
+      {
+        "active_mask": 63,
+        "minimum_coordinate_edge_cover": 3,
+        "max_active_even_odd": 3
+      }
+    ],
+    "limitation": "Without the zero off-support constraints, the same mu<=1 class has surjective selected-coordinate projection and no such rank gap."
+  },
+  "segre_relation_counterexamples": [
+    {
+      "n": 2,
+      "assignments_zero_based_a_b_c_d": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "row_product_F2": "0",
+      "weighted_permanent_F2": "+t11*t12*t21*t22",
+      "weighted_determinant_F2": "-t11*t12*t21*t22",
+      "actual_shared_state_countermodel": "(x11*x22+x12*x21)",
+      "internal_state_budget": 0,
+      "countermodel_is_permutation_supported": true,
+      "F2_on_countermodel": 1,
+      "consequence": "F2 detects the row-product family's off-support leakage, but vanishes neither universally on small coherent states nor universally on small permutation-supported states."
+    },
+    {
+      "n": 3,
+      "assignments_zero_based_a_b_c_d": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "row_product_F2": "0",
+      "weighted_permanent_F2": "+t11*t12*t21*t22*t33^2",
+      "weighted_determinant_F2": "-t11*t12*t21*t22*t33^2",
+      "actual_shared_state_countermodel": "(x11*x22+x12*x21)*x33",
+      "internal_state_budget": 1,
+      "countermodel_is_permutation_supported": true,
+      "F2_on_countermodel": 1,
+      "consequence": "F2 detects the row-product family's off-support leakage, but vanishes neither universally on small coherent states nor universally on small permutation-supported states."
+    },
+    {
+      "n": 4,
+      "assignments_zero_based_a_b_c_d": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ],
+        [
+          1,
+          1,
+          2,
+          3
+        ]
+      ],
+      "row_product_F2": "0",
+      "weighted_permanent_F2": "+t11*t12*t21*t22*t33^2*t44^2",
+      "weighted_determinant_F2": "-t11*t12*t21*t22*t33^2*t44^2",
+      "actual_shared_state_countermodel": "(x11*x22+x12*x21)*x33*x44",
+      "internal_state_budget": 2,
+      "countermodel_is_permutation_supported": true,
+      "F2_on_countermodel": 1,
+      "consequence": "F2 detects the row-product family's off-support leakage, but vanishes neither universally on small coherent states nor universally on small permutation-supported states."
+    }
+  ],
+  "cubic_laplace_upper": {
+    "per3_quadratic_states": [
+      "x22*x33+x23*x32",
+      "x21*x33+x23*x31",
+      "x21*x32+x22*x31"
+    ],
+    "per3_output": "x11*q1+x12*q2+x13*q3",
+    "det3_quadratic_states": [
+      "x22*x33-x23*x32",
+      "x21*x33-x23*x31",
+      "x21*x32-x22*x31"
+    ],
+    "det3_output": "x11*q1-x12*q2+x13*q3",
+    "internal_states_each": 3,
+    "all_coefficients_verified_exactly": true,
+    "qualification": "This is an exact upper bound; any equality mu=3 requires an independent lower-bound proof."
+  },
+  "quartic_two_state_support": {
+    "qualification": "Finite support validation only; equivalence of full coherent mu<=2 quartics to products of two quadratics is separately proved by classifying all profiles.",
+    "quadratic_times_quadratic_row_column_block_patterns": 18,
+    "maximum_permutation_support_size": 4,
+    "permanent4_support_size": 24,
+    "all_distinct_patterns": [
+      [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          3,
+          2
+        ],
+        [
+          1,
+          0,
+          2,
+          3
+        ],
+        [
+          1,
+          0,
+          3,
+          2
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          1,
+          3
+        ],
+        [
+          3,
+          1,
+          2,
+          0
+        ],
+        [
+          3,
+          2,
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          1
+        ],
+        [
+          2,
+          1,
+          0,
+          3
+        ],
+        [
+          2,
+          3,
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          3,
+          2
+        ],
+        [
+          0,
+          2,
+          3,
+          1
+        ],
+        [
+          3,
+          1,
+          0,
+          2
+        ],
+        [
+          3,
+          2,
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          3,
+          2
+        ],
+        [
+          0,
+          3,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          3,
+          0
+        ],
+        [
+          2,
+          3,
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          2,
+          1,
+          3
+        ],
+        [
+          0,
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          2,
+          0,
+          3,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          2,
+          1,
+          3
+        ],
+        [
+          0,
+          3,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          0,
+          3
+        ],
+        [
+          1,
+          3,
+          0,
+          2
+        ]
+      ],
+      [
+        [
+          0,
+          2,
+          3,
+          1
+        ],
+        [
+          0,
+          3,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          1,
+          3,
+          2,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          3,
+          1,
+          2
+        ],
+        [
+          0,
+          3,
+          2,
+          1
+        ],
+        [
+          3,
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          0,
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          0,
+          3
+        ],
+        [
+          3,
+          0,
+          2,
+          1
+        ],
+        [
+          3,
+          2,
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          2,
+          3
+        ],
+        [
+          1,
+          3,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          2,
+          3,
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          3,
+          2
+        ],
+        [
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          3,
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          2,
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          3,
+          2
+        ],
+        [
+          1,
+          3,
+          0,
+          2
+        ],
+        [
+          2,
+          0,
+          3,
+          1
+        ],
+        [
+          2,
+          3,
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          0,
+          3
+        ],
+        [
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          3
+        ],
+        [
+          2,
+          1,
+          3,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          3,
+          0,
+          2
+        ],
+        [
+          1,
+          3,
+          2,
+          0
+        ],
+        [
+          3,
+          1,
+          0,
+          2
+        ],
+        [
+          3,
+          1,
+          2,
+          0
+        ]
+      ],
+      [
+        [
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          2,
+          1,
+          0,
+          3
+        ],
+        [
+          3,
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          1,
+          0,
+          2
+        ]
+      ],
+      [
+        [
+          2,
+          0,
+          3,
+          1
+        ],
+        [
+          2,
+          1,
+          3,
+          0
+        ],
+        [
+          3,
+          0,
+          2,
+          1
+        ],
+        [
+          3,
+          1,
+          2,
+          0
+        ]
+      ],
+      [
+        [
+          2,
+          3,
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          1,
+          0
+        ],
+        [
+          3,
+          2,
+          0,
+          1
+        ],
+        [
+          3,
+          2,
+          1,
+          0
+        ]
+      ]
+    ],
+    "consequence": "After multigraded factorization, no product of two quadratics has full permanent4 support; thus no mu<=2 coherent realization of per4 exists."
+  },
+  "newton_shared_states": [
+    {
+      "n": 2,
+      "physical_variables": 4,
+      "shared_state_budget_upper_bound": 0,
+      "matrix_power_states_each_internal_degree": 4,
+      "characteristic_coefficient_states_each_internal_degree": 1,
+      "e_j_nonzero_monomial_counts": [
+        2,
+        2
+      ],
+      "trace_power_monomial_counts": [
+        2,
+        3
+      ],
+      "determinant_verified_exactly": true,
+      "all_principal_minor_coefficients_verified_exactly": true,
+      "weighted_version": "Substitute a_ij=t_ij*x_ij; every identity remains exact, all t are arbitrary constants for the state realization."
+    },
+    {
+      "n": 3,
+      "physical_variables": 9,
+      "shared_state_budget_upper_bound": 10,
+      "matrix_power_states_each_internal_degree": 9,
+      "characteristic_coefficient_states_each_internal_degree": 1,
+      "e_j_nonzero_monomial_counts": [
+        3,
+        6,
+        6
+      ],
+      "trace_power_monomial_counts": [
+        3,
+        6,
+        11
+      ],
+      "determinant_verified_exactly": true,
+      "all_principal_minor_coefficients_verified_exactly": true,
+      "weighted_version": "Substitute a_ij=t_ij*x_ij; every identity remains exact, all t are arbitrary constants for the state realization."
+    },
+    {
+      "n": 4,
+      "physical_variables": 16,
+      "shared_state_budget_upper_bound": 34,
+      "matrix_power_states_each_internal_degree": 16,
+      "characteristic_coefficient_states_each_internal_degree": 1,
+      "e_j_nonzero_monomial_counts": [
+        4,
+        12,
+        24,
+        24
+      ],
+      "trace_power_monomial_counts": [
+        4,
+        10,
+        24,
+        70
+      ],
+      "determinant_verified_exactly": true,
+      "all_principal_minor_coefficients_verified_exactly": true,
+      "weighted_version": "Substitute a_ij=t_ij*x_ij; every identity remains exact, all t are arbitrary constants for the state realization."
+    }
+  ],
+  "runtime_seconds": 1.672
+}

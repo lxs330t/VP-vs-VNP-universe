@@ -1,0 +1,252 @@
+\section{The target and the resources that must be counted}
+\label{sec:model}
+
+All circuits are division-free and nonuniform, with arbitrary constants
+in \(\C\). The number of arithmetic gates is denoted by \(\size(p)\).
+Neither coefficient height nor an algorithm for discovering constants
+is part of this measure. When positivity is required we will explicitly
+use real constants and the notation \(C_+\).
+
+For \(0\le k\le n\), define
+\begin{equation}\label{eq:rook}
+ R_{n,k}(X)=
+ \sum_{\substack{I,J\subseteq[n]\\ |I|=|J|=k}}
+       \per(X_{I,J})
+ =\sum_{\substack{I\subseteq[n],\,|I|=k\\
+                   \tau:I\hookrightarrow[n]}}
+       \prod_{i\in I}X_{i,\tau(i)}.
+\end{equation}
+In particular \(R_{n,0}=1\). Set
+\[
+ \ell(n)=\lceil\log_2 n\rceil,\qquad Q_n=R_{n,\ell(n)}
+ \quad(n\ge2).
+\]
+Finitely many small indices can be defined arbitrarily. The number of
+variables is \(N=n^2\), whereas the degree of \(Q_n\) is only
+\(\ell(n)\).
+
+\subsection{Regular cubic auxiliary size}
+
+\begin{definition}\label{def:nu}
+The quantity \(\nu(p)\) is the least \(M\) for which there are a
+polynomial \(A(X,Y)\) of total degree at most three and a point
+\(y_0\in\C^M\) satisfying
+\[
+ A_Y(0,y_0)=0,\qquad H=A_{YY}(0,y_0)\text{ invertible},
+\]
+such that the unique formal branch \(y(X)\), based at \(y_0\), obeys
+\[
+ A_Y(X,y(X))=0,\qquad A(X,y(X))=p(X).
+\]
+The state series can be nonpolynomial; the output must be a polynomial.
+\end{definition}
+
+The potential can have arbitrary dense coefficients. In particular,
+every polynomial of degree at most three has \(\nu(p)=0\). This
+distinguishes state count from a gate count even though the two measures
+are polynomially related when the input dimension is included.
+
+\begin{proposition}[Cost comparison]\label{prop:cost}
+For a polynomial in \(N\) variables of degree at most \(d\),
+\begin{equation}\label{eq:cost}
+ \nu(p)\le2\size(p),\qquad
+ \size(p)\le C_0(N+\nu(p)+1)^4(d+1)^2
+\end{equation}
+for an absolute constant \(C_0\). Moreover,
+\begin{equation}\label{eq:elementary}
+ \nu(p(LX))\le\nu(p),\qquad
+ \nu(cp)=\nu(p)\ (c\ne0),\qquad
+ \nu(p+q)\le\nu(p)+\nu(q).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write an \(s\)-gate circuit as \(z_i=f_i(X,z_{<i})\), where each
+\(f_i\) is affine or a product of two wires. The potential
+\[
+ A=z_s+\sum_{i=1}^s\lambda_i(z_i-f_i)
+\]
+uses \(2s\) states. If \(J=\partial(z-f)/\partial z\), its auxiliary
+Hessian has block form
+\(\left(\begin{smallmatrix}B&J^{\mathsf T}\\J&0\end{smallmatrix}\right)\).
+Here \(J\) is unit triangular; the block matrix is therefore invertible,
+and the stationary value is the circuit output.
+
+Conversely, after translating \(Y=y_0+u\), the stationarity equation is
+\[
+ Hu+EX+\mathcal Q(X,u)=0,
+\]
+with \(\mathcal Q\) homogeneous quadratic. Substitute \(X\mapsto tX\)
+and recursively compute \(u(t)=\sum_{j=1}^d u_jt^j\):
+\[
+ u_1=-H^{-1}EX,\qquad
+ u_j=-H^{-1}[t^j]\mathcal Q(tX,u(t))\quad(j\ge2).
+\]
+Each quadratic factor has positive \(t\)-order, so the coefficient of
+order \(j\) uses only earlier states. Dense matrix operations and
+truncated convolutions, followed by evaluating \(A(tX,y_0+u(t))\),
+give the conservative second bound in \eqref{eq:cost}. The degree
+promise allows the coefficients through \(d\) to be summed. Inverses
+of \(H\) are constant field elements.
+
+Linear substitution preserves the regular basepoint. Scaling the
+potential proves the scalar identity. Adding potentials with disjoint
+states gives a block-diagonal auxiliary Hessian and proves subadditivity.
+\end{proof}
+
+Thus a polynomial-size realization of \(Q_n\) exists exactly when
+\((Q_n)\in\VP\). No positivity, acyclicity, or linearity restriction
+has been added to the hidden states.
+
+\subsection{Two exact coefficient transfers}
+
+\begin{lemma}[Regular extraction of a directional Taylor coefficient]
+\label{lem:jet}
+For a homogeneous polynomial \(p\) over \(\C\), a constant vector \(a\),
+a linear map \(L\), and \(0\le h\le\deg p\),
+\begin{equation}\label{eq:jet}
+ \nu\bigl([t^h]p(a+tLX)\bigr)\le(h+1)\nu(p).
+\end{equation}
+The statement also holds for \(a=0\).
+\end{lemma}
+\begin{proof}
+Let \(A\) be a realization with \(M\) states. The analytic implicit
+function theorem gives a neighborhood of zero where its stationary
+branch and invertible Hessian persist. If \(a\ne0\), choose a nonzero
+constant \(c\) with \(ca\) in that neighborhood. Replace \(A(X,Y)\) by
+\(c^{-d}A(cX,Y)\), where \(d=\deg p\); homogeneity preserves the
+critical value \(p(X)\), and the new realization is regular over \(a\).
+If \(a=0\), this step is unnecessary.
+
+Put \(Y(t)=\sum_{j=0}^hY_jt^j\), and form the cubic potential
+\[
+ B(X,Y_0,\ldots,Y_h)=[t^h]A(a+tLX,Y(t)).
+\]
+Its equations with respect to \(Y_j\) are
+\([t^{h-j}]A_Y=0\). At \(X=0\), choose \(Y_0=y(a)\) and \(Y_j=0\)
+for \(j>0\). The Hessian block in positions \(i,j\) is \(H_a\) when
+\(i+j=h\), and zero otherwise. This anti-diagonal block matrix is
+invertible. Uniqueness identifies the stationary branch with the
+truncated Taylor coefficients of \(y(a+tLX)\). Its value is the
+desired coefficient, with exactly \((h+1)M\) states.
+\end{proof}
+
+Direct counting gives, for \(h\le k\le n\),
+\begin{equation}\label{eq:prefix}
+ [t^{k-h}]R_{n,k}(X+tJ_n)
+ =\binom{n-h}{k-h}^{\!2}(k-h)!\,R_{n,h}(X).
+\end{equation}
+Indeed, after fixing the \(h\) edges supplying the \(X\) factors, choose
+the remaining rows, columns, and bijection. Equivalently,
+\begin{equation}\label{eq:prefix2}
+ [t^h]R_{n,k}(aJ_n+tX)
+ =a^{k-h}\binom{n-h}{k-h}^{\!2}(k-h)!\,R_{n,h}(X).
+\end{equation}
+Consequently, if \(m\ge n\) and \(0\le h\le\min(n,\ell(m))\),
+\begin{equation}\label{eq:q-to-rook}
+ \nu(R_{n,h})\le(h+1)\nu(Q_m).
+\end{equation}
+Use zero padding on \(X\), a nonzero \(a\), and Lemma~\ref{lem:jet}.
+The nonzero constant multiplier in \eqref{eq:prefix2} is immaterial.
+
+For continuity with the previous round, let \(\D_n\) consist of
+polynomials of degree exactly one in every row and column. Let
+\(\HH_{n,k}\subset\D_n\) contain those \(g\) whose derivatives through
+order \(k\) agree with \(\per_n\) on every rank-at-most-one matrix,
+and set \(\eta(n,k)=\min_{g\in\HH_{n,k}}\nu(g)\).
+Writing \(g=\sum_{\sigma}w_\sigma\prod_iX_{i,\sigma(i)}\), the defining
+condition is precisely
+\[
+ \sum_{\sigma\supseteq\tau}w_\sigma=(n-h)!
+ \quad\text{for every partial matching }\tau\text{ of size }h\le k.
+\]
+Expansion at \(aJ_n\) therefore gives
+\[
+ [t^h]g(aJ_n+tX)=a^{n-h}(n-h)!\,R_{n,h}(X).
+\]
+Applying the same extraction proof, with a sufficiently small nonzero
+\(a\) for the chosen realization, recovers the established transfer
+\begin{equation}\label{eq:eta-transfer}
+ \boxed{\eta(n,k)\ge\frac{\nu(R_{n,k})}{k+1}.}
+\end{equation}
+This transfer is valid for every completion, including those with
+arbitrary complex coefficients.
+
+\subsection{The exact complexity meaning of the logarithmic diagonal}
+
+\begin{theorem}[A single-exponential parameter characterization]
+\label{thm:diagonal}
+The following are equivalent:
+\begin{enumerate}
+\item \(Q_n\) has arithmetic circuits of size \(n^{O(1)}\);
+\item \(\nu(Q_n)=n^{O(1)}\);
+\item there are constants \(a,b,c>0\), independent of \(n,h\), such that
+\begin{equation}\label{eq:single-exp}
+ \size(R_{n,h})\le c\,2^{ah}(n+1)^b
+ \qquad(0\le h\le n).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The first two assertions are equivalent by Proposition~\ref{prop:cost}.
+Assertion 3 gives assertion 1 by substituting \(h=\ell(n)\).
+
+For the reverse direction, fix \(n,h\), and let \(m=\max(n,2^h,2)\).
+Then \(h\le\ell(m)\). Evaluate a circuit for \(Q_m\) at
+\(aJ_m+tX^\uparrow\) over \(\C[X][t]/(t^{h+1})\), where
+\(X^\uparrow\) is zero outside the first \(n\) rows and columns.
+Truncated convolution costs \(O((h+1)^2)\) operations per original
+multiplication. The coefficient of \(t^h\), divided by its nonzero
+constant in \eqref{eq:prefix2}, is \(R_{n,h}\). If
+\(\size(Q_m)\le Cm^B\), the total is
+\[
+ O((h+1)^2(m^B+m^2))=2^{O(h)}(n+1)^{O(1)}.
+\]
+All constants in the exponents are absolute with respect to \(n,h\).
+\end{proof}
+
+The parameterized class \(\VFPT\) allows an arbitrary factor \(f(h)\),
+not necessarily \(2^{O(h)}\). The known \(\VW[1]\)-completeness of
+all-row matching polynomials \cite{BE2019,Curticapean2021} therefore
+implies
+\[
+ (Q_n)\in\VP\ \Longrightarrow\ \VFPT=\VW[1].
+\]
+No converse from the latter equality alone is proved here. In
+particular the logarithmic diagonal imposes a stronger quantitative
+requirement than an unspecified fixed-parameter bound.
+
+\begin{proposition}[Unconditional upper class and implications]
+\label{prop:upper}
+The family \(Q_n\) is in \(\VNP\), and has circuits of quasipolynomial
+size. A superpolynomial lower bound for \(\nu(Q_n)\) would imply
+\(\VP\ne\VNP\). The converse implication is not established.
+\end{proposition}
+\begin{proof}
+There is an exact permanent projection:
+\begin{equation}\label{eq:augmented-per}
+ R_{n,k}(X)=\frac{1}{((n-k)!)^2}
+ \per\begin{pmatrix}
+ X&\one_{n\times(n-k)}\\
+ \one_{(n-k)\times n}&0_{(n-k)\times(n-k)}
+ \end{pmatrix}.
+\end{equation}
+A nonzero permutation of this \((2n-k)\)-square block matrix uses
+exactly \(k\) entries of \(X\). Each such matching has
+\(((n-k)!)^2\) completions. Thus \(Q\in\VNP\) by the standard
+permanent completeness theorem \cite{Valiant1979}.
+
+For a fixed set of \(k\) rows, process columns with a subset dynamic
+program:
+\[
+ D_j(S)=D_{j-1}(S)+\sum_{i\in S}X_{ij}D_{j-1}(S\setminus\{i\}),
+ \qquad D_0(\varnothing)=1,\quad D_0(S)=0\ (S\ne\varnothing).
+\]
+It has \(O(nk2^k)\) gates. Sum over the \(\binom nk\) choices of rows:
+\begin{equation}\label{eq:rook-upper}
+ \size(R_{n,k})=O\!\left(\binom nk\,nk2^k\right).
+\end{equation}
+For \(k=\ell(n)\), this is \(\exp(O((\log n)^2))\).
+Finally, polynomial \(\nu\) and polynomial circuit size are equivalent,
+so a superpolynomial \(\nu(Q)\) lower bound separates this VNP family
+from VP.
+\end{proof}

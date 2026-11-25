@@ -1,0 +1,110 @@
+\section{对象、量词与本轮目标}
+\label{sec:model}
+
+\subsection{图张量及精确模型}
+令 $H=(V,E)$ 为无孤立点图，$v=|V|$、$k=|E|$、$n\ge2$。
+主目标取固定的显式有界度二分扩张图族，且
+\[
+c_1\log n\le k\le c_2\log n
+\]
+中的 $c_1,c_2>0$ 为固定常数。除特别注明外，本文 $\log$ 为自然对数；改变底数只改变固定常数。
+每条边 $e=uw$ 有完整变量组 $X^{(e)}=(X^{(e)}_{a,b})_{a,b\in[n]}$。定义
+\begin{equation}
+T=T_{H,n}:=\sum_{\phi:V\to[n]}\prod_{e=uw\in E}X^{(e)}_{\phi(u),\phi(w)}.
+\label{eq:T}
+\end{equation}
+取二分方向确定两个指标的次序；方向改变只是该组变量的转置。
+系数空间为
+\[
+\HH_E=\bigotimes_{e\in E}\C^{[n]\times[n]}.
+\]
+一个系数坐标给每个边端点独立标签。若所有关联于同一顶点的端点标签相等，称该坐标合法。由于没有孤立点，合法坐标与 $\phi:V\to[n]$ 一一对应，故恰有 $n^v$ 个合法坐标，$T$ 在它们上系数为 $1$，其余系数为 $0$。
+
+本文切分总是完整边组的切分。记
+\[
+\BB_{\rm all}=\{S\subseteq E:k/3\le |S|\le2k/3\},\qquad
+\partial S=\{u: u\text{ 同时关联 }S\text{ 和 }E\setminus S\text{ 中的边}\}.
+\]
+在 $\BB_{\rm all}$ 的每对 $S,S^c$ 中取一个代表组成 $\BB$：优先取边数较多的一侧，等大时取包含固定首边的一侧。每个几何切分只计一次；归并原前沿时必要地交换左右因子。$\rank_S F$ 简记 $\rank\Flat_S(F)$。
+主图族需要的扩张性质可准确写成
+\begin{equation}
+b_H:=\min_{S\in\BB}|\partial S|\ge\beta k
+\label{eq:boundaryexpansion}
+\end{equation}
+其中 $\beta>0$ 固定。标准有界度边扩张图给出此性质：若 $B=\partial S$ 很小，删去 $B$ 后，只关联 $S$ 的顶点与只关联 $S^c$ 的顶点间没有边；平衡边数和最大度上界迫使两类各有线性多顶点，违反边扩张。也可直接把式 \eqref{eq:boundaryexpansion} 作为本轮对图族的明确要求。
+
+\subsection{电路、前沿与同门图响应}
+电路在 $\C$ 上，二输入、无除法、非一致，允许任意复常数。大小 $L$ 计所有门及输入节点；列举例子时也单列算术运算门数。合并同一变量的多个输入节点不增加大小；以下假定已合并。
+组多线性门 $g$ 有类型 $I_g\subseteq E$。加法门的输入类型相同；乘法门两输入类型不交，输出类型是并集。零多项式允许带其指定类型。标量类型为空。
+
+上轮已核实的重子门前沿为
+\begin{equation}
+T=\sum_{g\in\mathcal F}f_g h_g,
+\qquad k/3\le |I_g|\le2k/3,
+\qquad |\mathcal F|\le L.
+\label{eq:frontier}
+\end{equation}
+从输出出发，次数大于 $2k/3$ 的加法门展开两支；乘法门只沿次数较大的子门继续，把另一支并入乘数。继续支的次数大于 $k/3$，首次不超过 $2k/3$ 时停止。同一停止门的全部到达路径汇总成 $h_g$。
+在此截断 DAG 上反向累积：加法分发原乘数，乘法只产生一个新乘积，到达同一节点时求和。各原 $f_g$ 与全部前沿 $h_g$ 可共同用至多 $2L+O(1)$ 门生成。这不是分别展开每条路径的公式计算。
+
+令 $S(g)$ 是 $\{I_g,I_g^c\}$ 的代表。若 $I_g=S(g)$，置 $(\ell_g,r_g)=(f_g,h_g)$；否则置 $(\ell_g,r_g)=(h_g,f_g)$。按 $F_S=\sum_{g:S(g)=S}\ell_gr_g$ 合并后，已有预算
+\begin{equation}
+T=\sum_{S\in\BB}F_S,
+\qquad \rho(F):=\sum_S\rank_S F_S\le |\mathcal F|\le L.
+\label{eq:rhofrontier}
+\end{equation}
+允许新切分时，在全部 $\BB$ 上补零即可。第\ref{sec:sources}节还将使用\emph{未截断的全部反向响应}；它与这里的截断前沿乘数不是同一个对象。
+
+\subsection{一致性与修正的准确量词}
+对 $Q\subseteq V$，令 $P_Q$ 为系数坐标投影：只保留每个 $u\in Q$ 的全部关联边标签一致的坐标。设
+\begin{equation}
+t=\lceil(\log k)^2\rceil.
+\label{eq:t}
+\end{equation}
+要求一族 $E_S$ 满足
+\begin{equation}
+\sum_SE_S=0,\qquad G_S:=F_S-E_S,\qquad
+P_{Q_S}G_S=G_S,\quad Q_S\subseteq\partial S,\quad |Q_S|=t,
+\label{eq:correction}
+\end{equation}
+以及对固定常数 $A,B>0$ 的统一预算
+\begin{equation}
+\rho(E)\le e^{Ak\log k}(1+L)^{B\log k}.
+\tag{目标预算}\label{eq:targetbudget}
+\end{equation}
+常数不能依赖 $n,L$、具体电路或其中复常数的大小。用 $1+L$ 只是去掉端点问题。
+``至少 $t$'' 与``恰好 $t$''等价：一致性对删去 $Q$ 中的顶点保持。
+每个切分只选一个共同 $Q_S$；不默认同切分不同 $Q$ 的项可合并。
+
+考察非扩张图时，允许 $G_S=0$ 的组不选 $Q_S$；若 $|\partial S|<t$ 则强制 $G_S=0$。这是一种有利于正规化的放宽。在主扩张图族中，充分大 $k$ 时 $t\le b_H$，所以此约定不改变原问题。
+
+\subsection{为什么这个预算足以分离}
+第\ref{sec:geometry}节重证必要接口：若式 \eqref{eq:correction} 成立，则
+\begin{equation}
+n^t\le \rho(G)\le L+\rho(E).
+\label{eq:basiclower}
+\end{equation}
+若再有目标预算，对足够大 $k$，
+\begin{align}
+t\log n
+&\le \log2+Ak\log k+B\log k\log(1+L),\\
+\log_n(1+L)
+&\ge\frac{t}{B\log k}-\frac{Ak}{B\log n}
+-\frac{\log2}{B\log k\log n}
+=\Omega(\log k).
+\label{eq:parameter}
+\end{align}
+一般大小 $s$ 的算术电路可保留各组次数 $0/1$ 分量编译。加法直接传播，乘法用
+\[
+[pq]_S=\sum_{A\sqcup B=S}[p]_A[q]_B.
+\]
+每个乘法门的全部乘积项共 $3^k$ 个，求和门数不超过 $3^k-2^k$，因此
+\begin{equation}
+L\le 2\cdot3^k s.
+\label{eq:compile}
+\end{equation}
+当 $k=\Theta(\log n)$，式 \eqref{eq:parameter} 扣去 $\log_n(2\cdot3^k)=O(1)$，仍给
+\[
+s\ge n^{\Omega(\log\log n)}.
+\]
+$T$ 的 VNP 表示是式 \eqref{eq:T}：用 $v\lceil\log_2n\rceil=O((\log n)^2)$ 个布尔见证位编码 $\phi$，无效标签赋值贡献零，每个见证的乘积可由多项式规模选择电路计算。变量数 $kn^2$ 和次数 $k$ 均为 $n$ 的多项式。因此上述超多项式下界确实足以推出 $\VP\ne\VNP$。\textbf{本文只证明这条条件推论，未证明其前提。}

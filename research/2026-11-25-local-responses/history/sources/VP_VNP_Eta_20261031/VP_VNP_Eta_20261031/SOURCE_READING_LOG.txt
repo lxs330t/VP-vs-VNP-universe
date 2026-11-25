@@ -1,0 +1,139 @@
+PRIMARY-SOURCE READING LOG -- 2026-10-31
+
+Purpose: check the existing mathematics before classifying eta(n,k), and
+distinguish proved transfers from analogies or model-specific results.
+Public primary records and full PDFs were retrieved directly. Search-engine
+tools were unavailable during this round; the public arXiv API and primary
+PDF endpoints supplied the literature search and proof reading.
+
+A. CORE SOURCES USED IN MATHEMATICAL ARGUMENTS
+
+1. Markus Blaser and Christian Engels
+   Parameterized Valiant's Classes
+   https://arxiv.org/abs/1907.12287 (v2)
+   Read: definitions of VP/VNP and parameterized p-families; Definition4.7
+   including the noncomputable-f footnote; fpt substitutions and oracle
+   reductions; Definition4.16/Lemma4.17; Theorem5.4; Theorem6.4; clique
+   completeness statements; Section8.1's bipartite matching reduction.
+   Role: established parameterized matching/clique completeness and the
+   exact nonuniform model. Matching membership and the eta reductions are
+   rederived explicitly in this report.
+   Limit: Section8.1 contains compressed gadget arguments relying on earlier
+   work. This round uses the established theorem; it does not claim to
+   independently reprove every underlying graph-minor/gadget lemma.
+
+2. Radu Curticapean
+   A full complexity dichotomy for immanant families
+   https://arxiv.org/abs/2102.04340
+   Read: abstract, introduction, Section1.2 and the complexity-model scope.
+   Role: independently confirms the algebraic parameterized bipartite
+   matching completeness; calibrates why bounded immanant width is not
+   automatically an easy-circuit condition.
+   Limit: the full immanant dichotomy proof was not independently audited.
+
+3. Greg Kuperberg, Shachar Lovett and Ron Peled
+   Probabilistic existence of regular combinatorial structures
+   https://arxiv.org/abs/1302.4295 (v3)
+   Geom. Funct. Anal.27 (2017),919-972.
+   Read: introduction/design statements and Section3.4.1--3.4.4 in detail;
+   equation(28), Claims3.13--3.16, triangular LIS-indexed basis, and the
+   antisymmetrizer description of the orthogonal complement.
+   Role: exact Fourier block/rank characterization of k-wise permutation
+   constraints. The representation description is not a novelty claim.
+   Limit: the full probabilistic local-central-limit proof is not needed
+   and is not asserted to have been independently audited.
+
+4. Zawad Chowdhury, Stefan Steinerberger and Rekha R. Thomas
+   Graphical Designs find Combinatorial Structures
+   https://arxiv.org/abs/2507.13327
+   Read: Theorem4.6, Proposition4.7, and Section6.3.1's proof.
+   Role: permutation-design Fourier conditions and transposition spectrum.
+   Important limitation: Young-first-row ordering is not identical to
+   Laplacian eigenvalue ordering. Our polynomial filter need only kill all
+   required blocks, and may also kill other blocks; it does not assume
+   these orders coincide.
+
+5. Winfried Bruns and Aldo Conca
+   KRS and determinantal ideals
+   https://arxiv.org/abs/math/0005260
+   Read: Section4 and its standard-bitableau symbolic-power criterion
+   gamma_t= sum(max(minor size-t+1,0)).
+   Role: symbolic powers and determinant-product kernel generators.
+   Shape conventions were reconciled with the usual Schur/Specht partition
+   convention; transposition of diagrams must not be silently omitted.
+
+6. Seth Sullivant
+   Combinatorial symbolic powers
+   https://arxiv.org/abs/math/0608542 (v3)
+   Read: relevant introduction, symbolic/differential powers, and the
+   determinantal application framework.
+   Role: geometric context. The rank-one chart argument used in the report
+   is explicit; no unproved global circuit bound is imported.
+
+7. Jessica Sidman and Seth Sullivant
+   Prolongations and computational algebra
+   https://arxiv.org/abs/math/0611696 (v3)
+   Read: definitions/Lemma2.7, Theorem4.1 and its full polarization proof,
+   and the adjacent statements needed for scope.
+   Role: standard antecedent of secant propagation. The derivative-order
+   form and sharp determinant-block example are proved in this report.
+   No novelty claim is made for the general polarization principle.
+
+8. Enrico Carlini, Maria Virginia Catalisano and Anthony V. Geramita
+   The Solution to Waring's Problem for Monomials
+   https://arxiv.org/abs/1110.0745
+   Read: Theorem3.1 and the proofs relevant to Corollaries3.3 and3.8.
+   Role: exact squarefree-monomial Waring rank. A complete colon-ideal
+   proof of the needed 2^(m-1) case is included in the report.
+   Scope: establishes an evaluation-count barrier in the stated format,
+   not an unrestricted arithmetic circuit lower bound.
+
+9. Leslie G. Valiant
+   Completeness classes in algebra (STOC1979)
+   https://doi.org/10.1145/800135.804419
+   Role: standard foundational permanent completeness, also recalled in
+   the directly read Blaser--Engels paper. The original1979 proof was not
+   newly audited line by line in this round.
+
+B. ADJACENT LITERATURE AND BOUNDARIES
+
+10. Hilary Finucane, Ron Peled and Yariv Yaari
+    A recursive construction of t-wise uniform permutations
+    https://arxiv.org/abs/1201.4960
+    Read: recursive construction and its hypotheses. This concerns exact
+    positive permutation designs; it does not give an arithmetic circuit
+    for the associated weighted generating polynomial at the desired cost.
+
+11. William He and Ryan O'Donnell
+    Pseudorandom Permutations from Random Reversible Circuits
+    https://arxiv.org/abs/2404.14648
+    Scope checked: abstract and model. Approximate k-wise independence
+    from efficient reversible circuits is not exact polynomial generation.
+    No mixing bound from this paper is a premise of our theorem.
+
+12. Chi-Fang Chen, Adam Bouland, Fernando G. S. L. Brandao,
+    Jordan Docter, Patrick Hayden and Michelle Xu
+    Efficient unitary designs and pseudorandom unitaries from permutations
+    https://arxiv.org/abs/2404.16751
+    Scope checked: abstract and construction setting only. No unitary-design
+    theorem is claimed to have been fully audited or transferred to eta.
+
+13. Sankhaneel Bisui and Alexandra Seceleanu
+    Symbolic Powers and Asymptotic Invariants of GL-Invariant Ideals
+    https://arxiv.org/abs/2609.03131
+    Read: introduction and main theorem statements. The current proof uses
+    older standard determinantal facts instead; no unaudited new theorem
+    from this preprint is required.
+
+14. Immanants, fermionants, orthogonal arrays and low-degree symmetric-group
+    functions were also screened through primary bibliographic records.
+    Results about ordinary hash families were not assumed to hold for
+    permutations. Bounded-width immanant claims were not promoted to easy
+    circuit statements. Abstract-only results were not used as proved inputs.
+
+ATTRIBUTION RULE USED THROUGHOUT
+  Standard Fourier decomposition, content eigenvalues, polarization,
+  Waring rank, and prolongation are attributed. The eta-specific exact
+  state transfer and bidirectional parameterized classification are fully
+  derived here as research consequences. The report makes no publication-
+  priority claim, and the literature search is not a proof of originality.

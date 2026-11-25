@@ -1,0 +1,172 @@
+\section{文献接口的量词、阶乘损失与一个可修复的离散边界}
+\label{l-sec-interfaces}
+
+\subsection{真实 typed 来源到不同顺序之和}
+
+\begin{proposition}[阶乘接口]
+\label{l-prop-factorial}
+设一个 typed 组多线性 ABP 的总状态数为 $R$。它可写成至多 $k!$ 个 ordered 组多线性 ABP 之和，联合总状态数至多 $k!R$。反之，若若干 ordered ABP 的联合总状态数为 $B$，则其和有总状态数至多 $B$ 的 typed 实现。
+\end{proposition}
+\begin{proof}
+对每个排列 $\sigma\in S_k$，只保留类型链
+\[
+ \varnothing\subset\{\sigma(1)\}\subset\cdots
+     \subset\{\sigma(1),\ldots,\sigma(k)\}=[k]
+\]
+上的状态与转移，得到 $p_\sigma$。每条原始路径恰有一个读取排列，故 $p=\sum_\sigma p_\sigma$，且每个分量至多保留 $R$ 个状态。反向取不交并并识别源、汇即可；总状态数不增加。两方向都保留任意复系数和精确抵消。
+\end{proof}
+
+若 $B_{\mathrm{sum\text{-}ord}}(p)$ 表示上述联合预算，则
+\begin{equation}
+ \beta(p)\le B_{\mathrm{sum\text{-}ord}}(p)\le k!\,\beta(p).
+ \label{l-factorial-interface}
+\end{equation}
+在 $k=\Theta(\log n)$ 时，利用 $\log(k!)=k\log k+O(k)$，有
+\begin{equation}
+ \log_n(k!)=\Theta(\log k).
+ \label{l-factorial-loss}
+\end{equation}
+所以，若能在不同顺序之和模型中证明
+$B_{\mathrm{sum\text{-}ord}}(T_{H,n})\ge n^{c(\log k)^2}$，仍有
+\[
+ \beta(T_{H,n})\ge n^{c(\log k)^2-O(\log k)}.
+\]
+\emph{阶乘损失本身并未耗尽本轮目标。}真正需要核查的是现有文献给出下界时，对分量个数与次数的联合限制。
+
+\subsection{CKSS 的真实窗口未覆盖当前接口}
+
+Chatterjee--Kush--Saraf--Shpilka\cite{CKSS2024} 的作者稿 Lemma~3.1 针对其特定多项式 $F_{N,d}$：若不同顺序分量数为 $t$、最大宽度为 $w$，则或者
+\begin{equation}
+ t>e^{d/96},
+ \label{l-ckss-alternative}
+\end{equation}
+或者对区间内每个整数 $q$ 都有
+\begin{equation}
+ tw^q\ge N^{\sqrt{dq}/20},
+ \qquad 12\ln(2t\sqrt d)\le q\le d/4.
+ \label{l-ckss-window}
+\end{equation}
+这里采用其作者稿的定理编号，并将原文组维参数重命名为 $N$。其 $X,Y$ 构造与本轮图张量不是同一个目标。
+
+若按命题\ref{l-prop-factorial} 保留最坏情形的全部 $k!$ 个顺序，而 $d=\Theta(k)$，则 $\ln t=\Theta(k\log k)$，式\eqref{l-ckss-window} 的区间为空，或者直接落入式\eqref{l-ckss-alternative}。仅由该接口无法保证较小的实际顺序支持。
+
+即使另有 $t\le N^C$，在窗口非空且取 $q=\Theta(\log N)$ 的情形，式\eqref{l-ckss-window} 也只给
+\begin{equation}
+ \log_Nw\ge\frac1{20}\sqrt{d/q}-\frac{\log_Nt}{q}.
+ \label{l-ckss-exponent}
+\end{equation}
+当 $d=\Theta(\log N)$ 时，这一保证的指数仅为常数量级；它不能排除所有固定多项式大小。该文 Theorem~1.9 还给出廉价 unordered 与昂贵单一 ordered 程序之间的分离，与本节前面的显式 Wick 校准一致。
+
+Bhargav--Dwivedi--Saxena\cite{BDS2025} 的 Theorem~1.3 将次数
+$d=O(\log N/\log\log N)$ 的不同顺序之和下界提升为一般 ABP 下界；其证明明确支付 $d!$ 损失。这个接口解释了低次数门槛，既不提供本轮图目标的下界，也不能将一般 ABP 与一般算术电路混同。
+
+\subsection{MFCS 2026：先固定切分，再谈满秩}
+
+Kush\cite{Kush2026} 的 Definition~2 要求分解
+\begin{equation}
+ g=\sum_{i=1}^w L_i(X^S)R_i(X^{S^c})
+ \label{l-fixed-cut}
+\end{equation}
+的全部项共享同一个 $S$；Proposition~11 将最小 $w$ 识别为
+$\rank\Flat_S(g)$。因此其固定切分自归约障碍不能直接作为一般跨切分前沿下界。
+
+为显示差别，设有偶数 $d$ 个组，每组维数为 $N$。对平衡词 $u\in\{\pm1\}^d$，即 $\sum_i u_i=0$，记
+\[
+ \operatorname{rr}_u(g)
+  =N^{-d/2}\rank\Flat_{\{i:u_i=+1\}}(g),
+ \qquad b_u(S)=\sum_{i\in S}u_i.
+\]
+对单项 $L(X^S)R(X^{S^c})$，若 $S$ 内有 $a$ 个正号、$b$ 个负号，则
+\begin{align}
+ \rank\Flat_u(LR)
+ &=\rank\Flat_{u|S}(L)\,
+                  \rank\Flat_{u|S^c}(R)\notag\\
+ &\le N^{\min(a,b)+\min(d/2-a,d/2-b)}
+  =N^{d/2-|a-b|}.
+ \label{l-fixed-rank-proof}
+\end{align}
+秩的次可加性给出该文 Lemma~13 的等维形式
+\begin{equation}
+ w\ge\operatorname{rr}_u(g)N^{|b_u(S)|}.
+ \label{l-fixed-rank}
+\end{equation}
+若每项切分不同，只能得到
+\begin{equation}
+ \operatorname{rr}_u(g)
+       \le\sum_{i=1}^wN^{-|b_u(S_i)|}.
+ \label{l-mixed-rank}
+\end{equation}
+由一个切分存在严重失衡的 $u$，不能推出存在同一个 $u$ 同时让所有 $S_i$ 严重失衡。
+
+图目标的物理组空间也不自动满足常数相对秩假设。例如对 $3$-正则图，$|V|=2k/3$；半切分秩至多为 $n^{2k/3}$，而物理最大秩为 $(n^2)^{k/2}=n^k$，所以相对秩至多为 $n^{-k/3}$。局部合法空间压缩能否廉价进行，仍须单独证明。
+
+\subsection{有限次数反例与大次数的小球修复}
+
+以下核验专门针对\cite{Kush2026} Theorem~15 的有限次数表述，不否定其可成立的渐近固定切分机制。其 robust 陈述称：若至少 $\rho$ 比例的平衡词满足 $\operatorname{rr}_u(g)\ge\alpha$，则任意 $\varepsilon$ 平衡切分的宽度至少为
+$\alpha N^{c(\rho,\varepsilon)\sqrt d}$，其中 $c(\rho,\varepsilon)>0$；按字面没有写出 $d$ 充分大的条件。
+
+取 $d=4$、$N>1$ 和
+\begin{equation}
+ g=\langle X_1,X_2\rangle\langle X_3,X_4\rangle,
+ \qquad S=\{1,2\}.
+ \label{l-mfcs-small-counterexample}
+\end{equation}
+此时 $w=1$。六个有向平衡词中，有四个将两对各拆到两侧；这些切分的矩阵秩为 $N^2$，即相对秩为 $1$。所以取
+$\alpha=1$、$\rho=2/3$、$\varepsilon=1/3$，不能对所有 $d$ 得出
+$1\ge N^{2c(2/3,1/3)}>1$。原证明 Appendix~A.3 中令失衡阈值趋零以使尾概率趋于 $1$ 的步骤，忽略了离散分布在零失衡处的原子。
+
+\begin{proposition}[明确大次数条件下的修正版]
+\label{l-prop-small-ball}
+设 $0<\rho\le1$、$0<\varepsilon\le1/2$，置
+\begin{equation}
+ C_\varepsilon=\frac{3}{\sqrt{\varepsilon(1-\varepsilon)}},
+ \qquad \gamma=\frac{\rho}{4C_\varepsilon}.
+ \label{l-small-ball-constants}
+\end{equation}
+若 $d$ 为偶数且 $d\ge(4C_\varepsilon/\rho)^2$，至少 $\rho$ 比例的平衡词满足 $\operatorname{rr}_u(g)\ge\alpha$，则对每个
+$\varepsilon d\le|S|\le(1-\varepsilon)d$，任意式\eqref{l-fixed-cut} 分解均满足
+\begin{equation}
+ w\ge\alpha N^{\gamma\sqrt d}.
+ \label{l-small-ball-conclusion}
+\end{equation}
+\end{proposition}
+\begin{proof}
+令 $u$ 在平衡词中均匀分布，$s=|S|$，$Y$ 为 $S$ 中正号的个数。则
+\begin{equation}
+ \Pr[Y=y]=\frac{\binom{s}{y}\binom{d-s}{d/2-y}}{\binom{d}{d/2}},
+ \qquad b_u(S)=2Y-s.
+ \label{l-hypergeometric}
+\end{equation}
+需要的小球估计可直接由中央二项式系数得到。记
+$a_m=4^{-m}\binom{2m}{m}$；由
+$a_{m+1}/a_m=(2m+1)/(2m+2)$ 归纳可得
+\[
+ \frac1{2\sqrt m}\le a_m\le\frac1{\sqrt{m+1}}
+       \quad(m\ge1).
+\]
+下界的归纳步骤等价于 $(2m+1)^2\ge4m(m+1)$，上界的步骤等价于
+$(2m+1)^2(m+2)\le4(m+1)^3$；基例均成立。结合奇数情形
+$2^{-(2m+1)}\binom{2m+1}{m}=a_m(2m+1)/(2m+2)$，得到
+\[
+ \binom{r}{\lfloor r/2\rfloor}\le2^r\sqrt{\frac2{r+1}},
+ \qquad
+ \binom d{d/2}\ge\frac{2^d}{\sqrt{2d}}.
+\]
+因此
+\begin{align}
+ \sup_y\Pr[Y=y]
+ &\le\frac{2\sqrt{2d}}{\sqrt{(s+1)(d-s+1)}}\notag\\
+ &\le\frac{3}{\sqrt{\varepsilon(1-\varepsilon)d}}
+   =\frac{C_\varepsilon}{\sqrt d}.
+ \label{l-hypergeometric-atom}
+\end{align}
+区间 $|2Y-s|<\gamma\sqrt d$ 至多含 $\gamma\sqrt d+1$ 个整数点，故
+\begin{equation}
+ \Pr[|b_u(S)|<\gamma\sqrt d]
+       \le C_\varepsilon(\gamma+d^{-1/2})\le\rho/2.
+ \label{l-hypergeometric-smallball}
+\end{equation}
+与概率至少为 $\rho$ 的高秩事件相交，至少有 $\rho/2$ 的概率同时满足高秩与 $|b_u(S)|\ge\gamma\sqrt d$。任选其中一个 $u$，代入式\eqref{l-fixed-rank} 即得结论。这里没有假设两个事件独立。
+\end{proof}
+
+这一修复把离散原子的影响付入明确的大次数条件，但仍要求所有项共享同一个 $S$。它不能承担式（22）所需的全称跨类型来源下界；它的可用作用，是精确校准任何试图把一般来源规整为固定切分的步骤及其成本。

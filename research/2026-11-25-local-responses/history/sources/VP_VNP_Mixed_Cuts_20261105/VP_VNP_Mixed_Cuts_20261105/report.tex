@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC},ItalicFeatures={FakeSlant=0.15}]
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{Noto Sans Mono CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.2pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,longtable,array,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{fancyhdr}
+\hypersetup{pdftitle={混合平衡切分：切分多样性下界与抵消障碍},pdfauthor={Research synthesis and checked derivations},pdfsubject={A focused study of balanced partition rank for graph homomorphism tensors}}
+\setlength{\headheight}{16pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 混合平衡切分与图张量下界}
+\fancyhead[R]{\small 2026年11月5日}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=3pt,topsep=5pt}
+\allowdisplaybreaks[2]
+\renewcommand{\contentsname}{目录}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{说明}
+\newtheorem{example}[theorem]{例}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\bpr}{\operatorname{bpr}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Flat}{\operatorname{Flat}}
+\newcommand{\GHZ}{\operatorname{GHZ}}
+\newcommand{\EPR}{\operatorname{EPR}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\str}{\operatorname{str}}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\title{混合平衡切分：切分多样性下界与抵消障碍\\[5pt]
+\large 对式（52）的集中研究：共同细分、无维数正规化与严格边界}
+\author{研究综合与独立推导核查}
+\date{2026年11月5日（北京时间）}
+\begin{document}
+\maketitle
+\input{sections/00_overview}
+\setcounter{tocdepth}{1}
+\hypersetup{bookmarksdepth=2}
+\begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\newpage
+\input{sections/01_setup}
+\input{sections/02_cut_diversity}
+\input{sections/03_support}
+\input{sections/04_norm}
+\input{sections/05_barriers}
+\input{sections/06_outlook}
+\appendix
+\input{sections/07_diagonal}
+\input{sections/08_regularization}
+\input{sections/09_fibers}
+\input{sections/10_sources}
+\end{document}

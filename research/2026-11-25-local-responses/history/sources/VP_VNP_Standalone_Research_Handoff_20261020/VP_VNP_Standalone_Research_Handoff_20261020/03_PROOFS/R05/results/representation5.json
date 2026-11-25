@@ -1,0 +1,218 @@
+{
+  "status": "all_pass",
+  "checks": {
+    "shared_q4_actual_gradient": true,
+    "shared_q4_output": true,
+    "shared_graph_state_jacobian_det_one": true,
+    "cheap_power_nonzero_complex_critical_point": true,
+    "line_fiber_degree_q4": true,
+    "det3_actual_output": true,
+    "det3_all_nine_gradient_cofactors": true,
+    "det3_forward_det_one": true,
+    "rational_cancelled_pole_actual_gradient": true,
+    "rational_Fy_determinant_is_x": true,
+    "rational_program_pole_is_not_target_pole": true,
+    "rational_graph_adjoint_jacobian_is_x_squared": true,
+    "actual_state_gauge_gradient_invariant": true,
+    "actual_state_gauge_adjoint_contragredient": true,
+    "koszul_square_exact": true,
+    "koszul_parity_factorizations": true,
+    "compatible_band_intertwiner": true,
+    "compatible_band_intertwiner_not_invertible": true,
+    "legal_nonregular_band_extra_syzygy": true,
+    "nonregular_band_actual_multiplication_rank": true,
+    "dyadic_gaussian_power_capacities": true,
+    "fermat8_certified_capacity": true,
+    "radial_graph_degree_exact_sections": true
+  },
+  "n_checks": 23,
+  "dyadic_gaussian_capacities": [
+    {
+      "h": 1,
+      "fiber": 3,
+      "capacity": 4,
+      "passes": true
+    },
+    {
+      "h": 2,
+      "fiber": 7,
+      "capacity": 12,
+      "passes": true
+    },
+    {
+      "h": 3,
+      "fiber": 15,
+      "capacity": 32,
+      "passes": true
+    },
+    {
+      "h": 4,
+      "fiber": 31,
+      "capacity": 80,
+      "passes": true
+    },
+    {
+      "h": 5,
+      "fiber": 63,
+      "capacity": 192,
+      "passes": true
+    },
+    {
+      "h": 6,
+      "fiber": 127,
+      "capacity": 448,
+      "passes": true
+    },
+    {
+      "h": 7,
+      "fiber": 255,
+      "capacity": 1024,
+      "passes": true
+    },
+    {
+      "h": 8,
+      "fiber": 511,
+      "capacity": 2304,
+      "passes": true
+    },
+    {
+      "h": 9,
+      "fiber": 1023,
+      "capacity": 5120,
+      "passes": true
+    },
+    {
+      "h": 10,
+      "fiber": 2047,
+      "capacity": 11264,
+      "passes": true
+    },
+    {
+      "h": 11,
+      "fiber": 4095,
+      "capacity": 24576,
+      "passes": true
+    },
+    {
+      "h": 12,
+      "fiber": 8191,
+      "capacity": 53248,
+      "passes": true
+    }
+  ],
+  "radial_graph_eliminants": [
+    {
+      "N": 1,
+      "a": 2,
+      "degree": 3,
+      "expected_degree": 3,
+      "no_pole_roots": true,
+      "squarefree": true
+    },
+    {
+      "N": 1,
+      "a": 3,
+      "degree": 5,
+      "expected_degree": 5,
+      "no_pole_roots": true,
+      "squarefree": true
+    },
+    {
+      "N": 1,
+      "a": 4,
+      "degree": 7,
+      "expected_degree": 7,
+      "no_pole_roots": true,
+      "squarefree": true
+    },
+    {
+      "N": 2,
+      "a": 2,
+      "degree": 5,
+      "expected_degree": 5,
+      "no_pole_roots": true,
+      "squarefree": true
+    },
+    {
+      "N": 2,
+      "a": 3,
+      "degree": 9,
+      "expected_degree": 9,
+      "no_pole_roots": true,
+      "squarefree": true
+    },
+    {
+      "N": 2,
+      "a": 4,
+      "degree": 13,
+      "expected_degree": 13,
+      "no_pole_roots": true,
+      "squarefree": true
+    },
+    {
+      "N": 3,
+      "a": 2,
+      "degree": 7,
+      "expected_degree": 7,
+      "no_pole_roots": true,
+      "squarefree": true
+    },
+    {
+      "N": 3,
+      "a": 3,
+      "degree": 13,
+      "expected_degree": 13,
+      "no_pole_roots": true,
+      "squarefree": true
+    },
+    {
+      "N": 3,
+      "a": 4,
+      "degree": 19,
+      "expected_degree": 19,
+      "no_pole_roots": true,
+      "squarefree": true
+    },
+    {
+      "N": 4,
+      "a": 2,
+      "degree": 9,
+      "expected_degree": 9,
+      "no_pole_roots": true,
+      "squarefree": true
+    },
+    {
+      "N": 4,
+      "a": 3,
+      "degree": 17,
+      "expected_degree": 17,
+      "no_pole_roots": true,
+      "squarefree": true
+    },
+    {
+      "N": 4,
+      "a": 4,
+      "degree": 25,
+      "expected_degree": 25,
+      "no_pole_roots": true,
+      "squarefree": true
+    }
+  ],
+  "rational_gradient": [
+    "4*x**3 + 4*x*y**2",
+    "4*x**2*y + 4*y**3"
+  ],
+  "det3_gradient": [
+    "x4*x8 - x5*x7",
+    "-x3*x8 + x5*x6",
+    "x3*x7 - x4*x6",
+    "-x1*x8 + x2*x7",
+    "x0*x8 - x2*x6",
+    "-x0*x7 + x1*x6",
+    "x1*x5 - x2*x4",
+    "-x0*x5 + x2*x3",
+    "x0*x4 - x1*x3"
+  ],
+  "koszul_chain_map": "Matrix([[1, 0, 0, 0], [0, x, 0, 0], [0, 0, y, 0], [0, 0, 0, x*y]])",
+  "scope": "Exact symbolic finite checks; general proofs in agents/representation5.md; no VP/VNP separation."
+}

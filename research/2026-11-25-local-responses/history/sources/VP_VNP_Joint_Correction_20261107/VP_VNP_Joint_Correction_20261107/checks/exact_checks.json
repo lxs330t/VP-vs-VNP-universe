@@ -1,0 +1,134 @@
+{
+  "field": "rational exact",
+  "n": 2,
+  "checks": [
+    {
+      "name": "C6_prefix",
+      "cut": [
+        0,
+        1,
+        2
+      ],
+      "boundary": [
+        0,
+        3
+      ],
+      "matrix_shape": [
+        64,
+        64
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "name": "C6_four_boundary",
+      "cut": [
+        0,
+        2,
+        3
+      ],
+      "boundary": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "matrix_shape": [
+        64,
+        64
+      ],
+      "rank": 16,
+      "expected_rank": 16
+    },
+    {
+      "name": "C6_six_boundary",
+      "cut": [
+        0,
+        2,
+        4
+      ],
+      "boundary": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "matrix_shape": [
+        64,
+        64
+      ],
+      "rank": 64,
+      "expected_rank": 64
+    },
+    {
+      "name": "P7_prefix",
+      "cut": [
+        0,
+        1,
+        2
+      ],
+      "boundary": [
+        3
+      ],
+      "matrix_shape": [
+        64,
+        64
+      ],
+      "rank": 2,
+      "expected_rank": 2
+    },
+    {
+      "name": "P7_three_boundary",
+      "cut": [
+        0,
+        2,
+        3
+      ],
+      "boundary": [
+        1,
+        2,
+        4
+      ],
+      "matrix_shape": [
+        64,
+        64
+      ],
+      "rank": 8,
+      "expected_rank": 8
+    },
+    {
+      "name": "P7_five_boundary",
+      "cut": [
+        0,
+        2,
+        4
+      ],
+      "boundary": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "matrix_shape": [
+        64,
+        64
+      ],
+      "rank": 32,
+      "expected_rank": 32
+    },
+    {
+      "name": "two_boundary_merge",
+      "individual_ranks": [
+        1,
+        1
+      ],
+      "sum_rank": 1,
+      "sum_consistent_u": false,
+      "sum_consistent_v": false
+    }
+  ],
+  "scope": "Finite checks of formulas only; no expander lower bound is tested or implied."
+}

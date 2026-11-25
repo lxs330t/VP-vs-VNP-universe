@@ -1,0 +1,602 @@
+{
+  "status": "all exact assertions passed",
+  "interpretation": "uncosted prefix hierarchy is polynomial-budget vacuous; no circuit upper bound follows",
+  "permanent_flag_checks": [
+    {
+      "n": 2,
+      "variables": 4,
+      "generators": 2,
+      "budget": 2,
+      "nonzero_prefixes": 1,
+      "max_power": 1
+    },
+    {
+      "n": 3,
+      "variables": 9,
+      "generators": 4,
+      "budget": 5,
+      "nonzero_prefixes": 2,
+      "max_power": 1
+    },
+    {
+      "n": 4,
+      "variables": 16,
+      "generators": 7,
+      "budget": 8,
+      "nonzero_prefixes": 2,
+      "max_power": 1
+    },
+    {
+      "n": 5,
+      "variables": 25,
+      "generators": 11,
+      "budget": 13,
+      "nonzero_prefixes": 3,
+      "max_power": 1
+    },
+    {
+      "n": 6,
+      "variables": 36,
+      "generators": 16,
+      "budget": 18,
+      "nonzero_prefixes": 3,
+      "max_power": 1
+    },
+    {
+      "n": 7,
+      "variables": 49,
+      "generators": 22,
+      "budget": 24,
+      "nonzero_prefixes": 3,
+      "max_power": 1
+    },
+    {
+      "n": 8,
+      "variables": 64,
+      "generators": 29,
+      "budget": 31,
+      "nonzero_prefixes": 3,
+      "max_power": 1
+    },
+    {
+      "n": 9,
+      "variables": 81,
+      "generators": 37,
+      "budget": 40,
+      "nonzero_prefixes": 4,
+      "max_power": 1
+    },
+    {
+      "n": 10,
+      "variables": 100,
+      "generators": 46,
+      "budget": 49,
+      "nonzero_prefixes": 4,
+      "max_power": 1
+    },
+    {
+      "n": 11,
+      "variables": 121,
+      "generators": 56,
+      "budget": 59,
+      "nonzero_prefixes": 4,
+      "max_power": 1
+    },
+    {
+      "n": 12,
+      "variables": 144,
+      "generators": 67,
+      "budget": 70,
+      "nonzero_prefixes": 4,
+      "max_power": 1
+    },
+    {
+      "n": 13,
+      "variables": 169,
+      "generators": 79,
+      "budget": 82,
+      "nonzero_prefixes": 4,
+      "max_power": 1
+    },
+    {
+      "n": 14,
+      "variables": 196,
+      "generators": 92,
+      "budget": 95,
+      "nonzero_prefixes": 4,
+      "max_power": 1
+    },
+    {
+      "n": 15,
+      "variables": 225,
+      "generators": 106,
+      "budget": 109,
+      "nonzero_prefixes": 4,
+      "max_power": 1
+    },
+    {
+      "n": 16,
+      "variables": 256,
+      "generators": 121,
+      "budget": 124,
+      "nonzero_prefixes": 4,
+      "max_power": 1
+    },
+    {
+      "n": 17,
+      "variables": 289,
+      "generators": 137,
+      "budget": 141,
+      "nonzero_prefixes": 5,
+      "max_power": 1
+    },
+    {
+      "n": 18,
+      "variables": 324,
+      "generators": 154,
+      "budget": 158,
+      "nonzero_prefixes": 5,
+      "max_power": 1
+    },
+    {
+      "n": 19,
+      "variables": 361,
+      "generators": 172,
+      "budget": 176,
+      "nonzero_prefixes": 5,
+      "max_power": 1
+    },
+    {
+      "n": 20,
+      "variables": 400,
+      "generators": 191,
+      "budget": 195,
+      "nonzero_prefixes": 5,
+      "max_power": 1
+    },
+    {
+      "n": 21,
+      "variables": 441,
+      "generators": 211,
+      "budget": 215,
+      "nonzero_prefixes": 5,
+      "max_power": 1
+    },
+    {
+      "n": 22,
+      "variables": 484,
+      "generators": 232,
+      "budget": 236,
+      "nonzero_prefixes": 5,
+      "max_power": 1
+    },
+    {
+      "n": 23,
+      "variables": 529,
+      "generators": 254,
+      "budget": 258,
+      "nonzero_prefixes": 5,
+      "max_power": 1
+    },
+    {
+      "n": 24,
+      "variables": 576,
+      "generators": 277,
+      "budget": 281,
+      "nonzero_prefixes": 5,
+      "max_power": 1
+    },
+    {
+      "n": 25,
+      "variables": 625,
+      "generators": 301,
+      "budget": 305,
+      "nonzero_prefixes": 5,
+      "max_power": 1
+    },
+    {
+      "n": 26,
+      "variables": 676,
+      "generators": 326,
+      "budget": 330,
+      "nonzero_prefixes": 5,
+      "max_power": 1
+    },
+    {
+      "n": 27,
+      "variables": 729,
+      "generators": 352,
+      "budget": 356,
+      "nonzero_prefixes": 5,
+      "max_power": 1
+    },
+    {
+      "n": 28,
+      "variables": 784,
+      "generators": 379,
+      "budget": 383,
+      "nonzero_prefixes": 5,
+      "max_power": 1
+    },
+    {
+      "n": 29,
+      "variables": 841,
+      "generators": 407,
+      "budget": 411,
+      "nonzero_prefixes": 5,
+      "max_power": 1
+    },
+    {
+      "n": 30,
+      "variables": 900,
+      "generators": 436,
+      "budget": 440,
+      "nonzero_prefixes": 5,
+      "max_power": 1
+    },
+    {
+      "n": 31,
+      "variables": 961,
+      "generators": 466,
+      "budget": 470,
+      "nonzero_prefixes": 5,
+      "max_power": 1
+    },
+    {
+      "n": 32,
+      "variables": 1024,
+      "generators": 497,
+      "budget": 501,
+      "nonzero_prefixes": 5,
+      "max_power": 1
+    },
+    {
+      "n": 33,
+      "variables": 1089,
+      "generators": 529,
+      "budget": 534,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 34,
+      "variables": 1156,
+      "generators": 562,
+      "budget": 567,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 35,
+      "variables": 1225,
+      "generators": 596,
+      "budget": 601,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 36,
+      "variables": 1296,
+      "generators": 631,
+      "budget": 636,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 37,
+      "variables": 1369,
+      "generators": 667,
+      "budget": 672,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 38,
+      "variables": 1444,
+      "generators": 704,
+      "budget": 709,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 39,
+      "variables": 1521,
+      "generators": 742,
+      "budget": 747,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 40,
+      "variables": 1600,
+      "generators": 781,
+      "budget": 786,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 41,
+      "variables": 1681,
+      "generators": 821,
+      "budget": 826,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 42,
+      "variables": 1764,
+      "generators": 862,
+      "budget": 867,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 43,
+      "variables": 1849,
+      "generators": 904,
+      "budget": 909,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 44,
+      "variables": 1936,
+      "generators": 947,
+      "budget": 952,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 45,
+      "variables": 2025,
+      "generators": 991,
+      "budget": 996,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 46,
+      "variables": 2116,
+      "generators": 1036,
+      "budget": 1041,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 47,
+      "variables": 2209,
+      "generators": 1082,
+      "budget": 1087,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 48,
+      "variables": 2304,
+      "generators": 1129,
+      "budget": 1134,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 49,
+      "variables": 2401,
+      "generators": 1177,
+      "budget": 1182,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 50,
+      "variables": 2500,
+      "generators": 1226,
+      "budget": 1231,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 51,
+      "variables": 2601,
+      "generators": 1276,
+      "budget": 1281,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 52,
+      "variables": 2704,
+      "generators": 1327,
+      "budget": 1332,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 53,
+      "variables": 2809,
+      "generators": 1379,
+      "budget": 1384,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 54,
+      "variables": 2916,
+      "generators": 1432,
+      "budget": 1437,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 55,
+      "variables": 3025,
+      "generators": 1486,
+      "budget": 1491,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 56,
+      "variables": 3136,
+      "generators": 1541,
+      "budget": 1546,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 57,
+      "variables": 3249,
+      "generators": 1597,
+      "budget": 1602,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 58,
+      "variables": 3364,
+      "generators": 1654,
+      "budget": 1659,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 59,
+      "variables": 3481,
+      "generators": 1712,
+      "budget": 1717,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    },
+    {
+      "n": 60,
+      "variables": 3600,
+      "generators": 1771,
+      "budget": 1776,
+      "nonzero_prefixes": 6,
+      "max_power": 1
+    }
+  ],
+  "sign_quadric_basis_checks": [
+    {
+      "n": 2,
+      "rank_over_Q": 2,
+      "number_of_split_quadrics": 2
+    },
+    {
+      "n": 3,
+      "rank_over_Q": 4,
+      "number_of_split_quadrics": 4
+    },
+    {
+      "n": 4,
+      "rank_over_Q": 7,
+      "number_of_split_quadrics": 7
+    },
+    {
+      "n": 5,
+      "rank_over_Q": 11,
+      "number_of_split_quadrics": 11
+    },
+    {
+      "n": 6,
+      "rank_over_Q": 16,
+      "number_of_split_quadrics": 16
+    },
+    {
+      "n": 7,
+      "rank_over_Q": 22,
+      "number_of_split_quadrics": 22
+    },
+    {
+      "n": 8,
+      "rank_over_Q": 29,
+      "number_of_split_quadrics": 29
+    },
+    {
+      "n": 9,
+      "rank_over_Q": 37,
+      "number_of_split_quadrics": 37
+    },
+    {
+      "n": 10,
+      "rank_over_Q": 46,
+      "number_of_split_quadrics": 46
+    },
+    {
+      "n": 11,
+      "rank_over_Q": 56,
+      "number_of_split_quadrics": 56
+    },
+    {
+      "n": 12,
+      "rank_over_Q": 67,
+      "number_of_split_quadrics": 67
+    },
+    {
+      "n": 13,
+      "rank_over_Q": 79,
+      "number_of_split_quadrics": 79
+    },
+    {
+      "n": 14,
+      "rank_over_Q": 92,
+      "number_of_split_quadrics": 92
+    },
+    {
+      "n": 15,
+      "rank_over_Q": 106,
+      "number_of_split_quadrics": 106
+    },
+    {
+      "n": 16,
+      "rank_over_Q": 121,
+      "number_of_split_quadrics": 121
+    },
+    {
+      "n": 17,
+      "rank_over_Q": 137,
+      "number_of_split_quadrics": 137
+    },
+    {
+      "n": 18,
+      "rank_over_Q": 154,
+      "number_of_split_quadrics": 154
+    },
+    {
+      "n": 19,
+      "rank_over_Q": 172,
+      "number_of_split_quadrics": 172
+    },
+    {
+      "n": 20,
+      "rank_over_Q": 191,
+      "number_of_split_quadrics": 191
+    }
+  ],
+  "laplace_support_checks": [
+    {
+      "n": 2,
+      "checked_monomials": 2
+    },
+    {
+      "n": 3,
+      "checked_monomials": 6
+    },
+    {
+      "n": 4,
+      "checked_monomials": 24
+    },
+    {
+      "n": 5,
+      "checked_monomials": 120
+    },
+    {
+      "n": 6,
+      "checked_monomials": 720
+    },
+    {
+      "n": 7,
+      "checked_monomials": 5040
+    }
+  ],
+  "universal_flag_instances": 504
+}

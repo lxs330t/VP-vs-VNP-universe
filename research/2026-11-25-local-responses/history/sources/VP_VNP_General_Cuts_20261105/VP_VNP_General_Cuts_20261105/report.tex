@@ -1,0 +1,90 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK SC}[ItalicFont=Noto Serif CJK SC,ItalicFeatures={FakeSlant=0.15}]
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,longtable,array,enumitem,xcolor,graphicx}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!55!black,citecolor=blue!45!black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small VP vs VNP：一般多切分研究}
+\fancyhead[R]{\small 2026-11-05}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{1.5em}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=0.2em,topsep=0.3em}
+\allowdisplaybreaks[2]
+\newtheoremstyle{upright}{0.7em}{0.7em}{\normalfont}{}{\bfseries}{。}{0.5em}{}
+\theoremstyle{upright}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{定义}
+\newtheorem{example}[theorem]{例}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{说明}
+\renewcommand{\proofname}{证明}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\refname}{参考文献与查核位置}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\bpr}{\operatorname{bpr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{18mm}
+{\LARGE\bfseries 一般多切分中的共同支撑与抵消\par}
+\vspace{6mm}
+{\Large 从投影张成引理到跨块低正谱约束\par}
+\vspace{15mm}
+{\large VP vs VNP 研究记录\par}
+{\large 2026 年 11 月 5 日\par}
+\vspace{16mm}
+\begin{minipage}{0.88\textwidth}
+\textbf{结论状态。}本报告没有证明任意平衡切分的超多项式项数下界，也没有证明 VP 与 VNP 分离。已完成的内容是：任意多子空间的投影张成不等式、任意多切分的实际支撑预算不等式、对所有适当小块同时成立的目标承载低正谱约束，以及四块三配对切分的完整正规化定理。在附加有界块因子化条件下，还证明了允许任意多切分的 $n^{\Omega(\log\log n)}$ 项数下界。报告给出严格反例，排除几种无法闭合一般情形的推理步骤。
+
+所有新推导均作为可审查的研究结果呈现；本文不声称已经核定全球首创性或完成同行评议。引用的文献定理、本文推导、附加假设下的结论和未解决目标分别标注。
+\end{minipage}
+\vfill
+{\small 完整包包含本 PDF、可编辑 TeX 源码、有限维一致性检查程序及结果。\par}
+\end{titlepage}
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\clearpage
+\input{sections/01_setup.tex}
+\input{sections/02_projection_support.tex}
+\input{sections/03_target_spectrum.tex}
+\input{sections/04_counterexamples.tex}
+\input{sections/05_recursion.tex}
+\input{sections/06_literature_outlook.tex}
+\appendix
+\input{sections/07_circuit_bridge.tex}
+\input{sections/08_checks.tex}
+\input{references.tex}
+\end{document}

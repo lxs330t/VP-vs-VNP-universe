@@ -1,0 +1,13 @@
+{
+  "general_balanced_rank_superpolynomial_lower_bound": "not proved",
+  "vp_vnp_separation": "not proved",
+  "all_order_prefix_constraint": "proved with full source and primitive Laurent assumptions specified",
+  "three_atom_low_single_cut_rank_basis_counterexample": "proved for full balanced family on seven parties",
+  "three_atom_min_raw_max_smith": 2,
+  "three_atom_min_grouped_max_smith": 2,
+  "three_atom_exact_balanced_rank_upper_bound_each_vector": 5,
+  "two_atom_exact_balanced_rank_upper_bound": 4,
+  "two_atom_bound_is_sharp": true,
+  "published_priority": "not asserted",
+  "verification": "symbolic proofs plus exact finite checks; not external peer review"
+}

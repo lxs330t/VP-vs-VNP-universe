@@ -1,0 +1,218 @@
+[
+  {
+    "N": 1,
+    "r": 1,
+    "quotient_dimension": 1,
+    "formula": 1
+  },
+  {
+    "N": 2,
+    "r": 1,
+    "quotient_dimension": 2,
+    "formula": 2
+  },
+  {
+    "N": 2,
+    "r": 2,
+    "quotient_dimension": 4,
+    "formula": 4
+  },
+  {
+    "N": 3,
+    "r": 1,
+    "quotient_dimension": 3,
+    "formula": 3
+  },
+  {
+    "N": 3,
+    "r": 2,
+    "quotient_dimension": 6,
+    "formula": 6
+  },
+  {
+    "N": 3,
+    "r": 3,
+    "quotient_dimension": 9,
+    "formula": 9
+  },
+  {
+    "N": 4,
+    "r": 1,
+    "quotient_dimension": 4,
+    "formula": 4
+  },
+  {
+    "N": 4,
+    "r": 2,
+    "quotient_dimension": 8,
+    "formula": 8
+  },
+  {
+    "N": 4,
+    "r": 3,
+    "quotient_dimension": 12,
+    "formula": 12
+  },
+  {
+    "N": 4,
+    "r": 4,
+    "quotient_dimension": 16,
+    "formula": 16
+  },
+  {
+    "N": 5,
+    "r": 1,
+    "quotient_dimension": 5,
+    "formula": 5
+  },
+  {
+    "N": 5,
+    "r": 2,
+    "quotient_dimension": 10,
+    "formula": 10
+  },
+  {
+    "N": 5,
+    "r": 3,
+    "quotient_dimension": 15,
+    "formula": 15
+  },
+  {
+    "N": 5,
+    "r": 4,
+    "quotient_dimension": 20,
+    "formula": 20
+  },
+  {
+    "N": 5,
+    "r": 5,
+    "quotient_dimension": 25,
+    "formula": 25
+  },
+  {
+    "N": 6,
+    "r": 1,
+    "quotient_dimension": 6,
+    "formula": 6
+  },
+  {
+    "N": 6,
+    "r": 2,
+    "quotient_dimension": 12,
+    "formula": 12
+  },
+  {
+    "N": 6,
+    "r": 3,
+    "quotient_dimension": 18,
+    "formula": 18
+  },
+  {
+    "N": 6,
+    "r": 4,
+    "quotient_dimension": 24,
+    "formula": 24
+  },
+  {
+    "N": 6,
+    "r": 5,
+    "quotient_dimension": 30,
+    "formula": 30
+  },
+  {
+    "N": 6,
+    "r": 6,
+    "quotient_dimension": 36,
+    "formula": 36
+  },
+  {
+    "N": 7,
+    "r": 1,
+    "quotient_dimension": 7,
+    "formula": 7
+  },
+  {
+    "N": 7,
+    "r": 2,
+    "quotient_dimension": 14,
+    "formula": 14
+  },
+  {
+    "N": 7,
+    "r": 3,
+    "quotient_dimension": 21,
+    "formula": 21
+  },
+  {
+    "N": 7,
+    "r": 4,
+    "quotient_dimension": 28,
+    "formula": 28
+  },
+  {
+    "N": 7,
+    "r": 5,
+    "quotient_dimension": 35,
+    "formula": 35
+  },
+  {
+    "N": 7,
+    "r": 6,
+    "quotient_dimension": 42,
+    "formula": 42
+  },
+  {
+    "N": 7,
+    "r": 7,
+    "quotient_dimension": 49,
+    "formula": 49
+  },
+  {
+    "N": 8,
+    "r": 1,
+    "quotient_dimension": 8,
+    "formula": 8
+  },
+  {
+    "N": 8,
+    "r": 2,
+    "quotient_dimension": 16,
+    "formula": 16
+  },
+  {
+    "N": 8,
+    "r": 3,
+    "quotient_dimension": 24,
+    "formula": 24
+  },
+  {
+    "N": 8,
+    "r": 4,
+    "quotient_dimension": 32,
+    "formula": 32
+  },
+  {
+    "N": 8,
+    "r": 5,
+    "quotient_dimension": 40,
+    "formula": 40
+  },
+  {
+    "N": 8,
+    "r": 6,
+    "quotient_dimension": 48,
+    "formula": 48
+  },
+  {
+    "N": 8,
+    "r": 7,
+    "quotient_dimension": 56,
+    "formula": 56
+  },
+  {
+    "N": 8,
+    "r": 8,
+    "quotient_dimension": 64,
+    "formula": 64
+  }
+]

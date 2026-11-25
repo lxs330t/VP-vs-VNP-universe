@@ -1,0 +1,154 @@
+{
+  "general_cubic_coefficient_order": [
+    [
+      0,
+      0,
+      3
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      2,
+      1
+    ],
+    [
+      0,
+      3,
+      0
+    ],
+    [
+      1,
+      0,
+      2
+    ],
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      1
+    ],
+    [
+      2,
+      1,
+      0
+    ],
+    [
+      3,
+      0,
+      0
+    ]
+  ],
+  "integer_symbolic_variables": 13,
+  "S_coefficient_degree": 4,
+  "T_coefficient_degree": 6,
+  "normalized_discriminant_coefficient_degree": 12,
+  "S_sparse_terms": 25,
+  "T_sparse_terms": 103,
+  "Delta_sparse_terms": 2040,
+  "universal_identity_K1": "[lambda^2 mu]H(lambda p+mu H)=12S p",
+  "universal_identity_K2": "[lambda mu^2]H(lambda p+mu H)=48T p-12S H",
+  "universal_identity_K3": "H(H)=48S^2 p-16T H",
+  "exact_MC3_invariant_evaluation_image": "span((1,1)) in basis (S^3,T^2)",
+  "exact_MC3_kernel_covector": [
+    1,
+    -1
+  ],
+  "projected_MC3_two_point_evaluation_matrix": [
+    [
+      1,
+      1
+    ],
+    [
+      0,
+      34012224
+    ]
+  ],
+  "projected_two_point_determinant": 34012224,
+  "warning": "Basis S^3,T^2 is not Fischer orthonormal; use the exact Riesz Gram below",
+  "hesse_normalization_checks": [
+    {
+      "a": 1,
+      "b": 0,
+      "S": 0,
+      "T": -5832,
+      "Delta_normalized": -34012224
+    },
+    {
+      "a": 0,
+      "b": 1,
+      "S": 1,
+      "T": 1,
+      "Delta_normalized": 0
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "S": -215,
+      "T": -5291,
+      "Delta_normalized": -37933056
+    },
+    {
+      "a": 1,
+      "b": -3,
+      "S": 729,
+      "T": -19683,
+      "Delta_normalized": 0
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "S": -8015,
+      "T": 182377,
+      "Delta_normalized": -548146773504
+    },
+    {
+      "a": -2,
+      "b": 3,
+      "S": 5265,
+      "T": -489159,
+      "Delta_normalized": -93329542656
+    }
+  ],
+  "status": "Exact finite multiplicity orientation; no asymptotic VP separation",
+  "Riesz_Gram_Fischer_in_basis_Scubed_Tsquared": [
+    [
+      "20125/11",
+      "10045/11"
+    ],
+    [
+      "10045/11",
+      "88445/22"
+    ]
+  ],
+  "discriminant_Riesz_norm_squared": "88515/22",
+  "Fermat_discriminant_rank1_projector_weight": "22/88515",
+  "discriminant_projector_matrix_in_Riesz_basis": [
+    [
+      "64/281",
+      "-217/281"
+    ],
+    [
+      "-64/281",
+      "217/281"
+    ]
+  ],
+  "exact_MC3_allowed_physical_image_vector_Riesz_coordinates": [
+    217,
+    64
+  ],
+  "metric_convention": "Fischer <x^alpha,x^alpha>=alpha!; induced normalized Sym^12 tensor metric",
+  "operator_identity": "A=|v_Delta><v_Delta|/||v_Delta||^2, exactMC3 annihilator in det^12 multiplicity2 block"
+}

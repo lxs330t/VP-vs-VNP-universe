@@ -1,0 +1,118 @@
+\section{A linear-degree spectral completion for the earlier \texorpdfstring{\(\eta\)}{eta} problem}
+\label{app:jucys}
+
+The present round focuses on \(Q_n\), but the literature review and
+representation-theoretic audit also give a useful improvement of the
+previous completion construction. It is recorded here so that the
+improvement is not lost or confused with a circuit upper bound.
+
+Let \(e\) be the identity element in \(\Q[S_n]\), and let
+\[
+ \mathsf J_n=\sum_{i=1}^{n-1}(i\,n)
+\]
+be the last Jucys--Murphy element. For \(1\le k\le n-1\), set
+\begin{equation}\label{eq:jucys-filter}
+ P_{n,k}(z)=
+ \prod_{h=1}^k\frac{z-(n-h-1)}{h}
+ \prod_{c=-k}^{k-2}\frac{z-c}{n-1-c}.
+\end{equation}
+Empty products are one; define \(P_{n,0}=1\) separately.
+
+\begin{theorem}[A short noncentral spectral filter]\label{thm:jucys}
+For \(0\le k\le n-1\), put
+\[
+ w_\sigma=n!\,[\sigma]P_{n,k}(\mathsf J_n),\qquad
+ G_{n,k}(X)=\sum_{\sigma\in S_n}w_\sigma
+                         \prod_iX_{i,\sigma(i)}.
+\]
+Then \(G_{n,k}\in\HH_{n,k}\). For \(k\ge1\), the filter degree is
+\(3k-1\), and every permutation with nonzero weight moves at most
+\(\min(n,3k)\) labels. The coefficients are rational and are invariant
+under conjugation by \(S_{n-1}\), fixing label \(n\).
+Centrality in the whole \(S_n\) is not asserted.
+\end{theorem}
+\begin{proof}
+We spell out the representation input and the resulting marginal
+equations. In the Young branching basis of an irreducible module
+indexed by \(\lambda\vdash n\), \(\mathsf J_n\) acts diagonally with
+eigenvalue equal to the content \(j-i\) of the removable box occupied
+by \(n\). This is the standard Young--Jucys--Murphy spectral theorem
+\cite{VershikOkounkov2005}.
+
+The recurrence explains the normalization directly. Let
+\(\mathsf J_m=\sum_{i<m}(i\,m)\) and \(s_m=(m\,m+1)\); then
+\[
+ \mathsf J_{m+1}=s_m\mathsf J_m s_m+s_m.
+\]
+On the two tableaux differing by an admissible exchange of \(m,m+1\),
+write their contents as \(a,b\) and \(\delta=b-a\). Young's
+orthogonal form gives
+\[
+ s_m=\begin{pmatrix}
+  1/\delta&\sqrt{1-\delta^{-2}}\\
+  \sqrt{1-\delta^{-2}}&-1/\delta
+ \end{pmatrix},\qquad
+ \mathsf J_m=\diag(a,b).
+\]
+Multiplying these matrices in the recurrence gives \(\diag(b,a)\).
+The off-diagonal entry vanishes because
+\[
+ \sqrt{1-\delta^{-2}}\bigl((a-b)/\delta+1\bigr)=0.
+\]
+If the exchange is not admissible, \(\delta=\pm1\) and the same
+calculation is one-dimensional. Starting with \(\mathsf J_1=0\)
+recovers the content rule.
+
+The permutation representation on ordered injective \(k\)-tuples is
+\(\operatorname{Ind}_{S_{n-k}}^{S_n}\one\). By the branching rule its
+irreducible constituents are precisely those \(\lambda\) with
+\(\lambda_1\ge n-k\): a sequence of \(k\) box removals must leave the
+single row \((n-k)\), and this is possible exactly when that row is
+contained in \(\lambda\). This is also the representation underlying
+the usual \(k\)-wise permutation marginal space
+\cite[Section 3.4]{KLP2017}.
+
+Consider a nontrivial such constituent, and write
+\(\lambda=(n-h,\mu)\), where \(1\le h\le k\) and \(|\mu|=h\).
+A removable box in the first row has content \(n-h-1\).
+For a removable box \((i,j)\) below the first row, we have
+\[
+ -h\le j-i\le h-2.
+\]
+Indeed \(i\le h+1\), \(j\ge1\), \(i\ge2\), and \(j\le h\).
+Thus every eigenvalue of \(\mathsf J_n\) on this constituent is a
+root of \eqref{eq:jucys-filter}. The whole constituent, rather than
+one chosen vector in it, is killed.
+
+On the trivial representation \((n)\), the content is \(n-1\).
+None of the displayed denominators vanishes when \(k\le n-1\), and
+\(P_{n,k}(n-1)=1\). Therefore \(P_{n,k}(\mathsf J_n)\) acts on the
+ordered-tuple representation exactly as the averaging projector
+\((n!)^{-1}\sum_{\sigma\in S_n}\sigma\).
+For any ordered distinct row tuple \((i_1,\ldots,i_k)\) and column
+tuple \((j_1,\ldots,j_k)\), comparison of their matrix entry gives
+\[
+ \sum_{\sigma:\,\sigma(i_a)=j_a\ \forall a}w_\sigma=(n-k)!.
+\]
+Summing extensions gives the lower-order marginals as well. These
+are precisely the conditions defining \(\HH_{n,k}\).
+
+There are \(k+(2k-1)=3k-1\) linear factors. A word of length \(d\) in
+star transpositions \((i\,n)\) moves only \(n\) and at most \(d\)
+other labels, hence at most \(d+1\) points. This proves the support
+bound for the polynomial in \(\mathsf J_n\).
+Finally, conjugation by a permutation fixing \(n\) merely permutes
+the star transpositions, proving the stated invariance.
+For \(k=0\), \(G_{n,0}=n!\prod_iX_{ii}\) has the required value on
+rank-one matrices directly.
+\end{proof}
+
+The preceding round's central transposition filter used degree
+\((k^3+2k)/3\) and permitted \(O(k^3)\) moved labels. The new filter
+reduces that particular support radius to \(3k\) at the cost of
+distinguishing one label. Neither support estimate by itself yields
+a \(2^{O(k)}n^{O(1)}\) generating circuit. Naive enumeration of
+permutations with at most \(3k\) moved labels still costs \(n^{O(k)}\).
+In particular the theorem does not prove polynomial
+\(\eta(n,\ell(n))\), and it does not close the reverse logarithmic
+cost transfer from \(Q\) to \(\eta\).

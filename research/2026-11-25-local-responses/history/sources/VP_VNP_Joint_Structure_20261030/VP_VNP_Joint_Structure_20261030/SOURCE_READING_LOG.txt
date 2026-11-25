@@ -1,0 +1,94 @@
+PRIMARY-SOURCE READING LOG
+Date: 2026-10-30
+
+This log distinguishes theorem/proof reading from abstract-level inspection.
+The report's original derivations are self-contained. No literature-priority
+claim is made for elementary reconstructions or combinations of these ideas.
+Third-party papers are linked, not redistributed in this package.
+
+1. OpenAI, A cubic lower bound for border determinantal complexity of the
+   permanent, 24 September 2026.
+   https://github.com/openai/math/tree/main/preprints/A-cubic-lower-bound-for-border-determinantal-complexity-of-the-permanent-September-24-2026
+   Read: introduction, model definitions, proof overview, and the full polar
+   intersection and determinant kernel-incidence argument in Sections 8-9.
+   Also checked the repository's formalization scope statement. Did not rerun
+   Lean or claim independent verification of every characteristic-two lemma.
+   The result is for border/exact determinantal complexity and stated ABP
+   consequences, not for unrestricted arithmetic circuits.
+
+2. Cornelius Brand, Petteri Kaski, Jiaheng Wang, Partition Rank and Algebraic
+   Circuit Lower Bounds, ESA 2026; arXiv:2607.02241v2.
+   https://arxiv.org/abs/2607.02241
+   Read: definitions, main inequalities, and full common quadratic multiplication
+   frontier proof. In arXiv v2 the relevant statements are Lemmas 3 and 5.
+   Conference/preprint numbering may differ; do not mix them.
+
+3. Benjamin Rossman, Davidson Zhu, Multi-Quadratic Sum-Of-Squares Lower Bounds
+   Imply VNC^1 != VNP, ITCS 2026.
+   https://drops.dagstuhl.de/storage/00lipics/lipics-vol362-itcs2026/html/LIPIcs.ITCS.2026.113/LIPIcs.ITCS.2026.113.html
+   Read: introduction, precise PT-rank definition, its comparison with
+   multiquadratic square complexity, main formula theorem, and decomposition
+   setup. Not a claim to have independently audited the full paper.
+   PT-rank permits each summand to become rank one after some partial
+   transpose; it is not the rank of one fixed flattening.
+
+4. Jarod Alper, Rowan Rowlands, Syzygies of the apolar ideals of the determinant
+   and permanent.
+   https://sites.math.washington.edu/~jarod/papers/apolarity.pdf
+   https://arxiv.org/abs/1709.09286
+   Read: Theorem 1.2, model/Betti conventions, and the relevant first-syzygy
+   statements. The report quotes the established Betti difference and derives
+   its own cheap-product calibration. It does not claim a full independent
+   reproving of the syzygy classification.
+
+5. Per Austrin, Petteri Kaski, Kaie Kubjas, Tensor Network Complexity of
+   Multilinear Maps, Theory of Computing 18(16), 2022.
+   https://theoryofcomputing.org/articles/v018a016/v018a016.pdf
+   Read: model/complexity definitions, Theorem 1.2, socket-width framework,
+   and full Lemma 7.2 balanced-cut proof for both determinant and permanent.
+   This is a restricted multilinear tensor-network execution model.
+
+6. Guowu Meng, Legendre Transform, Hessian Conjecture and Tree Formula.
+   https://arxiv.org/abs/math-ph/0308035
+   Read by the cubic-compatibility branch: Theorem 2.1 and its tree-expansion
+   proof. Used as context for nonlinear recursive response, not as an assumed
+   conjecture or as a lower-bound theorem.
+
+7. Lynn Chua, Daniel Plaumann, Rainer Sinn, Cynthia Vinzant, Gram Spectrahedra.
+   https://arxiv.org/abs/1608.00234
+   Read: introductory Gram construction, Proposition 1.2 and Definition 1.3.
+   The present model uses unrestricted symmetric Gram matrices, not the
+   positive semidefinite restriction of real sums of squares.
+
+8. Alessandra Bernardi, Maria Virginia Catalisano, Alessandro Gimigliano,
+   Monica Ida, Osculating Varieties of Veronesean and Their Higher Secant
+   Varieties.
+   https://arxiv.org/abs/math/0403132
+   Read by the response branch: Remark 2.2 and Sections 2.5-2.6 connecting
+   osculating spaces with apolar/thickened-point ideals. This is prior
+   geometric context for the rank-one symmetric-power construction.
+
+9. Nathanael Fijalkow, Guillaume Lagarde, Pierre Ohlmann, Olivier Serre,
+   Lower Bounds for Arithmetic Circuits via the Hankel Matrix, STACS 2020.
+   https://drops.dagstuhl.de/opus/volltexte/2020/11885/pdf/LIPIcs-STACS-2020-24.pdf
+   Read: abstract and model scope. The nonassociative lift retains parse-tree
+   structure. It does not bound the ordinary commutative coefficient Hankel
+   rank of every small arithmetic circuit.
+
+10. Bhat, Dutta, Shringi, Demystifying Border Depth-3 Circuits via Differential
+    Equations, ECCC TR26-245, October 2026.
+    https://eccc.weizmann.ac.il/report/2026/245/
+    Status: official abstract and author publication page checked. Full-text
+    retrieval did not succeed; no claim of having studied its complete proof.
+    The report's singular-ODE recurrence and resonance example are derived
+    independently and do not rely on an uninspected theorem from this paper.
+
+Other barrier literature was consulted by the research branches for scope:
+Newton/p-definable degenerations, presentable border complexity, rank-method
+barriers, and conditional algebraic-natural-proofs barriers. No unconditional
+impossibility claim in the report is based merely on one of these labels.
+
+The k-wise permutation surrogate proof uses a direct rational linear-algebra
+argument. It does not assume an explicit unweighted small design theorem,
+or a polynomial-time algorithm for finding its support. The resulting
+circuit family is nonuniform, as is the VP model under discussion.

@@ -1,0 +1,552 @@
+\input{preamble.tex}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\codim}{\operatorname{codim}}
+\title{式（22）与朗道--西格尔零点证明方法\\[0.4em]\large 已有结果整理、共同消元与迁移边界}
+\author{研究工作记录}
+\date{2026年11月9日}
+\begin{document}
+\maketitle
+\begin{abstract}
+本文整理上一轮关于图张量来源空间的已证结论，核对 OpenAI 于2026年10月1日发布的
+\emph{Uniform exclusion of Landau--Siegel zeros} 原始论文，并对照 Banks、Kerr、Green 的后续版本。
+本次最有用的技术输入，是在同一非零行列式上使用共同过滤与单位三角修正，允许修正系数很大，
+同时保留原生矩阵的可核算大小或次数。
+本文给出其严格的复数域多项式矩阵版本，证明来源分离证书的坐标支撑上界，
+并明确普通导数与归一化 Taylor 响应、数域高度与来源预算、有限标签理想与高阶消失之间的差别。
+一般式（22）的全称数值下界仍未证明，本文没有证明 $\VP\ne\VNP$。
+\end{abstract}
+
+\paragraph{阅读范围与来源。}
+原始9页 PDF 与其773行 TeX 已从官方仓库获取并阅读；固定提交为
+\texttt{4eaee87548250b2682affda7d05d947c05554bae}，该仓库提交时间为2026年10月30日。
+TeX 位于论文目录的 \texttt{build/paper.tex}。对照阅读了 Banks 的参数展开、Kerr 的加权格方法、
+Green 的联合导数与 resultant 论证，以及官方 Lean 命题说明。
+本次没有在本地重建 Lean，也没有递归重证所引用的经典解析数论基础定理。
+本报告的数学推导与有限精确复算分别标识；“本次推导”不表示历史优先权声明。
+
+\newpage
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\newpage
+
+\section{保留的对象、已证结论与未完成量词}
+令 $H=(V,E)$ 为指定简单、有界度二分扩张图，无孤立顶点，$k=|E|=\Theta(\log n)$。
+每条边有变量组维数 $N=n^2$，记
+\[
+ \HH_e=\C^N,\qquad \HH_S=\bigotimes_{e\in S}\HH_e,
+ \qquad p=T_{H,n}=\sum_{\phi:V\to[n]}\bigotimes_{e=uv}e_{\phi(u),\phi(v)}.
+\]
+这是系数张量记法。一个来源族 $\UU_S\subseteq\HH_S$ 的预算为
+\[
+ R=\sum_{S\subseteq E}\dim\UU_S.
+\]
+其前向映射是
+\begin{equation}
+ D_T=\bigoplus_{e\in T}(\HH_e\otimes\UU_{T-e}),\qquad
+ \mu_T:D_T\to\HH_T,\qquad (z_e)_e\mapsto\sum_ez_e.
+ \label{eq:mu}
+\end{equation}
+来源可行当且仅当 $\UU_T\subseteq\im\mu_T$ 对全部非空 $T$ 成立。
+选取来源基及这些包含关系的系数即可重构同一个有类型的实际程序。
+端点条件为 $\UU_\varnothing=\C$、$\UU_E=\C p$。
+
+\paragraph{式（22）的目标。}
+对所有预算 $R<n^{c(\log k)^2}$ 的候选族，找出 $T$、$u\in\UU_T$ 与 $\ell\in\HH_T^*$，使
+\begin{equation}
+ \ell(\HH_e\otimes\UU_{T-e})=0\quad(e\in T),\qquad \ell(u)\ne0.
+ \tag{22}
+\end{equation}
+它的困难是对任意来源的全称量词。对一个特殊来源构造成功证书，不给出全称预算下界。
+
+\subsection{合法像的位置是必须保留的信息}
+把 $\HH_T=\LL_T\oplus\mathcal I_T$ 分成合法与非法坐标子空间，写
+\[
+ \mu_T=\begin{bmatrix}A_T\\B_T\end{bmatrix}.
+\]
+对合法 $u$，有精确等价
+\begin{equation}
+ u\in\im\mu_T\iff u\in A_T\ker B_T,
+ \qquad
+ 0\to\ker\mu_T\to\ker B_T\xrightarrow{A_T}(\im\mu_T)\cap\LL_T\to0.
+ \label{eq:legalimage}
+\end{equation}
+因此 $\ker\mu_T$ 与非法抵消核 $\ker B_T$ 不同。对于任意 $u=(u_L,u_I)$：
+若 $u_I\notin\im B_T$，非法侧已经分离；否则选 $B_Tz_0=u_I$，则
+\[
+ u\in\im\mu_T\iff u_L-A_Tz_0\in A_T\ker B_T.
+\]
+该剩余类不依赖 $z_0$。没有假设中间来源合法。
+
+对合法 $u$，若 $\lambda(A_T\ker B_T)=0$ 而 $\lambda(u)\ne0$，在 $\im B_T$ 上令
+$\eta(B_Tz)=\lambda(A_Tz)$。因两个原像之差属于 $\ker B_T$，此定义良定。
+将 $\eta$ 延拓后，$\ell=\lambda\oplus(-\eta)$ 即满足式（22）。
+
+\subsection{上一轮的三个校准结果}
+上一轮29页报告保留了以下结果的完整证明与复算，本节仅整理关键公式。
+
+\paragraph{全局最优来源仍可依赖非法抵消。}
+对 $P_m=\sum_{i=1}^m x_iy_iz_i$、$m\ge2$，取
+\[
+ \UU_x=\Span\{x_i\},\quad
+ \UU_{xy}=\Span\{x_1(y_1+y_2),x_iy_i:3\le i\le m\},\quad
+ \UU_{xz}=\C(x_2z_2-x_1z_1).
+\]
+其余真类型为零，预算为 $2m+2=\beta(P_m)$，且所有 $\mu_T$ 单射；输出展开
+\[
+ P_m=z_1x_1(y_1+y_2)+y_2(x_2z_2-x_1z_1)+\sum_{i=3}^m z_ix_iy_i
+\]
+必须抵消 $x_1y_2z_1$。将 $x_1(y_1+y_2)$ 投影为 $x_1y_1$ 后，来源维数、
+$\rank\mu=m^2$、$\rank B=m^2-m+1$ 均不变，目标却不再可生成。
+证书为 $[x_2y_2z_2]+[x_1y_2z_1]$。此目标另有同预算规范程序，故反例只证伪给定来源的直接投影步骤。
+
+\paragraph{全部切分满秩仍有廉价共同来源。}
+在公共类型 DAG 上交替使用标量与 $N$ 维状态、以行向量和列向量转移配对变量组，
+可得到实际程序输出 $P$，满足
+\[
+ \beta(P)\le N\exp(O((\log k)^2+\log k))=n^{2+o(1)},\qquad
+ \rank\Flat_S(P)=N^{\min(|S|,k-|S|)}\quad\forall S.
+\]
+公共平衡链族可由递归循环区间构造；文献中还有更精细版本。
+该结果限制的是仅依赖全部切分秩的坐标单调下界方法，不限制来源相关的具体系数证书。
+
+\paragraph{满支撑来源中的显式图目标证书。}
+配对来源的全部末层前驱都含重复完整组坐标。若 $\phi:V\hookrightarrow[n]$ 单射，
+合法单项式 $M_\phi$ 的完整边坐标两两不同，故 $[M_\phi]$ 湮灭全部末层前驱，在图目标上取值1。
+令
+\[
+ \tau=\frac1{4kn^2},\quad \epsilon=\frac1{n^2(4k-1)},\quad
+ C=I_N+\epsilon J_N,\quad C^{-1}=I_N-\tau J_N.
+\]
+对真来源作 $C^{\otimes S}$ 变换后，其活跃坐标可拥有完整单项式支撑，
+但
+\[
+ \ell'_{\phi}=\bigotimes_{e=uv}\bigl(e_{\phi(u),\phi(v)}^*-\tau\mathbf1^*\bigr)
+\]
+仍湮灭全部变换后的末层前驱。其目标值为
+\[
+ \ell'_\phi(T_{H,n})=
+ \sum_{S\subseteq E}(-\tau)^{k-|S|}n^{|V|-|V(S)|}>\frac12,
+\]
+因为删去 $j$ 条边后至多有 $2j$ 个未覆盖顶点，故与1之差的绝对值至多
+$(1+1/(4k))^k-1<1/2$。
+这只排除明确的配对来源及指定换基，未使用扩张性，未推广到所有低预算来源。
+
+\section{朗道--西格尔论文的确切输入}
+\subsection{命题、版本与证明状态}
+OpenAI 原文 Theorem 1 证明存在绝对常数 $c>0$，使所有导子 $q\ge3$ 的本原非主实字符的实零点
+$0<\beta<1$ 满足
+\[
+ (1-\beta)\log q\ge c.
+\]
+这排除了统一对数窗口中的异常实零点，不排除 $(0,1)$ 内所有实零点。
+其短证明独立于同一仓库另外两篇较强的 quasi-Riemann hypothesis 论文。
+官方 Lean scope 与 challenge 声明含相同量词；challenge 中的占位证明和实际证明模块是不同文件。
+独立 replay 报告说明其核检验范围，本次未重跑该工程。\cite{openai,scope,replay}
+
+\subsection{一个非零量承载全部局部约束}
+以下使用 $B$ 表示数论整数盒边长，避免与图标签 $n$ 混淆。令
+$K=\Q(a,b)$，$a^2=d,b^2=2$，$[K:\Q]=4$，在 $\mathcal R=\Z[a,b]$ 中取
+\[
+ \theta_\nu=\nu_1+\nu_2a+\nu_3b+\nu_4ab,
+ \qquad \nu\in\{0,\ldots,B-1\}^4.
+\]
+这里 $d=2$ 对应固定导子8，在反证所用的 $q\to\infty$ 序列中最终不出现。
+记 $U=B^{4/3}$、$M=B^4=U^3$。使用三种共轭构造单项式行，按权重
+$w(\alpha)=\alpha_1+H\alpha_2+H\alpha_3$ 贪心保留独立行。
+统一插值保证得到非零 $M$ 阶行列式 $\Delta\in\mathcal R$，并使
+$S_2/S_1=O(1/H)$，其中 $S_1=\sum\alpha_1$、$S_2=\sum(\alpha_2+\alpha_3)$。
+
+对合适素数 $p>H$，Frobenius 给出 $\theta^p\equiv g_p(\theta)\pmod{p\mathcal R}$。
+把 $\theta^{ph+r}$ 换成 $\theta^r(\theta^p-g_p\theta)^h$，
+新增项权重严格下降，因此同一个贪心基使行列式保持 $\Delta$，替换行直接带有 $p^h$ 因子。
+不同素数使用不同修正，却都约束同一个原生 $\Delta$。插值和消元系数可以很大；它们不进入原生行列式的大小估计。\cite{openai,banks}
+
+记 $\ell=\log q$、$\delta=(1-\beta)\ell$。原文的两个估计是
+\begin{align}
+ \tfrac14\log|\Nm\Delta|
+ &\le\tfrac M2\log M+(S_1+S_2)(\log B+\tfrac12\ell+\log8),\label{eq:ntupper}\\
+ \tfrac14\log|\Nm\Delta|
+ &\ge S_1\left(\log U-C\ell-C\delta\frac{(\log U)^2}{\ell}-C_H\right)-CMU.
+ \label{eq:ntlower}
+\end{align}
+下界结合实零点引起的素数偏置与非零整数范数的整除性。
+决定性尺度差为 $\log B=\tfrac34\log U$。
+先固定 $H$ 使 $S_2/S_1\le1/12$，再固定足够大的 $\gamma$ 并令 $B=\lceil q^\gamma\rceil$，
+最后沿 $q\to\infty,\delta\to0$ 比较上下界，产生矛盾。参数顺序是证明的一部分。
+
+\subsection{后续版本提供的不同接口}
+Banks 写出原论证的详细直接形式与显式常数；其 Theorem 1.1 给出大导子时的 $0.003$，
+对全部 $q\ge3$ 使用同一常数还引用有限导子计算。Kerr 使用同样的加权单位三角新基，
+以鸽巢原理产生低次数、受控高度的消失多项式，再用 Masser 零点估计排除。
+Green 改为二次域中的普通导数联合矩阵和显式 Gram 行列式。
+这些版本的共同核心是一个非消失对象与同源局部约束之间的定量矛盾。\cite{banks,kerr,green}
+
+\section{严格迁移一：共同三角修正与复数域次数预算}
+\subsection{修正系数无需受控，但原生对象必须受控}
+\begin{lemma}[共同三角修正]
+设 $\mathcal R$ 为整环，$K$ 为其分式域，$V\in\mathcal R^{r\times r}$。
+对某个标记 $a$，存在 $K$ 上下单位三角矩阵 $L_a$，且 $W_a=L_aV$ 的第 $i$ 行属于
+$I_a^{m_i(a)}\mathcal R^r$，其中 $I_a$ 是 $\mathcal R$ 的理想。
+则
+\[
+ \det V=\det W_a\in I_a^{\sum_i m_i(a)}.
+\]
+\end{lemma}
+\begin{proof}
+在 $K$ 中 $\det L_a=1$，所以两行列式相等。$\det W_a$ 的每个展开项从第 $i$ 行取一个因子，
+因而属于 $\prod_i I_a^{m_i(a)}=I_a^{\sum_i m_i(a)}$。证明不要求 $L_a$ 的系数属于 $\mathcal R$。
+关键条件是替换后的行本身确实属于指定的理想幂。
+\end{proof}
+当这些理想幂两两互素时，对同一个 $\det V$ 的约束可以相乘。
+若为不同标记另选互不相关的子式，则不能进行这一步相乘。
+
+\subsection{用多点消失重数替代素数整除}
+以下引理在任意复系数下成立，不使用整数高度。
+\begin{theorem}[共同多点重数的次数上限]
+设 $V(z)\in\C[z]^{r\times r}$，$\det V\not\equiv0$，第 $i$ 行各条目的次数不超过 $d_i$。
+对有限个不同的 $a\in\C$，若存在下单位三角 $L_a(z)\in\C(z)^{r\times r}$，使
+$W_a=L_aV$ 的第 $i$ 行属于 $(z-a)^{m_i(a)}\C[z]^r$，则
+\begin{equation}
+ \boxed{\sum_a\sum_i m_i(a)\le\deg\det V\le\sum_i d_i.}
+ \label{eq:degreevaluation}
+\end{equation}
+特别，令 $h_a=r-\rank V(a)$，总有
+\begin{equation}
+ \sum_a h_a\le\deg\det V\le\sum_i d_i.
+ \label{eq:corankdegree}
+\end{equation}
+\end{theorem}
+\begin{proof}
+前一引理给出 $(z-a)^{\sum_i m_i(a)}\mid\det V$。不同线性因子互素，故所有重数之和不超过次数。
+行列式展开中每项的次数至多 $\sum_i d_i$，给出另一侧。
+
+对于最后一式，取常数可逆矩阵 $P_a$，使 $P_aV(a)$ 的最后 $h_a$ 行为零。
+相应多项式行逐项被 $z-a$ 整除，所以 $\ord_a\det(P_aV)\ge h_a$。
+常数因子 $\det P_a\ne0$ 不改变消失阶数，再对各 $a$ 相加。
+\end{proof}
+
+这是数论机制可以严格保留到复数域的部分：共同修正保留一个行列式，多处消失的总成本由同一原生矩阵的次数支付。
+允许 $L_a(z)$ 有极点，但必须证明 $W_a$ 为所陈述的多项式行；不能把有极点的表达式直接当成高阶多项式消失。
+这与 Green 的 resultant 证明中“矩阵降秩强迫行列式消失”的步骤相容。\cite{green}
+
+\paragraph{当前缺口。}
+尚未从任意低预算来源推出这样一族非零原生响应矩阵，以及足够多的共同降权修正。
+也未证明其次数 $\sum_i d_i$ 能由来源预算以所需方式控制。
+式\eqref{eq:degreevaluation}本身不是式（22）的数值下界；它提供一个无需高度假设的精确核算接口。
+
+\section{严格迁移二：来源分离证书可以选择为稀疏行列式}
+\subsection{任意坐标空间中的证书}
+\begin{theorem}[稀疏分离泛函]
+设 $M\in\C^{D\times m}$，$\rank M=r$，且 $p\notin\im M$。
+则存在坐标集合 $I\subseteq[D]$，$|I|=r+1$，及支撑于 $I$ 的线性泛函 $\ell$，满足
+\[
+ \ell M=0,\qquad \ell(p)\ne0.
+\]
+可以将 $\ell$ 的系数选为 $M$ 的 $r$ 阶子式，不使用消元分母。
+\end{theorem}
+\begin{proof}
+取 $r$ 个独立列，组成 $M_J$。因为 $p\notin\im M$，增广矩阵 $[M_J,p]$ 的秩为 $r+1$。
+选一个非零 $(r+1)$ 阶行子式，其行集合记为 $I$，定义
+\begin{equation}
+ \ell(x)=\det([M_J,x]_I).
+ \label{eq:minorwitness}
+\end{equation}
+按最后一列展开，$\ell$ 只使用 $I$ 中坐标，其系数为带符号的 $r$ 阶余子式。
+$M$ 的任意列均在 $M_J$ 张成中，代入\eqref{eq:minorwitness}行列式为零；而 $\ell(p)\ne0$。
+$r=0$ 时取 $p$ 的一个非零坐标，约定零阶行列式为1，同样成立。
+\end{proof}
+
+在外代数中，这个证书就是选取
+$v_1\wedge\cdots\wedge v_r\wedge p$ 的一个非零坐标。
+该外积非零等价于 $p\notin\Span\{v_1,\ldots,v_r\}$。
+单位三角改写 $v_i$ 不改变外积；一般换基仅乘一个非零标量。
+这一表示直接保留目标相对于来源像的位置。
+
+\subsection{代入来源预算，并沿同一门图核验}
+在末层，$M$ 是 $\mu_E$ 的坐标矩阵，其列数为
+\[
+ m=N\sum_{e\in E}\dim\UU_{E-e}\le NR.
+\]
+所以若末层不能生成图目标，就存在
+\begin{equation}
+ \boxed{|\supp\ell|\le r+1\le NR+1=n^2R+1.}
+ \label{eq:sparsebudget}
+\end{equation}
+这只是一条条件性证书大小定理；它没有预先证明末层不能生成。
+
+具体地，设前驱基为 $u_{e,j}\in\UU_{E-e}$，完整组坐标配置为
+$\gamma=(\gamma_f)_{f\in E}$，$\gamma_f\in[N]$。列 $(e,a,j)$ 的第 $\gamma$ 行为
+\begin{equation}
+ M_{\gamma,(e,a,j)}
+ =\mathbf1_{\gamma_e=a}\,[X^{E-e}_{\gamma|_{E-e}}]u_{e,j}
+ =\mathbf1_{\gamma_e=a}\,u_{e,j}(\text{one-hot }\gamma).
+ \label{eq:onehot}
+\end{equation}
+最后一个等号使用组多线性：每组只保留坐标 $\gamma_f$ 的变量并置1，其余置0，恰好提取该系数。
+如果全部基坐标由同一实际 DAG 生成，单次赋值就能同时计算所有 $u_{e,j}$。
+
+设这个 DAG 的算术门数为 $C_{\mathrm{prog}}$。给定 $q\le NR+1$ 个坐标位置和证书权重，
+逐次联合求值并累积，可在
+\begin{equation}
+ O\bigl(q(C_{\mathrm{prog}}+m+k)\bigr)
+ \label{eq:verification}
+\end{equation}
+次算术操作内检查全部 $\ell M=0$ 及 $\ell(T_{H,n})\ne0$。
+图目标的一个系数用顶点标签一致性检查即可在 $O(k)$ 时间判定。
+可以按稀疏 one-hot 输入编码提供每组标签，无需为每次赋值重新写出所有零坐标。
+若按稠密输入记录，也可加入 $kN$ 的初始化项，仍为多项式。
+
+这里没有给出寻找支撑 $I$ 的高效算法，没有位复杂度保证，也没有要求复证书系数为有理数。
+任意抽象子空间族未必已经配有廉价的共同基电路；式\eqref{eq:verification}明确以这个程序为输入。
+对本来来自小实际电路的候选，这正是应保留的来源。
+
+\section{联合导数：一个能保留的机制与一个不能忽略的损失}
+Green 的矩阵把全部点和全部普通导数放进同一行：
+\[
+ v_{r,s}=\bigl(\partial_z^j[z^r(z')^s](P_i)\bigr)_{i,\,0\le j<J}.
+\]
+对相应惰性素数，令 $\psi=z^p-z'$。不仅 $\psi(P_i)\in p\mathcal O$，
+所有正阶普通 $z$ 导数在这些点也属于 $p\mathcal O$。
+用 $z^{r-ph}\psi^h(z')^s$ 替换单项式，取 $h=\min(\lfloor r/p\rfloor,S-1-s)$，
+会在同一个矩形行空间内形成单位三角变换。\cite{green}
+
+\begin{lemma}[整段普通导数保持整除阶]
+设 $\mathcal O$ 是包含 $\Z$ 的环，$\psi,f\in\mathcal O[z,w]$，点 $P\in\mathcal O^2$ 满足
+$\partial_z^j\psi(P)\in p\mathcal O$ 对全部 $j\ge0$ 成立。
+则对所有 $h,j\ge0$，
+\[
+ \partial_z^j(\psi^hf)(P)\in p^h\mathcal O.
+\]
+\end{lemma}
+\begin{proof}
+把 $\psi^hf$ 看成 $h+1$ 个因子的乘积。反复使用普通导数乘积法则，每个项包含来自每一个
+$\psi$ 因子的一个导数值，共 $h$ 个，且组合系数为整数。每个这样的值都被 $p$ 整除，故每项均被 $p^h$ 整除。
+\end{proof}
+对于 $\psi=z^p-w$，$1\le j\le p$ 时 $\partial_z^j\psi=(p)_jz^{p-j}$，系数含因子 $p$；
+$j>p$ 时导数为零。只需额外核对 $j=0$ 的 Frobenius 同余。
+
+\begin{example}[Taylor 归一化破坏同样的整除性]
+记 $\partial_z^{[j]}=\partial_z^j/j!$。则
+\[
+ \partial_z^{[p]}(z^p-w)=1,
+ \qquad
+ \partial_z^{[ph]}(z^p-w)^h=1.
+\]
+所以不能把上一引理中的普通导数直接换成 Taylor 系数。
+\end{example}
+
+对任意选定的方形 jet 子矩阵，若第 $\nu$ 列的导数阶数为 $j_\nu$，有准确关系
+\[
+ \det V_{\mathrm{ord}}=
+ \left(\prod_\nu j_\nu!\right)\det V_{\mathrm{Taylor}}.
+\]
+因此在数域赋值下，归一化后的整除指数减少
+$\sum_\nu v_p(j_\nu!)$。若研究矩形矩阵的 Gram 行列式，不能直接提出一个统一阶乘因子；
+应对 Cauchy--Binet 展开中的各个方形子式分别核算。
+在 $\C$ 上这些列缩放可逆，普通导数与 Taylor 矩阵的秩相同；算术整除优势不会自动成为复电路的秩优势。
+
+\paragraph{纯复数的非消失输入。}
+Green Lemma 3.1 以点的第二坐标互异以及
+$\#\{i:F(P_i)=0\}\le J\deg F$ 为条件，在
+$n_{\mathrm{pts}}J>2RS+J(R+S)$ 时证明这些 $RS$ 个联合 jet 行独立。
+其关键是用 $\operatorname{Res}_z(F,\partial_zF)$ 控制同一多项式在全部纤维上的总重数。
+这个引理本身可在复数域使用；给任意电路来源建立所需采样和次数预算，仍然没有完成。
+
+\section{必须经过的反事实检验}
+\subsection{来源预算不控制坐标高度}
+考虑固定有理目标 $p=x_1y_1+x_2y_2$。对任意 $\alpha\in\C$，取
+\[
+ \UU_x=\C(x_1+\alpha x_2),\qquad
+ \UU_y=\C(y_2-\alpha y_1).
+\]
+因为
+\[
+ p=(x_1+\alpha x_2)y_1+x_2(y_2-\alpha y_1),
+\]
+该来源族预算恒为4，并达到全局最优：中间总维数为1时只能生成矩阵秩1的双线性式，而 $p$ 秩2。
+参数 $\alpha$ 可具有任意大的代数高度，也可超越。因此不能对每个候选默认高度受预算控制。
+此目标也有 $\alpha=0$ 的廉价实现，所以反例没有排除更好的规范代表。
+
+此外，同一子空间基向量乘 $\lambda\ne0$，不改变来源预算或可行性，却使相应 Gram 行列式乘
+$|\lambda|^2$；若全部 $r$ 个基向量都乘 $\lambda$，因子为 $|\lambda|^{2r}$。
+固定一个原生矩阵及其规范是进行大小比较的前提。
+
+\begin{proposition}[可以代数化，但没有自动高度预算]
+固定一个有限无除法 DAG 与一个有理系数目标。若这个 DAG 可用复常数精确计算目标，
+则也存在代数数常数的实现。还可保留有限多个在原实现中非零的有理系数或代数数系数多项式条件。
+\end{proposition}
+\begin{proof}
+把门常数写成参数 $\theta_1,\ldots,\theta_m$。每个输出系数是这些参数的有理系数多项式，
+目标等式因此是一套有限多项式方程。有复数解意味着在 $\overline{\Q}[\theta]$ 中生成的理想是真理想，
+否则表示 $1$ 的恒等式在复数解处会矛盾。弱 Nullstellensatz 给出一个 $\overline{\Q}$ 点。
+若需保留 $\Delta_i\ne0$，加入 $z\prod_i\Delta_i-1=0$ 后再应用同一论证。
+有限多个代数数生成一个数域。
+\end{proof}
+这一存在性论证没有给出适合当前下界的数域次数、分母、坏素数或高度预算。
+因此准确障碍是缺少可支付的统一算术规范，而非“复常数使所有数域方法绝对不可能”。
+
+\subsection{电路次数与数字标签插值次数不同}
+大小一的表达式 $X_1$ 在 one-hot 输入 $X=e_a$、$a\in\{1,\ldots,N\}$ 上给出 $\delta_{a,1}$。
+任何用一个数值变量 $t$ 在这些整数点表示它的多项式，必须在 $2,\ldots,N$ 处为零而在1处非零，故次数至少为 $N-1$。
+这个下界达到于
+\[
+ \prod_{b=2}^N\frac{t-b}{1-b}.
+\]
+更一般，若 $v(z)\in\C[z]^N$ 的次数不超过 $D$，则全部取值属于其 $D+1$ 个系数向量的张成，
+所以如果取值张成 $N$ 个独立标签方向，必有 $D\ge N-1$。
+对 $a$ 个参数、总次数 $D$ 的版本，相应上界为 $\binom{a+D}{a}$。
+因此不能从“原输出关于变量 $X$ 的次数为 $k$”推断“标签数字上的插值次数也是 $O(k)$”。
+
+\subsection{有限标签理想的幂不会自动积累高阶约束}
+令 $\Omega=[N]^E$ 为全部完整组坐标配置，考虑按逐点乘法定义的代数 $\C^\Omega$。
+令 $\Omega_{\mathrm{leg}}$ 为合法配置，定义非法支撑理想
+\[
+ J=\{f\in\C^\Omega:f|_{\Omega_{\mathrm{leg}}}=0\}.
+\]
+记 $e_{\mathrm{bad}}$ 为非法配置的指示函数。则
+\begin{equation}
+ e_{\mathrm{bad}}^2=e_{\mathrm{bad}},\qquad
+ J=e_{\mathrm{bad}}\C^\Omega,\qquad
+ \boxed{J^h=J\quad(h\ge1).}
+ \label{eq:idempotent}
+\end{equation}
+证明是对任意 $f\in J$，有 $f=e_{\mathrm{bad}}f\in J^2$，而反向包含显然成立，之后归纳。
+因此在这个未加表示成本限制的有限坐标代数中，反复取非法约束的幂不会产生类似 $(p)^h$ 的严格递减层。
+此结论不否定普通多项式理想、非约化 jet 扩张或带次数过滤的表示；那些对象需要另行定义并核算成本。
+
+\subsection{插值选择算子的共同闭包不能免费加入来源}
+考虑廉价乘积
+\[
+ f=\prod_{e=1}^k\left(\sum_{a=1}^N X_a^{(e)}\right).
+\]
+它有 $O(kN)$ 门电路；若将每条转移允许为组线性形式，则一个固定类型链上的来源总维数为 $k+1$。
+取 $t$ 个组组成 $Q$，用标签选择算子 $P_{e,a}=X_a^{(e)}\partial_{X_a^{(e)}}$，得到
+\[
+ \left(\prod_{e\in Q}P_{e,\alpha_e}\right)f
+ =\left(\prod_{e\in Q}X_{\alpha_e}^{(e)}\right)
+ \prod_{e\notin Q}\left(\sum_aX_a^{(e)}\right).
+\]
+这些 $N^t$ 个响应的单项式支撑两两不交，因此线性独立。
+由此不能把“闭合于全部标签选择或插值操作后的空间”继续按原来的 $k+1$ 维收费。
+原文的多项式插值空间明确计入平移和乘法操作所需的次数、维数；
+将其迁移到来源空间时，同样必须计入这些闭包成本。
+
+\section{投影整数盒引理的维数推广及其代价}
+原文插值引理对任意复权重有效，其非消失证明不依赖权重正性。
+下面记录按同一证明获得的维数推广，便于识别哪个横截条件真正承担作用。
+
+\begin{theorem}[投影盒上的统一插值；原文 Lemma 3 的推广]
+设整数 $m\ge1,B\ge1$，$A:\C^{m+1}\to\C^m$ 满射，$\ker A=\C c$，且 $c$ 的 $m+1$ 个坐标在 $\Q$ 上线性独立。
+若整数 $t_j$ 满足
+\[
+ t_j\ge m(B-1),\qquad
+ \prod_{j=1}^m(t_j-m(B-1)+1)>
+ \bigl((m+1)(B-1)+1\bigr)^{m+1},
+\]
+则分别次数不超过 $t_j$ 的多项式，可在 $A\{0,\ldots,B-1\}^{m+1}$ 上任意插值。
+\end{theorem}
+\begin{proof}
+若不能插值，存在不全为零的复权重 $v_n$，使所有允许的多项式 $F$ 都满足
+$\sum_n v_nF(An)=0$。令 $S=\{n:v_n\ne0\}$、$P=\operatorname{conv}(S)$、
+$K=(m+1)P$。维数条件给出一个非零多项式 $R$，分别次数至多 $t_j-m(B-1)$，
+在所有 $A(K\cap\Z^{m+1})$ 上为零。
+
+$R\circ A$ 非零，故不可能在全部整数格点为零。选一个 $R(Aa)\ne0$ 的格点 $a$，使它到紧集 $K$ 的距离最小。
+令 $y\in K$ 最近，$h=a-y\ne0$。最近点不等式给出 $y/(m+1)$ 属于由 $h$ 暴露的支撑面 $G$。
+$G$ 维数至多 $m$，用至多 $m+1$ 个顶点写凸组合，选系数至少 $1/(m+1)$ 的顶点 $u$，得到 $y-u\in mP$。
+对 $n\in S\setminus G$，令 $a'=a+n-u$、$y'=y+n-u\in K$。沿线段从 $y'$ 向 $y$ 移动，
+\[
+ \|a'-(y'+\eta(y-y'))\|^2=\|h-\eta(u-n)\|^2<\|h\|^2
+\]
+对充分小 $\eta>0$ 成立，因为 $h\cdot(u-n)>0$。
+由最小性，$R(A(a+n-u))=0$。
+
+面 $G$ 的整数顶点位于某个有理仿射超平面 $r\cdot x=b$ 中，$0\ne r\in\Z^{m+1}$。
+有理独立性保证 $r\cdot c\ne0$，所以 $A$ 在此超平面上的限制是仿射双射。
+取其逆映射的 $m$ 个自由坐标函数，用一元 Lagrange 因子构造总次数至多 $m(B-1)$ 的 $Q$，
+使 $Q(Au)=1$，且在 $(S\cap G)\setminus\{u\}$ 上为零。
+于是
+\[
+ F(z)=Q(z)R(z+A(a-u))
+\]
+仍满足所需分别次数限制，却有
+\[
+ 0=\sum_{n\in S}v_nF(An)=v_uR(Aa)\ne0,
+\]
+矛盾。
+\end{proof}
+这说明任意复抵消可以由共同采样几何控制，但所需横截性是精确假设。
+若去掉它并取 $B\ge2$，令 $A$ 为删除最后一个坐标的投影，两个只在最后坐标不同的格点映为同一点，任意插值立即失败。
+
+固定 $m$ 时，自然次数尺度为 $U=B^{(m+1)/m}$，所以 $\log B/\log U=m/(m+1)$。
+若 $m$ 随 $k$ 增长，差距缩小为 $1/(m+1)$，不能把原来的固定 $3/4$ 优势免费移植。
+任意电路来源还没有被证明对应这种对所有有理支撑超平面横截的采样族。
+
+\section{回到式（22）：研究对象保持，新增的是核算接口}
+若全部真类型包含关系已经通过，最后仍须证明
+\begin{equation}
+ \boxed{
+ R<n^{c(\log k)^2}\quad\Longrightarrow\quad
+ p_{\mathrm{leg}}\notin A_E\ker B_E.
+ }
+ \label{eq:remaining}
+\end{equation}
+这与原来的式（22）等价，没有加入新覆盖条件。
+
+本次输入使三个步骤有了清楚的检验形式：
+\begin{enumerate}
+ \item 若设计来源相关消元，检查全部局部修正是否服务于同一个原生对象，并严格降权。
+ \item 若设计变形，记录实际响应矩阵的次数，并用式\eqref{eq:degreevaluation}核算共同消失总重数。
+ \item 若某候选确实失败，可把分离证书写成式\eqref{eq:minorwitness}，并按式\eqref{eq:sparsebudget}和\eqref{eq:verification}计算支撑与核验成本。
+\end{enumerate}
+这些都是已证接口。尚缺的是任意小来源必须产生足够强共同约束的定理，以及扩张性怎样在该约束中迫使目标违反。
+源预算小不自动给出低标签次数、低算术高度或高阶非法理想过滤。
+
+仍使用原编译链
+\[
+ L\le2\cdot3^k(s+1),\qquad
+ \beta(p)\le(L+1)^{A\log(k+1)}.
+\]
+若将来对全部来源证明 $\beta(T_{H,n})\ge n^{g(k)}$，则
+\[
+ \log_n(s+1)\ge
+ \frac{g(k)}{A\log(k+1)}-O\!\left(\frac{k}{\log n}\right).
+\]
+当前 $k=\Theta(\log n)$，因此 $g(k)=c(\log k)^2$ 仍给出
+$s\ge n^{\Omega(\log\log n)}$。本次没有得到这个全称 $g(k)$。
+
+\appendix
+\section{复算范围与交付说明}
+附带脚本 \texttt{check\_transfer.py} 使用整数、有理数和符号精确运算，检查：
+稀疏余子式证书及其全部列湮灭；多项式矩阵的秩亏与行列式重数预算；
+普通导数的 $p^h$ 整除与归一化反例；one-hot 插值次数；有限坐标非法理想的幂等性。
+这些有限检查用于发现公式或指标错误，不替代正文一般证明，也不为式（22）的全称下界提供数值证据。
+原始论文下载元数据保留提交、URL 与哈希；交付包不重复分发外部论文全文。
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{openai} OpenAI. \emph{Uniform exclusion of Landau--Siegel zeros}. 1 October 2026.
+Theorem 1; Lemma 2（素数偏置）; Lemma 3、Corollary 4（统一插值）;
+Lemma 6（权重集中）; Lemma 7（同一行列式整除）; Sections 5--6（大小比较）。
+\url{https://github.com/openai/math/blob/main/preprints/Uniform-exclusion-of-Landau-Siegel-zeros-October-1-2026/paper.pdf}.
+\bibitem{banks} William D. Banks. \emph{On the OpenAI proof that Landau--Siegel zeros do not exist}.
+arXiv:2610.15483v1, 11 October 2026. Theorem 1.1; Proposition 3.4; Lemmas 4.1--4.2, 6.1--6.2.
+\url{https://arxiv.org/abs/2610.15483}.
+\bibitem{kerr} Bryce Kerr. \emph{A simpler proof that there are no Landau--Siegel zeros}.
+arXiv:2610.21099v1, 15 October 2026. Lemma 2（加权新基）; Lemmas 4--5（模像计数与鸽巢）;
+Lemmas 6--7（Masser 界与格指数）。\url{https://arxiv.org/abs/2610.21099}.
+\bibitem{green} Ben Green. \emph{On Landau--Siegel zeros}. Hexagon 2610.00311v2, 18 October 2026.
+Lemma 3.1（联合 jet 非消失）; Lemma 5.1（整段导数整除）; Appendix A（resultant 与重数）。
+\url{https://hexagonmath.org/2610.00311v2}.
+\bibitem{scope} OpenAI. \emph{The quasi-Riemann hypothesis: formalization scope}, result 003.
+\url{https://github.com/openai/math/blob/main/lean/docs/003.md}.
+\bibitem{replay} Jason Hickey. \emph{Two kernels check OpenAI's Lean proof on Siegel zeros}.
+10 October 2026. 独立作者的复核报告，本次没有重复运行。
+\url{https://jasonhickey.com/articles/2026_10_10_oai_siegel_audit/article.md}.
+\bibitem{tao} Terence Tao. \emph{A sketch of the proof of non-existence of Siegel zeroes}.
+19 October 2026. 作者讲解，主要沿 Green 版本。
+\url{https://terrytao.wordpress.com/2026/10/19/a-sketch-of-the-proof-of-non-existence-of-siegel-zeroes/}.
+\end{thebibliography}
+\end{document}

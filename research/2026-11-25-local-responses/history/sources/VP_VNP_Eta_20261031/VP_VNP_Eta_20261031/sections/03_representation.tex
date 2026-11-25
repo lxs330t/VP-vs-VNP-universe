@@ -1,0 +1,604 @@
+\section{Exact spectral structure and a canonical signed completion}
+\label{sec:representation}
+
+The linear constraints defining $\HH_{n,k}$ are completely understood
+by the representation theory of the symmetric group. This fact is
+useful in two different ways. It identifies precisely what information
+the responses retain, and it permits an explicit completion supported
+on permutations that move only a parameter-bounded number of points.
+The underlying Fourier characterization is established mathematics
+\cite{KLP2017,GraphDesign2025}; the explicit spectral filter below is a
+resource-accounted specialization of that characterization.
+
+\subsection{The exact Fourier kernel}
+
+For a partial matching $\tau$ of size $k$, define
+$u_\tau(\sigma)=\one[\sigma\supseteq\tau]$, and let
+\[
+ A_k=(u_\tau(\sigma))_{\tau,\sigma},
+ \qquad U_k=\Span\{u_\tau:|\tau|=k\}\subseteq\C^{S_n}.
+\]
+For $k=0$ the unique indicator is the constant function. The coefficient
+identification $\sum_\sigma a_\sigma m_\sigma\leftrightarrow
+(a_\sigma)_\sigma$ gives
+\[
+ \HH_{n,k}=\per_n+\ker A_k.
+\]
+All orthogonal complements in this subsection use the uniform inner
+product on functions on $S_n$.
+
+Let $\lambda\vdash n$ be a partition, let $S^\lambda$ be its Specht
+module, and write $f^\lambda=\dim S^\lambda$. Denote its matrix
+coefficient space in $\C^{S_n}$ by $E_\lambda$. Thus
+\[
+ \C^{S_n}=\bigoplus_{\lambda\vdash n}E_\lambda,
+ \qquad \dim E_\lambda=(f^\lambda)^2.
+\]
+The decomposition follows from finite-group Schur orthogonality.
+
+\begin{theorem}[Exact response kernel]\label{thm:fourier-kernel}
+For $0\le k\le n-1$,
+\begin{align}
+ U_k&=\bigoplus_{\lambda_1\ge n-k}E_\lambda,
+ &\ker A_k&=\bigoplus_{\lambda_1<n-k}E_\lambda,
+ \label{eq:fourier-kernel}\\
+ R(n,k):=\rk A_k
+ &=\sum_{\lambda_1\ge n-k}(f^\lambda)^2,
+ &\dim\HH_{n,k}&=n!-R(n,k).
+ \label{eq:response-rank}
+\end{align}
+\end{theorem}
+\begin{proof}
+Let $\Omega_k$ consist of ordered $k$-tuples of distinct elements of
+$[n]$. The permutation representation $\rho_k$ on $\C^{\Omega_k}$ has
+matrix entries
+\[
+ (\rho_k(\sigma))_{b,a}
+ =\one[\sigma(a_i)=b_i\text{ for every }i].
+\]
+These are exactly the partial-matching indicators; choosing an order
+for their domain and image does not change the indicator. Consequently
+$U_k$ is the matrix coefficient space of $\rho_k$.
+
+The stabilizer of one ordered tuple is $S_{n-k}$, so
+\[
+ \rho_k\cong\operatorname{Ind}_{S_{n-k}}^{S_n}\one.
+\]
+By Frobenius reciprocity and the branching rule, the multiplicity of
+$S^\lambda$ in this representation is
+\begin{equation}\label{eq:skew-multiplicity}
+ m_{\lambda,k}
+ =\dim (S^\lambda)^{S_{n-k}}
+ =f^{\lambda/(n-k)}.
+\end{equation}
+Here the last expression counts standard skew tableaux obtained by
+removing the first-row diagram $(n-k)$; it is interpreted as zero if
+that row does not fit. The branching rule removes one corner at each
+restriction $S_j\downarrow S_{j-1}$. Hence such a path can end at the
+trivial shape $(n-k)$ only if $\lambda_1\ge n-k$. Conversely, if this
+inequality holds, the skew diagram $\lambda/(n-k)$ has a standard
+filling: successively choose a minimal box in its row-and-column
+partial order. Reversing the filling produces the required corner
+removals. Thus $m_{\lambda,k}>0$ exactly for the shapes in
+\eqref{eq:fourier-kernel}.
+
+For completeness, multiplicities do not multiply the dimension of a
+matrix coefficient space. After decomposing a representation as
+$\bigoplus_\lambda S^\lambda\otimes\C^{m_\lambda}$, each of its matrix
+entries is a linear combination of matrix entries of the occurring
+$S^\lambda$. Conversely, changing to the decomposed basis exhibits all
+those entries. Schur orthogonality makes the coefficient spaces of
+different irreducibles linearly independent. This proves the formula
+for $U_k$. Taking its orthogonal complement and counting dimensions
+proves the remaining assertions.
+\end{proof}
+
+Theorem~\ref{thm:fourier-kernel} is the coefficient-space result of
+\cite[\S3.4.2, Eq.~(28), Claims~3.13--3.16]{KLP2017}, restated for the
+present completion problem. The equivalent criterion for uniformly
+weighted permutation designs appears in
+\cite[Theorem~4.6 and \S6.3.1]{GraphDesign2025}. No positivity is used
+in the linear characterization, so it applies equally to signed or
+complex completion coefficients.
+
+\begin{proposition}[Complete response spectrum]\label{prop:response-spectrum}
+On $E_\lambda$, the Gram matrix $A_k^{\mathsf T}A_k$ acts by the scalar
+\begin{equation}\label{eq:response-spectrum}
+ \frac{n!\,f^{\lambda/(n-k)}}{k!\,f^\lambda}.
+\end{equation}
+The nonzero singular values of $A_k$ are the square roots of these
+scalars, with multiplicities $(f^\lambda)^2$.
+\end{proposition}
+\begin{proof}
+Two permutations extend the same size-$k$ partial matching precisely
+when its domain consists of $k$ positions where they agree. Therefore
+\[
+ (A_k^{\mathsf T}A_k)_{\sigma,\pi}
+ =\binom{\operatorname{fix}(\sigma^{-1}\pi)}k.
+\]
+The character of $\rho_k$ counts fixed ordered tuples, giving
+\[
+ (\operatorname{fix}\tau)_k
+ =k!\binom{\operatorname{fix}\tau}k
+ =\sum_{\lambda\vdash n}m_{\lambda,k}\chi_\lambda(\tau).
+\]
+Convolution by $\chi_\lambda$ acts by $n!/f^\lambda$ on $E_\lambda$
+and by zero on the other coefficient spaces, again by Schur
+orthogonality. Substitute \eqref{eq:skew-multiplicity}.
+\end{proof}
+
+This exact spectrum describes the response map. It supplies no
+inequality that bounds nonlinear circuit cost by those eigenvalues.
+The distinction is material because a small circuit can generate many
+linearly independent responses.
+
+\subsection{An explicit spectral filter with bounded moved support}
+
+Write $e$ for the identity permutation in the group algebra $\Q[S_n]$,
+and put
+\[
+ c_n=\binom n2,
+ \qquad \mathsf K_n=\sum_{1\le i<j\le n}(i\,j),
+ \qquad \mathsf L_n=c_n e-\mathsf K_n.
+\]
+The augmentation map $\varepsilon(\sum_\sigma a_\sigma\sigma)
+=\sum_\sigma a_\sigma$ satisfies $\varepsilon(\mathsf L_n)=0$.
+The transposition length of a permutation is the minimum number of
+transpositions whose product is that permutation.
+
+\begin{lemma}[Transposition spectrum]\label{lem:transposition-spectrum}
+The central element $\mathsf K_n$ acts on $S^\lambda$ by
+\[
+ c(\lambda)=\sum_{(i,j)\in\lambda}(j-i)
+ =\frac12\sum_i\lambda_i(\lambda_i-2i+1).
+\]
+If $\lambda=(n-h,\mu)$, where $\mu\vdash h$, then $\mathsf L_n$ acts
+by the integer
+\begin{equation}\label{eq:transposition-defect}
+ d_\lambda=nh-\frac{h(h-1)}2-c(\mu),
+ \qquad h(n-h+1)\le d_\lambda\le hn.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The content formula is the standard spectrum of the transposition
+class sum; it is also used in
+\cite[proof of Proposition~4.7]{GraphDesign2025}. One verification uses
+the Young seminormal basis. Let
+$J_j=\sum_{i<j}(i\,j)$, so that
+$\mathsf K_n=\sum_jJ_j$. In this basis $J_j$ acts by the content of
+the box containing $j$. The latter assertion follows inductively from
+\[
+ J_{j+1}=s_jJ_js_j+s_j,\qquad s_j=(j\,j+1).
+\]
+Indeed, on a pair of standard tableaux related by $s_j$, let the two
+contents be $a,b$ and set $d=b-a$. The seminormal matrix of $s_j$ is
+\[
+ \begin{pmatrix}d^{-1}&\sqrt{1-d^{-2}}\\
+ \sqrt{1-d^{-2}}&-d^{-1}\end{pmatrix}.
+\]
+Conjugating $\diag(a,b)$ by this matrix and adding the matrix gives
+$\diag(b,a)$: the off-diagonal entry is
+$\sqrt{1-d^{-2}}((a-b)/d+1)=0$. If the swapped tableau is not standard,
+$d=\pm1$ and the same calculation is one-dimensional. The induction
+starts with $J_1=0$. Summing the contents proves the first formula.
+
+The first row of $(n-h,\mu)$ contributes $\binom{n-h}{2}$; shifting
+the diagram of $\mu$ down by one row decreases its total content by
+$h$. Hence
+\[
+ c(\lambda)=\binom{n-h}{2}+c(\mu)-h,
+\]
+which gives \eqref{eq:transposition-defect}. Finally
+\[
+ -\binom h2\le c(\mu)\le\binom h2.
+\]
+For example, the upper bound follows by writing the content sum as
+$\sum_i\binom{\mu_i}{2}-\sum_j\binom{\mu'_j}{2}$ and bounding the
+first sum by $\binom h2$; transpose the partition for the lower bound.
+Substitution gives the interval in \eqref{eq:transposition-defect}.
+\end{proof}
+
+\begin{theorem}[Canonical signed spectral completion]
+\label{thm:spectral-filter}
+For $n\ge1$ and $0\le k\le n-1$, set
+\begin{align}
+ D_k&=\sum_{h=1}^k\bigl(h(h-1)+1\bigr)
+     =\frac{k^3+2k}{3},\label{eq:filter-degree}\\
+ P_{n,k}(z)&=
+ \prod_{h=1}^k\prod_{a=0}^{h(h-1)}
+ \left(1-\frac{z}{h(n-h+1)+a}\right),\label{eq:filter-polynomial}\\
+ a_{n,k}&=P_{n,k}(\mathsf L_n),\qquad
+ w^{(n,k)}_\sigma=n!\,[\sigma]a_{n,k},\label{eq:filter-weights}\\
+ G_{n,k}(X)&=\sum_{\sigma\in S_n}w^{(n,k)}_\sigma m_\sigma(X).
+ \label{eq:filter-output}
+\end{align}
+Empty products have value one. Then:
+\begin{enumerate}
+\item $G_{n,k}\in\HH_{n,k}$, with rational coefficients.
+\item The weights depend only on cycle type.
+\item A nonzero weight is possible only if $\sigma$ has transposition
+length at most $D_k$, and hence moves at most $2D_k$ points.
+\item All weights, grouped by their nontrivial cycle types, can be
+computed using $2^{O(D_k)}\operatorname{poly}(D_k)+O(n)$ rational
+arithmetic operations. The exponent on $n$ in this statement is
+independent of $k$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+All denominators in \eqref{eq:filter-polynomial} are positive integers:
+$1\le h\le n-1$ implies $h(n-h+1)\ge2h$. Therefore
+$P_{n,k}\in\Q[z]$. Its degree is the sum in
+\eqref{eq:filter-degree}, since
+\[
+ \sum_{h=1}^k(h^2-h+1)
+ =\frac{k(k+1)(2k+1)}6-\frac{k(k+1)}2+k
+ =\frac{k^3+2k}{3}.
+\]
+
+Consider a nontrivial partition with $\lambda_1\ge n-k$, and put
+$h=n-\lambda_1$. Then $1\le h\le k$. By
+Lemma~\ref{lem:transposition-spectrum}, the integer eigenvalue
+$d_\lambda$ belongs to
+\[
+ \{h(n-h+1),h(n-h+1)+1,\ldots,hn\}.
+\]
+This set is exactly the set of roots supplied by the $h$th group of
+factors in \eqref{eq:filter-polynomial}. Hence
+$P_{n,k}(d_\lambda)=0$. On the trivial representation $\lambda=(n)$,
+the eigenvalue is zero and $P_{n,k}(0)=1$.
+
+It follows from Theorem~\ref{thm:fourier-kernel} that the linear
+functional
+\[
+ f\longmapsto\sum_{\sigma\in S_n}[\sigma]a_{n,k}\,f(\sigma)
+\]
+agrees with uniform expectation on $U_k$: it is one on the trivial
+coefficient and zero on every other coefficient space occurring in
+$U_k$. More explicitly, applying a representation $\rho_\lambda$
+to $a_{n,k}$ gives
+$P_{n,k}(d_\lambda)I$, whereas the uniform group average gives the
+identity for the trivial representation and zero for every nontrivial
+one. Thus, for every size-$k$ partial matching $\tau$,
+\[
+ \sum_{\sigma\supseteq\tau}[\sigma]a_{n,k}
+ =\frac{(n-k)!}{n!}.
+\]
+Multiplication by $n!$ proves the required marginals. The augmentation
+also checks the normalization directly:
+\[
+ \sum_\sigma[\sigma]a_{n,k}
+ =\varepsilon(P_{n,k}(\mathsf L_n))=P_{n,k}(0)=1.
+\]
+
+The transposition class sum is central, and so are $\mathsf L_n$ and
+$a_{n,k}$. Their coefficients therefore depend only on conjugacy
+class, equivalently on cycle type. Finally, a polynomial of degree
+$D_k$ in $c_ne-\mathsf K_n$ is a linear combination of products of
+at most $D_k$ transpositions. Every supported permutation has
+transposition length at most $D_k$. The union of the endpoints of
+these transpositions has at most $2D_k$ elements, giving the moved-point
+bound. The coefficient algorithm is proved immediately below.
+\end{proof}
+
+The polynomial annihilation used here is standard spectral filtering;
+we do not claim priority for that general method. The relevant special
+facts are that the required symmetric-group eigenvalues lie in the
+explicit integer intervals \eqref{eq:transposition-defect}, and that
+this produces a degree bound depending only on $k$. The construction
+is exact, and does not use an approximation to a random walk.
+
+\paragraph{Computing the class coefficients without enumerating permutations.}
+Here is a complete verification of the fourth assertion. Write
+\[
+ P_{n,k}(c_n-x)=\sum_{j=0}^{D_k}\beta_jx^j.
+\]
+Its coefficients require $O(D_k^2)$ rational arithmetic operations.
+Let $u_j(\mu)$ be the coefficient of an individual permutation of
+nontrivial cycle type $\mu$ in $\mathsf K_n^j$. Set
+\[
+ u_0(\varnothing)=1,\qquad u_0(\mu)=0\quad(\mu\ne\varnothing).
+\]
+If $\mu$ has $m_\ell$ cycles of length $\ell\ge2$, set
+$m_1=n-\sum_{\ell\ge2}\ell m_\ell$. Multiplication by one
+transposition either joins two cycles or splits one cycle. For a
+fixed permutation of type $\mu$, the transition multiplicities are:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Operation&Resulting cycle lengths&Number of transpositions\\
+\midrule
+Join, $a<b$&$a,b\mapsto a+b$&$ab\,m_am_b$\\
+Join, $a=b$&$a,a\mapsto2a$&$a^2\binom{m_a}{2}$\\
+Split, $a<b$, $a+b=\ell$&$\ell\mapsto a,b$&$\ell m_\ell$\\
+Split, $2a=\ell$&$\ell\mapsto a,a$&$\ell m_\ell/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The join counts choose one endpoint in each of the two cycles. For a
+split into unequal lengths, each starting point of an $\ell$-cycle
+specifies one unordered transposition at cyclic distance $a$; for an
+equal split, this counts each transposition twice. These observations
+prove every entry in the table, including $a=1$ and fixed points.
+
+Let $N(\mu,\nu)$ be the sum of the applicable multiplicities. The exact
+recurrence is
+\begin{equation}\label{eq:cut-join-coefficients}
+ u_{j+1}(\mu)=\sum_\nu N(\mu,\nu)u_j(\nu).
+\end{equation}
+Indeed, the coefficient of $\sigma$ in
+$\mathsf K_n\mathsf K_n^j$ is
+$\sum_t[\,t\sigma\,]\mathsf K_n^j$, where $t$ ranges over
+transpositions. The table groups these terms by the type of
+$t\sigma$. This recurrence concerns the coefficient of each individual
+permutation, not the total mass of its conjugacy class; no additional
+class-size factor is required.
+
+Only valid types moving at most $\min\{n,2D_k\}$ points need be retained;
+types with $|\mu|>n$ are omitted, so $m_1$ is always nonnegative. More
+precisely, $u_j(\mu)=0$ if $|\mu|>2j$, because a product of $j$
+transpositions cannot move more than $2j$ points. Discarding larger
+types in \eqref{eq:cut-join-coefficients} therefore changes no value
+needed through $j=D_k$. The number of partitions of all integers
+$0,\ldots,2D_k$ into parts at least two is at most $2^{2D_k}$, by
+comparison with compositions. Each type has $O(D_k^2)$ possible
+joins and splits. Thus all $D_k$ recurrence steps use at most
+$2^{O(D_k)}\operatorname{poly}(D_k)$ arithmetic operations. Finally,
+\begin{equation}\label{eq:filter-class-coefficients}
+ w^{(n,k)}_\mu=n!\sum_{j=0}^{D_k}\beta_j u_j(\mu).
+\end{equation}
+Computing $n!$ uses $O(n)$ multiplications. The values $m_1=n-|\mu|$
+are handled symbolically or as integers; there is no enumeration of
+$n$ labelled fixed points. This completes the algorithmic claim in
+Theorem~\ref{thm:spectral-filter}.
+
+\begin{remark}[Arithmetic and bit costs]
+The coefficient assertion is already sufficient for the nonuniform
+arithmetic setting used here. It can also be implemented with exact
+rationals. The integers $u_j(\mu)$ are at most $\binom n2^j$, and the
+product of the denominators in \eqref{eq:filter-polynomial} has
+$O(D_k\log(kn+1))$ bits. After multiplication by $n!$, the bit lengths
+remain bounded by a function of $k$ times a polynomial in $n$.
+This observation controls the coefficient computation; it does not
+claim a fixed-parameter circuit for the output sum over labelled
+permutations.
+\end{remark}
+
+\begin{example}[The first window]
+For $k=1$, $D_1=1$ and
+\[
+ a_{n,1}=\frac{3-n}{2}e+\frac1n\mathsf K_n.
+\]
+Hence an explicit completion is
+\begin{align*}
+ G_{n,1}(X)
+ ={}&\frac{n!(3-n)}2\prod_iX_{ii}\\
+ &+(n-1)!\sum_{i<j}X_{ij}X_{ji}
+       \prod_{\ell\notin\{i,j\}}X_{\ell\ell}.
+\end{align*}
+For $i\ne j$, exactly one supported transposition sends $i$ to $j$,
+with weight $(n-1)!$. The fixed-position marginal is
+\[
+ \frac{n!(3-n)}2+\binom{n-1}{2}(n-1)!=(n-1)!.
+\]
+Thus all first marginals are correct. The identity coefficient is
+negative when $n\ge4$.
+\end{example}
+
+\begin{proposition}[Why signed weights are necessary here]
+If a normalized nonnegative measure on permutations is one-wise
+uniform, its expected number of moved points is $n-1$. Consequently
+it cannot be supported on permutations moving at most $2D$ points
+when $n>2D+1$.
+\end{proposition}
+\begin{proof}
+One-wise uniformity gives
+$\Pr[\sigma(i)=i]=1/n$. Summing over $i$ gives an expected fixed-point
+count of one, and therefore an expected moved-point count of $n-1$.
+A nonnegative measure supported on moved counts at most $2D$ has
+expectation at most $2D$.
+\end{proof}
+
+In particular, the bounded-move completion in
+Theorem~\ref{thm:spectral-filter} is intrinsically signed for large
+$n$ at fixed $k$. Signed rational constants are permitted in the
+unrestricted arithmetic and regular cubic models. The theorem does
+not give a monotone completion of the same bounded-move form.
+
+\subsection{Exact rank bounds and the size of the completion space}
+
+The incidence-matrix support elimination from the preceding round can
+use the actual rank rather than the number of equations. Since all
+permutation columns have the same positive column sum, a rational
+linear dependence among supported columns has coefficients summing
+to zero. Subtracting a suitable multiple of such a dependence
+preserves nonnegative weights and removes one supported column.
+Starting with all weights equal to one proves
+\begin{equation}\label{eq:rank-sparse-completion}
+ \eta(n,k)\le O(nR(n,k)).
+\end{equation}
+The construction uses at most $R(n,k)$ permutation monomials; each
+costs $O(n)$ arithmetic operations.
+
+For any feasible weights, including complex weights, fixing one
+$k$-element row set shows that
+\begin{equation}\label{eq:signed-support-bound}
+ |\supp w|\ge(n)_k=\frac{n!}{(n-k)!}.
+\end{equation}
+Every injection from that row set must have the nonzero prescribed
+marginal, and each supported permutation realizes exactly one such
+injection. This is a support lower bound, not an arithmetic-circuit
+lower bound.
+
+\begin{proposition}[Rank scale in the intermediate window]
+\label{prop:rank-asymptotic}
+For $n\ge2k$,
+\begin{equation}\label{eq:rank-sandwich}
+ \binom{n-k}{k}^{\!2}k!
+ \le R(n,k)\le\binom nk^{\!2}k!.
+\end{equation}
+In particular, if $k=o(\sqrt n)$, then
+\[
+ R(n,k)=(1+o(1))\binom nk^2k!.
+\]
+\end{proposition}
+\begin{proof}
+The upper bound is the number of rows of $A_k$. For the lower bound,
+retain only shapes $\lambda=(n-k,\mu)$ with $\mu\vdash k$ in
+\eqref{eq:response-rank}. For every standard tableau of shape $\mu$,
+choose its $k$ labels from $\{k+1,\ldots,n\}$, place them in the
+same relative order, and fill the first row increasingly with the
+remaining labels. The first $k$ labels are all in the first row.
+Since $\mu_1\le k$, every comparison between the first and second
+rows is therefore satisfied. This constructs
+$\binom{n-k}{k}f^\mu$ distinct standard tableaux of shape
+$(n-k,\mu)$. Thus
+\[
+ R(n,k)\ge\binom{n-k}{k}^{\!2}
+            \sum_{\mu\vdash k}(f^\mu)^2
+ =\binom{n-k}{k}^{\!2}k!.
+\]
+The ratio of the lower bound to the upper bound is
+\[
+ \prod_{j=0}^{k-1}\left(1-\frac{k}{n-j}\right)^2,
+\]
+which tends to one when $k^2/n\to0$.
+\end{proof}
+
+Consequently the exact rank does not improve the asymptotic sparse
+construction at $k=\lceil\log n\rceil$. Its value is structural
+precision, not a new small-circuit algorithm.
+
+\begin{proposition}[A Catalan-dimensional near-terminal fiber]
+For $n\ge3$,
+\begin{equation}\label{eq:catalan-fiber}
+ \dim\HH_{n,n-3}=\frac1{n+1}\binom{2n}n.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The kernel shapes are exactly those with first row at most two.
+Transposing them gives the two-row shapes $(n-a,a)$,
+$0\le a\le\lfloor n/2\rfloor$. The hook formula yields
+\[
+ f^{(n-a,a)}=\binom na-\binom n{a-1}.
+\]
+Write $d_a=\binom na-\binom n{a-1}$, with binomial coefficients
+outside $[0,n]$ equal to zero. Then $d_{n+1-a}=-d_a$, and Vandermonde's
+identity gives
+\[
+ \sum_{a=0}^{n+1}d_a^2
+ =2\binom{2n}n-2\binom{2n}{n-1}
+ =\frac2{n+1}\binom{2n}n.
+\]
+Taking half the symmetric sum proves \eqref{eq:catalan-fiber}.
+\end{proof}
+
+Thus dropping from order $n-2$ to order $n-3$ enlarges the affine
+completion dimension from one to a Catalan number. The recovery
+results in the next section nevertheless reconstruct permanent from
+any such completion using a constant number of substitutions. Large
+fiber dimension does not imply low completion cost.
+
+\subsection{Symbolic powers and cheap generators of the entire kernel}
+
+Let $I_2$ be the prime ideal generated by the $2\times2$ minors of the
+generic matrix. The symbolic power is
+$I_2^{(q)}=I_2^q\C[X]_{I_2}\cap\C[X]$.
+
+\begin{proposition}[Geometric form of the response kernel]
+\label{prop:symbolic-kernel}
+In characteristic zero,
+\begin{equation}\label{eq:symbolic-kernel}
+ \ker A_k=\D_n\cap I_2^{(k+1)}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The characteristic-zero differential form of the Zariski--Nagata
+theorem says that a polynomial lies in $I_2^{(k+1)}$ precisely when
+all its partial derivatives of order at most $k$ vanish on the
+rank-at-most-one variety; see \cite[Theorem~1.1]{Sullivant2008}.
+Within $\D_n$, the derivative of a permutation monomial is zero unless
+the derivative indices form a partial matching. At $uv^{\mathsf T}$,
+a surviving derivative of order $h$ is the corresponding coefficient
+marginal times
+\[
+ \prod_{i\notin\operatorname{dom}\tau}u_i
+ \prod_{j\notin\operatorname{im}\tau}v_j.
+\]
+Therefore the differential condition is exactly the zero-marginal
+condition defining $\ker A_k$.
+
+The symbolic, rather than ordinary, power can also be seen on the
+chart $X_{11}\ne0$. Set
+\[
+ T_{ij}=X_{ij}-X_{i1}X_{1j}/X_{11}\quad(i,j>1).
+\]
+Here $I_2$ becomes the ideal $(T_{ij})$. Vanishing of the prescribed
+jets means that the expansion has no term of total $T$-degree at most
+$k$. Contracting the resulting localized ideal gives the symbolic
+power. Polynomial derivative identities extend from this dense
+smooth chart to the entire rank-one variety.
+\end{proof}
+
+The standard-bitableaux description of determinantal symbolic powers
+\cite[\S4]{BrunsConca2001} says that a product $\Delta$ of minors of
+sizes $s_1,\ldots,s_b$ belongs to $I_t^{(q)}$ exactly when
+\[
+ \gamma_t(\Delta):=\sum_{a=1}^b(s_a-t+1)_+\ge q,
+\]
+and that the standard products satisfying this condition form a basis.
+The Schur-functor convention used here indexes the degree-$n$ components
+of $I_2^{(k+1)}$ by $n-\lambda_1\ge k+1$, consistently with
+Theorem~\ref{thm:fourier-kernel}. Some standard-monomial conventions
+transpose the partitions when recording minor sizes.
+
+\begin{proposition}[Determinant-product generators]
+\label{prop:block-determinant-kernel}
+Let $0\le k\le n-2$ and $b=n-k-1$. Then $\ker A_k$ is spanned by
+\begin{equation}\label{eq:block-determinant-generators}
+ \prod_{a=1}^{b}\det X[R_a,C_a],
+\end{equation}
+where $(R_a)_{a=1}^b$ and $(C_a)_{a=1}^b$ partition $[n]$ into nonempty
+blocks with $|R_a|=|C_a|$. Each generator has a polynomial-size circuit
+and at most $(k+2)!$ terms in its determinant expansion.
+\end{proposition}
+\begin{proof}
+First fix a partial matching on $h\le k$ rows. A term compatible with
+\eqref{eq:block-determinant-generators} sends each $R_a$ to $C_a$.
+At least $n-h\ge b+1$ rows remain unfixed. Some block therefore has
+at least two free rows, and swapping their assigned columns pairs
+extensions with opposite determinant signs. Every prescribed marginal
+is zero, proving membership.
+
+For spanning, use Proposition~\ref{prop:symbolic-kernel} and the
+standard-bitableaux basis just stated. Each minor product is
+multihomogeneous in the row and column degrees. To obtain the
+$(1,\ldots,1)$ weight in each, its row sets must partition $[n]$ and
+so must its column sets. If it has $b'$ factors, its degree is $n$ and
+\[
+ \gamma_2(\Delta)=\sum_a(s_a-1)=n-b'.
+\]
+Membership in $I_2^{(k+1)}$ gives $b'\le b$. Whenever $b'<b$, some
+minor has size at least two. Expanding that minor along one row
+expresses it as a signed sum of a $1\times1$ minor times a minor of
+one smaller size; this increases the number of factors by one and
+preserves the row and column partitions. Repeating gives the span in
+\eqref{eq:block-determinant-generators}.
+
+Each factor is a determinant of size at most $n$, so standard
+division-free determinant circuits and multiplication of the factors
+give a polynomial-size circuit. Its expanded term count is
+$\prod_as_a!$. The inequality
+\[
+ (u+1)!(v+1)!\le(u+v+1)!,\qquad u,v\ge0,
+\]
+iterated with $\sum_a(s_a-1)=n-b=k+1$, gives
+$\prod_as_a!\le(k+2)!$.
+\end{proof}
+
+The same spanning description follows from the column
+antisymmetrizers in \cite[\S3.4.4]{KLP2017}. It is a useful limit on
+what an ideal-membership argument can accomplish: every individual
+kernel generator is cheap, while a general linear combination may
+need exponentially many coefficients. These generators do not give
+a small shared decomposition of an arbitrary residual
+$g-\per_n$, and therefore do not by themselves bound $\eta(n,k)$.

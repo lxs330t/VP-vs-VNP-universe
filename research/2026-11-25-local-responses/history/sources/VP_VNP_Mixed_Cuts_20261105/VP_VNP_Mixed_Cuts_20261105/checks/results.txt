@@ -1,0 +1,23 @@
+FINITE VERIFICATION FOR THE MIXED BALANCED-CUT REPORT
+Python 3.12.14; NumPy 2.3.5; SymPy 1.14.0
+All checks use exact integer arrays or symbolic algebra; RNG seeds only select fixed integer examples.
+PASS 1: K2,2, n=2: all 6 oriented balanced cuts have exact rank 2^boundary.
+  (0, 1): boundary=2, rank=4
+  (0, 2): boundary=2, rank=4
+  (0, 3): boundary=4, rank=16
+  (1, 2): boundary=4, rank=16
+  (1, 3): boundary=2, rank=4
+  (2, 3): boundary=2, rank=4
+PASS 2: GHZ_16 on 3 cells maps exactly to 4 independent EPR_2 states (16 support terms).
+  Two edge-disjoint paths fuse exactly to GHZ_4 on all 3 terminal cells (4 support terms).
+  Hamming case k=4, S=(0, 1), T=(0, 2): distance=2, terms=16, exact reconstruction.
+  Hamming case k=5, S=(0, 1), T=(0, 1, 2): distance=1, terms=4, exact reconstruction.
+  Hamming case k=5, S=(0, 1, 2), T=(0, 3, 4): distance=4, terms=256, exact reconstruction.
+PASS 3: all 3 signed-integer moved-mode cases reconstruct exactly; 276 target-cut atoms checked.
+PASS 4: both Baily syzygies vanish symbolically; all 3 individual pole coefficients are nonzero but cancel exactly.
+  The sum is exactly Xi + t*(p12*p34+p13*p24+p23*p14); no rank claim for Xi was numerically inferred.
+PASS 5: exhaustive legal-rectangle maxima over all 6 cuts are [4, 4, 1, 1, 4, 4], exactly N/2^boundary.
+  Exact leakage inequality checked on 110976 row/column supports of sizes 1 or 2 and 192 dense signed-integer atoms.
+  All 192 projected-atom flattenings also passed exact rational-rank bounds.
+ALL FINITE CHECKS PASSED.
+These checks validate finite identities and instances, not the general rank lower bounds or VP versus VNP.

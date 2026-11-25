@@ -1,0 +1,98 @@
+\section{第三项精确计算：标签不变提升与一般修正空间}
+
+本节假设每个顶点的度数为 $2$ 或 $3$，$n\ge3$。令 $G=(S_n)^V$ 独立置换各顶点的全部关联标签，而不改变边顺序。全中心化张量空间按顶点是 $\bigotimes_uU_n^{\otimes\deg u}$。由 \eqref{eq:localinvariant}，
+\begin{equation}\label{eq:globalinvariant}
+(\mathcal H^\circ_{H,n})^G=\C\mathbf T^\circ_{H,n}.
+\end{equation}
+
+\begin{theorem}[不变提升的精确最优状态成本]\label{thm:invariant}
+\begin{equation}\label{eq:invariantpath}
+\min_{\substack{\comm q=T^\circ_{H,n}\\gq=q\ (g\in G)}}\rR(q)=\Path_H(n-1).
+\end{equation}
+对原始未中心化目标的标签不变提升，也有下界 $\rR(q)\ge\Path_H(n-1)$，但这里不声称该下界为等号。
+\end{theorem}
+\begin{proof}
+若 $q$ 尚未中心化，先逐字母施加 $Q$；秩不增，输出仍为 $T^\circ$。按顺序分解，其系数张量为 $a_\pi\in\mathcal H^\circ$。因为 $G$ 不改变顺序，每个 $a_\pi$ 都不变，故
+\[
+a_\pi=c_\pi\mathbf T^\circ,\qquad\sum_\pi c_\pi=1.
+\]
+对 $S\subseteq E$，令 $C_S$ 的行是 $S$ 的排列、列是补集的排列，
+\[
+C_S(\sigma,\tau)=c_{\sigma\tau}.
+\]
+重新排列前后缀矩阵的行列指标，有严格恒等式
+\begin{equation}\label{eq:kronecker}
+M_S(q)=C_S\otimes\Flat_S(\mathbf T^\circ).
+\end{equation}
+每个不在边界的顶点在此展开中贡献非零单侧向量，秩为 $1$；每个边界顶点贡献 \eqref{eq:localrank} 中的矩阵或 $Q_n$，秩为 $n-1$。所以
+\begin{equation}\label{eq:rankfactor}
+\rho_S(q)=(n-1)^{b(S)}\rank C_S,
+\qquad\rR(q)=\sum_S(n-1)^{b(S)}\rank C_S.
+\end{equation}
+选择 $c_\pi\ne0$。同一条顺序的每个前缀矩阵 $C_{S_j(\pi)}$ 都含非零条目 $c_\pi$，故
+\[
+\rR(q)\ge\sum_j(n-1)^{b(S_j(\pi))}\ge\Path_H(n-1).
+\]
+反方向，取最佳固定顺序，令其系数张量为 $\mathbf T^\circ$，其余顺序为零，即达到等号。对未中心化目标先中心化便得到所述下界。
+\end{proof}
+
+这一定理允许 $T^\circ$ 的完整支撑、任意复数以及顺序间抵消。它不需要每个词满足原始标签一致性。因此它与定理 \ref{thm:legal} 是两个不同方向的限制：仅有许多顺序不够；仅允许标签不变的非法修正也不够。对扩张图，两类成本都是 $n^{\Omega(k)}$。
+
+\subsection{一般提升的所有自由度，现在可以精确拆开}
+
+对任意全中心化的精确提升，按顺序写系数张量 $a_\pi$，满足 $\sum_\pi a_\pi=\mathbf T^\circ$。令
+\[
+c_\pi=\frac{\langle\mathbf T^\circ,a_\pi\rangle}{\|\mathbf T^\circ\|^2},\qquad
+z_\pi=a_\pi-c_\pi\mathbf T^\circ.
+\]
+由 \eqref{eq:globalinvariant}，这是各顺序张量的 Reynolds 不变/非不变分解。全部输出条件\emph{等价于}
+\begin{equation}\label{eq:canonicalfiber}
+\sum_\pi c_\pi=1,\qquad
+\langle\mathbf T^\circ,z_\pi\rangle=0\ (\forall\pi),\qquad
+\sum_\pi z_\pi=0.
+\end{equation}
+反方向也直接成立：任意满足这三行的张量族，其总和就是 $\mathbf T^\circ$。
+
+这不是另一条未经证明的覆盖条件，而是整个提升纤维的准确分解。一般小状态提升若存在，必须利用非不变的 $z_\pi$ 同时压低全部 $M_S$ 的秩。只知道 \eqref{eq:canonicalfiber} 当然不够：这些张量还必须由 \eqref{eq:transfer} 中同一组转移矩阵产生。
+
+\subsection{为什么不能直接平均掉这些修正}
+
+记轨道线性维数
+\[
+o(q)=\dim\Span\{gq:g\in G\}.
+\]
+Reynolds 平均 $\mathcal R_Gq$ 位于这个空间，是至多 $o(q)$ 个轨道元素的线性组合。标签重标号不改变任何 Hankel 秩，由次可加性及定理 \ref{thm:invariant}，
+\begin{equation}\label{eq:orbittradeoff}
+\Path_H(n-1)\le\rR(\mathcal R_Gq)\le o(q)\rR(q).
+\end{equation}
+这只是一条权衡，不能自动给 $\rR(q)$ 下界。
+
+\begin{example}[全中心化模型中的廉价大轨道零恒等式]
+固定完整赋值 $\phi$ 和两个不同顺序 $\pi,\sigma$。令
+\[
+\ell_e^\phi(X)=\sum_{a,b}(u_{\phi(u)})_a(u_{\phi(v)})_b X^{(e)}_{a,b},\qquad e=uv,
+\]
+并置
+\[
+z_\phi=\ell_{\pi_1}^\phi\cdots\ell_{\pi_k}^\phi
+-\ell_{\sigma_1}^\phi\cdots\ell_{\sigma_k}^\phi.
+\]
+这是实际的两条路径 ABP，$\comm z_\phi=0$，$\rR(z_\phi)\le2(k+1)$，输入线性形式的联合算术成本为 $O(kn^2)$。然而三价情形下
+\begin{equation}\label{eq:largeorbit}
+o(z_\phi)=n^{|V|}.
+\end{equation}
+\end{example}
+\begin{proof}
+局部向量 $u_a^{\otimes3}$ 的 Gram 矩阵条目为 $(\delta_{ab}-1/n)^3$。其常数模特征值为 $(n-1)(n-2)/n^2$，标准模特征值为 $1-3/n+3/n^2$，均为正。故这些 $n$ 个向量独立。逐顶点张量化后，$n^{|V|}$ 个完整赋值向量独立。两个不同顺序是不同的直和分量，将向量送到它们之差仍为单射，而顶点置换轨道恰好遍历全部赋值。
+\end{proof}
+该例反驳“小状态自动有小轨道”。它不是原目标的小电路，也不反驳某个输出可能另有廉价不变表示；零输出当然可以另选零表示。
+
+此外，在一个固定顺序的全中心化系数张量空间上，$\mathcal R_G$ 虽为秩一投影，
+\[
+\mathcal R_G=\frac{|\mathbf T^\circ\rangle\langle\mathbf T^\circ|}{\|\mathbf T^\circ\|^2},
+\]
+但沿边切分 $S|S^c$ 的算子 Schmidt 秩恰为
+\begin{equation}\label{eq:projectorosr}
+\OSR_S(\mathcal R_G)=(n-1)^{2b(S)}.
+\end{equation}
+证明是将 $\mathbf T^\circ$ 写成 Schmidt 秩 $r=(n-1)^{b(S)}$ 的分解：其外积包含两侧各 $r^2$ 个独立矩阵单位。故“不变空间只有一维”不等于能廉价生成该基或应用此投影。图代数与 connection matrix 的维数刻画 \cite{Lovasz} 也不提供这类算术生成成本保证。

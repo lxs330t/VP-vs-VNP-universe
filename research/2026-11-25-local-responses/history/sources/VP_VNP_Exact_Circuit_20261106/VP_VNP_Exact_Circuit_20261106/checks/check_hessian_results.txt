@@ -1,0 +1,3 @@
+cycle4 {'N': 16, 'rank_all_ones': 12, 'rank_cycle_point': 16, 'rank_cycle_principal': 16} PASS
+cycle6_chord3_K33 {'N': 36, 'rank_all_ones': 27, 'rank_cycle_point': 30, 'rank_cycle_principal': 24} PASS
+cycle4_tail {'N': 20, 'rank_all_ones': 14, 'rank_cycle_point': 18, 'rank_cycle_principal': 16} PASS

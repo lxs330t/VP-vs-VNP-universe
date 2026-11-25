@@ -1,0 +1,2642 @@
+[
+  {
+    "id": "R01/M1",
+    "round": "R01",
+    "original_id": "M1",
+    "original_status": "exact_reformulation",
+    "source_ledger": "03_PROOFS/R01/CLAIM_LEDGER.json",
+    "statement": "Unbounded degree Gram/multiplicity kernels exactly separate points outside Zariski closure C",
+    "original_record": {
+      "id": "M1",
+      "status": "exact_reformulation",
+      "hypotheses": "C is a GL-stable cone covered by polynomial parameter maps with full-support measures",
+      "conclusion": "Unbounded degree Gram/multiplicity kernels exactly separate points outside Zariski closure C",
+      "range": "all finite N,d,s,D; existential unbounded D",
+      "dependencies": "positivity, graded vanishing ideal, Schur lemma",
+      "lower_bound": "border complexity; no efficient algorithm asserted"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R01/M2",
+    "round": "R01",
+    "original_id": "M2",
+    "original_status": "standard_universal_normal_form_reconstructed",
+    "source_ledger": "03_PROOFS/R01/CLAIM_LEDGER.json",
+    "statement": "Single triangular straight-line map covers all topologies and reuse; r=(2m+1)N+(m+1)^2; parameterdegree<=2^(m+1)-1",
+    "original_record": {
+      "id": "M2",
+      "status": "standard_universal_normal_form_reconstructed",
+      "hypotheses": "At most m nonscalar multiplication gates; all affine operations free; arbitrary complex constants",
+      "conclusion": "Single triangular straight-line map covers all topologies and reuse; r=(2m+1)N+(m+1)^2; parameterdegree<=2^(m+1)-1",
+      "range": "all finite N,m; degree-d projection is a safe enlarged model",
+      "dependencies": "collapse affine subcircuits between topologically ordered products",
+      "lower_bound": "polynomial-family VP equivalence; no lower bound from normal form alone"
+    },
+    "current_note": "Valid coarse normal form. R02 later gives same-budget centered parameter degree 2d-1."
+  },
+  {
+    "id": "R01/G1",
+    "round": "R01",
+    "original_id": "G1",
+    "original_status": "proved_exact_dictionary",
+    "source_ledger": "03_PROOFS/R01/CLAIM_LEDGER.json",
+    "statement": "Joint frontier copy-degree sum d_v k_v=dD; exact Bargmann/Hermite gluing",
+    "original_record": {
+      "id": "G1",
+      "status": "proved_exact_dictionary",
+      "hypotheses": "Positive-degree homogeneous arithmetic DAG with shared parameter labels",
+      "conclusion": "Joint frontier copy-degree sum d_v k_v=dD; exact Bargmann/Hermite gluing",
+      "range": "all such finite DAGs",
+      "dependencies": "binomial/polynomial multiplication, Gaussian orthogonality",
+      "lower_bound": "dictionary only; no new equation from change of basis"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R01/D1",
+    "round": "R01",
+    "original_id": "D1",
+    "original_status": "classical_secant_lemma_reconstructed",
+    "source_ledger": "03_PROOFS/R01/CLAIM_LEDGER.json",
+    "statement": "s>=D(ell(d)+1)-1 implies full coefficient-degree-D span",
+    "original_record": {
+      "id": "D1",
+      "status": "classical_secant_lemma_reconstructed",
+      "hypotheses": "Free linear inputs, binary internal gate cost",
+      "conclusion": "s>=D(ell(d)+1)-1 implies full coefficient-degree-D span",
+      "range": "all N,d,D",
+      "dependencies": "polarization and repeated powering",
+      "lower_bound": "necessary copy-degree growth for exact-certificate approach"
+    },
+    "current_note": "This row counts binary internal gates including additions; do not substitute its threshold into MC or mu without conversion."
+  },
+  {
+    "id": "R01/D2",
+    "round": "R01",
+    "original_id": "D2",
+    "original_status": "standard_dimension_argument",
+    "source_ledger": "03_PROOFS/R01/CLAIM_LEDGER.json",
+    "statement": "rank<=binom(r+LD,r); ambient larger implies exact kernel",
+    "original_record": {
+      "id": "D2",
+      "status": "standard_dimension_argument",
+      "hypotheses": "Universal polynomial map with r parameters and degree L covers circuit outputs",
+      "conclusion": "rank<=binom(r+LD,r); ambient larger implies exact kernel",
+      "range": "D=r suffices if M>e(L+1)r",
+      "dependencies": "Raz universal maps and monomial counting",
+      "lower_bound": "generic separation; explicit permanent overlap remains open"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R01/H1",
+    "round": "R01",
+    "original_id": "H1",
+    "original_status": "known_bound_reproved",
+    "source_ledger": "03_PROOFS/R01/CLAIM_LEDGER.json",
+    "statement": "rank Hessian<=2m; MC(per_n)>=ceil(n^2/2)",
+    "original_record": {
+      "id": "H1",
+      "status": "known_bound_reproved",
+      "hypotheses": "Arbitrary division-free DAG with m nonscalar products; free affine operations",
+      "conclusion": "rank Hessian<=2m; MC(per_n)>=ceil(n^2/2)",
+      "range": "all n>=2",
+      "dependencies": "reverse sensitivities and permanent Hessian at ones",
+      "lower_bound": "polynomial strength, not new"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R01/N1",
+    "round": "R01",
+    "original_id": "N1",
+    "original_status": "exact_no_go",
+    "source_ledger": "03_PROOFS/R01/CLAIM_LEDGER.json",
+    "statement": "Full two-copy twirls equal; all pair-additive invariant probes on D copies equal",
+    "original_record": {
+      "id": "N1",
+      "status": "exact_no_go",
+      "hypotheses": "normalized det_n,per_n; full variable group U(n^2)",
+      "conclusion": "Full two-copy twirls equal; all pair-additive invariant probes on D copies equal",
+      "range": "all n and D",
+      "dependencies": "flat k-particle RDMs and Schur-Weyl double cosets",
+      "lower_bound": "pair-additive probes cannot separate permanent once determinant is allowed"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R01/W1",
+    "round": "R01",
+    "original_id": "W1",
+    "original_status": "explicit_restricted_model_realization",
+    "source_ledger": "03_PROOFS/R01/CLAIM_LEDGER.json",
+    "statement": "A=P140(O+2Q-3984I)/768 rank5, expectation=(2985984/7)|J|^2||p||^2",
+    "original_record": {
+      "id": "W1",
+      "status": "explicit_restricted_model_realization",
+      "hypotheses": "Binary quartic Waring rank<=2; d=D=4",
+      "conclusion": "A=P140(O+2Q-3984I)/768 rank5, expectation=(2985984/7)|J|^2||p||^2",
+      "range": "all complex binary quartics; q value1/7",
+      "dependencies": "classical catalecticant J; exact70D and independent Riesz proof",
+      "lower_bound": "restricted Waring only; violated by a two-product DAG"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R01/C2",
+    "round": "R01",
+    "original_id": "C2",
+    "original_status": "complete_finite_general_cost_model",
+    "source_ledger": "03_PROOFS/R01/CLAIM_LEDGER.json",
+    "statement": "Exactly quadratic squares; T=Jac(p,HessDet p); TdagT=14400 P_(9,3)",
+    "original_record": {
+      "id": "C2",
+      "status": "complete_finite_general_cost_model",
+      "hypotheses": "Binary quartic degree component; <=2 nonscalar products; arbitrary free additions/constants/reuse/cancellation",
+      "conclusion": "Exactly quadratic squares; T=Jac(p,HessDet p); TdagT=14400 P_(9,3)",
+      "range": "all binary quartics; x^4+y^4 normalizedvalue1/5 and exactMC3",
+      "dependencies": "all-topology classification; classical binary covariant; independent35D checks",
+      "lower_bound": "true finite arithmetic-cost lower bound; no new asymptotic result"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R01/OPEN",
+    "round": "R01",
+    "original_id": "OPEN",
+    "original_status": "unproved",
+    "source_ledger": "03_PROOFS/R01/CLAIM_LEDGER.json",
+    "statement": "A common cost-indexed multiplicity restriction and explicit permanent nonvanishing",
+    "original_record": {
+      "id": "OPEN",
+      "status": "unproved",
+      "hypotheses": "General circuits with all polynomial size budgets, growing N=n^2,d=n,D",
+      "conclusion": "A common cost-indexed multiplicity restriction and explicit permanent nonvanishing",
+      "range": "every fixed exponent k, infinitely many n",
+      "dependencies": "new operation-compatible structural upper bound",
+      "lower_bound": "would suffice for VP!=VNP; not established"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R02/R2-01",
+    "round": "R02",
+    "original_id": "R2-01",
+    "original_status": "Proved; independent audit",
+    "source_ledger": "03_PROOFS/R02/CLAIM_LEDGER.tsv",
+    "statement": "Same-budget centered circuit normal form",
+    "original_record": {
+      "ID": "R2-01",
+      "Claim": "Same-budget centered circuit normal form",
+      "Status": "Proved; independent audit",
+      "Range / dependencies": "C; arbitrary free affine operations; m products",
+      "Actual consequence": "Exact all-topology model",
+      "Limitation / priority": "Elementary; no novelty asserted"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R02/R2-02",
+    "round": "R02",
+    "original_id": "R2-02",
+    "original_status": "Proved",
+    "source_ledger": "03_PROOFS/R02/CLAIM_LEDGER.tsv",
+    "statement": "Projected image exactly covers all degree-d components",
+    "original_record": {
+      "ID": "R2-02",
+      "Claim": "Projected image exactly covers all degree-d components",
+      "Status": "Proved",
+      "Range / dependencies": "d>=2",
+      "Actual consequence": "Safe supermodel for homogeneous outputs",
+      "Limitation / priority": "Projected membership is not same-budget implementation"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R02/R2-03",
+    "round": "R02",
+    "original_id": "R2-03",
+    "original_status": "Proved; exact checks",
+    "source_ledger": "03_PROOFS/R02/CLAIM_LEDGER.tsv",
+    "statement": "Parameter tridegree (d,d-2,1), total 2d-1",
+    "original_record": {
+      "ID": "R2-03",
+      "Claim": "Parameter tridegree (d,d-2,1), total 2d-1",
+      "Status": "Proved; exact checks",
+      "Range / dependencies": "All m,N,d>=2",
+      "Actual consequence": "Low-degree universal polynomial map",
+      "Limitation / priority": "Does not supply an explicit hard target"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R02/R2-04",
+    "round": "R02",
+    "original_id": "R2-04",
+    "original_status": "Proved",
+    "source_ledger": "03_PROOFS/R02/CLAIM_LEDGER.tsv",
+    "statement": "Joint coefficient recursion and common-parameter fusion",
+    "original_record": {
+      "ID": "R2-04",
+      "Claim": "Joint coefficient recursion and common-parameter fusion",
+      "Status": "Proved",
+      "Range / dependencies": "All demands with total physical degree<=dD",
+      "Actual consequence": "Exact reuse and cancellation",
+      "Limitation / priority": "No efficient dimension bound established"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R02/R2-05",
+    "round": "R02",
+    "original_id": "R2-05",
+    "original_status": "Proved",
+    "source_ledger": "03_PROOFS/R02/CLAIM_LEDGER.tsv",
+    "statement": "Full gate matrix rank<=2 iff centered local multiplication",
+    "original_record": {
+      "ID": "R2-05",
+      "Claim": "Full gate matrix rank<=2 iff centered local multiplication",
+      "Status": "Proved",
+      "Range / dependencies": "Complex homogeneous quadratic in (x,z_<i)",
+      "Actual consequence": "Exact tower model; local S222 annihilator",
+      "Limitation / priority": "Local gate copies differ from final output copies"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R02/R2-06",
+    "round": "R02",
+    "original_id": "R2-06",
+    "original_status": "Proved; symbolic rational checks",
+    "source_ledger": "03_PROOFS/R02/CLAIM_LEDGER.tsv",
+    "statement": "AA^T-4qS=DD^T and rank S<=2",
+    "original_record": {
+      "ID": "R2-06",
+      "Claim": "AA^T-4qS=DD^T and rank S<=2",
+      "Status": "Proved; symbolic rational checks",
+      "Range / dependencies": "Same L,M,b,e at each gate",
+      "Actual consequence": "Concrete necessary cofactor compatibility",
+      "Limitation / priority": "Not by itself a characterization or output-only equation"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R02/R2-07",
+    "round": "R02",
+    "original_id": "R2-07",
+    "original_status": "Proved including converse",
+    "source_ledger": "03_PROOFS/R02/CLAIM_LEDGER.tsv",
+    "statement": "Exact projected cubic flag characterization",
+    "original_record": {
+      "ID": "R2-07",
+      "Claim": "Exact projected cubic flag characterization",
+      "Status": "Proved including converse",
+      "Range / dependencies": "All m,N; degree 3",
+      "Actual consequence": "C_t lies in tail-port span",
+      "Limitation / priority": "Fixed degree cannot alone yield VP separation"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R02/R2-08",
+    "round": "R02",
+    "original_id": "R2-08",
+    "original_status": "Proved; triple independent derivation",
+    "source_ledger": "03_PROOFS/R02/CLAIM_LEDGER.tsv",
+    "statement": "All prefix ideal powers p_d in I_s^r_s",
+    "original_record": {
+      "ID": "R2-08",
+      "Claim": "All prefix ideal powers p_d in I_s^r_s",
+      "Status": "Proved; triple independent derivation",
+      "Range / dependencies": "1<=s<=m, d>=2",
+      "Actual consequence": "Valid all-circuit necessary constraints",
+      "Limitation / priority": "Uncosted ideal relaxation saturates polynomially"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R02/R2-09",
+    "round": "R02",
+    "original_id": "R2-09",
+    "original_status": "Proved; independent audit",
+    "source_ledger": "03_PROOFS/R02/CLAIM_LEDGER.tsv",
+    "statement": "MC(p)>=s_split2(p)+ceil(log2 d)-1",
+    "original_record": {
+      "ID": "R2-09",
+      "Claim": "MC(p)>=s_split2(p)+ceil(log2 d)-1",
+      "Status": "Proved; independent audit",
+      "Range / dependencies": "Nonzero homogeneous p, d>=2",
+      "Actual consequence": "Direct general-MC bound without homogenization factor",
+      "Limitation / priority": "Novelty not established; no complexity record asserted"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R02/R2-10",
+    "round": "R02",
+    "original_id": "R2-10",
+    "original_status": "Derived from R2-09 and BKW set-multilinearization",
+    "source_ledger": "03_PROOFS/R02/CLAIM_LEDGER.tsv",
+    "statement": "R_(d-2,1,1)<=d(d-1)(L-ceil(log2d)+1)",
+    "original_record": {
+      "ID": "R2-10",
+      "Claim": "R_(d-2,1,1)<=d(d-1)(L-ceil(log2d)+1)",
+      "Status": "Derived from R2-09 and BKW set-multilinearization",
+      "Range / dependencies": "d>=3, tensor polynomial",
+      "Actual consequence": "Stronger than displayed combined relation in inspected BKW versions",
+      "Limitation / priority": "Wider prior art not exhausted"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R02/R2-11",
+    "round": "R02",
+    "original_id": "R2-11",
+    "original_status": "Proved",
+    "source_ledger": "03_PROOFS/R02/CLAIM_LEDGER.tsv",
+    "statement": "Every form passes prefix flags at Q_N+ceil(log2d)-1",
+    "original_record": {
+      "ID": "R2-11",
+      "Claim": "Every form passes prefix flags at Q_N+ceil(log2d)-1",
+      "Status": "Proved",
+      "Range / dependencies": "Q_N=C(N+1,2)",
+      "Actual consequence": "Universal polynomial-budget saturation",
+      "Limitation / priority": "Not a circuit upper bound"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R02/R2-12",
+    "round": "R02",
+    "original_id": "R2-12",
+    "original_status": "Proved; explicit Walsh basis",
+    "source_ledger": "03_PROOFS/R02/CLAIM_LEDGER.tsv",
+    "statement": "Permanent passes flags at C(n,2)+ceil(log2n)",
+    "original_record": {
+      "ID": "R2-12",
+      "Claim": "Permanent passes flags at C(n,2)+ceil(log2n)",
+      "Status": "Proved; explicit Walsh basis",
+      "Range / dependencies": "n>=2; ideal memberships alone",
+      "Actual consequence": "Permanent-specific quadratic saturation",
+      "Limitation / priority": "Extra essential-variable ports still O(n²); no MC upper bound"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R02/R2-13",
+    "round": "R02",
+    "original_id": "R2-13",
+    "original_status": "Proved by dimension",
+    "source_ledger": "03_PROOFS/R02/CLAIM_LEDGER.tsv",
+    "statement": "Generic N=d=8 false positives at m=38",
+    "original_record": {
+      "ID": "R2-13",
+      "Claim": "Generic N=d=8 false positives at m=38",
+      "Status": "Proved by dimension",
+      "Range / dependencies": "Actual image dim<=2052 vs W dim6435",
+      "Actual consequence": "Strict loss in full ideal-flag relaxation",
+      "Limitation / priority": "Nonexplicit counting example"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R02/R2-14",
+    "round": "R02",
+    "original_id": "R2-14",
+    "original_status": "Proved; independent audit",
+    "source_ledger": "03_PROOFS/R02/CLAIM_LEDGER.tsv",
+    "statement": "Minimum annihilator copy-locality equals least equation degree",
+    "original_record": {
+      "ID": "R2-14",
+      "Claim": "Minimum annihilator copy-locality equals least equation degree",
+      "Status": "Proved; independent audit",
+      "Range / dependencies": "Complex closed cone containing nonzero point; D>=a(X)",
+      "Actual consequence": "Exact function/operator resource correspondence",
+      "Limitation / priority": "Does not bound description length; zero-expectation variant needs more hypotheses"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R02/R2-15",
+    "round": "R02",
+    "original_id": "R2-15",
+    "original_status": "Proved; independent audits",
+    "source_ledger": "03_PROOFS/R02/CLAIM_LEDGER.tsv",
+    "statement": "No r-local universal annihilator when m>=r ell(d)",
+    "original_record": {
+      "ID": "R2-15",
+      "Claim": "No r-local universal annihilator when m>=r ell(d)",
+      "Status": "Proved; independent audits",
+      "Range / dependencies": "D>=r; full complex circuit class",
+      "Actual consequence": "Bounded-word ansatz cannot be rescued by larger D",
+      "Limitation / priority": "Global projectors must be charged separately; approximate witnesses not excluded"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R02/R2-16",
+    "round": "R02",
+    "original_id": "R2-16",
+    "original_status": "Proved",
+    "source_ledger": "03_PROOFS/R02/CLAIM_LEDGER.tsv",
+    "statement": "Balanced length-r oscillator words touch<=r colors",
+    "original_record": {
+      "ID": "R2-16",
+      "Claim": "Balanced length-r oscillator words touch<=r colors",
+      "Status": "Proved",
+      "Range / dependencies": "Equal occupation projection; balanced color graph",
+      "Actual consequence": "Links operator ansatz to R2-15",
+      "Limitation / priority": "Arbitrary unbalanced words can touch 2r colors"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R02/R2-17",
+    "round": "R02",
+    "original_id": "R2-17",
+    "original_status": "Proved",
+    "source_ledger": "03_PROOFS/R02/CLAIM_LEDGER.tsv",
+    "statement": "Two-product projected cubics exactly Chow_3",
+    "original_record": {
+      "ID": "R2-17",
+      "Claim": "Two-product projected cubics exactly Chow_3",
+      "Status": "Proved",
+      "Range / dependencies": "Any number variables",
+      "Actual consequence": "Full-budget finite target model",
+      "Limitation / priority": "Fixed budget only"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R02/R2-18",
+    "round": "R02",
+    "original_id": "R2-18",
+    "original_status": "Exact certified finite computation + invariant theory",
+    "source_ledger": "03_PROOFS/R02/CLAIM_LEDGER.tsv",
+    "statement": "Brill map B^dagger B=72P_(7,3,2), kernel rank35",
+    "original_record": {
+      "ID": "R2-18",
+      "Claim": "Brill map B^dagger B=72P_(7,3,2), kernel rank35",
+      "Status": "Exact certified finite computation + invariant theory",
+      "Range / dependencies": "Ternary cubics; D=4; Fischer metric",
+      "Actual consequence": "Complete FRO calibration",
+      "Limitation / priority": "Underlying Brill module classical"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R02/R2-19",
+    "round": "R02",
+    "original_id": "R2-19",
+    "original_status": "Exact rational computation",
+    "source_ledger": "03_PROOFS/R02/CLAIM_LEDGER.tsv",
+    "statement": "Actual per_3 restriction has projector weight1/18",
+    "original_record": {
+      "ID": "R2-19",
+      "Claim": "Actual per_3 restriction has projector weight1/18",
+      "Status": "Exact rational computation",
+      "Range / dependencies": "X=[[x,y,z],[z,x,y],[-2y,z,x]]",
+      "Actual consequence": "MC(per_3)>=3",
+      "Limitation / priority": "Weaker than Hessian lower bound5"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R02/R2-20",
+    "round": "R02",
+    "original_id": "R2-20",
+    "original_status": "Proved; exact checks",
+    "source_ledger": "03_PROOFS/R02/CLAIM_LEDGER.tsv",
+    "statement": "Maximal-degree outputs c(LM)^(2^(m-1))",
+    "original_record": {
+      "ID": "R2-20",
+      "Claim": "Maximal-degree outputs c(LM)^(2^(m-1))",
+      "Status": "Proved; exact checks",
+      "Range / dependencies": "d=2^m",
+      "Actual consequence": "m+1<=MC(x^(2^m)+y^(2^m))<=2m-1 for m>=2",
+      "Limitation / priority": "Logarithmic regime; not VP-scale progress"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R02/R2-21",
+    "round": "R02",
+    "original_id": "R2-21",
+    "original_status": "Proved; 84 exact instances",
+    "source_ledger": "03_PROOFS/R02/CLAIM_LEDGER.tsv",
+    "statement": "Hahn disjointness intertwiner spectrum",
+    "original_record": {
+      "ID": "R2-21",
+      "Claim": "Hahn disjointness intertwiner spectrum",
+      "Status": "Proved; 84 exact instances",
+      "Range / dependencies": "h+k<=t, j<=min(h,k)",
+      "Actual consequence": "Exact function/representation spectral bridge",
+      "Limitation / priority": "Standard representation theory; maps already full available rank"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R02/R2-22",
+    "round": "R02",
+    "original_id": "R2-22",
+    "original_status": "Proved; Hesse checks",
+    "source_ledger": "03_PROOFS/R02/CLAIM_LEDGER.tsv",
+    "statement": "Gradient quotient dual equals nonlinear annihilator kernel",
+    "original_record": {
+      "ID": "R2-22",
+      "Claim": "Gradient quotient dual equals nonlinear annihilator kernel",
+      "Status": "Proved; Hesse checks",
+      "Range / dependencies": "Homogeneous regular sequence, isolated origin",
+      "Actual consequence": "Exact input-variable Fock model",
+      "Limitation / priority": "Distinct from output-coefficient Gram kernel; no spectral gap theorem"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R02/R2-23",
+    "round": "R02",
+    "original_id": "R2-23",
+    "original_status": "Proved",
+    "source_ledger": "03_PROOFS/R02/CLAIM_LEDGER.tsv",
+    "statement": "Graph degree<=delta^N, any number of jet outputs",
+    "original_record": {
+      "ID": "R2-23",
+      "Claim": "Graph degree<=delta^N, any number of jet outputs",
+      "Status": "Proved",
+      "Range / dependencies": "Polynomial map A^N to A^M",
+      "Actual consequence": "Graph-degree lower-bound capacity O(N log d)",
+      "Limitation / priority": "Does not rule out other jet invariants"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R02/R2-24",
+    "round": "R02",
+    "original_id": "R2-24",
+    "original_status": "Proved conditional implication",
+    "source_ledger": "03_PROOFS/R02/CLAIM_LEDGER.tsv",
+    "statement": "VP!=VNP conditional certificate theorem",
+    "original_record": {
+      "ID": "R2-24",
+      "Claim": "VP!=VNP conditional certificate theorem",
+      "Status": "Proved conditional implication",
+      "Range / dependencies": "Every fixed c; infinitely many n; same all-circuit witness detects per",
+      "Actual consequence": "Correct final logic and quantifiers",
+      "Limitation / priority": "No such scalable witness constructed"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R02/R2-25",
+    "round": "R02",
+    "original_id": "R2-25",
+    "original_status": "Open",
+    "source_ledger": "03_PROOFS/R02/CLAIM_LEDGER.tsv",
+    "statement": "Coherent routing image excludes per at every polynomial budget",
+    "original_record": {
+      "ID": "R2-25",
+      "Claim": "Coherent routing image excludes per at every polynomial budget",
+      "Status": "Open",
+      "Range / dependencies": "Need actual multiplicity orientations, not source occurrence",
+      "Actual consequence": "Would close the main sufficient proof chain",
+      "Limitation / priority": "Not established this round"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R03/R3-01",
+    "round": "R03",
+    "original_id": "R3-01",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R03/CLAIM_LEDGER.tsv",
+    "statement": "Local rank-two all-minor ideal J is prime",
+    "original_record": {
+      "id": "R3-01",
+      "status": "proved",
+      "model": "all centered circuits",
+      "statement": "Local rank-two all-minor ideal J is prime",
+      "proof_or_data": "agents/local_elimination3.md §2",
+      "limitation": "Classical symmetric-determinantal foundation"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R03/R3-02",
+    "round": "R03",
+    "original_id": "R3-02",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R03/CLAIM_LEDGER.tsv",
+    "statement": "F vanishes iff F(Psi) in J; exact multiplier bidegrees",
+    "original_record": {
+      "id": "R3-02",
+      "status": "proved",
+      "model": "projected closure",
+      "statement": "F vanishes iff F(Psi) in J; exact multiplier bidegrees",
+      "proof_or_data": "agents/local_elimination3.md §3",
+      "limitation": "No useful F or target value supplied by completeness"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R03/R3-03",
+    "round": "R03",
+    "original_id": "R3-03",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R03/CLAIM_LEDGER.tsv",
+    "statement": "Degree-t gate quotient Sym^2(Sym^t E*) and Hilbert function",
+    "original_record": {
+      "id": "R3-03",
+      "status": "proved",
+      "model": "local source",
+      "statement": "Degree-t gate quotient Sym^2(Sym^t E*) and Hilbert function",
+      "proof_or_data": "agents/local_elimination3.md §4",
+      "limitation": "Source capacity is not actual routing rank"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R03/R3-04",
+    "round": "R03",
+    "original_id": "R3-04",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R03/CLAIM_LEDGER.tsv",
+    "statement": "Explicit Brill local-minor identity, 45 coordinates",
+    "original_record": {
+      "id": "R3-04",
+      "status": "proved",
+      "model": "m2 ternary cubics",
+      "statement": "Explicit Brill local-minor identity, 45 coordinates",
+      "proof_or_data": "code/local_elimination3_certificates.py",
+      "limitation": "Finite classical calibration"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R03/R3-05",
+    "round": "R03",
+    "original_id": "R3-05",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R03/CLAIM_LEDGER.tsv",
+    "statement": "MC(q)=ceil(rank(q)/2), first equation degree 2m+1",
+    "original_record": {
+      "id": "R3-05",
+      "status": "proved",
+      "model": "all quadratic budgets",
+      "statement": "MC(q)=ceil(rank(q)/2), first equation degree 2m+1",
+      "proof_or_data": "code/local_elimination3_certificates.py",
+      "limitation": "Quadratic model only"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R03/R3-06",
+    "round": "R03",
+    "original_id": "R3-06",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R03/CLAIM_LEDGER.tsv",
+    "statement": "Radical homogeneity certificate; tiny K is nonradical",
+    "original_record": {
+      "id": "R3-06",
+      "status": "proved",
+      "model": "exact homogeneous-output closure",
+      "statement": "Radical homogeneity certificate; tiny K is nonradical",
+      "proof_or_data": "agents/local_elimination3.md §7",
+      "limitation": "No universal effective radical exponent"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R03/R3-07",
+    "round": "R03",
+    "original_id": "R3-07",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R03/CLAIM_LEDGER.tsv",
+    "statement": "Degree-d component extraction costs at most binom(d,2)*m",
+    "original_record": {
+      "id": "R3-07",
+      "status": "proved",
+      "model": "all circuits",
+      "statement": "Degree-d component extraction costs at most binom(d,2)*m",
+      "proof_or_data": "agents/local_elimination3.md §8",
+      "limitation": "Not a same-budget identity"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R03/R3-08",
+    "round": "R03",
+    "original_id": "R3-08",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R03/CLAIM_LEDGER.tsv",
+    "statement": "Mixed prefix/tail ideal-power theorem",
+    "original_record": {
+      "id": "R3-08",
+      "status": "proved",
+      "model": "projected all budgets",
+      "statement": "Mixed prefix/tail ideal-power theorem",
+      "proof_or_data": "agents/shared_gluing3.md",
+      "limitation": "All conditions still admit permanent at polynomial budget"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R03/R3-09",
+    "round": "R03",
+    "original_id": "R3-09",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R03/CLAIM_LEDGER.tsv",
+    "statement": "Critical profile kappa<=2m-g_m(d)",
+    "original_record": {
+      "id": "R3-09",
+      "status": "proved",
+      "model": "projected all budgets",
+      "statement": "Critical profile kappa<=2m-g_m(d)",
+      "proof_or_data": "agents/shared_gluing3.md; agents/target3.md",
+      "limitation": "Scalar profile on permanent capped at n+O(log n)"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R03/R3-10",
+    "round": "R03",
+    "original_id": "R3-10",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R03/CLAIM_LEDGER.tsv",
+    "statement": "MC<=3 iff p=ell Q, rank Q<=4",
+    "original_record": {
+      "id": "R3-10",
+      "status": "proved",
+      "model": "exact homogeneous cubic outputs",
+      "statement": "MC<=3 iff p=ell Q, rank Q<=4",
+      "proof_or_data": "agents/local_elimination3.md §11",
+      "limitation": "Finite budget; intermediate registers may be nonhomogeneous"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R03/R3-11",
+    "round": "R03",
+    "original_id": "R3-11",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R03/CLAIM_LEDGER.tsv",
+    "statement": "Multiplicity2 det^12; exact image rank1; projected image rank2",
+    "original_record": {
+      "id": "R3-11",
+      "status": "proved",
+      "model": "ternary cubic coefficient block",
+      "statement": "Multiplicity2 det^12; exact image rank1; projected image rank2",
+      "proof_or_data": "code/local_elimination3_cubic_gap.py; code/local_elimination3_aronhold.py",
+      "limitation": "Not an asymptotic family"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R03/R3-12",
+    "round": "R03",
+    "original_id": "R3-12",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R03/CLAIM_LEDGER.tsv",
+    "statement": "Exact Gram, rank1 projector, normalized Fermat weight 22/88515",
+    "original_record": {
+      "id": "R3-12",
+      "status": "proved",
+      "model": "Fischer Sym^12(Sym^3 C^3)",
+      "statement": "Exact Gram, rank1 projector, normalized Fermat weight 22/88515",
+      "proof_or_data": "results/local_elimination3_aronhold.json",
+      "limitation": "Metric convention must be preserved"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R03/R3-13",
+    "round": "R03",
+    "original_id": "R3-13",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R03/CLAIM_LEDGER.tsv",
+    "statement": "Closure dimension exactly 5N; ternary image dense",
+    "original_record": {
+      "id": "R3-13",
+      "status": "proved",
+      "model": "projected quartics, N>=3",
+      "statement": "Closure dimension exactly 5N; ternary image dense",
+      "proof_or_data": "code/representation3_jacobian.py",
+      "limitation": "Projection is strictly larger at fixed budget"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R03/R3-14",
+    "round": "R03",
+    "original_id": "R3-14",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R03/CLAIM_LEDGER.tsv",
+    "statement": "MC<=4 implies product of two quadrics",
+    "original_record": {
+      "id": "R3-14",
+      "status": "proved",
+      "model": "unrestricted exact quartics",
+      "statement": "MC<=4 implies product of two quadrics",
+      "proof_or_data": "agents/audit3.md §4",
+      "limitation": "Full proof only through budget4"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R03/R3-15",
+    "round": "R03",
+    "original_id": "R3-15",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R03/CLAIM_LEDGER.tsv",
+    "statement": "MC(Fermat ternary cubic)=4 and quartic=5",
+    "original_record": {
+      "id": "R3-15",
+      "status": "proved",
+      "model": "unrestricted exact arithmetic",
+      "statement": "MC(Fermat ternary cubic)=4 and quartic=5",
+      "proof_or_data": "agents/local_elimination3.md; agents/audit3.md",
+      "limitation": "No literature novelty claimed"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R03/R3-16",
+    "round": "R03",
+    "original_id": "R3-16",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R03/CLAIM_LEDGER.tsv",
+    "statement": "MC((xz-y²)z²)=4 and homogeneous-output border cost3",
+    "original_record": {
+      "id": "R3-16",
+      "status": "proved",
+      "model": "homogeneous-output border",
+      "statement": "MC((xz-y²)z²)=4 and homogeneous-output border cost3",
+      "proof_or_data": "agents/audit3.md §5",
+      "limitation": "Ordinary full-output border not identified"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R03/R3-17",
+    "round": "R03",
+    "original_id": "R3-17",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R03/CLAIM_LEDGER.tsv",
+    "statement": "HMC(p)>=kappa+ceil(kappa/2)",
+    "original_record": {
+      "id": "R3-17",
+      "status": "proved",
+      "model": "homogeneous intermediate gates, d>=4",
+      "statement": "HMC(p)>=kappa+ceil(kappa/2)",
+      "proof_or_data": "agents/shared_gluing3_homogeneous_quartics.md",
+      "limitation": "Unrestricted mixed-degree transfer not proved"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R03/R3-18",
+    "round": "R03",
+    "original_id": "R3-18",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R03/CLAIM_LEDGER.tsv",
+    "statement": "HMC(sum x_i^4)=N+ceil(N/2) for all N",
+    "original_record": {
+      "id": "R3-18",
+      "status": "proved",
+      "model": "homogeneous intermediate gates",
+      "statement": "HMC(sum x_i^4)=N+ceil(N/2) for all N",
+      "proof_or_data": "code/shared_gluing3_homogeneous_quartics.py",
+      "limitation": "Not an unrestricted all-N equality"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R03/R3-19",
+    "round": "R03",
+    "original_id": "R3-19",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R03/CLAIM_LEDGER.tsv",
+    "statement": "Canonical F220 vanishes universally and detects displayed per4 slice",
+    "original_record": {
+      "id": "R3-19",
+      "status": "proved",
+      "model": "projected MC3 quaternary quartics",
+      "statement": "Canonical F220 vanishes universally and detects displayed per4 slice",
+      "proof_or_data": "code/target3_smooth_slice.py",
+      "limitation": "Weak finite permanent lower bound"
+    },
+    "current_note": "Main report additionally applies the same F220 certificate to exact cost-five quartics, giving a cost-six slice bound, still weaker than per4 Hessian lower bound eight."
+  },
+  {
+    "id": "R03/R3-20",
+    "round": "R03",
+    "original_id": "R3-20",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R03/CLAIM_LEDGER.tsv",
+    "statement": "Discriminant and I4^27 give kernel and image in same det^108 isotype",
+    "original_record": {
+      "id": "R3-20",
+      "status": "proved",
+      "model": "degree108 quartic representation block",
+      "statement": "Discriminant and I4^27 give kernel and image in same det^108 isotype",
+      "proof_or_data": "code/target3_multiplicity.py",
+      "limitation": "Multiplicity at least2; full block not computed"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R03/R3-21",
+    "round": "R03",
+    "original_id": "R3-21",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R03/CLAIM_LEDGER.tsv",
+    "statement": "MC<=5 implies kappa<=3; Fermat4 quartic exact cost6",
+    "original_record": {
+      "id": "R3-21",
+      "status": "proved",
+      "model": "unrestricted exact quartics",
+      "statement": "MC<=5 implies kappa<=3; Fermat4 quartic exact cost6",
+      "proof_or_data": "agents/audit3_mc5_accepted.md",
+      "limitation": "No all-budget normalization or ordinary border equality"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R03/R3-22",
+    "round": "R03",
+    "original_id": "R3-22",
+    "original_status": "open",
+    "source_ledger": "03_PROOFS/R03/CLAIM_LEDGER.tsv",
+    "statement": "Budget-growing shared multiplicity constraint violated by permanent",
+    "original_record": {
+      "id": "R3-22",
+      "status": "open",
+      "model": "asymptotic all circuits",
+      "statement": "Budget-growing shared multiplicity constraint violated by permanent",
+      "proof_or_data": "NEXT_ROUND_BRIEF.txt",
+      "limitation": "Central VP/VNP gap"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R03/R3-23",
+    "round": "R03",
+    "original_id": "R3-23",
+    "original_status": "open",
+    "source_ledger": "03_PROOFS/R03/CLAIM_LEDGER.tsv",
+    "statement": "VP versus VNP",
+    "original_record": {
+      "id": "R3-23",
+      "status": "open",
+      "model": "complex arithmetic",
+      "statement": "VP versus VNP",
+      "proof_or_data": "main.pdf §12",
+      "limitation": "No separation proved"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-01",
+    "round": "R04",
+    "original_id": "R4-01",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "MC<=HMC<=binom(d,2)MC",
+    "original_record": {
+      "id": "R4-01",
+      "status": "proved",
+      "statement": "MC<=HMC<=binom(d,2)MC",
+      "parameter_scope": "C; homogeneous target; d>=2",
+      "proof_file": "main.tex Section 2; agents/model4.md",
+      "limitation": "Not same-budget normalization"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-02",
+    "round": "R04",
+    "original_id": "R4-02",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "Exact HMC is product-basis graded incidence cost",
+    "original_record": {
+      "id": "R4-02",
+      "status": "proved",
+      "statement": "Exact HMC is product-basis graded incidence cost",
+      "parameter_scope": "All N,d; all homogeneous DAGs",
+      "proof_file": "agents/model4.md Section 3",
+      "limitation": "Single-product basis condition is essential for exact gate count"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-03",
+    "round": "R04",
+    "original_id": "R4-03",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "eta=rho=min total coherent graded-state dimension",
+    "original_record": {
+      "id": "R4-03",
+      "status": "proved",
+      "statement": "eta=rho=min total coherent graded-state dimension",
+      "parameter_scope": "All nonzero homogeneous forms",
+      "proof_file": "main.tex Theorem 3.1; agents/audit4.md",
+      "limitation": "All states and all lifts must be retained"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-04",
+    "round": "R04",
+    "original_id": "R4-04",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "rho<=2HMC+1 and HMC<=rho^2",
+    "original_record": {
+      "id": "R4-04",
+      "status": "proved",
+      "statement": "rho<=2HMC+1 and HMC<=rho^2",
+      "parameter_scope": "All homogeneous forms",
+      "proof_file": "main.tex Theorem 3.1",
+      "limitation": "Polynomial equivalence, not exact equality of gate costs"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-05",
+    "round": "R04",
+    "original_id": "R4-05",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "State-profile architecture exactly covers rho budget; gauge and balance identities",
+    "original_record": {
+      "id": "R4-05",
+      "status": "proved",
+      "statement": "State-profile architecture exactly covers rho budget; gauge and balance identities",
+      "parameter_scope": "All graded profiles with total width<=r",
+      "proof_file": "agents/model4_state_architecture.md",
+      "limitation": "Spanning lists may be dependent; gauge is not full parameter quotient"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-06",
+    "round": "R04",
+    "original_id": "R4-06",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "rho>=E+ell(d); rho(L^d)=ell(d)+1",
+    "original_record": {
+      "id": "R4-06",
+      "status": "proved",
+      "statement": "rho>=E+ell(d); rho(L^d)=ell(d)+1",
+      "parameter_scope": "All nonzero homogeneous forms",
+      "proof_file": "main.tex Proposition 4.1; agents/target4_state_rank.md",
+      "limitation": "Polynomial baseline only for permanent"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-07",
+    "round": "R04",
+    "original_id": "R4-07",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "rho(q_N^(2^h))=N+h+1",
+    "original_record": {
+      "id": "R4-07",
+      "status": "proved",
+      "statement": "rho(q_N^(2^h))=N+h+1",
+      "parameter_scope": "N>=1; h>=0",
+      "proof_file": "main.tex Proposition 4.1",
+      "limitation": "Cheap reuse remains small despite high raw ranks"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-08",
+    "round": "R04",
+    "original_id": "R4-08",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "rho(quadratic)=E+1; rho(cubic)=E+S21+1",
+    "original_record": {
+      "id": "R4-08",
+      "status": "proved",
+      "statement": "rho(quadratic)=E+1; rho(cubic)=E+S21+1",
+      "parameter_scope": "Nonzero quadratics/cubics",
+      "proof_file": "main.tex Proposition 4.2",
+      "limitation": "Fixed-degree calibration"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-09",
+    "round": "R04",
+    "original_id": "R4-09",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "rho(quartic)>=E+kappa+1; Fermat quartic rho=2N+1",
+    "original_record": {
+      "id": "R4-09",
+      "status": "proved",
+      "statement": "rho(quartic)>=E+kappa+1; Fermat quartic rho=2N+1",
+      "parameter_scope": "All N>=1",
+      "proof_file": "main.tex Proposition 4.3",
+      "limitation": "Fixed-degree bound is polynomial"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-10",
+    "round": "R04",
+    "original_id": "R4-10",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "Fermat cubic rho=N+ceil(N/2)+1",
+    "original_record": {
+      "id": "R4-10",
+      "status": "proved",
+      "statement": "Fermat cubic rho=N+ceil(N/2)+1",
+      "parameter_scope": "All N>=1",
+      "proof_file": "main.tex Proposition 4.3",
+      "limitation": "Not a VP/VNP separation"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-11",
+    "round": "R04",
+    "original_id": "R4-11",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "Actual weighted cut pullback and Gram factorization",
+    "original_record": {
+      "id": "R4-11",
+      "status": "proved",
+      "statement": "Actual weighted cut pullback and Gram factorization",
+      "parameter_scope": "One legal common prefix and actual tail; then all-type intersection",
+      "proof_file": "main.tex Theorem 5.1; agents/shared4.md",
+      "limitation": "Tail coefficients may not be freed"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-12",
+    "round": "R04",
+    "original_id": "R4-12",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "Prefix copy order up to floor(dD/e_min) is necessary in general",
+    "original_record": {
+      "id": "R4-12",
+      "status": "proved",
+      "statement": "Prefix copy order up to floor(dD/e_min) is necessary in general",
+      "parameter_scope": "Sharp fixed-edge graph subfamily",
+      "proof_file": "agents/shared4.md Theorem S2",
+      "limitation": "Graph identity disappears with independent edge scalar"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-13",
+    "round": "R04",
+    "original_id": "R4-13",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "Full shared quadratic-prefix algebra generates all even forms",
+    "original_record": {
+      "id": "R4-13",
+      "status": "proved",
+      "statement": "Full shared quadratic-prefix algebra generates all even forms",
+      "parameter_scope": "Prefix cost N(N+1)/2; uncharged tail",
+      "proof_file": "main.tex Proposition 5.2",
+      "limitation": "This relaxation omits total state/tail cost"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-14",
+    "round": "R04",
+    "original_id": "R4-14",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "Paired-row tail P_s is VNP-complete; per_2s=P_s(q)",
+    "original_record": {
+      "id": "R4-14",
+      "status": "proved",
+      "statement": "Paired-row tail P_s is VNP-complete; per_2s=P_s(q)",
+      "parameter_scope": "s>=1; prefix cost4s^3",
+      "proof_file": "agents/shared4.md Theorem S4 and witness formula",
+      "limitation": "Difficulty remains in tail cost"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-15",
+    "round": "R04",
+    "original_id": "R4-15",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "C_a=E_a^dagger E_a has full Gaussian/Harmonic spectrum",
+    "original_record": {
+      "id": "R4-15",
+      "status": "proved",
+      "statement": "C_a=E_a^dagger E_a has full Gaussian/Harmonic spectrum",
+      "parameter_scope": "N,a>=1",
+      "proof_file": "main.tex Section 6.1; agents/target4.md",
+      "limitation": "O(N) symmetry; raw evaluation differs from Wick evaluation"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-16",
+    "round": "R04",
+    "original_id": "R4-16",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "Growing-singleton strength on q^a >=(N/a)^ceil(k/2)/2^k",
+    "original_record": {
+      "id": "R4-16",
+      "status": "proved",
+      "statement": "Growing-singleton strength on q^a >=(N/a)^ceil(k/2)/2^k",
+      "parameter_scope": "1<=k<=2a-1; all N,a",
+      "proof_file": "main.tex Theorem 6.1",
+      "limitation": "Does not rule out k-dependent transfer exponent"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-17",
+    "round": "R04",
+    "original_id": "R4-17",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "Cost transfer exponent b(k) must be >=ceil(k/2)",
+    "original_record": {
+      "id": "R4-17",
+      "status": "proved",
+      "statement": "Cost transfer exponent b(k) must be >=ceil(k/2)",
+      "parameter_scope": "Prefactor C(d,k) independent of N",
+      "proof_file": "main.tex Theorem 6.1",
+      "limitation": "Not a universal FRO no-go"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-18",
+    "round": "R04",
+    "original_id": "R4-18",
+    "original_status": "proved classical bridge",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "Wick-OU intertwining and Laguerre radial basis",
+    "original_record": {
+      "id": "R4-18",
+      "status": "proved classical bridge",
+      "statement": "Wick-OU intertwining and Laguerre radial basis",
+      "parameter_scope": "Finite polynomials; standard real Gaussian",
+      "proof_file": "main.tex Section 6.3; agents/root_synthesis.md",
+      "limitation": "Ordinary versus Wick products distinguished"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-19",
+    "round": "R04",
+    "original_id": "R4-19",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "All maximal-degree m-gate models equal split-quadratic power cone",
+    "original_record": {
+      "id": "R4-19",
+      "status": "proved",
+      "statement": "All maximal-degree m-gate models equal split-quadratic power cone",
+      "parameter_scope": "d=2^m; exact/projected/two borders",
+      "proof_file": "main.tex Section 7.1; agents/representation4.md",
+      "limitation": "Only maximal-degree budget, not arbitrary m versus d"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-20",
+    "round": "R04",
+    "original_id": "R4-20",
+    "original_status": "existing theorem plus proved inheritance",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "Actual beta image is Sym^2(Sym^(sD)V*)",
+    "original_record": {
+      "id": "R4-20",
+      "status": "existing theorem plus proved inheritance",
+      "statement": "Actual beta image is Sym^2(Sym^(sD)V*)",
+      "parameter_scope": "N>=2; s>=1; D>=2",
+      "proof_file": "main.tex Theorem 7.1; RSWY26 Theorem1.4",
+      "limitation": "D1 can fail surjectivity; no unqualified projective-normality claim"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-21",
+    "round": "R04",
+    "original_id": "R4-21",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "Explicit K_s vanishes on q^s and detects binary Fermat",
+    "original_record": {
+      "id": "R4-21",
+      "status": "proved",
+      "statement": "Explicit K_s vanishes on q^s and detects binary Fermat",
+      "parameter_scope": "K_s nonzero for s>=3",
+      "proof_file": "main.tex Section 7.3; agents/representation4.md",
+      "limitation": "Only maximum-degree cost family; also detects determinant pencils"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-22",
+    "round": "R04",
+    "original_id": "R4-22",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "Exact source multiplicity floor(s/3)+1 and actual block rank1",
+    "original_record": {
+      "id": "R4-22",
+      "status": "proved",
+      "statement": "Exact source multiplicity floor(s/3)+1 and actual block rank1",
+      "parameter_scope": "D3; lambda=(4s,2s)",
+      "proof_file": "agents/representation4.md Section4",
+      "limitation": "K_s alone does not span full kernel for s>=6"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-23",
+    "round": "R04",
+    "original_id": "R4-23",
+    "original_status": "proved with finite exact Gram expansion",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "Fischer Grams and projectors for s3,s4",
+    "original_record": {
+      "id": "R4-23",
+      "status": "proved with finite exact Gram expansion",
+      "statement": "Fischer Grams and projectors for s3,s4",
+      "parameter_scope": "Specified nonorthogonal basis",
+      "proof_file": "agents/representation4.md Section4.3",
+      "limitation": "Do not interpret raw coefficient projector as Euclidean orthogonal"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-24",
+    "round": "R04",
+    "original_id": "R4-24",
+    "original_status": "proved using existing theorem",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "One extra gate erases all binary equations through D4",
+    "original_record": {
+      "id": "R4-24",
+      "status": "proved using existing theorem",
+      "statement": "One extra gate erases all binary equations through D4",
+      "parameter_scope": "d=2^k; budget k+1; k>=3",
+      "proof_file": "main.tex Section 7.4",
+      "limitation": "Only two-row saturation in higher physical dimension"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-25",
+    "round": "R04",
+    "original_id": "R4-25",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "Fixed-row ideal sectors saturate at stated capacity",
+    "original_record": {
+      "id": "R4-25",
+      "status": "proved",
+      "statement": "Fixed-row ideal sectors saturate at stated capacity",
+      "parameter_scope": "m>=ell(d)binom(r+d-1,d); or m>=d-1 for r2",
+      "proof_file": "main.tex Section7.4",
+      "limitation": "Unbounded row depth needed across all exponents, not necessarily for each fixed exponent versus n"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-26",
+    "round": "R04",
+    "original_id": "R4-26",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "Differential Omega kernel characterizes binary powers",
+    "original_record": {
+      "id": "R4-26",
+      "status": "proved",
+      "statement": "Differential Omega kernel characterizes binary powers",
+      "parameter_scope": "d=ab; p,G nonzero; C",
+      "proof_file": "main.tex Section7.5",
+      "limitation": "Full ideal generation is separately sourced theorem"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-27",
+    "round": "R04",
+    "original_id": "R4-27",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "Permanent/determinant derivative and row-flattening ranks agree",
+    "original_record": {
+      "id": "R4-27",
+      "status": "proved",
+      "statement": "Permanent/determinant derivative and row-flattening ranks agree",
+      "parameter_scope": "All orders/row splits",
+      "proof_file": "main.tex Section8.1",
+      "limitation": "No claim against all derivative refinements"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-28",
+    "round": "R04",
+    "original_id": "R4-28",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "All-k Walsh strength upper bound for permanent",
+    "original_record": {
+      "id": "R4-28",
+      "status": "proved",
+      "statement": "All-k Walsh strength upper bound for permanent",
+      "parameter_scope": "1<=k<=n-1",
+      "proof_file": "main.tex Section8.2",
+      "limitation": "Upper bound, not exact permanent strength"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-29",
+    "round": "R04",
+    "original_id": "R4-29",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "Sharp homogeneous degree/essential-dimension envelope",
+    "original_record": {
+      "id": "R4-29",
+      "status": "proved",
+      "statement": "Sharp homogeneous degree/essential-dimension envelope",
+      "parameter_scope": "All m,E in stated feasible range",
+      "proof_file": "main.tex Section8.3; agents/model4.md",
+      "limitation": "General E/d tradeoff is homogeneous only"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-30",
+    "round": "R04",
+    "original_id": "R4-30",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "Chosen symmetric lift can have exponential Hankel rank on easy product",
+    "original_record": {
+      "id": "R4-30",
+      "status": "proved",
+      "statement": "Chosen symmetric lift can have exponential Hankel rank on easy product",
+      "parameter_scope": "All r; chosen left-associated symmetrization",
+      "proof_file": "agents/audit4.md Section5",
+      "limitation": "Cannot lower-bound minimum over all lifts"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/OPEN-01",
+    "round": "R04",
+    "original_id": "OPEN-01",
+    "original_status": "open",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "rho(per_n) exceeds every polynomial on arbitrarily large n",
+    "original_record": {
+      "id": "OPEN-01",
+      "status": "open",
+      "statement": "rho(per_n) exceeds every polynomial on arbitrarily large n",
+      "parameter_scope": "All budget exponents",
+      "proof_file": "main.tex Section9",
+      "limitation": "No such lower bound proved in this round"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/OPEN-02",
+    "round": "R04",
+    "original_id": "OPEN-02",
+    "original_status": "open",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "One output coefficient witness annihilates every cost-n^c type and not permanent",
+    "original_record": {
+      "id": "OPEN-02",
+      "status": "open",
+      "statement": "One output coefficient witness annihilates every cost-n^c type and not permanent",
+      "parameter_scope": "D may grow; exact common witness",
+      "proof_file": "main.tex Section9",
+      "limitation": "Restricted-family K_s is not this witness"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R04/R4-31",
+    "round": "R04",
+    "original_id": "R4-31",
+    "original_status": "proved classical nonuniform compression",
+    "source_ledger": "03_PROOFS/R04/CLAIM_LEDGER.tsv",
+    "statement": "Generic k>P physical evaluations determine each exact target fiber",
+    "original_record": {
+      "id": "R4-31",
+      "status": "proved classical nonuniform compression",
+      "statement": "Generic k>P physical evaluations determine each exact target fiber",
+      "parameter_scope": "Finite width-profile union; k=NR+R^3+1 sufficient",
+      "proof_file": "agents/model4_state_architecture.md Section8",
+      "limitation": "No explicit points, bit bound, cheap permanent evaluation or lower bound"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R05/R5-01",
+    "round": "R05",
+    "original_id": "R5-01",
+    "original_status": "baseline made explicit",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "rho<=E+HMC; HMC>=mu+1",
+    "original_record": {
+      "id": "R5-01",
+      "status": "baseline made explicit",
+      "statement": "rho<=E+HMC; HMC>=mu+1",
+      "scope": "homogeneous p degree>=2",
+      "proof": "main Section2; cost5 C2-C3",
+      "limitation": "Not ordinary-MC same-budget homogenization"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R05/R5-02",
+    "round": "R05",
+    "original_id": "R5-02",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "Triangular quadratic realization with mu internal states",
+    "original_record": {
+      "id": "R5-02",
+      "status": "proved",
+      "statement": "Triangular quadratic realization with mu internal states",
+      "scope": "all coherent tuples, all sharing/cancellation",
+      "proof": "main Lemma2.2",
+      "limitation": "Dense quadratic state does not cost one product gate"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R05/R5-03",
+    "round": "R05",
+    "original_id": "R5-03",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "M<=2^s binom(s+D,D) for actual projected-gradient fiber",
+    "original_record": {
+      "id": "R5-03",
+      "status": "proved",
+      "statement": "M<=2^s binom(s+D,D) for actual projected-gradient fiber",
+      "scope": "distinct isolated nonsingular fiber points; s quadratic registers",
+      "proof": "main Theorem3.2; cost5; representation5; adversarial5",
+      "limitation": "No origin-only conclusion from generic finiteness alone"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R05/R5-04",
+    "round": "R05",
+    "original_id": "R5-04",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "delta^D<=2^mu binom(mu+D,D)",
+    "original_record": {
+      "id": "R5-04",
+      "status": "proved",
+      "statement": "delta^D<=2^mu binom(mu+D,D)",
+      "scope": "H=Rgrad p(B+Vx) homogeneous degree delta>=1, H^-1(0)={0} over C",
+      "proof": "main Theorem3.2",
+      "limitation": "Full physical gradient first; R need not be V transpose"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R05/R5-05",
+    "round": "R05",
+    "original_id": "R5-05",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "mu>=nu(D,delta) and explicit asymptotic inverse",
+    "original_record": {
+      "id": "R5-05",
+      "status": "proved",
+      "statement": "mu>=nu(D,delta) and explicit asymptotic inverse",
+      "scope": "D>=1, delta>=1",
+      "proof": "main Corollary3.3",
+      "limitation": "Scalar degree certificate only"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R05/R5-06",
+    "round": "R05",
+    "original_id": "R5-06",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "MC>=1+nu(D,delta)",
+    "original_record": {
+      "id": "R5-06",
+      "status": "proved",
+      "statement": "MC>=1+nu(D,delta)",
+      "scope": "division-free arbitrary nonhomogeneous product sequences",
+      "proof": "main Corollary4.1",
+      "limitation": "No valid-division specialization without separate graph proof"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R05/R5-07",
+    "round": "R05",
+    "original_id": "R5-07",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "deg Gamma_grad p<=2^m binom(m+N,N)",
+    "original_record": {
+      "id": "R5-07",
+      "status": "proved",
+      "statement": "deg Gamma_grad p<=2^m binom(m+N,N)",
+      "scope": "valid rational program, polynomial final output, ambient N",
+      "proof": "main Theorem4.2; final audits",
+      "limitation": "Keep N rather than slice D; isolated lifts not generic free tensors"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R05/R5-08",
+    "round": "R05",
+    "original_id": "R5-08",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "Finite slice delta^D<=deg Gamma_grad p",
+    "original_record": {
+      "id": "R5-08",
+      "status": "proved",
+      "statement": "Finite slice delta^D<=deg Gamma_grad p",
+      "scope": "origin-only homogeneous slice",
+      "proof": "main Theorem4.2",
+      "limitation": "Special section on closed graph, possibly at circuit poles"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R05/R5-09",
+    "round": "R05",
+    "original_id": "R5-09",
+    "original_status": "proved using reconstructed existing geometry",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "liminf mu(per_n)/(n^2 loglog n)>=1/4",
+    "original_record": {
+      "id": "R5-09",
+      "status": "proved using reconstructed existing geometry",
+      "statement": "liminf mu(per_n)/(n^2 loglog n)>=1/4",
+      "scope": "C; n->infinity",
+      "proof": "main Sections7-8; target5",
+      "limitation": "Order already in literature; novelty/priority unassessed"
+    },
+    "current_note": "Internally reconstructed polynomial lower-bound consequence using explicitly cited matching-minor geometry. No new order-of-growth or VP/VNP separation claim."
+  },
+  {
+    "id": "R05/R5-10",
+    "round": "R05",
+    "original_id": "R5-10",
+    "original_status": "proved using reconstructed existing geometry",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "liminf L_div(per_n)/(n^2 loglog n)>=1/4",
+    "original_record": {
+      "id": "R5-10",
+      "status": "proved using reconstructed existing geometry",
+      "statement": "liminf L_div(per_n)/(n^2 loglog n)>=1/4",
+      "scope": "valid nonscalar multiplications/divisions, free affine/scalar operations",
+      "proof": "main Sections4,7,8",
+      "limitation": "Constant consequence of refined counting, not VP separation"
+    },
+    "current_note": "Internally reconstructed polynomial lower-bound consequence using explicitly cited matching-minor geometry. No new order-of-growth or VP/VNP separation claim."
+  },
+  {
+    "id": "R05/R5-11",
+    "round": "R05",
+    "original_id": "R5-11",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "mu>=ceil(kappa/2)floor(log2(d-1))",
+    "original_record": {
+      "id": "R5-11",
+      "status": "proved",
+      "statement": "mu>=ceil(kappa/2)floor(log2(d-1))",
+      "scope": "d>=3",
+      "proof": "main Proposition5.1; coherent5",
+      "limitation": "Codimension relaxation, sharp on radial powers"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R05/R5-12",
+    "round": "R05",
+    "original_id": "R5-12",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "mu>=kappa",
+    "original_record": {
+      "id": "R5-12",
+      "status": "proved",
+      "statement": "mu>=kappa",
+      "scope": "d>=4",
+      "proof": "main Proposition5.2",
+      "limitation": "Cubic exception essential"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R05/R5-13",
+    "round": "R05",
+    "original_id": "R5-13",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "Native gradient slice D=kappa, delta=d-1; mu>=nu(kappa,d-1)",
+    "original_record": {
+      "id": "R5-13",
+      "status": "proved",
+      "statement": "Native gradient slice D=kappa, delta=d-1; mu>=nu(kappa,d-1)",
+      "scope": "d>=2",
+      "proof": "main Proposition5.3",
+      "limitation": "Existential generic linear maps, scalar-degree ceiling"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R05/R5-14",
+    "round": "R05",
+    "original_id": "R5-14",
+    "original_status": "existing theorem reconstructed",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "Subpermanent dimension; kappa(per_n)=2n",
+    "original_record": {
+      "id": "R5-14",
+      "status": "existing theorem reconstructed",
+      "statement": "Subpermanent dimension; kappa(per_n)=2n",
+      "scope": "proper subpermanent size over C",
+      "proof": "main Theorem6.1; target5; Xie2609.27320v1",
+      "limitation": "Not a proof that full square gradient ideal is radical"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R05/R5-15",
+    "round": "R05",
+    "original_id": "R5-15",
+    "original_status": "existing geometry reconstructed",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "Matching-minor slice D=b[s(t-a+2)-R], delta=a-1",
+    "original_record": {
+      "id": "R5-15",
+      "status": "existing geometry reconstructed",
+      "statement": "Matching-minor slice D=b[s(t-a+2)-R], delta=a-1",
+      "scope": "n=bt+s-a, D>0, 3<=a<=min(t,s)",
+      "proof": "main Section7; Guo2609.29568v2 Sections3-5",
+      "limitation": "Block-selector order ceiling n^2 loglog n"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R05/R5-16",
+    "round": "R05",
+    "original_id": "R5-16",
+    "original_status": "imported-theorem-dependent corollary",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "liminf mu and L_div over n^2 log n >=1/34596",
+    "original_record": {
+      "id": "R5-16",
+      "status": "imported-theorem-dependent corollary",
+      "statement": "liminf mu and L_div over n^2 log n >=1/34596",
+      "scope": "Smaller frozen smooth-slice theorem; C",
+      "proof": "main Section9; smooth_slice5",
+      "limitation": "No Lean build or full imported geometric proof audit in this run"
+    },
+    "current_note": "Conditional/theorem-dependent: imported frozen smooth-slice theorem or separate printed larger proposition. No Lean build is claimed. See 04_LITERATURE/SOURCE_AUDIT_20261020.md."
+  },
+  {
+    "id": "R05/R5-17",
+    "round": "R05",
+    "original_id": "R5-17",
+    "original_status": "conditional on distinct printed proposition",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "Larger-slice constant 9/96100",
+    "original_record": {
+      "id": "R5-17",
+      "status": "conditional on distinct printed proposition",
+      "statement": "Larger-slice constant 9/96100",
+      "scope": "Printed Proposition7.3 only",
+      "proof": "main Section9; smooth_slice5 Section7",
+      "limitation": "Not supplied by twelve smaller-source declarations"
+    },
+    "current_note": "Conditional/theorem-dependent: imported frozen smooth-slice theorem or separate printed larger proposition. No Lean build is claimed. See 04_LITERATURE/SOURCE_AUDIT_20261020.md."
+  },
+  {
+    "id": "R05/R5-18",
+    "round": "R05",
+    "original_id": "R5-18",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "mu(Fermat_{N,2^h})=(1+o_h(1))Nh uniformly N",
+    "original_record": {
+      "id": "R5-18",
+      "status": "proved",
+      "statement": "mu(Fermat_{N,2^h})=(1+o_h(1))Nh uniformly N",
+      "scope": "h->infinity, N>=1",
+      "proof": "main Section10; coherent5; cost5",
+      "limitation": "Easy calibration family; not permanent lower-bound novelty"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R05/R5-19",
+    "round": "R05",
+    "original_id": "R5-19",
+    "original_status": "baseline plus checked compatibility",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "mu(q_N^(2^h))=h; complex finite-slice hypothesis blocks high-D shortcut",
+    "original_record": {
+      "id": "R5-19",
+      "status": "baseline plus checked compatibility",
+      "statement": "mu(q_N^(2^h))=h; complex finite-slice hypothesis blocks high-D shortcut",
+      "scope": "N>=1; radial exponent>=2 for critical hypersurface",
+      "proof": "main Section10",
+      "limitation": "Real-only positivity does not meet complex hypothesis"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R05/R5-20",
+    "round": "R05",
+    "original_id": "R5-20",
+    "original_status": "proved using reconstructed Xie dimensions",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "sigma_k(per_n)=kn",
+    "original_record": {
+      "id": "R5-20",
+      "status": "proved using reconstructed Xie dimensions",
+      "statement": "sigma_k(per_n)=kn",
+      "scope": "2<=k<=n; homogeneous proper ideals",
+      "proof": "main Equation10.1; target5; coherent5",
+      "limitation": "Unweighted ideal-power generator count remains polynomial"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R05/R5-21",
+    "round": "R05",
+    "original_id": "R5-21",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "Higher-jet zero-k-row component generically reduced",
+    "original_record": {
+      "id": "R5-21",
+      "status": "proved",
+      "statement": "Higher-jet zero-k-row component generically reduced",
+      "scope": "2<=k<=n",
+      "proof": "main Section10; target5",
+      "limitation": "Does not imply global radicalness"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R05/R5-22",
+    "round": "R05",
+    "original_id": "R5-22",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "per3 gradient ring has nonzero square-zero element aei",
+    "original_record": {
+      "id": "R5-22",
+      "status": "proved",
+      "statement": "per3 gradient ring has nonzero square-zero element aei",
+      "scope": "characteristic zero",
+      "proof": "main Section10; adversarial5 exact regressions",
+      "limitation": "Shows scheme information cannot be discarded"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R05/R5-23",
+    "round": "R05",
+    "original_id": "R5-23",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "Profile valuation U_e subset I_S^v_S(e), higher jet constraints",
+    "original_record": {
+      "id": "R5-23",
+      "status": "proved",
+      "statement": "Profile valuation U_e subset I_S^v_S(e), higher jet constraints",
+      "scope": "all coherent profiles",
+      "proof": "main Section11; coherent5",
+      "limitation": "Full-support polynomial relaxation satisfies codimension constraints"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R05/R5-24",
+    "round": "R05",
+    "original_id": "R5-24",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "Even-only internal support forces r2>=n^2/2",
+    "original_record": {
+      "id": "R5-24",
+      "status": "proved",
+      "statement": "Even-only internal support forces r2>=n^2/2",
+      "scope": "permanent, even n>=4",
+      "proof": "main Section11",
+      "limitation": "n2 excluded; all support must remain even"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R05/R5-25",
+    "round": "R05",
+    "original_id": "R5-25",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "Gradient graph degree cannot increase under coefficient specialization",
+    "original_record": {
+      "id": "R5-25",
+      "status": "proved",
+      "statement": "Gradient graph degree cannot increase under coefficient specialization",
+      "scope": "fixed N and bounded output degree; algebraic specialization",
+      "proof": "main Proposition12.1; final_audit5",
+      "limitation": "No explicit witness degree or efficient equation"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R05/R5-26",
+    "round": "R05",
+    "original_id": "R5-26",
+    "original_status": "proved mechanism ceiling",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "nu(D,delta)<=ceil(N log(d-1))",
+    "original_record": {
+      "id": "R5-26",
+      "status": "proved mechanism ceiling",
+      "statement": "nu(D,delta)<=ceil(N log(d-1))",
+      "scope": "first-gradient finite-slice scalar-degree certificate",
+      "proof": "main Section13",
+      "limitation": "Ceiling on proof value, not actual complexity upper bound"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R05/R5-27",
+    "round": "R05",
+    "original_id": "R5-27",
+    "original_status": "proved counterexample",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "Naive additive/multiplicative copy amplification fails",
+    "original_record": {
+      "id": "R5-27",
+      "status": "proved counterexample",
+      "statement": "Naive additive/multiplicative copy amplification fails",
+      "scope": "p=x^(2^h), q=y^(2^h), h>=3",
+      "proof": "main Section13; adversarial5",
+      "limitation": "Does not preclude other amplification theorems"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R05/OPEN-01",
+    "round": "R05",
+    "original_id": "OPEN-01",
+    "original_status": "open",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "Permanent has superpolynomial coherent-state cost",
+    "original_record": {
+      "id": "OPEN-01",
+      "status": "open",
+      "statement": "Permanent has superpolynomial coherent-state cost",
+      "scope": "all polynomial budget exponents",
+      "proof": "main Section13",
+      "limitation": "Not established"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R05/OPEN-02",
+    "round": "R05",
+    "original_id": "OPEN-02",
+    "original_status": "open",
+    "source_ledger": "03_PROOFS/R05/CLAIM_LEDGER.tsv",
+    "statement": "Explicit actual common multiplicity kernel witness for large budgets",
+    "original_record": {
+      "id": "OPEN-02",
+      "status": "open",
+      "statement": "Explicit actual common multiplicity kernel witness for large budgets",
+      "scope": "all legal profiles and shared parameters",
+      "proof": "main Section13",
+      "limitation": "Border existence at excluded small budgets supplies no degree/algorithm"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R06/R6-01",
+    "round": "R06",
+    "original_id": "R6-01",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R06/proposition_ledger.json",
+    "statement": "mu(H_d P)<= (d-2) MC(P), uniform polynomial lift in target parameters",
+    "original_record": {
+      "id": "R6-01",
+      "title": "Actual profiles and circuit transfer",
+      "status": "proved",
+      "hypotheses": "C; division-free circuits; physical d>=3",
+      "conclusion": "mu(H_d P)<= (d-2) MC(P), uniform polynomial lift in target parameters",
+      "proof_location": "main.tex Section 2; agents/model.md",
+      "limitation": "No lower bound supplied; state slots are not individual multiplication gates"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R06/R6-02",
+    "round": "R06",
+    "original_id": "R6-02",
+    "original_status": "proved conditional theorem",
+    "source_ledger": "03_PROOFS/R06/proposition_ledger.json",
+    "statement": "Strict target rank gap excludes full image closure",
+    "original_record": {
+      "id": "R6-02",
+      "title": "All-profile pullback rank criterion",
+      "status": "proved conditional theorem",
+      "hypotheses": "Finite all-profile family; irreducible target",
+      "conclusion": "Strict target rank gap excludes full image closure",
+      "proof_location": "main.tex Section 3; agents/audit.md",
+      "limitation": "Gap itself not established asymptotically; certificate product may be enormous"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R06/R6-03",
+    "round": "R06",
+    "original_id": "R6-03",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R06/proposition_ledger.json",
+    "statement": "A fixed profile realizing permanent lifts its entire weighted family",
+    "original_record": {
+      "id": "R6-03",
+      "title": "Weighted target does not bypass permanent hardness",
+      "status": "proved",
+      "hypotheses": "Diagonal physical substitutions; includes invertible dense torus",
+      "conclusion": "A fixed profile realizing permanent lifts its entire weighted family",
+      "proof_location": "main.tex Section 3; agents/model.md",
+      "limitation": "Weighted family is not an easier VNP candidate"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R06/R6-04",
+    "round": "R06",
+    "original_id": "R6-04",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R06/proposition_ledger.json",
+    "statement": "s>=k(ell(d)-1) saturates all tests through degree k",
+    "original_record": {
+      "id": "R6-04",
+      "title": "Unconditional coefficient-degree saturation",
+      "status": "proved",
+      "hypotheses": "d>=3,k>=1; one addition-chain profile",
+      "conclusion": "s>=k(ell(d)-1) saturates all tests through degree k",
+      "proof_location": "main.tex Section 4; agents/saturation.md",
+      "limitation": "Not a no-go for high-degree equations or all representation-aware methods"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R06/R6-05",
+    "round": "R06",
+    "original_id": "R6-05",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R06/proposition_ledger.json",
+    "statement": "s quadratic states saturate coefficient degrees <=2s",
+    "original_record": {
+      "id": "R6-05",
+      "title": "Quartic square strengthening",
+      "status": "proved",
+      "hypotheses": "All N; arbitrary quadratic q",
+      "conclusion": "s quadratic states saturate coefficient degrees <=2s",
+      "proof_location": "main.tex Section 5; agents/saturation.md",
+      "limitation": "Independent binary calculation plus two-row representation argument"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R06/R6-06",
+    "round": "R06",
+    "original_id": "R6-06",
+    "original_status": "theorem-dependent extension",
+    "source_ledger": "03_PROOFS/R06/proposition_ledger.json",
+    "statement": "r ell(m) states saturate coefficient degrees <=2r",
+    "original_record": {
+      "id": "R6-06",
+      "title": "Even-degree quadratic-power strengthening",
+      "status": "theorem-dependent extension",
+      "hypotheses": "d=2m>=4; RSWY Theorem 1.4 at b=2",
+      "conclusion": "r ell(m) states saturate coefficient degrees <=2r",
+      "proof_location": "main.tex Section 5; source rswy",
+      "limitation": "Imports the binary theorem; does not prove arbitrary higher-degree N-variable injectivity"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R06/R6-07",
+    "round": "R06",
+    "original_id": "R6-07",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R06/proposition_ledger.json",
+    "statement": "Easy row-product duplicates every observed target coefficient function",
+    "original_record": {
+      "id": "R6-07",
+      "title": "All-order matching-only obstruction",
+      "status": "proved",
+      "hypotheses": "n>=2;s>=n-2; every coherent matching-coordinate test",
+      "conclusion": "Easy row-product duplicates every observed target coefficient function",
+      "proof_location": "main.tex Section 6; agents/toric.md",
+      "limitation": "Does not compute permanent because unwanted output coefficients are nonzero"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R06/R6-08",
+    "round": "R06",
+    "original_id": "R6-08",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R06/proposition_ledger.json",
+    "statement": "Monomial ranks equal; Gram operators unitarily conjugate",
+    "original_record": {
+      "id": "R6-08",
+      "title": "Sign blindness and full Gram equivalence",
+      "status": "proved",
+      "hypotheses": "Coefficient-monomial tests; or full degree-k Fischer Gram operators",
+      "conclusion": "Monomial ranks equal; Gram operators unitarily conjugate",
+      "proof_location": "main.tex Section 7; agents/toric.md",
+      "limitation": "Physical representation-block orientations and noninvariant coherent restrictions can differ"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R06/R6-09",
+    "round": "R06",
+    "original_id": "R6-09",
+    "original_status": "proved equivalence",
+    "source_ledger": "03_PROOFS/R06/proposition_ledger.json",
+    "statement": "F pullback in sqrt(J_bad) iff vanishing on exact supported outputs",
+    "original_record": {
+      "id": "R6-09",
+      "title": "Output support radical quotient",
+      "status": "proved equivalence",
+      "hypotheses": "C; final output constraints only",
+      "conclusion": "F pullback in sqrt(J_bad) iff vanishing on exact supported outputs",
+      "proof_location": "main.tex Section 8; agents/audit.md",
+      "limitation": "Only closure(imPhi intersect S), not closure(imPhi) intersect S, without extra proof"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R06/R6-10",
+    "round": "R06",
+    "original_id": "R6-10",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R06/proposition_ledger.json",
+    "statement": "s>=k(d-2) saturates all conditional tests through degree k",
+    "original_record": {
+      "id": "R6-10",
+      "title": "Conditional coefficient-degree saturation",
+      "status": "proved",
+      "hypotheses": "d>=3,k>=1; arbitrary allowed monomial support",
+      "conclusion": "s>=k(d-2) saturates all conditional tests through degree k",
+      "proof_location": "main.tex Section 8; agents/model.md; agents/audit.md Section 13",
+      "limitation": "Single fixed profile includes all k-sparse supported outputs; not the unconditional Waring threshold"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R06/R6-11",
+    "round": "R06",
+    "original_id": "R6-11",
+    "original_status": "proved finite calibration",
+    "source_ledger": "03_PROOFS/R06/proposition_ledger.json",
+    "statement": "mu(p)=max(active even,active odd); per3=det3=3",
+    "original_record": {
+      "id": "R6-11",
+      "title": "Complete matching-supported cubic model",
+      "status": "proved finite calibration",
+      "hypotheses": "n=3; all profiles and arbitrary internal cancellations",
+      "conclusion": "mu(p)=max(active even,active odd); per3=det3=3",
+      "proof_location": "main.tex Sections 9-10; agents/toric.md",
+      "limitation": "No asymptotic lower-bound improvement; slice-strength technique has literature precedent"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R06/R6-12",
+    "round": "R06",
+    "original_id": "R6-12",
+    "original_status": "proved counterexample",
+    "source_ledger": "03_PROOFS/R06/proposition_ledger.json",
+    "statement": "Multiplication image rank drops 6 to5; compatibility lost",
+    "original_record": {
+      "id": "R6-12",
+      "title": "Failure of naive torus reduction for higher states",
+      "status": "proved counterexample",
+      "hypotheses": "Actual torus orbit U2(t); target line x^2 z^2",
+      "conclusion": "Multiplication image rank drops 6 to5; compatibility lost",
+      "proof_location": "main.tex Section 11; agents/audit.md",
+      "limitation": "Does not prove every possible compactification fails"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R06/R6-13",
+    "round": "R06",
+    "original_id": "R6-13",
+    "original_status": "proved classical reconstruction",
+    "source_ledger": "03_PROOFS/R06/proposition_ledger.json",
+    "statement": "mu(det(T entrywise X))<= (n-2)n^2",
+    "original_record": {
+      "id": "R6-13",
+      "title": "Determinant state control",
+      "status": "proved classical reconstruction",
+      "hypotheses": "n>=2; every weighting T",
+      "conclusion": "mu(det(T entrywise X))<= (n-2)n^2",
+      "proof_location": "main.tex Section 12; agents/model.md",
+      "limitation": "Faddeev-LeVerrier recurrence is classical; no new determinant algorithm"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R06/R6-14",
+    "round": "R06",
+    "original_id": "R6-14",
+    "original_status": "OPEN",
+    "source_ledger": "03_PROOFS/R06/proposition_ledger.json",
+    "statement": "Desired radical witness nonzero on weighted permanent",
+    "original_record": {
+      "id": "R6-14",
+      "title": "Scalable conditional separating identities",
+      "status": "OPEN",
+      "hypotheses": "For every budget exponent C and arbitrarily large n; ALL profiles",
+      "conclusion": "Desired radical witness nonzero on weighted permanent",
+      "proof_location": "main.tex Section 13; NEXT_ROUND_CONTRACT.txt",
+      "limitation": "Would imply VP!=VNP if proved; not proved in this round"
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R07/R7-01",
+    "round": "R07",
+    "original_id": "R7-01",
+    "original_status": "classical; reconstructed proof over coefficient rings",
+    "source_ledger": "03_PROOFS/R07/CLAIM_LEDGER.json",
+    "statement": "MC(p,grad p)<=3MC(p)",
+    "original_record": {
+      "id": "R7-01",
+      "statement": "MC(p,grad p)<=3MC(p)",
+      "status": "classical; reconstructed proof over coefficient rings",
+      "proof": "agents/model.md M1; report section 3",
+      "dependencies": [
+        "BS83",
+        "product rule"
+      ],
+      "limit": "Does not make arbitrary apolar or syzygy extraction cheap."
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R07/R7-02",
+    "round": "R07",
+    "original_id": "R7-02",
+    "original_status": "proved reconstruction",
+    "source_ledger": "03_PROOFS/R07/CLAIM_LEDGER.json",
+    "statement": "Gatewise shared Hessian factorization, rank<=2m",
+    "original_record": {
+      "id": "R7-02",
+      "statement": "Gatewise shared Hessian factorization, rank<=2m",
+      "status": "proved reconstruction",
+      "proof": "agents/model.md M2; report section 3",
+      "dependencies": [
+        "R7-01"
+      ],
+      "limit": "Rank-only numerical lower bound cannot exceed N/2."
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R07/R7-03",
+    "round": "R07",
+    "original_id": "R7-03",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R07/CLAIM_LEDGER.json",
+    "statement": "Fixed canonical jets give split linear coefficient embeddings and identical support ideals",
+    "original_record": {
+      "id": "R7-03",
+      "statement": "Fixed canonical jets give split linear coefficient embeddings and identical support ideals",
+      "status": "proved",
+      "proof": "agents/model.md M4; report section 3",
+      "dependencies": [
+        "Euler identity",
+        "linear coordinate rings"
+      ],
+      "limit": "Does not bypass same-degree coefficient saturation or exchange support and closure."
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R07/R7-04",
+    "round": "R07",
+    "original_id": "R7-04",
+    "original_status": "proved reconstruction of circuit/Lagrange encoding",
+    "source_ledger": "03_PROOFS/R07/CLAIM_LEDGER.json",
+    "statement": "Every m-product circuit has a cubic stationary action with 2m auxiliaries and det auxiliary Hessian=(-1)^m globally",
+    "original_record": {
+      "id": "R7-04",
+      "statement": "Every m-product circuit has a cubic stationary action with 2m auxiliaries and det auxiliary Hessian=(-1)^m globally",
+      "status": "proved reconstruction of circuit/Lagrange encoding",
+      "proof": "agents/model.md M5; report section 4",
+      "dependencies": [
+        "unit-triangular forward/reverse transitions"
+      ],
+      "limit": "Every polynomial has some such witness; constant determinant is not a hardness criterion."
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R07/R7-05",
+    "round": "R07",
+    "original_id": "R7-05",
+    "original_status": "proved using exact Newton-Schulz truncation",
+    "source_ledger": "03_PROOFS/R07/CLAIM_LEDGER.json",
+    "statement": "Regular critical polynomial output reconstructed at MC O(((M+1)L+M^3)(d+1)^2)",
+    "original_record": {
+      "id": "R7-05",
+      "statement": "Regular critical polynomial output reconstructed at MC O(((M+1)L+M^3)(d+1)^2)",
+      "status": "proved using exact Newton-Schulz truncation",
+      "proof": "agents/model.md M6; report section 5",
+      "dependencies": [
+        "R7-01",
+        "two-sided inverse iteration",
+        "stationary value error doubling"
+      ],
+      "limit": "Nonuniform seed constants; polynomial degree promise required for full exact output; no branch-finding or bit complexity claim."
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R07/R7-06",
+    "round": "R07",
+    "original_id": "R7-06",
+    "original_status": "proved characterization",
+    "source_ledger": "03_PROOFS/R07/CLAIM_LEDGER.json",
+    "statement": "nu<=2MC; nu<=2(mu+1); polynomial nu iff VP for polynomial-degree families",
+    "original_record": {
+      "id": "R7-06",
+      "statement": "nu<=2MC; nu<=2(mu+1); polynomial nu iff VP for polynomial-degree families",
+      "status": "proved characterization",
+      "proof": "agents/model.md M7; report sections 4-5",
+      "dependencies": [
+        "R7-04",
+        "R7-05"
+      ],
+      "limit": "No lower bound on nu(per_n) beyond known consequences is proved."
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R07/R7-07",
+    "round": "R07",
+    "original_id": "R7-07",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R07/CLAIM_LEDGER.json",
+    "statement": "Normalized cubic critical-jet map Gamma globally polynomial; sharp parameter degree<=2d-2",
+    "original_record": {
+      "id": "R7-07",
+      "statement": "Normalized cubic critical-jet map Gamma globally polynomial; sharp parameter degree<=2d-2",
+      "status": "proved",
+      "proof": "agents/model.md M8; report section 6",
+      "dependencies": [
+        "homogeneous stationary recursion"
+      ],
+      "limit": "Finite-jet image need not equal complete critical-value image at the same M."
+    },
+    "current_note": "Finite-jet image Gamma and complete-value nu at the same M are not identified. Compare centered Psi from R02."
+  },
+  {
+    "id": "R07/R7-08",
+    "round": "R07",
+    "original_id": "R7-08",
+    "original_status": "proved and independently audited",
+    "source_ledger": "03_PROOFS/R07/CLAIM_LEDGER.json",
+    "statement": "All <=m-product output families factor polynomially through Gamma with M=2m",
+    "original_record": {
+      "id": "R7-08",
+      "statement": "All <=m-product output families factor polynomially through Gamma with M=2m",
+      "status": "proved and independently audited",
+      "proof": "agents/model.md M8 equations 73-76; report section 6",
+      "dependencies": [
+        "R7-04",
+        "polynomial hyperbolic normalization"
+      ],
+      "limit": "Does not assert global polynomial normalization for all unnormalized regular actions."
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R07/R7-09",
+    "round": "R07",
+    "original_id": "R7-09",
+    "original_status": "proved and independently audited",
+    "source_ledger": "03_PROOFS/R07/CLAIM_LEDGER.json",
+    "statement": "Specialized Gamma image MC O(N^2+M^2(d+1)^2); universal ordinary size O((N+M+1)^3(d+1)^2)",
+    "original_record": {
+      "id": "R7-09",
+      "statement": "Specialized Gamma image MC O(N^2+M^2(d+1)^2); universal ordinary size O((N+M+1)^3(d+1)^2)",
+      "status": "proved and independently audited",
+      "proof": "agents/model.md M8 equations 78-79; report section 6",
+      "dependencies": [
+        "shared pair products",
+        "fixed-coefficient tensor contractions"
+      ],
+      "limit": "Generating a compact output circuit does not cheaply enumerate all output coefficients."
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R07/R7-10",
+    "round": "R07",
+    "original_id": "R7-10",
+    "original_status": "known ingredients; reconstructed operator proof",
+    "source_ledger": "03_PROOFS/R07/CLAIM_LEDGER.json",
+    "statement": "Apolar per/det Hilbert ranks and aggregate multiplication spectra coincide, but square-zero varieties differ",
+    "original_record": {
+      "id": "R7-10",
+      "statement": "Apolar per/det Hilbert ranks and aggregate multiplication spectra coincide, but square-zero varieties differ",
+      "status": "known ingredients; reconstructed operator proof",
+      "proof": "agents/representation.md R1-R4; report section 7",
+      "dependencies": [
+        "S12",
+        "LS98/00"
+      ],
+      "limit": "A target distinguisher is not an all-circuit budget obstruction."
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R07/R7-11",
+    "round": "R07",
+    "original_id": "R7-11",
+    "original_status": "known global theorem; local Johnson-graph proof reconstructed",
+    "source_ledger": "03_PROOFS/R07/CLAIM_LEDGER.json",
+    "statement": "beta_2,4(det_n)=0; beta_2,4(per_n)=2 binom(n,2)binom(n,4)",
+    "original_record": {
+      "id": "R7-11",
+      "statement": "beta_2,4(det_n)=0; beta_2,4(per_n)=2 binom(n,2)binom(n,4)",
+      "status": "known global theorem; local Johnson-graph proof reconstructed",
+      "proof": "agents/targets.md sections 5-6; report section 8",
+      "dependencies": [
+        "AR17"
+      ],
+      "limit": "First difference n=4; no budget implication."
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R07/R7-12",
+    "round": "R07",
+    "original_id": "R7-12",
+    "original_status": "proved scalable counterexample",
+    "source_ledger": "03_PROOFS/R07/CLAIM_LEDGER.json",
+    "statement": "Matching-supported VP determinant-block products have beta_2,4=Theta(n^8), exceeding permanent Theta(n^6)",
+    "original_record": {
+      "id": "R7-12",
+      "statement": "Matching-supported VP determinant-block products have beta_2,4=Theta(n^8), exceeding permanent Theta(n^6)",
+      "status": "proved scalable counterexample",
+      "proof": "agents/targets.md section 8.4; report section 8",
+      "dependencies": [
+        "tensor product of apolar algebras and minimal resolutions",
+        "R7-11"
+      ],
+      "limit": "Block control lacks conciseness/full matching support; it defeats raw counts, not all refined syzygy invariants."
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R07/R7-13",
+    "round": "R07",
+    "original_id": "R7-13",
+    "original_status": "proved scalable counterexample; independent audit",
+    "source_ledger": "03_PROOFS/R07/CLAIM_LEDGER.json",
+    "statement": "h_n=cyclic matching sum+2det_n is concise/full-support VP with permanent's square-zero dimension and top components",
+    "original_record": {
+      "id": "R7-13",
+      "statement": "h_n=cyclic matching sum+2det_n is concise/full-support VP with permanent's square-zero dimension and top components",
+      "status": "proved scalable counterexample; independent audit",
+      "proof": "agents/representation.md R6; report section 9",
+      "dependencies": [
+        "two-completion equations",
+        "rank-one rectangle geometry"
+      ],
+      "limit": "Lower components and scheme structure may differ; no universal apolar barrier claimed."
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R07/R7-14",
+    "round": "R07",
+    "original_id": "R7-14",
+    "original_status": "classical maximal-rank fact; Gaussian proof reconstructed",
+    "source_ledger": "03_PROOFS/R07/CLAIM_LEDGER.json",
+    "statement": "Powers of a nondegenerate quadratic have maximal catalecticants but logarithmic mu upper bound",
+    "original_record": {
+      "id": "R7-14",
+      "statement": "Powers of a nondegenerate quadratic have maximal catalecticants but logarithmic mu upper bound",
+      "status": "classical maximal-rank fact; Gaussian proof reconstructed",
+      "proof": "agents/identities.md section 7; report section 10",
+      "dependencies": [
+        "GL19",
+        "Gaussian moment positive Gram"
+      ],
+      "limit": "Not matching-supported; does not rule out coherent support-sensitive invariants."
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R07/R7-15",
+    "round": "R07",
+    "original_id": "R7-15",
+    "original_status": "proved",
+    "source_ledger": "03_PROOFS/R07/CLAIM_LEDGER.json",
+    "statement": "str(p)<=mu(p), while str(per_n)<=n",
+    "original_record": {
+      "id": "R7-15",
+      "statement": "str(p)<=mu(p), while str(per_n)<=n",
+      "status": "proved",
+      "proof": "agents/identities.md section 8; report section 10",
+      "dependencies": [
+        "grouping final products by internal slots",
+        "Laplace expansion"
+      ],
+      "limit": "Strength-only all-form criteria cannot exclude permanent at budget >=n."
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R07/R7-16",
+    "round": "R07",
+    "original_id": "R7-16",
+    "original_status": "proved transfer obstruction",
+    "source_ledger": "03_PROOFS/R07/CLAIM_LEDGER.json",
+    "statement": "Weighted-per coefficient map is not (P,2n-2)-elusive for P>=n^2,n>=2",
+    "original_record": {
+      "id": "R7-16",
+      "statement": "Weighted-per coefficient map is not (P,2n-2)-elusive for P>=n^2,n>=2",
+      "status": "proved transfer obstruction",
+      "proof": "agents/representation.md section 11; report section 6.2",
+      "dependencies": [
+        "explicit padding of the degree-n target map",
+        "Raz/Narayanan definition"
+      ],
+      "limit": "Particular Gamma-image evasion remains possible; generic parameter count cannot force it."
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  },
+  {
+    "id": "R07/R7-17",
+    "round": "R07",
+    "original_id": "R7-17",
+    "original_status": "OPEN; not established",
+    "source_ledger": "03_PROOFS/R07/CLAIM_LEDGER.json",
+    "statement": "Gamma^*F=0 and F(per_n)!=0 at superpolynomially growing sufficient budgets",
+    "original_record": {
+      "id": "R7-17",
+      "statement": "Gamma^*F=0 and F(per_n)!=0 at superpolynomially growing sufficient budgets",
+      "status": "OPEN; not established",
+      "proof": "No proof; research target in NEXT_ROUND.md",
+      "dependencies": [
+        "all-action budget identity",
+        "target nonvanishing",
+        "correct scaling and closure quantifiers"
+      ],
+      "limit": "This is the missing lower-bound theorem, not a consequence of model equivalence."
+    },
+    "current_note": "Historical status retained; internal mathematical work is not external peer review or formal verification."
+  }
+]

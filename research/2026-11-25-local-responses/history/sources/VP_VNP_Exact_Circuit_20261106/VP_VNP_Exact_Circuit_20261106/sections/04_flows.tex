@@ -1,0 +1,72 @@
+\section{同一 DAG 真正供应的联合递推，以及它何时仍然空洞}
+
+\subsection{普通伴随与门复用}
+在一个大小 $L$ 的语法组多线性电路中，写门值为 $P_g$，支持为 $S_g$。从输出 $q_o=1$ 开始，在\emph{全部}输入槽位上累积
+\begin{equation}
+\begin{aligned}
+g=a+b &: q_a\mathrel{+}=q_g,\quad q_b\mathrel{+}=q_g,\\
+g=ab &: q_a\mathrel{+}=q_gP_b,\quad q_b\mathrel{+}=q_gP_a.
+\end{aligned}
+\label{eq:ordinary-adjoint}
+\end{equation}
+若原图有 $I$ 个可达输入、$L=A+M$ 个运算门，新增乘法至多 $2M$；累积加法至多 $2L-(L+I-1)\le L$。原值及全部普通伴随因此共同用至多 $4L$ 门。
+
+对于非空支持门 $g$，每个 parse tree 中 $g$ 至多出现一次：两次出现的最低共同祖先若为乘法，则两孩子支持均包含 $S_g$，违反不交性。故全局替换该门为 $Z$ 得
+\[
+T^{(g\leftarrow Z)}=Zq_g+r_g,
+\qquad q_g\in\HH_{E\setminus S_g}.
+\]
+空支持常数门不满足这个“一次出现”结论。即使每个非空门单独仿射，也不能把任意门集合的 $P_gq_g$ 直接相加：多个门可能同时出现在同一 parse tree。该区别与 \cite[§2]{AR} 的门导数及阈值条件一致。
+
+\subsection{伴随缺陷守恒}
+给每个节点任意一个多项式 $\delta_g$，定义运算门的缺陷
+\[
+\Delta_g=\begin{cases}
+\delta_g-\delta_a-\delta_b,&g=a+b,\\
+\delta_g-P_b\delta_a-P_a\delta_b,&g=ab.
+\end{cases}
+\]
+把 $q_g\Delta_g$ 相加，式 \eqref{eq:ordinary-adjoint} 使每条内部槽位贡献抵消，得到
+\begin{equation}
+\boxed{\delta_o=\sum_{\ell\text{ 输入}}q_\ell\delta_\ell
++\sum_{g\text{ 运算}}q_g\Delta_g.}
+\label{eq:adjoint-defect}
+\end{equation}
+这是纯多项式等式，适用于一般共享 DAG；不需要正性、稳定性或唯一 parse tree。
+
+对任意 $\psi:2^E\to\C$、$\psi(\varnothing)=0$，取
+$\delta_g=\psi(S_g)P_g$。加法缺陷为零；每组 Euler 恒等式给
+$\sum_{x\in X^{(e)}}xq_x=T$。于是
+\begin{equation}
+\boxed{
+\sum_{g=ab}q_gP_g\bigl(\psi(S_a)+\psi(S_b)-\psi(S_g)\bigr)
+=\left(\sum_{e\in E}\psi(\{e\})-\psi(E)\right)T.}
+\label{eq:all-support-flows}
+\end{equation}
+全部 $\psi$ 可以用支持指示函数作基；它们等价于每个支持类的流守恒。门流 $q_gP_g$ 共享同一前向、反向系统，不能独立选取。若 $V(S)$ 是 $S$ 的关联顶点，取 $\psi(S)=|V(S)|$ 则
+\begin{equation}
+\sum_{g=ab}|V(S_a)\cap V(S_b)|\,q_gP_g=(2k-|V|)T.
+\label{eq:vertex-flow}
+\end{equation}
+这看似与顶点一致性接近，却对\emph{每个}组多线性输出都成立。局部正整数权不意味着 $q_gP_g$ 的系数非负。单独把权之和视为代价，会漏掉复系数的共同抵消。
+
+作为另一个校准，令齐次门势为 $\one_{d_g>m}$，$1\le m<k$。式 \eqref{eq:adjoint-defect} 给
+\begin{equation}
+T=\sum_{\substack{g=ab\\d_g>m,\ d_a,d_b\le m}}q_gP_g
+-\sum_{\substack{g=ab\\d_a,d_b>m}}q_gP_g.
+\label{eq:signed-cut}
+\end{equation}
+只有 $m\ge k/2$ 时第二和必为空。$T=(ab)(cd)$、$m=1$ 时，两个子乘法各贡献 $T$，根贡献 $-T$；删除负项会得到错误的 $2T$。
+
+\subsection{真实前沿来源本身仍是可任意嵌入的}
+任意 $A_S\in\HH_S$ 可打包为 $f=\sum_SA_S$，因此“所有分量来自同一个 $f$”在代数上不产生额外方程。更强的是下面的实际电路版本。
+
+\begin{theorem}[任意已有共同生成的因子族可实现为真实前沿]
+设一个大小 $L$ 的联合齐次电路已计算 $r$ 对因子 $f_i,h_i$，次数互补且都在 $[k/3,2k/3]$。组多线性版本要求每对支持互补。则只增加 $3r-1$ 个门，即可使它们成为式 \eqref{eq:true-frontier} 的真实前沿及上下文。
+\label{thm:frontier-universality}
+\end{theorem}
+\begin{proof}
+对每个 $i$ 加独立副本门 $f'_i=1\cdot f_i$，再加乘积 $f'_ih_i$，最后用 $r-1$ 个加法求和。成本为 $L+r+r+(r-1)$。在新增求和树上保留全部加法边，到顶层乘法时选 $f'_i$ 并停止；反向乘数正是 $h_i$。副本门不被原因子电路使用，因此即使同时把它们替成独立 $Z_i$，输出也恰为 $\sum_iZ_ih_i$。所以这些上下文还可以是合法的普通反向导数。若坚持选重子门，先交换每对因子的名称。
+\end{proof}
+
+这个定理没有抹去 $L$ 的大小限制。它精确说明：共同来源、真实前沿、共同反向递推等\emph{定性条件}，并不比“这族因子已经有一个小联合电路”多出独立的系数方程。需要用到实际门图及数值预算。由于 $2^k=n^{O(1)}$，若全部分量各自已有统一多项式大小电路，分别计算它们也仍是多项式；共享这个词本身不能带来超多项式优势。

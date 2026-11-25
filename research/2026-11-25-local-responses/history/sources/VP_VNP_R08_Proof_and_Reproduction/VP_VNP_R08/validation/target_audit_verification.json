@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "specified_readout_degree": 3,
+      "matrix_dimension": 5,
+      "epsilon_leading_coefficient": 1,
+      "lowest_nonzero_epsilon_degree": 0,
+      "lowest_coefficient": [
+        {
+          "x_degree": 0,
+          "t_degree": 1,
+          "coefficient": "-1/2"
+        },
+        {
+          "x_degree": 6,
+          "t_degree": 0,
+          "coefficient": "1/2"
+        }
+      ],
+      "vanishes_at_t_equals_x6": true
+    },
+    {
+      "specified_readout_degree": 4,
+      "matrix_dimension": 6,
+      "epsilon_leading_coefficient": 1,
+      "lowest_nonzero_epsilon_degree": 1,
+      "lowest_coefficient": [
+        {
+          "x_degree": 0,
+          "t_degree": 1,
+          "coefficient": "1"
+        },
+        {
+          "x_degree": 6,
+          "t_degree": 0,
+          "coefficient": "-1"
+        }
+      ],
+      "vanishes_at_t_equals_x6": true
+    }
+  ]
+}

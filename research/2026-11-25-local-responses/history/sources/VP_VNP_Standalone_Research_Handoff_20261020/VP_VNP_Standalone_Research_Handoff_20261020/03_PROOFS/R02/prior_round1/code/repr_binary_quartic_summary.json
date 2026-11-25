@@ -1,0 +1,91 @@
+{
+  "status": "All assertions use exact Fraction arithmetic; no floating-point comparisons.",
+  "dimension": 70,
+  "projector_rank": 5,
+  "sector_lambda": [
+    10,
+    6
+  ],
+  "sector_casimir": 140,
+  "C2_spectrum": [
+    [
+      272,
+      1
+    ],
+    [
+      212,
+      1
+    ],
+    [
+      188,
+      1
+    ],
+    [
+      168,
+      2
+    ],
+    [
+      140,
+      2
+    ],
+    [
+      128,
+      1
+    ]
+  ],
+  "v_norm_squared": "10752",
+  "metric_v_u": [
+    "10752",
+    "118272"
+  ],
+  "O_matrix": [
+    [
+      "1188",
+      "396"
+    ],
+    [
+      "36",
+      "1548"
+    ]
+  ],
+  "Q_matrix": [
+    [
+      "1782",
+      "-198"
+    ],
+    [
+      "-18",
+      "1218"
+    ]
+  ],
+  "R_matrix": [
+    [
+      "432",
+      "0"
+    ],
+    [
+      "0",
+      "816"
+    ]
+  ],
+  "ideal_projection_v_spectral_mass_O": [
+    "11/12",
+    "1/12"
+  ],
+  "J_q": "-8/27",
+  "q_Fischer_norm_squared": "64",
+  "q_four_copy_norm_squared": "16777216",
+  "q_unnormalized_projector_expectation": "16777216/7",
+  "q_normalized_projector_expectation": "1/7",
+  "Riesz_aJ_norm_squared": "7/71663616",
+  "TTstar_scalar": "7/2985984",
+  "identity_constant": "2985984/7",
+  "zero_two_power_test_points": 4,
+  "full_matrix_checks": [
+    "self-adjoint in Fischer metric",
+    "idempotent",
+    "trace=rank=5",
+    "two equivalent balanced-word formulas"
+  ],
+  "limitation": "Restricted Waring-rank<=2 obstruction; not an unrestricted arithmetic-circuit lower bound."
+}

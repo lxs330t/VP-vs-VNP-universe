@@ -1,0 +1,103 @@
+{
+  "shared_boolean_DAG": {
+    "k": 6,
+    "N": 2,
+    "state_budget": 96,
+    "expected_budget": 96,
+    "all_cut_ranks_maximal": true,
+    "all_forward_backward_sources_independent": true,
+    "same_DAG_layer_identities_checked": 448,
+    "cut_ranks_half_or_less": {
+      "0": 1,
+      "1": 2,
+      "2": 2,
+      "4": 2,
+      "8": 2,
+      "16": 2,
+      "32": 2,
+      "3": 4,
+      "5": 4,
+      "6": 4,
+      "9": 4,
+      "10": 4,
+      "12": 4,
+      "17": 4,
+      "18": 4,
+      "20": 4,
+      "24": 4,
+      "33": 4,
+      "34": 4,
+      "36": 4,
+      "40": 4,
+      "48": 4,
+      "7": 8,
+      "11": 8,
+      "13": 8,
+      "14": 8,
+      "19": 8,
+      "21": 8,
+      "22": 8,
+      "25": 8,
+      "26": 8,
+      "28": 8,
+      "35": 8,
+      "37": 8,
+      "38": 8,
+      "41": 8,
+      "42": 8,
+      "44": 8,
+      "49": 8,
+      "50": 8,
+      "52": 8,
+      "56": 8
+    }
+  },
+  "endpoint_equation22": {
+    "graph": "K_2,2",
+    "k": 4,
+    "n": 4,
+    "N": 16,
+    "state_budget": 136,
+    "matching_coefficients": [
+      8,
+      16,
+      24
+    ],
+    "all_cut_full_rank_eigenvalue_certificates": [
+      [
+        168,
+        40,
+        -8
+      ],
+      [
+        168,
+        40,
+        8
+      ],
+      [
+        288,
+        32,
+        -16
+      ],
+      [
+        288,
+        32,
+        16
+      ],
+      [
+        408,
+        24,
+        -8
+      ],
+      [
+        408,
+        24,
+        8
+      ]
+    ],
+    "injective_legal_witnesses": 24,
+    "all_predecessor_state_components_annihilated": true,
+    "target_coefficient": 1,
+    "witness_fraction": "3/32"
+  }
+}

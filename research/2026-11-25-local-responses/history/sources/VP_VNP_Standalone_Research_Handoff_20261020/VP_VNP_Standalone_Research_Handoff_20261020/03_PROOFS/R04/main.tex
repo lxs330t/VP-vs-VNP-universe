@@ -1,0 +1,736 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs,booktabs,array,enumitem,longtable}
+\usepackage[table]{xcolor}
+\usepackage{microtype,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[colorlinks=true,linkcolor=teal!60!black,urlcolor=teal!60!black,citecolor=teal!60!black]{hyperref}
+\hypersetup{pdftitle={Shared arithmetic computation as a graded state problem},pdfsubject={VP-VNP FRO Round 4: exact reformulations, proofs, and limitations}}
+\definecolor{ink}{HTML}{17334A}\definecolor{accent}{HTML}{087E8B}\definecolor{pale}{HTML}{EFF6F7}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textsf{FRO / VP--VNP research}}
+\fancyhead[R]{\small\textsf{Round 4 / 17 October 2026}}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlist{nosep,leftmargin=17pt}\renewcommand{\arraystretch}{1.15}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\MC}{\operatorname{MC}}\newcommand{\HMC}{\operatorname{HMC}}
+\newcommand{\Crit}{\operatorname{Crit}}\newcommand{\per}{\operatorname{per}}
+\newcommand{\rank}{\operatorname{rank}}\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\Cat}{\operatorname{Cat}}\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\calC}{\mathcal C}\newcommand{\calH}{\mathcal H}\newcommand{\calA}{\mathcal A}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} Shared arithmetic computation as a graded state problem}\\[5pt]
+{\large Exact Hankel lifts, actual multiplicity images, and Gaussian stress tests}\\[4pt]
+{\small A fourth concentrated function--representation--operator research round}
+\end{center}
+\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{Status.} This report does not prove $\mathrm{VP}\ne\mathrm{VNP}$ or a superpolynomial permanent lower bound. It closes an exact, reuse-preserving graded-state reformulation; gives parameter-uniform calibrations and capacity theorems; and computes a growing family of actual multiplicity kernels. Internal derivations are distinguished from existing literature. No priority or novelty claim is made.}}
+
+\section{Outcome and notation}
+The central positive result is an exact identification of two descriptions of shared computation. If $\rho(p)$ is the smallest tree/context Hankel rank among \emph{all} ordered nonassociative lifts of $p$, then
+\begin{equation}\label{eq:main}
+\boxed{\begin{aligned}
+\rho(p)&=\min\left\{\sum_{e=1}^d\dim U_e:\ p\in U_d,\quad
+ U_e\subseteq\sum_{a+b=e}U_aU_b\right\},\\
+\rho(p)&\le 2\HMC(p)+1,\qquad \HMC(p)\le\rho(p)^2.
+\end{aligned}}
+\end{equation}
+Here every $U_e\subseteq\Sym^e V$ is a \emph{common} intermediate space, all its dimensions are charged, and $U_1\subseteq V$. Products of spaces mean linear spans of products. This does not give an exact multiplication-gate count, but the polynomial equivalence is sufficient for VP versus VNP. Dropping all later-space costs instead loses the problem: an inexpensive common quadratic prefix can feed a VNP-complete tail.
+
+Two complementary calculations make the distinction testable. For $q_N=\sum_i x_i^2$,
+\[
+\rho(q_N^{2^h})=N+h+1,
+\]
+although its ordinary derivative, catalecticant and cut ranks can be enormous. Conversely a maximal-degree $m$-product circuit, of degree $2^m$, necessarily computes a power of a split quadratic. Its actual coefficient pullback can be decomposed completely, including a growing multiplicity kernel. One additional gate removes every binary coefficient equation through degree four, so this restricted-family success cannot be promoted to a general-budget theorem.
+
+\begin{center}\small
+\begin{tabular}{p{.15\linewidth}p{.76\linewidth}}\toprule
+Symbol & Meaning\\\midrule
+$V=\C^N$ & Linear-form space; $W_d=\Sym^d V$ is the physical degree-$d$ polynomial space.\\
+$p,\per_n$ & Polynomial to be computed; permanent has $N=n^2$ and $d=n$.\\
+$m,\MC,\HMC$ & Nonscalar product budget, general multiplicative complexity, homogeneous multiplicative complexity.\\
+$D,\calA_D,\calH_D$ & Coefficient/copy degree; $\calA_D=\Sym^D(W_d^*)$; $\calH_D=\Sym^D W_d$.\\
+$\ell(t),E(p),\kappa(p)$ & Addition-chain length, essential-variable dimension, affine codimension of $\Crit(p)$.\\
+$\Psi_\tau,\Phi_D$ & Actual shared-parameter circuit map of type $\tau$, and coefficient pullback.\\
+$H_f,\rho(p)$ & Tree/context Hankel matrix of lift $f$, and minimum rank over all lifts.\\
+$\lambda,M_\lambda,\sigma_\lambda$ & Schur type, its multiplicity space, and actual moment-operator block.\\\bottomrule
+\end{tabular}
+\end{center}
+All arithmetic is over $\C$. The two degrees $d$ and $D$ must never be conflated. Algebraic duality and Hermitian Riesz identification are also kept distinct.
+
+\section{Models and complete homogeneous coverage}\label{sec:model}
+An $m$-product sequence has registers $h_i=u_iv_i$, where $u_i,v_i$ are affine combinations of inputs and earlier registers. Scalar operations and fan-out are free. This includes arbitrary DAGs, cancellation and nonhomogeneous intermediates. In the homogeneous model every operand and register is homogeneous, and only equal degrees are combined. Positive-degree multiplication strictly increases degree relative to each operand, so gates can be sorted by degree; registers above target degree $d$ can be removed.
+
+\begin{proposition}[Model conversion]\label{prop:conversion}
+For a homogeneous degree-$d$ target, $d\ge2$,
+\[
+\MC(p)\le\HMC(p)\le\binom d2\MC(p).
+\]
+For polynomially bounded $N,d$, polynomial bounds on either quantity are equivalent to polynomial ordinary arithmetic-circuit size.
+\end{proposition}
+\begin{proof}
+At each original product retain every homogeneous component through degree $d$. The positive-degree products needed are $u_av_b$ for $a,b\ge1$, $a+b\le d$, exactly $\sum_{e=2}^d(e-1)=\binom d2$ ordered pairs. Terms involving degree zero are scalar multiples and free. Free sums produce every new component. This induction retains all prior components, so arbitrary high degrees and cancellation cause no difficulty. For the ordinary-size conversion expand at most two affine combinations of length $O(N+m)$ per product, giving $O(m(N+m))$ ordinary gates. The reverse implication follows by counting a circuit's product gates.
+\end{proof}
+This is total-degree homogenization. Making a circuit set-multilinear in $n$ row groups can have exponential overhead and is not justified by the multilinearity of permanent \cite{bypass}.
+
+Let $\calC^{\rm hom}_{m,N,d}$ be all homogeneous circuit outputs of cost at most $m$. A type $\tau$ specifies the number of registers in each degree and each register's operand-degree split. A degree-one operand has arbitrary vector coefficients in $V$; a higher-degree operand is a free combination of all earlier registers of its degree. Thus a finite union of actual maps $\Psi_\tau:\Theta_\tau\to W_d$ covers the entire class. Every repeated use retains the same parameter labels.
+
+\begin{proposition}[Fixed architecture with stated budget overhead]\label{prop:universal}
+Allocate $m$ slots for each unordered split $1\le a\le b$, $a+b\le d$, with arbitrary legal operands. The resulting polynomial map $\mathcal U_{m,N,d}$ satisfies
+\[
+\calC^{\rm hom}_{m,N,d}\subseteq\im\mathcal U_{m,N,d}
+\subseteq\calC^{\rm hom}_{m\floor{d^2/4},N,d}.
+\]
+Its coefficient map has parameter tridegree $(d,d-2,1)$ and total degree $2d-1$.
+\end{proposition}
+\begin{proof}
+Degree-sort any cost-$m$ circuit and inject each gate into a slot of its split, setting unused slots to zero. There are $m\sum_{e=2}^d\floor{e/2}=m\floor{d^2/4}$ slots. Conversely each specialization computes that many products at most. Separate linear-operand coefficients $A$, higher-register edge coefficients $B$, and output coefficients $K$. A degree-$e$ register has bidegree $(e,e-2)$ in $(A,B)$: a $(1,1)$ product gives $(2,0)$; a $(1,b)$ split adds one $A$ and one $B$; a split with both degrees at least two adds two $B$. This remains true when a parameter occurs repeatedly. Final output weights add degree one in $K$.
+\end{proof}
+Universal homogeneous graphs and parameter degree $2d-1$ are established tools \cite{raz}; the direct construction above adapts them to our free-addition cost. Its image is an enlargement at a stated budget, not the exact same-budget class. Its output ideal is prime because its parameter ring is a domain; the exact all-type ideal is an intersection of prime type kernels.
+
+\section{A coherent state model exactly equal to minimum lift rank}\label{sec:states}
+\subsection{The graded-space problem}
+For spaces $A\subset W_a,B\subset W_b$, write $AB=\Span\{uv:u\in A,v\in B\}$. Define
+\begin{equation}\label{eq:eta}
+\eta(p)=\min\left\{\sum_{e=1}^d\dim U_e:
+ U_1\subseteq V,\ p\in U_d,\ U_e\subseteq\sum_{a+b=e}U_aU_b\ (e\ge2)\right\}.
+\end{equation}
+There is one simultaneous tuple $(U_1,\ldots,U_d)$, not separately optimized marginal spaces. Each basis state may be a sum of products; all intermediate states are charged. The minimum exists since monomial spaces give a finite admissible tuple.
+
+For comparison, exact $\HMC(p)$ equals the minimum of $\sum_{e=2}^d\dim U_e$ with $U_1=V$ and the stronger requirement that each $U_e$ \emph{has a basis of single products} from lower spaces. A circuit gives such bases by deleting dependent same-degree registers; conversely compute every product-basis vector once. Replacing this basis condition by the inclusion in \eqref{eq:eta} changes the exact cost: for $\sum_{i=1}^3x_i^4$, the spaces $U_2=\Span(x_1^2,x_2^2,x_3^2)$ and $U_4=\C p$ cost four when inputs are omitted, while exact HMC is five. This finite discrepancy does not invalidate polynomial equivalence.
+
+\subsection{Tree functions, contexts, and Hankel states}
+Let $\mathfrak T_e$ be the ordered binary tree monomials of degree $e$ with variable-labelled leaves, and $T_e(V)$ their linear span. Multiplication joins two trees at a root and retains their order. The map
+\[
+\pi:T_d(V)\longrightarrow W_d
+\]
+forgets parentheses and ordering. A lift of $p$ is an $f\in T_d(V)$ with $\pi(f)=p$. A one-hole context $c$ is an ordered tree with one distinguished leaf replaced by a hole; $c[t]$ denotes insertion of $t$. The empty context is just the hole. Put
+\[
+H_f(c,t)=[c[t]]f,\qquad
+\rho(p)=\min_{\pi(f)=p}\rank H_f.
+\]
+Only trees of degree at most $d$ and contexts with at most $d-1$ ordinary leaves matter, so these are finite matrices after zero rows/columns are removed. Nonassociative Hankel characterizations originate in weighted-tree series and have been used for arithmetic lower bounds \cite{hankel}. The following proof makes the cost translation explicit.
+
+\begin{theorem}[Exact coherent-state characterization]\label{thm:states}
+For every nonzero homogeneous $p$,
+\[
+\boxed{\eta(p)=\rho(p),\qquad
+\rho(p)\le2\HMC(p)+1,\qquad \HMC(p)\le\rho(p)^2.}
+\]
+An optimal tuple may be chosen with $U_1$ equal to the essential-variable space and $U_d=\C p$.
+\end{theorem}
+\begin{proof}
+First construct states from a lift. Let $v_t=(H_f(c,t))_c$ and $R=\Span\{v_t\}$, of dimension $r=\rank H_f$. Define $\mu(v_t,v_u)=v_{tu}$. This is well-defined: if $\sum_ta_tv_t=0$, then for every $u,c$ the context obtained by replacing the hole with $(\text{hole}\,u)$ gives $\sum_ta_tf(c[tu])=0$. The same argument works in the other slot.
+
+Homogeneity gives $R=\bigoplus_{e=1}^d R_e$, where columns of degree $e$ are supported only on contexts with $d-e$ ordinary leaves; $\mu(R_a,R_b)\subseteq R_{a+b}$. Choose homogeneous bases and let $r_e=\dim R_e$. The vector-valued tree polynomial $G_e=\sum_{t\in\mathfrak T_e}v_t\,t$ satisfies
+\[
+G_1=\sum_i v_{x_i}x_i,\qquad
+G_e=\sum_{a+b=e}\mu(G_a,G_b).
+\]
+After applying $\pi$ coordinatewise, let $U_e$ be the span of its coordinate polynomials. Then $\dim U_e\le r_e$ and the recurrence proves \eqref{eq:eta}; the empty-context functional produces $p$. Thus $\eta(p)\le\rho(p)$.
+
+Conversely choose bases $u_{e,j}$ for any admissible tuple and fixed scalar coefficients expressing each $u_{e,j}$ as a sum of products of earlier basis vectors. Replace those products by ordered nonassociative products recursively. Since $a,b<e$, this is acyclic and defines a lift of the chosen output. Its $r=\sum_e\dim U_e$ coordinate states have bilinear transitions. A fixed context acts linearly on these states, so its Hankel entries factor as $H_f(c,t)=\lambda_c(v(t))$ through $\C^r$. Hence $\rho(p)\le\eta(p)$.
+
+For the first cost bound, an $m$-product circuit needs at most its $2m$ operand-combination states plus one output state. Each is a linear combination of variables and products of earlier operand states. These are an admissible graded tuple after spans are taken, so $\rho\le2m+1$. For the other bound, compute every coordinate product of the degree-$a$ and degree-$b$ state polynomials once. All higher-state coordinates are free combinations. The count is
+\[
+\sum_{a,b\ge1,\ a+b\le d}r_ar_b\le\left(\sum_e r_e\right)^2.
+\]
+This computes $p$ in a homogeneous circuit.
+
+Finally a linear projection onto the essential-variable space fixes $p$, does not increase any state dimension, and preserves every product inclusion. In every admissible tuple all polynomials lie in $\Sym(U_1)$, so $\dim U_1\ge E(p)$. Replace $U_d$ by $\C p$, since it is used nowhere later. This gives the last assertion.
+\end{proof}
+
+The polynomial equivalence holds only when \emph{all} state costs are retained. Replacing the tail by an arbitrary polynomial in prefix states is a different relaxation, treated in Section~\ref{sec:cuts}.
+
+\subsection{The precise asymptotic implication}
+\begin{corollary}\label{cor:vp}
+For polynomial-degree families, polynomial bounds on ordinary circuit size, $\MC$, $\HMC$, $\eta$, and $\rho$ are equivalent. In particular, it would suffice to prove that for every fixed $c$ and arbitrarily large $n$,
+\[
+\rho(\per_n)>n^c.
+\]
+This sufficient lower bound remains open here.
+\end{corollary}
+\begin{proof}
+Combine Theorem~\ref{thm:states} and Proposition~\ref{prop:conversion}. If permanent had polynomial MC, then it would have polynomial HMC and hence polynomial $\rho$, contradicting the displayed statement. Valiant completeness over characteristic zero then gives $\mathrm{VP}\ne\mathrm{VNP}$ \cite{valiant}. The assertion only needs arbitrarily large violating sizes for every exponent, not an unproved eventual lower bound.
+\end{proof}
+
+\subsection{A width-profile map and exact gauge balance identities}\label{sec:statearch}
+The coherent model has a simpler exact parameterization than individual multiplication topologies. Fix widths $\mathbf r=(r_1,\ldots,r_d)$ with $r_d=1$ and $\sum_e r_e\le R$. Use shared state vectors
+\begin{equation}\label{eq:statearch}
+u_1=Ax,\qquad
+u_e=\sum_{a+b=e}B_{e;a,b}(u_a\otimes u_b),\qquad
+\Xi_{\mathbf r}(A,B)=u_{d,1}.
+\end{equation}
+Each $B_{e;a,b}:\C^{r_a}\otimes\C^{r_b}\to\C^{r_e}$ is an arbitrary bilinear tensor. The union of these maps over all width profiles is exactly $\{p:\rho(p)\le R\}$, including zero separately. Indeed bases of any admissible tuple give the coefficients in \eqref{eq:statearch}; conversely its coordinate spans are an admissible tuple of dimensions at most $r_e$. Dependent lists and zero padding are allowed. The number of parameters and coefficient degrees are
+\[
+P_{\mathbf r}=Nr_1+\sum_{e,a+b=e}r_er_ar_b\le NR+R^3,
+\qquad (\deg_A\Xi,\deg_B\Xi)=(d,d-1).
+\]
+The degree identity follows by induction: one transition adds one $B$ to two child degrees $(a,a-1)$ and $(b,b-1)$. Thus a coefficient-degree-$D$ test has finite source bidegree $(dD,(d-1)D)$. Each profile kernel is prime and the all-profile ideal is their intersection.
+The number of profiles, elimination degree, and coefficient-space dimension can still be large; polynomial parameter count is not an efficient elimination theorem.
+
+There is an internal basis symmetry, separate from physical variable changes. For $g_e\in\mathrm{GL}(r_e)$,
+\[
+A\mapsto g_1A,\qquad
+B_{e;a,b}\mapsto g_eB_{e;a,b}(g_a^{-1}\otimes g_b^{-1}).
+\]
+Induction gives $u_e\mapsto g_eu_e$. Fixing $g_d=1$ preserves the output; alternatively an output covector transforms by $k\mapsto kg_d^{-1}$. These transformations are valid gauge symmetries, but do not classify all parameter redundancies.
+
+The associated differential constraints are explicit. Let $N_A$ and $N_{e;a,b}$ count degree in the indicated parameter blocks, and set
+\[
+\mathcal W_j=\mathbf1_{j=1}N_A+\sum_{a+b=j}N_{j;a,b}
+-\sum_{e,a+b=e}(\mathbf1_{a=j}+\mathbf1_{b=j})N_{e;a,b}.
+\]
+For $P=F(\Xi_{\mathbf r})$, scalar basis changes, including root covariance, give
+\begin{equation}\label{eq:ward}
+\boxed{\mathcal W_jP=D\mathbf1_{j=d}P,\qquad
+N_AP=dDP,\qquad N_BP=(d-1)DP.}
+\end{equation}
+The last two identities follow from the weighted and unweighted sums of $\mathcal W_j$. Full $\mathfrak{gl}(r_j)$ generators also annihilate $P$ for $j<d$: an output index contributes $XB$, either input index contributes $-B(X\otimes I)$ or $-B(I\otimes X)$, and $j=1$ also contributes $XA$. Differentiating the proved gauge invariance establishes these Ward identities for every shared architecture.
+
+Gauge balance still does not determine the actual image. With one physical variable and $r_1=r_2=r_3=r_4=1$, the degree-four coefficient is
+\[
+a^4\{b(c+c')(e+e')+b^2f\}.
+\]
+Its five expanded monomials individually satisfy all gauge balances, but the actual degree-one pullback is just their single summed line. Even after merging ordered-split redundancies, the two tree shapes remain. The state transitions need not satisfy associativity; it is the physical output map that sums their contributions. This is a precise remaining task for the oscillator-inspired approach: control the actual costed map inside its balanced source, then find a permanent witness for the same constraint.
+
+\section{Exact calibrations of the shared-state invariant}\label{sec:rhoexamples}
+\begin{proposition}[Degree and essential variables]\label{prop:rhobaseline}
+For a nonzero homogeneous degree-$d$ polynomial,
+\[
+\rho(p)\ge E(p)+\ell(d).
+\]
+For a nonzero linear form $L$, $\rho(L^d)=\ell(d)+1$. For $q_N=\sum_i x_i^2$ and $h\ge0$,
+\[
+\boxed{\rho(q_N^{2^h})=N+h+1.}
+\]
+\end{proposition}
+\begin{proof}
+In an actual Hankel state space, $R_1$ has dimension at least $E(p)$. Every nonzero column $v_t$ of degree $e>1$ has $t=uv$ and $v_t=\mu(v_u,v_v)\ne0$, so both lower degrees occur. Thus the sorted set of nonzero degrees contains $1,d$ and is an addition chain. It has at least $\ell(d)$ degrees other than one, each contributing at least one dimension. This proves the lower bound.
+
+For $L^d$, an addition chain gives one state $L^e$ at each chain degree, attaining $\ell(d)+1$. For the Gaussian power, take $U_1=V$, $U_2=\C q_N$, $U_4=\C q_N^2$, through $U_{2^{h+1}}=\C q_N^{2^h}$, with all other spaces zero. Their total dimension is $N+h+1$. Since $E=N$ and $\ell(2^{h+1})=h+1$, the lower bound matches.
+\end{proof}
+
+\begin{proposition}[Quadratic and cubic exact formulas]\label{prop:smallrho}
+For every nonzero quadratic $q$, $\rho(q)=E(q)+1$. For every nonzero cubic $p$,
+\[
+\boxed{\rho(p)=E(p)+S_{2,1}(p)+1,}
+\]
+where $S_{2,1}(p)$ is the least $s$ such that $p=\sum_{i=1}^s L_iQ_i$ with linear $L_i$ and quadratic $Q_i$.
+\end{proposition}
+\begin{proof}
+In degree two the only states are the $E$ essential inputs and the one-dimensional output; an arbitrary quadratic is a sum of input products. For cubics, the root recurrence gives
+$p\in U_1U_2$, so any tuple has $\dim U_2\ge S_{2,1}(p)$. Conversely take an optimal slice decomposition, project every factor onto the essential variables, set $U_2=\Span(Q_1,\ldots,Q_s)$, and $U_3=\C p$. The total is at most $E+s+1$, matching the lower bound. Equivalently use the left-associated lift $\sum_i (Q_i)L_i$; the degree-two Hankel block factors through those same $s$ quadrics.
+\end{proof}
+
+\begin{proposition}[Quartic critical-space bound]\label{prop:quarticrho}
+For a nonzero quartic,
+\[
+\rho(p)\ge E(p)+\kappa(p)+1,
+\qquad \rho\!\left(\sum_{i=1}^N x_i^4\right)=2N+1.
+\]
+For cubic Fermat forms, $\rho(\sum_i x_i^3)=N+\ceil{N/2}+1$.
+\end{proposition}
+\begin{proof}
+In a coherent quartic tuple let $q_1,\ldots,q_r$ span $U_2$ and $C_1,\ldots,C_t$ span $U_3\subset VU_2$. The output has the form
+\[
+p=\sum_{i,j}a_{ij}q_iq_j+\sum_{j=1}^t L_jC_j.
+\]
+On the common zero set of all $q_i$ and all $L_j$, every $C_j$ vanishes and direct differentiation gives $dp=0$. These $r+t$ homogeneous equations have affine codimension at most $r+t$ by the height theorem. Hence $\kappa(p)\le r+t$, proving the bound. Quartic Fermat has $E=\kappa=N$, and $U_2=\Span(x_i^2)$, $U_3=0$, $U_4=\C p$ attains $2N+1$.
+
+For a cubic slice decomposition with $s$ terms, $\Crit(p)$ contains $V(L_1,\ldots,L_s,Q_1,\ldots,Q_s)$, so smooth Fermat forces $N\le2s$. Pairing variables, $x^3+y^3=(x+y)(x^2-xy+y^2)$, attains $s=\ceil{N/2}$, with an unpaired cube if needed. Proposition~\ref{prop:smallrho} completes the proof.
+\end{proof}
+
+These formulas do not supply a superpolynomial lower bound. They do show that the coherent invariant treats repeated powers very differently from independent rank relaxations. For $N=n^2$ its permanent baseline is only $n^2+\ell(n)$.
+
+\section{Actual FRO maps, permutation levels, and shared cuts}\label{sec:cuts}
+\subsection{Coefficient pullback and its positive operator}
+The original $(O,G,f)$ bookkeeping becomes: $f=F\in\calA_D$ is a coefficient test, $G=\mathrm{GL}(V)$ acts on physical variables, and the operator $O$ is built from the actual shared class, such as $M_D$ or $\Pi_{\ker M_D}$. Its target input is the coherent vector $p^{\otimes D}$. The internal state gauges in Section~\ref{sec:statearch} are an additional symmetry of the parameterization. The complexity information resides in the allowed shared map or total state budget.
+More explicitly, let $R(F)$ be the Fischer Riesz vector of a coefficient test. Then
+\[
+O_F=|R(F)\rangle\langle R(F)|,\qquad
+\operatorname{Tr}\!\left(O_F|p^{\otimes D}\rangle\langle p^{\otimes D}|\right)=|F(p)|^2.
+\]
+This fixes the function--operator encoding; the allowed circuit class determines which $F$ annihilate its coherent states.
+
+Let
+\[
+\Phi_D:\calA_D\to\bigoplus_\tau\C[\Theta_\tau],\qquad
+F\mapsto(F(\Psi_\tau))_\tau.
+\]
+Then $\ker\Phi_D=\bigcap_\tau\ker\Phi_{\tau,D}$ is exactly the degree-$D$ ideal of $\overline{\calC^{\rm hom}_{m,N,d}}$. The source can be truncated to finite parameter degrees; for the fixed architecture they are $(dD,(d-2)D,D)$. Equip each finite space with invariant Fischer metrics. The map $\mathcal E=\Phi_D^\dagger$ obeys
+\begin{equation}\label{eq:fro}
+\boxed{\mathcal E Q_\lambda=P_\lambda\mathcal E,\qquad
+\mathcal E^\dagger\mathcal E=G,\qquad
+\mathcal E\mathcal E^\dagger=\Phi_D^\dagger\Phi_D,\qquad
+\mathcal E L=\mathscr D\mathcal E.}
+\end{equation}
+Here $L,\mathscr D$ must be the corresponding derived symmetry generators or Casimirs. An arbitrary function-space generator is not automatically compatible. Full group intertwining holds for the actual induced action; adjoints are equivariant for the compact unitary action used in the metric.
+
+To avoid confusing $\calA_D$ with its Hermitian dual, one can instead act directly on $\calH_D$. For each type choose isotropic complex Gaussians on all vector-valued linear-operand blocks and full-support independent Gaussians on scalar parameters. With $w_\tau>0$, define
+\[
+M_D=\sum_\tau w_\tau\int
+|\Psi_\tau(\theta)^{\otimes D}\rangle\langle\Psi_\tau(\theta)^{\otimes D}|\,d\gamma_\tau.
+\]
+For every $v$, its quadratic form is the sum of integrals of
+$|\langle v,\Psi_\tau^{\otimes D}\rangle|^2$. A nonzero polynomial cannot have zero norm under a full-support Gaussian, so
+\begin{equation}\label{eq:momentkernel}
+\ker M_D=\Span\{\Psi_\tau(\theta)^{\otimes D}\}_{\tau,\theta}^{\perp}.
+\end{equation}
+Thus a target is detected in degree $D$ iff $\Pi_{\ker M_D}p^{\otimes D}\ne0$. It lies outside the closure iff this holds for \emph{some} finite $D$; no fixed-$D$ equivalence with outside-closure is asserted. The cone property makes its ideal homogeneous. Riesz identification between equations and coherent vectors is antilinear. Changing to another full-support measure preserves the kernel, but unitary equivariance requires an invariant measure.
+
+The operator commutes with $U(N)$, giving
+\[
+\calH_D=\bigoplus_{\lambda\vdash dD}S_\lambda V\otimes M_\lambda,
+\qquad M_D=\bigoplus_\lambda I\otimes\sigma_\lambda.
+\]
+The symmetric groups enter at two levels:
+\[
+\calH_D=(V^{\otimes dD})^{S_d\wr S_D},\qquad
+M_\lambda=[\lambda]^{S_d\wr S_D}.
+\]
+The inner $S_d^D$ symmetrizes each physical-degree block; $S_D$ permutes the blocks. This wreath-product action is distinct from the row/column subgroup $S_n\times S_n$ on permanent variables. Schur--Weyl gives the types and their multiplicities, while the actual $\sigma_\lambda$ retains the shared parameter map. Neither occurrence nor source dimension determines its rank. Existing GCT multiplicity examples and metacomplexity projectors support this distinction \cite{dip,meta}.
+
+\subsection{Exact weighted gluing}
+Fix a prefix $h_i(x;\theta)$ of degree $e_i\ge2$, with coefficient symbols $c_{i,\alpha}$. Let
+\[
+S=\C[c_{i,\alpha}],\quad A:S\to\C[\theta],\quad
+c_{i,\alpha}\mapsto[h_i]_{x^\alpha},\quad I_H=\ker A.
+\]
+The joint ring $S/I_H$ retains the same prefix in every occurrence. Assign weight $e_i$ to $c_{i,\alpha}$. The actual tail has its own common parameters $\eta$ and is
+\[
+Q_\eta(x,y)=\sum_{|\gamma|+\sum_i e_i\beta_i=d}
+t_{\gamma,\beta}(\eta)x^\gamma y^\beta.
+\]
+Substitute universal forms $g_i(x;c)=\sum_\alpha c_{i,\alpha}x^\alpha$ and define $\Gamma_D(F)=F(Q_\eta(x,g(c;x)))$.
+
+\begin{theorem}[Weighted shared-interface identity]\label{thm:gluing}
+\[
+\boxed{\Phi_D=(A\otimes I)\Gamma_D,\quad
+F\in\ker\Phi_D\iff\Gamma_D(F)\in I_H\otimes\C[\eta].}
+\]
+The prefix coefficient weight needed is at most $dD$, or ordinary degree at most $\floor{dD/e_{\min}}$. With $G_H=A^\dagger A$ and product source metrics,
+\[
+\boxed{\Phi_D^\dagger\Phi_D=
+\Gamma_D^\dagger(G_H\otimes I)\Gamma_D.}
+\]
+\end{theorem}
+\begin{proof}
+The first identity is substitution. Each output coefficient has prefix weight $\sum_i e_i\beta_i=d-|\gamma|\le d$; multiplying $D$ coefficients gives the bound. Since $S/I_H$ embeds in $\C[\theta]$, tensoring over the field with $\C[\eta]$ preserves injectivity. Hence $\ker(A\otimes I)=I_H\otimes\C[\eta]$. Taking adjoints gives the Gram formula. Three consecutive cuts give the same map under either grouping because substitution is associative.
+\end{proof}
+Different ordinary prefix orders can mix within one physical weighted order. Marginal Grams cannot replace $G_H$. For a sharp example retain $h_1=ax^2,h_2=h_1^k$. The joint coefficient map is $(u,v)=(a,a^k)$, with ideal $(v-u^k)$, although both marginal images are all of $\C$. Its first ordinary equation degree is $k$; on $\Span(u^k,v)$,
+\[
+G_H=k!\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\]
+This uses $1+\ell(k)$ prefix products with fixed edge scalars. Allowing $h_2=bh_1^k$ makes $(a,ba^k)$ dominant and removes the relation. It is an interface example, not a universal-budget identity.
+
+\subsection{Why an uncharged tail loses all complexity}
+\begin{proposition}[Full common-prefix algebra saturation]\label{prop:freetail}
+After computing $q_{ij}=x_ix_j$, $i\le j$, at cost $N(N+1)/2$, every degree-$2a$ form is $P((q_{ij}))$ for some homogeneous degree-$a$ polynomial $P$. No independent copies of the prefix are needed.
+\end{proposition}
+\begin{proof}
+Pair the $2a$ variable factors of every monomial; each pair is one common $q_{ij}$. Extend linearly. For odd degree retain one linear factor. The cost of $P$ is the omitted information.
+\end{proof}
+A permanent-specific version exposes the omitted hardness. Put
+\[
+P_s(z)=\sum_{\sigma\in S_{2s}}\prod_{i=1}^s
+z_{i,\sigma(2i-1),\sigma(2i)},\qquad
+q_{i,j,k}=x_{2i-1,j}x_{2i,k}.
+\]
+Then $\per_{2s}=P_s(q)$ with $4s^3$ prefix products. Setting $z_{i,j,s+i}=y_{ij}$ for $j\le s$ and all other variables to zero leaves exactly $\per_s$. Thus
+\[
+\HMC(\per_s)\le\HMC(P_s),\qquad
+\HMC(\per_{2s})\le4s^3+\HMC(P_s).
+\]
+The same inequalities hold for MC. The tail is in VNP: use Boolean variables $b_{rj}$, enforce exactly one $1$ per row and column by the indicator $\sum_j b_j\prod_{k\ne j}(1-b_k)$, multiply these indicators and
+$\prod_i\sum_{j,k}b_{2i-1,j}b_{2i,k}z_{i,j,k}$, then sum over all Boolean witnesses. This is a polynomial-size verifier, with exactly one witness per permutation. The displayed projection therefore makes $P_s$ VNP-complete. The full actual prefix ring has not removed the need to bound the tail's state cost.
+
+\section{A continuous-variable calculation that both helps and limits the method}\label{sec:gaussian}
+\subsection{An exact Gaussian--Fischer Gram operator}
+Let $q_N=\sum_i x_i^2$, $a\ge1$, and use the Fischer metric
+$\langle u,v\rangle_F=\sum_{|\alpha|=a}\alpha!\,\overline{u_\alpha}v_\alpha$ on degree-$a$ forms. Define
+\[
+C_a u=u(\partial)q_N^a.
+\]
+For $|\alpha|=|\beta|=a$, if $\alpha+\beta=2\gamma$ then
+\[
+\partial^{\alpha+\beta}q_N^a=a!\prod_i\frac{(2\gamma_i)!}{\gamma_i!}
+=a!2^a\,\mathbb E[G^{\alpha+\beta}],
+\]
+where $G\sim N(0,I_N)$; if any coordinate is odd both sides vanish. Therefore
+\begin{equation}\label{eq:gaussgram}
+\boxed{\langle u,C_av\rangle_F=a!2^a\mathbb E[\overline{u(G)}v(G)],\qquad
+C_a=E_a^\dagger E_a,\quad E_au=\sqrt{a!2^a}\,u|_{\R^N}.}
+\end{equation}
+This Gram is strictly positive: a nonzero polynomial cannot vanish on a full-measure real Gaussian set. Hence
+\[
+\rank\Cat_a(q_N^a)=\binom{N+a-1}{a}.
+\]
+Full catalecticant rank for quadratic powers is classical \cite{reznick,flavi}; \eqref{eq:gaussgram} supplies the direct proof and normalization needed here.
+
+The symmetry selected by $q_N$ is $O(N)$, not $U(N)$. With $\mathcal H_l=\ker\Delta\cap W_l$, Fischer decomposition gives
+\[
+W_a=\bigoplus_{j=0}^{\floor{a/2}}q_N^j\mathcal H_{a-2j},\qquad
+\boxed{C_a|_{q_N^j\mathcal H_{a-2j}}
+=2^aa!\frac{(N/2+a-j)_j}{j!}\,I.}
+\]
+Here $(z)_j$ is the rising factorial. To verify rather than assume the spectrum, harmonicity gives
+\[
+h_l(\partial) e^{uq_N}=(2u)^lh_l e^{uq_N},\qquad
+h_l(\partial)q_N^a=2^l\frac{a!}{(a-l)!}q_N^{a-l}h_l.
+\]
+Here $0\le l\le a$. Indeed all contractions in differentiating $e^{2ux\cdot t+uq_N(t)}$ apply a Laplacian to $h_l$ and vanish. Direct differentiation also gives
+\[
+\Delta(q_N^bh_l)=4b(l+N/2+b-1)q_N^{b-1}h_l.
+\]
+Set $l=a-2j$ and apply $\Delta^j$; the factors are
+$4^j(2j)!/j!\,(N/2+l+j)_j$, giving the displayed eigenvalue. All are positive. The adjoint relation $q_N^\dagger=\Delta$ proves Fischer orthogonality; the same nonzero factors construct the harmonic decomposition inductively.
+
+\subsection{A uniform obstruction to adding more singleton factors}
+For $1\le k\le d-1$, define
+\[
+S_{d-k,1^k}(f)=\min\left\{R:f=\sum_{t=1}^R A_t\prod_{j=1}^kL_{tj},\quad
+\deg A_t=d-k,\ \deg L_{tj}=1\right\}.
+\]
+Brand--Kaski--Wang prove $S_{d-2,1,1}(f)\le\HMC(f)$ \cite{bkw}. A naive extension with a cost exponent independent of $k$ is false.
+
+\begin{theorem}[Growing-singleton capacity bound]\label{thm:strength}
+For $N,a\ge1$, $1\le k\le2a-1$, and $c=\ceil{k/2}$,
+\begin{equation}\label{eq:strengthlower}
+\boxed{S_{2a-k,1^k}(q_N^a)\ge
+\frac{\binom{N+a-1}{a}}{2^k\binom{N+a-c-1}{a-c}}
+\ge\frac{(N/a)^c}{2^k},\qquad
+\HMC(q_N^a)\le\ceil{N/2}+\ell(a).}
+\end{equation}
+Consequently any all-$N$ transfer
+$S_{d-k,1^k}(f)\le C(d,k)(\HMC(f)+1)^{b(k)}$, with finite $C(d,k)$ independent of $N$, must satisfy $b(k)\ge\ceil{k/2}$.
+\end{theorem}
+\begin{proof}
+For one term $g=A\prod_{i=1}^kL_i$, an order-$a$ derivative lies in
+\[
+\sum_{J\subseteq[k]}\left(\prod_{i\notin J}L_i\right)\partial^{a-|J|}A.
+\]
+Only $\max(0,k-a)\le j=|J|\le\min(k,a)$ occur. Put $h_N(t)=\binom{N+t-1}{t}$. Both differentiation-domain and remaining-degree bounds give
+\[
+\dim\partial^{a-j}A\le\min\{h_N(a-j),h_N(a-k+j)\}
+=h_N(a-\max(j,k-j))\le h_N(a-c).
+\]
+Multiplication by fixed linear factors cannot increase dimension. Hence
+\[
+\rank\Cat_a(g)\le\sum_j\binom kj h_N(a-\max(j,k-j))
+\le2^kh_N(a-c).
+\]
+Rank subadditivity and \eqref{eq:gaussgram} prove the first lower bound. The binomial ratio is
+$\prod_{t=0}^{c-1}(N+a-1-t)/(a-t)\ge(N/a)^c$. This includes $k>a$ and all endpoints.
+
+Pair squares as $x^2+y^2=(x+iy)(x-iy)$, compute $q_N$ in $\ceil{N/2}$ products, and reuse it along an addition chain for $a$. To force the exponent bound fix $a=k$ and let $N\to\infty$: the strength is $\Omega_{a,k}(N^c)$ while HMC is $O_{a}(N)$.
+\end{proof}
+At the same scales as permanent, take even $n$, $N=n^2$, $a=n/2$, $k=\ceil{\log_2n}$. Then
+\[
+\HMC(q_{n^2}^{n/2})=O(n^2),\qquad
+S_{n-k,1^k}(q_{n^2}^{n/2})\ge n^{\Omega(\log n)}.
+\]
+No single polynomial in $(m,N,d,k)$ can universally upper-bound this strength on cost-$m$ circuits. Bounds with exponent depending on $k$ remain possible. This is a precise method limitation, not an impossibility theorem for FRO. In particular, \emph{the exact coherent invariant $\rho$ remains small on the dyadic subfamily}, so it passes this test.
+
+\subsection{Wick, Laguerre, and differential generators}
+This is a classical mathematical-physics bridge, included to make the continuous-variable intuition precise \cite{howe,dlmf}. Write $Q$ for multiplication by $q_N$ and $\mathsf E=x\cdot\nabla$. Direct differentiation gives
+\[
+[\Delta,Q]=4\mathsf E+2N,\quad[\mathsf E,Q]=2Q,\quad[\mathsf E,\Delta]=-2\Delta.
+\]
+Thus $K_+=Q/2,K_-=\Delta/2,K_0=(\mathsf E+N/2)/2$ obey
+$[K_0,K_\pm]=\pm K_\pm$, $[K_-,K_+]=2K_0$; standard $\mathfrak{sl}_2$ generators are $e=K_+,f=-K_-,h=2K_0$. They commute with $O(N)$ and organize the harmonic ladders $q_N^j\mathcal H_l$.
+
+The finite triangular Wick map $\mathsf W=e^{-\Delta/2}$ and positive Ornstein--Uhlenbeck operator $\mathcal L=-\Delta+\mathsf E$ satisfy
+\[
+\boxed{\mathcal L\mathsf W=\mathsf W\mathsf E,\qquad
+\mathsf W(q_N^jh_l)=(-2)^jj!h_l L_j^{(l+N/2-1)}(q_N/2).}
+\]
+The first identity follows from $\mathsf E\mathsf W=\mathsf W(\mathsf E+\Delta)$. The second follows by expanding $e^{-\Delta/2}$ using the displayed Laplacian factors. With $t=q_N/2$ and $\alpha=l+N/2-1$,
+\[
+\mathcal L(h_lR(t))=h_l[-2tR''+(2t-2l-N)R'+lR].
+\]
+The Laguerre equation $tR''+(\alpha+1-t)R'+jR=0$ gives eigenvalue $l+2j$. This is generator intertwining in explicit coordinates. Raw homogeneous evaluation in \eqref{eq:gaussgram} differs from Wick evaluation: $\mathsf W$ is an isometry from the Fischer space to Gaussian chaos, while raw evaluation has the nonconstant Gram spectrum above.
+
+$\mathsf W$ is not an algebra homomorphism. Transporting ordinary source multiplication gives the Wick product $(\mathsf Wf)\diamond(\mathsf Wg)=\mathsf W(fg)$; ordinary multiplication of the target functions instead satisfies
+\[
+\mathsf Wf\,\mathsf Wg=
+\mathsf W\!\left(\sum_\alpha\frac{\partial^\alpha f\,\partial^\alpha g}{\alpha!}\right).
+\]
+For example $\mathrm{He}_i\mathrm{He}_j=\sum_r r!\binom ir\binom jr\mathrm{He}_{i+j-2r}$. Exact contraction rules change coordinates; they do not by themselves bound circuit cost.
+
+The angular sphere operator has eigenvalue $l(l+N-2)$, hence $l(l+1)$ in three dimensions. This is the angular-momentum Casimir also present in hydrogen, whereas hydrogen bound-state energies scale as $-1/n_{\rm principal}^2$. The shared differential structure is real; the angular eigenvalue is not the full energy spectrum.
+
+\section{A growing actual multiplicity image and its budget boundary}\label{sec:powers}
+\subsection{All topologies at maximal degree}
+Define $Z_{s,N}=\{(LM)^s:L,M\in V\}\subset W_{2s}$. For $d=2^m$ and $s=2^{m-1}$ this is exactly the degree-$d$ output class of budget at most $m$, for homogeneous circuits, exact homogeneous outputs of general circuits, and degree-$d$ projections of general outputs. It also equals the corresponding homogeneous-output border class and the projection of the ordinary full-output border class.
+
+To prove this, degree after gate $i$ is at most $2^i$. A nonzero degree-$2^m$ output forces the last gate to attain equality. Both its leading operands must be proportional to the unique preceding register capable of degree $2^{m-1}$. Recurse to obtain $c(LM)^{2^{m-1}}$, with scalar absorbed over $\C$. Lower-degree terms and cancellation cannot alter this leading component. Conversely one product and repeated squares compute every element. Finally the projective map $\mathbb P(V)\times\mathbb P(V)\to\mathbb P(W_{2s})$, $([L],[M])\mapsto[(LM)^s]$, has closed image; its affine cone $Z_{s,N}$ is closed. Projection of the full-output closure stays in this closed cone. This border equality is special to maximal degree, not a general same-budget normalization.
+
+\subsection{Complete coordinate image}
+Let
+\[
+\beta_{s,D,N}:\Sym^D(W_{2s}^*)\to\Sym^2(\Sym^{sD}V^*),\qquad
+F\mapsto[(L,M)\mapsto F((LM)^s)].
+\]
+The target contains exactly the swap-invariant bidegree-$(sD,sD)$ parameter functions.
+
+\begin{theorem}[Actual shared-power image]\label{thm:beta}
+For every $N\ge2,s\ge1,D\ge2$, $\beta_{s,D,N}$ is surjective. Writing $M=\binom{N+sD-1}{sD}$,
+\[
+\rank\beta_{s,D,N}=\binom{M+1}{2},\qquad
+\Sym^2(\Sym^{sD}V^*)=
+\bigoplus_{j=0}^{\floor{sD/2}}S_{(2sD-2j,2j)}V^*.
+\]
+Every displayed multiplicity block has actual rank one; all other blocks have rank zero.
+\end{theorem}
+\begin{proof}
+The non-elementary dependency is the existing binary power-map theorem: for $a,b\ge2$, the actual map
+\[
+\alpha_{a,b,D}:\Sym^D(\Sym^{ab}\C^2)^*\to
+\Sym^{aD}(\Sym^b\C^2)^*
+\]
+is injective for $D\le b$ and surjective for $D\ge b$ \cite[Theorem 1.4]{rswy}; the $b=2$ case is earlier work \cite{ac}. Apply it with $a=s,b=2$; for $s=1$ use identity. Binary quadratics factor as $LM$, and the actual coefficient substitution identifies degree-$sD$ quadratic functions with the entire symmetric bidegree-$(sD,sD)$ space: it is injective and both dimensions are $\binom{sD+2}{2}$. Hence the binary map is onto.
+
+The target decomposition displayed in the theorem is multiplicity-free by Pieri and the swap parity. All its summands have two rows and are detected on a fixed two-dimensional subspace. The actual map is natural under linear substitution; its higher-dimensional image contains the embedded binary image, and its $\mathrm{GL}_N$ span is the entire target. This proves surjectivity for the specified map, rather than assuming a generic equivariant rank.
+\end{proof}
+In particular
+\[
+\dim I(Z_{s,N})_D=
+\binom{\binom{N+2s-1}{2s}+D-1}{D}
+-\binom{\binom{N+sD-1}{sD}+1}{2}.
+\]
+At $D=2$ the map is an isomorphism, so there are no quadratic equations even though the variety has dimension $2N-1$. At $D=1$ only the Cartan component is filled in general; unqualified projective normality is not claimed. The case $s=1$ recovers the local symmetric-rank-two gate-ring image from the preceding rounds.
+
+\subsection{An explicit cubic kernel direction}
+For binary $p$ of degree $2s$, use unnormalized transvectants
+\[
+(f,g)_r=\sum_{j=0}^r(-1)^j\binom rj
+(\partial_x^{r-j}\partial_y^jf)(\partial_x^j\partial_y^{r-j}g).
+\]
+Set $C_1=p(p,p)_{2s}$, $C_2=(p,(p,p)_{2s-2})_2$ and
+\begin{equation}\label{eq:covariant}
+\boxed{K_s=(2s-1)C_2-s(s+1)^2C_1.}
+\end{equation}
+For $p=(xy)^s$, direct factorial derivatives give
+\[
+c_s=(p,p)_{2s}=(-1)^s(2s)!(s!)^2,\quad
+(p,p)_{2s-2}=t_sx^2y^2,\quad
+\frac{t_s}{c_s}=-\frac{s+1}{4(2s-1)},
+\]
+and $(x^sy^s,x^2y^2)_2=-4s(s+1)x^sy^s$. Thus $C_2/C_1=s(s+1)^2/(2s-1)$ and $K_s=0$. The two covariants have the same $\mathrm{GL}_2$ type $(4s,2s)$, so covariance and density of nondegenerate quadratics extend vanishing to every $q^s$.
+
+For $p=x^{2s}+y^{2s}$, $s\ge2$, the top contractions are
+\[
+(p,p)_{2s}=2((2s)!)^2,\quad
+(p,p)_{2s-2}=\tfrac12((2s)!)^2x^2y^2,
+\]
+giving
+\[
+\boxed{K_s(x^{2s}+y^{2s})=
+6s^2(s-2)((2s)!)^2(x^{2s}+y^{2s})\ne0\quad(s\ge3).}
+\]
+The source multiplicity is
+\[
+[t^{2s}]\frac1{(1-t^2)(1-t^3)}=\floor{s/3}+1:
+\quad 2a+3b=2s\iff b=2j,\ a=s-3j.
+\]
+The target multiplicity is one and $C_1$ has nonzero pullback. Hence the actual kernel multiplicity is $\floor{s/3}$. $K_s$ supplies one direction, not every direction when $s\ge6$.
+
+For a fully metric calibration let $p=\sum_i c_ix^{2s-i}y^i$ and normalize coefficient-coordinate Fischer norms by
+$\langle c^\alpha,c^\beta\rangle=\delta_{\alpha\beta}\alpha!\prod_i\binom{2s}{i}^{\alpha_i}$. In the multiplicity basis $([x^{2s}]C_1,[x^{2s}]C_2)$ the Grams, up to a common scalar, and kernel projectors are
+\[
+\begin{array}{c|c|c}
+s&G&P_{\ker\beta}\\\hline
+3&\begin{pmatrix}5&40\\40&1464\end{pmatrix}
+&\begin{pmatrix}16/241&-2160/241\\-5/723&225/241\end{pmatrix}\\[5pt]
+4&\begin{pmatrix}14&140\\140&11345\end{pmatrix}
+&\dfrac1{4761}\begin{pmatrix}400&-62300\\-28&4361\end{pmatrix}
+\end{array}
+\]
+With kernel coordinate vector $k$, $P=k(k^*G)/(k^*Gk)$. Exact arithmetic verifies $P^2=P$, $GP=P^*G$, and annihilation by the actual pullback row. The projectors need not be symmetric in a nonorthogonal basis.
+
+\subsection{One extra gate and row-capacity saturation}
+An arbitrary binary degree-$b$ form factors into $b$ linear forms and costs at most $b-1$ homogeneous products. Its $a$th power costs at most $b-1+\ell(a)$. By the existing actual-map theorem used above, this family has no coefficient equations in degrees $D\le b$. Therefore
+\[
+m\ge b-1+\ell(a),\ d=ab
+\quad\Longrightarrow\quad
+I(\calC^{\rm hom}_{m,2,d})_D=0\quad(D\le b).
+\]
+Taking $d=2^k,b=4,a=2^{k-2}$ gives budget $k+1$ and no binary equations for $D\le4$. At budget $k$, \eqref{eq:covariant} was a cubic annihilator. At budget $k+1$, the entire low-degree sector disappears. An explicit violating form is $(x^4+y^4)^{2^{k-2}}$; the independent elementary all-parameter proof and coefficient checks are in the representation branch report. Thus the successful maximum-degree covariant does not survive even one extra gate.
+
+More generally suppose the cost-$m$ class contains every degree-$d$ form in $r$ variables. Then at \emph{every} coefficient degree $D$, its ideal in $N\ge r$ variables has no Schur submodule of length at most $r$. Indeed a nonzero highest-weight equation of such type uses only coefficient variables supported on the first $r$ physical coordinates: all coefficient weights are nonnegative and the weight beyond $r$ is zero. Restriction is nonzero, contradicting the full $r$-variable image. This proves full multiplicity saturation, not merely occurrence.
+
+Pure powers span $W_d(\C^r)$; fix a basis of $\binom{r+d-1}{d}$ such powers and compute each by an addition chain. Consequently
+\[
+\boxed{m\ge\ell(d)\binom{r+d-1}{d}
+\ \Longrightarrow\ \text{all length-}\le r\text{ kernel sectors vanish at every }D.}
+\]
+For $r=2$ factorization improves the threshold to $m\ge d-1$. For fixed $r$ the general threshold is $O(d^{r-1}\log d)$. Thus no one bounded-row family can handle \emph{all} polynomial budget exponents. This does not force rows to grow with $n$ for each individual fixed exponent; their needed depth may depend on that exponent. This row-capacity statement is separate from fixed-copy locality.
+
+There is a complementary copy-degree bound from the preceding rounds. If $m\ge D\ell(d)$, the class contains every sum of $D$ pure $d$th powers. A degree-$D$ annihilator evaluated on $\sum_{j=1}^D t_jL_j^d$ has zero coefficient of $t_1\cdots t_D$; that coefficient is $D!$ times its polarization on the $D$ powers. Pure powers span $W_d$, so the equation is zero. Therefore every nonzero coefficient equation must have $D>\floor{m/\ell(d)}$. Increasing copy degree cannot rescue a saturated row sector, and increasing row depth cannot rescue an already saturated copy degree.
+
+\subsection{A differential operator whose kernel exactly detects the power family}
+For $d=ab$ define
+\[
+\Omega_p:W_b(\C^2)\to W_{d+b-2}(\C^2),\qquad
+G\mapsto p_xG_y-p_yG_x.
+\]
+For nonzero $p,G$, its kernel condition is equivalent to $p=cG^a$. One direction is the chain rule. For the other, Euler identities give
+\[
+bGp_x-dpG_x=y\Omega_p(G),\qquad
+bGp_y-dpG_y=-x\Omega_p(G).
+\]
+Hence both derivatives of $p/G^a$ vanish as rational functions, so it is constant in characteristic zero. No squarefreeness or genericity is needed.
+
+Writing $p=\sum_{i=0}^dc_ix^{d-i}y^i$, its matrix is
+\[
+\Omega_p{}_{r,j}=((d+b)j-b(r+1))c_{r-j+1},\quad
+0\le r\le d+b-2,\quad0\le j\le b,
+\]
+with out-of-range coefficients zero. A nonzero power has one-dimensional kernel, so the $(b+1)$-minors vanish precisely on the power locus. Their stronger ideal-generation property is an existing theorem \cite{rswy}, not inferred merely from this set-theoretic argument. For $a=b=2$ this is a $5\times3$ matrix whose ten maximal minors span seven cubic equations; the rows $0,1,3$ minor on $x^4+y^4$ equals $-256$. It gives a concrete function--differential-operator--representation link with a stated circuit scope.
+
+\section{Further target checks and a sharp scalar profile}\label{sec:targets}
+\subsection{Permanent and determinant have identical elementary rank profiles}
+For every $0\le r\le n$,
+\[
+\dim\partial^r\per_n=\dim\partial^r\det_n=\binom nr^2.
+\]
+A nonzero derivative picks distinct rows and columns and equals the complementary minor, with the determinant sign where applicable. Every row/column complement occurs; different complements have disjoint monomial supports. Likewise flattening the row tensor across $r$ rows versus their complement has rank $\binom nr$ for both polynomials: Laplace expansion separates column subsets into disjoint left/right support blocks, each of rank one. Exponentially large ranks here already occur for the easy determinant.
+
+Two additional elementary stress tests are
+\[
+\rank_{x\mid y}\prod_{i=1}^r(x_i+y_i)=2^r,
+\qquad
+\rank_{x\mid y}\Big(\sum_{i=1}^r x_iy_i\Big)^a=\binom{r+a-1}{a}.
+\]
+The first coefficient matrix is the complementary-subset permutation matrix, although HMC is $r-1$. The second is diagonal on degree-$a$ monomials with entries $a!/\alpha!$, although HMC is at most $r+\ell(a)$. Neither a single raw cut nor a symmetrically chosen lift is a universal cost bound.
+
+For the latter warning, $p=\prod_{i=1}^r x_i$ has cost $r-1$, while the lift averaging all $r!$ left-associated variable orders has a Hankel minor $(1/r!)$ times the complementary-subset matrix of size $\binom r{\floor{r/2}}$. Thus one attractive canonical lift can have exponential rank even when the \emph{minimum over all lifts} is polynomial. Any lower bound on $\rho$ must retain that universal quantifier.
+
+\subsection{A Walsh hierarchy with explicit capacity}
+For the first $k$ rows let $Q_s=\prod_{r=1}^k\sum_j s_jx_{rj}$, $s\in\{\pm1\}^n$. Its Walsh coefficient indexed by $T\subset[n]$ contains precisely monomials whose odd column-occupancy set is $T$. The nonzero coefficients have $|T|\le k$ and $|T|\equiv k\pmod2$; each is nonzero and their supports are disjoint. Therefore
+\[
+R_k(n)=\dim\Span\{Q_s\}=
+\sum_{\substack{j\le k\\j\equiv k\ (2)}}\binom nj.
+\]
+For $|T|=k$ the coefficient is $\per(X_{[k],T})$. Laplace expansion and any basis selected from the $Q_s$ give
+\[
+S_{n-k,1^k}(\per_n)\le R_k(n)\quad(1\le k\le n-1).
+\]
+At $k=2$ this recovers $1+\binom n2$; fixed $k$ is polynomial, while growing $k$ encounters Theorem~\ref{thm:strength}. This upper bound does not assert exact strength. For $n\ge3$, in the row-tensor formulation even two-slice rank is at most $n(n-1)$, by expanding two fixed rows; the precise BKW transfer is
+$R_{d-2,1,1}(f)\le(d+1)^2d(d-1)\MC(f)$ \cite{bkw}, with its $d$-dependence retained.
+
+The cyclic pencil is a useful nonvanishing calibration:
+$\per_n(xI+yC_n)=x^n+y^n$ for an $n$-cycle and $n\ge3$, since the identity and full cycle are the only matchings. The determinant pencil is $x^n+(-1)^{n-1}y^n$, equivalent by complex rescaling. Hence $K_s$ detects both on this restriction and only supplies a logarithmic lower bound at $n=2^k$. It is not a permanent/determinant separation.
+
+\subsection{Exact degree versus essential-variable envelope}
+Classify homogeneous product gates as $b$ gates of split $(1,1)$, $c$ gates of split $(1,\ge2)$, and $H$ gates with both degrees at least two. Then
+\[
+E(p)\le2b+c,\qquad d\le(c+2)2^H,\qquad c+2H\le2m-E(p).
+\]
+The first bound counts all linear input ports. For the second, after degree two, each $c$ gate increments the current maximum by at most one and each $H$ gate doubles it; moving increments before doublings increases the bound. Optimizing integers gives the exact extremal degree, for $m\ge\max(1,\ceil{E/2})$,
+\[
+D_{\max}(m,E)=\begin{cases}
+2^m&E=1,\\
+2^{m-E/2+1}&E\ge2\text{ even},\\
+3\,2^{m-(E+1)/2}&E\ge3\text{ odd}.
+\end{cases}
+\]
+Indeed $\max_{c+2H\le2k}(c+2)2^H=2^{k+1}$, attained at $c=0$ or $2$; with odd resource $2k+1$ the maximum is $3\,2^k$, at $c=1$. Taking $q=\sum_{j=1}^r x_{2j-1}x_{2j}$ and repeated powers of $q$ (even $E$), or $qy$ (odd $E$), attains every maximum. Their first partials verify the exact essential dimensions.
+
+At the even-$E$ boundary with degree at least four, equality forces a product of two quadrics followed by squaring; at the odd boundary it forces $LQ$ followed by squaring. Irreducibility therefore gives the optional homogeneous lower bound
+\[
+\HMC(\per_{2^k})\ge n^2/2+k,\qquad n=2^k\ge4.
+\]
+For completeness permanent is irreducible: in a factorization, degree one in each row and column forces the factors to use disjoint row and column sets. A nontrivial row split would therefore forbid cross-block entries, whereas every $x_{ij}$ occurs in permanent. A factor using no row has degree zero and is scalar. This proves irreducibility over $\C$. The bound is only polynomial, and its homogeneous improvement must not be transferred to MC without the homogenization overhead.
+
+\section{What is closed, what is still open, and the next proof target}\label{sec:next}
+\begin{center}
+\begin{tikzpicture}[node distance=9mm and 10mm,>=Latex,
+ box/.style={draw=accent,rounded corners,align=center,text width=54mm,inner sep=5pt,font=\small},
+ open/.style={box,draw=orange!70!black,fill=orange!5}]
+\node[box] (states) {All coherent graded states\\$\eta(p)=\rho(p)$};
+\node[box,right=of states] (cost) {Homogeneous circuits\\$\rho\le2\HMC+1$, $\HMC\le\rho^2$};
+\node[open,below=of states] (gap) {Open: every lift of $\per_n$\\has superpolynomial Hankel rank};
+\node[box,below=of cost] (vp) {Polynomial homogenization\\ordinary VP excluded if gap closes};
+\draw[<->] (states)--(cost);\draw[->] (gap)--(states);
+\draw[->] (cost)--(vp);\draw[->] (gap)--(vp);
+\end{tikzpicture}
+\end{center}
+The first exact model conversion is complete. The missing theorem is a lower bound on \emph{every} low-dimensional coherent tuple for permanent, or equivalently on every compatible nonassociative lift. It has not been replaced by a claim that one canonical lift is difficult.
+
+An explicit alternative target is an output equation. For every fixed exponent $c$, arbitrarily large $n$ would need $D,F$ such that
+\[
+F\in\bigcap_{\tau:\,\mathrm{cost}(\tau)\le n^c}\ker\Phi_{\tau,D},
+\qquad F(\per_n)\ne0.
+\]
+This proves border nonmembership and hence exact nonmembership. It is stronger than necessary: a target may be in a closure but have an empty exact parameter fiber. Exact-fiber refutations remain a separate route. A small Nullstellensatz or IPS certificate is not supplied merely by knowing one exists \cite{ips,boundaries}. No inverse-polynomial normalized spectral weight is required for symbolic separation; any exact nonzero value is enough.
+
+The next concentrated work should use the same explicit hypothesis card as this round:
+\[
+\boxed{\text{model and field};\ \text{conclusion};\ \text{parameter range};\
+\text{dependencies};\ \text{actual lower-bound consequence}.}
+\]
+\begin{enumerate}
+\item \textbf{Main focus: coherent state cost.} Develop a lift-independent obstruction for the inclusions $U_e\subseteq\sum U_aU_b$, retaining the total state budget. The affine fiber $\pi(f)=\per_n$ plus Hankel minors is an exact finite formulation, though exponentially large in $d$. Representation decomposition may organize this fiber; a fixed symmetric representative cannot replace it.
+\item \textbf{Actual-image branch.} Search for multiplicity constraints that survive adding gates and taking the intersection over types. The binary power theorem is a solved benchmark; its one-extra-gate failure and all-row capacity theorem are mandatory tests. Both coefficient degree and physical row depth must remain explicit.
+\item \textbf{Target branch.} Prove nonvanishing or a rank lower bound for the same witness used on circuits. Compare determinant, IMM, repeated quadratic powers, and Fermat forms. Equal derivative profiles are a warning that target-only spectral growth is insufficient.
+\item \textbf{Independent audit.} Test coherent sharing, cancellation, all lifts, budget changes, border versus exact, and uniform dependence on $d,k,N$. Keep exact calculations as regressions, with symbolic proofs of generality.
+\end{enumerate}
+The most useful current synthesis is positive but bounded: FRO supplies exact function spaces, natural symmetries and compatible operators; coherent state cost specifies the complexity datum they must retain. The remaining superpolynomial statement is the principal unresolved mathematical difficulty, not a final computation already implied by the decomposition.
+
+\section{Literature map and verification record}
+The search covered arithmetic complexity, invariant theory, commutative algebra, weighted-tree automata, additive combinatorics, harmonic analysis, tensor networks, and proof complexity. The table records the transfer boundary, rather than listing papers as interchangeable evidence.
+
+\begin{longtable}{L{.28\linewidth}L{.33\linewidth}L{.30\linewidth}}
+\toprule Source & Useful structure & Boundary retained\\\midrule\endhead
+Raz 2010 \cite{raz} & Universal homogeneous architecture, coefficient map & Explicit cost overhead; no same-budget identity.\\
+Fijalkow et al. 2020 \cite{hankel} & Tree/context Hankel states & All compatible lifts, not ordinary commutative Hankel rank.\\
+Brand--Kaski--Wang 2026 \cite{bkw} & Two-slice strength and general multiplicative complexity & Higher-$k$ uniform transfer fails by our Gaussian test.\\
+Raicu et al. 2026; Abdesselam--Chipalkatti \cite{rswy,ac} & Actual binary power pullback and ideals & Complete restricted-family image; not arbitrary circuits.\\
+D\"orfler et al.; van den Berg et al. \cite{dip,meta} & Multiplicity versus occurrence; isotypic projectors & A projector does not determine actual circuit image rank.\\
+Reznick; Flavi; oscillator duality \cite{reznick,flavi,howe} & Gaussian moments, apolarity, harmonic ladders & High analytic rank already occurs in cheap power circuits.\\
+Peng--Gray--Chan \cite{tn} & Arithmetic tensors and copy operations & Numerical contraction or generic network freedom is not circuit lower-bound transfer.\\
+Bj\"orklund et al. 2025 \cite{scaling} & Kronecker scaling, Steinitz balancing & Rank assumptions yield faster exponential permanent algorithms, not a VP separation.\\
+Narayanan 2026 \cite{sumset} & Elusive maps via roots of unity and sumset growth & Parameter/degree constraints remain open; no general lower bound imported.\\
+Shalmon--Shpilka 2026 \cite{quadratics} & Wide algebras and derivative growth of quadratic products & Derivative growth is compatible with easy product circuits.\\
+Efremenko et al.; natural-proof work \cite{egow,succinct,natural} & Precise linear-rank and hitting-set barriers & Model-specific/conditional statements, not a blanket FRO no-go.\\
+Grochow--Pitassi; boundaries \cite{ips,boundaries} & Algebraic refutations and degenerations & Exact, homogeneous-output border and full-output border differ.\\\bottomrule
+\end{longtable}
+The special-function differential equations are independently normalized against NIST DLMF~18.8 \cite{dlmf}. The 2025 metacomplexity projector bounds are quasipolynomial in their stated coefficient-space regime, not polynomial in an arbitrary number of physical variables. The recent algebraic-natural-proofs paper does not establish a universal obstruction to equations for unrestricted VP \cite{natural}.
+
+The package contains the complete branch proofs, a claim ledger with scopes, source URLs and theorem locations, exact code and saved results, and the preceding round as a nested archive. The unified runner reproduces the new checks. Rational/integer identities and finite-field rank regressions are labelled separately: a nonzero minor modulo a prime certifies a rational lower rank, while the structural proofs supply matching upper bounds. Finite cases do not prove the parameter-uniform statements.
+
+The prior round's ternary cubic Gram/projector and quartic classifications are preserved for continuity; they have not been promoted into asymptotic lower bounds. This report's main new organizational closure is \eqref{eq:main}, together with exact shared-state calibrations and scalable limits on several tempting substitutes.
+
+\begin{thebibliography}{99}\small
+\bibitem{valiant} L. G. Valiant, \emph{Completeness classes in algebra}, STOC 1979, pp. 249--261. \url{https://sites.math.washington.edu/~billey/colombia/references/valiant.completeness.1979.pdf}.
+\bibitem{raz} R. Raz, \emph{Elusive Functions and Lower Bounds for Arithmetic Circuits}, Theory of Computing 6 (2010), 135--177. Propositions 2.8 and 3.2. \url{https://theoryofcomputing.org/articles/v006a007/}.
+\bibitem{hankel} N. Fijalkow, G. Lagarde, P. Ohlmann, O. Serre, \emph{Lower Bounds for Arithmetic Circuits via the Hankel Matrix}, STACS 2020, Article 24. \url{https://doi.org/10.4230/LIPIcs.STACS.2020.24}.
+\bibitem{bkw} C. Brand, P. Kaski, J. Wang, \emph{Partition Rank and Algebraic Circuit Lower Bounds}, arXiv:2607.02241v2 (2026). \url{https://arxiv.org/html/2607.02241v2}.
+\bibitem{rswy} C. Raicu, S. V. Sam, J. Weyman, F. Yang, \emph{Powers of binary forms and derived Hermite reciprocity}, arXiv:2602.15175v2 (2026), Theorems 1.1 and 1.4. \url{https://arxiv.org/html/2602.15175v2}.
+\bibitem{ac} A. Abdesselam, J. Chipalkatti, \emph{Brill--Gordan loci, transvectants and an analogue of the Foulkes conjecture}, Adv. Math. 208 (2007), 491--520. \url{https://arxiv.org/abs/math/0411110}.
+\bibitem{dip} J. D\"orfler, C. Ikenmeyer, G. Panova, \emph{On geometric complexity theory: Multiplicity obstructions are stronger than occurrence obstructions}, arXiv:1901.04576. \url{https://arxiv.org/abs/1901.04576}.
+\bibitem{meta} M. van den Berg, P. Dutta, F. Gesmundo, C. Ikenmeyer, V. Lysikov, \emph{Algebraic Metacomplexity and Representation Theory}, CCC 2025, Article 26. \url{https://doi.org/10.4230/LIPIcs.CCC.2025.26}.
+\bibitem{reznick} B. Reznick, \emph{Sums of Even Powers of Real Linear Forms}, Memoirs AMS 96, no. 463 (1992). \url{https://bookstore.ams.org/memo-96-463}.
+\bibitem{flavi} C. Flavi, \emph{Decompositions of powers of quadrics}, arXiv:2411.03161v2. \url{https://arxiv.org/abs/2411.03161}.
+\bibitem{howe} T. Basile, E. Joung, K. Mkrtchyan, M. Mojaza, \emph{Dual Pair Correspondence in Physics: Oscillator Realizations and Representations}, JHEP 09 (2020), 020. \url{https://arxiv.org/abs/2006.07102}.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, \S18.8, classical orthogonal-polynomial differential equations. \url{https://dlmf.nist.gov/18.8}.
+\bibitem{tn} R. Peng, J. Gray, G. K.-L. Chan, \emph{Arithmetic circuit tensor networks, multivariable function representation, and high-dimensional integration}, Phys. Rev. Research 5, 013156 (2023). \url{https://arxiv.org/abs/2209.07410}.
+\bibitem{scaling} A. Bj\"orklund, P. Kaski, T. Koana, J. Nederlof, \emph{Kronecker scaling of tensors with applications to arithmetic circuits and algorithms}, arXiv:2504.05772v1. \url{https://arxiv.org/html/2504.05772v1}.
+\bibitem{sumset} A. K. Narayanan, \emph{Arithmetic circuit lower bounds from sumset expansion}, arXiv:2607.15848, ECCC TR26-138. \url{https://eccc.weizmann.ac.il/report/2026/138/}.
+\bibitem{quadratics} N. Shalmon, A. Shpilka, \emph{Partial Derivative Complexity of a Product of Linearly Independent Quadratics}, ICALP 2026, Article 152. \url{https://doi.org/10.4230/LIPIcs.ICALP.2026.152}.
+\bibitem{egow} K. Efremenko, A. Garg, R. Oliveira, A. Wigderson, \emph{Barriers for Rank Methods in Arithmetic Complexity}, arXiv:1710.09502; ITCS 2018. \url{https://arxiv.org/abs/1710.09502}.
+\bibitem{succinct} M. A. Forbes, A. Shpilka, B. L. Volk, \emph{Succinct Hitting Sets and Barriers to Proving Algebraic Circuit Lower Bounds}, Theory of Computing 14 (2018), Article 18. \url{https://theoryofcomputing.org/articles/v014a018/}.
+\bibitem{natural} P. Chatterjee, M. Kumar, C. Ramya, R. Saptharishi, A. Tengse, \emph{On the Existence of Algebraic Natural Proofs}, arXiv:2004.14147. See the precise unrestricted-class qualifications. \url{https://arxiv.org/abs/2004.14147}.
+\bibitem{ips} J. A. Grochow, T. Pitassi, \emph{Circuit Complexity, Proof Complexity, and Polynomial Identity Testing: The Ideal Proof System}, arXiv:1404.3820. \url{https://arxiv.org/abs/1404.3820}.
+\bibitem{boundaries} J. A. Grochow, K. D. Mulmuley, Y. Qiao, \emph{Boundaries of VP and VNP}, arXiv:1605.02815. \url{https://arxiv.org/abs/1605.02815}.
+\bibitem{bypass} P. Amireddy, A. Garg, N. Kayal, C. Saha, S. Thankey, \emph{Low-Depth Arithmetic Circuit Lower Bounds: Bypassing Set-Multilinearization}, ICALP 2023, Article 12. \url{https://doi.org/10.4230/LIPIcs.ICALP.2023.12}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,322 @@
+\section{随机维数 flattening 的精确能力：图秩增强与一般两因子障碍}
+\label{sec:weighted-graph-rank}
+
+本节独立分析上一轮已经使用的 EPR 网络终点。这里的 ``图'' $G$ 与原始图 $H$ 不同：$G$ 的顶点是原始边 parties，每条边表示一对 EPR 端点，允许平行边。所有矩阵秩均在复数域上计算。本节结论均允许任意复系数和抵消，但适用范围不同：第一个增强已有的细分终点；后两个严格限定具体的端点 flattening 秩证书及秩画像的能力，不是一般式 (52) 的反例。
+
+\subsection{用跨块图的关联矩阵秩代替独立集损失}
+
+令 $\Omega$ 为 $M$ 个 EPR 对的 $2M$ 个端点，并写
+\[
+E_q^{\otimes M},\qquad E_q=\sum_{a=1}^q|a\rangle|a\rangle.
+\]
+考虑任意分区因子化表达式
+\begin{equation}\label{eq:graphic-factor-expression}
+E_q^{\otimes M}=\sum_{j=1}^{R}\bigotimes_{I\in\mathcal Q_j} A_{j,I}.
+\end{equation}
+对每个分区 $\mathcal Q_j$，定义跨块多重图 $G_j$：顶点为块 $I\in\mathcal Q_j$，每个端点位于不同块中的 EPR 对给一条边，位于同块中的 EPR 对忽略。记
+\[
+f_j=|V(G_j)|-\operatorname{cc}(G_j).
+\]
+孤立顶点同时给两项各增加 $1$，因此不影响 $f_j$。这是跨块图的图拟阵秩，也等于任意定向关联矩阵的秩。
+
+\begin{theorem}[按跨块图秩计费的随机维数终点]\label{thm:graphic-rank-endpoint}
+置 $L=\lfloor\log_2q\rfloor$ 以及
+\[
+C_0=\sum_{z\in\mathbb Z}2^{-|z|/2}=3+2\sqrt2.
+\]
+若 $L>C_0$，则 \eqref{eq:graphic-factor-expression} 必须满足
+\begin{equation}\label{eq:heterogeneous-graphic-rank}
+\boxed{1\le\sum_{j=1}^R\left(\frac{C_0}{L}\right)^{f_j}.}
+\end{equation}
+特别地，若每项 $f_j\ge f$，则
+\begin{equation}\label{eq:uniform-graphic-rank}
+R\ge\left(\frac{L}{C_0}\right)^f.
+\end{equation}
+如果每个块至多有 $t$ 个 EPR 端点，而且每个分区至少分开 $b$ 个 EPR 对，则
+\begin{equation}\label{eq:bounded-piece-improved}
+\boxed{R\ge\left(\frac{L}{C_0}\right)^{\lceil b/t\rceil}.}
+\end{equation}
+这把上一轮独立集计算中的 $\lceil2b/[t(t+1)]\rceil$ 指数改进为 $\lceil b/t\rceil$。
+\end{theorem}
+
+\begin{proof}
+对每个 EPR 对 $e$ 独立均匀选取 $w_e\in\{1,\ldots,L\}$，并将其两个端点均限制为维数 $2^{w_e}$。固定每对的一端为矩阵行端、另一端为列端。目标矩阵秩恰为 $2^W$，其中 $W=\sum_e w_e$。
+
+对一个固定的分区 $\mathcal Q_j$，令 $\ell_I,c_I$ 分别为块 $I$ 的行端点、列端点的权重和。整项的矩阵秩除以目标秩，至多为
+\begin{equation}\label{eq:graphic-rank-normalized-capacity}
+2^{-W}\prod_I2^{\min(\ell_I,c_I)}
+=2^{-\frac12\sum_I|D_I|},\qquad D_I=\ell_I-c_I.
+\end{equation}
+同块 EPR 对的两个权重在 $D_I$ 中抵消。每条跨块边给两个不同块的差值分别贡献 $+w_e,-w_e$。因此
+\[
+D=B_j w,
+\]
+其中 $B_j$ 是 $G_j$ 的一个定向关联矩阵。
+
+在 $G_j$ 的每个非平凡连通分量中选择一个根和一棵生成树。所有树边组成森林 $T_j$，共有 $f_j$ 条边。从 $B_j$ 中删除每个连通分量的根行，并仅保留森林列，所得方阵 $B_{T_j}'$ 大小为 $f_j$，且
+\[
+\det B_{T_j}'\in\{1,-1\}.
+\]
+可对每棵树依次删除非根叶子，用 Laplace 展开直接证明这一事实。
+
+条件于所有非森林边权重，非根差值向量满足
+\[
+D'=B_{T_j}'w_{T_j}+c,
+\qquad c\in\mathbb Z^{f_j}.
+\]
+该映射把整数森林权重单射到 $\mathbb Z^{f_j}$。因为删除根坐标只会减小 $\sum_I|D_I|$，故
+\begin{align*}
+\mathbb E_{w_{T_j}}\,2^{-\frac12\sum_I|D_I|}
+&\le L^{-f_j}\sum_{w_{T_j}\in[L]^{f_j}}
+2^{-\frac12\|B_{T_j}'w_{T_j}+c\|_1}\\
+&\le L^{-f_j}\sum_{z\in\mathbb Z^{f_j}}2^{-\|z\|_1/2}
+=\left(\frac{C_0}{L}\right)^{f_j}.
+\end{align*}
+此界对每个固定的非森林边权重都成立，因而再取期望仍成立。对每次选择 $w$ 使用矩阵秩次可加性，并除以目标秩，得到 $1$ 不超过各项的归一化秩上界之和。取期望即得 \eqref{eq:heterogeneous-graphic-rank}，随后得到 \eqref{eq:uniform-graphic-rank}。
+
+最后，设 $G_j$ 有 $N_j$ 个非孤立顶点、$c_j$ 个非平凡连通分量、$b_j\ge b$ 条边。块大小条件给出最大度至多 $t$，故
+\[
+N_j\ge2b_j/t\ge2b/t.
+\]
+每个非平凡连通分量至少有两个顶点，所以 $c_j\le N_j/2$。因此
+\[
+f_j=N_j-c_j\ge N_j/2\ge b/t,
+\]
+取整数上整，即得 \eqref{eq:bounded-piece-improved}。
+\end{proof}
+
+\paragraph{严格的迁移范围。}
+此定理不要求所有块都小；真实参数是跨块图秩 $f_j$。如果每项都有 $f_j=\Omega(k)$，同样得到 $(\log n)^{\Omega(k)}$ 下界。但是一般平衡乘积只有两个大因子：其跨块图只有两个非孤立顶点，故 $f_j=1$，无论有多少条平行跨边。把 $b$ 条跨边当作 $b$ 个独立约束，会错误地忽略这些边界差值共同经过同一个块。
+
+若块大小允许随 $k$ 增长，则本定理给出的端点量级为
+\[
+\log_n R=\Omega(\log k/t)
+\]
+（在 $k=\Theta(\log n)$、$b=\Omega(k)$ 且上述指数仍适用的范围）。因此，若用 $R\le C_{\rm frag}(k)(r+1)^{a_{\rm frag}(k)}$ 做转移，一组充分条件是
+\[
+a_{\rm frag}(k)=o(\log k/t),\qquad
+\log C_{\rm frag}(k)=o(k\log k/t).
+\]
+常数 $t$ 时回到上一轮的门槛；本轮没有证明一般分解能以这个代价达到该终点。
+
+\subsection{固定 endpoint-flattening 证书族的一般两因子障碍}
+
+下面严格说明，仅把上述随机维数方法直接用于两个任意大因子，不能给式 (52) 所需的超多项式下界。这是针对指定证书族的结论；不涵盖依赖候选因子自适应选取的操作，也不涵盖记录不同测试之间系数关系的非线性探针。
+
+设 $G$ 是一个无自环多重图，顶点数为 $k\ge2$，最大度（按重数计）为 $\Delta_G$。第 $v$ 个原始 party 由所有与 $v$ 关联的 EPR 端点组成，目标为网络张量
+\[
+\mathcal E_{G,q}=\bigotimes_{e\in E(G)}E_q.
+\]
+允许原始 party 的所有平衡切分。一个测试 $\theta$ 包含：对每条 EPR 边选整数维数 $1\le d_{\theta,e}\le q$，在两端作对应的坐标限制；随后把每条 EPR 边的一端放到矩阵行侧、另一端放到列侧。记测试所得线性限制为 $\mathcal L_\theta$，flattening 为 $\operatorname{Flat}_\theta$。目标秩为
+\[
+N_\theta=\prod_e d_{\theta,e}.
+\]
+给任意有限测试族取固定非负权重 $\mu_\theta$，满足 $\sum_\theta\mu_\theta=1$，并定义
+\begin{equation}\label{eq:fixed-weighted-rank-probe}
+\mathcal R_\mu(F)
+=\sum_\theta\mu_\theta
+\frac{\operatorname{rank}\operatorname{Flat}_\theta(\mathcal L_\theta F)}{N_\theta}.
+\end{equation}
+于是 $\mathcal R_\mu(\mathcal E_{G,q})=1$。
+
+\begin{lemma}[零和电荷的平衡小和子集]\label{lem:balanced-small-charge}
+设实数 $a_1,\ldots,a_k$ 满足 $\sum_va_v=0$ 及 $|a_v|\le A$。令 $s=\lfloor k/2\rfloor$。存在 $|S|=s$ 的子集，使
+\[
+\left|\sum_{v\in S}a_v\right|\le A.
+\]
+\end{lemma}
+\begin{proof}
+全部 $s$ 元子集的和的平均值为 $(s/k)\sum_va_v=0$。若没有子集和为零，则存在和为负与和为正的子集。所有 $s$ 元子集构成的 Johnson 图是连通的，相邻子集只交换一个元素，因此相邻子集和之差至多 $2A$。沿负和到正和的一条路径，首次跨过零的相邻两值 $x<0<y$ 满足 $y-x\le2A$，故 $\min(-x,y)\le A$。
+\end{proof}
+
+\begin{theorem}[固定非负加权秩证书的多项式上限]\label{thm:weighted-rank-barrier}
+令 $\mathcal A_{\mathcal B}$ 是允许平衡切分下的单位乘积张量集合。对于任意 \eqref{eq:fixed-weighted-rank-probe} 所定义的有限测试族，
+\begin{equation}\label{eq:weighted-rank-large-atom}
+\boxed{
+\sup_{a\in\mathcal A_{\mathcal B}}\mathcal R_\mu(a)
+\ge
+\frac1{\binom{k}{\lfloor k/2\rfloor}q^{\Delta_G}}.
+}
+\end{equation}
+因此，使用 $\mathcal R_\mu$ 的次可加性和对所有允许单项的统一上界所得的项数证书
+\[
+r\ge
+\frac{\mathcal R_\mu(\mathcal E_{G,q})}
+{\sup_{a\in\mathcal A_{\mathcal B}}\mathcal R_\mu(a)}
+\]
+至多给出
+\begin{equation}\label{eq:weighted-rank-certificate-cap}
+\boxed{\binom{k}{\lfloor k/2\rfloor}q^{\Delta_G}\le2^kq^{\Delta_G}.}
+\end{equation}
+这不声称目标真的有这么短的分解。
+\end{theorem}
+
+\begin{proof}
+固定一个测试 $\theta$，写 $w_e=\log_2d_{\theta,e}$。对 party $v$，将其行端点的权重相加、减去列端点的权重，得到电荷
+\[
+a_v=\sum_{e\ni v}\sigma_{v,e}w_e,\qquad \sigma_{v,e}\in\{+1,-1\}.
+\]
+每条 EPR 边的两个符号相反，所以
+\[
+\sum_va_v=0,\qquad |a_v|\le\Delta_G\log_2q.
+\]
+对一个原始 party 切分 $S\mid S^c$，设 $a(S)=\sum_{v\in S}a_v$。一个一般因子 $A_S$ 的行、列维数分别为 $2^{\ell_S},2^{c_S}$，其矩阵秩至多 $2^{\min(\ell_S,c_S)}$。补侧的电荷为 $-a(S)$，且全部行、列权重都为 $W=\sum_e w_e$。因此一个乘积项的最大可能归一化秩恰为
+\begin{equation}\label{eq:one-cut-capacity}
+u_{\theta,S}
+=2^{-W}2^{\min(\ell_S,c_S)+\min(\ell_{S^c},c_{S^c})}
+=2^{-|a(S)|}.
+\end{equation}
+``恰为''是因为一般矩阵可取满秩，而两侧因子可以独立选择。
+
+由引理 \ref{lem:balanced-small-charge}，在所有 $s=\lfloor k/2\rfloor$ 元子集中，至少有一个满足 $|a(S)|\le\Delta_G\log_2q$，故
+\[
+\sum_{|S|=s}u_{\theta,S}\ge q^{-\Delta_G}.
+\]
+以 $\mu_\theta$ 加权后交换有限求和，得到
+\[
+\sum_{|S|=s}\sum_\theta\mu_\theta u_{\theta,S}
+\ge q^{-\Delta_G}.
+\]
+从而存在一个固定的允许平衡切分 $S_*$，使
+\begin{equation}\label{eq:average-cut-capacity}
+\sum_\theta\mu_\theta u_{\theta,S_*}
+\ge\binom{k}{s}^{-1}q^{-\Delta_G}.
+\end{equation}
+
+最后必须确认同一个实际乘积项能同时饱和所有这些维数上界，而不能对每个测试分别选取不同项。每个测试的坐标限制在 $\mathcal H_{S_*}$ 上都是满射到该测试的保留空间。故 $A_{S_*}$ 经该限制后的 flattening 满秩，是一个非空 Zariski 开条件；同理适用于 $B_{S_*^c}$。测试族有限，有限个非空开集在复仿射空间中的交仍非空。因此可以选择同一对 $A_{S_*},B_{S_*^c}$，在所有测试中同时达到 \eqref{eq:one-cut-capacity}。将其乘积归一化不会改变任何非零矩阵秩。由 \eqref{eq:average-cut-capacity} 得 \eqref{eq:weighted-rank-large-atom}。
+\end{proof}
+
+\paragraph{对原始图目标的具体阈值与局部提升。}
+原图 $H$ 最大度为 $D\ge2$ 时，上一轮的 star-to-EPR 映射在每个顶点的关联边上选择生成树。一个原始边 party 的 EPR 度数至多
+\[
+\Delta_G\le (D-1)+(D-1)=2(D-1).
+\]
+取 $q=\lfloor n^{1/(D-1)}\rfloor$，便有
+\begin{equation}\label{eq:original-format-rank-barrier}
+2^kq^{\Delta_G}\le2^kn^2.
+\end{equation}
+当 $k=\Theta(\log n)$ 时这是 $n$ 的固定多项式。
+
+局部映射的满射性也可明确验证：在旧 incidence leg 上，编码 $d_v-1$ 个树边数字的标签被送到与该 leg 相邻的数字组；任意输出数字组都能通过任选剩余数字补成一个输入标签。因此每个 incidence 映射满射，原始边上两个映射的张量积也满射。目标 EPR 格式中的任意粗 party 因子均可经局部右逆提升回原始 $\mathbb C^{n^2}$ 格式，并保持原切分乘积性。所以本定理中的大测试值原子不是不可从原始模型到达的额外资源。
+
+\paragraph{此障碍提示应当保留什么。}
+固定非负平均的 rank 探针只保留每项在每次测试中的一个秩上界。泛型因子能够同时达到所有有限测试的最大维数秩，因而跨测试共享同一因子这件事在这个粗指标中已经不再形成限制。可继续尝试的对象必须保留更多相关性，例如同一因子的不同限制之间的线性关系、核与像的位置、同一分解的 Gram 几何，或候选支撑驱动的自适应消元。上述定理没有证明这些更强探针也无效。
+
+\subsection{整个有限标量秩画像也有低平衡秩模仿者}
+
+上一结论针对加权秩证书。若将每个端点保留维数限制为 $2$ 的幂，还可以证明更强、但仍针对标量秩信息的精确结论。这里没有把“各测试分别存在好因子”偷换为“存在同一组因子”：同一组因子的存在由有限个行列式开条件直接保证。
+
+\begin{theorem}[全部端点秩画像的低平衡秩模仿者]\label{thm:rank-profile-mimic}
+在定理 \ref{thm:weighted-rank-barrier} 的 EPR 格式下，置
+\[
+L=\lfloor\log_2q\rfloor,\qquad s=\lfloor k/2\rfloor,
+\qquad R_0=2^{\Delta_G L}.
+\]
+令 $\Theta$ 包含所有如下测试：每条 EPR 边分别选一个维数 $2^{w_e}$，其中 $w_e\in\{0,1,\ldots,L\}$，并任意选择哪一端为矩阵行端。存在单个张量 $F$ 满足
+\begin{equation}\label{eq:rank-profile-cheap}
+\operatorname{bpr}_{\mathcal B}(F)
+\le \binom{k}{s}R_0
+\le 2^kq^{\Delta_G},
+\end{equation}
+而且对每个 $\theta\in\Theta$ 同时有
+\begin{equation}\label{eq:rank-profile-exact-match}
+\operatorname{rank}\operatorname{Flat}_\theta(\mathcal L_\theta F)
+=N_\theta
+=\operatorname{rank}\operatorname{Flat}_\theta(\mathcal L_\theta\mathcal E_{G,q}).
+\end{equation}
+这里 $\operatorname{bpr}_{\mathcal B}$ 仅计算平衡乘积项数，不计算这些因子各自的算术复杂度。
+\end{theorem}
+
+\begin{proof}
+固定一个测试 $\theta$。其电荷均为整数，且 $|a_v|\le\Delta_G L$。由引理 \ref{lem:balanced-small-charge}，存在 $|S|=s$，满足
+\[
+|a(S)|\le\Delta_G L.
+\]
+记这一测试中 $S$ 的行、列空间维数分别为 $A,B$，补侧分别为 $C,D$。全部保留维数均为 $2$ 的幂，且
+\[
+AC=BD=N_\theta.
+\]
+若 $A\ge B$，则
+\[
+\rho=A/B=D/C=2^{a(S)}\le R_0
+\]
+是正整数。取向量空间 $U,Z,V$，维数分别为 $B,\rho,C$，并选取线性同构
+\[
+\mathcal H_{S}^{\rm row}=U\otimes Z,
+\quad \mathcal H_{S}^{\rm col}=U,
+\quad \mathcal H_{S^c}^{\rm row}=V,
+\quad \mathcal H_{S^c}^{\rm col}=Z\otimes V.
+\]
+令 $(z_t)_{t=1}^{\rho}$ 为 $Z$ 的一组基。定义矩阵
+\[
+P_t:U\longrightarrow U\otimes Z,\quad x\longmapsto x\otimes z_t,
+\qquad
+Q_t:Z\otimes V\longrightarrow V,\quad z_u\otimes y\longmapsto\delta_{tu}y.
+\]
+于是
+\[
+\sum_{t=1}^{\rho}P_t\otimes Q_t
+:U\otimes Z\otimes V\longrightarrow U\otimes Z\otimes V
+\]
+在自然排序下就是恒等映射，因而满秩。将 $P_t,Q_t$ 还原为 $S,S^c$ 上的因子，并经坐标嵌入提升到测试前空间，就得到沿同一平衡切分 $S$ 的 $\rho\le R_0$ 项表达式，其 $\theta$-flattening 满秩。若 $A<B$，对转置情形作相同构造。
+
+现在同时参数化所有 $s$ 元切分，每个切分配置 $R_0$ 项：
+\[
+F(\mathbf A,\mathbf B)
+=\sum_{|S|=s}\sum_{t=1}^{R_0} A_{S,t}\otimes B_{S^c,t}.
+\]
+这是一个固定的有限维复仿射参数族；每个成员都满足 \eqref{eq:rank-profile-cheap}。对任意固定 $\theta$，
+\[
+\det\operatorname{Flat}_\theta\bigl(\mathcal L_\theta F(\mathbf A,\mathbf B)\bigr)
+\]
+是参数的多项式。上一步构造说明：将某一切分下的至多 $R_0$ 个因子取为该构造，其他因子置零，便使该多项式非零。因此每个测试的满秩条件都是非空 Zariski 开条件。测试全集 $\Theta$ 有限，故这些开条件的交非空。在交中选取一组共同参数，便同时得到全部 \eqref{eq:rank-profile-exact-match}。
+\end{proof}
+
+\begin{corollary}[模仿者可取有限位长的正整数因子]\label{cor:rank-profile-integer}
+定理 \ref{thm:rank-profile-mimic} 中可以将所有 $A_{S,t},B_{S^c,t}$ 的坐标选为正整数，且每个坐标的二进制位长为 $O(1+M\log(q+1))$，其中 $M=|E(G)|$。这里不限制每个因子的坐标数目，因而不蕴含多项式算术电路。
+\end{corollary}
+\begin{proof}
+在标准坐标下，每个限制和 flattening 都只删去或重排坐标。统一参数族的每个矩阵项是参数的二次整系数多项式。因此
+\[
+P(\mathbf A,\mathbf B)
+=\prod_{\theta\in\Theta}
+\det\operatorname{Flat}_\theta\bigl(\mathcal L_\theta F(\mathbf A,\mathbf B)\bigr)
+\]
+是非零整系数多项式，且其总次数不超过
+\begin{align*}
+D_*&=2\sum_{\theta\in\Theta}N_\theta
+=2\cdot2^M\sum_{w\in\{0,\ldots,L\}^M}2^{\sum_ew_e}\\
+&=2\left[2(2^{L+1}-1)\right]^M
+\le2(4q)^M.
+\end{align*}
+任意总次数至多 $D_*$ 的非零多项式，在各坐标取值于 $\{1,\ldots,D_*+1\}$ 的网格上都有非零点。这一事实可对变量数归纳：固定除最后一个变量外的各变量，使其一个非零系数多项式非零，然后使用一元多项式不超过其次数个根。选择这样的共同网格点，全部测试的行列式均非零，而且所有因子坐标为所需正整数。每个坐标的位长不超过 $\lceil\log_2(D_*+2)\rceil=O(1+M\log(q+1))$。
+\end{proof}
+
+\paragraph{这一加强结论排除了什么。}
+即使把所有这些端点测试的标量秩完整收集起来，也无法仅由目标的这一秩画像推出超过 $2^kq^{\Delta_G}$ 的平衡项数下界：同一画像已有一个满足该项数上界的张量。对原图格式，局部满射提升再次给出 $2^kn^2$ 阈值。这里不声称 $F$ 等于图目标，不声称 $F$ 本身有多项式算术电路，也不声称匹配任意原始 party 切分的 flattening 秩或任何奇异值谱；更不覆盖记录矩阵像、核、特定子式或跨测试线性关系的探针。它使下一步缺少的信息更明确：需要目标系数与同一组因子位置之间的共同约束，而不能只增加标量秩测试的数量。
+
+\subsection{一项新的文献接口及其低阶上限}
+
+Brand--Kaski--Wang 的 \emph{Partition Rank and Algebraic Circuit Lower Bounds}（ESA 2026；arXiv:2607.02241）研究 $\lambda$-rank：每项按块大小分割 $\lambda$ 作张量积。其 Theorem 2 为
+\[
+R_{d-2,1,1}(f)\le(d+1)^2d(d-1)L(f),\qquad d\ge3,
+\]
+其中 $L$ 是一般乘法复杂度。证明的核心是：齐次乘法电路中所有二次乘法门生成一个理想，包含电路计算的所有次数至少二的齐次多项式。因此
+\[
+f=\sum_{j=1}^{H(f)}\ell_j\ell'_j g_j,
+\qquad \deg g_j=d-2.
+\]
+取 set-multilinear 分量，每项至多给 $d(d-1)$ 个 two-slice 项；再支付齐次化成本 $(d+1)^2$。
+
+这给出一个次数损失仅为多项式的有用接口，但对本目标，two-slice rank 本身受低阶局部维数限制。如果原图有两条相邻边 $e=uv,f=vw$，则
+\[
+T_{H,n}=\sum_{a,b,c\in[n]}X^{(e)}_{ab}X^{(f)}_{bc}\,G_{abc}(X^{E\setminus\{e,f\}}),
+\]
+其中 $G_{abc}$ 只对剩余顶点标签求和。因此
+\[
+R_{k-2,1,1}(T_{H,n})\le n^3.
+\]
+它不能直接替代随 $k$ 增长的平衡切分指标。
+
+该文官方全文：\url{https://drops.dagstuhl.de/storage/00lipics/lipics-vol388-esa2026/LIPIcs.ESA.2026.63/LIPIcs.ESA.2026.63.pdf}。
+相关但不同的接口是 Brand 等人的 \emph{Beyond Bilinear Complexity: What Works and What Breaks with Many Modes?}（ECCC TR26-025，arXiv:2602.11975）：该文证明多模式电路复杂度的普遍次乘性会推出强复杂性后果，不能把 tensor rank 的 Kronecker 次乘性无条件迁移到一般共享算术电路。其 graph tensor 的 modes 对应图顶点，与本节 EPR 网络约定相同，而与原图 $H$ 的边模式约定需要显式区分。

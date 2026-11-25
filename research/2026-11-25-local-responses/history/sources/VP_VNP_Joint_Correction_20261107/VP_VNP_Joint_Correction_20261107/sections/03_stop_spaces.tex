@@ -1,0 +1,109 @@
+\section{原停止空间可能完全不含可用一致方向}
+\label{sec:stop}
+
+\subsection{固定空间的准确线性代数条件}
+给定原前沿，令
+\[
+A_S=\Span\{\ell_g:S(g)=S,\ g\in\mathcal F\}\subseteq\HH_S.
+\]
+这里 $\ell_g$ 是按切分代表定向后的左因子；未翻向时就是原停止输出。固定这一侧空间、只修改另一侧乘数，所有可能的新分量仍在 $A_S\otimes\HH_{S^c}$。
+定义
+\[
+\Pin_Q(A):=\bigoplus_{\alpha\in[n]^Q}(A\cap\HH_{S,\alpha}).
+\]
+
+\begin{lemma}[本轮推导：固定停止空间的可用部分]
+有精确恒等式
+\begin{equation}
+(A\otimes\HH_{S^c})\cap\mathcal C_{S,Q}
+=\bigoplus_\alpha(A\cap\HH_{S,\alpha})\otimes\HH_{S^c,\alpha}.
+\label{eq:frozenspace}
+\end{equation}
+若也固定右空间 $B$，则
+\begin{equation}
+(A\otimes B)\cap\mathcal C_{S,Q}
+=\bigoplus_\alpha(A\cap\HH_{S,\alpha})\otimes(B\cap\HH_{S^c,\alpha}).
+\label{eq:twosidespace}
+\end{equation}
+\end{lemma}
+\begin{proof}
+一致张量有唯一分块 $G=\sum_\alpha G_\alpha$。用仅支撑在右侧 $\alpha$ 块上的任意线性泛函收缩，得到的向量同时属于 $A$ 和 $\HH_{S,\alpha}$。这些收缩张成该块的全部列空间，所以 $G_\alpha\in(A\cap\HH_{S,\alpha})\otimes\HH_{S^c,\alpha}$。反向包含显然。再对左侧收缩，限制行空间在 $B\cap\HH_{S^c,\alpha}$，得到第二式。
+\end{proof}
+因此 $\Pin_Q(A)=0$ 时，固定该停止空间的非零一致分量根本不存在。
+这个条件可以直接核算：令矩阵 $M_A$ 的 $p$ 列构成 $A$ 的基，$R_\alpha$ 保留 $\alpha$ 块外坐标，则
+\begin{equation}
+\dim(A\cap\HH_{S,\alpha})=p-\rank(R_\alpha M_A).
+\label{eq:intersectioncheck}
+\end{equation}
+固定所有 $Q_S$ 后，只改原乘数的正规化可行，当且仅当
+\[
+T\in\sum_S\bigoplus_\alpha
+(A_S\cap\HH_{S,\alpha})\otimes\HH_{S^c,\alpha}.
+\]
+这是有限维线性包含问题，整体输出一致并不保证其成立。
+
+\subsection{真实重子门前沿：反例与最优修正}
+令三组变量为 $x_1,\ldots,x_n$、$y_1,\ldots,y_n$、$z_1,\ldots,z_n$，$n\ge2$，目标
+\[
+\Delta_n=\sum_{j=1}^n x_jy_jz_j.
+\]
+它表示三边星图的中心标签一致性。对完整图变量取
+\[
+x_a=\sum_bX^{(1)}_{a,b},\quad y_a=\sum_bX^{(2)}_{a,b},\quad z_a=\sum_bX^{(3)}_{a,b}
+\]
+便得到完整星图张量，所有叶标签也被求和。
+构造实际门
+\begin{equation}
+a_j=(x_j-x_1)y_j\ (j\ge2),\qquad
+B=\sum_{j=2}^n(y_j-y_1)z_j,\qquad C=x_1\sum_{j=1}^n z_j,
+\label{eq:stargates}
+\end{equation}
+输出
+\begin{equation}
+\sum_{j=2}^n a_jz_j+x_1B+y_1C=\Delta_n.
+\label{eq:staridentity}
+\end{equation}
+验证只需展开：$-x_1y_jz_j$ 与 $x_1y_jz_j$ 抵消，$-x_1y_1z_j$ 与 $x_1y_1z_j$ 抵消，剩余 $j\ge2$ 的对角项及 $x_1y_1z_1$。
+这是二输入组多线性 DAG；两个负号可分别预计算 $-x_1,-y_1$。算术运算门不超过 $8n-3$；完整星图先算行和后为 $3n^2+5n-3$ 门。计入输入仍为 $O(n^2)$。
+
+对 $k=3$，每个输出侧乘法的重子门次数为 $2$，实际停止门正是
+\[
+a_2,\ldots,a_n,B,C.
+\]
+三个分组为
+\begin{equation}
+F_{xy}=\sum_{j=2}^n a_jz_j,\qquad F_{yz}=x_1B,\qquad F_{xz}=y_1C,
+\label{eq:starfrontier}
+\end{equation}
+其对应切分秩分别为 $n-1,1,1$，故 $\rho(F)=n+1$。
+
+\begin{theorem}[本轮推导：冻结停止空间失败，最优修正却可精确计算]
+对于式 \eqref{eq:starfrontier}，取 $t=1$、一致顶点为星图中心：
+\begin{enumerate}
+\item 若仅改变原停止门的反向乘数，则不存在保持输出的非零一致分解。
+\item 允许新因子后，最优共同修正总秩恰为 $n+1$。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+停止空间是
+\[
+A_{xy}=\Span\{(x_j-x_1)y_j:j\ge2\},\quad A_{yz}=\Span\{B\},\quad A_{xz}=\Span\{C\}.
+\]
+在 $A_{xy}$ 中，$\sum_{j\ge2}\lambda_j(x_j-x_1)y_j$ 的非法坐标 $x_1y_j$ 系数为 $-\lambda_j$。若该向量内部一致，所有 $\lambda_j$ 必为零。$B$ 的非法坐标 $y_1z_2$ 非零，$C$ 的非法坐标 $x_1z_2$ 非零，所以另外两个一维空间也不含非零一致向量。三个 $\Pin(A)$ 全为零，由式 \eqref{eq:frozenspace} 得第一点。乘数允许任意复系数也不能改变结论。
+
+现允许任意修正。每个一致 $G_S$ 只有 $x_jy_jz_j$ 对角坐标。在 $E_{xy}$ 的 $xy|z$ 平展中，取行 $(x_1,y_j)$、列 $z_\ell$，$j,\ell\ge2$。这些位置全部非法，故修正后的 $G_{xy}$ 为零，$E_{xy}$ 的该子矩阵强制等于 $-I_{n-1}$。于是 $\rank_{xy}E_{xy}\ge n-1$。在非法坐标 $(x_1,y_1,z_2)$，$E_{yz}$ 和 $E_{xz}$ 的系数分别强制为 $-1$、$1$，两秩各至少 $1$。总成本至少 $n+1$。
+
+达到下界的选择为
+\[
+G_{xy}=\sum_{j=2}^nx_jy_jz_j,\qquad G_{yz}=x_1y_1z_1,\qquad G_{xz}=0.
+\]
+对应
+\begin{align}
+E_{xy}&=-x_1\sum_{j=2}^ny_jz_j,\notag\\
+E_{yz}&=x_1\left(\sum_{j=2}^ny_jz_j-y_1\sum_{j=1}^nz_j\right),\notag\\
+E_{xz}&=x_1y_1\sum_{j=1}^nz_j.
+\label{eq:starrepair}
+\end{align}
+三者和为零，秩依次为 $n-1,1,1$。完整星图版本的下界由固定叶标签为 $1$ 的子矩阵得到；行和向量彼此独立，故上界不变。
+\end{proof}
+这不是渐近扩张图、$t=\lceil\log^2k\rceil$ 的反例。它精确区分了两件事：原停止空间中可能完全无解；扩大空间后最优修正可以很便宜。把所有 syzygy 消去都限制在原停止因子方向内，会错误地排除这种真实小电路。

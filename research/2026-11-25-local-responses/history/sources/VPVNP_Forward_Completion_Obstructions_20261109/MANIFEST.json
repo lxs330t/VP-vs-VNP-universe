@@ -1,0 +1,153 @@
+{
+  "title": "前向完成、层障碍与联合限制",
+  "date": "2026-11-09",
+  "pdf_pages": 22,
+  "status": "No VP versus VNP separation or universal superpolynomial target lower bound proved.",
+  "files": [
+    {
+      "path": "README.txt",
+      "bytes": 2640,
+      "sha256": "8cab63ab394835567b8d961a44a3ff64bf1f4c040473416a5129a6118daf922a"
+    },
+    {
+      "path": "VPVNP_Forward_Completion_Obstructions_20261109.pdf",
+      "bytes": 406264,
+      "sha256": "e9ccd7506222bc17823fb0dd5f5fc326835441b91c6ad8c42cc3a8b068553749"
+    },
+    {
+      "path": "checks/check_forward_completion.py",
+      "bytes": 12173,
+      "sha256": "12761b41d0a9b47e3446649530417f1b23ed39be7468ebe5ba48a5f2f37b0b68"
+    },
+    {
+      "path": "checks/check_functor.py",
+      "bytes": 7134,
+      "sha256": "e6029baaff19b4f609e4692759b32a8b12be11ef26a00f071bb70ee17c0723ab"
+    },
+    {
+      "path": "checks/literature_check.py",
+      "bytes": 2696,
+      "sha256": "a3896de56866692ff110a7dcd8d69c308599a687c6eb69904f4db5739b8b47ed"
+    },
+    {
+      "path": "checks/verify_graph_high_order.py",
+      "bytes": 6551,
+      "sha256": "4c20d8a3894e76a758073b47af58d13a1811af5d820601af062ba8b3e44177a2"
+    },
+    {
+      "path": "preamble.tex",
+      "bytes": 2378,
+      "sha256": "e531e5c0fa27b264022e90fbfe7f6aa6a4617120015f571c886c515fb684842c"
+    },
+    {
+      "path": "references.tex",
+      "bytes": 4471,
+      "sha256": "f3af5cfbc4a03fb945c766bda6b031bead4a83e5843e5e336a6b8bb20898c6ab"
+    },
+    {
+      "path": "report.tex",
+      "bytes": 1940,
+      "sha256": "24edb35c7f8b509e45424844d1f7fae1e34a650e01721eb60afad6b58abae20b"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 12,
+      "sha256": "a9029fbebed80d5530d9a770340843cfd032aac6af297d237cc24b758537ea81"
+    },
+    {
+      "path": "research_notes/forward_completion_audit.md",
+      "bytes": 4459,
+      "sha256": "ce30282984d2cafaa56db5295ae26fca455d962597373f047d8e687b365e9eb8"
+    },
+    {
+      "path": "research_notes/functor.md",
+      "bytes": 12500,
+      "sha256": "d0ea6f276ece3a12934956c6fafcc2edb9c9112131d4b30d77187b590c89191e"
+    },
+    {
+      "path": "research_notes/functor_independent_review.md",
+      "bytes": 2980,
+      "sha256": "a1dbd2521cc9d8a7d4ee32ffaef4c344cb57121b250017d021e53be690fde3de"
+    },
+    {
+      "path": "research_notes/graph.md",
+      "bytes": 11001,
+      "sha256": "22ec0695083abb74bd84d8bcbb3a0a160284067654cfa69c0c9448272aef2c5d"
+    },
+    {
+      "path": "research_notes/literature.md",
+      "bytes": 17127,
+      "sha256": "404114b99dfdba3034d1ec737526984cd5852a822e382977ca4ad57b85efa680"
+    },
+    {
+      "path": "results/check_forward_completion_result.json",
+      "bytes": 2724,
+      "sha256": "e28b95b2e3ff1561249665f1b77c49e07e27aa221060b69d4b81216359fe5ba7"
+    },
+    {
+      "path": "results/check_functor_result.json",
+      "bytes": 4064,
+      "sha256": "8efdeb3f24df0539f3377bb600cc25e8f834f2419176d215a104e664bdafd68d"
+    },
+    {
+      "path": "results/graph_high_order_result.json",
+      "bytes": 1222,
+      "sha256": "6bd9367468f79376d2512aca5b96dcfe85e26dd459a72ee70d388869047e0425"
+    },
+    {
+      "path": "results/literature_check_result.json",
+      "bytes": 654,
+      "sha256": "89ad2d72d71fee7e9794ed9d24f79f61202cb40963e6da558fe46de27b22dd3d"
+    },
+    {
+      "path": "results/summary.json",
+      "bytes": 358,
+      "sha256": "83e64b05ef7404c7b2f374eda450a4dfdc7584f34c3be5c1e31f7492ddec03bd"
+    },
+    {
+      "path": "run_checks.py",
+      "bytes": 1575,
+      "sha256": "94b098292aef75432abf5f2b83a7808ba020147e48832f08269fcc8b2a015e0b"
+    },
+    {
+      "path": "sections/01_scope.tex",
+      "bytes": 5651,
+      "sha256": "e40d85c75673eb0575c0549db3fe5fce79e7172fcc19ee73e0f698f380723583"
+    },
+    {
+      "path": "sections/02_forward_completion.tex",
+      "bytes": 10226,
+      "sha256": "7232d9baf5a86526be1a6d47a6a6ee1cec2493d87ce2685af03ebe3af5b2f53e"
+    },
+    {
+      "path": "sections/03_restrictions.tex",
+      "bytes": 12396,
+      "sha256": "73604ee6b3cb9876f638cac2dde8a82be9db62dd0658203884eca9e08d3fcf6a"
+    },
+    {
+      "path": "sections/04_degenerations.tex",
+      "bytes": 5554,
+      "sha256": "f6a44aa0eaa329e89eeac15ca012b0695f12e9d6bd7038d476ebda07c17147ab"
+    },
+    {
+      "path": "sections/05_graph_obstructions.tex",
+      "bytes": 8891,
+      "sha256": "88970720b1a4b68c9271decf716299f1ec4f58ba44e6d2444dc800aeb49a1749"
+    },
+    {
+      "path": "sections/06_transfer.tex",
+      "bytes": 9171,
+      "sha256": "fffc8137d0a73776f4ffb4616825e86cd1263378eabcc93dd816cdde65f96a96"
+    },
+    {
+      "path": "sections/07_consequences.tex",
+      "bytes": 6679,
+      "sha256": "5ccd862a7218b1d79b6c2fbe7647a183ca9a7f4f82b0b3bab3f490bab807c8e7"
+    },
+    {
+      "path": "sections/08_verification.tex",
+      "bytes": 3240,
+      "sha256": "6c6f7dcfdaa24377eea01b2c57d0142466f7f65af6510d294e4adfebb9d7efa3"
+    }
+  ]
+}

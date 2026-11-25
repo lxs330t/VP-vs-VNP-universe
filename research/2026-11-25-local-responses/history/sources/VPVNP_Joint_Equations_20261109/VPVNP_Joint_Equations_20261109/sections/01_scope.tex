@@ -1,0 +1,107 @@
+\section{固定对象、量词与本轮最强结论}
+
+\subsection{图目标与复杂度模型}
+所有向量空间均为有限维复向量空间。所有张量等式均为精确系数等式；线性对偶用代数转置，不用复共轭。除涉及完全正映射的校准外，不引入范数、概率近似或非负性。
+
+取无孤立顶点的简单有界度二分图 $H=(V,E)$，$k=|E|$。每条边 $e=uv$ 对应一次齐次空间 $\HH_e=\C^n\otimes\C^n$ 及变量 $X^{(e)}_{a,b}$。记 $N=n^2$，$\HH_S=\bigotimes_{e\in S}\HH_e$，$\HH_\varnothing=\C$。目标为
+\begin{equation}
+p=T_{H,n}=\sum_{\phi:V\to[n]}\prod_{e=uv\in E}X^{(e)}_{\phi(u),\phi(v)}.
+\label{eq:target}
+\end{equation}
+对完整半边标签 $\lambda$，其系数是
+\begin{equation}
+[X^\lambda]p=\delta_H(\lambda)
+=\begin{cases}1,&\text{每个顶点的所有关联半边标签相等},\\0,&\text{否则}.\end{cases}
+\label{eq:exact-coeff}
+\end{equation}
+合法系数与非法零系数必须同时保留。
+
+记 $\partial_HS=\{v:0<|E(v)\cap S|<\deg(v)\}$，$b(S)=|\partial_HS|$。所用扩张图族满足某个绝对常数 $\gamma>0$ 的边界条件
+\begin{equation}
+b(S)\ge\gamma k\qquad(k/3\le |S|\le2k/3).
+\label{eq:expansion}
+\end{equation}
+这里只使用这一明确性质；没有指定新的图族或偷换扩张参数。最终取 $k=\Theta(\log n)$。除自然指数 $\exp$ 外，$\log$ 取底 $2$，换底只改变常数。
+
+电路模型为非一致、二输入、无除法算术电路，允许任意复常数与门复用。由二进制标签验证可直接把 \eqref{eq:target} 写为 VNP 求和：每个顶点用 $\lceil\log_2n\rceil$ 个布尔位编码，合法编码的指示多项式记为 $\chi_a$，验证多项式为
+\[
+\prod_{e=uv}\left(\sum_{a,b=1}^{n}\chi_a(y_u)\chi_b(y_v)X^{(e)}_{a,b}\right).
+\]
+其电路规模为 $O(kn^2\log n)$，次数为 $O(k\log n)$，对所有编码位求和即得 $p$。
+
+\subsection{相容流：保留实际门图的精确对象}
+类型 $S\subseteq E$ 的状态空间记为 $V_S$，其维数为 $r_S$；源、汇状态均为一维。转移矩阵
+\[
+B_{S,e}(X_e)=\sum_{a=1}^NB^a_{S,e}X_{e,a}:V_S\to V_{S+e},\qquad e\notin S
+\]
+只读入一个新组。共同前向、后向响应满足
+\begin{align}
+u_\varnothing&=1,&u_T&=\sum_{e\in T}B_{T-e,e}u_{T-e},\label{eq:fwd}\\
+h_E&=1,&h_S&=\sum_{e\notin S}h_{S+e}B_{S,e}.\label{eq:bwd}
+\end{align}
+两式必须用同一套 $B$，输出 $u_E=h_\varnothing=p$。允许不同路径使用不同组顺序。全部转移与前后响应具有联合标量门预算
+\begin{equation}
+O(P),\qquad P=N\sum_{S,e\notin S}r_Sr_{S+e}\le NR^2,\quad R=\sum_Sr_S.
+\label{eq:raw-budget}
+\end{equation}
+
+既有语义压缩定理允许保持交换输出、不增 $R$，使 $u_S$ 系数满张成且 $h_S$ 坐标独立。压缩不必保持原非交换提升。此时令
+\[
+F_S=h_Su_S,\qquad G_{S,e}=h_{S+e}B_{S,e}u_S.
+\]
+节点张量的最小两侧支持为 $\UU_S\subseteq\HH_S$、$\WW_S\subseteq\HH_{E\setminus S}$，维数均为 $r_S=\rank\Flat_S(F_S)$。精确相容流满足
+\begin{align}
+F_\varnothing=F_E&=p,\nonumber\\
+\sum_{e\notin S}G_{S,e}&=F_S,&
+\sum_{e\in T}G_{T-e,e}&=F_T,\label{eq:flow}\\
+G_{S,e}&\in\UU_S\otimes\HH_e\otimes\WW_{S+e}.
+\label{eq:edge-support}
+\end{align}
+因此 $\sum_{|S|=j}F_S=p$。反向重构也成立：选最小因子分解 $F_S=h_Su_S$，边支持唯一给出 $G=h_TBu_S$，两侧因子的线性独立性把流守恒恢复为 \eqref{eq:fwd}--\eqref{eq:bwd}。这就是本轮保持不动的 $\mathcal F(p)$。
+
+\subsection{目标（29）、局部对象（30）与参数链}
+对每组恰读一次的非交换提升 $q$，有序词 Hankel 秩之和记为 $\mathfrak r(q)$。Nisan 的秩刻画与按组分类给出最小状态实现；在交换恒等式纤维上最小化的做法与 Chien--Sinclair 的刻画相关 \cite{Nisan,CS}。既有重构定理给出
+\begin{equation}
+\beta(p)=\min_{\comm(q)=p}\mathfrak r(q)
+=\min_{(F,G)\in\mathcal F(p)}\sum_S\rank\Flat_S(F_S).
+\label{eq:beta-definition}
+\end{equation}
+目标仍为
+\begin{equation}
+\boxed{\beta(T_{H,n})\ge n^{c(\log k)^2}\quad\text{对某个绝对常数 }c>0.}
+\tag{29}
+\end{equation}
+局部对象仍为
+\begin{equation}
+\boxed{\mu_T^+:\bigoplus_{e\in T}(\HH_e\otimes\UU_{T-e})\to\HH_T,
+\quad(z_e)_e\mapsto\sum_ez_e,}
+\tag{30}
+\end{equation}
+后向对象 $\mu_S^-$ 把 $\HH_e\otimes\WW_{S+e}$ 相加到 $\HH_{E\setminus S}$。记其核维数为 $\kappa_T^+$、$\kappa_S^-$。
+
+组多线性编译与平衡化给出既有成本链
+\begin{equation}
+L\le2\cdot3^k(s+1),\qquad
+\beta(p)\le(L+1)^{A\log(k+1)}.
+\label{eq:compile}
+\end{equation}
+第一式来自乘积门上 $\sum_S2^{|S|}=3^k$ 个不交分拆；第二式来自乘法前沿递归、深度 $O(\log k)$ 的平衡展开与公式到 ABP 的转化，沿用标准平衡化技术 \cite{VSBR}。本轮不改变这条方向，也不把有序读取顺序的重排视为免费。
+
+\subsection{结论导航与符号}
+本轮最强的结构结论是：固定 $F_S$ 后，剩余线性问题按相邻层分块；在每层同时消掉前向、后向局部关系，得到一个明确商空间及其中一个准确障碍类。这个\emph{类是否为零}决定相容性。相同来源空间、相同全部核、相同端点，并不能决定这个类。
+
+\begin{center}
+\begin{tabular}{p{0.22\textwidth}p{0.69\textwidth}}
+\toprule
+符号 & 含义\\\midrule
+$F_S,\UU_S,\WW_S$ & 节点张量及其最小两侧支持\\
+$\EE_j$ & 第 $j$ 层至第 $j+1$ 层的全部允许边张量的直和\\
+$A_j,C_j,\sigma_j$ & 入端求和、出端求和、全部边求和\\
+$K_j^+,K_j^-$ & 入端保持不变、出端保持不变的边修正空间\\
+$\OO_j,\omega_j$ & 双核商，以及由候选节点确定的障碍类\\
+$c_j$ & 两个核的交维数；相容时的精确剩余自由度\\
+$P,R$ & 原转移标量参数数、总状态数\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{范围。}第 \ref{sec:obstruction} 节的商空间与第 \ref{sec:evaluations} 节的短评价证书是本轮由线性代数推导的结论，不主张文献首创性。第 \ref{sec:cuts} 节给出一个强于旧局部失败例的显式反例。第 \ref{sec:graph} 节直接使用指定图目标，但只分类一个明确的来源子类。最后的数值缺口仍是（29）的全部相容流量词。

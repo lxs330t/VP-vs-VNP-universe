@@ -1,0 +1,152 @@
+\section{非标量谱探针的进一步校准：laminar 量子泛函}
+\label{sec:laminar-quantum-probe}
+
+本节不证明一般式 (52) 的下界。它检查一类确实包含非标量量子信息的现成工具，确定这些工具若仍通过对所有平衡乘积项的统一上界计费，能提供多大的下界。主要的组合与量子态构造均在下文自足证明。这里只使用文献中明确列出的量子泛函性质，不将一般 partition rank、CP rank 或 treewidth 替换成平衡 partition rank。
+
+\subsection{精确的文献接口}
+
+采用文献 \cite{BoteroEtAl2026}（v2，2026-09-18）的记号。对 bipartitions 上的概率分布 $\theta$，置
+\[
+H_\theta(T)=\sum_b\theta_b H(\rho_b(T)),\qquad
+M^\theta(T)=\sum_b\theta_b\log_2\operatorname{rank}_b(T).
+\]
+令 $E_\theta,E^\theta$ 为 lower/upper logarithmic quantum functional，并置 $F^\theta=2^{E^\theta}$。我们只使用以下三项已知性质。
+\begin{enumerate}
+\item 当 $\theta$ 的支撑是 laminar bipartition family 时，
+\begin{equation}\label{eq:laminar-entropy-sandwich}
+H_\theta(T)\le E_\theta(T)\le E^\theta(T)\le M^\theta(T).
+\end{equation}
+这是该文 Definition 2.15、Proposition 3.2 及所引用的 upper/lower 比较。
+\item 对这种 $\theta$，$F^\theta$ 在 direct sum 下次可加，并在局部线性 restriction 下单调（Proposition 2.13）。因此在相同格式中的普通张量和也满足
+\begin{equation}\label{eq:upper-quantum-ordinary-subadditivity}
+F^\theta\left(\sum_jT_j\right)\le\sum_jF^\theta(T_j).
+\end{equation}
+确实，$\bigoplus_jT_j$ 经每个 party 上的映射 $(v_1,\ldots,v_r)\mapsto\sum_jv_j$ 限制为 $\sum_jT_j$。
+\item 称在所有 laminar $\theta$ 上都有 $E_\theta(T)=E^\theta(T)$ 的张量为 laminar-quantum-robust。Proposition 4.3 说明，对每个 laminar $\theta$，有 universal spectral point $\Phi_\theta$ 在所有这类张量上等于 $F^\theta$。其对普通和的次可加性同样由 direct sum 加法性和 restriction 单调性推出。
+\end{enumerate}
+
+特别需要区分：lower quantum functional 一般不是 direct-sum 次可加；本节不将它直接用作下界证书。对任意非零标量 $c$，上述泛函的值在 $T$ 与 $cT$ 上相同。
+
+文献原文为 \url{https://arxiv.org/html/2604.18283v2}。以下发现作为本文的自足推导，不声称已经核定其全球首创性。
+
+\subsection{一个平衡切分同时几乎饱和整棵 laminar 树}
+
+两个 bipartitions 称为不交叉，是指其四个两两交集至少一个为空。一个 family 称为 laminar，是指其中每对都不交叉。固定一个 party 作根，在每个 bipartition 中选不包含该根的一侧；所得子集族是通常意义的 laminar family，即任意两个集合互相包含或不相交。沿其包含树排列叶子，可使每个这样的子集成为一个区间。
+
+\begin{lemma}[交替切分的统一维数损失]\label{lem:alternating-laminar-cut}
+设 $\mathcal L$ 是 $[k]$ 上的 laminar bipartition family，$k\ge2$。存在 $|S|=\lfloor k/2\rfloor$，使对每个 $T\mid T^c\in\mathcal L$，
+\begin{align}
+u_S(T)
+&:=\min(|S\cap T|,|S\setminus T|)
++\min(|S^c\cap T|,|S^c\setminus T|)\notag\\
+&\ge\min(|T|,k-|T|)-1.
+\label{eq:laminar-one-dimension-loss}
+\end{align}
+\end{lemma}
+\begin{proof}
+选取上述叶序，令 $S$ 为偶数位置的 parties。于是 $|S|=\lfloor k/2\rfloor$。记
+\[
+\epsilon_i=\begin{cases}1&i\in S,\\-1&i\notin S,\end{cases}
+\qquad a(T)=\sum_{i\in T}\epsilon_i,
+\qquad a=\sum_{i=1}^k\epsilon_i.
+\]
+每个作为区间的 $T$ 满足 $|a(T)|\le1$。置 $t=|T|$，直接使用 $\min(x,y)=(x+y-|x-y|)/2$，得到精确恒等式
+\begin{equation}\label{eq:laminar-dimension-identity}
+u_S(T)
+=\frac k2-\max\left(\left|t-\frac k2\right|,
+\left|a(T)-\frac a2\right|\right).
+\end{equation}
+若 $k$ 为偶数，则 $a=0$，第二项至多为 $1$，故与
+\[
+\min(t,k-t)=\frac k2-\left|t-\frac k2\right|
+\]
+相比至多损失 $1$。若 $k$ 为奇数，则 $a=-1$，而 $|a(T)-a/2|\le3/2$。因为 $t$ 为整数，$|t-k/2|\ge1/2$，所以仍至多损失 $1$。这些量关于 $T$ 与 $T^c$ 对称，故对不含根的一侧证明已经足够。
+\end{proof}
+
+\begin{lemma}[有限域上的平坦边际态]\label{lem:rs-ame-self-contained}
+若 $q$ 是 prime power，$0\le m\le q$，则存在 $m$ 个 $q$ 维 parties 上的单位张量 $\Omega_{m,q}$，在任意 $u$ 个 parties 上的约化密度矩阵的非零特征值均相等，秩为
+\[
+q^{\min(u,m-u)}.
+\]
+\end{lemma}
+\begin{proof}
+$m=0,1$ 时结论直接成立。设 $m\ge2$，置 $h=\lfloor m/2\rfloor$，在 $\mathbb F_q$ 中选 $m$ 个不同点 $\alpha_1,\ldots,\alpha_m$，并令
+\[
+\Omega_{m,q}
+=q^{-h/2}\sum_{p\in\mathbb F_q[z],\ \deg p<h}
+|p(\alpha_1),\ldots,p(\alpha_m)\rangle.
+\]
+这里有限域只用于标记复 Hilbert 空间的正交基。若 $U$ 有 $u\le h$ 个坐标，则其补集至少有 $h$ 个坐标。次数小于 $h$ 的两个多项式若在补集上取值相同，便相同。因此对补集取迹会消去全部不同多项式之间的交叉项。另一方面，在 $u$ 个不同点上的 evaluation map 满射到 $\mathbb F_q^u$，每个像有 $q^{h-u}$ 个原像。因此
+\[
+\rho_U=q^{-u}I_{q^u}.
+\]
+当 $u>m/2$ 时，使用纯态互补约化密度矩阵的非零谱相同，即得结论。
+\end{proof}
+
+\begin{theorem}[laminar 量子泛函的单原子校准]\label{thm:laminar-quantum-atom-barrier}
+设 $q\ge k$ 为 prime power，$\mathcal L$ 是任意固定 laminar bipartition family。存在同一个单位平衡乘积张量
+\[
+a=A_S\otimes B_{S^c}\in(\mathbb C^q)^{\otimes k},
+\qquad |S|=\lfloor k/2\rfloor,
+\]
+使对每个支撑于 $\mathcal L$ 的概率分布 $\theta$、每个 $T\in(\mathbb C^q)^{\otimes k}$，同时成立
+\begin{equation}\label{eq:laminar-quantum-one-atom}
+\boxed{F^\theta(a)\ge q^{-1}F^\theta(T).}
+\end{equation}
+该 $a$ 在每个 bipartition 上的非零约化谱均平坦，因而是 laminar-quantum-robust。若 $T$ 也 laminar-quantum-robust，\eqref{eq:laminar-quantum-one-atom} 同样适用于 Proposition 4.3 的任意相应 spectral extension $\Phi_\theta$。
+\end{theorem}
+\begin{proof}
+$T=0$ 时结论直接成立；以下设 $T\ne0$。取引理 \ref{lem:alternating-laminar-cut} 中的 $S$，并令
+\[
+a=\Omega_{|S|,q}\otimes\Omega_{|S^c|,q},
+\]
+按原 parties 归组。对于任意 bipartition $U\mid U^c$，两个因子的约化密度矩阵都具有平坦非零谱；张量积后仍平坦，且
+\[
+H_U(a)=\log_2\operatorname{rank}_U(a)=u_S(U)\log_2q.
+\]
+因此，对所有 laminar $\theta$，式 \eqref{eq:laminar-entropy-sandwich} 的左右端相等，从而中间也相等。这证明 $a$ 为 laminar-quantum-robust，并且
+\begin{align*}
+\log_2F^\theta(a)
+&=\sum_U\theta_Uu_S(U)\log_2q\\
+&\ge\sum_U\theta_U\min(|U|,k-|U|)\log_2q-\log_2q\\
+&\ge M^\theta(T)-\log_2q
+\ge\log_2F^\theta(T)-\log_2q.
+\end{align*}
+第二行使用 $\theta$ 支撑于固定 $\mathcal L$；第三行只使用 flattening 矩阵的行、列维数上界。指数化即得结论。对于 spectral extension，因为 $a,T$ 都在该扩张的指定相等集合中，结论直接保留。
+\end{proof}
+
+\subsection{原始图格式中的成本与严格范围}
+
+原始图张量的每个 party 维数是 $D_0=n^2$，并且所有 bipartitions 上的非零约化谱平坦。因此目标是 laminar-quantum-robust。无需假设 $D_0$ 是 prime power：取
+\[
+q=2^{\lfloor\log_2D_0\rfloor},\qquad D_0/2<q\le D_0,
+\]
+并将上述 AME 因子的 $q$ 维空间局部嵌入 $D_0$ 维空间。当 $q\ge k$ 时，对固定 $\mathcal L$ 仍可用同一原子 $a$。置
+\[
+m_\theta=\sum_U\theta_U\min(|U|,k-|U|)\le k/2.
+\]
+则
+\begin{align*}
+F^\theta(a)&\ge q^{m_\theta-1},&
+F^\theta(T)&\le D_0^{m_\theta},\\
+\frac{F^\theta(T)}{F^\theta(a)}
+&\le q\left(\frac{D_0}{q}\right)^{m_\theta}
+\le D_0\,2^{k/2}.
+\end{align*}
+故使用该泛函的次可加性和对所有允许平衡单项的统一上界所得的项数证书，至多为
+\begin{equation}\label{eq:laminar-quantum-original-cap}
+\boxed{n^2\,2^{k/2}.}
+\end{equation}
+当 $n^2$ 为 prime power 且不小于 $k$ 时，上界加强为 $n^2$。对于图目标以及上述 spectral extensions，同样成立。
+
+即使将来自不同 laminar families 的有限多个这类泛函作固定非负加权组合，也有多项式上限。对每个 $|S|=\lfloor k/2\rfloor$，固定一个上述 AME 乘积原子 $a_S$。对每个泛函都至少有一个 $S$ 满足上述比值界，因此求和并取平均可知，归一化目标值为 $1$ 的非负加权探针在某个 $a_S$ 上至少为
+\[
+\left[\binom{k}{\lfloor k/2\rfloor}n^2 2^{k/2}\right]^{-1}.
+\]
+于是该类逐项统一计费证书至多为
+\[
+\binom{k}{\lfloor k/2\rfloor}n^2 2^{k/2}
+\le n^2 2^{3k/2}.
+\]
+
+这些结论在 $k=\Theta(\log n)$ 时都只有多项式量级。它们没有排除真正非 laminar 的联合表示论投影、同源支撑的像核位置或候选分解驱动的自适应操作，也没有证明 AME 因子的算术电路很小。该定理说明：已有 laminar 量子泛函虽比原始 scalar flattening rank 更丰富，若仍只对每个任意平衡大因子分别计费，就尚不能提供式 (52) 所需的超多项式结论。

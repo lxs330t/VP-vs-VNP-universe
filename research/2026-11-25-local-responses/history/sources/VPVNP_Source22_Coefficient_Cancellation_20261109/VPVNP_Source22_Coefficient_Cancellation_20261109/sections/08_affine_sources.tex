@@ -1,0 +1,125 @@
+\section{前向展开族的仿射约束与标签饱和}
+\label{q-sec-affine}
+
+本节补充两个可准确使用的接口。第一个来自全局最小来源的全参数后向独立性；第二个把任意可行来源变成边界标签稳定来源。二者都有严格预算，但目前都未产生目标端的全称数值下界。
+
+\subsection{两组最优来源的完整分类}
+令 $X,Y$ 为 $m$ 维空间，$p=\sum_{i=1}^m x_iy_i$ 非退化。任何两组程序的中间层给出 $p$ 的矩阵秩分解，所以
+\begin{equation}
+\beta(p)=m+2.
+\label{q-eq-bilinear-beta}
+\end{equation}
+设最优来源为 $\UU_x=A,\UU_y=B$，维数分别为 $a,b$。于是 $a+b=m$，而终点可行性为
+\[
+p\in A\otimes Y+X\otimes B.
+\]
+将 $p$ 看成同构 $f_p:Y^*\to X$，上述条件等价于
+$f_p(B^\perp)\subseteq A$。两边维数都是 $a$，故
+\begin{equation}
+\boxed{A=f_p(B^\perp).}
+\label{q-eq-bilinear-annihilator}
+\end{equation}
+反之，此等式保证商空间 $(X/A)\otimes(Y/B)$ 中 $p$ 的像为零，因此保证终点可行性。这给出全部最优来源的分类：固定 $a$ 后，由一个 Grassmannian 参数化。
+
+选择与 $p$ 配对的适当基，可以令
+\[
+A=\Span\{x_1,\ldots,x_a\},
+\qquad B=\Span\{y_{a+1},\ldots,y_m\}.
+\]
+两个末层前驱空间的交为 $A\otimes B$，所以 $\dim\ker\mu_E=ab$。全部前向展开精确为
+\begin{align}
+p={}&\sum_{i\le a}x_i\left(y_i+\sum_{j>a}Z_{ij}y_j\right)\nonumber\\
+&+\sum_{j>a}y_j\left(x_j-\sum_{i\le a}Z_{ij}x_i\right),
+\qquad Z\in\C^{a\times b}.
+\label{q-eq-bilinear-all-expansions}
+\end{align}
+确实，交叉项互相抵消；任意两个分解之差必须位于两个前驱空间之交，所以没有其他自由度。
+
+第一类后向响应在 $y_1,\ldots,y_a$ 坐标上含单位矩阵，第二类在 $x_{a+1},\ldots,x_m$ 坐标上含单位矩阵。因此对所有 $Z$，两类后向坐标都线性独立。取平衡的 $a,b$，参数维数达到
+\[
+ab=\lfloor m^2/4\rfloor=\Theta(\beta(p)^2).
+\]
+全局最小性和全参数后向独立性，允许二次于状态预算的展开自由度。不能仅凭局部核大就断言存在可压缩方向。
+
+\subsection{仿射满秩矩阵空间定理的严格迁移}
+固定任意全局最小来源及其前向基。若
+$\kappa_T=\dim\ker\mu_T^+$，全部前向展开形成仿射参数空间
+\[
+\mathcal B(\UU,u)\simeq\C^{K},
+\qquad K=\sum_T(\dim\UU_T)\kappa_T.
+\]
+由前向完成与语义压缩，任意参数点的实际后向坐标都必须独立；否则可严格减少总状态数而保持输出。
+具体地，若 $h_S=\widetilde h_SQ$，其中 $Q$ 满行秩且行数小于 $r_S$，选 $P$ 满足 $QP=I$。把进入 $S$ 的矩阵左乘 $Q$，离开 $S$ 的矩阵右乘 $P$，经过该类型的总贡献由 $h_Su_S$ 变为
+\[
+h_SPQu_S=\widetilde h_SQPQu_S=h_Su_S.
+\]
+类型严格增加保证每条路径至多经过 $S$ 一次，未经过它的贡献不变。于是得到同输出、更少状态的程序，与全局最小性矛盾。
+
+固定除一个转移层以外的全部参数，记该层参数为 $z$。任意从 $S$ 到汇的路径至多经过该层一次，因此 $h_S(z)$ 对 $z$ 仿射。将其各坐标展开为后缀物理空间中的系数列，得到一个处处列满秩的仿射矩阵族
+\[
+M_{S,j}(z)\in\C^{d_{S,j}\times r_S}.
+\]
+这里 $d_{S,j}$ 可取这些参数变化下全部系数列的共同张成空间维数，$r_S=\dim\UU_S$。其仿射像记为 $\mathcal A_{S,j}$。
+
+\begin{proposition}[文献定理给出的必要仿射预算]
+\label{q-prop-affine-rank-bound}
+有
+\begin{equation}
+\boxed{\dim\mathcal A_{S,j}
+\le d_{S,j}r_S-\binom{r_S+1}{2}.}
+\label{q-eq-affine-rank-bound}
+\end{equation}
+\end{proposition}
+\begin{proof}
+ de Seguins Pazzis 的 Theorem 1 指出：一个 $d\times r$ 仿射矩阵空间若处处秩至少为 $r$，则其在全部 $d\times r$ 矩阵空间中的余维至少为 $\binom{r+1}{2}$ \cite{Pazzis2012}。取 $d=d_{S,j},r=r_S$ 即得结论。复数域满足该定理的域条件；本处确实是一个参数层的仿射像，而非把一般多项式像误作仿射空间。
+\end{proof}
+
+这条迁移有明确的适用条件，但尚不提供（22）所需下界。$d_{S,j}$ 可能达到
+$n^{2(k-|S|)}$，我们没有图目标端关于 $\dim\mathcal A_{S,j}$ 的足够大下界。式 \eqref{q-eq-bilinear-all-expansions} 也说明，大量前向参数可以被固定单位子式吸收，不导致任何后向降秩。
+
+\subsection{一个精确但可能昂贵的边界标签饱和}
+对每个类型 $S$，令 $\Pi_S$ 删除以下系数：某个顶点已经读到的半边标签不一致。这里包括尚未闭合顶点的已读半边，但\emph{不}把闭合顶点的不同合法标签求平均。对边界赋值 $\alpha\in[n]^{\partial_HS}$，令 $P_{S,\alpha}$ 固定这些边界顶点的已读标签。定义
+\begin{equation}
+\mathcal C_S(\UU_S)
+=\bigoplus_{\alpha\in[n]^{\partial_HS}}
+P_{S,\alpha}\Pi_S(\UU_S).
+\label{q-eq-boundary-saturation}
+\end{equation}
+不同 $\alpha$ 的系数支撑不交，因此确为直和，并且
+\begin{equation}
+\dim\mathcal C_S(\UU_S)
+\le n^{b(S)}\dim\UU_S.
+\label{q-eq-saturation-cost}
+\end{equation}
+
+\begin{proposition}[饱和保持实际前向可行性]
+\label{q-prop-saturation}
+若原来源通过全部前向包含，端点为 $\C$ 与 $\C T_{H,n}$，则
+$\mathcal C(\UU)$ 也通过全部前向包含，端点保持不变。
+\end{proposition}
+\begin{proof}
+把一个前驱项展开为单个新边坐标 $X^{(e)}_{a,b}$ 乘以 $u\in\UU_{S}$。若新边端点此前已读，$\Pi_{S+e}$ 要求新标签与旧标签相同，而旧标签可以由某个 $P_{S,\alpha}$ 隔离；若此前未读，则没有旧标签条件。若该顶点本步闭合，对旧边界标签求和即可；因为没有把闭合标签平均，旧的多项式系数被完整保留。其余边界顶点的标签固定条件直接继承。
+
+所以对每个新边界赋值 $\beta$，都有
+\[
+P_{S+e,\beta}\Pi_{S+e}
+(\HH_e\otimes\UU_S)
+\subseteq\HH_e\otimes\mathcal C_S(\UU_S).
+\]
+对原前向展开逐项应用，再对 $e,\beta$ 求和即得所需包含。空端点不变；全类型没有边界，且 $\Pi_E T_{H,n}=T_{H,n}$，故终点也不变。
+\end{proof}
+
+在每个边界标签块中分别选基，前向完成定理给出实际程序，每个中间状态都固定全部边界标签。对均匀随机完整合法赋值 $\phi$，目标系数为 $1$，所以任意层分解中至少有一个状态贡献非零，其边界标签必须与 $\phi$ 匹配。逐状态取并集上界，得到
+\begin{equation}
+1\le\sum_{|S|=j}
+\dim\mathcal C_S(\UU_S)\,n^{-b(S)}.
+\label{q-eq-saturation-cover}
+\end{equation}
+这不要求各贡献非负：只使用目标系数非零必有至少一个非零贡献。在平衡层，扩张性因此迫使
+$\sum_{|S|=j}\dim\mathcal C_S(\UU_S)\ge n^{\gamma k}$。
+
+然而 \eqref{q-eq-saturation-cost} 的损失可以全部发生。取廉价的一维方向
+\[
+\UU_S=\C\prod_{e\in S}\left(\sum_{a,b}X^{(e)}_{a,b}\right).
+\]
+部分合法投影后，每个边界赋值块都非零，不同块独立，因此饱和维数恰为 $n^{b(S)}$。这个中间方向不是图目标的低预算完成；它准确说明无条件饱和代价可处在所需下界的指数尺度。若要用 \eqref{q-eq-saturation-cover} 推进（22），仍须对实际目标来源证明额外的累计生成成本界。本轮未证明该界。

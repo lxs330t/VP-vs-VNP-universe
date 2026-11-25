@@ -1,0 +1,140 @@
+\section{逐切分投影的精确代价：同源缺陷证书仍不足够}
+
+\subsection{固定切分的投影需要多少可分离线性分支}
+固定 $S\in\mathcal B$，$Q\subseteq\partial S$，$t=|Q|$。
+令 $P_Q$ 删除在 $Q$ 内任一顶点不一致的完整系数。
+定义 $R_\alpha,C_\alpha$ 为两侧分别只保留标签 $\alpha\in[n]^Q$ 的坐标投影，
+包括删除同侧内部已有冲突的行或列。于是
+\begin{equation}
+P_Q=\sum_{\alpha\in[n]^Q}R_\alpha\otimes C_\alpha,
+\qquad
+\Flat_S(P_QF)=\sum_\alpha R_\alpha\Flat_S(F)C_\alpha.
+\label{proj:formula}
+\end{equation}
+
+\begin{proposition}[投影的算子 Schmidt 秩]
+$P_Q$ 作为 $\operatorname{End}(\HH_S)\otimes\operatorname{End}(\HH_{S^c})$ 中的张量，
+其矩阵秩即算子 Schmidt 秩恰为 $n^t$。并且
+\begin{equation}
+\rank\Flat_S(P_QF)\le n^t\rank\Flat_S(F),
+\label{proj:rank-amplification}
+\end{equation}
+此放大因子能够达到。
+\end{proposition}
+\begin{proof}
+各 $R_\alpha$ 非零且坐标支撑互不相交，故线性独立；$C_\alpha$ 同理。
+式 \eqref{proj:formula} 是两个独立族之间的单位配对，所以算子秩为 $n^t$。
+矩阵秩上界由每项秩不超过原秩及次可加性得到。
+取
+\[
+U_0=\prod_{e\in E}\ell_e,\qquad \ell_e=\sum_{a,b}X^{(e)}_{ab}.
+\]
+它在任何切分上秩一。$P_QU_0$ 的 $n^t$ 个标签块均为非零秩一块，
+行列支撑分别不交，故其秩恰为 $n^t$。
+\end{proof}
+这个结论只下界\emph{对任意输入都有效的可分离线性投影分支数}，
+不下界一般算术电路或目标专属非线性重组。
+
+\subsection{规范修正的指数秩：投影状态成本已真实支付}
+取三正则二分图 $H=(U\sqcup W,E)$，$k=|E|$。
+正则二分图的边可拆为三个完美匹配：Hall 条件给一个完美匹配，删除后归纳即可。
+取其中两个不同匹配 $S,S'$，均有 $k/3$ 条边，全部顶点都在两个切分的边界。
+按两个不同乘法树计算 $U_1=U_0$ 与 $U_2=U_0$，使其根切分分别为 $S|S^c$、$S'|S'^c$
+（必要时交换两侧，矩阵秩与边界固定均不变）；
+共享全部 $\ell_e$。令
+\[
+M=\prod_eX^{(e)}_{11},\qquad F=(M+U_1)-U_2=M.
+\]
+每个展示的原门均非零。二输入加乘计数下，一个安全且可直接达到的门数是
+\[
+L= k(n^2-1)+3(k-1)+3=kn^2+2k.
+\]
+这里三棵乘法树分别计算 $M,U_1,U_2$，最后一次加法和一次减法用三门。
+该恒等式给按切分组织的真实乘积表示
+\[
+F_S=M+U_0,\qquad F_{S'}=-U_0,
+\]
+其中把 $M$ 在 $S$ 上拆成一个乘积，故原秩预算至多 $2+1$。
+
+取 $Q\subseteq U$，$1\le t=|Q|\le k/3$。自然的逐组修正为
+\begin{equation}
+E_S=(\Id-P_Q)U_0,qquad E_{S'}=-(\Id-P_Q)U_0.
+\label{proj:canonical-correction}
+\end{equation}
+二者相加为零，且 $F_S-E_S=M+P_QU_0$、$F_{S'}-E_{S'}=-P_QU_0$ 均在 $Q$ 上一致。
+但是
+\begin{equation}
+\boxed{\rank\Flat_S(E_S)=\rank\Flat_{S'}(E_{S'})=n^t.}
+\label{proj:canonical-exact-rank}
+\end{equation}
+
+\begin{proof}
+在匹配切分 $S$ 的一侧，每个 $u\in Q$ 恰有一个 incidence，
+可按其标签 $\alpha\in[n]^Q$ 将所有行分成 $n^t$ 类。
+同一类中的行在 $E_S$ 上完全相同：保留规则只取决于 $\alpha$ 与列侧的标签是否全部一致。
+因此秩至多 $n^t$。从每类选一行，并在列侧为每个 $\beta\in[n]^Q$ 选一个内部一致代表，
+其余标签任意固定，得到子矩阵
+\[
+J_{n^t}-I_{n^t}.
+\]
+它的特征值为 $n^t-1$ 和 $-1$，因 $n\ge2,t\ge1$ 而可逆。
+故秩至少 $n^t$。另一个完美匹配切分完全相同。
+\end{proof}
+
+这里不能把问题归咎于未支付投影状态。对原门值 $F_g$，令
+$C_g^Q=P_{Q,S_g}F_g$，其中只检查 $Q$ 在支持 $S_g$ 内的 incidence。
+由于 $Q$ 位于同一二分侧，不同顶点的星使用互不相交的边组。
+度三的一个星只有七种非空子星；为每个子星 $A$ 共同计算
+\[
+\sum_{a=1}^n\prod_{e\in A}\left(\sum_bX^{(e)}_{ab}\right).
+\]
+行和、边总和及所有这些子星只用 $O(kn^2)$ 门。
+每棵乘法树的每个内部门投影，再把至多 $O(k)$ 个不交子星及剩余边和相乘，
+全部只增加 $O(k^2)$ 门；单边求和门本来一致。因此
+\begin{equation}
+\sigma_Q:=\text{共同计算全部 }C_g^Q\text{ 的普通门数}
+=O(kn^2+k^2).
+\label{proj:paid-sigma}
+\end{equation}
+
+\subsection{真实门图恒等式究竟保留了什么}
+为清楚起见，重列项目既有恒等式 \cite{Previous}，将完全一致投影换为上述部分投影。
+设 $D_g=F_g-C_g^Q$，有序乘法门 $g=ab$ 定义
+\[
+\Delta_g=C_a^QC_b^Q-C_g^Q.
+\]
+已有不一致不会因添加边而修复，所以
+\[
+D_g=D_aF_b+C_a^QD_b+\Delta_g.
+\]
+沿同一 DAG 从根反向传播
+\[
+K_o=1;\quad
+g=a+b:\ K_a,K_b\mathrel{+}=K_g;\qquad
+g=ab:\ K_a\mathrel{+}=K_gF_b,\ K_b\mathrel{+}=K_gC_a^Q.
+\]
+输入错误为零，逐门望远镜得到
+\begin{equation}
+D_o=\sum_{g\text{ 为乘法门}}K_g\Delta_g.
+\label{proj:defect-syzygy}
+\end{equation}
+若根在 $Q$ 上一致，右边为零。已知全部 $C_g^Q$ 的联合成本为 $\sigma_Q$ 后，
+原门、反向乘数、缺陷和加权源均可由 $\sigma_Q+12L$ 门安全覆盖。
+这是真正由门图约束的共同关系，不是任意因子的形式打包。
+但上面的具体电路同时具有小 $L$、小 $\sigma_Q$ 和短零关系，
+其规范修正总秩仍精确为 $2n^t$。
+
+\textbf{反例的准确范围。}它输出合法单项式 $M$，并非完整 $T$，也不反驳最优修正。
+事实上改取 $\widetilde E_S=U_0$、$\widetilde E_{S'}=-U_0$，总修正秩仅为 $2$，
+修正后只剩 $M$。失败的是从短缺陷关系直接控制\emph{逐切分规范投影修正}的推断。
+寻找低成本代表必须允许在投影前整体消去跨切分零关系。
+
+\subsection{更换等变线性投影不能消除这个代价}
+在完整空间 $\HH_E$ 上，为每个 $w\in Q$ 选一条参考关联边。
+给其余 incidence 和每个标签设置独立环面坐标；非参考 incidence 加对应标签权，
+参考 incidence 减去同标签的全部比较权。一个完整单项式的权为零，
+当且仅当它在 $Q$ 上一致。
+任意环面等变、像在零权空间且在零权空间上恒等的线性映射，都必须杀掉每个非零权空间。
+故它唯一，恰为 $P_Q$。上述投影成本不能通过换一个仍等变的线性 retraction 自动避免。
+环面不变量的有效算法 \cite{torus} 生成的是特定 Laurent/有理不变量；
+它们不提供这里所需的低成本完整 Reynolds 投影。

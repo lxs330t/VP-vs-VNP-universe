@@ -1,0 +1,61 @@
+\section{历史归属、文献边界与归约预算}\label{sec:history}
+
+\subsection{这条秩纤维路线不是新模型}
+
+Nisan 的定理给出非交换齐次 ABP 的最小状态数 $\sum_j\rank M_j(q)$ \cite{Nisan}。Chien--Sinclair 的 Theorem 3.2 已进一步证明：对特征零域上的代数 $\mathcal A$，
+\[
+B_{\mathcal A}(f)=\inf_{z\in\operatorname{Id}(\mathcal A),\ \deg z=\deg f}
+\sum_j\rank M_j(f+z).
+\]
+取 $\mathcal A=\C$，即在交换化纤维中最小化联合秩 \cite{CS}。本报告的 $\beta_H(n)$ 是其有类型版本。真正值得评价的新内容，是特定图张量上的精确计算、正规化和反例，而不是给已有复杂性换一个名称。
+
+Fijalkow 等的树 Hankel 刻画把类似思想用于非结合计算 \cite{FLOS}，但该文的精确门计数是任意扇入的加权加法门数，不能直接当作本题的二输入总门数等号。本轮不依赖这个等号。
+
+\subsection{一般电路编译与提升}
+
+对组集合 $S$，记 $[p]_S$ 为恰在 $S$ 的每组取一次的分量。每个乘法门满足
+\[
+[pq]_S=\sum_{A\sqcup B=S}[p]_A[q]_B.
+\]
+所有 $S$ 的乘法项总数是 $\sum_S2^{|S|}=3^k$，相应二输入加法数更少。故规模 $s$ 的普通电路可以编译为
+\begin{equation}\label{eq:compile}
+L\le 2\cdot3^k(s+1)
+\end{equation}
+的有类型组多线性电路。这是精确分量抽取，不要求原电路中间值多线性。
+
+\begin{proposition}[小电路产生联合小状态提升]\label{prop:balance}
+存在绝对常数 $A$，使任意规模 $L$、次数 $k$ 的有类型电路，都有同输出提升 $q$ 满足
+\begin{equation}\label{eq:balance}
+\rR(q)\le(L+1)^{A\log(k+1)}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+这是交换电路平衡化后再展开公式、最后固定乘法左右次序的标准推论 \cite{VSBR,Nisan}。为核对类型和损失，也可用以下直接递归。
+
+对次数 $m\ge2$ 的一个输出，沿乘法门的较大次数子门展开；沿加法门两侧展开。首次到达次数不超过 $2m/3$ 的门即停止。由于上一个乘法门的较大子门至少占父次数的一半，停止门次数大于 $m/3$；度数很小的端点可直接处理。于是得到
+\[
+p=\sum_{g\in\mathcal F}f_g h_g,\quad |\mathcal F|\le L,
+\quad m/3\le\deg f_g,\deg h_g\le2m/3.
+\]
+所有 $h_g$ 通过同一个截断反向 DAG 累积，联合规模 $O(L)$。沿类型关系，$h_g$ 的组集合是输出组集合减去 $f_g$ 的集合，乘积始终是组不相交的。
+
+递归地为每个 $f_g,h_g$ 做同样处理。深度 $d=O(\log(m+1))$，第 $i$ 层因子的可用电路规模至多 $c^i(L+1)$，所以展开公式规模至多
+\[
+\exp\bigl(O(d\log(L+1)+d^2)\bigr)
+\le(L+1)^{O(\log(m+1))}.
+\]
+最后一步使用 $L+1\ge m$；次数一的末端用线性形式直接写出即可。所有公式乘法输入组不相交。给它们固定左右顺序，得到每组恰用一次的非交换公式。串并联构造 ABP，或使用 Nisan 的 $B\le k(F+1)$，即得 \eqref{eq:balance}。
+\end{proof}
+
+\subsection{为什么不能套用已有 ordered ABP 下界}
+
+将一个有类型 ABP 限制到固定链 $S_0(\pi),\ldots,S_k(\pi)$，得到一个固定顺序 ABP。对全部排列求和，总状态预算恰为
+\begin{equation}\label{eq:ordercost}
+\sum_{S\subseteq E}|S|!(k-|S|)!\rho_S\le k!R.
+\end{equation}
+这是因为集合 $S$ 是 $|S|!(k-|S|)!$ 个排列的前缀集合。在我们的窗口中 $k!=n^{\Theta(\log k)}$，不是常数或固定多项式因子。
+
+Chatterjee--Kush--Saraf--Shpilka 的 CCC 2024 结果对多种 ordered ABP 之和给出强下界，但其 Theorem 1.4 的超多项式区间为次数 $d=\omega(\log N)$，其中 $N$ 是每组变量数 \cite{CKSS}。本题 $d=k=\Theta(\log n)$，$N=n^2$，不满足这一条件，而且该文的显式目标也不是本题目标。其 Theorems 1.8--1.9 还证明 ordered 与 unordered 模型有强分离。不能以顺序数只有 $k!$ 为由忽略共同复用。
+
+Fabris 等把全切分秩方法与 balanced-chain 集合系统联系起来 \cite{FLSY}；这有助于识别纯维数约束的边界，并未给出本题需要的一般下界。对称同态多项式工作 \cite{DPS} 的表示对称性也是模型条件，不是输出对称性的自动后果。ECCC TR26-043 的修订说明承认关键引理有缺口，本报告不把它作为已证 barrier。
+

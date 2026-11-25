@@ -1,0 +1,138 @@
+\section{图目标中的高阶标签障碍：同一来源仍有完整配对自由度}
+\label{sec:graph-high-order}
+
+本节直接使用指定图目标，但不提供低预算反例或一般数值下界。新的定量结论是：在一套固定的真实最小来源中，某层障碍可以容纳完整的 $n^m$ 维标签函数，其中 $m=\Omega(k)$；全部真子集标签边缘仍可与一个相容基点相同。这区分了\emph{指定配对失败}与\emph{来源无法计算目标}。
+
+\subsection{把三边块放在共同大边界中}
+设 $p=T_{H,n}$，且每个平衡切分满足 $b(S)=|\partial_HS|\ge\gamma k$。取顶点 $v$ 的三条不同关联边 $I=\{e_1,e_2,e_3\}$，取 $|R_0|=\lfloor k/2\rfloor$，令
+\begin{equation}
+R=R_0\setminus I,\qquad W=\partial_HR_0\setminus V(I),\qquad m=|W|\ge\gamma k-4.
+\label{eq:common-boundary}
+\end{equation}
+对 $J\subseteq[3]$，设 $S_J=R\cup\{e_i:i\in J\}$。每个 $w\in W$ 不关联 $I$，故在全部 $S_J$ 上始终为边界顶点；对非空真 $J$，$v$ 也在边界。充分大的 $k$ 下，六个真块类型都平衡。类型图依次经过 $R$ 的固定链、三边 Boolean 块、剩余边的固定链。
+
+按顶点重排半边因子，有 $p=\bigotimes_{w\in V}\sum_a|a\rangle^{\otimes\deg(w)}$。记合法完整赋值 $\phi$ 的单项式为 $M_\phi$，并设
+\begin{equation}
+P_a=\sum_{\phi(v)=a}M_\phi,\quad P_+=\sum_{a=2}^nP_a,\quad
+\Delta_f=\sum_{\phi(v)=1}f(\phi|_W)M_\phi,
+\quad f:[n]^W\to\C.
+\label{eq:Delta-f}
+\end{equation}
+块外链节点取 $p$，其余类型取零；块内略记 $F_{S_J}$ 为 $F_J$。相容基点取
+\begin{align}
+F_1^0&=\tfrac14P_1+\tfrac13P_+,&F_2^0&=\tfrac34P_1+\tfrac13P_+,&F_3^0&=\tfrac13P_+,\\
+F_{12}^0&=\tfrac13P_+,&F_{13}^0&=\tfrac14P_1+\tfrac13P_+,&F_{23}^0&=\tfrac34P_1+\tfrac13P_+.
+\label{eq:graph-base}
+\end{align}
+仅改变两个节点：
+\begin{equation}
+F_1(f)=F_1^0+\Delta_f,\qquad F_2(f)=F_2^0-\Delta_f,
+\qquad F_J(f)=F_J^0\ \text{对其余 }J.
+\label{eq:graph-perturb}
+\end{equation}
+每层总和仍严格为 $p$，所有非法系数仍为零。以下先限制在开集
+\begin{equation}
+\Omega=\{f:f(\alpha)\ne-1/4,\ 3/4\ \text{对全部 }\alpha\in[n]^W\}.
+\label{eq:graph-open}
+\end{equation}
+若取实 $f$ 且 $\|f\|_\infty<1/4$，全部节点系数还可保持非负。
+
+\begin{lemma}[来源固定，配对变化]
+\label{lem:graph-fixed-sources}
+对 $f\in\Omega$，全部最小来源 $\UU_S(f),\WW_S(f)$ 与基点完全相同，因此所有 $\mu_T^\pm$、局部核、边空间 $D_{S,T}$ 及其 $A,C,\sigma$ 映射也相同。六个真块节点的准确秩为
+\begin{equation}
+r_{S_J}=
+\begin{cases}
+n^{b(S_J)},&J\in\{1,2,13,23\},\\
+(n-1)n^{b(S_J)-1},&J\in\{3,12\}.
+\end{cases}
+\label{eq:graph-perturb-ranks}
+\end{equation}
+全部单侧生成检查通过；$f=0$ 时存在精确共同边流。
+\end{lemma}
+\begin{proof}
+在切分 $S$ 上按完整边界标签 $\beta$ 展开，可写
+\[
+F_S(f)=\sum_{\beta}c_S(\beta)\,a_{S,\beta}\otimes b_{S,\beta}.
+\]
+$a_{S,\beta}$ 是 $S$ 内已完成顶点的 GHZ 张量与边界标签方向的张量积，$b_{S,\beta}$ 同理。不同 $\beta$ 的左右向量分别线性独立。因 $v,W$ 均在边界，扰动只改变 $c_S(\beta)$；条件 \eqref{eq:graph-open} 保持其非零标签集合。因此两个最小来源完全不变，计数即得 \eqref{eq:graph-perturb-ranks}。
+
+在 $v=1$ 标签上，中层活动边只有 $1\to13$ 与 $2\to23$；在其余标签上是全六边形。每个活动节点都有活动邻居，故可分别分配其标签块，得到入端解与出端解。这里标签块可以同时固定 $W$，因为这些顶点均在相邻类型的共同边界。基点的共同流在前两条边分别取 $P_1/4,3P_1/4$，在六条边各另加 $P_+/6$。首尾星形层发送相应节点，块外固定链发送 $p$，即得全局相容流。
+\end{proof}
+
+\subsection{障碍类的完整函数空间切片}
+\begin{theorem}[高阶函数单射进入实际图障碍]
+\label{thm:graph-obstruction-embedding}
+冻结基点来源和 $j=|R|+1$ 层的障碍空间 $\OO_j$。存在一个线性单射
+\begin{equation}
+J:\C^{[n]^W}\hookrightarrow\OO_j
+\quad\text{使}\quad
+\omega_j(F(f))=J(f)\quad(f\in\Omega).
+\label{eq:graph-J}
+\end{equation}
+因此在该开集中，$F(f)$ 相容当且仅当 $f=0$。
+\end{theorem}
+\begin{proof}
+对固定 $A,C$ 的两套单侧方程选线性截面，障碍类便线性依赖节点需求；基点相容，所以常数项为零。由此先在冻结的空间中定义全函数空间上的线性映射 $J$，仅在 $\Omega$ 中将它解释为实际最小支持候选的障碍，避免把开集误作向量空间。
+
+固定 $\alpha\in[n]^W$，任选合法完整赋值 $\phi$ 满足 $\phi(v)=1,\phi|_W=\alpha$，令 $\ell_\phi$ 为该单项式的系数泛函。势函数取
+\[
+\varphi_{S_1}=\ell_\phi,\qquad\psi_{S_{13}}=\ell_\phi,
+\qquad\text{其余势均为零}.
+\]
+它们在\emph{完整物理边空间}上满足消去条件：在 $1\to13$ 上势相等；在 $1\to12$ 上后向来源不含 $v=1$ 标签；在 $3\to13$ 上前向来源不含此标签；其余边两势皆零。无需假定边张量本身合法。证书配对为
+\begin{equation}
+\varphi_{S_1}(F_1(f))-\psi_{S_{13}}(F_{13}(f))=f(\alpha).
+\label{eq:graph-coefficient-dual}
+\end{equation}
+故 $J(f)=0$ 迫使所有 $f(\alpha)=0$；反向由基点共同流成立。
+\end{proof}
+
+这里产生的是 $n^m$ 维\emph{指定配对}障碍，并不否定同一来源的可计算性：基点已提供同预算相容完成。由 \eqref{eq:graph-perturb-ranks}，这些平衡节点的预算本来就至少为 $n^{\gamma k}$；因而该族远高于 $n^{c(\log k)^2}$ 门槛，不是（24）的低预算反例。
+
+\subsection{全部真子集边缘盲，而完整系数证书仍很短}
+定义零均值标签空间及其张量积
+\begin{equation}
+Z_w=\{z\in\C^{[n]}:\sum_a z(a)=0\},\qquad
+Z_W=\bigotimes_{w\in W}Z_w,\qquad \dim Z_W=(n-1)^m.
+\label{eq:top-order-space}
+\end{equation}
+对 $f\in Z_W$ 及任意真子集 $Q\subsetneq W$，有
+\begin{equation}
+\sum_{\alpha_{W\setminus Q}}f(\alpha_Q,\alpha_{W\setminus Q})=0.
+\label{eq:proper-marginal-zero}
+\end{equation}
+这是因为张量积基的每项都有一个被求和的零均值因子。若 $M_Q$ 保留全部 $V\setminus W$ 标签及 $Q$ 内标签，仅求和其余标签，则
+\begin{equation}
+M_QF_S(f)=M_QF_S(0)qquad\text{对所有节点 }S\text{ 和真子集 }Q.
+\label{eq:same-proper-marginals}
+\end{equation}
+
+为准确描述势函数能看到什么，令
+\[
+\mathcal D_{\le d}(W)=
+\sum_{\substack{Q\subseteq W\\|Q|\le d}}
+\operatorname{Fun}([n]^Q)\otimes\operatorname{Fun}([n]^{V\setminus W}).
+\]
+约定 $\mathcal D_{\le-1}(W)=\{0\}$。这是合法赋值上的至多 $d$ 阶标签相互作用空间，允许对其余顶点任意依赖。积空间正交分解 $f=\sum_Qf^{=Q}$ 及其 Möbius 描述见 \cite[\S8.3, Theorem 8.35, Proposition 8.36]{ODonnell}。
+
+\begin{proposition}[此切片中证书标签阶数的准确值]
+\label{prop:dual-label-degree}
+对 $f\ne0$，设 $d_0=\min\{|Q|:f^{=Q}\ne0\}$。在上述固定来源族中，能检测 $\omega_j(F(f))$ 的双势证书，其各势在合法赋值上的限制所需最小 $W$ 标签阶数恰为 $d_0$。
+\end{proposition}
+\begin{proof}
+若各势限制都属于 $\mathcal D_{\le d_0-1}(W)$，其与两项扰动 $\pm\Delta_f$ 的配对为零。满足边消去的势对相容基点的总配对也为零，因此不能检测扰动。
+
+反之，取非零 $f^{=Q}$，$|Q|=d_0$，令 $g=\overline{f^{=Q}}$。把 \eqref{eq:graph-coefficient-dual} 的势按 $g(\phi|_W)$ 对全部合法 $\phi(v)=1$ 求加权平均，仍逐边消去，配对为
+\[
+\E_{\alpha\in[n]^W}[g(\alpha)f(\alpha)]
+=\|f^{=Q}\|_2^2>0.
+\]
+势在 $W$ 上的标签阶数至多 $d_0$。这里对偶配对是复双线性的，所以明确使用共轭 $g$，没有把它自动当成 Hermitian 配对。
+\end{proof}
+
+非零 $f\in Z_W$ 给出 $d_0=m\ge\gamma k-4$。例如二元标签的缩放 parity 函数即可；任意 $n\ge2$ 可用 $(1,-1,0,\ldots,0)$ 的张量积并缩小幅度，保留非负节点。
+
+\textbf{范围必须保留。}第一，这些变化全部位于图合法零权扇区，单记环面权不会记录其内部配对。第二，\eqref{eq:same-proper-marginals} 是\emph{求和边缘}盲性；固定若干标签后保留剩余完整张量，通常仍能检测障碍。第三，\eqref{eq:graph-coefficient-dual} 只用一个完整合法系数评价，在物理变量上是乘积泛函，描述长度为 $O(k\log n)$。所以高标签阶数不等于高张量秩、大量评价点或昂贵证书。本例完整向量割已能检测，并未替代上一轮普通向量割不完备的反例。
+
+精确复算取 $H=K_{3,3},n=2$，得到六真节点秩 $(32,32,32,16,64,64)$；全部 $64$ 个合法系数、真实最小来源、完整边空间上的证书，以及 $18$ 项真子集节点边缘等式均已用有理数核查。脚本不替代上述一般证明。

@@ -1,0 +1,148 @@
+{
+  "pages": 22,
+  "tex_warnings": [],
+  "per_page": [
+    {
+      "page": 1,
+      "text_chars": 493,
+      "replacement_character": false,
+      "has_qquad_literal": false
+    },
+    {
+      "page": 2,
+      "text_chars": 2103,
+      "replacement_character": false,
+      "has_qquad_literal": false
+    },
+    {
+      "page": 3,
+      "text_chars": 444,
+      "replacement_character": false,
+      "has_qquad_literal": false
+    },
+    {
+      "page": 4,
+      "text_chars": 1216,
+      "replacement_character": false,
+      "has_qquad_literal": false
+    },
+    {
+      "page": 5,
+      "text_chars": 1198,
+      "replacement_character": false,
+      "has_qquad_literal": false
+    },
+    {
+      "page": 6,
+      "text_chars": 1001,
+      "replacement_character": false,
+      "has_qquad_literal": false
+    },
+    {
+      "page": 7,
+      "text_chars": 1067,
+      "replacement_character": false,
+      "has_qquad_literal": false
+    },
+    {
+      "page": 8,
+      "text_chars": 966,
+      "replacement_character": false,
+      "has_qquad_literal": false
+    },
+    {
+      "page": 9,
+      "text_chars": 1221,
+      "replacement_character": false,
+      "has_qquad_literal": false
+    },
+    {
+      "page": 10,
+      "text_chars": 1196,
+      "replacement_character": false,
+      "has_qquad_literal": false
+    },
+    {
+      "page": 11,
+      "text_chars": 1185,
+      "replacement_character": false,
+      "has_qquad_literal": false
+    },
+    {
+      "page": 12,
+      "text_chars": 1427,
+      "replacement_character": false,
+      "has_qquad_literal": false
+    },
+    {
+      "page": 13,
+      "text_chars": 1334,
+      "replacement_character": false,
+      "has_qquad_literal": false
+    },
+    {
+      "page": 14,
+      "text_chars": 1205,
+      "replacement_character": false,
+      "has_qquad_literal": false
+    },
+    {
+      "page": 15,
+      "text_chars": 1166,
+      "replacement_character": false,
+      "has_qquad_literal": false
+    },
+    {
+      "page": 16,
+      "text_chars": 1328,
+      "replacement_character": false,
+      "has_qquad_literal": false
+    },
+    {
+      "page": 17,
+      "text_chars": 1248,
+      "replacement_character": false,
+      "has_qquad_literal": false
+    },
+    {
+      "page": 18,
+      "text_chars": 1027,
+      "replacement_character": false,
+      "has_qquad_literal": false
+    },
+    {
+      "page": 19,
+      "text_chars": 1337,
+      "replacement_character": false,
+      "has_qquad_literal": false
+    },
+    {
+      "page": 20,
+      "text_chars": 1172,
+      "replacement_character": false,
+      "has_qquad_literal": false
+    },
+    {
+      "page": 21,
+      "text_chars": 2747,
+      "replacement_character": false,
+      "has_qquad_literal": false
+    },
+    {
+      "page": 22,
+      "text_chars": 829,
+      "replacement_character": false,
+      "has_qquad_literal": false
+    }
+  ],
+  "visual_review": {
+    "status": "completed",
+    "all_pages_contact_reviewed": true,
+    "detailed_pages_reviewed": [
+      11,
+      12,
+      18
+    ],
+    "result": "No clipping, overlap, missing glyphs, or formula layout faults observed."
+  }
+}

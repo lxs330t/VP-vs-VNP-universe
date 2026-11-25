@@ -1,0 +1,52 @@
+{
+  "producer_polynomials": "local_elimination3_aronhold_polynomials.json",
+  "independent_expansion_terms": [
+    1607,
+    2159
+  ],
+  "Fischer_cubic_basis_norms": [
+    6,
+    2,
+    2,
+    6,
+    2,
+    1,
+    2,
+    2,
+    2,
+    6
+  ],
+  "Riesz_Gram": [
+    [
+      "20125/11",
+      "10045/11"
+    ],
+    [
+      "10045/11",
+      "88445/22"
+    ]
+  ],
+  "Delta_Riesz_norm_squared": "88515/22",
+  "projector": [
+    [
+      "64/281",
+      "-217/281"
+    ],
+    [
+      "-64/281",
+      "217/281"
+    ]
+  ],
+  "idempotence": true,
+  "G_self_adjoint": true,
+  "allowed_Riesz_line": [
+    217,
+    64
+  ],
+  "Fermat_coefficient_evaluations": [
+    0,
+    34012224
+  ],
+  "Fermat_Fischer_norm_squared": 18,
+  "Fermat_projector_weight": "22/88515"
+}

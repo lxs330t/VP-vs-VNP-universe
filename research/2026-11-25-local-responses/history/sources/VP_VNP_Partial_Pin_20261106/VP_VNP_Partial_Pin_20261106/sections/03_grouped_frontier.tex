@@ -1,0 +1,78 @@
+\section{按切分合并后的正规化：一个零项数损失引理}
+
+\subsection{真实前沿的矩阵预算}
+将同一电路的真实前沿按切分合并：
+\[
+F_S=\sum_{g\in\mathcal F:S_g=S}f_gh_g,\qquad
+T=\sum_{S\in\mathcal B}F_S.
+\]
+记 $m_S$ 为该组项数，$\Flat_S$ 是完整边组切分 $S|S^c$ 的系数矩阵，则
+\begin{equation}
+\rank\Flat_S(F_S)\le m_S,\qquad \sum_Sm_S\le L.
+\label{eq:group-budget}
+\end{equation}
+所有 $F_S$ 来自一个共同 DAG；本节不将它们替换成假定独立的小电路。
+
+\subsection{分组后的部分一致性已经足够}
+\begin{theorem}[块对角重组不增加项数]
+设 $F\in\HH_E$，固定 $S\in\mathcal B$ 与 $Q\subseteq\partial S$。
+若 $F$ 的全部单项式在 $Q$ 上一致，则 $F$ 能写成至多
+$\rank\Flat_S(F)$ 个跨 $S$ 乘积，每个非零乘积强固定 $Q$ 的全部标签。
+\label{thm:block-normal}
+\end{theorem}
+\begin{proof}
+先把在 $Q$ 的同侧 incidence 内部已冲突的行、列移到最后；这些行列在 $F$ 中全部为零。
+其余行按共同标签 $\alpha\in[n]^Q$ 分块，列同样分块。
+一致性要求不同 $\alpha,\alpha'$ 的块为零，所以
+\[
+\Flat_S(F)=\bigoplus_{\alpha\in[n]^Q}M_\alpha
+\]
+外加零行列。对每个 $M_\alpha$ 取普通矩阵秩分解
+$M_\alpha=\sum_{j=1}^{r_\alpha}u_{\alpha j}v_{\alpha j}^{T}$。
+嵌回原坐标后，每个向量仅支撑在标签 $\alpha$ 的块，给强固定乘积。
+项数为 $\sum_\alpha r_\alpha=\rank\Flat_S(F)$。
+该证明允许任意复系数与块内抵消，使用代数转置而非共轭转置。
+\end{proof}
+
+因此若每个非零 $F_S$ 都在某个 $Q_S\subseteq\partial S$、$|Q_S|\ge t$ 上一致，
+整个输出已有至多 $L$ 项的强 $t$-pin 分解。
+这里允许同切分内部抵消；无需逐个原前沿项合法。
+但秩分解本身没有给出因子电路的低成本算法，本轮下界接口只使用项数。
+
+\subsection{跨切分修正的明确接口}
+若能找到 $E_S\in\HH_E$ 满足
+\[
+\sum_SE_S=0,\qquad G_S=F_S-E_S,
+\]
+并使 $G_S$ 在某个 $Q_S\subseteq\partial S$、$|Q_S|\ge t$ 上一致，
+则由定理 \ref{thm:block-normal} 与秩次可加性，
+\begin{equation}
+r\le\sum_S\rank\Flat_S(G_S)
+\le L+\sum_S\rank\Flat_S(E_S).
+\label{eq:rank-transport}
+\end{equation}
+可允许新切分：令原来未出现的 $F_S=0$ 即可。
+所以一条足够的具体桥梁是，利用原始 DAG 构造上述共同修正，且
+\[
+\sum_S\rank\Flat_S(E_S)
+\le e^{O(k\log k)}L^{O(\log k)}.
+\]
+这仍未证明。式 \eqref{eq:rank-transport} 是一个可检查的充分接口，
+不是把最小修正成本定义出来就已经得到的下界估计。
+第 6 节会证明：直接对每组做一致性投影，修正秩可能有精确的 $n^t$ 放大，
+即使相关投影状态和共同缺陷证书均有小电路。
+
+\subsection{同一切分中的基变换可以抹去全部逐项固定}
+取任一切分的规范全一致分解
+$T=\sum_{\alpha\in[n]^{\partial S}}A_\alpha B_\alpha$，记 $N=n^{|\partial S|}$，
+把 $\alpha$ 编号为 $0,\ldots,N-1$，令 $\omega$ 为本原 $N$ 次单位根。
+定义
+\[
+f_j=\sum_\alpha\omega^{j\alpha}A_\alpha,\qquad
+h_j=\frac1N\sum_\beta\omega^{-j\beta}B_\beta.
+\]
+有限 Fourier 正交性给 $\sum_jf_jh_j=T$。
+每一项的合法部分却恰为 $T/N$：合法坐标要求 $\alpha=\beta$，相位消失。
+因此这些项的合法支持都覆盖全部赋值，没有任何合法支持标签固定。
+这不反驳存在性正规化：块对角秩分解可恢复规范的 $N$ 项。
+它说明即使只追求较弱的合法支持固定，也必须允许对同切分因子作整体基变换。

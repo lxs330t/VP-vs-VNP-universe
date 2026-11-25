@@ -1,0 +1,84 @@
+{
+  "expander_counterexample_full_source": {
+    "graph": "K_{3,3} square K_2",
+    "n": 2,
+    "diagonal_only_source": false,
+    "vertices": 12,
+    "edges": 24,
+    "balanced_stop_support": 9,
+    "degree_before_final_matching": 18,
+    "boundary_vertices": 6,
+    "gate_count": 595,
+    "all_gates_nonzero": true,
+    "all_gates_locally_consistent": true,
+    "all_local_defects_zero": true,
+    "frontier_1_terms": 64,
+    "frontier_2_terms": 63,
+    "frontier_1_pins": [],
+    "frontier_2_pins": [],
+    "frontier_1_legal_boundary_tuple_count": 1,
+    "frontier_2_legal_boundary_tuple_count": 0,
+    "does_not_refute_weak_legal_support_pinning": true,
+    "illegal_terms_canceled": 63,
+    "output_is_one_legal_monomial": true,
+    "completed_full_target_terms": 4096,
+    "completed_full_target_exact": true
+  },
+  "expander_counterexample_cheap_diagonal_source": {
+    "graph": "K_{3,3} square K_2",
+    "n": 2,
+    "diagonal_only_source": true,
+    "vertices": 12,
+    "edges": 24,
+    "balanced_stop_support": 9,
+    "degree_before_final_matching": 18,
+    "boundary_vertices": 6,
+    "gate_count": 37,
+    "all_gates_nonzero": true,
+    "all_gates_locally_consistent": true,
+    "all_local_defects_zero": true,
+    "frontier_1_terms": 2,
+    "frontier_2_terms": 1,
+    "frontier_1_pins": [],
+    "frontier_2_pins": [],
+    "frontier_1_legal_boundary_tuple_count": 1,
+    "frontier_2_legal_boundary_tuple_count": 0,
+    "does_not_refute_weak_legal_support_pinning": true,
+    "illegal_terms_canceled": 1,
+    "output_is_one_legal_monomial": true,
+    "completed_full_target_terms": 4096,
+    "completed_full_target_exact": true
+  },
+  "reed_solomon_certificate": {
+    "q": 7,
+    "vertices": 5,
+    "t": 3,
+    "codewords": 343,
+    "max_pairwise_agreement": 2,
+    "max_t_pin_cylinder_intersection": 1,
+    "all_t_coordinate_projections_bijective": true
+  },
+  "pin_projector_schmidt_rank": [
+    {
+      "n": 2,
+      "t": 1,
+      "rank": 2
+    },
+    {
+      "n": 2,
+      "t": 2,
+      "rank": 4
+    },
+    {
+      "n": 2,
+      "t": 3,
+      "rank": 8
+    },
+    {
+      "n": 3,
+      "t": 2,
+      "rank": 9
+    }
+  ],
+  "status": "all exact checks passed; finite checks do not replace proofs"
+}

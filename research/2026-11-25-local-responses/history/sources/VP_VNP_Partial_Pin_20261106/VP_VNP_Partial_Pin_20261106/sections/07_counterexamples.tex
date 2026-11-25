@@ -1,0 +1,213 @@
+\section{扩张图上的原前沿反例与固定集合的限制}
+
+本节给出两个必须与存在性正规化区分的反例。
+第一例直接使用有界度二分扩张图，说明即使原电路每个门都局部一致，
+某个真实平衡前沿仍可完全没有逐项的强共同标签。
+第二个结论说明，一个过小的全局顶点集合不能同时截获全部平衡切分的边界。
+最后给出一个非空合法支持的弱固定校准，避免把强固定与较弱条件混同。
+这些都是本轮自含推导；没有一项反驳式 \eqref{eq:main-conjecture}。
+
+\subsection{保留扩张性的两层图}
+设 $G$ 为显式 $d$ 正则简单二分图，$d\ge3$、$m=|V(G)|$。
+假设对每个 $A\subseteq V(G)$、$|A|\le m/2$，有边扩张界
+\[
+|\delta_G(A)|\ge h|A|,
+\]
+其中 $h>0$ 与 $m$ 无关。取笛卡尔积
+\[
+H=G\mathbin{\square}K_2.
+\]
+也就是两份 $G$ 加上同名顶点之间的一条完美匹配。
+翻转第二份 $G$ 的二分颜色后，$H$ 仍是二分图，度数为 $d+1$，并且
+\[
+|V(H)|=2m,\qquad k=|E(H)|=m(d+1).
+\]
+
+\begin{lemma}[两层图的显式扩张界]
+\label{exp:two-layer-expansion}
+对每个 $A\subseteq V(H)$、$|A|\le m$，有
+\[
+|\delta_H(A)|\ge\min(h,1)|A|.
+\]
+因此 $H$ 是有界度二分扩张族；其外顶点扩张率至少为
+$\min(h,1)/(d+1)$。
+\end{lemma}
+\begin{proof}
+将 $A$ 在两层中的部分记为 $A_0,A_1$，交换两层后设
+$a=|A_0|\ge b=|A_1|$，故 $a+b\le m$、$b\le m/2$。
+匹配边的边界数为 $|A_0\triangle A_1|\ge a-b$。
+两层内部的边界数至少为
+$h\min(a,m-a)+hb$，于是
+\[
+|\delta_H(A)|\ge h\min(a,m-a)+hb+a-b.
+\]
+若 $a\le m/2$，右边至少为 $h(a+b)$。
+若 $a>m/2$，令 $x=a-b$、$t=a+b\le m$，则右边为
+\[
+h(m-x)+x\ge h(t-x)+x\ge\min(h,1)t.
+\]
+第一种情形也至少为 $\min(h,1)(a+b)$，故边扩张界成立。
+每个外邻点最多接收 $d+1$ 条边界边，得到最后一个结论。
+\end{proof}
+
+把第一层、第二层和层间匹配的边集分别记为 $S,J,K$。
+令 $q=dm/2$，则
+\begin{equation}
+|S|=|J|=q,\qquad |K|=m,\qquad
+\frac{k}{3}\le q<\frac{k}{2},\qquad
+|S\cup J|=dm>\frac{2k}{3}.
+\label{exp:support-sizes}
+\end{equation}
+这里第一条平衡不等式在 $d\ge2$ 时成立，最后的严格不等式使用 $d\ge3$。
+$S$ 的边界恰为第一层的全部 $m$ 个顶点。
+
+\subsection{每门一致、但原前沿零强固定的真实小电路}
+对 $a\in[n]$，定义
+\[
+p_{S,a}=\prod_{e\in S}X^{(e)}_{aa},\qquad
+p_J=\prod_{e\in J}X^{(e)}_{11},\qquad
+p_K=\prod_{e\in K}X^{(e)}_{11}.
+\]
+考虑以下真实电路，其中 $n\ge2$，并且 $p_{S,1}$ 在生成 $f$ 后直接复用：
+\begin{align*}
+f&=\sum_{a=1}^n p_{S,a},& g&=f-p_{S,1},\\
+a_0&=fp_J,& b_0&=gp_J,\\
+u&=a_0-b_0=p_{S,1}p_J,& o&=up_K.
+\end{align*}
+输出 $o$ 是全图标签均为 $1$ 的单项式，记为 $M_1$。
+
+\begin{proposition}[扩张图上的原前沿反例]
+\label{exp:zero-strong-pins}
+上述电路可以使用恰
+\begin{equation}
+L_0=nq+q+m+4=O(kn)
+\label{exp:small-source-cost}
+\end{equation}
+个加乘门计算；所有原门的输出均非零，并在自身边支持内标签一致。
+按照式 \eqref{exp:support-sizes} 选择重子前沿，并在同度数乘法处分支到第一层因子，
+得到真实平衡分解
+\begin{equation}
+M_1=f\,(p_Jp_K)+g\,(-p_Jp_K).
+\label{exp:bad-original-frontier}
+\end{equation}
+两项均为非零乘积，但在 $\partial S$ 的任何顶点上都没有强共同固定标签。
+\end{proposition}
+\begin{proof}
+分别生成 $n$ 个 $p_{S,a}$ 再求和，使用
+$n(q-1)+(n-1)=nq-1$ 个门。
+$p_J,p_K$ 分别使用 $q-1,m-1$ 个门。
+生成 $g$ 使用一次乘 $-1$ 和一次加法；生成 $a_0,b_0$ 使用两次乘法；
+生成 $u$ 再用一次乘 $-1$ 和一次加法；最后生成 $o$ 用一次乘法。
+总数正好为式 \eqref{exp:small-source-cost}。
+
+每个单项式树在自身支持内一致，$f$ 与 $g$ 都是这类单项式的非零和。
+第一层和第二层的顶点互不相交，所以 $a_0,b_0$ 仍局部一致。
+差 $u$ 的实际门值是 $p_{S,1}p_J$，最后乘 $p_K$ 也一致。
+上述所有门值在 $n\ge2$ 时均非零；这里没有靠零门或非法中间输出隐藏问题。
+
+从根 $o=up_K$ 向重子 $u$ 展开，因为 $\deg u=dm>2k/3$，尚未停止。
+加法处分到 $a_0$ 和 $-b_0$，再在两个乘法处分到等度数的 $f$ 和 $g$。
+二者次数都是 $q\in[k/3,2k/3]$，因此停止并得到式 \eqref{exp:bad-original-frontier}。
+
+在每个第一层顶点，右因子 $p_Jp_K$ 的匹配 incidence 固定为标签 $1$。
+左因子 $f$ 同时含标签 $1$ 和标签 $2$ 的单项式，故第一项不在该顶点上强固定。
+左因子 $g=\sum_{a=2}^n p_{S,a}$ 不含标签 $1$；即使 $n=2$ 时它自身固定为 $2$，
+也与右因子的标签 $1$ 不同。因此第二项同样没有强共同固定标签。
+\end{proof}
+
+\paragraph{较弱语义的精确校准。}
+式 \eqref{exp:bad-original-frontier} 的第一项只有一个合法单项式 $M_1$，
+第二项完全没有合法单项式。因此两项的合法边界元组交集大小分别为 $1$ 和 $0$。
+第一项的\emph{合法支持}已经固定全部 $m$ 个边界顶点的标签；第二项的合法容量为零。
+所以该例反驳的是“原前沿项自动有强共同标签”，
+\textbf{不反驳原前沿的较弱合法支持固定，也不反驳允许重新组织后的存在性正规化}。
+事实上只需把左因子合并为 $f-g=p_{S,1}$，就恢复一个全一致乘积。
+第 3 节的 Fourier 例另行说明了为什么较弱合法支持固定也不能对任意现成因子分解逐项假定。
+
+\paragraph{补齐为完整目标时的量词。}
+可以另用新门计算 $T_{H,n}-M_1$ 的其余全部合法单项式，并与 $o$ 相加。
+全部新门仍局部一致；沿原 $o$ 分支选择相同前沿，式 \eqref{exp:bad-original-frontier}
+中的两项仍原样存在于一个精确计算完整 $T_{H,n}$ 的电路前沿中。
+一个直接门数上界为
+\[
+L_{\mathrm{full}}\le L_0+k\bigl(n^{2m}-1\bigr).
+\]
+这一步\emph{没有}给出完整 $T_{H,n}$ 的小电路。
+它只把“某个合法输出的前沿反例”补为“完整目标的某个前沿反例”，
+不能用于否定只针对小电路最优重组的主命题。
+
+精确复算的实例为 $G=K_{3,3}$、$n=2$。
+此时 $H$ 有 $12$ 个顶点、$24$ 条边，$q=9$，式 \eqref{exp:small-source-cost} 给 $37$ 个门。
+两项分别有 $2$ 和 $1$ 个非零单项式，唯一非法单项式精确抵消；
+两项强共同固定数均为零，合法边界元组数分别为 $1,0$。
+小图检查只验证此实例，图族和参数结论由上面的完整证明给出。
+
+\subsection{小全局顶点集无法命中所有平衡边界}
+对 $B_0\subseteq V(H)$，记
+\[
+E(B_0)=\{e\in E:e\text{ 至少有一个端点属于 }B_0\}.
+\]
+\begin{proposition}[全局限制集合的必要规模]
+\label{exp:global-set}
+设 $k\ge2$。若
+\begin{equation}
+|E(B_0)|\le\left\lfloor\frac{2k}{3}\right\rfloor,
+\label{exp:global-incident}
+\end{equation}
+则存在平衡切分 $S$，使 $B_0\cap\partial S=\varnothing$。
+特别地，最大度为 $\Delta$ 时，任何命中\emph{所有}平衡边界的 $B_0$ 必须满足
+\begin{equation}
+\Delta|B_0|>\left\lfloor\frac{2k}{3}\right\rfloor,
+\qquad\text{因而 }|B_0|=\Omega(k)\text{（$\Delta$ 固定）}.
+\label{exp:global-set-size}
+\end{equation}
+\end{proposition}
+\begin{proof}
+取 $S$ 包含 $E(B_0)$，再补足到
+\[
+|S|=\max\left\{|E(B_0)|,\left\lceil\frac{k}{3}\right\rceil\right\}.
+\]
+当 $k\ge2$ 时，$\lceil k/3\rceil\le\lfloor2k/3\rfloor$；
+结合式 \eqref{exp:global-incident}，$S$ 的大小落在平衡区间内。
+每个 $w\in B_0$ 的全部关联边都在 $S$，所以没有这样的 $w$ 属于 $\partial S$。
+最后使用 $|E(B_0)|\le\Delta|B_0|$，取逆否命题即得式 \eqref{exp:global-set-size}。
+\end{proof}
+
+原先较保守的条件 $\Delta|B_0|\le\lfloor k/3\rfloor$ 当然也包含在此结论中。
+因此不能先固定一个 $o(k)$ 大小的全局顶点集，再期望它为每种平衡切分提供边界 pins。
+直接枚举一个线性大小集合的所有标签会付出 $n^{\Omega(k)}$ 个分支。
+这不排除针对实际门图和实际切分自适应选择不同集合，
+也不构成任何此类自适应方法必须支付相同代价的下界。
+
+\subsection{非空合法支持固定可以严格弱于任何单侧固定}
+\begin{example}[两侧标签交集固定，而两侧各自都未固定]
+\label{exp:weak-pin-intersection}
+固定任一非平凡切分 $S$，假设 $\partial S\ne\varnothing$、$n\ge3$。
+令
+\[
+a_j=\prod_{e\in S}X^{(e)}_{jj},\qquad
+b_j=\prod_{e\notin S}X^{(e)}_{jj},\qquad
+Z=(a_1+a_2)(b_1+b_3).
+\]
+这个乘积有 $2k-1$ 门的直接组多线性电路。
+在每个边界顶点，左因子的允许标签为 $\{1,2\}$，右因子的允许标签为 $\{1,3\}$；
+所以两侧分别都未固定标签，整项也没有任何强共同固定顶点。
+但它的合法部分恰为
+\[
+P_VZ=a_1b_1=M_1\ne0.
+\]
+因此其非空合法支持同时固定全部边界顶点为 $1$。
+\end{example}
+\begin{proof}
+展开得到四项。$a_1b_1$ 全局合法；其他三项在每个边界顶点的左右标签分别为
+$(1,3),(2,1),(2,3)$，均不相等，所以非法。
+四项因变量组不交而互不相同，不存在本次乘法内部的系数抵消。
+两侧各自的标签均真实变化，合法部分的固定来自两个允许标签集合的交集 $\{1\}$。
+生成四个单项式使用 $2(|S|-1)+2(k-|S|-1)=2k-4$ 个乘法门，
+两次加法和最终一次乘法给出 $2k-1$。
+\end{proof}
+
+这个校准表明，合法支持固定是一个真实的联合条件，
+可以在既无强固定、也无任何一侧固定的情况下成立。
+它仍然不能从任意小电路自动推出：还必须控制每个切分的两侧允许标签集如何同时相交，
+并且支付跨切分重组的成本。

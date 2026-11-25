@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,longtable,array,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{fancyhdr}
+\hypersetup{pdftitle={The Logarithmic Matching Polynomial},
+ pdfauthor={Research synthesis and independently checked derivations},
+ pdfsubject={Joint cost constraints, exact quadrature lower bounds, and rigorous calibrations},
+ pdfkeywords={VP,VNP,matching polynomial,apolarity,cubic critical value,partition rank}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small The logarithmic matching polynomial}
+\fancyhead[R]{\small 4 November 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=3pt,topsep=5pt}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\K}{\mathbb K}
+\newcommand{\N}{\mathbb N}
+\newcommand{\D}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\VP}{\mathrm{VP}}
+\newcommand{\VNP}{\mathrm{VNP}}
+\newcommand{\VFPT}{\mathrm{VFPT}}
+\newcommand{\VW}{\mathrm{VW}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\size}{\operatorname{size}}
+\newcommand{\Id}{\operatorname{id}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\bpr}{\operatorname{bpr}}
+\title{The Logarithmic Matching Polynomial\\[4pt]
+\large Exact joint-cost transfers, determinant quadrature lower bounds,\\
+and calibrations for shared nonlinear computation}
+\author{Research synthesis and self-contained derivations}
+\date{4 November 2026}
+\begin{document}
+\maketitle
+\input{sections/00_overview}
+\setcounter{tocdepth}{1}
+\hypersetup{bookmarksdepth=2}
+\begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\newpage
+\input{sections/01_model}
+\input{sections/02_apolar}
+\input{sections/03_quadrature}
+\input{sections/04_tensor}
+\input{sections/05_robust}
+\input{sections/06_outlook}
+\appendix
+\input{sections/07_jucys}
+\input{sections/08_bibliography}
+\end{document}

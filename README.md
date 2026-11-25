@@ -1,5 +1,62 @@
-# VP vs VNP universe
+# VP vs VNP universe — research archive
 
-Research archive for local responses, source representations, and P vs NP exploration.
+**整理日期：2026-11-25。目标仓库：[lxs330t/VP-vs-VNP-universe](https://github.com/lxs330t/VP-vs-VNP-universe)。**
 
-The authorized historical dossier and current research reports are being imported. Mathematical claims retain their stated hypotheses and model restrictions.
+本目录收束本项目可取得的历史归档、OpenAI / Anthropic 对照与新颖性审计，以及从 SIY.Z 的研究思路出发开展的 P vs NP 独立探索。
+
+## 仓库与归档状态
+
+用户已授权在本仓库保存当前及后续研究成果。2026-11-25 已确认账号拥有此私有仓库的读写权限；初始仓库为空，本次导入保留两份交付目录和可恢复的历史源文件。实际导入提交及核验状态记录于 [UPLOAD_STATUS.json](UPLOAD_STATUS.json)。
+
+两份日期目录保持为上传前快照，其中“仓库 URL 尚未确定”的旧说明由本页更新；历史数学文本不作追溯改写。当前结论的解释优先级由各目录的声明、更正与新颖性审计确定。
+
+## 阅读入口
+
+| 内容 | 入口 |
+|---|---|
+| 本轮思想层析与 P vs NP 探索 | [完整报告](research/2026-11-25-structure-pnp/SIY_Structure_PNP_20261125.md) · [PDF](research/2026-11-25-structure-pnp/SIY_Structure_PNP_20261125.pdf) |
+| 任意复权行列式和的指数下界 | [短证明](research/2026-11-25-structure-pnp/Weighted_Determinant_Sums_20261125.md) · [PDF](research/2026-11-25-structure-pnp/Weighted_Determinant_Sums_20261125.pdf) · [独立复核](research/2026-11-25-structure-pnp/audit/REWEIGHTED_DETERMINANT_AUDIT.md) |
+| VP/VNP 与 O/A 的机制比较 | [研究目录入口](research/2026-11-25-local-responses/README.md) · [比较报告](research/2026-11-25-local-responses/docs/COMPARISON_ZH.md) |
+| 参数化分离的新颖性纠正 | [审计](research/2026-11-25-local-responses/docs/NOVELTY_AUDIT_20261125.md) · [声明账本](research/2026-11-25-local-responses/CLAIMS.md) · [更正](research/2026-11-25-local-responses/ERRATA.md) |
+| 十月至十一月可恢复的历史材料 | [25 份归档索引](research/2026-11-25-local-responses/history/INDEX.md) |
+| 下一轮 P vs NP 研究交接 | [NEXT_ROUND_P_VS_NP.md](NEXT_ROUND_P_VS_NP.md) |
+
+## 数学状态
+
+**本项目尚未证明 P=NP 或 P≠NP。** 旧路线中关于全部允许来源的联合证书命题也仍未闭合。
+
+1. **外部依赖与贡献归属。** 抽象分离 $\mathrm{VFPT}_{\mathbb C}\subsetneq\mathrm{VW}[1]_{\mathbb C}$ 是外部 OpenAI H Theorem 4.1 与标准 weighted Clique 成员关系的短推论；我们的 rook/clone 路线是替代证明。定量局部响应、压缩与非线性资源推论保留 CLAIMS.md 中逐项列明的 G/H 等外部前提。
+2. **本轮独立受限模型定理。** 若
+   $$\operatorname{per}_n(X)=\sum_{t=1}^{r}c_t\det(W_t\odot X),\qquad c_t\in\mathbb C,\ W_t\in\mathbb C^{n\times n},$$
+   则精确项数与 border 项数满足
+   $$r_n\ge\underline r_n\ge\left\lceil(3/2)^{\lfloor n/3\rfloor}\right\rceil.$$
+   对完整单项式系数范数的相对误差 $\delta<1$，还有
+   $$r\ge(1-\delta^2)^3(27/25)^{\lfloor n/3\rfloor}.$$
+   这里每项必须同阶且逐位置重赋权；任意复权、零权、抵消和退化允许。一般线性矩阵元素、更大矩阵及一般电路不在该定理范围内。该短证明不依赖 O/A。
+3. **文献与首创性。** 三阶 toric cubic 和 signed-weight 指数下界有明确已有来源；任意复权结果是本轮独立推导与审计，全球优先权尚未完成核查。相关 Gaussian-rank 定理按已有文献引用。
+4. **验证范围。** 代码检查有限恒等式、符号、归一化、矩阵谱与分组映射。普遍定理由解析证明支持；本轮未新增 Lean 形式化，也未重新构建 O/A 全部 Lean 工程。
+
+## 可复现入口
+
+旧 dossier 的具体环境与七组既有检查见 [REPRODUCIBILITY.md](research/2026-11-25-local-responses/REPRODUCIBILITY.md)。
+
+```bash
+cd research/2026-11-25-local-responses
+python -m pip install -r requirements.txt
+python verification/run_all.py
+```
+
+新一轮使用 SymPy 1.14.0，两个脚本可分别运行：
+
+```bash
+python research/2026-11-25-structure-pnp/verify_research.py
+python research/2026-11-25-structure-pnp/verify_weighted_determinants.py
+```
+
+此次归档复核了文件完整性，未为了上传重复运行长时间数学验证；既有运行结果随各目录保留。根目录 MANIFEST.json 记录全部待上传文件（不含它自身）的 SHA256。
+
+## 历史与归属
+
+历史部分保留 25 份可取得归档中的 858 个项目文件，以及 11 月 24 日等后续材料；不声称恢复了所有早期聊天。已省略的第三方文献和较远背景资料有逐项清单，不重新加入原始 ZIP。原有作者与许可证信息保留，不另行指定统一开源许可证。见 [AUTHORSHIP_AND_SCOPE.md](research/2026-11-25-local-responses/AUTHORSHIP_AND_SCOPE.md)。
+
+可复用技能已安装：[从小证明找大结构](https://chatgpt.com/skills?skill_id=6b06b25d1a9881919f8fbabd48faad7b)。其方法与来源说明见完整报告；个人技能后台文件不属于本研究上传内容。

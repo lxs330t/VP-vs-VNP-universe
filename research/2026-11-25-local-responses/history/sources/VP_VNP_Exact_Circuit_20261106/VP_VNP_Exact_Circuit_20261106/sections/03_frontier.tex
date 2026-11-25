@@ -1,0 +1,113 @@
+\section{真实电路前沿及全部反向乘数的联合门数}
+齐次化和门商思想分别来自 VSBR 及后续文献 \cite{VSBR,KOS,AR}。本节补足本项目所需的选边规则、共享子电路与明确计数，尤其不把两种反向对象混为一谈。
+
+\subsection{齐次化的精确预算}
+原电路有 $A_0$ 个加法和 $M_0$ 个乘法。每门同步保存总次数 $0,\ldots,k$ 的分量。加法用 $k+1$ 门；乘法用
+\[
+(pq)^{[d]}=\sum_{i=0}^dp^{[i]}q^{[d-i]},\qquad
+\sum_{d=0}^k((d+1)+d)=(k+1)^2
+\]
+门。因此齐次化后大小
+\begin{equation}
+S\le(k+1)A_0+(k+1)^2M_0\le(k+1)^2s.
+\label{eq:hom-budget}
+\end{equation}
+结构性零分量直接省略；因非平凡抵消而为零的运算门仍保留声明次数。因此不需要判定一般多项式恒等零，活动图也不会在带虚假高声明次数的常数零输入处终止。记 $\C[X]^{(d)}$ 为包含零多项式的 $d$ 次齐次空间。高于 $k$ 的项不能经无除法加乘回到低次数，所以截断正确。
+
+\subsection{只沿选定乘法槽位反向传播}
+以下取 $k\ge4$；渐近目标自动满足。记原前向值为 $P_g$、声明次数为 $d_g$。从输出根向输入建立活动图：次数大于 $2k/3$ 的加法保留两个输入槽位；这样的乘法只保留一个子槽位，权重取另一孩子的\emph{原前向输出}。若某子门次数仍大于 $2k/3$，选它；否则选任一次数至少 $k/3$ 的孩子。这个孩子存在，因为两子次数之和大于 $2k/3$。到达所选孩子次数不超过 $2k/3$ 时停止。
+
+活动图无环，所以加法、标量乘法的同次数链也终止。停止门 $v$ 均满足
+$k/3\le d_v\le2k/3$。设活动加法、乘法、停止门数为 $A,M,F$。注意重复槽位作为两条边计数，图的点数与边数为
+\[
+A+M+F,\qquad 2A+M.
+\]
+初始化 $H_o=1$，按根到叶顺序累积：
+\begin{equation}
+\begin{aligned}
+g=u+v &: H_u\mathrel{+}=H_g,\quad H_v\mathrel{+}=H_g,\\
+g=uv,\ u\text{ 被选} &: H_u\mathrel{+}=H_gP_v.
+\end{aligned}
+\label{eq:selected-reverse}
+\end{equation}
+首个传入贡献只用连线。新增乘法至多 $M$，新增加法至多
+\[
+\sum_{w\ne o}(\operatorname{indeg}w-1)
+=(2A+M)-(A+M+F-1)=A-F+1.
+\]
+全部反向量只增加 $A+M-F+1\le S$ 门。
+
+\begin{theorem}[共同前沿的精确生成预算]
+存在同一原 DAG 上的停止门集合 $\mathcal F$，使
+\begin{equation}
+T=\sum_{v\in\mathcal F}f_vh_v,
+\quad f_v=P_v,\ h_v=H_v,
+\quad k/3\le d_v\le2k/3,
+\quad f_v\in\C[X]^{(d_v)},\
+h_v\in\C[X]^{(k-d_v)}.
+\label{eq:true-frontier}
+\end{equation}
+全部 $f_v,h_v$ 联合由至多 $2S\le2(k+1)^2s$ 门计算，且 $|\mathcal F|\le S$。
+\end{theorem}
+\begin{proof}
+给停止门引入独立标记 $Z_v$。在停止处取 $Q_v=Z_v$，在活动加法处取和，在活动乘法处取 $Q_g=Q_uP_v$，其中未选孩子的 $P_v$ 冻结为原电路值。于是 $Q_o$ 对所有标记\emph{联合线性}，路径展开和式 \eqref{eq:selected-reverse} 给
+\[
+Q_o(X,Z)=\sum_{v\in\mathcal F}H_v(X)Z_v.
+\]
+代回 $Z_v=P_v(X)$ 后，逐门恢复原输出。每个传递边还保持 $H_w\in\C[X]^{(k-d_w)}$。非零时这才是实际次数等式。计数已在上文证明；$k\ge4$ 使停止门声明次数至少二，因此它们都是运算门。
+\end{proof}
+
+停止门不必在原 DAG 中形成反链：一个停止门的原值可能出现在另一个停止门的冻结兄弟中。这正是需要保留的依赖，不能通过把所有出现都当作独立变量而删掉。
+
+\begin{example}[选边上下文不是普通门导数]
+$T=g^2$、$\deg g=k/2$。选边只沿一个槽位，$h_g=g$；全局把原门 $g$ 替成 $Z$ 却得到 $Z^2$，普通门导数是 $2g$。错误地求和 $g\partial_gT$ 会得到 $2T$。选边上下文是冻结兄弟后的线性辅助电路对标记的导数。
+\end{example}
+
+\subsection{组多线性分量：两种不同的联合预算}
+在 $\C[X,z_e]/(z_e^2:e\in E)$ 中代入 $X^{(e)}\mapsto z_eX^{(e)}$。唯一展开为 $\sum_S[p]_Sz_S$，所以
+\begin{equation}
+[p+q]_S=[p]_S+[q]_S,\qquad
+[pq]_S=\sum_{A\sqcup B=S}[p]_A[q]_B.
+\label{eq:subset-product}
+\end{equation}
+对式 \eqref{eq:true-frontier} 取完整分量，严格得到用户指定的公式
+\begin{equation}
+T=\sum_{v\in\mathcal F}\ \sum_{|S|=d_v}[f_v]_S[h_v]_{E\setminus S}.
+\label{eq:frontier-components}
+\end{equation}
+显示项数至多 $2^kS$。这条项数界不等于已经控制了因子内部的生成成本。
+
+一个原加法的全部分量用 $2^k$ 个加法；一个原乘法的全部分量用
+$3^k$ 个乘法和 $3^k-2^k$ 个加法。因此
+\begin{equation}
+L_{\rm sm}\le2^kA_0+(2\cdot3^k-2^k)M_0\le2\cdot3^ks.
+\label{eq:sm-budget}
+\end{equation}
+这个构造产生\emph{语法组多线性}电路：每门有支持 $S_g$，加法孩子支持相同，乘法孩子支持不交。结构性零分量可省略；因非平凡抵消而为零的门仍保留其语法标签。
+
+如果先齐次化、取前沿，再同时编译这 $2S$ 门中的全部分量，预算为 $4\cdot3^k(k+1)^2s$。更合适的顺序是直接用式 \eqref{eq:sm-budget} 编译整个原电路，再取前沿，得到
+\begin{equation}
+\text{全部组多线性平衡因子与上下文的联合门数}
+\le4\cdot3^ks.
+\label{eq:best-frontier-joint}
+\end{equation}
+每个停止门现在只有一个支持标签，不再展开 $2^k$ 个同名分量。取 $k\le c_2\log_2n$ 后，$L_{\rm sm}\le2n^{c_2\log_23}s$。一般电路与语法组多线性电路的多项式可计算性在这一窗口等价。
+
+\subsection{快速子集卷积：更便宜的普通编译}
+Björklund--Husfeldt--Kaski--Koivisto 在任意环上证明快速子集卷积 \cite[Theorem 1]{BHKK}。取该环为 $\C[X]$：
+\[
+P_i(U)=\sum_{\substack{A\subseteq U\\|A|=i}}p_A,
+\quad Q_j(U)=\sum_{\substack{B\subseteq U\\|B|=j}}q_B,
+\quad R_j(U)=\sum_{i=0}^jP_i(U)Q_{j-i}(U).
+\]
+则
+\begin{equation}
+\sum_{A\sqcup B=S}p_Aq_B
+=\sum_{U\subseteq S}(-1)^{|S\setminus U|}R_{|S|}(U).
+\label{eq:fast-conv}
+\end{equation}
+对一对 $A,B$，右边系数为
+$\sum_{A\cup B\subseteq U\subseteq S}(-1)^{|S\setminus U|}$，只有 $A\cup B=S$ 时为一；秩指标又要求 $|A|+|B|=|S|$，因而 $A\cap B=\varnothing$。这证明式 \eqref{eq:fast-conv}。
+
+快速 zeta 变换、按秩卷积及逆变换给每个原乘法至多
+$(k+1)(3k+1)2^k$ 个加乘门，故一般联合编译为 $O(k^22^ks)$。但 zeta 和混合不同支持，重叠组项经后续抵消删除；中间电路\emph{不是}语法组多线性的。不能把这个更快预算与式 \eqref{eq:sm-budget} 的语法保证合并使用。

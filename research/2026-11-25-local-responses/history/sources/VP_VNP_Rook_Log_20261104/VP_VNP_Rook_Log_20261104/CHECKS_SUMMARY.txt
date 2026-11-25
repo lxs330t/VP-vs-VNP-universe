@@ -1,0 +1,30 @@
+VALIDATION SUMMARY — 4 November 2026
+
+Proofs were independently reviewed across the apolar, quadrature and tensor
+branches. No substantive mathematical inconsistency remained after review.
+Three root clarifications (Taylor range, DP initialization, precision scope)
+and two tensor wording clarifications were incorporated.
+
+Exact computations supplied in checks/:
+- Catalecticants of R and E for n<=5, all t<=k<=n: 55 parameter triples.
+- Newton identities and square-zero support examples.
+- Same-degree sparse example n=6,k=3,q=1: rank36 over F_1000003;
+  one recorded 36x36 minor is 833539 modulo that prime.
+- Sign determinant coefficient/cycle identities through n=6,k=4 and
+  shared-moment padding on small permutation families.
+- Eight edge-coloured graph contractions, including parallel edges and C4.
+- Jucys filters at nine (n,k) pairs through n=7,k=3, all partial marginals.
+- Support rectangles, subset-disjointness ranks and row-cut rank;
+  n=8,k=4 gives rank46.
+- Paired nonnegative simulation of det3 gives epsilon=1/9.
+
+Theoretical status:
+Finite checks verify examples, signs and normalizations; they do not replace
+proofs or establish an unrestricted circuit lower bound.
+
+Document checks:
+Final PDF: 35 pages. No unresolved references/citations, missing glyphs,
+overfull/underfull boxes or build warnings remained. Every page was visually
+reviewed in contact sheets; main equations were checked at larger size.
+Expanded source has no section-file input dependencies. Citation/label keys
+are complete and unique. ZIP integrity and SHA-256 manifest were checked.

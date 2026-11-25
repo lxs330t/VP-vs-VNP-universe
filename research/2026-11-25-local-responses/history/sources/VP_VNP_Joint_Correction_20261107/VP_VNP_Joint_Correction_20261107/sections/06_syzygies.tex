@@ -1,0 +1,72 @@
+\section{零关系技术：哪些交换真实成立，哪些不能迁移}
+\label{sec:syzygy}
+
+\subsection{独立线性因子的正规化与组次数障碍}
+Lampert--Moshkovitz \cite{LM26} 的 Definition 4、Lemma 7 研究独立线性因子 $\alpha_i$ 的零关系。
+在该条件下，$\sum_i\alpha_it_i=0$ 可以表示为
+\[
+t_i=\sum_jq_{ij}\alpha_j,\qquad q_{ij}=-q_{ji}.
+\]
+这对应正则序列的 Koszul 一阶正合性，标准精确出处为 Stacks Project Tag 062F \cite{Stacks062F}。它提供保持一侧空间、修改另一侧因子的合法机制；不是任意平衡多项式因子的普适定理。
+
+\begin{proposition}[本轮推导：组次数限制]
+设 $f_i$ 的组次数为 $\one_{S_i}$，$h_i$ 的组次数为 $\one_{E\setminus S_i}$。若所需零关系能由上述 Koszul 交换表示，则在全组次数分量上可令
+\begin{equation}
+\deg_{\mathrm{multi}}q_{ij}=\one_E-\one_{S_i}-\one_{S_j}.
+\label{eq:koszuldegree}
+\end{equation}
+因此 $S_i\cap S_j\ne\varnothing$ 时必须 $q_{ij}=0$。在不交情形，转移项 $f_if_jq_{ij}$ 在 $S_i$ 和 $S_j$ 两种切分上都秩至多为 $1$。
+\end{proposition}
+\begin{proof}
+对一个 Koszul 表示逐项取所需多重次数。若支持重叠，式 \eqref{eq:koszuldegree} 有负分量，相关多项式空间为零。若不交，$q_{ij}$ 只用 $E\setminus(S_i\cup S_j)$ 中的组；
+\[
+f_i(f_jq_{ij})=f_j(f_iq_{ij})
+\]
+分别就是两种切分的秩一表示。
+\end{proof}
+实际门图很容易出现不属此类的关系：$(xy)z-(xz)y=0$ 若要以两个生成元的 Koszul 形式表达，就需 $q=1/x$，不再是多项式。
+
+也有不靠共同因子的例子。四个变量组分别为 $(x_i,y_i)$，令 $p_{ij}=x_iy_j-y_ix_j$。逐项展开得到
+\begin{equation}
+p_{12}p_{34}-p_{13}p_{24}+p_{14}p_{23}=0.
+\label{eq:plucker}
+\end{equation}
+三个项分别在三个平衡 $2|2$ 切分上秩一。左因子 $p_{12},p_{13},p_{14}$ 支持两两交于组 $1$，所以该多重次数上的 Koszul 交换全为零；但式 \eqref{eq:plucker} 是非零关系。它们是互不相伴的不可约双线性式，因而无共同多项式公因子可提取。
+这些是失效引理的反例，不是高修正成本的证明。
+
+\subsection{稳定群：不能照搬 determinant 的任意线性归一化}
+\begin{lemma}[复制张量的半边局部稳定群；自含校准]
+设 $d\ge3$，$A_1,\ldots,A_d\in\mathrm{GL}_n(\C)$，且
+\[
+(A_1\otimes\cdots\otimes A_d)\Delta_{d,n}=\lambda\Delta_{d,n},
+\qquad \Delta_{d,n}=\sum_a e_a^{\otimes d},\quad\lambda\ne0.
+\]
+则有共同置换 $\pi$ 和非零标量 $c_{j,a}$，使
+\[
+A_je_a=c_{j,a}e_{\pi(a)},\qquad \prod_jc_{j,a}=\lambda.
+\]
+\end{lemma}
+\begin{proof}
+任取两条腿 $i,j$ 与其余腿展开。由于其余腿非空且各 $A$ 可逆，右侧的 $n$ 个向量独立，故左侧列空间等于
+\[
+\Span\{A_ie_a\otimes A_je_a:a\in[n]\}
+=\Span\{e_a\otimes e_a:a\in[n]\}.
+\]
+每个 $A_ie_a\otimes A_je_a$ 是非零秩一对角矩阵，只能支撑一个对角位置。可逆性迫使每侧为置换乘对角矩阵；对所有腿对应用这一点，置换必须相同。代回原等式比较对角系数，得到标量乘积条件。
+\end{proof}
+度二时则有 $(A\otimes A^{-T})\Delta_{2,n}=\Delta_{2,n}$，可用任意 $A$。这个差别解释了为什么 determinant 文献中依赖丰富 $\mathrm{SL}_n$ 对称性的消去不能直接搬到度三复制约束。
+这只是\emph{半边局部乘积作用}的稳定群计算，不是整个图张量在每条边的任意 $\mathrm{GL}_{n^2}$ 作用下的稳定群分类；也不主张该已知类型结构是本轮文献首创。
+
+\subsection{低秩矩阵恢复与非交换秩的接口}
+固定所有 $Q_S$，修正条件是仿射线性系统
+\[
+\mathscr A_Q(E):=\left(\sum_SE_S,\ ((\Id-P_{Q_S})E_S)_S\right)
+=\left(0,\ ((\Id-P_{Q_S})F_S)_S\right).
+\]
+任取合法单项式 $M_\phi$ 及两个不同切分，令 $Z_S=M_\phi$、$Z_R=-M_\phi$，其余为零，则
+\[
+\mathscr A_Q(Z)=0,\qquad \rho(Z)=2.
+\]
+因此把各矩阵放在块对角后，这个测量算子在总秩 $2$ 已有精确核，无法直接使用要求低秩受限等距的核范数恢复定理，如 Recht--Fazel--Parrilo \cite{RFP10}。商掉合法转移之后是否有合适性质，仍需另证。
+
+Grochow--Pitassi \cite{GP18} 的 Lemma 6.1 与 \S6.2 把全部相关证书放在 syzygy 模的仿射陪集中，准确强调必须控制所有零关系方向；有限生成不提供此处的系数张量总秩预算。Garg--Gurvits--Oliveira--Wigderson \cite{GGOW20} 的 Higman 线性化保持多项式矩阵余秩，针对的是自由斜域上的符号矩阵秩；它既不是各系数平展的秩，也不是此处仿射修正类中的最小总秩。两者不能直接代入目标式。

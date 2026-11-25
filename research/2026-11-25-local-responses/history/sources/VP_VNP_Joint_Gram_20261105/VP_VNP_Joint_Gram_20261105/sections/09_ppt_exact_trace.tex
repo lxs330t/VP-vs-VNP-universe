@@ -1,0 +1,99 @@
+\section{同一切分重复槽位的精确 PPT 迹成本}
+\label{sec:ppt-same-cut-trace}
+
+这一补充计算对核填充定理给出一个完全可解的特例。它不处理一般交叉切分下的项数下界，也不声称任意固定高阶对称扩展均失效。
+
+令 $D\ge2$，$r\ge2$，提升空间为
+\[
+\mathcal S=\mathbb C^r\otimes\mathbb C^D,
+\qquad
+\mathcal L=\mathbb C^r\otimes\mathbb C^D,
+\]
+其中 $r$ 表示同一个物理切分的重复槽位数。定义
+\[
+E(|i,a\rangle\otimes|j,b\rangle)=\delta_{ij}|a,b\rangle,
+\qquad
+|\omega_D\rangle=D^{-1/2}\sum_{a=1}^D|a,a\rangle.
+\]
+将提升空间重排为 ``两个槽位标记'' $\otimes$ ``两个物理系统''，记
+\[
+P_s=|\omega_s\rangle\langle\omega_s|,
+\qquad Q_s=I-P_s.
+\]
+偏转置仍是对整个 $\mathcal L$ 作转置，所以同时作用于第二个槽位标记和第二个物理系统。
+
+\begin{theorem}[同切分精确最小迹]
+\label{thm:ppt-exact-same-cut-trace}
+有
+\begin{equation}\label{eq:ppt-exact-same-cut-trace}
+\boxed{
+\min_{\substack{\sigma\succeq0,\ \sigma^\Gamma\succeq0\\
+E\sigma E^*=P_D}}\operatorname{Tr}\sigma
+=D+\max\{D/r-1,0\}.
+}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+先在两个槽位标记上分别施加 $U,\bar U$，并对 $U(r)$ 的 Haar 测度平均；再在两个物理系统上分别施加 $V,\bar V$，并对 $U(D)$ 平均。这两种变换均为 $\mathcal S\mid\mathcal L$ 的局部酉变换，所以保持 PSD、PPT 和迹。第一种变换保持 $E$，第二种把输出共轭为 $(V\otimes\bar V)P_D(V\otimes\bar V)^*=P_D$，故不改变精确输出约束。
+
+这两个独立 twirl 的不变算子均由相应的 $P$、$Q$ 张成。于是可无损地设
+\[
+\sigma=aP_r\otimes P_D+bP_r\otimes Q_D
++\alpha Q_r\otimes P_D+\beta Q_r\otimes Q_D,
+\qquad a,b,\alpha,\beta\ge0.
+\]
+由于 $E\sigma E^*=r(aP_D+bQ_D)$，纯输出约束强制
+\[
+a=1/r,\qquad b=0.
+\]
+剩下的目标函数为
+\begin{equation}\label{eq:ppt-exact-trace-objective}
+\operatorname{Tr}\sigma
+=a+(r^2-1)\alpha+(r^2-1)(D^2-1)\beta.
+\end{equation}
+
+令 $F_s$ 为两个 $s$ 维系统的交换算子。由 $P_s^\Gamma=F_s/s$，在槽位交换特征值 $x\in\{1,-1\}$、物理交换特征值 $y\in\{1,-1\}$ 上，$\sigma^\Gamma$ 的特征值为
+\[
+\frac{1}{rD}\left[
+axy+\alpha(r-x)y+\beta(r-x)(D-y)
+\right].
+\]
+四类空间都非零，因为 $r,D\ge2$。逐一要求非负，其中两项冗余，准确条件为
+\begin{equation}\label{eq:ppt-same-cut-two-constraints}
+\beta\ge
+\frac{a+(r-1)\alpha}{(D+1)(r-1)},
+\qquad
+\beta\ge
+\frac{a-(r+1)\alpha}{(D-1)(r+1)},
+\qquad \alpha\ge0.
+\end{equation}
+具体而言，$(x,y)=(1,1)$ 自动为正；$(-1,-1)$ 所需的
+$\beta\ge[\alpha-a/(r+1)]/(D+1)$ 被第一条严格蕴含。第一条也保证 $\beta\ge0$。
+
+若 $r\le D$，第一条在 $\alpha=0$ 时不小于第二条，其后递增而第二条递减，所以始终起作用。式 \eqref{eq:ppt-exact-trace-objective} 在该射线上严格递增，最优点为
+\[
+\alpha=0,
+\qquad
+\beta=\frac1{r(D+1)(r-1)},
+\]
+且最小迹为
+\[
+\frac1r+\frac{(r^2-1)(D^2-1)}{r(D+1)(r-1)}
+=\left(1+\frac1r\right)D-1.
+\]
+
+若 $r>D$，两条边界的交点为
+\[
+\alpha=\frac{r-D}{rD(r^2-1)},
+\qquad
+\beta=\frac1{D(r^2-1)}.
+\]
+在交点左侧，代入第二条等式后，目标关于 $\alpha$ 的斜率是 $-D(r^2-1)$；在交点右侧，代入第一条后斜率是 $D(r^2-1)$。因此交点给出全局最小值，代入式 \eqref{eq:ppt-exact-trace-objective} 恰得 $D$。两种情形合并即为结论。
+\end{proof}
+
+\paragraph{与真实分解的区别。}
+沿同一个切分的 $r$ 项乘积分解就是矩阵秩至多 $r$。因此 $r<D$ 时，最大纠缠目标不存在真实 $r$ 项分解，但上述有限迹 PPT lift 仍然精确输出目标。当 $r\ge D$ 时，可以用 $D$ 个 Schmidt 项实现目标，最优纯乘积提升的迹也是 $D$，与 PPT 最小值相同。这个例子直接测出一级松弛中的预算缺口，而不把迹或槽位数混同。
+
+\paragraph{端点。}
+$r=1$、$D>1$ 时，$E$ 是单一切分的酉同构，精确纯输出本身具有负偏转置，故不存在 PPT lift。$D=1$ 时，目标为乘积，任意 $r\ge1$ 的最小迹为 $1$，可单独直接证明；定理中的推导只使用 $r,D\ge2$。

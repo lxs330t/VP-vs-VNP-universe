@@ -1,0 +1,334 @@
+\section{从稳定子抵消控制提取的迁移判据，以及一个全切分合并障碍}
+\label{sec:merger-elimination}
+
+本节只使用原来的完整 party；不把一条边的两个坐标端点拆成新的 parties。
+固定 $k$ 个局部空间 $V_j$，以及全部平衡切分
+\[
+\mathcal B=\{S\subseteq[k]:k/3\le |S|\le2k/3\}.
+\]
+令 $\mathcal A_{\mathcal B}$ 为沿至少一个 $S\in\mathcal B$ 的单位乘积张量，
+定义原子范数
+\[
+\gamma_{\mathcal B}(F)=
+\inf\left\{\sum_j|c_j|:
+F=\sum_jc_ja_j,\ a_j\in\mathcal A_{\mathcal B}\right\}.
+\]
+它允许重新选择分解，而不是控制某一份给定分解的系数。
+
+\subsection{新近文献给出的真正结构，以及它所需的量级}
+
+Sinha--Lovitz \cite{SL} 的预印本
+\emph{Improved bounds on stabilizer extent and Clifford rank},
+arXiv:2610.06819v1，2026 年 10 月 5 日，Theorem 1.1 证明
+\[
+\chi_{\rm stab}(F)\le r
+\quad\Longrightarrow\quad
+\gamma_{\rm stab}(F)^2
+\le 2^{O(\sqrt{r\log(r+1)})}\|F\|^2.
+\]
+这是相关但不同的原子族。
+其 Lemmas 3.1--3.4 使用三项结构：码空间有正交稳定子基；
+高重叠的码空间可低成本合并；随机 Pauli 投影能整块删除项且保持剩余原子类型。
+证明通过更换分解处理抵消，而非给原始 Gram 矩阵强行提供条件数下界。
+以下抽取其证明接口，独立核算本题每个接口的成本。
+
+先核算量级。对规范化图目标 $\Psi=\Psi_{H,n}$，
+沿切分 $S$ 的 Schmidt 谱有 $n^{b_H(S)}$ 个相等权重。
+设 $b=\min_{S\in\mathcal B}b_H(S)$，则
+\[
+\sup_{a\in\mathcal A_{\mathcal B}}|\langle\Psi,a\rangle|
+=n^{-b/2},
+\qquad
+\gamma_{\mathcal B}(\Psi)=n^{b/2}.
+\]
+第二式的上界由达到 $b$ 的切分上的 Schmidt 展开给出。
+反向界来自任意原子展开
+$1=\langle\Psi,\Psi\rangle\le n^{-b/2}\sum_j|c_j|$。
+
+若对每个平衡秩至多 $r$ 的张量都能证明
+\[
+\gamma_{\mathcal B}(F)^2\le K(k,r)\|F\|^2,
+\]
+则任意这样的 $F$ 满足
+\[
+\frac{|\langle\Psi,F\rangle|^2}{\|F\|^2}
+\le K(k,r)n^{-b}.
+\]
+这确实给出联合 Gram 目标的一个充分接口。
+然而，即使原样迁移稳定子论文的量级，精确分解也仅给出
+\[
+n^b\le 2^{C\sqrt{r\log_2(r+1)}}
+\quad\Longrightarrow\quad
+\boxed{r\log_2(r+1)\ge C^{-2}b^2(\log_2 n)^2.}
+\]
+在 $b=\Theta(k)=\Theta(\log n)$ 时，只得到约
+$r=\Omega((\log n)^4/\log\log n)$ 的量级，
+不足以推出超多项式下界。
+所以需要的不只是原子类型得以保留：最终损失还必须接近
+$C(k)r^{o(k)}$，不能只满足一个关于 $r$ 的次指数上界。
+
+\subsection{随机整块删除：精确的成本定理}
+
+下面命题对任意单位原子族 $\mathcal A$ 及其原子范数 $\gamma$ 成立。
+原子秩 $\operatorname{rank}_{\mathcal A}$ 指最少展开项数。
+
+\begin{theorem}[带原子增殖成本的整块删除]
+\label{thm:block-elimination-cost}
+设
+$v=\sum_{j=1}^{t}c_ja_j$，$a_j\in\mathcal A$。
+令 $C$ 为子空间，$P$ 为其正交投影，且
+\[
+\gamma(w)^2\le D\|w\|^2\qquad(w\in C).
+\]
+设随机正交投影 $Q_\omega$ 满足
+\[
+\mathbb E Q_\omega=\alpha(I-P),\qquad \alpha>0,
+\]
+且每个 $Q_\omega$ 同时消去选定的至少 $s$ 个原子，
+把其余每个原子映成原子秩至多 $\kappa$ 的向量。
+若所有原子秩至多 $\kappa(t-s)$ 的向量 $w$ 满足
+\[
+\gamma(w)^2\le B\|w\|^2,
+\]
+则
+\[
+\boxed{\gamma(v)^2\le(D+B/\alpha)\|v\|^2.}
+\]
+\end{theorem}
+\begin{proof}
+每个 $Q_\omega v$ 的原子秩至多 $\kappa(t-s)$。
+由于 $Q_\omega^2=Q_\omega=Q_\omega^*$，
+\[
+\mathbb E\|Q_\omega v\|^2
+=\langle v,(\mathbb E Q_\omega)v\rangle
+=\alpha\|(I-P)v\|^2.
+\]
+又由均值恒等式、三角不等式及 Cauchy--Schwarz，
+\begin{align*}
+\gamma((I-P)v)
+&=\alpha^{-1}\gamma(\mathbb E Q_\omega v)\\
+&\le\alpha^{-1}\mathbb E\gamma(Q_\omega v)\\
+&\le\alpha^{-1}\sqrt B\,\mathbb E\|Q_\omega v\|\\
+&\le\sqrt{B/\alpha}\,\|(I-P)v\|.
+\end{align*}
+所以
+\begin{align*}
+\gamma(v)
+&\le\sqrt D\,\|Pv\|+
+\sqrt{B/\alpha}\,\|(I-P)v\|\\
+&\le\sqrt{D+B/\alpha}\,
+\sqrt{\|Pv\|^2+\|(I-P)v\|^2}
+=\sqrt{D+B/\alpha}\,\|v\|.
+\end{align*}
+平方即得结论。
+\end{proof}
+
+\paragraph{平衡乘积原子的增殖因子一般确实是 $2$。}
+设 $U=U_1\otimes\cdots\otimes U_k$ 为 Hermitian 酉，$U^2=I$。
+对于沿 $S$ 的乘积原子 $a$，
+\[
+Q a=\frac{I-U}{2}a=\frac12a-\frac12Ua
+\]
+沿同一个 $S$ 有至多两项乘积分解，故 $\kappa\le2$。
+此上界不能一般改为 $1$：在每个 party 的一个二维子空间中取
+\[
+a=|+\rangle^{\otimes k},\qquad U=Z^{\otimes k}.
+\]
+则
+\[
+Qa=\frac12\bigl(|+\rangle^{\otimes k}-|-\rangle^{\otimes k}\bigr)
+\]
+沿每个非平凡二分切分的 Schmidt 秩均为 $2$。
+因此它的平衡原子秩恰为 $2$。
+若以项数为归纳参数，删除后的预算为 $2(t-s)$；
+要严格小于 $t$，必须删除 $s>t/2$ 项。
+稳定子原子的 $\kappa=1$ 小块递推因此不能不计代价地搬到本题。
+这不排除追踪更精细资源的加权归纳，但相应资源必须单独定义和证明闭合。
+
+\subsection{两个几乎平行的平衡原子，也可能没有廉价的共同乘积支撑}
+
+以下构造同时检查全部允许的平衡切分。
+它反驳的是一个具体合并接口，未反驳图目标的联合 Gram 猜想。
+
+\begin{lemma}[接近真空且所有切分满秩的状态]
+\label{lem:near-vacuum-full-rank}
+设 $d$ 为素数幂，$d\ge2\ell$。
+在 $(\mathbb C^d)^{\otimes2\ell}$ 中，对任意 $\varepsilon>0$，
+存在单位向量 $\varphi_\varepsilon$，其标准基系数非负，且
+\[
+\operatorname{SR}_{R}(\varphi_\varepsilon)
+=d^{\min(|R|,2\ell-|R|)}\quad\text{对所有 }R\subseteq[2\ell],
+\]
+并满足
+\[
+\langle0^{2\ell}|\varphi_\varepsilon\rangle
+\ge(1+\varepsilon^2)^{-1/2}.
+\]
+\end{lemma}
+\begin{proof}
+在有限域 $\mathbb F_d$ 中选 $2\ell$ 个互异点 $t_1,\ldots,t_{2\ell}$，
+使用评价码
+\[
+\mathcal C=
+\{(p(t_1),\ldots,p(t_{2\ell})):
+p\in\mathbb F_d[x],\ \deg p<\ell\},\qquad |\mathcal C|=d^\ell.
+\]
+记
+\[
+W=d^{-\ell/2}\sum_{c\in\mathcal C}|c\rangle,
+\qquad
+\varphi_\varepsilon=
+\frac{|0^{2\ell}\rangle+\varepsilon W}
+{\sqrt{1+2\varepsilon d^{-\ell/2}+\varepsilon^2}}.
+\]
+由插值，向任意 $s\le\ell$ 个坐标的投影为满射，
+每个纤维有 $d^{\ell-s}$ 个码字；
+向任意至少 $\ell$ 个坐标的投影为单射。
+因此在 $R|R^c$ 展平中，$|R|=s\le\ell$ 时，
+所有 $d^s$ 行都非零，而且行支撑两两不交。
+真空项只增加零行零列交叉位置的正系数，不改变支撑不交性，
+因为在 $R^c$ 上全零的码字只能是零多项式。
+所有行仍然独立，故秩为 $d^s$。
+交换两侧即覆盖 $s>\ell$。
+
+令 $a=d^{-\ell/2}$。真空振幅的平方为
+\[
+\frac{(1+\varepsilon a)^2}{1+2\varepsilon a+\varepsilon^2}
+=1-\frac{\varepsilon^2(1-a^2)}{1+2\varepsilon a+\varepsilon^2}
+\ge\frac1{1+\varepsilon^2}.
+\]
+\end{proof}
+
+\begin{theorem}[高重叠原子的全平衡切分合并障碍]
+\label{thm:high-overlap-merger-obstruction}
+令 $k=4\ell$，每个 party 的维数为素数幂 $d\ge2\ell$。
+对任意 $\varepsilon>0$，存在两个单位平衡原子 $u,v$，满足
+\[
+|\langle u,v\rangle|\ge(1+\varepsilon^2)^{-2},
+\]
+但对每个 $S\in\mathcal B$，任何包含 $u,v$ 的单切分乘积支撑
+$A_S\otimes B_{S^c}$ 都必须满足
+\[
+\boxed{\dim A_S\ge d^{k/4},\quad
+\dim B_{S^c}\ge d^{k/4},\quad
+\dim(A_S\otimes B_{S^c})\ge d^{k/2}.}
+\]
+\end{theorem}
+\begin{proof}
+将 parties 等分成四块 $C_1,C_2,C_3,C_4$，各含 $\ell$ 个。
+使用引理 \ref{lem:near-vacuum-full-rank} 中同一状态，定义
+\[
+u=\varphi_\varepsilon^{C_1C_2}\otimes
+\varphi_\varepsilon^{C_3C_4},\qquad
+v=\varphi_\varepsilon^{C_1C_3}\otimes
+\varphi_\varepsilon^{C_2C_4}.
+\]
+它们分别沿两个二等分切分秩一。
+记 $\nu=\langle0^{2\ell}|\varphi_\varepsilon\rangle$。
+所有系数非负，仅取共同真空位置就有
+\[
+\langle u,v\rangle\ge\nu^4\ge(1+\varepsilon^2)^{-2}.
+\]
+
+任取允许的 $S$，记
+\[
+a=|S\cap C_1|,\quad b'=|S\cap C_2|,\quad
+c=|S\cap C_3|,\quad e=|S\cap C_4|.
+\]
+它们属于 $[0,\ell]$，总和 $q=|S|\in[4\ell/3,8\ell/3]$。
+张量积的展平秩相乘，故
+\begin{align*}
+\operatorname{SR}_S(u)&=d^{D_u},&
+D_u&=\min(a+b',2\ell-a-b')+
+\min(c+e,2\ell-c-e),\\
+\operatorname{SR}_S(v)&=d^{D_v},&
+D_v&=\min(a+c,2\ell-a-c)+
+\min(b'+e,2\ell-b'-e).
+\end{align*}
+下面证明 $\max(D_u,D_v)\ge\ell$。
+
+若 $a+b'$ 与 $c+e$ 同时不超过 $\ell$，则 $D_u=q>\ell$；
+若同时至少为 $\ell$，则 $D_u=4\ell-q>\ell$。
+所以 $D_u<\ell$ 迫使两者处于 $\ell$ 的不同两侧，且
+\[
+|a+b'-c-e|>\ell.
+\]
+同理 $D_v<\ell$ 迫使
+$|a+c-b'-e|>\ell$。
+若这两个差同号，其半和迫使 $|a-e|>\ell$；
+若异号，其半差迫使 $|b'-c|>\ell$。
+两种情况都与各计数属于 $[0,\ell]$ 矛盾。
+所以至少一个秩达到 $d^\ell$。
+
+任何 $w\in A_S\otimes B_{S^c}$ 在 $S|S^c$ 上的 Schmidt 秩
+至多 $\min(\dim A_S,\dim B_{S^c})$。
+应用于 $u,v$ 中秩较大的一个，即得所需两侧维数和总维数下界。
+\end{proof}
+
+\paragraph{对本题格式的核算。}
+取 $n$ 为素数幂，$d=n^2$，$k=4\ell=\Theta(\log n)$。
+这与原模型每个完整边 party 的维数相同，而且 $d\ge2\ell$ 自动成立。
+原来的两个支撑均为一维，投影乘积范数等于
+$\|P_uP_v\|=|\langle u,v\rangle|$，可任意接近 $1$；
+但合并为任意一个平衡切分下的两侧乘积支撑，最低总维数仍为
+\[
+\boxed{d^{k/2}=n^k.}
+\]
+按主问题真实的两侧预算 $\dim A,\dim B\le p$ 计费，
+该单块合并至少需要 $p\ge d^{k/4}=n^{k/2}$，
+而原来的两块预算之和仅为 $2$。
+固定任意重叠下界 $\eta_0<1$，取足够小的固定 $\varepsilon$ 即可。
+因此不存在只依赖 $k$ 与固定重叠下界、而与局部维数无关的
+这类合并维数界；在当前窗口中，允许的次 $\exp(k\log n)$ 损失也不足以吸收它。
+
+线性空间 $\operatorname{span}\{u,v\}$ 当然只有二维。
+障碍在于它一般不是一个单切分乘积支撑，也没有因此自动获得低成本原子正交基或删除闭合性。
+本定理不排除寻找更大的空间类别，容许混合切分原子基、加权资源，
+或者只对图目标相关的方向进行合并。
+
+\subsection{附带推论：所有平衡展平都很大，而真实项数仍为二}
+
+\begin{corollary}[全切分展平秩并不控制混合切分项数]
+\label{cor:two-atoms-large-all-flattenings}
+在上一构造中取正有理数 $\varepsilon$，令
+\[
+F=u+\pi v.
+\]
+则
+\[
+\boxed{
+\operatorname{bpr}_{\mathcal B}(F)=2,
+\qquad
+\min_{S\in\mathcal B}\operatorname{SR}_S(F)\ge d^{k/4}.
+}
+\]
+在 $d=n^2$ 时，后者为 $n^{k/2}$。
+\end{corollary}
+\begin{proof}
+$u,v$ 的所有坐标均为代数数。
+固定 $S$，令
+$R_S=\max(\operatorname{SR}_S(u),\operatorname{SR}_S(v))$。
+在达到该秩的矩阵中选一个非零 $R_S$ 阶子式。
+同样位置在 $\operatorname{Flat}_S(u+t v)$ 中的行列式
+是一个系数均为代数数的非零多项式：
+若选自 $u$，常数项非零；若选自 $v$，最高次系数非零。
+由于 $\pi$ 为超越数，该子式在 $t=\pi$ 时非零。
+这同时适用于全部有限多个平衡切分，因此
+\[
+\operatorname{SR}_S(F)\ge R_S\ge d^{k/4}.
+\]
+给定表达式提供平衡秩至多 $2$；
+若平衡秩为 $1$，某个允许切分的展平秩便应为 $1$，与上式矛盾。
+\end{proof}
+
+这个推论只针对秩，不针对均匀谱。
+它的目标可接近真空，绝非具有所有平衡切分平坦 Schmidt 谱的扩张图目标。
+因此它不能否定目标相关的联合不等式；它排除的是把
+``每个切分都大'' 直接当成 ``少量交叉切分无法共同生成'' 的替代论证。
+
+\paragraph{本节结论的准确范围。}
+已闭合的是两条具体迁移成本：随机整块删除的原子增殖成本，以及高重叠合并的支持维数成本。
+主问题所需的目标相关联合 Gram 不等式仍未证明。
+新的有效入口应同时提供能容纳交叉切分的可控空间类别、
+在其中闭合的删除或正规化操作，以及满足 $C(k)r^{o(k)}$ 的总成本。
+仅引入一种新的谱、原子范数或高重叠聚类规则，还不足以越过上述两道成本。

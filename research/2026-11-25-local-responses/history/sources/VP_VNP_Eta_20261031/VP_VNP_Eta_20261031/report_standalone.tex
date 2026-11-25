@@ -1,0 +1,2487 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,longtable,array,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{fancyhdr}
+\hypersetup{pdftitle={Completion Costs of Permanent Responses},
+ pdfauthor={Research synthesis and explicit derivations},
+ pdfsubject={Eta completion costs and parameterized algebraic complexity},
+ pdfkeywords={VP,VNP,permanent,eta,permutation designs,VFPT}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Completion costs of permanent responses}
+\fancyhead[R]{\small 31 October 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=3pt,topsep=5pt}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\K}{\mathbb K}
+\newcommand{\N}{\mathbb N}
+\newcommand{\D}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\VP}{\mathrm{VP}}
+\newcommand{\VNP}{\mathrm{VNP}}
+\newcommand{\VFPT}{\mathrm{VFPT}}
+\newcommand{\VW}{\mathrm{VW}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\size}{\operatorname{size}}
+\newcommand{\Id}{\operatorname{id}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\one}{\mathbf 1}
+\title{Completion Costs of Permanent Responses\\[4pt]
+\large Exact reductions for $\eta(n,k)$, spectral completions,\\
+and a parameterized complexity classification}
+\author{Research synthesis and fully specified derivations}
+\date{31 October 2026}
+\begin{document}
+\maketitle
+
+% BEGIN sections/00_overview
+\begin{abstract}
+For a polynomial $p$, let $\nu(p)$ be the least number of auxiliary
+variables in a locally regular cubic critical-value realization. Let
+$\eta(n,k)$ minimize this cost among homogeneous polynomials of degree one
+in every row and every column whose derivatives through order $k$ agree
+with $\per_n$ on all matrices of rank at most one. We prove an exact
+parameterized classification:
+\[
+ \exists f,C\ \forall n,k:\quad \eta(n,k)\le f(k)n^C
+ \quad\Longleftrightarrow\quad \VFPT=\VW[1].
+\]
+Here the classes and the function $f$ are nonuniform, in the sense of
+Bl\"aser--Engels. The forward implication identifies the forced response
+polynomials as the generating polynomials $R_{n,h}$ of all $h$-edge
+bipartite matchings and proves the exact cost transfer
+$\nu(R_{n,h})\le(h+1)\eta(n,k)$ for $h\le k$. The reverse implication
+constructs signed permutation designs by an explicit polynomial in the
+transposition Laplacian. Its degree is at most $(k^3+2k)/3$, so only
+permutations moving a parameter-bounded number of points occur. Their
+cycle-type generating polynomials reduce to parameterized clique, with
+explicit polynomial-cost removal of diagonal denominators.
+
+We also prove the pointwise reductions
+\[
+ \nu(\per_k)\le\eta(n,k),\qquad
+ \nu(\per_n)\le2^{n-k-1}\eta(n,k),
+\]
+including the local-regularity issue in affine specialization. The latter
+recovery uses an optimal number of queries in a precisely stated
+diagonal-evaluation model. A sharp propagation theorem determines exactly
+which higher-rank vanishing orders are forced by the original rank-one
+responses; products of determinants attain the boundary.
+
+These are reductions and a complexity classification. No unconditional
+superpolynomial lower bound on $\eta(n,\lceil\log_2n\rceil)$, and no
+separation of VP from VNP, is established. Known representation-theoretic
+and geometric ingredients are explicitly attributed; independently
+reconstructed consequences are not claimed to have publication priority.
+\end{abstract}
+
+\section*{What is closed in this round}
+\addcontentsline{toc}{section}{What is closed in this round}
+
+The preceding round established that fixed-order rank-one responses admit
+one polynomial-size completion. It also identified the last two windows:
+$\HH_{n,n-2}=\per_n+\C\det_n$ and
+$\HH_{n,n-1}=\{\per_n\}$. The unresolved issue was whether a growing
+response window forces the cost of \emph{every} completion to grow beyond
+polynomial auxiliary size.
+
+This report gives that issue a precise parameterized interpretation.
+The exponent of $n$ in a bound $f(k)n^C$ is required to be independent of
+$k$. This is substantially stronger than the already established
+$n^{O(k)}$ bound for each fixed $k$. The completed equivalence identifies
+exactly the known algebraic counting class associated with the stronger
+requirement. It does not decide whether the requirement holds.
+
+For the specified logarithmic window, we prove the one-way consequence
+\[
+ \eta(n,\lceil\log_2n\rceil)\le n^{O(1)}
+ \quad\Longrightarrow\quad
+ \size(R_{N,h})\le 2^{O(h)}(N+1)^{O(1)}.
+\]
+In particular, such a completion bound collapses $\VFPT$ and $\VW[1]$.
+The converse is not proved for this specified window. The converse
+classification guarantees only some sufficiently slowly growing window,
+which need not be computable in the nonuniform model.
+
+\subsection*{Notation and conventions}
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.20\textwidth}
+                >{\raggedright\arraybackslash}p{0.72\textwidth}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$n$, $X=(X_{ij})$ & Matrix size and an $n\times n$ matrix of independent variables.\\
+$k$ & Response order, normally $0\le k\le n-1$.\\
+$\D_n$ & Span of the permutation monomials $\prod_iX_{i,\sigma(i)}$.\\
+$\HH_{n,k}$ & The affine space of admissible common completions.\\
+$M$, $\nu(p)$ & Auxiliary dimension of a regular cubic realization, and its minimum.\\
+$\eta(n,k)$ & $\min\{\nu(g):g\in\HH_{n,k}\}$.\\
+$J_n$ & The all-one matrix; it has rank one.\\
+$R_{n,h}$ & Sum of the monomials of \emph{all} $h$-edge bipartite matchings.\\
+$R(n,k)$ & Rank of the partial-matching incidence matrix; not the polynomial $R_{n,k}$.\\
+$m=n-k$ & Number of rows collapsed together in the recovery formula.\\
+$b=n-k-1$ & Number of determinant factors in the kernel generators.\\
+$D_k=(k^3+2k)/3$ & A degree bound for the explicit spectral filter.\\
+$\size(p)$ & Division-free arithmetic circuit size, with field constants of unit cost.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We work over $\C$ unless another field is explicitly specified. All
+circuits are nonuniform. A choice of complex constants does not assert
+an algorithm for finding them or a bound on their bit descriptions.
+Taylor coefficients use $[t^h]F(a+t)=F^{(h)}(a)/h!$.
+
+The phrase ``degree one in every row and every column'' is essential:
+the admissible outputs are exactly $\D_n$, homogeneous of degree $n$.
+Merely being multilinear without this degree requirement defines a
+different completion problem.
+
+\subsection*{Reading map and proof status}
+
+The matching-response and classification section is the main new
+interface with the lower-bound question. The representation section
+supplies its spectral construction and carefully distinguishes standard
+facts from their use here. The geometric recovery section gives exact
+costs and sharpness statements. The last section calibrates these facts
+against easy determinant circuits and states the remaining target.
+
+\begin{center}
+\begin{tabular}{p{0.48\textwidth}p{0.44\textwidth}}
+\toprule
+Statement & Status\\
+\midrule
+Matching-response cost transfer; parameterized classification & Proved here from stated standard inputs.\\
+Specht decomposition of the response space & Established in the permutation-design literature; reconstructed with attribution.\\
+Matching and clique parameterized completeness & External established theorem of Bl\"aser--Engels, with the exact model stated.\\
+Spectral signed completion; cycle-type cost transfer & Explicit construction and full derivation.\\
+Polarization recovery and sharp rank propagation & Full derivations; Waring and prolongation antecedents attributed.\\
+Superpolynomial logarithmic-window lower bound & Not proved.\\
+VP versus VNP separation & Not proved.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+% END sections/00_overview
+
+\begingroup
+\small\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\newpage
+
+% BEGIN sections/01_model_reductions
+\section{The completion problem and exact reductions}
+\label{sec:model}
+
+Unless a field is explicitly displayed, we work over \(\C\), with
+arbitrary field constants and nonuniform arithmetic circuits. Circuit
+size counts arithmetic gates; it does not measure coefficient bit
+length. The degree of an output is always a separate parameter.
+
+For an \(n\times n\) matrix of variables \(X=(X_{ij})\), put
+\[
+ x_\sigma=\prod_{i=1}^n X_{i,\sigma(i)},\qquad
+ \D_n=\Span_{\C}\{x_\sigma:\sigma\in S_n\},\qquad
+ \per_n=\sum_{\sigma\in S_n}x_\sigma.
+\]
+Thus \(\D_n\) consists of polynomials of degree exactly one in every
+row and every column. This is stronger than merely being at most
+multilinear in each row and column: lower-degree terms are not
+included.
+
+\begin{definition}[Regular cubic critical-value complexity]
+\label{def:nu}
+A realization of \(p(Z)\in\C[Z_1,\ldots,Z_N]\) uses an action
+\(A(Z,Y)\) of total degree at most three, with \(Y\in\C^M\), and a
+point \(y_0\) such that
+\[
+ A_Y(0,y_0)=0,\qquad A_{YY}(0,y_0)\in\mathrm{GL}_M(\C).
+\]
+The unique formal implicit branch \(y(Z)\), based at \(y_0\), must
+satisfy
+\[
+ A_Y(Z,y(Z))=0,\qquad A(Z,y(Z))=p(Z).
+\]
+The smallest possible \(M\) is denoted by \(\nu(p)\).
+\end{definition}
+
+The implicit states need not be polynomial. The output must be
+polynomial, and regularity is initially required only at external
+zero. In particular, replacing an external variable by a nonzero
+constant requires a justification.
+
+\begin{definition}[Response completions]
+\label{def:eta}
+For \(0\le k\le n\), let \(\HH_{n,k}\subseteq\D_n\) be the set of
+polynomials whose ordinary partial derivatives of every order at most
+\(k\) agree with those of \(\per_n\) at every matrix of rank at most
+one. Define
+\[
+ \eta(n,k)=\min_{g\in\HH_{n,k}}\nu(g).
+\]
+For an injection \(\tau:I\hookrightarrow[n]\), write
+\(|\tau|=|I|\), \(\sigma\supset\tau\) when
+\(\sigma(i)=\tau(i)\) for every \(i\in I\), and
+\(\partial_\tau=\prod_{i\in I}\partial/\partial X_{i,\tau(i)}\).
+\end{definition}
+
+\begin{proposition}[Exact marginal description]
+\label{prop:marginals}
+For \(g=\sum_\sigma w_\sigma x_\sigma\), the following are equivalent:
+\begin{enumerate}
+\item \(g\in\HH_{n,k}\);
+\item for every injection \(\tau\) with \(|\tau|=h\le k\),
+\begin{equation}\label{eq:marginals}
+ \sum_{\sigma\supset\tau}w_\sigma=(n-h)!;
+\end{equation}
+\item equation~\eqref{eq:marginals} holds for every injection of size
+exactly \(k\).
+\end{enumerate}
+The weights may be complex and need not be nonnegative.
+\end{proposition}
+\begin{proof}
+For a rank-one matrix \(uv^{\mathsf T}\), direct differentiation gives
+\begin{equation}\label{eq:rankone-derivative}
+ \partial_\tau g(uv^{\mathsf T})
+ =\left(\sum_{\sigma\supset\tau}w_\sigma\right)
+   \prod_{i\notin I}u_i
+   \prod_{j\notin\tau(I)}v_j.
+\end{equation}
+The analogous coefficient for the permanent is \((n-h)!\).
+Derivatives that repeat a variable, a row, or a column vanish on every
+polynomial in \(\D_n\). Consequently \eqref{eq:marginals} gives all
+the derivative identities, including at rank zero. Conversely,
+evaluate \eqref{eq:rankone-derivative} at the all-one matrix to recover
+each marginal.
+
+To obtain a size-\(h\) marginal from size-\(k\) marginals, fix a
+\(k\)-element row set containing \(I\), and sum over all injections on
+that row set extending \(\tau\). Every permutation extending
+\(\tau\) occurs exactly once. There are
+\((n-h)!/(n-k)!\) such extensions, and each has marginal
+\((n-k)!\). Their sum is \((n-h)!\).
+\end{proof}
+
+In particular \(\HH_{n,k+1}\subseteq\HH_{n,k}\), so \(\eta(n,k)\)
+is nondecreasing in \(k\). Since an \((n-1)\)-matching has a unique
+permutation completion,
+\[
+ \HH_{n,n-1}=\HH_{n,n}=\{\per_n\}.
+\]
+
+\subsection{Why the auxiliary cost remains a general circuit cost}
+
+We recall the cost comparison, including the source of its degree
+dependence. This prevents later geometric constraints from being
+mistaken for bounds on a more restricted linear-state model.
+
+\begin{proposition}[Circuit simulations]
+\label{prop:circuit-simulation}
+A division-free \(s\)-gate arithmetic circuit for \(p\) gives
+\(\nu(p)\le2s\). Conversely, if \(p\) has \(N\) variables, degree at
+most \(d\), and \(\nu(p)\le M\), then
+\begin{equation}\label{eq:circuit-simulation}
+ \size(p)=O\bigl((N+M+1)^4(d+1)^2\bigr).
+\end{equation}
+Consequently, for polynomially bounded numbers of variables and
+degrees, polynomial auxiliary size is equivalent to membership in
+\(\VP\).
+\end{proposition}
+\begin{proof}
+Order the circuit gates as \(z_i=f_i(Z,z_{<i})\), where every
+\(f_i\) is affine or the product of two earlier wires. Introduce
+states \(z_i\) and multipliers \(\lambda_i\), and set
+\[
+ A=z_s+\sum_{i=1}^s\lambda_i\bigl(z_i-f_i(Z,z_{<i})\bigr).
+\]
+This action has degree at most three. The multiplier equations impose
+all gate relations. If
+\(J=\partial(z-f)/\partial z\), then \(J\) is unit triangular, and
+the other equations determine
+\(\lambda=-J^{-\mathsf T}e_s\). The auxiliary Hessian is
+\[
+ \begin{pmatrix}B&J^{\mathsf T}\\J&0\end{pmatrix}.
+\]
+It is invertible: a vector \((u,v)\) in its kernel has \(Ju=0\),
+then \(u=0\), and finally \(J^{\mathsf T}v=0\). The critical value
+is the circuit output. This construction is regular at every input.
+
+For the converse, write \(Y=y_0+u\). The stationarity equation has
+the form
+\[
+ Hu+EZ+Q(Z,u)=0,
+\]
+where \(H\) is an invertible constant matrix and \(Q\) is homogeneous
+quadratic in its joint arguments. Substitute \(Z\mapsto tZ\) and
+compute \(u(t)=\sum_{j=1}^d u_j(Z)t^j\) modulo \(t^{d+1}\):
+\[
+ u_1=-H^{-1}EZ,\qquad
+ u_j=-H^{-1}[t^j]Q(tZ,u(t))\quad(j\ge2).
+\]
+Every factor in a quadratic term has positive \(t\)-order, so the
+right side at step \(j\) uses only previously computed coefficients.
+There are \(O(M(N+M+1)^2)\) quadratic coefficient entries. Dense
+matrix operations and truncated convolutions, followed by evaluation
+of \(A(tZ,y_0+u(t))\), fit within the conservative bound
+\eqref{eq:circuit-simulation}. Its coefficients are exactly those of
+\(p(tZ)\); the degree promise permits their sum to recover \(p(Z)\).
+All inversions used here are inversions of fixed field constants.
+\end{proof}
+
+We will repeatedly use three elementary properties:
+\begin{equation}\label{eq:nu-elementary}
+ \nu(p(LZ))\le\nu(p),\qquad
+ \nu(cp)=\nu(p)\ (c\ne0),\qquad
+ \nu(p+q)\le\nu(p)+\nu(q).
+\end{equation}
+The first follows by substituting into the action and retaining its
+regular basepoint. For the second, multiply the action by \(c\) and
+then use \(c^{-1}\) for the reverse inequality. For the third, add
+actions with disjoint state variables; the auxiliary Hessian becomes
+block diagonal. Invertible linear changes of the external variables
+therefore preserve \(\nu\) exactly.
+
+\subsection{Repairing the basepoint in affine projections}
+
+\begin{theorem}[Homogeneous affine specialization]
+\label{thm:homogeneous-affine}
+If \(p\) is homogeneous of degree \(d\) over \(\C\), then every
+affine substitution satisfies
+\begin{equation}\label{eq:homogeneous-affine}
+ \boxed{\nu\bigl(p(LZ+a)\bigr)\le\nu(p).}
+\end{equation}
+The conclusion is nonuniform: arbitrary complex constants in the
+new action and its regular basepoint are permitted.
+\end{theorem}
+\begin{proof}
+Let \(A(X,Y)\) be a realizing action with \(M\) states. The
+holomorphic implicit-function theorem supplies a convergent branch
+\(y(X)\) on a neighborhood \(U\) of zero. Its Taylor series is the
+specified formal branch. Hence its critical value is \(p(X)\) on
+\(U\), since the two holomorphic functions have identical Taylor
+series. Shrink \(U\) so that the auxiliary Hessian remains invertible.
+
+Choose a nonzero scalar \(c\) sufficiently small that \(ca\in U\).
+Define
+\[
+ B(Z,Y)=c^{-d}A\bigl(c(LZ+a),Y\bigr).
+\]
+At \(Z=0\), take the state \(y(ca)\). Its auxiliary Hessian is
+\(c^{-d}A_{YY}(ca,y(ca))\), which is invertible. Near zero, the
+critical value is
+\[
+ c^{-d}p\bigl(c(LZ+a)\bigr)=p(LZ+a)
+\]
+by homogeneity. Passing to Taylor series gives the required formal
+realization with the same \(M\) states.
+\end{proof}
+
+\begin{remark}[Algebraic formulation and scope]
+The same argument works over an algebraically closed field of
+characteristic zero without analytic convergence. Let \(V_0\) be the
+irreducible component of \(A_Y=0\) through the regular point
+\((0,y_0)\). Formal implicit-function uniqueness shows that
+\(A-p\) vanishes identically on \(V_0\). On the locus where
+\(\det A_{YY}\ne0\), projection to the external variables is
+\'{e}tale. Its restriction to the component is open, and its image
+contains zero. The inverse image of this open set along the ray
+\(t\mapsto ta\) contains a nonzero \(c\). A regular point above
+\(ca\) gives the same rescaled action. This proves existence; it
+does not bound the algorithmic or bit cost of finding the constants.
+Exact affine monotonicity for an arbitrary nonhomogeneous output is
+not asserted by this theorem.
+\end{remark}
+
+For comparison, a constructive repair with a degree factor is
+available without algebraic closure.
+
+\begin{proposition}[Field-general affine repair]
+\label{prop:affine-repair}
+Over a characteristic-zero field \(\K\), if \(\deg p\le d\) and
+\(\nu_{\K}(p)\le M\), then
+\[
+ \nu_{\K}\bigl(p(LZ+a)\bigr)\le(d+1)M.
+\]
+\end{proposition}
+\begin{proof}
+Use the algebra \(R=\K[t]/(t^{d+1})\) and the linear functional
+\(\lambda(\sum_{i=0}^d b_i t^i)=\sum_i b_i\). The pairing
+\((u,v)\mapsto\lambda(uv)\) is nondegenerate: its matrix in the
+power basis is anti-triangular with anti-diagonal entries one. Lift
+each state to \(Y(t)=\sum_{i=0}^dY_i t^i\) and take the scalar action
+\[
+ \widetilde A(Z,(Y_i))=\lambda A(LZ+ta,Y(t)).
+\]
+It still has total degree at most three. Nondegeneracy of the pairing
+makes its stationary equations equivalent to
+\(A_Y(LZ+ta,Y(t))=0\) in \(R\). At \(Z=0\), use the original
+formal state \(y(ta)\) truncated to \(R\). Its \(R\)-valued Hessian
+has invertible constant coefficient, so is invertible over \(R\).
+Composing that map with the nondegenerate pairing gives an invertible
+ordinary scalar Hessian on the \((d+1)M\) lifted states. The critical
+value is
+\[
+ \lambda p(LZ+ta)=p(LZ+a),
+\]
+because this polynomial in \(t\) has degree at most \(d\).
+Here \(\lambda\) is a linear functional on truncated representatives,
+not a ring homomorphism obtained by setting a nilpotent element to
+one.
+\end{proof}
+
+\subsection{Smaller permanents and the zero-window endpoint}
+
+\begin{theorem}[Every completion contains a smaller permanent]
+\label{thm:per-projection}
+For \(1\le h\le k\le n\),
+\begin{equation}\label{eq:per-projection-bound}
+ \boxed{\nu(\per_h)\le\eta(n,k)\le\nu(\per_n).}
+\end{equation}
+\end{theorem}
+\begin{proof}
+For \(g\in\HH_{n,k}\), insert an \(h\times h\) matrix of variables
+\(Z\) in its first \(h\) rows and columns, put zero in the rest of
+the first \(h\) rows, and put one in every entry of the other rows.
+The resulting polynomial is
+\begin{equation}\label{eq:per-projection}
+ g\!\left(\begin{array}{cc}
+ Z&0\\ \one&\one
+ \end{array}\right)=(n-h)!\per_h(Z).
+\end{equation}
+Indeed, for each permutation of the first \(h\) columns, the
+coefficient after summing its completions is its prescribed
+size-\(h\) marginal. Since \(g\) is homogeneous of degree \(n\),
+Theorem~\ref{thm:homogeneous-affine} applies to this affine
+specialization. Scalar invariance gives \(\nu(\per_h)\le\nu(g)\).
+The upper bound uses \(\per_n\) itself as a feasible completion.
+\end{proof}
+
+Over a general coefficient field, an explicit alternative replaces
+the lower all-one rows in \eqref{eq:per-projection} by all-\(t\) rows.
+The output becomes \((n-h)!t^{n-h}\per_h\). Taking the top coefficient
+over \(\K[t]/(t^{n-h+1})\), with the same nondegenerate-pairing
+argument, gives
+\(\nu_{\K}(\per_h)\le(n-h+1)\eta_{\K}(n,k)\).
+The exact bound \eqref{eq:per-projection-bound} uses the homogeneous
+rescaling argument over \(\C\).
+
+\begin{proposition}[Exact zero-window calibration]
+\label{prop:eta-zero}
+If \(M_n(z)=z_1\cdots z_n\), then
+\[
+ \boxed{\eta(n,0)=\nu(M_n),\qquad
+        \eta(n,k)\ge\nu(M_n)\quad(0\le k\le n).}
+\]
+\end{proposition}
+\begin{proof}
+Every feasible \(g\) is nonzero, since its coefficient sum is
+\(n!\). Choose a permutation \(\sigma\) with \(w_\sigma\ne0\),
+and set all entries outside its permutation pattern to zero. Relabel
+the remaining entries as \(z_1,\ldots,z_n\). This homogeneous
+linear projection gives \(w_\sigma M_n\), so
+\(\nu(M_n)\le\nu(g)\). Conversely, \(n!x_{\Id}\) satisfies the
+zero-window constraint and has auxiliary cost \(\nu(M_n)\).
+\end{proof}
+
+This does not identify the exact auxiliary cost of the squarefree
+monomial. A lower bound for ordinary multiplication-gate complexity
+cannot be substituted for such an identification without a separate
+simulation theorem.
+
+\begin{corollary}[Every polynomially growing window reaches the
+VP--VNP question]
+\label{cor:polynomial-window}
+Let \(\kappa(n)\le n\), and suppose that
+\(\kappa(n)\ge n^\epsilon\) eventually for some fixed
+\(\epsilon>0\). Then
+\[
+ \eta(n,\kappa(n))\in n^{O(1)}
+ \quad\Longleftrightarrow\quad \VP=\VNP.
+\]
+In particular this holds for every fixed window
+\(\kappa(n)=\lceil n^\alpha\rceil\), \(0<\alpha\le1\).
+\end{corollary}
+\begin{proof}
+If \(\VP=\VNP\), the permanent has polynomial circuit size, hence
+polynomial auxiliary size, and is an admissible completion. For the
+converse, given \(m\), choose a sufficiently large
+\(n=O((m+1)^{1/\epsilon})\) so that \(\kappa(n)\ge m\).
+Theorem~\ref{thm:per-projection} gives
+\[
+ \nu(\per_m)\le\eta(n,\kappa(n))\in m^{O(1)}.
+\]
+Proposition~\ref{prop:circuit-simulation} then places the permanent
+family in \(\VP\). Its standard characteristic-zero
+\(\VNP\)-completeness~\cite{Valiant1979} yields \(\VP=\VNP\).
+\end{proof}
+
+For a logarithmic window, the same smaller-permanent reduction only
+gives an exponential bound after inverting the relation between
+\(m\) and \(n\). The next section's all-matching response retains
+the large ambient dimension and provides a more informative
+parameterized reduction in that regime.
+
+% END sections/01_model_reductions
+
+
+% BEGIN sections/02_matching_classification
+\section{The universal matching response and an exact parameterized classification}
+\label{sec:matching-classification}
+
+The marginal conditions defining $\HH_{n,k}$ prescribe a particular
+polynomial, rather than merely a collection of numerical derivative values.
+This polynomial is the generating polynomial of all small bipartite
+matchings. We first identify it, prove an exact auxiliary-state inequality,
+and then determine precisely what fixed-parameter tractability of $\eta$
+would mean. All arithmetic circuits in this section are nonuniform and have
+arbitrary complex constants.
+
+\subsection{Every completion generates the same matching polynomials}
+
+Let $J_n$ denote the $n\times n$ all-one matrix. For $0\le h\le n$, define
+the \emph{rook polynomial}
+\begin{equation}\label{eq:rook-definition}
+R_{n,h}(X)
+ =\sum_{\substack{I\subseteq[n],\ |I|=h\\
+                   \tau:I\hookrightarrow[n]}}
+     \prod_{i\in I}X_{i,\tau(i)}.
+\end{equation}
+Here $R_{n,0}=1$, and we set $R_{n,h}=0$ when $h>n$. Thus $R_{n,h}$
+is homogeneous of degree $h$ in $n^2$ variables. The sum ranges over
+\emph{all} choices of the $h$ rows and the $h$ columns. In particular,
+$R_{n,n}=\per_n$.
+
+\begin{theorem}[The universal response polynomial]\label{thm:rook-response}
+For every $g\in\HH_{n,k}$, every $0\le h\le k$, and every scalar $a$,
+\begin{equation}\label{eq:rook-response}
+ [t^h]g(aJ_n+tX)=a^{n-h}(n-h)!\,R_{n,h}(X).
+\end{equation}
+For $a\ne0$, all $R_{n,0},\ldots,R_{n,k}$ therefore have a shared
+arithmetic circuit of size
+\begin{equation}\label{eq:rook-joint-circuit}
+ O\bigl((k+1)^2(\size(g)+n^2)\bigr).
+\end{equation}
+No positivity, centrality, or sparsity assumption on the coefficients
+of $g$ is required.
+\end{theorem}
+\begin{proof}
+Write $g(X)=\sum_{\sigma\in S_n}w_\sigma\prod_iX_{i,\sigma(i)}$.
+Expanding one factor at a time gives
+\begin{align*}
+g(aJ_n+tX)
+ &=\sum_{\sigma\in S_n}w_\sigma
+       \prod_{i=1}^n(a+tX_{i,\sigma(i)})\\
+ &=\sum_{h=0}^n a^{n-h}t^h
+       \sum_{\substack{\tau:I\hookrightarrow[n]\\|I|=h}}
+       \left(\sum_{\sigma\supseteq\tau}w_\sigma\right)
+       \prod_{i\in I}X_{i,\tau(i)}.
+\end{align*}
+For $h\le k$, the inner coefficient is $(n-h)!$ by the defining
+marginal equation. This proves \eqref{eq:rook-response}, including its
+normalization.
+
+For the circuit statement, evaluate a circuit for $g$ over
+$\C[X][t]/(t^{k+1})$, replacing each input $X_{ij}$ by $a+tX_{ij}$.
+Represent every intermediate value by its $k+1$ coefficients. Addition
+is componentwise, and multiplication uses
+\[
+ (uv)_j=\sum_{i=0}^j u_i v_{j-i},\qquad 0\le j\le k.
+\]
+This requires $O((k+1)^2)$ scalar operations per multiplication gate,
+and $O(k+1)$ per addition gate. All output coefficients are obtained
+from the same computation. Division by the nonzero constants
+$a^{n-h}(n-h)!$ completes the construction.
+\end{proof}
+
+The word ``all'' in \eqref{eq:rook-definition} matters. The rectangular
+permanent with a \emph{fixed} set of $h$ rows has an
+$O(nh2^h)$ circuit. Indeed, if $D_j(S)$ records the sum of matchings
+using exactly the rows $S\subseteq[h]$ among the first $j$ columns,
+then
+\[
+D_j(S)=D_{j-1}(S)+\sum_{i\in S}X_{ij}D_{j-1}(S\setminus\{i\}),
+\quad D_0(\varnothing)=1.
+\]
+There are $2^h$ states per column. This is the fixed-parameter
+tractability of rectangular permanents recorded in
+\cite[Theorem~5.4]{BE2019}. The polynomial $R_{n,h}$ additionally sums
+over the selected rows; its parameterized complexity is different.
+
+\begin{proposition}[The top response determines its whole prefix]
+\label{prop:rook-prefix}
+Let $D_J=\sum_{i,j=1}^n\partial/\partial X_{ij}$. Then
+\begin{equation}\label{eq:rook-derivative}
+D_JR_{n,h}=(n-h+1)^2R_{n,h-1}\qquad(1\le h\le n).
+\end{equation}
+More generally, for $0\le h\le k\le n$,
+\begin{equation}\label{eq:rook-prefix}
+[t^{k-h}]R_{n,k}(X+tJ_n)
+ =\binom{n-h}{k-h}^{\!2}(k-h)!\,R_{n,h}(X).
+\end{equation}
+Consequently a circuit for $R_{n,k}$ computes the entire prefix
+$R_{n,0},\ldots,R_{n,k}$ with a joint overhead of
+$O((k+1)^2)$, apart from input preparation.
+\end{proposition}
+\begin{proof}
+Fix a matching of size $h-1$. To extend it by one edge, independently
+choose an unused row and an unused column; there are
+$(n-h+1)^2$ choices. This proves \eqref{eq:rook-derivative} by comparing
+the coefficient of its monomial after differentiation.
+
+For \eqref{eq:rook-prefix}, fix a matching of size $h$ whose edges
+supply the $X$ factors. Choose $k-h$ of the remaining $n-h$ rows,
+$k-h$ of the remaining $n-h$ columns, and a bijection between them.
+There are $\binom{n-h}{k-h}^2(k-h)!$ possibilities. These edges supply
+the $t$ factors. The circuit claim follows by the same truncated
+convolution construction as in Theorem~\ref{thm:rook-response}.
+\end{proof}
+
+One can also package the joint prefix in one polynomial,
+\[
+ \mathcal R_{n,k}(X,s)=R_{n,k}(X+sJ_n).
+\]
+Both substitutions $X\mapsto X+sJ_n$ and $s\mapsto0$ preserve the
+external origin, so the elementary auxiliary monotonicity gives
+\[
+ \nu(\mathcal R_{n,k})=\nu(R_{n,k}).
+\]
+Every coefficient of this package is a specified nonzero scalar
+multiple of a member of the prefix, by \eqref{eq:rook-prefix}. The
+joint circuit bound above accounts for actually extracting all those
+coefficients. Thus one canonical polynomial captures the prescribed
+joint responses up to polynomial overhead, without adding independent
+derivative ranks. A global completion must realize these responses
+inside a polynomial of the prescribed double multidegree.
+
+\subsection{The complete response class on a rank-one chart}
+
+There is a complementary local description. Work on the open set
+where all entries in the first row and first column are nonzero. Put
+\[
+ u_i=X_{i1},\qquad v_j=\frac{X_{1j}}{X_{11}},\qquad
+ Z_{ij}=\frac{X_{ij}}{u_iv_j}-1,\qquad
+ B=\prod_i u_i\prod_jv_j.
+\]
+Then $Z_{1j}=Z_{i1}=0$, and
+$X=\diag(u)(J_n+Z)\diag(v)$. On this chart the rank-one ideal is
+generated by the $Z_{ij}$ for $i,j>1$. Double multidegree gives the
+exact identity
+\[
+ g(X)=B\,g(J_n+Z)\qquad(g\in\D_n).
+\]
+Combining it with \eqref{eq:rook-response} yields, for every completion,
+\begin{equation}\label{eq:local-response-class}
+ g(X)\equiv
+ B\sum_{h=0}^k(n-h)!R_{n,h}(Z)
+ \pmod{(Z_{ij}:i,j>1)^{k+1}}.
+\end{equation}
+Conversely this congruence implies that every derivative of
+$g-\per_n$ of order at most $k$ vanishes on the rank-one points in
+the chart. These points are Zariski dense in the rank-one variety;
+the derivatives are polynomials, so they vanish on the entire
+variety. Thus \eqref{eq:local-response-class}, within $\D_n$, is
+another exact description of $\HH_{n,k}$.
+
+The formula lives in a localized ring and includes rational
+coordinates. It describes the class of the responses, but it does
+not by itself supply a cheap global polynomial representative in
+$\D_n$. The explicit construction and complexity classification
+below address that additional requirement.
+
+\subsection{An exact inequality for regular cubic auxiliary size}
+
+The next result addresses local regularity explicitly. A realization
+regular at the origin need not be regular over the particular matrix
+$J_n$. We use a nonzero scalar multiple of $J_n$ lying in its original
+regular neighborhood.
+
+\begin{theorem}[Matching response costs at most one state copy per order]
+\label{thm:rook-state-bound}
+Over $\C$, for $0\le h\le k\le n$,
+\begin{equation}\label{eq:rook-state-bound}
+\boxed{\qquad
+\nu(R_{n,h})\le(h+1)\eta(n,k).
+\qquad}
+\end{equation}
+In particular, the inequality holds for every completion, including
+ones with arbitrary signed or complex coefficients.
+\end{theorem}
+\begin{proof}
+Take any $g\in\HH_{n,k}$ and any $M$-auxiliary regular cubic
+realization $A(X,Y)$ of $g$ at $(0,y_0)$. The complex analytic
+implicit-function theorem supplies a neighborhood $U$ of $0$ and an
+analytic branch $y(X)$ such that
+\[
+A_Y(X,y(X))=0,\qquad
+\det A_{YY}(X,y(X))\ne0\quad(X\in U),
+\]
+after shrinking $U$. Its Taylor series is the unique formal branch
+in the definition of the realization. Hence the analytic function
+$A(X,y(X))$ equals $g(X)$ on $U$: their convergent Taylor series agree.
+
+Choose a nonzero scalar $a$ sufficiently small that $aJ_n\in U$.
+Put
+\[
+y_a=y(aJ_n),\qquad H_a=A_{YY}(aJ_n,y_a)\in\mathrm{GL}_M(\C).
+\]
+Introduce $(h+1)M$ auxiliary variables, grouped as
+$Y_0,\ldots,Y_h\in\C^M$, and define
+\begin{equation}\label{eq:rook-scalarized-action}
+Y(t)=\sum_{j=0}^hY_jt^j,
+\qquad
+\mathcal A_h(X,Y_0,\ldots,Y_h)
+ =[t^h]A(aJ_n+tX,Y(t)).
+\end{equation}
+Here $t$ is a bookkeeping variable eliminated by coefficient
+extraction. Every original external or auxiliary coordinate has been
+replaced by an affine or linear expression in $X,Y_0,\ldots,Y_h$
+with coefficients in $\C[t]$. Thus $\mathcal A_h$ has total degree
+at most three in its actual external and auxiliary variables.
+
+For $0\le j\le h$, differentiating coefficientwise gives
+\begin{equation}\label{eq:rook-scalarized-equations}
+\frac{\partial\mathcal A_h}{\partial Y_j}
+ =[t^{h-j}]A_Y(aJ_n+tX,Y(t)).
+\end{equation}
+Therefore its stationary equations impose exactly the coefficients
+through order $h$ of the original equation $A_Y=0$ modulo
+$t^{h+1}$.
+
+At $X=0$ choose $Y_0=y_a$ and $Y_j=0$ for $j>0$. This is stationary.
+At that point its auxiliary Hessian has blocks
+\[
+(\mathcal A_h)_{Y_iY_j}
+ =\begin{cases}
+ H_a,&i+j=h,\\
+ 0,&i+j\ne h.
+ \end{cases}
+\]
+It is the tensor product of $H_a$ and the $(h+1)\times(h+1)$
+anti-diagonal identity matrix, and is invertible. The stationary
+solution is the coefficient vector of
+$y(aJ_n+tX)\bmod t^{h+1}$, by
+\eqref{eq:rook-scalarized-equations} and uniqueness. The critical
+value of \eqref{eq:rook-scalarized-action} is consequently
+\[
+[t^h]g(aJ_n+tX)
+ =a^{n-h}(n-h)!R_{n,h}(X).
+\]
+The scalar is nonzero. Multiplying the action by its reciprocal
+preserves its auxiliary dimension and regularity. We have proved
+$\nu(R_{n,h})\le(h+1)M$. Minimize first over realizations and then
+over $g\in\HH_{n,k}$.
+\end{proof}
+
+This proof does not assume regular continuation to an arbitrary
+external basepoint. The use of a small nonzero $a$ is sufficient
+because the marginal response identity has the exact scaling in
+\eqref{eq:rook-response}.
+
+Combining Theorem~\ref{thm:rook-state-bound} with the cubic-to-circuit
+simulation gives an absolute constant $C_0$ such that
+\begin{equation}\label{eq:rook-quantitative-circuit}
+\size(R_{n,h})
+ \le C_0\bigl(n^2+(h+1)\eta(n,k)+1\bigr)^4(h+1)^2.
+\end{equation}
+Equivalently, with $u_+=\max\{u,0\}$,
+\begin{equation}\label{eq:eta-rook-lower-transfer}
+\eta(n,k)\ge\frac1{h+1}
+\left(
+ \left(\frac{\size(R_{n,h})}{C_0(h+1)^2}\right)^{1/4}
+ -n^2-1
+\right)_+.
+\end{equation}
+These are necessary constraints on \emph{every} common completion.
+They transfer an unrestricted matching-polynomial lower bound into
+an $\eta$ lower bound; they do not themselves supply that missing
+lower bound.
+
+\subsection{The parameterized complexity input}
+
+For clarity, a parameterized polynomial family $(p_{n,k})$ belongs to
+$\VFPT$ if its circuit size is bounded by
+\[
+\size(p_{n,k})\le f(k)n^C
+\]
+for a fixed constant $C$ and an arbitrary function $f$. The exponent
+of $n$ is independent of $k$. In the nonuniform convention of
+\cite[Definition~4.7 and its footnote]{BE2019}, $f$ need not be
+computable.
+
+The class $\VW[1]$ is generated, under fixed-parameter arithmetic
+substitutions, by bounded-weight Boolean sums of polynomial-size,
+constant-depth arithmetic circuits of \emph{weft one}: every
+input-to-output path crosses at most one unbounded-fan-in gate.
+The reductions used below may also be fixed-parameter arithmetic
+oracle reductions. The class $\VFPT$ is closed under these
+reductions \cite[Definition~4.16 and Lemma~4.17]{BE2019}.
+
+\begin{proposition}[Direct membership of the matching family]
+\label{prop:rook-vw-membership}
+The family $(R_{n,k})$ belongs to $\VW[1]$.
+\end{proposition}
+\begin{proof}
+Let $E=[n]\times[n]$, and let $\mathcal C$ be the unordered pairs
+of distinct edges sharing a row or a column. Introduce one Boolean
+summation variable $e_a$ for each $a\in E$. Define
+\[
+F_n(X,e)=
+\prod_{a\in E}(1-e_a+e_aX_a)
+\prod_{\{a,b\}\in\mathcal C}(1-e_ae_b).
+\]
+On a Boolean vector $e$ of weight $k$, the second product is one
+exactly when the selected edges form a matching, and is zero
+otherwise. The first product is the product of the selected edge
+variables. Therefore
+\[
+R_{n,k}(X)=
+\sum_{\substack{e\in\{0,1\}^{n^2}\\|e|=k}}F_n(X,e).
+\]
+There are $n^2$ factors of the first kind and $O(n^3)$ of the second.
+Each factor uses bounded-fan-in, constant-size arithmetic, and a
+single unbounded product multiplies all factors. This is a
+constant-depth, weft-one circuit of polynomial size. Its degree is
+also polynomially bounded in $n$, as required in the definition.
+\end{proof}
+
+\begin{theorem}[Literature input: parameterized matching hardness]
+\label{thm:rook-known-hardness}
+Over characteristic zero, the bipartite matching family
+$(R_{n,k})$ is $\VW[1]$-hard under fixed-parameter arithmetic oracle
+reductions. Consequently
+\[
+(R_{n,k})\in\VFPT
+\quad\Longleftrightarrow\quad
+\VFPT=\VW[1].
+\]
+The parameterized vertex-and-edge-weighted clique polynomial is
+also $\VW[1]$-complete.
+\end{theorem}
+
+The hardness statements are established results, rather than new
+claims of this report. Bl\"aser--Engels prove clique completeness
+and the bipartite matching reduction in
+\cite[Theorem~7.22 and Section~8.1, Lemmas~8.6--8.7]{BE2019}.
+The matching reduction is also recorded explicitly in the proof
+overview of \cite[Section~1.2]{Cur2021}. It passes through colored
+bipartite matchings and then uses coefficient extraction and
+inclusion-exclusion to remove colors. We use this theorem as an
+external input; the new response reduction and all transformations
+that follow are proved explicitly here.
+
+The vertex-weighted matching convention in the original reduction is
+also covered by the present edge-only polynomial: substituting
+$X_{ij}=E_{ij}U_iV_j$ in $R_{n,k}$ attaches exactly one weight to each
+matched endpoint. Thus the vertex weights do not require a different
+hardness assumption.
+
+\subsection{Cycle-type completions from parameterized clique circuits}
+
+The spectral construction in Theorem~\ref{thm:spectral-filter}
+produces a central signed rational completion $G_{n,k}\in\HH_{n,k}$
+whose supported permutations move at most
+\begin{equation}\label{eq:spectral-moved-budget}
+2D_k,\qquad D_k=\frac{k^3+2k}{3},
+\end{equation}
+points. Centrality means that two permutations of the same cycle
+type receive the same coefficient. We now show why this gives the
+converse implication in the parameterized classification. Merely
+enumerating its supported permutations would not give this
+converse: there can be $n^{O(k^3)}$ of them.
+
+Let $\mu$ be a partition of $r$ all of whose parts are at least two.
+For $r\le n$, define the cycle-type polynomial
+\begin{equation}\label{eq:cycle-type-polynomial}
+F_{n,\mu}(X)=
+\sum_{\substack{\sigma\in S_n\\
+\text{nontrivial cycle type of }\sigma\text{ is }\mu}}
+\prod_{i=1}^nX_{i,\sigma(i)}.
+\end{equation}
+For the empty partition put $F_{n,\varnothing}=\prod_iX_{ii}$;
+for $r>n$ put $F_{n,\mu}=0$.
+
+\begin{lemma}[Injective cycle patterns and clique circuits]
+\label{lem:cycle-clique}
+If $\VFPT=\VW[1]$, there are a function $b(r)$ and a constant $C$
+independent of $r$ such that every $F_{n,\mu}$ with $|\mu|=r$ has
+a division-free circuit of size at most $b(r)n^C$.
+\end{lemma}
+\begin{proof}
+Fix a fixed-point-free permutation $\pi$ of $[r]$ with cycle type
+$\mu$. Write $d_i=X_{ii}$. Consider first the rational polynomial
+expression
+\begin{equation}\label{eq:cycle-injective-sum}
+Q_{n,\pi}(X)=
+\sum_{\phi:[r]\hookrightarrow[n]}
+\prod_{a=1}^r
+\frac{X_{\phi(a),\phi(\pi(a))}}{d_{\phi(a)}}.
+\end{equation}
+If $m_\ell$ is the number of parts of size $\ell$ in $\mu$, set
+\begin{equation}\label{eq:cycle-centralizer}
+z_\mu=\prod_{\ell\ge2}\ell^{m_\ell}m_\ell!.
+\end{equation}
+This is the size of the centralizer of $\pi$: a commuting
+permutation may rotate each cycle and may permute cycles of equal
+length. Each permutation of $[n]$ with nontrivial cycle type $\mu$
+arises from exactly $z_\mu$ injections $\phi$, since two such
+injections have the same induced permutation precisely when their
+relative relabeling centralizes $\pi$. Therefore
+\begin{equation}\label{eq:cycle-global-product}
+F_{n,\mu}(X)=\frac{\prod_{i=1}^nd_i}{z_\mu}\,Q_{n,\pi}(X).
+\end{equation}
+Although \eqref{eq:cycle-injective-sum} uses inverses, the right side
+of \eqref{eq:cycle-global-product} is a polynomial: in each summand
+the denominator cancels the diagonal factors on the selected
+vertices.
+
+We next obtain \eqref{eq:cycle-injective-sum} by a clique
+substitution. Use $rn$ vertices labeled $(a,i)$, where
+$a\in[r]$ is a color and $i\in[n]$. Give vertex $(a,i)$ weight
+$d_i^{-1}$. Give every edge within one color weight zero. For
+$a<b$, give the edge between $(a,i)$ and $(b,j)$ weight zero if
+$i=j$, and otherwise give it weight
+\begin{equation}\label{eq:cycle-clique-edge}
+X_{ij}^{\mathbf 1[\pi(a)=b]}
+X_{ji}^{\mathbf 1[\pi(b)=a]}.
+\end{equation}
+Thus an edge weight is $1$, one variable, or a product of two
+variables. An $r$-clique selects at most one vertex of each color;
+as there are exactly $r$ colors, it selects exactly one of each.
+The zero weights for $i=j$ force the selected indices to be
+distinct. Its vertex and edge weights multiply to exactly the
+summand indexed by the resulting injection $\phi$ in
+\eqref{eq:cycle-injective-sum}. For a two-cycle, its single
+between-color edge supplies both directed variables, as required.
+
+Under $\VFPT=\VW[1]$, the weighted clique polynomial on $rn$
+vertices with parameter $r$ has a circuit of size $b_0(r)(rn)^{C_0}$,
+where $C_0$ does not depend on $r$. The substitutions above, followed
+by \eqref{eq:cycle-global-product}, give a rational circuit of size
+$b_1(r)n^{C_1}$. Its only nonconstant divisions are the inverses
+$d_i^{-1}$.
+
+We eliminate those divisions explicitly. Introduce a bookkeeping
+variable $t$ and replace every diagonal variable by
+\[
+d_i\longmapsto 1+t(d_i-1).
+\]
+In the ring truncated modulo $t^{n+1}$, replace each inverse by
+\begin{equation}\label{eq:cycle-inverse-series}
+\bigl(1+t(d_i-1)\bigr)^{-1}
+ =\sum_{j=0}^{n}(-1)^j(d_i-1)^jt^j
+ \pmod{t^{n+1}}.
+\end{equation}
+The powers for all $n$ input inverses take $O(n^2)$ operations.
+Every later rational-circuit gate is now evaluated on coefficient
+vectors of length $n+1$. A multiplication costs $O(n^2)$ scalar
+operations. The resulting output agrees, modulo $t^{n+1}$, with
+$F_{n,\mu}$ after the same substitution.
+
+Every monomial of $F_{n,\mu}$ has exactly $n-r$ diagonal factors,
+so this output is in fact a polynomial in $t$ of degree at most
+$n-r\le n$. There is no discarded tail. Summing its coefficients
+evaluates $t=1$ and recovers $F_{n,\mu}$ exactly. The total size is
+at most $b_2(r)n^{C_1+2}$. Enlarging $b_2(r)$ covers the finitely
+many partitions of $r$, while the exponent remains independent of
+$r$. The empty partition and $r>n$ cases have immediate circuits.
+\end{proof}
+
+The distinction between a short sampler and this construction is
+substantive. The proof evaluates an injective-pattern sum using a
+parameterized clique circuit. A short procedure for sampling a
+permutation, or for approximating its low moments, does not perform
+that sum.
+
+\subsection{Exact classification of fixed-parameter completion costs}
+
+\begin{theorem}[Parameterized completion-cost classification]
+\label{thm:eta-fpt-classification}
+The following statements are equivalent:
+\begin{enumerate}
+\item There are a function $f:\N\to\N$ and a constant $C$ such that
+\[
+\eta(n,k)\le f(k)n^C\qquad(0\le k\le n).
+\]
+\item The bipartite matching family $(R_{n,k})$ belongs to $\VFPT$.
+\item $\VFPT=\VW[1]$.
+\end{enumerate}
+The function $f$ is allowed to be noncomputable, as in the standard
+nonuniform definition of $\VFPT$.
+\end{theorem}
+\begin{proof}
+Suppose the first statement holds. Theorem~\ref{thm:rook-state-bound}
+gives
+\[
+\nu(R_{n,k})\le(k+1)f(k)n^C.
+\]
+The circuit simulation uses $n^2$ external variables and degree
+$k$, and yields
+\[
+\size(R_{n,k})
+ \le C_0\bigl(n^2+(k+1)f(k)n^C+1\bigr)^4(k+1)^2
+ \le f_1(k)n^{C_1}
+\]
+for a constant $C_1$ independent of $k$. Thus the matching family
+is in $\VFPT$. The equivalence of the second and third statements
+is Theorem~\ref{thm:rook-known-hardness}.
+
+Now assume $\VFPT=\VW[1]$. The redundant case $k=n$ reduces to
+$k=n-1$, since $\HH_{n,n}=\HH_{n,n-1}=\{\per_n\}$; a bound for
+the latter is absorbed into $f(n)$. For $k\le n-1$, by
+Theorem~\ref{thm:spectral-filter}, choose its central signed
+completion $G_{n,k}\in\HH_{n,k}$ supported on permutations moving
+at most $2D_k=2(k^3+2k)/3$ points. Since its weights are constant
+on conjugacy classes, it has the expansion
+\begin{equation}\label{eq:spectral-cycle-expansion}
+G_{n,k}(X)
+ =\sum_{\substack{\mu\text{ has parts }\ge2\\
+                   |\mu|\le\min\{n,2D_k\}}}
+      a_{n,k,\mu}F_{n,\mu}(X),
+\end{equation}
+including the empty partition. The coefficients
+$a_{n,k,\mu}\in\Q$ are scalar constants. Their values may depend
+on $n$ and $k$, which is permitted in the model.
+
+Lemma~\ref{lem:cycle-clique} gives circuits for each term with size
+$b(|\mu|)n^{C_2}$, for a common exponent $C_2$. There are only a
+function of $k$ many partitions appearing in
+\eqref{eq:spectral-cycle-expansion}, because $|\mu|\le2D_k$.
+Absorb their number, their parameter-dependent costs, and the
+scalar multiplications into a function $f_2(k)$. This gives
+\[
+\size(G_{n,k})\le f_2(k)n^{C_2}.
+\]
+The circuit-to-cubic KKT construction uses at most twice as many
+auxiliaries. Hence $\eta(n,k)\le2f_2(k)n^{C_2}$, establishing the
+first statement.
+\end{proof}
+
+This theorem closes the fixed-parameter classification of the
+completion problem, conditional only on the explicitly cited
+standard completeness theorem. It does not decide the common
+value of the two sides: neither a fixed-parameter construction of
+all completions nor an unrestricted superpolynomial lower bound is
+proved here.
+
+\subsection{Growing windows and the specific logarithmic window}
+
+\begin{theorem}[Any growing window supplies a parameterized collapse]
+\label{thm:eta-growing-window}
+Let $\kappa:\N\to\N$ be nondecreasing and unbounded, with
+$0\le\kappa(n)\le n$. If
+\[
+\eta(n,\kappa(n))\le Cn^c
+\]
+for all sufficiently large $n$, then $\VFPT=\VW[1]$.
+For the particular choice $\kappa(n)=\lceil\log_2 n\rceil$, the
+assumption supplies the quantitative circuit bound
+\begin{equation}\label{eq:log-window-rook-bound}
+\size(R_{N,h})\le 2^{O(h)}(N+1)^{O(1)}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $n_0$ absorb the finitely many exceptional $n$. For an arbitrary
+parameter $h$, define
+\[
+m(h)=\min\{m:\kappa(m)\ge h\}.
+\]
+This exists because $\kappa$ is unbounded. Given $N\ge h$, set
+\[
+n=\max\{N,m(h),n_0\}.
+\]
+Monotonicity ensures $h\le\kappa(n)$. Put an $N\times N$ variable
+matrix $X$ in the upper-left block of an $n\times n$ matrix
+$X^{\uparrow}$ and set every other entry of $X^{\uparrow}$ to zero.
+These are \emph{direction} entries; the response basepoint in
+Theorem~\ref{thm:rook-response} remains $aJ_n$. Then
+\[
+R_{n,h}(X^{\uparrow})=R_{N,h}(X),
+\]
+since any matching using an edge outside that block has zero
+monomial. The state inequality and this origin-preserving
+specialization give
+\[
+\nu(R_{N,h})\le(h+1)\eta(n,\kappa(n))
+               \le C(h+1)n^c.
+\]
+Its circuit simulation uses $N^2$ external variables and degree
+$h$, and therefore has size at most
+\[
+C_0\bigl(N^2+C(h+1)n^c+1\bigr)^4(h+1)^2
+ \le f(h)(N+1)^A
+\]
+for a fixed exponent $A$. Here the dependence on $m(h)$ and $n_0$
+is absorbed into $f(h)$. For $h>N$ the matching polynomial is zero.
+Thus the full matching family is in $\VFPT$, and
+Theorem~\ref{thm:rook-known-hardness} gives the claimed collapse.
+
+For the logarithmic window it suffices to choose
+$n=\max\{N,2^h,n_0\}$. The same displayed circuit bound is then
+at most $2^{O(h)}(N+1)^{O(1)}$, since all exponents are absolute
+constants and $(h+1)^{O(1)}$ is absorbed into $2^{O(h)}$.
+\end{proof}
+
+\begin{corollary}[Existence of some slowly growing cheap window]
+\label{cor:eta-slow-window}
+The equivalent conditions of Theorem~\ref{thm:eta-fpt-classification}
+hold if and only if there exists a nondecreasing unbounded function
+$\kappa(n)\le n$ for which $\eta(n,\kappa(n))$ is polynomially
+bounded in $n$. In this existence statement, $\kappa$ may be
+noncomputable.
+\end{corollary}
+\begin{proof}
+One direction is Theorem~\ref{thm:eta-growing-window}. Conversely,
+suppose $\eta(n,k)\le f(k)n^C$. Enlarge $f$ to the nondecreasing
+function
+\[
+F(k)=\max\{1,f(0),f(1),\ldots,f(k)\}.
+\]
+For all sufficiently large $n$, put
+\[
+\kappa(n)=\max\{k\le n:F(k)\le n\},
+\]
+and use $\kappa(n)=0$ when this set is empty. The function is
+nondecreasing. For every fixed $k$, all
+$n\ge\max\{k,F(k)\}$ have $\kappa(n)\ge k$, so it is unbounded.
+Whenever the defining set is nonempty,
+\[
+\eta(n,\kappa(n))
+ \le F(\kappa(n))n^C\le n^{C+1}.
+\]
+The finitely many small $n$ are immaterial. Since the original
+nonuniform function $f$ need not be computable, neither need this
+$\kappa$ be computable.
+\end{proof}
+
+There is no converse established here for the \emph{specified}
+window $\lceil\log_2 n\rceil$: a bound $f(k)n^C$ does not control
+$f(\lceil\log_2 n\rceil)$ by a polynomial in $n$. The slow-window
+diagonalization cannot be substituted for that missing quantitative
+control.
+
+Finally, these conclusions must be placed relative to the original
+VP/VNP problem. Bl\"aser--Engels already prove
+\begin{equation}\label{eq:vfpt-strong-hypothesis}
+\VFPT\ne\VW[1]\quad\Longrightarrow\quad\VP\ne\VNP
+\end{equation}
+in \cite[Theorem~6.4]{BE2019}. Thus assuming the left side to obtain
+a growing-window lower bound for $\eta$ assumes a conjecture already
+strong enough to separate VP from VNP. The contribution of the
+classification is a precise location of this completion problem:
+its shared responses contain the known parameterized matching
+problem, and a signed spectral completion proves the reverse
+fixed-parameter implication. The unresolved lower bound has not
+been eliminated by relabeling it.
+
+No consequence about uniform counting algorithms, bit complexity,
+or the counting exponential-time hypothesis is inferred from these
+nonuniform complex arithmetic circuits. Such consequences require
+additional uniformity and arithmetic-representation assumptions.
+
+% END sections/02_matching_classification
+
+
+% BEGIN sections/03_representation
+\section{Exact spectral structure and a canonical signed completion}
+\label{sec:representation}
+
+The linear constraints defining $\HH_{n,k}$ are completely understood
+by the representation theory of the symmetric group. This fact is
+useful in two different ways. It identifies precisely what information
+the responses retain, and it permits an explicit completion supported
+on permutations that move only a parameter-bounded number of points.
+The underlying Fourier characterization is established mathematics
+\cite{KLP2017,GraphDesign2025}; the explicit spectral filter below is a
+resource-accounted specialization of that characterization.
+
+\subsection{The exact Fourier kernel}
+
+For a partial matching $\tau$ of size $k$, define
+$u_\tau(\sigma)=\one[\sigma\supseteq\tau]$, and let
+\[
+ A_k=(u_\tau(\sigma))_{\tau,\sigma},
+ \qquad U_k=\Span\{u_\tau:|\tau|=k\}\subseteq\C^{S_n}.
+\]
+For $k=0$ the unique indicator is the constant function. The coefficient
+identification $\sum_\sigma a_\sigma m_\sigma\leftrightarrow
+(a_\sigma)_\sigma$ gives
+\[
+ \HH_{n,k}=\per_n+\ker A_k.
+\]
+All orthogonal complements in this subsection use the uniform inner
+product on functions on $S_n$.
+
+Let $\lambda\vdash n$ be a partition, let $S^\lambda$ be its Specht
+module, and write $f^\lambda=\dim S^\lambda$. Denote its matrix
+coefficient space in $\C^{S_n}$ by $E_\lambda$. Thus
+\[
+ \C^{S_n}=\bigoplus_{\lambda\vdash n}E_\lambda,
+ \qquad \dim E_\lambda=(f^\lambda)^2.
+\]
+The decomposition follows from finite-group Schur orthogonality.
+
+\begin{theorem}[Exact response kernel]\label{thm:fourier-kernel}
+For $0\le k\le n-1$,
+\begin{align}
+ U_k&=\bigoplus_{\lambda_1\ge n-k}E_\lambda,
+ &\ker A_k&=\bigoplus_{\lambda_1<n-k}E_\lambda,
+ \label{eq:fourier-kernel}\\
+ R(n,k):=\rk A_k
+ &=\sum_{\lambda_1\ge n-k}(f^\lambda)^2,
+ &\dim\HH_{n,k}&=n!-R(n,k).
+ \label{eq:response-rank}
+\end{align}
+\end{theorem}
+\begin{proof}
+Let $\Omega_k$ consist of ordered $k$-tuples of distinct elements of
+$[n]$. The permutation representation $\rho_k$ on $\C^{\Omega_k}$ has
+matrix entries
+\[
+ (\rho_k(\sigma))_{b,a}
+ =\one[\sigma(a_i)=b_i\text{ for every }i].
+\]
+These are exactly the partial-matching indicators; choosing an order
+for their domain and image does not change the indicator. Consequently
+$U_k$ is the matrix coefficient space of $\rho_k$.
+
+The stabilizer of one ordered tuple is $S_{n-k}$, so
+\[
+ \rho_k\cong\operatorname{Ind}_{S_{n-k}}^{S_n}\one.
+\]
+By Frobenius reciprocity and the branching rule, the multiplicity of
+$S^\lambda$ in this representation is
+\begin{equation}\label{eq:skew-multiplicity}
+ m_{\lambda,k}
+ =\dim (S^\lambda)^{S_{n-k}}
+ =f^{\lambda/(n-k)}.
+\end{equation}
+Here the last expression counts standard skew tableaux obtained by
+removing the first-row diagram $(n-k)$; it is interpreted as zero if
+that row does not fit. The branching rule removes one corner at each
+restriction $S_j\downarrow S_{j-1}$. Hence such a path can end at the
+trivial shape $(n-k)$ only if $\lambda_1\ge n-k$. Conversely, if this
+inequality holds, the skew diagram $\lambda/(n-k)$ has a standard
+filling: successively choose a minimal box in its row-and-column
+partial order. Reversing the filling produces the required corner
+removals. Thus $m_{\lambda,k}>0$ exactly for the shapes in
+\eqref{eq:fourier-kernel}.
+
+For completeness, multiplicities do not multiply the dimension of a
+matrix coefficient space. After decomposing a representation as
+$\bigoplus_\lambda S^\lambda\otimes\C^{m_\lambda}$, each of its matrix
+entries is a linear combination of matrix entries of the occurring
+$S^\lambda$. Conversely, changing to the decomposed basis exhibits all
+those entries. Schur orthogonality makes the coefficient spaces of
+different irreducibles linearly independent. This proves the formula
+for $U_k$. Taking its orthogonal complement and counting dimensions
+proves the remaining assertions.
+\end{proof}
+
+Theorem~\ref{thm:fourier-kernel} is the coefficient-space result of
+\cite[\S3.4.2, Eq.~(28), Claims~3.13--3.16]{KLP2017}, restated for the
+present completion problem. The equivalent criterion for uniformly
+weighted permutation designs appears in
+\cite[Theorem~4.6 and \S6.3.1]{GraphDesign2025}. No positivity is used
+in the linear characterization, so it applies equally to signed or
+complex completion coefficients.
+
+\begin{proposition}[Complete response spectrum]\label{prop:response-spectrum}
+On $E_\lambda$, the Gram matrix $A_k^{\mathsf T}A_k$ acts by the scalar
+\begin{equation}\label{eq:response-spectrum}
+ \frac{n!\,f^{\lambda/(n-k)}}{k!\,f^\lambda}.
+\end{equation}
+The nonzero singular values of $A_k$ are the square roots of these
+scalars, with multiplicities $(f^\lambda)^2$.
+\end{proposition}
+\begin{proof}
+Two permutations extend the same size-$k$ partial matching precisely
+when its domain consists of $k$ positions where they agree. Therefore
+\[
+ (A_k^{\mathsf T}A_k)_{\sigma,\pi}
+ =\binom{\operatorname{fix}(\sigma^{-1}\pi)}k.
+\]
+The character of $\rho_k$ counts fixed ordered tuples, giving
+\[
+ (\operatorname{fix}\tau)_k
+ =k!\binom{\operatorname{fix}\tau}k
+ =\sum_{\lambda\vdash n}m_{\lambda,k}\chi_\lambda(\tau).
+\]
+Convolution by $\chi_\lambda$ acts by $n!/f^\lambda$ on $E_\lambda$
+and by zero on the other coefficient spaces, again by Schur
+orthogonality. Substitute \eqref{eq:skew-multiplicity}.
+\end{proof}
+
+This exact spectrum describes the response map. It supplies no
+inequality that bounds nonlinear circuit cost by those eigenvalues.
+The distinction is material because a small circuit can generate many
+linearly independent responses.
+
+\subsection{An explicit spectral filter with bounded moved support}
+
+Write $e$ for the identity permutation in the group algebra $\Q[S_n]$,
+and put
+\[
+ c_n=\binom n2,
+ \qquad \mathsf K_n=\sum_{1\le i<j\le n}(i\,j),
+ \qquad \mathsf L_n=c_n e-\mathsf K_n.
+\]
+The augmentation map $\varepsilon(\sum_\sigma a_\sigma\sigma)
+=\sum_\sigma a_\sigma$ satisfies $\varepsilon(\mathsf L_n)=0$.
+The transposition length of a permutation is the minimum number of
+transpositions whose product is that permutation.
+
+\begin{lemma}[Transposition spectrum]\label{lem:transposition-spectrum}
+The central element $\mathsf K_n$ acts on $S^\lambda$ by
+\[
+ c(\lambda)=\sum_{(i,j)\in\lambda}(j-i)
+ =\frac12\sum_i\lambda_i(\lambda_i-2i+1).
+\]
+If $\lambda=(n-h,\mu)$, where $\mu\vdash h$, then $\mathsf L_n$ acts
+by the integer
+\begin{equation}\label{eq:transposition-defect}
+ d_\lambda=nh-\frac{h(h-1)}2-c(\mu),
+ \qquad h(n-h+1)\le d_\lambda\le hn.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The content formula is the standard spectrum of the transposition
+class sum; it is also used in
+\cite[proof of Proposition~4.7]{GraphDesign2025}. One verification uses
+the Young seminormal basis. Let
+$J_j=\sum_{i<j}(i\,j)$, so that
+$\mathsf K_n=\sum_jJ_j$. In this basis $J_j$ acts by the content of
+the box containing $j$. The latter assertion follows inductively from
+\[
+ J_{j+1}=s_jJ_js_j+s_j,\qquad s_j=(j\,j+1).
+\]
+Indeed, on a pair of standard tableaux related by $s_j$, let the two
+contents be $a,b$ and set $d=b-a$. The seminormal matrix of $s_j$ is
+\[
+ \begin{pmatrix}d^{-1}&\sqrt{1-d^{-2}}\\
+ \sqrt{1-d^{-2}}&-d^{-1}\end{pmatrix}.
+\]
+Conjugating $\diag(a,b)$ by this matrix and adding the matrix gives
+$\diag(b,a)$: the off-diagonal entry is
+$\sqrt{1-d^{-2}}((a-b)/d+1)=0$. If the swapped tableau is not standard,
+$d=\pm1$ and the same calculation is one-dimensional. The induction
+starts with $J_1=0$. Summing the contents proves the first formula.
+
+The first row of $(n-h,\mu)$ contributes $\binom{n-h}{2}$; shifting
+the diagram of $\mu$ down by one row decreases its total content by
+$h$. Hence
+\[
+ c(\lambda)=\binom{n-h}{2}+c(\mu)-h,
+\]
+which gives \eqref{eq:transposition-defect}. Finally
+\[
+ -\binom h2\le c(\mu)\le\binom h2.
+\]
+For example, the upper bound follows by writing the content sum as
+$\sum_i\binom{\mu_i}{2}-\sum_j\binom{\mu'_j}{2}$ and bounding the
+first sum by $\binom h2$; transpose the partition for the lower bound.
+Substitution gives the interval in \eqref{eq:transposition-defect}.
+\end{proof}
+
+\begin{theorem}[Canonical signed spectral completion]
+\label{thm:spectral-filter}
+For $n\ge1$ and $0\le k\le n-1$, set
+\begin{align}
+ D_k&=\sum_{h=1}^k\bigl(h(h-1)+1\bigr)
+     =\frac{k^3+2k}{3},\label{eq:filter-degree}\\
+ P_{n,k}(z)&=
+ \prod_{h=1}^k\prod_{a=0}^{h(h-1)}
+ \left(1-\frac{z}{h(n-h+1)+a}\right),\label{eq:filter-polynomial}\\
+ a_{n,k}&=P_{n,k}(\mathsf L_n),\qquad
+ w^{(n,k)}_\sigma=n!\,[\sigma]a_{n,k},\label{eq:filter-weights}\\
+ G_{n,k}(X)&=\sum_{\sigma\in S_n}w^{(n,k)}_\sigma m_\sigma(X).
+ \label{eq:filter-output}
+\end{align}
+Empty products have value one. Then:
+\begin{enumerate}
+\item $G_{n,k}\in\HH_{n,k}$, with rational coefficients.
+\item The weights depend only on cycle type.
+\item A nonzero weight is possible only if $\sigma$ has transposition
+length at most $D_k$, and hence moves at most $2D_k$ points.
+\item All weights, grouped by their nontrivial cycle types, can be
+computed using $2^{O(D_k)}\operatorname{poly}(D_k)+O(n)$ rational
+arithmetic operations. The exponent on $n$ in this statement is
+independent of $k$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+All denominators in \eqref{eq:filter-polynomial} are positive integers:
+$1\le h\le n-1$ implies $h(n-h+1)\ge2h$. Therefore
+$P_{n,k}\in\Q[z]$. Its degree is the sum in
+\eqref{eq:filter-degree}, since
+\[
+ \sum_{h=1}^k(h^2-h+1)
+ =\frac{k(k+1)(2k+1)}6-\frac{k(k+1)}2+k
+ =\frac{k^3+2k}{3}.
+\]
+
+Consider a nontrivial partition with $\lambda_1\ge n-k$, and put
+$h=n-\lambda_1$. Then $1\le h\le k$. By
+Lemma~\ref{lem:transposition-spectrum}, the integer eigenvalue
+$d_\lambda$ belongs to
+\[
+ \{h(n-h+1),h(n-h+1)+1,\ldots,hn\}.
+\]
+This set is exactly the set of roots supplied by the $h$th group of
+factors in \eqref{eq:filter-polynomial}. Hence
+$P_{n,k}(d_\lambda)=0$. On the trivial representation $\lambda=(n)$,
+the eigenvalue is zero and $P_{n,k}(0)=1$.
+
+It follows from Theorem~\ref{thm:fourier-kernel} that the linear
+functional
+\[
+ f\longmapsto\sum_{\sigma\in S_n}[\sigma]a_{n,k}\,f(\sigma)
+\]
+agrees with uniform expectation on $U_k$: it is one on the trivial
+coefficient and zero on every other coefficient space occurring in
+$U_k$. More explicitly, applying a representation $\rho_\lambda$
+to $a_{n,k}$ gives
+$P_{n,k}(d_\lambda)I$, whereas the uniform group average gives the
+identity for the trivial representation and zero for every nontrivial
+one. Thus, for every size-$k$ partial matching $\tau$,
+\[
+ \sum_{\sigma\supseteq\tau}[\sigma]a_{n,k}
+ =\frac{(n-k)!}{n!}.
+\]
+Multiplication by $n!$ proves the required marginals. The augmentation
+also checks the normalization directly:
+\[
+ \sum_\sigma[\sigma]a_{n,k}
+ =\varepsilon(P_{n,k}(\mathsf L_n))=P_{n,k}(0)=1.
+\]
+
+The transposition class sum is central, and so are $\mathsf L_n$ and
+$a_{n,k}$. Their coefficients therefore depend only on conjugacy
+class, equivalently on cycle type. Finally, a polynomial of degree
+$D_k$ in $c_ne-\mathsf K_n$ is a linear combination of products of
+at most $D_k$ transpositions. Every supported permutation has
+transposition length at most $D_k$. The union of the endpoints of
+these transpositions has at most $2D_k$ elements, giving the moved-point
+bound. The coefficient algorithm is proved immediately below.
+\end{proof}
+
+The polynomial annihilation used here is standard spectral filtering;
+we do not claim priority for that general method. The relevant special
+facts are that the required symmetric-group eigenvalues lie in the
+explicit integer intervals \eqref{eq:transposition-defect}, and that
+this produces a degree bound depending only on $k$. The construction
+is exact, and does not use an approximation to a random walk.
+
+\paragraph{Computing the class coefficients without enumerating permutations.}
+Here is a complete verification of the fourth assertion. Write
+\[
+ P_{n,k}(c_n-x)=\sum_{j=0}^{D_k}\beta_jx^j.
+\]
+Its coefficients require $O(D_k^2)$ rational arithmetic operations.
+Let $u_j(\mu)$ be the coefficient of an individual permutation of
+nontrivial cycle type $\mu$ in $\mathsf K_n^j$. Set
+\[
+ u_0(\varnothing)=1,\qquad u_0(\mu)=0\quad(\mu\ne\varnothing).
+\]
+If $\mu$ has $m_\ell$ cycles of length $\ell\ge2$, set
+$m_1=n-\sum_{\ell\ge2}\ell m_\ell$. Multiplication by one
+transposition either joins two cycles or splits one cycle. For a
+fixed permutation of type $\mu$, the transition multiplicities are:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Operation&Resulting cycle lengths&Number of transpositions\\
+\midrule
+Join, $a<b$&$a,b\mapsto a+b$&$ab\,m_am_b$\\
+Join, $a=b$&$a,a\mapsto2a$&$a^2\binom{m_a}{2}$\\
+Split, $a<b$, $a+b=\ell$&$\ell\mapsto a,b$&$\ell m_\ell$\\
+Split, $2a=\ell$&$\ell\mapsto a,a$&$\ell m_\ell/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The join counts choose one endpoint in each of the two cycles. For a
+split into unequal lengths, each starting point of an $\ell$-cycle
+specifies one unordered transposition at cyclic distance $a$; for an
+equal split, this counts each transposition twice. These observations
+prove every entry in the table, including $a=1$ and fixed points.
+
+Let $N(\mu,\nu)$ be the sum of the applicable multiplicities. The exact
+recurrence is
+\begin{equation}\label{eq:cut-join-coefficients}
+ u_{j+1}(\mu)=\sum_\nu N(\mu,\nu)u_j(\nu).
+\end{equation}
+Indeed, the coefficient of $\sigma$ in
+$\mathsf K_n\mathsf K_n^j$ is
+$\sum_t[\,t\sigma\,]\mathsf K_n^j$, where $t$ ranges over
+transpositions. The table groups these terms by the type of
+$t\sigma$. This recurrence concerns the coefficient of each individual
+permutation, not the total mass of its conjugacy class; no additional
+class-size factor is required.
+
+Only valid types moving at most $\min\{n,2D_k\}$ points need be retained;
+types with $|\mu|>n$ are omitted, so $m_1$ is always nonnegative. More
+precisely, $u_j(\mu)=0$ if $|\mu|>2j$, because a product of $j$
+transpositions cannot move more than $2j$ points. Discarding larger
+types in \eqref{eq:cut-join-coefficients} therefore changes no value
+needed through $j=D_k$. The number of partitions of all integers
+$0,\ldots,2D_k$ into parts at least two is at most $2^{2D_k}$, by
+comparison with compositions. Each type has $O(D_k^2)$ possible
+joins and splits. Thus all $D_k$ recurrence steps use at most
+$2^{O(D_k)}\operatorname{poly}(D_k)$ arithmetic operations. Finally,
+\begin{equation}\label{eq:filter-class-coefficients}
+ w^{(n,k)}_\mu=n!\sum_{j=0}^{D_k}\beta_j u_j(\mu).
+\end{equation}
+Computing $n!$ uses $O(n)$ multiplications. The values $m_1=n-|\mu|$
+are handled symbolically or as integers; there is no enumeration of
+$n$ labelled fixed points. This completes the algorithmic claim in
+Theorem~\ref{thm:spectral-filter}.
+
+\begin{remark}[Arithmetic and bit costs]
+The coefficient assertion is already sufficient for the nonuniform
+arithmetic setting used here. It can also be implemented with exact
+rationals. The integers $u_j(\mu)$ are at most $\binom n2^j$, and the
+product of the denominators in \eqref{eq:filter-polynomial} has
+$O(D_k\log(kn+1))$ bits. After multiplication by $n!$, the bit lengths
+remain bounded by a function of $k$ times a polynomial in $n$.
+This observation controls the coefficient computation; it does not
+claim a fixed-parameter circuit for the output sum over labelled
+permutations.
+\end{remark}
+
+\begin{example}[The first window]
+For $k=1$, $D_1=1$ and
+\[
+ a_{n,1}=\frac{3-n}{2}e+\frac1n\mathsf K_n.
+\]
+Hence an explicit completion is
+\begin{align*}
+ G_{n,1}(X)
+ ={}&\frac{n!(3-n)}2\prod_iX_{ii}\\
+ &+(n-1)!\sum_{i<j}X_{ij}X_{ji}
+       \prod_{\ell\notin\{i,j\}}X_{\ell\ell}.
+\end{align*}
+For $i\ne j$, exactly one supported transposition sends $i$ to $j$,
+with weight $(n-1)!$. The fixed-position marginal is
+\[
+ \frac{n!(3-n)}2+\binom{n-1}{2}(n-1)!=(n-1)!.
+\]
+Thus all first marginals are correct. The identity coefficient is
+negative when $n\ge4$.
+\end{example}
+
+\begin{proposition}[Why signed weights are necessary here]
+If a normalized nonnegative measure on permutations is one-wise
+uniform, its expected number of moved points is $n-1$. Consequently
+it cannot be supported on permutations moving at most $2D$ points
+when $n>2D+1$.
+\end{proposition}
+\begin{proof}
+One-wise uniformity gives
+$\Pr[\sigma(i)=i]=1/n$. Summing over $i$ gives an expected fixed-point
+count of one, and therefore an expected moved-point count of $n-1$.
+A nonnegative measure supported on moved counts at most $2D$ has
+expectation at most $2D$.
+\end{proof}
+
+In particular, the bounded-move completion in
+Theorem~\ref{thm:spectral-filter} is intrinsically signed for large
+$n$ at fixed $k$. Signed rational constants are permitted in the
+unrestricted arithmetic and regular cubic models. The theorem does
+not give a monotone completion of the same bounded-move form.
+
+\subsection{Exact rank bounds and the size of the completion space}
+
+The incidence-matrix support elimination from the preceding round can
+use the actual rank rather than the number of equations. Since all
+permutation columns have the same positive column sum, a rational
+linear dependence among supported columns has coefficients summing
+to zero. Subtracting a suitable multiple of such a dependence
+preserves nonnegative weights and removes one supported column.
+Starting with all weights equal to one proves
+\begin{equation}\label{eq:rank-sparse-completion}
+ \eta(n,k)\le O(nR(n,k)).
+\end{equation}
+The construction uses at most $R(n,k)$ permutation monomials; each
+costs $O(n)$ arithmetic operations.
+
+For any feasible weights, including complex weights, fixing one
+$k$-element row set shows that
+\begin{equation}\label{eq:signed-support-bound}
+ |\supp w|\ge(n)_k=\frac{n!}{(n-k)!}.
+\end{equation}
+Every injection from that row set must have the nonzero prescribed
+marginal, and each supported permutation realizes exactly one such
+injection. This is a support lower bound, not an arithmetic-circuit
+lower bound.
+
+\begin{proposition}[Rank scale in the intermediate window]
+\label{prop:rank-asymptotic}
+For $n\ge2k$,
+\begin{equation}\label{eq:rank-sandwich}
+ \binom{n-k}{k}^{\!2}k!
+ \le R(n,k)\le\binom nk^{\!2}k!.
+\end{equation}
+In particular, if $k=o(\sqrt n)$, then
+\[
+ R(n,k)=(1+o(1))\binom nk^2k!.
+\]
+\end{proposition}
+\begin{proof}
+The upper bound is the number of rows of $A_k$. For the lower bound,
+retain only shapes $\lambda=(n-k,\mu)$ with $\mu\vdash k$ in
+\eqref{eq:response-rank}. For every standard tableau of shape $\mu$,
+choose its $k$ labels from $\{k+1,\ldots,n\}$, place them in the
+same relative order, and fill the first row increasingly with the
+remaining labels. The first $k$ labels are all in the first row.
+Since $\mu_1\le k$, every comparison between the first and second
+rows is therefore satisfied. This constructs
+$\binom{n-k}{k}f^\mu$ distinct standard tableaux of shape
+$(n-k,\mu)$. Thus
+\[
+ R(n,k)\ge\binom{n-k}{k}^{\!2}
+            \sum_{\mu\vdash k}(f^\mu)^2
+ =\binom{n-k}{k}^{\!2}k!.
+\]
+The ratio of the lower bound to the upper bound is
+\[
+ \prod_{j=0}^{k-1}\left(1-\frac{k}{n-j}\right)^2,
+\]
+which tends to one when $k^2/n\to0$.
+\end{proof}
+
+Consequently the exact rank does not improve the asymptotic sparse
+construction at $k=\lceil\log n\rceil$. Its value is structural
+precision, not a new small-circuit algorithm.
+
+\begin{proposition}[A Catalan-dimensional near-terminal fiber]
+For $n\ge3$,
+\begin{equation}\label{eq:catalan-fiber}
+ \dim\HH_{n,n-3}=\frac1{n+1}\binom{2n}n.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The kernel shapes are exactly those with first row at most two.
+Transposing them gives the two-row shapes $(n-a,a)$,
+$0\le a\le\lfloor n/2\rfloor$. The hook formula yields
+\[
+ f^{(n-a,a)}=\binom na-\binom n{a-1}.
+\]
+Write $d_a=\binom na-\binom n{a-1}$, with binomial coefficients
+outside $[0,n]$ equal to zero. Then $d_{n+1-a}=-d_a$, and Vandermonde's
+identity gives
+\[
+ \sum_{a=0}^{n+1}d_a^2
+ =2\binom{2n}n-2\binom{2n}{n-1}
+ =\frac2{n+1}\binom{2n}n.
+\]
+Taking half the symmetric sum proves \eqref{eq:catalan-fiber}.
+\end{proof}
+
+Thus dropping from order $n-2$ to order $n-3$ enlarges the affine
+completion dimension from one to a Catalan number. The recovery
+results in the next section nevertheless reconstruct permanent from
+any such completion using a constant number of substitutions. Large
+fiber dimension does not imply low completion cost.
+
+\subsection{Symbolic powers and cheap generators of the entire kernel}
+
+Let $I_2$ be the prime ideal generated by the $2\times2$ minors of the
+generic matrix. The symbolic power is
+$I_2^{(q)}=I_2^q\C[X]_{I_2}\cap\C[X]$.
+
+\begin{proposition}[Geometric form of the response kernel]
+\label{prop:symbolic-kernel}
+In characteristic zero,
+\begin{equation}\label{eq:symbolic-kernel}
+ \ker A_k=\D_n\cap I_2^{(k+1)}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The characteristic-zero differential form of the Zariski--Nagata
+theorem says that a polynomial lies in $I_2^{(k+1)}$ precisely when
+all its partial derivatives of order at most $k$ vanish on the
+rank-at-most-one variety; see \cite[Theorem~1.1]{Sullivant2008}.
+Within $\D_n$, the derivative of a permutation monomial is zero unless
+the derivative indices form a partial matching. At $uv^{\mathsf T}$,
+a surviving derivative of order $h$ is the corresponding coefficient
+marginal times
+\[
+ \prod_{i\notin\operatorname{dom}\tau}u_i
+ \prod_{j\notin\operatorname{im}\tau}v_j.
+\]
+Therefore the differential condition is exactly the zero-marginal
+condition defining $\ker A_k$.
+
+The symbolic, rather than ordinary, power can also be seen on the
+chart $X_{11}\ne0$. Set
+\[
+ T_{ij}=X_{ij}-X_{i1}X_{1j}/X_{11}\quad(i,j>1).
+\]
+Here $I_2$ becomes the ideal $(T_{ij})$. Vanishing of the prescribed
+jets means that the expansion has no term of total $T$-degree at most
+$k$. Contracting the resulting localized ideal gives the symbolic
+power. Polynomial derivative identities extend from this dense
+smooth chart to the entire rank-one variety.
+\end{proof}
+
+The standard-bitableaux description of determinantal symbolic powers
+\cite[\S4]{BrunsConca2001} says that a product $\Delta$ of minors of
+sizes $s_1,\ldots,s_b$ belongs to $I_t^{(q)}$ exactly when
+\[
+ \gamma_t(\Delta):=\sum_{a=1}^b(s_a-t+1)_+\ge q,
+\]
+and that the standard products satisfying this condition form a basis.
+The Schur-functor convention used here indexes the degree-$n$ components
+of $I_2^{(k+1)}$ by $n-\lambda_1\ge k+1$, consistently with
+Theorem~\ref{thm:fourier-kernel}. Some standard-monomial conventions
+transpose the partitions when recording minor sizes.
+
+\begin{proposition}[Determinant-product generators]
+\label{prop:block-determinant-kernel}
+Let $0\le k\le n-2$ and $b=n-k-1$. Then $\ker A_k$ is spanned by
+\begin{equation}\label{eq:block-determinant-generators}
+ \prod_{a=1}^{b}\det X[R_a,C_a],
+\end{equation}
+where $(R_a)_{a=1}^b$ and $(C_a)_{a=1}^b$ partition $[n]$ into nonempty
+blocks with $|R_a|=|C_a|$. Each generator has a polynomial-size circuit
+and at most $(k+2)!$ terms in its determinant expansion.
+\end{proposition}
+\begin{proof}
+First fix a partial matching on $h\le k$ rows. A term compatible with
+\eqref{eq:block-determinant-generators} sends each $R_a$ to $C_a$.
+At least $n-h\ge b+1$ rows remain unfixed. Some block therefore has
+at least two free rows, and swapping their assigned columns pairs
+extensions with opposite determinant signs. Every prescribed marginal
+is zero, proving membership.
+
+For spanning, use Proposition~\ref{prop:symbolic-kernel} and the
+standard-bitableaux basis just stated. Each minor product is
+multihomogeneous in the row and column degrees. To obtain the
+$(1,\ldots,1)$ weight in each, its row sets must partition $[n]$ and
+so must its column sets. If it has $b'$ factors, its degree is $n$ and
+\[
+ \gamma_2(\Delta)=\sum_a(s_a-1)=n-b'.
+\]
+Membership in $I_2^{(k+1)}$ gives $b'\le b$. Whenever $b'<b$, some
+minor has size at least two. Expanding that minor along one row
+expresses it as a signed sum of a $1\times1$ minor times a minor of
+one smaller size; this increases the number of factors by one and
+preserves the row and column partitions. Repeating gives the span in
+\eqref{eq:block-determinant-generators}.
+
+Each factor is a determinant of size at most $n$, so standard
+division-free determinant circuits and multiplication of the factors
+give a polynomial-size circuit. Its expanded term count is
+$\prod_as_a!$. The inequality
+\[
+ (u+1)!(v+1)!\le(u+v+1)!,\qquad u,v\ge0,
+\]
+iterated with $\sum_a(s_a-1)=n-b=k+1$, gives
+$\prod_as_a!\le(k+2)!$.
+\end{proof}
+
+The same spanning description follows from the column
+antisymmetrizers in \cite[\S3.4.4]{KLP2017}. It is a useful limit on
+what an ideal-membership argument can accomplish: every individual
+kernel generator is cheap, while a general linear combination may
+need exponentially many coefficients. These generators do not give
+a small shared decomposition of an arbitrary residual
+$g-\per_n$, and therefore do not by themselves bound $\eta(n,k)$.
+
+% END sections/03_representation
+
+
+% BEGIN sections/04_geometry_recovery
+\section{Row collisions, exact recovery, and propagation to higher rank}
+\label{sec:geometry}
+
+The same response constraints have two useful geometric
+interpretations. One gives an exact recovery formula and its
+restricted-model cost. The other determines which higher-rank
+responses are already forced, with a sharpness example built from
+determinants. Neither interpretation by itself lower-bounds the
+shared circuit cost of a completion.
+
+\subsection{The row-collision arrangement}
+
+Fix \(0\le k\le n-1\) and write \(m=n-k\). For a \(k\)-element row
+set \(I\), let \(L_I\) be the linear subspace of matrices in which
+all \(m\) rows outside \(I\) are equal. The rows in \(I\) are
+arbitrary.
+
+\begin{theorem}[Equivalent collision data]
+\label{thm:row-collision}
+For \(g\in\D_n\),
+\begin{equation}\label{eq:row-collision}
+ g\in\HH_{n,k}
+ \quad\Longleftrightarrow\quad
+ g|_{L_I}=\per_n|_{L_I}\quad\text{for every }|I|=k.
+\end{equation}
+Thus, inside the specified multidegree \(\D_n\), the kernel of the
+rank-one response map is also the vanishing space of a union of
+row-diagonal linear subspaces.
+\end{theorem}
+\begin{proof}
+Let \(a=(a_1,\ldots,a_n)\) be the common row outside \(I\). Grouping
+the monomials of \(g\) by their restriction
+\(\tau:I\hookrightarrow[n]\) gives
+\[
+ g|_{L_I}
+ =\sum_{\tau:I\hookrightarrow[n]}
+  \left(\sum_{\sigma\supset\tau}w_\sigma\right)
+  \prod_{i\in I}X_{i,\tau(i)}
+  \prod_{j\notin\tau(I)}a_j.
+\]
+The displayed monomials in the independent row variables and \(a\)
+are distinct. Equality with the permanent therefore holds exactly
+when every size-\(k\) marginal on this row set is \(m!\). Requiring
+this for all \(I\) is equivalent to
+Proposition~\ref{prop:marginals}. For \(m=1\), the collision
+restriction is vacuous as a condition on the matrix, and the
+conclusion correctly says \(g=\per_n\).
+\end{proof}
+
+If \(\mathcal A_m=\bigcup_{|I|=k}L_I\), this can be written as
+\[
+ \HH_{n,k}=\per_n+\bigl(\D_n\cap I(\mathcal A_m)\bigr).
+\]
+The intersection with \(\D_n\) is essential. We are not identifying
+the full ideal of this arrangement with a determinantal symbolic
+power in every degree or multidegree.
+
+\subsection{Recovery by polarization and the exact cost of diagonal queries}
+
+\begin{theorem}[Sign-polarization recovery]
+\label{thm:sign-recovery}
+Let \(g\in\HH_{n,k}\) and \(m=n-k\ge1\). Keep the first \(k\)
+rows of \(X\), and call its last \(m\) rows \(v_1,\ldots,v_m\).
+For \(\varepsilon\in\{\pm1\}^m\) with \(\varepsilon_1=1\), set
+\[
+ y_\varepsilon=\sum_{j=1}^m\varepsilon_jv_j,
+ \qquad
+ g_\varepsilon(X)
+ =g(X_{1,:},\ldots,X_{k,:},
+       y_\varepsilon,\ldots,y_\varepsilon).
+\]
+Then
+\begin{equation}\label{eq:sign-recovery}
+ \boxed{\displaystyle
+ \per_n(X)=\frac{1}{2^{m-1}m!}
+ \sum_{\substack{\varepsilon\in\{\pm1\}^m\\\varepsilon_1=1}}
+ \left(\prod_{j=1}^m\varepsilon_j\right)g_\varepsilon(X).}
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:eta-recovery-bound}
+ \boxed{\nu(\per_n)\le2^{n-k-1}\eta(n,k)
+        \qquad(0\le k\le n-1).}
+\end{equation}
+\end{theorem}
+\begin{proof}
+With the first \(k\) rows regarded as fixed external arguments, put
+\[
+ F(v_1,\ldots,v_m)=g(X_{1,:},\ldots,X_{k,:},v_1,\ldots,v_m).
+\]
+This is multilinear in the displayed row arguments, though it need
+not be symmetric. Its symmetrization is the permanent:
+\begin{equation}\label{eq:row-symmetrization}
+ \frac1{m!}\sum_{\pi\in S_m}
+ F(v_{\pi(1)},\ldots,v_{\pi(m)})=\per_n(X).
+\end{equation}
+Indeed, the coefficient of any permutation monomial in the average
+is the average of all weights extending its first \(k\) row
+assignments, which is \(m!/m!=1\).
+
+Expand \(F(y_\varepsilon,\ldots,y_\varepsilon)\) multilinearly. If a
+term uses \(v_j\) exactly \(a_j\) times, its signed sum over
+\(\varepsilon_2,\ldots,\varepsilon_m\) is zero unless every
+\(a_j\), \(j\ge2\), is odd. Since \(\sum_j a_j=m\), the remaining
+\(a_1\) must also be odd; nonnegativity then forces
+\(a_1=\cdots=a_m=1\). Each surviving term has sign sum
+\(2^{m-1}\). Thus the numerator in \eqref{eq:sign-recovery} equals
+\(2^{m-1}\sum_{\pi\in S_m}F(v_{\pi(1)},\ldots,v_{\pi(m)})\),
+which proves the identity by \eqref{eq:row-symmetrization}.
+
+Every query is a homogeneous linear substitution into \(g\), so it
+has auxiliary cost at most \(\nu(g)\). Scale its action by the
+corresponding nonzero coefficient and add the actions with disjoint
+states. There are \(2^{m-1}\) queries, proving
+\eqref{eq:eta-recovery-bound} after minimizing over \(g\).
+\end{proof}
+
+Together with Theorem~\ref{thm:per-projection}, this gives the exact
+pointwise necessary bounds
+\begin{equation}\label{eq:eta-two-permanents}
+ \eta(n,k)\ge
+ \max\left\{\nu(\per_k),\,
+            2^{-(n-k-1)}\nu(\per_n)\right\}
+ \qquad(1\le k\le n-1).
+\end{equation}
+These reductions import permanent complexity; they do not supply an
+unconditional superpolynomial lower bound. The second bound is
+particularly direct when \(n-k=O(\log n)\).
+
+The number of queries in \eqref{eq:sign-recovery} is optimal within
+the stated diagonal-query format. This fact has a classical
+explanation in Waring rank, whose monomial case is covered by
+Carlini--Catalisano--Geramita~\cite{CCG2012}. We give the relevant
+special-case proof so that the resource being bounded is explicit.
+
+\begin{proposition}[Optimality for a fixed diagonal-query format]
+\label{prop:query-optimality}
+Fix the same \(k\) rows in every query. Suppose a recovery formula
+uses scalar linear combinations of values of \(g\) obtained by
+replacing all other \(m=n-k\) rows by one scalar linear combination
+of those \(m\) rows. The coefficients of the queries and their row
+combinations are independent of the input matrix. If the formula
+recovers \(\per_n\) identically, it uses at least \(2^{m-1}\)
+nonzero queries.
+\end{proposition}
+\begin{proof}
+The case \(m=1\) is immediate. In general, specialize the kept rows
+to the first \(k\) standard basis vectors. Set the first \(k\)
+columns in all remaining rows to zero, and put \(B_{ij}=z_i\) in
+their remaining \(m\times m\) block. The target permanent becomes
+\(m!z_1\cdots z_m\). A query with row-combination coefficients
+\(a_1,\ldots,a_m\) has value
+\(m!(a_1z_1+\cdots+a_mz_m)^m\), by the size-\(k\) marginal.
+Thus a \(T\)-query formula gives
+\[
+ z_1\cdots z_m=\sum_{\ell=1}^T c_\ell L_\ell(z)^m.
+\]
+We show that every such decomposition has at least \(2^{m-1}\)
+terms.
+
+Let \(S=\C[D_1,\ldots,D_m]\) act by constant-coefficient
+differentiation. The annihilator of \(z_1\cdots z_m\) is
+\(J=(D_1^2,\ldots,D_m^2)\): differential monomials with exponents
+zero or one give distinct nonzero residual monomials, while all
+others annihilate the product. Combine repeated projective linear
+forms in the decomposition and discard zero terms. Their coefficient
+vectors define a finite reduced set \(Z\) of at most \(T\) projective
+points, whose homogeneous ideal \(I\) satisfies \(I\subseteq J\).
+To verify this inclusion directly, for a homogeneous operator \(Q\)
+of degree \(e\le m\),
+\[
+ Q(D)L(z)^m=(m)_e Q(a)L(z)^{m-e},
+\]
+where \(a\) is the coefficient vector of \(L\). If \(Q\) vanishes
+at every point of \(Z\), this annihilates every summand. Operators
+of degree greater than \(m\) annihilate the whole polynomial
+automatically.
+
+Set \(I'=I:D_1\). This removes the points whose first coordinate is
+zero. Some point remains, since otherwise the original decomposition
+would be independent of \(z_1\). If \(s'\) is the number of remaining
+points, then \(s'\le T\), and \(D_1\) is a nonzerodivisor on
+\(S/I'\). The exact sequence for multiplication by \(D_1\) shows
+\[
+ s'=\dim_\C S/(I'+(D_1)).
+\]
+For completeness, the Hilbert function of this quotient is the
+successive difference of the Hilbert function of \(S/I'\); its sum
+telescopes to the eventual constant \(s'\). But
+\[
+ I'+(D_1)\subseteq J:D_1+(D_1)
+   =(D_1,D_2^2,\ldots,D_m^2).
+\]
+The quotient by the last ideal has the \(2^{m-1}\) squarefree
+monomials in \(D_2,\ldots,D_m\) as a basis. Hence
+\(T\ge s'\ge2^{m-1}\), as required.
+\end{proof}
+
+\begin{remark}[What this optimality does not say]
+This is a bound on the number of scalar evaluations in one specified
+linear recovery format. It does not bound the cost of computing all
+queries with a shared circuit, allow arbitrary changes of the kept
+row set, or cover nonlinear recovery formulas. In particular it is
+not a lower bound on \(\eta\). Its role is to identify where the
+exponential factor in this particular polarization strategy comes
+from.
+\end{remark}
+
+\subsection{A general secant-propagation principle}
+
+The next lemma is an elementary formulation of the polarization and
+prolongation principle used in secant-variety theory. Its proof is
+the same pigeonhole mechanism as the prolongation theorem of
+Sidman--Sullivant~\cite[Theorem~4.1]{SidmanSullivant2009}, applied
+also to derivatives. We use it as established geometric structure,
+not as a claim of a new general principle.
+
+\begin{lemma}[Response multiplicity on sums of cone points]
+\label{lem:secant-propagation}
+Let \(V\) be an affine cone in a finite-dimensional complex vector
+space. Let \(f\) be homogeneous of degree \(d\), and assume
+\[
+ D^j f(v)=0\quad(v\in V,\ 0\le j\le k),
+ \qquad 0\le k\le d-1.
+\]
+Let \(\operatorname{Sec}_r(V)\) be the Zariski closure of sums of
+\(r\) points of \(V\). Then
+\begin{equation}\label{eq:secant-propagation}
+ D^h f(x)=0\quad\text{for every }x\in\operatorname{Sec}_r(V)
+ \quad\text{whenever}\quad
+ 0\le h<d-r(d-k-1).
+\end{equation}
+If the rightmost bound is nonpositive, the statement imposes no
+vanishing condition.
+\end{lemma}
+\begin{proof}
+Let \(F\) be the symmetric \(d\)-linear polarization normalized by
+\(F(x,\ldots,x)=f(x)\). Then
+\[
+ D^h f(x)[u_1,\ldots,u_h]
+ =(d)_h F(x^{d-h},u_1,\ldots,u_h).
+\]
+The hypothesis at order \(k\) says that \(F\) is zero whenever at
+least \(d-k\) of its arguments are the same point \(v\in V\).
+
+Take \(x=v_1+\cdots+v_r\), with \(v_i\in V\), and expand the
+\(d-h\) copies of \(x\) by multilinearity. If
+\(d-h>r(d-k-1)\), some \(v_i\) occurs at least \(d-k\) times in
+each term. That term is zero by the preceding observation. Thus the
+derivative vanishes on all sums of \(r\) points. Since its
+coefficients are polynomial functions of \(x\), they also vanish
+on their Zariski closure.
+\end{proof}
+
+For the rank-one matrix cone, \(\operatorname{Sec}_r(V)\) is exactly
+the variety of matrices of rank at most \(r\): a rank-\(r\) matrix
+is a sum of \(r\) rank-one matrices, and rank at most \(r\) is a
+closed determinantal condition.
+
+\begin{theorem}[All higher-rank responses forced by the window]
+\label{thm:rank-propagation}
+Let \(0\le k\le n-2\), put \(b=n-k-1\), and let
+\(g\in\HH_{n,k}\). For \(1\le r\le n\), define
+\[
+ e_r=\max\{n-rb,0\}.
+\]
+Then
+\begin{equation}\label{eq:rank-propagation}
+ \boxed{D^h(g-\per_n)(A)=0
+ \quad\text{for }\rk A\le r\text{ and }0\le h<e_r.}
+\end{equation}
+This order is sharp, including if completion weights are required
+to be nonnegative.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:secant-propagation} to
+\(f=g-\per_n\), with \(d=n\) and the rank-one cone. This proves
+the vanishing assertion.
+
+Here is also a proof directly within the permutation-monomial
+space. A possibly nonzero order-\(h\) partial derivative is indexed
+by a matching \(\tau\). After deleting its rows and columns, the
+derivative of \(g-\per_n\) has zero marginals through order
+\(k-h\). By Theorem~\ref{thm:row-collision}, it vanishes whenever
+\(n-k=b+1\) of its remaining rows are equal. At a rank-\(r\)
+matrix, expand every remaining row in a common set of \(r\) row
+vectors. Multilinearity gives a sum of evaluations whose rows have
+\(r\) colors. If \(n-h>rb\), one color occurs at least \(b+1\)
+times, so each evaluation is zero. The inequality also implies
+\(h\le k\), as needed. Derivatives repeating a row or column are
+identically zero from the outset.
+
+For sharpness, partition both the rows and the columns into \(b\)
+paired blocks \(R_i,C_i\), of positive sizes \(a_i\) differing by
+at most one, with \(\sum_i a_i=n\). Define
+\begin{equation}\label{eq:block-determinant-witness}
+ P_b(X)=\prod_{i=1}^b\det X_{R_i,C_i}.
+\end{equation}
+This is in \(\D_n\). If \(b+1\) rows of the full matrix are equal,
+two belong to one row block; the corresponding determinant vanishes.
+Theorem~\ref{thm:row-collision} therefore gives
+\(\per_n+P_b\in\HH_{n,k}\).
+
+Choose a rank-\(r\) matrix \(A=UV^{\mathsf T}\) generically, with
+\(U,V\in\C^{n\times r}\). Each selected block then has rank
+\(\min(a_i,r)\), simultaneously. These are finitely many nonempty
+open conditions on the irreducible parameter space of \(U,V\).
+For a square matrix \(B\) of size \(a\) and rank \(s\),
+\(\det(B+zC)\) has order at least \(a-s\) in \(z\), and some
+choice of \(C\) attains that order. To see the latter claim, choose
+invertible left and right changes putting \(B\) into
+\(\diag(I_s,0)\), and choose the transformed perturbation to be
+\(\diag(0,I_{a-s})\). The transformed determinant is exactly
+\(z^{a-s}\).
+
+The perturbation blocks are disjoint, so these choices can be made
+simultaneously in one matrix \(C\). It follows that
+\[
+ \ord_{z=0}P_b(A+zC)
+ =\sum_{i=1}^b\max(a_i-r,0)
+ =\max(n-rb,0)=e_r.
+\]
+The penultimate equality uses balanced block sizes: if \(n\ge rb\),
+every \(a_i\ge r\); if \(n\le rb\), every \(a_i\le r\).
+Thus the derivative of order \(e_r\) can be nonzero; when
+\(e_r=0\), even the values need not agree.
+
+Finally, every permutation coefficient of \(P_b\) is in
+\(\{0,1,-1\}\). Hence every coefficient of \(\per_n+P_b\) is in
+\(\{0,1,2\}\), proving sharpness also for nonnegative completions.
+\end{proof}
+
+At the origin the order is \(n\), simply by homogeneity. The
+excluded endpoint \(k=n-1\) has zero response kernel and exact
+equality \(g=\per_n\). Some useful instances of
+Theorem~\ref{thm:rank-propagation} are
+\[
+\begin{array}{c|c|c}
+\text{window}&\text{forced order at rank }r&\text{sharp difference}\\ \hline
+k&\max\{n-r(n-k-1),0\}&P_{n-k-1}\\
+n-2&n-r&\det_n\\
+n-3&\max\{n-2r,0\}&\text{two balanced determinant blocks}.
+\end{array}
+\]
+
+The difference \(P_b\) has a polynomial-size circuit, since it is a
+product of determinants. This does \emph{not} assert that the full
+completion \(\per_n+P_b\) is in \(\VP\). Indeed, subtracting the
+cheap difference from such a completion recovers the permanent.
+The sharpness example establishes a different point: neither
+positivity nor a universally stronger order of vanishing can remove
+these determinant-product directions. Any further lower-bound
+mechanism must use more than the vanishing orders already forced by
+the response window.
+
+% END sections/04_geometry_recovery
+
+
+% BEGIN sections/05_calibration_outlook
+\section{Cost calibrations and the remaining lower-bound target}
+\label{sec:outlook}
+
+\subsection{A determinant can reproduce the entire first response layer}
+
+The size of a permutation-monomial expansion is not a substitute for
+arithmetic circuit size. An explicit calibration also shows why a real
+restriction on a particular determinant model should not be mistaken
+for a restriction on general VP computations.
+
+\begin{proposition}[Hadamard-twisted determinant calibration]
+\label{prop:twisted-det}
+For every $n\ge2$ there is an invertible matrix $A$ and a nonzero constant
+$c$ such that
+\[
+ g(X)=c\det(A\mathbin{\odot}X)\in\HH_{n,1},
+\]
+where $\odot$ is entrywise multiplication. All $n!$ permutation
+coefficients are nonzero, yet $g$ has a polynomial-size circuit.
+For $n\ge3$, no polynomial of this particular form belongs to
+$\HH_{n,2}$.
+\end{proposition}
+\begin{proof}
+Index rows and columns by $0,\ldots,n-1$, take a primitive $n$th root of
+unity $\omega$, and set $A_{ij}=\omega^{ij}$. Then
+\[
+ (A^{-1})_{ji}=\frac1n\omega^{-ij},\qquad
+ A_{ij}(A^{-1})_{ji}=\frac1n.
+\]
+With $c=n!/\det A$, the value at $J_n$ is $n!$, and
+\[
+ \partial_{ij}g(J_n)
+ =c\det(A)A_{ij}(A^{-1})_{ji}=(n-1)!.
+\]
+The marginal equivalence proves $g\in\HH_{n,1}$. Each coefficient is
+$c\sgn(\sigma)\prod_iA_{i,\sigma(i)}$, which is nonzero. Entrywise
+constant scaling followed by a determinant circuit proves the cost
+statement.
+
+Conversely, suppose $c\det(A\odot X)$ belongs to $\HH_{n,2}$.
+Its value and first marginals imply $c\det A=n!$ and
+$A_{ij}(A^{-1})_{ji}=1/n$ for every $i,j$. In particular all the
+entries appearing in these products are nonzero. Write $B=A^{-1}$.
+For $i\ne q$ and $j\ne\ell$, the second derivative of determinant is
+\[
+ \partial_{ij}\partial_{q\ell}g(J_n)
+ =c\det A\,A_{ij}A_{q\ell}
+       (B_{ji}B_{\ell q}-B_{jq}B_{\ell i}).
+\]
+The required second marginal is $(n-2)!$. Substituting the first
+marginals gives
+\[
+ \frac1{n^2}
+ \left(1-\frac{A_{ij}A_{q\ell}}{A_{qj}A_{i\ell}}\right)
+ =\frac1{n(n-1)}.
+\]
+Thus the displayed cross ratio equals $-1/(n-1)$. Applying the same
+equation to the matching $(i,\ell),(q,j)$ says its reciprocal also
+equals $-1/(n-1)$. Consequently $(n-1)^2=1$, impossible for $n\ge3$.
+\end{proof}
+
+This last obstruction applies to one determinant with an entrywise
+constant twist. It does not apply to arbitrary affine determinantal
+representations, sums of determinants, general circuits, or general
+cubic realizations. Conversely, the first part proves that factorial
+support alone is compatible with a cheap output already within a
+nontrivial completion space.
+
+\subsection{Efficient sampling and efficient generating polynomials}
+
+Exact permutation designs, approximate permutation designs, and unitary
+design constructions are useful neighboring subjects
+\cite{FPY2015,HeODonnell2024,ChenEtAl2024}. Their computational object
+must be distinguished from the generating polynomial required here.
+For an exact distribution $\mu$ on permutations, the relevant polynomial
+is
+\[
+ G_\mu(X)=\mathbb E_{\sigma\sim\mu}
+              \prod_iX_{i,\sigma(i)}.
+\]
+Sampling a uniform permutation requires only a sequence of random
+choices and swaps, whereas its generating polynomial is exactly
+$\per_n(X)/n!$. A general procedure converting every efficient exact
+sampler into a polynomial-size circuit for $G_\mu$ would therefore put
+permanent in VP. Sampling cost alone supplies no such procedure.
+
+Our spectral construction has signed rational coefficients. For fixed
+$k$ and large $n$, signs are necessary for a design supported on
+permutations moving only $O(k^3)$ points. It is not a probability
+distribution or a monotone circuit construction. The earlier
+nonnegative sparse-design construction remains valid, with a different
+cost bound.
+
+\subsection{A consolidated quantitative statement}
+
+\begin{theorem}[The proved bounds on completion cost]
+\label{thm:combined}
+For $n\ge2$ and $0\le k\le n-1$, put $P_n=\prod_{i=1}^n x_i$.
+With the convention that the smaller-permanent term is omitted for
+$k=0$, all the following bounds hold over $\C$:
+\begin{align*}
+ \eta(n,k)&\ge\nu(P_n),\\
+ \eta(n,k)&\ge\nu(\per_k),\\
+ \eta(n,k)&\ge
+      \max_{0\le h\le k}\frac{\nu(R_{n,h})}{h+1},\\
+ \eta(n,k)&\ge2^{-(n-k-1)}\nu(\per_n),\\
+ \eta(n,k)&\le\min\left\{\nu(\per_n),\ O\bigl(nR(n,k)\bigr)\right\}.
+\end{align*}
+Moreover, $\eta(n,0)=\nu(P_n)$ and
+$\eta(n,n-1)=\nu(\per_n)$.
+\end{theorem}
+\begin{proof}
+The first two inequalities and the zero-window equality follow from
+the projections proved in the model section. The matching-response
+inequality is Theorem~\ref{thm:rook-state-bound}. The full-permanent
+inequality is the sign-polarization formula. For the upper bound,
+permanent itself is admissible, while elimination of dependent columns
+of the marginal incidence matrix gives a nonnegative rational
+completion with at most $R(n,k)$ monomials. Computing their products
+and sum uses $O(nR(n,k))$ gates and hence the same order of auxiliary
+states. A matching of size $n-1$ has a unique extension, proving the
+last endpoint.
+\end{proof}
+
+Every quantity on the lower-bound side has a proved transfer to
+$\eta$. None of the formulas supplies its own superpolynomial numerical
+estimate. In particular, replacing a missing lower bound by the name
+of another difficult polynomial would not finish the separation.
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.26\textwidth}
+                >{\raggedright\arraybackslash}p{0.66\textwidth}}
+\toprule
+Window or cost requirement & Precisely established consequence\\
+\midrule
+$k$ fixed & A nonnegative completion with cost $n^{O(k)}$ exists.\\
+$k=\lceil\log_2n\rceil$ & Known sparse upper bound is quasipolynomial. A polynomial bound would give single-exponential fixed-parameter circuits for all matching polynomials.\\
+$k=\lceil n^\alpha\rceil$, fixed $0<\alpha\le1$ & Polynomial completion cost is equivalent to $\VP=\VNP$, with the endpoint $k\ge n-1$ interpreted as permanent itself.\\
+$n-k=O(\log n)$ & The explicit sign-polarization recovery has polynomial overhead.\\
+$\eta(n,k)\le f(k)n^C$ for all $n,k$ & Exactly equivalent to $\VFPT=\VW[1]$.\\
+Some nondecreasing unbounded window with polynomial cost & Also equivalent to that parameterized collapse; the existential window may be noncomputable.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{What to focus on next}
+
+The output-side target can now be stated without an unspecified family
+of hidden responses. It is the all-row matching polynomial
+\[
+ R_{n,k}(X)=\sum_{|I|=k}\ sum_{\tau:I\hookrightarrow[n]}
+                 \prod_{i\in I}X_{i,\tau(i)}.
+\]
+Any superpolynomial lower bound on
+$\nu(R_{n,\lceil\log_2n\rceil})$ transfers to the desired completion
+lower bound with only a logarithmic factor. More generally, proving
+that the matching family has no bound $f(k)n^C$ is precisely a known
+parameterized algebraic separation, which already implies
+$\VP\ne\VNP$. This is a well-defined route, not a proved shortcut.
+
+The distinction between fixed and variable selected rows gives a useful
+test for a proposed mechanism. If the $k$ rows are specified, the
+rectangular permanent has a $2^k\operatorname{poly}(n,k)$ circuit by
+subset dynamic programming. For $R_{n,k}$ both the row set and its
+injective column assignment are summed. Charging each row set
+separately produces an $n^{O(k)}$ expansion, but does not prove that
+every circuit must pay that expansion cost.
+
+The highest matching response already generates the lower response
+prefix with polynomial overhead. Thus merely increasing the number of
+separately listed derivatives is not the missing step. The needed new
+inequality must bound the cost of jointly generating these correlated
+coefficients by nonlinear arithmetic computation. It must remain valid
+for determinant circuits, products, powers, and cancellation.
+
+The exact Fourier spectrum, symbolic-ideal membership, support lower
+bounds, and higher-rank orders developed here locate the constraints
+precisely. Their calibrated limitations are equally precise: the
+kernel has cheap determinant-product generators; its sharp vanishing
+orders are attained by those generators; and exponentially many
+completion directions can coexist with constant-cost recovery of
+permanent. No further lower bound follows from their dimensions or
+orders alone.
+
+\subsection{Reproducible finite checks}
+
+The accompanying dependency-free Python script uses integer and
+rational arithmetic. It verifies explicit spectral designs and every
+partial-matching marginal for the tested parameters; the universal
+matching-response coefficients; recovery of the lower prefix from its
+highest coefficient; sign-polarization normalizations; the cycle-type
+to clique automorphism factor; small incidence ranks; Catalan dimensions;
+sharp determinant-product vanishing orders; and the twisted-determinant
+first-order example and second-order failure. Every recorded check
+passed. These computations audit formulas and examples. The general
+theorems rest on the proofs in this report.
+
+
+% END sections/05_calibration_outlook
+
+
+% BEGIN sections/06_bibliography
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{BE2019}
+M.~Bl\"aser and C.~Engels.
+\emph{Parameterized Valiant's Classes}.
+arXiv:1907.12287v2, 2019.
+\href{https://arxiv.org/abs/1907.12287}{Primary preprint}.
+Definitions 4.7 and 4.16, Lemma 4.17, Theorems 5.4, 6.4 and 7.22,
+and Section 8.1 are the relevant inputs.
+
+\bibitem{Cur2021}
+R.~Curticapean.
+\emph{A full complexity dichotomy for immanant families}.
+arXiv:2102.04340, 2021.
+\href{https://arxiv.org/abs/2102.04340}{Primary preprint}.
+Section 1.2 records the algebraic parameterized matching completeness
+used here; the report does not reprove the immanant dichotomy.
+
+\bibitem{KLP2017}
+G.~Kuperberg, S.~Lovett and R.~Peled.
+\emph{Probabilistic existence of regular combinatorial structures}.
+Geometric and Functional Analysis 27 (2017), 919--972.
+\href{https://arxiv.org/abs/1302.4295}{arXiv:1302.4295v3}.
+Section 3.4, especially equation (28) and Claims 3.13--3.16, supplies
+the exact permutation-design coefficient spaces; Section 3.4.4
+describes their orthogonal complement.
+
+\bibitem{GraphDesign2025}
+Z.~Chowdhury, S.~Steinerberger and R.~R.~Thomas.
+\emph{Graphical Designs find Combinatorial Structures}.
+arXiv:2507.13327, 2025.
+\href{https://arxiv.org/abs/2507.13327}{Primary preprint}.
+Theorem 4.6, Proposition 4.7 and Section 6.3.1 connect permutation
+designs to symmetric-group representations and graph spectra.
+
+\bibitem{FPY2015}
+H.~Finucane, R.~Peled and Y.~Yaari.
+\emph{A recursive construction of t-wise uniform permutations}.
+Random Structures \& Algorithms 46(3) (2015), 531--540.
+\href{https://arxiv.org/abs/1201.4960}{arXiv:1201.4960v2}.
+The exact positive design constructions are distinct from the signed
+bounded-moved-support completion used in this report.
+
+\bibitem{BrunsConca2001}
+W.~Bruns and A.~Conca.
+\emph{KRS and determinantal ideals}.
+arXiv:math/0005260, 2000.
+\href{https://arxiv.org/abs/math/0005260}{Primary preprint}.
+Section 4 states the standard-bitableau symbolic-power criterion.
+
+\bibitem{Sullivant2008}
+S.~Sullivant.
+\emph{Combinatorial symbolic powers}.
+arXiv:math/0608542v3.
+\href{https://arxiv.org/abs/math/0608542}{Primary preprint}.
+Used as geometric context for symbolic powers and determinantal
+straightening, rather than as a circuit lower-bound theorem.
+
+\bibitem{SidmanSullivant2009}
+J.~Sidman and S.~Sullivant.
+\emph{Prolongations and computational algebra}.
+arXiv:math/0611696v3.
+\href{https://arxiv.org/abs/math/0611696}{Primary preprint}.
+Theorem 4.1 and its polarization proof give the antecedent of the
+secant propagation argument reconstructed here.
+
+\bibitem{CCG2012}
+E.~Carlini, M.~V.~Catalisano and A.~V.~Geramita.
+\emph{The Solution to Waring's Problem for Monomials}.
+arXiv:1110.0745, 2011.
+\href{https://arxiv.org/abs/1110.0745}{Primary preprint}.
+Theorem 3.1 and Corollaries 3.3 and 3.8; the squarefree case is
+reproved in the recovery section.
+
+\bibitem{HeODonnell2024}
+W.~He and R.~O'Donnell.
+\emph{Pseudorandom Permutations from Random Reversible Circuits}.
+arXiv:2404.14648v4.
+\href{https://arxiv.org/abs/2404.14648}{Primary preprint}.
+Abstract and model scope were checked; no mixing theorem is used
+in any proof here.
+
+\bibitem{ChenEtAl2024}
+C.-F.~Chen, A.~Bouland, F.~G.~S.~L.~Brand\~ao, J.~Docter,
+P.~Hayden and M.~Xu.
+\emph{Efficient unitary designs and pseudorandom unitaries from permutations}.
+FOCS 2024; arXiv:2404.16751v2.
+\href{https://arxiv.org/abs/2404.16751}{Primary preprint}.
+Only the abstract and construction scope were checked. The report
+uses no asserted transfer from quantum designs to exact arithmetic
+generating-polynomial complexity.
+
+\bibitem{Valiant1979}
+L.~G.~Valiant.
+\emph{Completeness classes in algebra}.
+Proceedings of STOC 1979, 249--261.
+\href{https://doi.org/10.1145/800135.804419}{Publisher DOI}.
+The standard characteristic-zero VNP completeness of permanent is
+the classical input to the VP--VNP implications.
+
+\end{thebibliography}
+\endgroup
+
+% END sections/06_bibliography
+
+\end{document}

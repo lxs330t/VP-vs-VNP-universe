@@ -1,0 +1,653 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=19mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable,xcolor,fancyhdr,enumitem}
+\usepackage[colorlinks=true,linkcolor=teal!60!black,urlcolor=teal!60!black,citecolor=teal!60!black,breaklinks=true]{hyperref}
+\definecolor{ink}{RGB}{24,47,62}
+\definecolor{accent}{RGB}{0,103,112}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{3em}
+\setlist{nosep,leftmargin=1.5em}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}VP/VNP \;|\; FRO research, Round 7}
+\fancyhead[R]{\small 19 October 2026}\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\C}{\mathbb C}\newcommand{\MC}{\operatorname{MC}}
+\newcommand{\per}{\operatorname{per}}\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\rank}{\operatorname{rank}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\GL}{\operatorname{GL}}\newcommand{\im}{\operatorname{im}}
+\newcommand{\str}{\operatorname{str}}\newcommand{\Ztwo}{\mathcal Z_2}
+\newcommand{\Hd}{\mathrm H_d}\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\note}[1]{\begin{quote}\small\textbf{Scope.} #1\end{quote}}
+\title{\vspace{-1.3em}\color{ink}\textbf{Shared computation as a cubic stationary model}\\[4pt]\large A rigorous FRO research checkpoint for VP versus VNP}
+\author{Round 7 synthesis and independent proof audit}
+\date{19 October 2026}
+\begin{document}\maketitle\vspace{-1.5em}
+
+\textbf{Main outcome.} We replace the hoped-for ``common small controller'' by an explicit algebraic witness: a cubic action whose auxiliary stationary equations simultaneously realize the output and its reverse sensitivities. The converse follows by exact truncated Newton iteration. After normalization, finite critical-value jets form a single global polynomial parameter map covering all small circuits, without choosing a circuit topology.
+
+\textbf{What this does not prove.} No superpolynomial circuit lower bound, no asymptotic lower bound for the new witness size, and no separation of VP and VNP is established. The equivalence below is a reconstruction from classical circuit encoding, automatic differentiation and formal implicit-function methods; no novelty claim is made.
+
+For a polynomial $p\in\C[X_1,\ldots,X_N]$ of degree $d$, let $\nu(p)$ be the minimum number of auxiliary variables in a cubic action with a nondegenerate local critical branch and critical value $p$. We prove
+\begin{equation}\label{eq:summary}
+\boxed{\nu(p)\le 2\MC(p),\qquad
+\MC(p)=O\!\left((N+\nu(p)+1)^4(d+1)^2\right).}
+\end{equation}
+Consequently, for polynomial-degree families in polynomially many variables,
+\[
+(p_n)\in\mathrm{VP}\quad\Longleftrightarrow\quad\nu(p_n)\le\poly(n).
+\]
+The missing theorem is still a lower bound: every polynomial-size regular cubic presentation of permanent must be excluded, or an equivalent obstruction must be found.
+
+Two tempting canonical certificates fail under strong easy controls:
+\begin{itemize}
+\item The known nonlinear first-syzygy count distinguishes permanent from determinant, but a product of two determinants has $\Theta(n^8)$ such classes, exceeding permanent's $\Theta(n^6)$.
+\item The square-zero cone of the apolar algebra distinguishes the two targets. Yet a concise, fully matching-supported VP family has the same dimension and the same top-dimensional row/column components as permanent.
+\end{itemize}
+These are failures of specified mechanisms, not failures of every operator or representation-theoretic approach.
+
+\textbf{Reading route.} Sections 1--3 fix the model and derivative barrier; Sections 4--6 prove the continuous formulation and normalized parameter map. Sections 7--10 audit canonical operator candidates. Section 11 gives the exact remaining proof obligations. Full branch proofs, scripts, source ledger and the preceding archive accompany this report.
+
+\newpage
+
+\section{Model, quantifiers and status}
+
+Work over $\C$ with division-free, nonuniform arithmetic circuits. Additions, scalar multiplications and fanout are free in $\MC$; only nonscalar product gates are counted. A circuit with $m$ such gates admits the normal form
+\begin{align}
+z_a&=u_av_a, &
+u_a&=\alpha_{a0}+\alpha_a^X\!\cdot X+\sum_{b<a}\alpha_{ab}z_b,\nonumber\\
+&&v_a&=\beta_{a0}+\beta_a^X\!\cdot X+\sum_{b<a}\beta_{ab}z_b,\label{eq:circuit}\\
+p&=c_0+c_X\!\cdot X+\sum_a c_az_a.&&\nonumber
+\end{align}
+Contract the affine subcircuits between product gates to obtain this form. Arbitrary reuse and cancellation remain allowed. With polynomially bounded $N$ and $m$, the affine operands can be implemented with $O((N+m)m)$ ordinary arithmetic operations, so polynomial $\MC$ and polynomial ordinary circuit size are equivalent here.
+
+The preceding round used the homogeneous shared-state count $\mu$. Put $W_e=\C[X]_e$, take $u_{1,j}=X_j$, and permit internal slots
+\[
+u_{e,i}=\sum_{a+b=e,j,k}c_{e,i;a,j;b,k}u_{a,j}u_{b,k},\qquad 2\le e<d,
+\]
+followed by one degree-$d$ output of the same form. The cost is the number of internal slots; the output is not counted. In particular a quadratic output has $\mu=0$, even when its multiplicative complexity is large. The established conversion is
+\[
+\mu(\Hd p)\le(d-2)\MC(p)\quad(d\ge2).
+\]
+We retain this model rather than silently identifying $\mu$ with $\MC$.
+
+\begin{center}\small
+\begin{tabular}{p{0.17\linewidth}p{0.33\linewidth}p{0.41\linewidth}}
+\toprule
+Symbol & Meaning & Relevant scale or warning\\\midrule
+$N,d$ & Number of physical variables; physical degree & Permanent: $N=n^2$, $d=n$\\
+$m,s,M$ & Product count; shared-state count; auxiliary count & Three different costs\\
+$k$ & Degree of a polynomial test in output coefficients & Not physical degree $d$\\
+$A_p$ & $\C[Y]/\Ann(p)$, differential apolar algebra & Canonical but can be exponentially large for determinant\\
+$\nu(p)$ & Minimum regular cubic critical-value auxiliary count & A noncanonical witness size\\
+$\Gamma_{N,M,d}$ & Degree-$d$ critical-value jet of a normalized cubic & A global polynomial map, not a hardness certificate by itself\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Statements below are labeled as classical facts with reconstructed proofs, direct algebraic consequences, exact finite checks, or unproved research targets. Agreement among agents was used to expose errors; it is not mathematical evidence in place of the displayed proofs.
+
+\section{Literature that changed the research direction}
+
+The search covered automatic differentiation, formal algebraic lifting, apolar algebra and free resolutions, permanental ideals, commutative branching programs, and strength/slice rank. It was not limited to quantum information or to recent papers. The following primary sources supplied concrete tools or counterexamples; the accompanying source ledger gives links and exact locations.
+
+\begin{longtable}{p{0.23\linewidth}p{0.35\linewidth}p{0.32\linewidth}}
+\toprule Source & Used fact or method & Consequence for this round\\\midrule\endhead
+Baur--Strassen (1983) \cite{BS} & Joint first derivatives at three times nonscalar cost & Common forward/reverse data are genuinely cheap\\
+Pearlmutter (1994) \cite{Pearl} & Exact Hessian-vector products & Do not confuse a cheap compressed Hessian with cheap full high-order data\\
+B\"urgisser (2004; corrected arXiv version) \cite{Burg} & Formal Newton and homogeneous truncation & Supplies the classical context of the reverse construction; approximative factoring results are not substituted for our exact theorem\\
+Bhargav--Dwivedi--Saxena (2025) \cite{FactorPrimer} & Closure under factoring and lifting methods & Distinguishes degree bounds, multiplicity, circuit size and approximative complexity\\
+Andrews--Garg--Schost (2026) \cite{AGS} & Explicit formal implicit-function methods in a Nullstellensatz result & A recent adjacent use of discrete/algebraic problems through continuous formal structures; no VP/VNP consequence imported\\
+Shafiei; Alper--Rowlands \cite{Shaf,AR} & Apolar quadratic generators and syzygy counts & Genuine per/det distinctions, but initially no circuit budget\\
+Laubenbacher--Swanson \cite{LS} & Minimal-prime geometry of $2\times2$ permanent equations & Identifies the actual square-zero variety and its components\\
+Gesmundo--Landsberg \cite{GL} & Easy forms with maximal partial-derivative spaces; a scoped shifted-partial nonseparation theorem & Essential adversarial calibration against raw ranks\\
+Bhargava--Tengse (2024) \cite{BT} & Canonical commuting operator realizations from derivatives & Canonical full operator spaces can be exponentially wider than circuits\\
+Raz (2010); Narayanan (2026) \cite{Raz,Nar} & Elusive polynomial maps; iterated sumset expansion and roots-of-unity tests & Provides a close construction paradigm, but its unrestricted elusiveness hypothesis fails for the weighted target at our parameter budget\\
+\emph{Polynomials of small slice rank and strength} (2025) \cite{Strength} & Divergence-free gradient syzygies and specific rank drops & Gives a valid bridge through strength, with a low ceiling for permanent\\
+\bottomrule
+\end{longtable}
+
+The cubic stationary construction is standard Lagrange-multiplier encoding of a straight-line program. Our quantitative theorem is proved below rather than asserted as a new literature result. The full-support easy control in Section 9 was reconstructed in this round; a search without a priority match does not certify originality.
+
+\section{What derivatives retain, and what they discard}
+
+\subsection{A common reverse computation really exists}
+
+Initialize $\lambda_a=c_a$, $g_j=(c_X)_j$. In descending gate order compute
+\[
+A_a=\lambda_av_a,\qquad B_a=\lambda_au_a,
+\]
+and update, for $b<a$,
+\[
+\lambda_b\mathrel{+}=\alpha_{ab}A_a+\beta_{ab}B_a,\qquad
+g_j\mathrel{+}=(\alpha_a^X)_jA_a+(\beta_a^X)_jB_a.
+\]
+Substitute $dz_a=v_a\,du_a+u_a\,dv_a$ successively into $dp$. The final identity is $dp=\sum_jg_jdX_j$, proving $g=\nabla p$. The forward sweep costs $m$ products and the reverse sweep at most $2m$:
+\begin{equation}\label{eq:AD}
+\boxed{\MC(p,\nabla p)\le3m.}
+\end{equation}
+All operations are polynomial, so the same construction holds over any coefficient ring $\C[\theta]$, when derivatives act only on $X$. This means uniformity relative to that coefficient ring, not that evaluating arbitrary coefficient polynomials is free when $\theta$ is charged as an input.
+
+Define the strictly lower triangular matrix $T$ and the physical derivative block $C$ by
+\[
+T_{ab}=\alpha_{ab}v_a+\beta_{ab}u_a\ (b<a),\qquad
+C_{aj}=(\alpha_a^X)_jv_a+(\beta_a^X)_ju_a,
+\]
+and put $D=I-T$. If $G_{aj}=\partial_jz_a$, then
+\begin{equation}\label{eq:transport}
+DG=C,\qquad \lambda=D^{-T}c,\qquad \nabla p=c_X+C^T\lambda.
+\end{equation}
+There is no division: $D^{-1}=\sum_{r=0}^{m-1}T^r$ and $\det D=1$. These equations retain the same gates across every derivative. Arbitrary unrelated polynomial factors would not retain that condition.
+
+For total operand gradients $a_a=\nabla u_a$, $b_a=\nabla v_a$, differentiating the product and eliminating earlier gate Hessians gives
+\begin{equation}\label{eq:Hess}
+H_p=\sum_{a=1}^m\lambda_a(a_ab_a^T+b_aa_a^T).
+\end{equation}
+Indeed $H_{z_a}=\sum_{b<a}T_{ab}H_{z_b}+a_ab_a^T+b_aa_a^T$, and the accumulated coefficient of $H_{z_a}$ in reverse elimination is $\lambda_a$. Thus $\rank H_p\le2m$ over $\C(X)$. A rank-only lower bound is at most $N/2$, hence at most $n^2/2$ for permanent. Both permanent and determinant have full Hessian rank $N$ at suitable explicit points.
+
+A safe bound for $r$ fixed Hessian directions is $(3+6r)m$ products: differentiate the $3m$-product gradient circuit in those directions. The complete Hessian therefore has an $O(Nm)$ construction. No constant cost independent of $N$ for the full Hessian is claimed.
+
+\subsection{Canonical jets add no coefficient information}
+
+Let $\mathcal J:W_d\to W_d\oplus W_{d-1}^{\oplus N}$ send $p$ to $(p,\nabla p)$. It is a split linear injection. Its coefficient-coordinate pullback is a degree-preserving surjection
+\[
+\mathcal J^*:\operatorname{Sym}(\operatorname{codom}\mathcal J)^*\twoheadrightarrow
+\operatorname{Sym}(W_d^*).
+\]
+For any parameter map $\Phi$ and any degree-$k$ coefficient test $F$,
+\[
+F(\mathcal J\Phi)=\bigl(\mathcal J^*F\bigr)(\Phi),\qquad
+\deg\mathcal J^*F\le k.
+\]
+Conversely every test on $p$ is a test on the first jet coordinate. If $d>0$, the gradient alone suffices, because
+\[
+p=\frac1d\sum_jX_j\partial_jp.
+\]
+The same applies to any finite canonical jet containing $p$. Thus replacing coefficients by their derivative tuple does not evade a same-degree coefficient-test barrier.
+
+With Fischer inner product $\langle X^\alpha,X^\beta\rangle_F=\delta_{\alpha\beta}\alpha!$, $\partial_j^*=X_j$, so
+\[
+\mathcal J^*\mathcal J=I+\sum_jX_j\partial_j=(d+1)I\quad\text{on }W_d.
+\]
+Normalized derivative components $(\partial^\alpha p)/\sqrt{\alpha!}$ through order $q$ similarly have frame operator $\sum_{r=0}^{\min(q,d)}\binom dr I$, by the multivariate Vandermonde identity. The metric changes the encoding, not its information.
+
+\textbf{Support caution.} For a linear allowed output space $S\subset W_d$, pulling back its linear equations through $\Phi$ or through $\mathcal J\Phi$ gives the same parameter ideal. Taking its radical therefore gives the same exact-support-conditioned quotient. This does not identify
+$\overline{\im\Phi\cap S}$ with $\overline{\im\Phi}\cap S$. Neither jets nor stationarity justify exchanging these operations.
+
+\section{Every circuit has a regular cubic stationary witness}
+
+\begin{theorem}[Forward lift]\label{thm:forward}
+For the circuit \eqref{eq:circuit}, regard $z$ as independent variables and introduce adjoints $\lambda\in\C^m$. Define
+\begin{equation}\label{eq:action}
+\boxed{\mathcal A(X,z,\lambda)=c_0+c_X\!\cdot X+c\cdot z+
+\sum_{a=1}^m\lambda_a(u_av_a-z_a).}
+\end{equation}
+This action has total degree at most three in its independent variables, has $2m$ auxiliaries, and has a unique polynomial auxiliary critical branch for every $X$. Its critical value is $p$ and its partial physical gradient is $\nabla p$. The auxiliary Hessian has determinant $(-1)^m$ at every point.
+\end{theorem}
+
+\begin{proof}
+The equations $\mathcal A_{\lambda_a}=0$ are $z_a=u_av_a$ and are solved in increasing $a$. The equations $\mathcal A_z=0$ are $D^T\lambda=c$ and are solved in decreasing $a$ using unit triangular $D$. Thus the forward states and reverse adjoints are unique polynomials. At the solution all constraint terms vanish, giving $\mathcal A=p$. Differentiating a stationary value gives $p_X=\mathcal A_X$.
+
+Put $Y=(z,\lambda)$ and $R=\sum_a\lambda_a\partial_z^2(u_av_a)$. At arbitrary independent $(X,z,\lambda)$,
+\[
+K=\mathcal A_{YY}=\begin{pmatrix}R&-D^T\\-D&0\end{pmatrix}.
+\]
+Swapping its two block rows has sign $(-1)^{m^2}=(-1)^m$; the resulting block triangular matrix has determinant $\det(-D)\det(-D^T)=1$. Hence $\det K=(-1)^m$. Its polynomial inverse is
+\[
+K^{-1}=\begin{pmatrix}0&-D^{-1}\\-D^{-T}&-D^{-T}RD^{-1}\end{pmatrix}.
+\]
+Finally $\mathcal A_Y(X,Y(X))=0$ implies $Y_X=-K^{-1}\mathcal A_{YX}$, so
+\begin{equation}\label{eq:Schur}
+\boxed{H_p=\mathcal A_{XX}-\mathcal A_{XY}K^{-1}\mathcal A_{YX}.}
+\end{equation}
+Successive monic elimination also identifies the stationary coordinate ring with $\C[X]$. Over a coefficient domain this graph ideal is prime; this says nothing about radicality of an additional support ideal.
+\end{proof}
+
+\textbf{Actual reuse example.} Take $z_1=xy$, $z_2=(z_1+x)^2$, $p=z_2$. Then
+\[
+\mathcal A=z_2+\lambda_1(xy-z_1)+\lambda_2((z_1+x)^2-z_2).
+\]
+Stationarity gives $\lambda_2=1$, $\lambda_1=2(z_1+x)$ and the same $z_1$ controls both outputs and adjoints. Here $\det K=1$. This is an explicit common realization, not an assumption about arbitrary representation components.
+
+For an $s$-state homogeneous computation, include the output as slot $s+1$. Each slot is $z_a=Q_a(X,z_{<a})$ with ordinary degree at most two in independent slot variables. The action
+\[
+z_{s+1}+\sum_{a=1}^{s+1}\lambda_a(Q_a-z_a)
+\]
+has $2(s+1)$ auxiliaries and the same proof. Therefore
+\begin{equation}\label{eq:stateLift}
+\nu(p)\le2\MC(p),\qquad \nu(p)\le2(\mu(p)+1).
+\end{equation}
+The $+1$ in the second bound counts the output and must not be omitted.
+
+\section{The converse: exact reconstruction from a regular branch}
+
+\begin{theorem}[Regular critical-value reconstruction]\label{thm:reverse}
+Let $A(X,Y)$ have a division-free $L$-product circuit, with $M$ auxiliary variables. Set $F=A_Y$, $J=A_{YY}$. Suppose
+\[
+F(0,y_0)=0,\qquad \det J(0,y_0)\ne0.
+\]
+Let $Y(X)$ be the formal branch with $Y(0)=y_0$. If $p(X)=A(X,Y(X))$ is a polynomial of degree at most $d$, then
+\begin{equation}\label{eq:reversebound}
+\boxed{\MC(p)=O\!\left(((M+1)L+M^3)(d+1)^2\right).}
+\end{equation}
+This is nonuniform arithmetic complexity over $\C$: $y_0$ and entries of $J(0,y_0)^{-1}$ may be circuit constants. Neither global uniqueness nor polynomiality of $Y(X)$ is assumed.
+\end{theorem}
+
+\begin{proof}
+Substitute $X\mapsto tX$ and use arrays of coefficients in the single variable $t$ with entries in $\C[X]$. Start $q=1$, $Z=y_0$, $B=J_0^{-1}$. Maintain
+\[
+F(tX,Z)=O(t^q),\qquad BJ(tX,Z)=J(tX,Z)B=I+O(t^q).
+\]
+Modulo $t^{2q}$ set
+\begin{equation}\label{eq:newton}
+\Delta=-BF(tX,Z),\quad Z'=Z+\Delta,\quad J'=J(tX,Z'),\quad
+B'=B(2I-J'B).
+\end{equation}
+Since $\Delta=O(t^q)$, Taylor expansion yields
+\[
+F(tX,Z')=(I-J(tX,Z)B)F(tX,Z)+O(t^{2q})=O(t^{2q}).
+\]
+Also $J'-J(tX,Z)=O(t^q)$, hence
+\[
+J'B'=I-(I-J'B)^2=I+O(t^{2q}),\quad
+B'J'=I-(I-BJ')^2=I+O(t^{2q}).
+\]
+Thus each step doubles precision. The updates converge formally to a solution. Two solutions first differing at order $r$ would, after subtraction, have lowest difference coefficient killed by $J_0$, a contradiction. This proves existence and uniqueness directly. Coefficients at order $r$ are homogeneous degree $r$ in $X$.
+
+Stationarity improves value accuracy. If $Z-Y=O(t^q)$, then
+\[
+A(tX,Z)-A(tX,Y)=F(tX,Y)^T(Z-Y)+O((Z-Y)^2)=O(t^{2q}).
+\]
+Take $K$ to be the smallest power of two at least $\lceil(d+1)/2\rceil$. After reaching $q=K$, evaluation modulo $t^{d+1}$ gives exactly $p(tX)$; sum its coefficients to obtain $p(X)$. No numerical approximation is involved.
+
+For the cost, one series product modulo $t^a$ uses at most $T_a=a(a+1)/2$ coefficient products. The circuits for $F$ and $J$ cost at most $3L$ and $(6M+3)L$. The update costs at most $M^2T_{2q}$ for $BF$ and $2M^3T_{2q}$ for the two matrix products. Hence a doubling step costs at most
+\[
+\big[(6M+6)L+2M^3+M^2\big]T_{2q}.
+\]
+The precision sum is
+\[
+S_K=\sum_{j=1}^{\log_2K}T_{2^j}=\tfrac23(K^2-1)+(K-1).
+\]
+The final action evaluation costs $LT_{d+1}$. Thus a fully explicit upper bound is
+\[
+\big[(6M+6)L+2M^3+M^2\big]S_K+LT_{d+1},
+\]
+which proves \eqref{eq:reversebound}. Crucially, the algorithm never lists the $\binom{N+d}{d}$ physical monomials: each $t$ coefficient is itself represented by a shared circuit in $X$. Only the initial inverse is taken, and it is a constant matrix.
+\end{proof}
+
+\begin{corollary}[Cubic formulation of VP]\label{cor:VP}
+Let $\nu(p)$ be the minimum $M$ among cubic actions satisfying Theorem~\ref{thm:reverse} and having critical value exactly $p$. A dense cubic in $N+M$ variables has $L=O((N+M+1)^3)$. Therefore \eqref{eq:summary} holds, and polynomial $\nu$ is equivalent to membership in VP for polynomial-degree families.
+\end{corollary}
+
+\textbf{Degree promise is essential.} The normalized cubic
+\[
+A(x,y)=\tfrac12y^2-xy-\tfrac13y^3
+\]
+has regular branch $y-y^2=x$ at zero. This is the Catalan series $y=x+x^2+2x^3+\cdots$, not a polynomial. Its critical value has derivative $-y$ and is also nonpolynomial. All finite jets are cheap; there is no exact finite polynomial output without a degree promise or explicit truncation.
+
+This result is not a uniform branch-finding algorithm, a bit-complexity bound, a conditioning statement, or a claim about singular branches or sums over exponentially many critical points. Formal stationarity is not the same as a Gaussian or oscillatory integral identity.
+
+\section{A single normalized polynomial parameter map}
+
+The previous equivalence admits a more useful certificate interface: normalize the auxiliary Hessian and retain finite jets rather than require the whole critical value to be polynomial.
+
+\begin{theorem}[Normalized critical-jet map]\label{thm:Gamma}
+Fix $N,M,d$. Let $\mathcal C_{N,M}$ be the affine space of cubic actions satisfying
+\[
+A_Y(0,0)=0,\qquad A_{YY}(0,0)=I_M.
+\]
+It has
+\[
+P=\binom{N+M+3}{3}-M-\frac{M(M+1)}2
+\]
+free coefficients. For each parameter $a$, let $Y_a(X)$ be the unique formal stationary branch with constant term zero, and define
+\begin{equation}\label{eq:Gamma}
+\boxed{\Gamma_{N,M,d}(a)=\Hd A_a(X,Y_a(X))\in W_d.}
+\end{equation}
+Then:
+\begin{enumerate}
+\item $\Gamma_{N,M,d}$ is a global polynomial map. For $d\ge2$ its coordinate degree is at most $2d-2$; for $d=0,1$ it is at most one.
+\item Every homogeneous degree-$d$ polynomial with an $m$-product circuit lies in $\im\Gamma_{N,2m,d}$, and in $\im\Gamma_{N,M,d}$ for every $M\ge2m$.
+\item Every point in $\im\Gamma_{N,M,d}$ has $\MC=O(N^2+M^2(d+1)^2)$ for fixed action coefficients. The universal output, with coefficients also charged as inputs, has ordinary circuit size $O((N+M+1)^3(d+1)^2)$. The full formal critical value need not be polynomial.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every normalized action can be written
+\[
+A=a(X)+b(X)^TY+\tfrac12Y^TY+\tfrac12Y^TH(X)Y+\tfrac16C(Y,Y,Y),
+\]
+where $\deg a\le3$, $b=b_1+b_2$ with $b_i$ homogeneous degree $i$ in $X$, $H$ is symmetric and linear in $X$, and $C$ is a constant symmetric cubic tensor. Thus
+\[
+F=Y+b(X)+H(X)Y+\tfrac12C(Y,Y)=0.
+\]
+Over the polynomial ring of all free coefficients, recursively define homogeneous components
+\begin{align*}
+Y_{[1]}&=-b_1,\\
+Y_{[r]}&=-\mathbf1_{r=2}b_2-HY_{[r-1]}
+-\tfrac12\sum_{i+j=r}C(Y_{[i]},Y_{[j]})\quad(r\ge2).
+\end{align*}
+This proves existence, uniqueness and polynomial dependence without localization or parameter divisions. Induction gives $\deg_aY_{[r]}\le2r-1$: the cubic-tensor term has coefficient degree at most $1+(2i-1)+(2j-1)=2r-1$. Substituting into the action, every degree-$d$ term involving at least two $Y$ factors has coefficient degree at most $2d-2$; $bY$ has the same upper bound and the remaining terms have smaller degree. This proves (1).
+
+For (2), start with Theorem~\ref{thm:forward}. Translate the auxiliary seed at $X=0$ to zero. Its Hessian $K_0$ is invertible symmetric. Over $\C$ there is a constant invertible $S$ with $S^TK_0S=I$, so the linear substitution of auxiliary variables normalizes the action without changing its degree or critical value. Appending $\tfrac12\sum V_i^2$ pads the auxiliary count. Thus all topologies and cancellations are covered.
+
+For (3), the same truncated Newton proof computes the $t^d$ coefficient of $A(tX,Z)$ without a polynomial promise on the full value. A sharper direct construction uses the displayed homogeneous recursion. Share all products $X_iX_j$, $X_i(Y_{[r]})_j$, and $(Y_{[u]})_i(Y_{[v]})_j$ with $u+v\le d$. Their counts are $O(N^2)$, $O(NMd)$ and $O(M^2d^2)$. Every contraction with the fixed tensors $b,H,C$ is then a free linear map. To form the final degree-$d$ cubic contribution, group $H(X)YY$ by $X_i$ and group $C(Y,Y,Y)$ by its third component and physical degree; this adds only $O(N+Md)$ products. Pure cubic $a(X)$ can be grouped as $\sum_iX_iq_i(X)$; the $b_2Y$ term uses the shared quadratic products. Thus the specialized bound is $O(N^2+NMd+M^2(d+1)^2)=O(N^2+M^2(d+1)^2)$. The same order bound gives all components through $d$, with the additional final contractions absorbed in the pair-product count. Charging parameter entries and all tensor contractions explicitly gives the stated conservative universal ordinary-size bound. Neither construction lists the possibly exponential output coefficient vector.
+\end{proof}
+
+\textbf{Uniform factorization of whole circuit families.} The coverage proof above uses an existential constant congruence for each regular action. For the special circuit lift one can do better, polynomially in all original circuit parameters. Translate its polynomial seed $w_0$ to zero and write its seed Hessian as $K_0=\left(\begin{smallmatrix}R_0&-D_0^T\\-D_0&0\end{smallmatrix}\right)$. Since $D_0$ is unit triangular, $D_0^{-1}$ is polynomial in those parameters. Set
+\[
+\delta z=D_0^{-1}\xi,\qquad
+\delta\lambda=\eta'+\tfrac12D_0^{-T}R_0D_0^{-1}\xi.
+\]
+The quadratic auxiliary part becomes $-\eta'^T\xi$. The fixed complex substitution
+\[
+\xi=(U+iV)/\sqrt2,\qquad \eta'=(-U+iV)/\sqrt2
+\]
+turns it into $(U^TU+V^TV)/2$. The resulting normalized cubic coefficients depend polynomially on the original circuit parameters at every specialization. Thus each entire parameterized circuit family factors polynomially through this one $\Gamma$. This does not assert a global polynomial normalization for arbitrary regular actions.
+
+In particular the specialized bound sharpens the cubic family comparison to $\MC(p)=O(N^2+\nu(p)^2(d+1)^2)$ by using the normalized truncation through $d$. The general Newton bound \eqref{eq:reversebound} applies also to actions of higher degree. The complete-value definition of $\nu$ and the finite-jet image of $\Gamma$ are different at fixed $M$; only their polynomial-family complexity characterizations are identified here.
+
+\textbf{Sharp degree check.} For scalar $A=Y^2/2+bXY+cY^3/3$, the equation is $Y+bX+cY^2=0$. With Catalan numbers $C_j$, its branch has
+\[
+Y_{[r]}=-C_{r-1}b^rc^{r-1}X^r.
+\]
+Since the critical value $V$ satisfies $V_X=bY$ and $V(0)=0$,
+\[
+\Hd V=-\frac{C_{d-2}}d b^dc^{d-2}X^d\quad(d\ge2).
+\]
+The coordinate degree $2d-2$ is attained. This also provides an exact regression check for signs and factors.
+
+\subsection{Representation and operator structure of the new interface}
+
+Physical linear changes of $X$ act on both the cubic parameter space and $W_d$; extraction and the stationary equation commute with this action. Hence $\Gamma$ is $\GL_N$-equivariant. Auxiliary orthogonal substitutions $Y\mapsto SY$, $S^TS=I$, preserve normalization and leave $\Gamma$ unchanged. Adding independent quadratic auxiliaries also leaves the output unchanged.
+
+If $\mathcal I_{N,M,d}=\ker\Gamma_{N,M,d}^*$, then it is a $\GL_N$-stable ideal of coefficient tests. For a coefficient test $F$ of degree at most $k$,
+\begin{equation}\label{eq:pullback}
+\deg_a\Gamma^*F\le(2d-2)k,\qquad
+\rank\bigl(\Gamma^*|_{\le k}\bigr)
+\le\binom{P+(2d-2)k}{(2d-2)k}\quad(d\ge2).
+\end{equation}
+This is an explicit function--representation--operator interface: functions of output coefficients pull back to cubic coefficients; physical representation modules organize those tests; auxiliary derivatives and the Schur complement express common realization. It is not necessary to assume that arbitrary extracted modules have a common small implementation.
+
+An equation in $\mathcal I$ vanishes on the \emph{Zariski closure} of the image. Finding one nonzero at permanent would give a genuine obstruction at the corresponding budget. Merely knowing that the ideal is nonzero, or computing a dimension deficit for generic forms, does not prove that permanent violates it. Moreover image nonmembership and closure nonmembership are different claims; a polynomial-equation approach asks for the stronger closure separation.
+
+\subsection{Connection to elusive maps, and an exact limit of direct transfer}
+
+Raz's elusive-map program \cite{Raz} studies explicit maps whose images avoid every map with prescribed parameter dimension and degree. Narayanan's July 2026 work \cite{Nar} develops this through monomial exponent sumsets and roots-of-unity evaluations. It proves new results in specified low-depth regimes and conditional routes from stronger expansion; it does not prove VP$\ne$VNP. This is a close methodological precedent for our pullback viewpoint.
+
+However, unrestricted elusiveness cannot be applied directly to the weighted permanent coefficient family at the budget of Theorem~\ref{thm:Gamma}. Put $N=n^2$ and
+\[
+\Psi_+(T)=\sum_{\sigma\in S_n}\left(\prod_iT_{i,\sigma(i)}\right)X_\sigma
+\in W_n.
+\]
+This is itself a degree-$n$ polynomial map from $\C^N$ to $W_n$. For $P\ge N$ and $r\ge n$, the competing map $\Lambda:\C^P\to W_n$ defined by ignoring the last $P-N$ variables and applying $\Psi_+$ has degree at most $r$ and image exactly $\im\Psi_+$. Hence $\Psi_+$ is \emph{not} $(P,r)$-elusive. Our normalized map has $P\ge N$ and $r=2n-2\ge n$ for $n\ge2$, so this elementary obstruction applies irrespective of permanent's circuit complexity.
+
+The distinction is essential: we need to evade the \emph{particular} stationary map $\Gamma$, not every map with its coarse dimension and degree. Weighted-target noncontainment in this particular image would still imply scalar permanent hardness at the corresponding budget, since entrywise scaling preserves a circuit's product count.
+
+There is also a direct scalar dimension check. Products of $k$ weighted matching coefficients give monomials of degree $nk$ in $n^2$ variables, so their span has dimension at most $\binom{n^2+nk}{nk}$. Since $P\ge n^2$ and $(2n-2)k\ge nk$, this is at most the right side of \eqref{eq:pullback}. That upper bound alone cannot force a target-side rank excess. One must exploit the actual recursion or kernel of $\Gamma$, or construct a different explicit target map with suitable elusiveness parameters. This does not rule out sharper structured rank arguments.
+
+\section{Canonical apolar operators: a true target distinction}
+
+For homogeneous $p$, define
+\[
+\Ann(p)=\{D(Y):D(\partial_X)p=0\},\qquad A_p=\C[Y]/\Ann(p).
+\]
+The map $D\mapsto Dp$ identifies its degree-$k$ quotient with the order-$k$ partial-derivative space. For permanent and determinant, a derivative is zero if selected entries share a row or column. Otherwise it is, up to sign, the permanent or determinant of the complementary submatrix. Choices of deleted row and column sets have distinct multidegrees, proving
+\begin{equation}\label{eq:Hilbert}
+\dim(A_{\per_n})_k=\dim(A_{\det_n})_k=\binom nk^2,
+\qquad \dim A_p=\binom{2n}n.
+\end{equation}
+
+The complete quadratic annihilator relations are repeated-row and repeated-column products, together with
+\[
+Y_{ij}Y_{k\ell}-Y_{i\ell}Y_{kj}\quad(\per),\qquad
+Y_{ij}Y_{k\ell}+Y_{i\ell}Y_{kj}\quad(\det).
+\]
+They generate the ideal: any nonzero product is a matching; rectangle exchanges reduce all matchings on fixed row/column sets to one standard matching, with the determinant's shuffle sign. The resulting quotient has at most the dimensions in \eqref{eq:Hilbert}, already attained by derivatives. This reconstructs the standard apolar presentation \cite{Shaf,AR}.
+
+Let $Z(E)$ be the commutative square-zero algebra on $n$ generators. The graded models are
+\[
+A_{\per_n}\simeq\bigoplus_k Z(E)_k\otimes Z(F)_k,
+\qquad A_{\det_n}\simeq\bigoplus_k\Lambda^kE\otimes\Lambda^kF.
+\]
+The second is commutative because exchanging two diagonal factors gives two identical exterior signs. Let $M_{ij}$ multiply by $[Y_{ij}]$, and make the standard subset bases orthonormal. Both models satisfy
+\[
+\rank M_{ij}|_{A_k}=\binom{n-1}k^2,\quad
+\sum_{ij}M_{ij}^*M_{ij}|_{A_k}=(n-k)^2I,\quad
+\sum_{ij}M_{ij}M_{ij}^*|_{A_k}=k^2I.
+\]
+Count absent or present row/column choices to prove the two sum formulas. Thus these individual ranks and aggregate spectra cannot see the product signs. The full derivative module also has exponential size for the easy determinant; canonical commutative branching-program constructions make this distinction explicit \cite{BT}.
+
+\subsection{Coherent square-zero directions retain the signs}
+
+Define $\Ztwo(A)=\{a\in A_1:a^2=0\}$. Writing $a=\sum a_{ij}[Y_{ij}]$, the coefficient of a two-row/two-column basis element in $a^2$ is twice the corresponding $2\times2$ determinant for $A_{\det}$ and twice the permanent for $A_{\per}$. Therefore, for $n\ge3$,
+\begin{align}
+\Ztwo(A_{\det_n})&=\{B:\rank B\le1\},& \dim&=2n-1,\nonumber\\
+\Ztwo(A_{\per_n})&=\{B:\text{all }2\times2\text{ permanents vanish}\},& \dim&=n.\label{eq:cones}
+\end{align}
+The latter is a union of $n$ row spaces, $n$ column spaces, and $\binom n2^2$ coordinate $2\times2$ quadric cones, each of dimension three. This set-theoretic classification is known \cite{LS}. A direct proof: a row with three nonzero entries forces every other row to vanish, since three ratios cannot be pairwise opposite. Otherwise, a row with two entries forces any other nonzero row to use exactly those two columns; at most two such rows can occur. If every row has at most one entry, all entries lie in one column. These cases give exactly the stated components.
+
+The rank-one cone is irreducible, parametrized by $uv^T$ modulo scalar, with dimension $2n-1$. The difference in \eqref{eq:cones} proves that the apolar algebras are not graded-isomorphic. The underlying permanental ideal need not be radical; we use only its zero set. This is a genuine joint-multiplication distinction, not a complexity lower bound.
+
+\section{Apolar syzygies: exact distinction, wrong raw budget proxy}
+
+Write $\beta_{i,j}(A)$ for graded Betti numbers over the differential polynomial ring. Known characteristic-zero results give \cite{AR}
+\begin{align}
+\beta_{1,2}&=\binom{n+1}{2}^2=:g_n,\nonumber\\
+\beta_{2,3}&=4\binom{n+1}{3}\binom{n+2}{3},\label{eq:betti}\\
+\beta_{2,4}(A_{\det_n})&=0,\qquad
+\beta_{2,4}(A_{\per_n})=2\binom n2\binom n4.\nonumber
+\end{align}
+The first nonlinear minimal first-syzygy distinction occurs at $n=4$, not $n=3$.
+
+\subsection{A complete local derivation}
+
+Fix two rows and four columns and denote their variables by $a_1,\ldots,a_4,b_1,\ldots,b_4$. Set $h_{ij}=a_ib_j+\varepsilon a_jb_i$ with $\varepsilon=+1$ for determinant and $-1$ for permanent. Use $e_g$ for the free generator corresponding to a quadratic relation $g$.
+
+In row multidegree $(2,2)$ and column multidegree $(1,1,1,1)$ there are 24 generator multiples: six
+$A_I=b_{I^c}e_{a_I}$, six $B_I=a_{I^c}e_{b_I}$ and twelve $a_kb_\ell e_{h_{ij}}$ for four distinct indices. Their multiplication map has rank six, since the six $A_I$ already map to six distinct monomials. Its kernel has dimension 18.
+
+The relevant linear relations are
+\[
+L^a_{ij;k}=a_ke_{h_{ij}}-b_je_{a_ia_k}-\varepsilon b_ie_{a_ja_k},\quad
+L^b_{ij;k}=b_ke_{h_{ij}}-a_ie_{b_jb_k}-\varepsilon a_je_{b_ib_k}.
+\]
+They span the pertinent degree-three kernels: each has six generator multiples, three images, and three independent displayed relations, distinguished by their $h$ coordinate. Put $\rho_I=A_I-B_{I^c}$. Multiplying the linear relations gives
+\[
+D_{ij;k,\ell}:=b_\ell L^a_{ij;k}-a_kL^b_{ij;\ell}
+=-\rho_{\{i,k\}}-\varepsilon\rho_{\{j,k\}}.
+\]
+Use the $L^a$ multiples to eliminate all twelve $h$ coordinates. Every remaining kernel vector is a combination of the six $\rho_I$, and the remaining $L^b$ multiples give exactly these $D$ relations.
+
+The pairs $I$ are vertices of the connected Johnson graph $J(4,2)$, containing triangles. For permanent the relations are differences on edges, of rank five: the quotient is one-dimensional. For determinant they are sums; a triangle implies $2\rho_I=0$, hence the quotient is zero. Explicitly,
+\[
+2\rho_{12}=-D_{23;1,4}-D_{13;2,4}+D_{12;3,4}.
+\]
+Thus the linear-prolongation ranks are 17 and 18, respectively. Permanent has the surviving class
+\begin{equation}\label{eq:rho}
+\rho_{12}=b_3b_4e_{a_1a_2}-a_1a_2e_{b_3b_4}.
+\end{equation}
+Its row/column/transposition copies occupy distinct multidegrees, giving the lower count in \eqref{eq:betti}. The global upper bound is the cited theorem, not inferred from the local computation alone.
+
+\subsection{Cheap families defeat raw nonlinear-syzygy counts}
+
+Already $f=X_1\cdots X_d$ has $\Ann(f)=(Y_1^2,\ldots,Y_d^2)$. Its quadratic complete-intersection resolution has
+$\beta_{2,4}=\binom d2$, although $\MC(f)\le d-1$ and $\mu(f)\le d-2$.
+
+For disjoint homogeneous factors $f(U),g(V)$,
+\[
+A_{fg}\simeq A_f\otimes A_g.
+\]
+In each bidegree, differential evaluation is a tensor product; different bidegrees have different output degrees in $U,V$. Hence kernels add without cross-bidegree cancellation. Tensoring minimal resolutions over the two disjoint polynomial rings remains exact and minimal. When the ideals are quadratically generated without linear generators,
+\[
+\beta_{2,4}(fg)=\beta_{2,4}(f)+\beta_{2,4}(g)+\beta_{1,2}(f)\beta_{1,2}(g).
+\]
+Take $f=\det_a$, $g=\det_b$ on diagonal blocks, $a+b=n$, $a,b\ge2$. This matching-supported VP polynomial has
+\[
+\boxed{\beta_{2,4}(fg)=\binom{a+1}{2}^2\binom{b+1}{2}^2=\Theta(n^8)}
+\]
+for balanced blocks, whereas permanent has $\Theta(n^6)$. At $n=4$, $\det_2\det_2$ uses two quadratic states and has $81>12$ classes. Inactive ambient variables add linear Koszul factors, which do not change $\beta_{2,4}$ here because $\beta_{1,3}=0$.
+
+This control is not concise in all $n^2$ variables and lacks full matching support. A separate concise same-$(N,d)$ control is a product of $r=n/2$ nondegenerate quadratics in $b=2n$ disjoint variables each. It has $N=n^2,d=n$, $\mu\le n-2$ and
+\[
+\beta_{2,4}\ge\binom r2\left(\binom{b+1}{2}-1\right)^2,
+\]
+which exceeds twelve times the permanent count for even $n\ge4$. The branch report supplies the inequality and complete derivation. This form is not matching-supported.
+
+\textbf{A failed repair.} The surviving target class \eqref{eq:rho} is itself an ordinary Koszul relation $g_2e_{g_1}-g_1e_{g_2}$. The known generation theorem produces all nonlinear classes from its orbit. Quotienting out \emph{every} Koszul class to discard tensor-product noise would also discard this entire known target distinction. A more selective invariant requires its own definition and budget proof.
+
+\section{Even full matching support does not rescue cone dimension}
+
+The square-zero dimension candidate admits a particularly strong easy control. Index rows and columns by $\mathbb Z/n\mathbb Z$ and put
+\begin{equation}\label{eq:hn}
+g_n=\sum_{r=0}^{n-1}\prod_iX_{i,i+r},\qquad h_n=g_n+2\det_n.
+\end{equation}
+
+\begin{proposition}\label{prop:h}
+For $n\ge4$, $h_n$ is concise, in VP, and has all $n!$ matching coefficients nonzero. Moreover $\dim\Ztwo(A_{h_n})=n$, and its only dimension-$n$ components are the same $2n$ coordinate row/column spaces as permanent.
+\end{proposition}
+
+\begin{proof}
+A cyclic permutation has coefficient $1+2\operatorname{sgn}\sigma\in\{3,-1\}$; any other permutation has coefficient $2\operatorname{sgn}\sigma\in\{2,-2\}$. First derivatives have different row/column multidegrees and are nonzero, proving conciseness. The $n$ monomial chains plus a polynomial determinant circuit give membership in VP; the frozen state model gives $\mu(h_n)\le(n-2)(n^2+n)$.
+
+For a coefficient matrix $B=(b_{ij})$, write $D_B=\sum b_{ij}\partial_{ij}$. The cyclic blocks $\{X_{i,i+r}:i\}$ partition the variables. Distinct twice-differentiated monomials of $g_n$ are distinct for $n\ge3$, so
+\[
+D_B^2g_n=0\quad\Longleftrightarrow\quad
+\text{at most one nonzero }b_{ij}\text{ occurs in each cyclic block}.
+\]
+This zero set is a union of coordinate $n$-planes.
+
+Now suppose $D_B^2h_n=0$. Select two edges $(i,j),(k,\ell)$ of one cyclic matching and put $U=b_{ij}b_{k\ell}$, $V=b_{i\ell}b_{kj}$. Each bijection $\tau$ on the remaining rows and columns gives a residual coefficient equation
+\[
+c_{a\cup\tau}U+c_{b\cup\tau}V=0,
+\quad c_\sigma=2\operatorname{sgn}\sigma+\mathbf1_{\sigma\text{ cyclic}}.
+\]
+Here $a,b$ are the straight and crossed selected pairs. Exactly one completion $\tau_0$ of $a$ is cyclic, and at most one completion $\tau_b$ of $b$ is cyclic; if present it differs from $\tau_0$. If $s$ is the original cyclic sign, the $\tau_0$ equation has coefficients $(1+2s,-2s)$.
+
+For $n\ge5$, a completion avoiding both exceptions exists, since $(n-2)!\ge6$. Its coefficients are $(2s',-2s')$, so the determinant of the two equations is $-2s'\ne0$. For $n=4$, this also works unless both completions are exceptional. In that case the second vector is $(-2s,1+2s)$, giving determinant $1+4s\in\{5,-3\}$. Thus always $U=V=0$.
+
+The cyclic-block pair conditions imply $D_B^2g_n=0$, hence $D_B^2\det_n=0$. Therefore
+\begin{equation}\label{eq:hcone}
+\Ztwo(A_{h_n})=\Ztwo(A_{g_n})\cap\{B:\rank B\le1\}.
+\end{equation}
+Every row and column space lies in this set, so its dimension is at least $n$; containment in the cyclic-block union gives the reverse bound.
+
+For the component statement, a nonzero rank-one matrix has rectangular support $R\times C$. The cyclic-block condition says that $(i,j)\mapsto j-i$ is injective on that rectangle, equivalently $(R-R)\cap(C-C)=\{0\}$. Thus the variety is a finite union of rank-one cones on allowed rectangles, of dimension $|R|+|C|-1$. If both sizes are at least two, injectivity gives $|R||C|\le n$ and
+$|R|+|C|-1\le n-1$. The only dimension-$n$ components are the full row and column spaces.
+\end{proof}
+
+This defeats dimension and highest-dimensional-component tests even with full matching support and conciseness. It does not identify the lower-dimensional components, the nonreduced scheme, higher syzygies or the entire apolar algebra of $h_n$ with those of permanent.
+
+\section{Gaussian calibration, strength, and auxiliary gauge}
+
+\subsection{Maximal derivative rank can have a tiny shared witness}
+
+Let $q=\sum_{i=1}^NX_i^2$. For degree-$m$ multiindices $\alpha,\beta$, the middle differential pairing for $q^m$ is
+\[
+C_{\alpha\beta}=\partial^{\alpha+\beta}q^m
+=2^m m!\,\mathbb E G^{\alpha+\beta},\qquad G\sim N(0,I_N).
+\]
+If $\alpha+\beta=2\gamma$, the left side is $m!\prod_i(2\gamma_i)!/\gamma_i!$ and the Gaussian moment is $\prod_i(2\gamma_i)!/(2^{\gamma_i}\gamma_i!)$; both vanish if an exponent is odd. For any nonzero real homogeneous $a(G)$ of degree $m$,
+\[
+c^TCc=2^mm!\,\mathbb E[a(G)^2]>0.
+\]
+Thus the middle catalecticant is invertible, also over $\C$. A nonzero annihilator in degree $k<m$, multiplied by a nonzero monomial to degree $m$, would contradict this injectivity. Duality gives
+\[
+\dim(A_{q^m})_k=\binom{N+\min(k,2m-k)-1}{\min(k,2m-k)}.
+\]
+This maximal-rank example is classical, including its arithmetic-complexity use \cite{GL}. Nevertheless $\MC(q^m)\le N+\ell(m)$ and $\mu(q^m)\le\ell(m)=O(\log m)$, where $\ell$ is addition-chain length. Hence $\nu(q^m)\le2(\ell(m)+1)$ by the state lift. At $N=n^2,m=n/2$, the middle rank is $\exp(\Theta(n\log n))$ despite logarithmic shared-state count.
+
+This is the relevant Gaussian/FRO warning: a large canonical function/operator space can be generated by a tiny reusable nonlinear computation. The cited shifted-partial nonseparation theorem has its own derivative/shift parameters; it does not exclude arbitrary coherent or high-degree certificates.
+
+\subsection{The strength bridge is valid but too coarse}
+
+For a homogeneous degree-$d\ge3$ form, strength is the least $r$ in a decomposition $p=\sum_{i=1}^rf_ig_i$ with both factors of positive degree below $d$. In a shared-state output, every degree split has at least one degree-$\ge2$ factor. Assign each product to one such internal slot and group terms. This gives
+\[
+\str(p)\le\mu(p).
+\]
+But expansion along one row gives $\str(\per_n)\le n$. Therefore a necessary circuit condition proved solely for \emph{all} strength-$\le s$ forms cannot exclude permanent when $s\ge n$. The recent gradient/cofactor method \cite{Strength} provides nontrivial specific rank drops, not a general escape from this ceiling. A formal cofactor syzygy may be zero or already universally Koszul; those cases require separate proof.
+
+\subsection{Raw hidden Hessian spectra are not witness invariants}
+
+For an auxiliary change $Y=SZ$, $K$ transforms as $K\mapsto S^TKS$, a congruence, not similarity. Over $\C$, nonsingular symmetric matrices are congruent. The small example
+\[
+A(x,y)=-y^2+2x^2y,\qquad y=x^2,\quad A|_{\mathrm{crit}}=x^4
+\]
+has auxiliary Hessian $-2$; $y=cz$ changes it to $-2c^2$ without changing the critical value. Appending $uv$ or normalized independent quadratic variables also leaves the output unchanged while increasing the hidden dimension. Any proposed intrinsic certificate must handle these gauge changes and track the budget loss under such stabilization. The physical Schur complement \eqref{eq:Schur} is invariant under linear auxiliary coordinate changes.
+
+\section{What remains, and the next focused collaboration}
+
+\subsection{The exact logical chain}
+
+For every circuit, the forward theorem produces a small regular cubic witness. Normalization produces a point in the corresponding $\Gamma$ image. Newton reconstruction shows that these images consist of polynomials with explicitly bounded circuit complexity. This closes the model-conversion chain. It does not close its target-specific lower-bound step.
+
+One sufficient route to separation is to construct tests $F_{n,M}$ satisfying
+\begin{equation}\label{eq:missing}
+\boxed{\Gamma_{n^2,M,n}^*F_{n,M}=0,\qquad F_{n,M}(\per_n)\ne0,}
+\end{equation}
+for budgets $M$ growing faster than every fixed power of $n$, or with quantifiers sufficient to exclude each polynomial budget. Because every $m$-product circuit has a lift with $M=2m$, this gives $\MC(\per_n)>M/2$ at those parameters. A fixed polynomial budget gives only a fixed polynomial lower bound; it does not by itself establish VP$\ne$VNP. Polynomial equations additionally require closure separation.
+
+An alternative is a witness-size inequality $\nu(p)\ge B(p)$ with $B(\per_n)$ superpolynomial, proved for \emph{all} regular cubic realizations. The Gaussian, determinant-block and full-support controls are mandatory tests of any candidate. No such $B$ is supplied in this round.
+
+\subsection{Focus one proposition; use agents for different proof obligations}
+
+The next round should not split into five unrelated invariant searches. Its common target should be: \emph{find a specific, budget-dependent relation in the normalized critical-jet image that survives auxiliary equivalence and whose violation can be proved on a growing target family}. Start with tractable small auxiliary count and controlled degree, then state exactly what scaling is missing.
+
+\begin{longtable}{p{0.17\linewidth}p{0.36\linewidth}p{0.36\linewidth}}
+\toprule Branch & Concrete task & Required deliverable\\\midrule\endhead
+Model and elimination & Freeze $\Gamma$, its coefficient filtration, stabilization maps and exact/border scope & A parameterized image/ideal proposition with cost and quantifiers\\
+Joint operators & Use the homogeneous recursion, mixed Hessian blocks and Schur complement to build one candidate relation & An explicit matrix, module or polynomial with a proved all-action budget bound\\
+Representation & Decompose the same candidate under physical $\GL_N$; retain multiplicities and coherent products & A realizable module, not an isolated occurrence count\\
+Targets and controls & Evaluate that candidate on permanent, determinant, $q^m$, block products and $h_n$ & Exact formulas or a smallest counterexample, then growing-parameter estimates\\
+Independent audit & Try to destroy universality using cancellation, dense actions, gauge changes and closure limits & A proof audit with the first unproved step explicitly isolated\\
+\bottomrule
+\end{longtable}
+
+Stop or redirect a candidate as soon as a polynomial-cost control violates its claimed easy-side condition. A successful finite computation must be followed by an all-parameter proof. A successful per/det distinction must be followed by an all-small-circuit theorem. A successful fixed-budget obstruction must be followed by superpolynomial budget scaling. These are three distinct milestones.
+
+\subsection{Relation to the original FRO program}
+
+The common physical intuition remains useful: replace discrete wiring by a continuous algebraic realization, then study compatible functions, representation modules and operators. This round makes the replacement exact. The central object is not a collection of large separately existing modes; it is a small auxiliary presentation of their joint origin. However, the need for such a witness is now a theorem, while the existence of a strong enough invariant of that witness remains an open research proposal.
+
+The continuous formulation also explains a limitation of the strategy. Regular algebraic elimination with a low-degree polynomial output is already efficiently reconstructible. Hardness cannot follow merely from saying ``an implicit continuous description exists''; it must follow from proving that \emph{every sufficiently small} description fails for the explicit target.
+
+\section{Verification and reproducible materials}
+
+The accompanying archive contains five branch reports with detailed assumptions, proofs and limitations; exact arithmetic scripts; result JSON; the source ledger; this report's editable \LaTeX; and the previous Round 6 archive unchanged. Historical material is preserved as historical evidence, not claimed to have been re-audited in full.
+
+\begin{center}\small
+\begin{tabular}{p{0.26\linewidth}p{0.62\linewidth}}
+\toprule Check & What was verified\\\midrule
+Shared differentiation & Exact rational forward/reverse gradient, triangular transport, Hessian factorization and block inverse on a reused circuit\\
+Formal Newton & Two-sided inverse and residual precision doubling; polynomial critical value on a nonpolynomial branch; Catalan-series calibration\\
+Apolar relations & All-rational $n=3,4$ syzygy matrices; local kernel dimensions 18 and prolongation ranks 17/18\\
+Independent audit & $\det_2\det_2$ has 81 nonlinear classes; exact rational auxiliary Hessian determinants in 18 cases; scalable Betti formulas\\
+Full-support control & Exact completion-equation ranks for all cyclic edge pairs at $n=4,\ldots,8$; general proof in Section 9\\
+Gaussian and jets & Rational middle-catalecticant ranks in small cases and Fischer-frame identities; general proofs above\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Finite-field ranks in the audit are labeled corroborations; characteristic-zero theorems rely on the displayed algebraic proofs or separately identified all-rational computations. Numerical floating-point rank estimates are not used. No computer check certifies the unproved asymptotic obstruction \eqref{eq:missing}.
+
+\begin{thebibliography}{20}\small
+\bibitem{BS} W. Baur and V. Strassen. \emph{The Complexity of Partial Derivatives}. Theoretical Computer Science 22 (1983), 317--330. Theorems 1--2. \url{https://web.vu.lt/mif/s.jukna/tropical/Baur-Strassen.pdf}
+\bibitem{Pearl} B. A. Pearlmutter. \emph{Fast Exact Multiplication by the Hessian}. Neural Computation 6 (1994), 147--160. Sections 3--4. \url{https://www.bcl.hamilton.ie/~barak/papers/nc-hessian.pdf}
+\bibitem{Burg} P. B\"urgisser. \emph{The Complexity of Factors of Multivariate Polynomials}. Journal of Foundations of Computational Mathematics 4 (2004), 369--396; corrected version arXiv:1812.06828. Section 3.2 and Proposition 3.4. \url{https://arxiv.org/abs/1812.06828}
+\bibitem{FactorPrimer} C. S. Bhargav, P. Dwivedi and N. Saxena. \emph{A primer on the closure of algebraic complexity classes under factoring}. arXiv:2506.19604 (2025; revised 2026). \url{https://arxiv.org/abs/2506.19604}
+\bibitem{AGS} R. Andrews, A. Garg and E. Schost. \emph{Hilbert's Nullstellensatz is in the Counting Hierarchy}. ECCC TR26-024 (2026), Section 5.3, Lemma 5.9. \url{https://eccc.weizmann.ac.il/report/2026/024/}
+\bibitem{Shaf} S. Shafiei. \emph{Apolarity for determinants and permanents of generic matrices}. arXiv:1212.0515, Theorems 2.12--2.13. \url{https://arxiv.org/abs/1212.0515}
+\bibitem{AR} J. Alper and R. Rowlands. \emph{Syzygies of the apolar ideals of the determinant and permanent}. arXiv:1709.09286. Theorem 1.2, Proposition 5.1, Theorem 5.3. \url{https://arxiv.org/abs/1709.09286}
+\bibitem{LS} R. Laubenbacher and I. Swanson. \emph{Permanental ideals}. arXiv:math/9812112. Theorem 4.1, Corollary 4.3. \url{https://www.math.purdue.edu/~iswanso/permanent.pdf}
+\bibitem{GL} F. Gesmundo and J. M. Landsberg. \emph{Explicit Polynomial Sequences with Maximal Spaces of Partial Derivatives and a Question of K. Mulmuley}. Theory of Computing 15(3) (2019), 1--24. Theorems 1.2, 2.2 and Proposition 3.1. \url{https://theoryofcomputing.org/articles/v015a003/}
+\bibitem{BT} V. Bhargava and A. Tengse. \emph{Explicit Commutative ROABPs from Partial Derivatives}. arXiv:2407.10143 (2024), Theorem 1.6 and determinant example. \url{https://arxiv.org/abs/2407.10143}
+\bibitem{Strength} C. Flavi, F. Gesmundo, A. Oneto and E. Ventura. \emph{Polynomials of small slice rank and strength}. arXiv:2509.12322 (2025), Section 4, Theorem 4.1. \url{https://arxiv.org/abs/2509.12322}
+\bibitem{Flavi} C. Flavi. \emph{Border rank of powers of ternary quadratic forms}. arXiv:2208.07921, Proposition 3.2 and references to Reznick. \url{https://arxiv.org/abs/2208.07921}
+\bibitem{Raz} R. Raz. \emph{Elusive Functions and Lower Bounds for Arithmetic Circuits}. Theory of Computing 6(7) (2010), 135--177. Sections 1.4 and 3--4. \url{https://theoryofcomputing.org/articles/v006a007/}
+\bibitem{Nar} A. K. Narayanan. \emph{Arithmetic circuit lower bounds from sumset expansion}. arXiv:2607.15848; ECCC TR26-138 (2026). Definitions 1--5 and Theorems 1--3. \url{https://eccc.weizmann.ac.il/report/2026/138/}
+\end{thebibliography}
+\end{document}

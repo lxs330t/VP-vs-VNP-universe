@@ -1,0 +1,188 @@
+\section{The remaining step, with its quantifiers exposed}
+\label{sec:outlook}
+
+\subsection{What has and has not closed}
+
+The results fit into four logically distinct groups.
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.23\textwidth}>{\raggedright\arraybackslash}p{.36\textwidth}>{\raggedright\arraybackslash}p{.32\textwidth}}
+\toprule
+Object & Established statement & What it does not establish\\
+\midrule
+Sign-determinant quadrature
+& Exact measurement count \(n^{\Omega(\log n)}\), even with complex weights
+& A lower bound for arbitrary nonlinear postprocessing or shared circuits\\[3pt]
+Graph contraction and balanced partition rank
+& A \(2^{O(k)}\) reduction and an all-circuit cost inequality
+& A superpolynomial mixed-partition rank for the proposed patterns\\[3pt]
+Epsilon-sensitive monotone complexity
+& A polynomial equivalence with ordinary arithmetic cost, including arbitrary constants
+& An independent estimate for \(R_{n,k}\), uniformly over all positive epsilon\\[3pt]
+Derivative, apolar and cut information
+& Exact high-rank formulas and explicit cheap calibrations
+& A universal state lower bound from those data alone\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In particular, the report does not prove
+\(\nu(R_{n,\lceil\log_2n\rceil})=n^{\omega(1)}\).
+This is a mathematical gap, not a missing constant or a remaining
+finite computation. The current unconditional upper class remains
+\(\VNP\cap\mathrm{VQP}\), and the previous transfer
+\(\eta(n,k)\ge\nu(R_{n,k})/(k+1)\) remains valid.
+
+The weighted homomorphism expansion in
+\eqref{eq:rook-log-certified-upper} sharpens the quantitative upper
+calibration to
+\[
+ \size(Q_n)\le 2^{(13/75+o(1))(\log_2 n)^2},
+ \qquad
+ \operatorname{DQ}(n,\ell(n))
+       \ge 2^{(1/2+o(1))(\log_2 n)^2}.
+\]
+The first bound imports a stated graph-theoretic treewidth estimate;
+its weighted polynomial reduction is proved here. The second bound
+concerns the specified sign-determinant representation. Their different
+leading exponents show concretely that this representation can require
+more measurements than the number of gates in an available unrestricted
+circuit. The comparison persists on the squared input by the
+polynomial-cost substitutions in Section~\ref{sec:quadrature}.
+More quantitatively, these estimates rule out any universal transfer
+\[
+ \nu(R_{n,k})\ge
+ \frac{\operatorname{DQ}(n,k)^\alpha}{2^{O(k)}n^{O(1)}}
+ \quad\text{with a fixed }\alpha>\frac{26}{75},
+\]
+because its logarithmic leading exponent would exceed the certified
+upper exponent \(13/75\). They do not rule out all smaller-power
+transfers; none of those is proved here either.
+
+\subsection{The most sharply specified next target}
+
+A useful next theorem would concern the exact tensor
+\[
+ T_{H,n}=\sum_{\phi:V(H)\to[n]}
+                 \prod_{e=uv\in E(H)}X^{(e)}_{\phi(u),\phi(v)}
+\]
+for a bounded-degree bipartite pattern \(H=H_k\) with \(k\) edges.
+A constant-degree expansion hypothesis ensures
+\[
+ \operatorname{rank}\operatorname{Flat}_S(T_{H_k,n})
+      =n^{|\partial_{H_k}S|}\ge n^{c k}
+ \qquad(k/3\le|S|\le2k/3),
+\]
+but the all-cuts counterexample shows why this calculation is only a
+necessary diagnostic. The desired statement is instead
+\begin{equation}\label{eq:outlook-mixed}
+ T_{H_k,n}=\sum_{j=1}^{r} A_j(X^{S_j})B_j(X^{S_j^c}),
+ \quad k/3\le|S_j|\le2k/3
+ \quad\Longrightarrow\quad r=n^{\omega(1)}
+\end{equation}
+when \(k=\Theta(\log n)\). The field is \(\C\); the cuts \(S_j\),
+factor coefficients, and factors themselves are arbitrary. Neither
+positivity nor a common cut may be inserted into the conclusion.
+
+The cost of a hypothetical proof is already accounted for. Put
+\(m=\max(kn,2^k,2)\); for \(k=O(\log n)\), this is polynomial in \(n\).
+Equations \eqref{eq:bpr-state-cost} and \eqref{eq:q-to-rook} give
+\begin{equation}\label{eq:final-cost-chain}
+ \operatorname{bpr}(T_{H_k,n})
+ \le C\,2^k B_{H_k}(k+1)^4
+       \bigl((kn)^2+(k+1)\nu(Q_m)+1\bigr)^4 .
+\end{equation}
+Because \(2^kB_{H_k}\le2^{4k-1}=n^{O(1)}\), a
+superpolynomial lower bound in \eqref{eq:outlook-mixed} would force a
+superpolynomial lower bound for \(\nu(Q_m)\). The transfer to the
+completion problem would then cost only another factor
+\(\ell(m)+1\). It would suffice to establish such lower bounds along
+an infinite sequence of indices to rule out one polynomial size bound
+for the entire family.
+
+This route suggests a concrete compatibility question. Each nonzero
+coefficient of \(T_{H,n}\) enforces the same vertex label on all incident
+edges. A summand with one cut can meet these constraints using boundary
+information; a sum can choose a different cut in every term and can
+cancel inconsistent coefficients. One must prove that these varying
+cuts cannot collectively implement the vertex equalities cheaply.
+The exact equalities, not just the dimensions of their marginal spaces,
+are the information still available after the fixed-cut calibrations.
+
+Equation \eqref{eq:outlook-mixed} is a research target, not a proved
+consequence of expansion. A proof would already have major circuit
+lower-bound consequences. Its appeal is that the target, the allowed
+decompositions, and the cost transfer are now explicit.
+
+\subsection{An alternative route that must retain all positive epsilon}
+
+The second candidate is
+\[
+ \inf_{\epsilon>0}
+ C_+\!\left((\sum_{i,j}X_{ij})^k+\epsilon R_{n,k}\right)
+       =n^{\omega(1)}
+ \qquad(k=\lceil\log_2n\rceil).
+\]
+The infimum can be written as a minimum because gate counts are integers.
+The state-cost inequality in Section~\ref{sec:robust} is already sufficient.
+What remains is a numerical monotone lower bound that detects the
+matching coefficient perturbation however small its positive amplitude.
+The entire support is that of the power, and that power is cheap.
+A lower bound for the unperturbed \(R_{n,k}\), or for epsilon above a
+specified threshold, does not settle this statement.
+
+This formulation is useful as a test of a proposed coefficient invariant:
+does it survive adding a dense, cheaply generated background and scaling
+the signal by an arbitrarily small constant? It is not an independent
+simplification merely to give this complexity measure a name.
+
+\subsection{What the exact quadrature result teaches}
+
+The sign-determinant construction makes many matching terms cheap at once,
+but every pair of nearby permutations contributes to one common moment
+system. Exactness forces
+\[
+ V\operatorname{diag}(w)V^{\mathsf T}=I_D.
+\]
+The identity matrix is large for a reason tied to all pairs simultaneously,
+and its rank bounds the number of permitted measurements. This is a
+successful example of a joint compatibility lower bound.
+
+There are two essential qualifications. First, an arbitrary arithmetic
+circuit need not factor its responses through this evaluation matrix.
+Second, constant coefficient error destroys the large exact-rank
+obstruction, as quantified by
+\[
+ q\ge\frac{D}{1+(D-1)\epsilon^2/4}.
+\]
+To transfer this proof idea, one would need a cost-controlled common
+response factorization for every permitted nonlinear realization, together
+with a normalization that cannot be evaded by free constants or nonlinear
+reuse. No such factorization is established in this report. Declaring
+the finite state count to be the rank of a response space would contradict
+the determinant and low-order calibrations.
+
+\subsection{A disciplined next round}
+
+A focused continuation should begin with the mixed-cut decompositions of
+the specific graph contractions, and treat the following as mandatory
+mathematical tests:
+\begin{enumerate}
+\item Verify that the proposed quantity is bounded for an arbitrary
+balanced product, including products using cuts unrelated to the target
+cut.
+\item Verify the bound for sums with arbitrary complex coefficients;
+a termwise positivity argument is not sufficient.
+\item Estimate the quantity on the common vertex-label tensor itself,
+using more than its individual flattening ranks.
+\item Substitute the resulting estimate into
+\eqref{eq:final-cost-chain} before claiming an auxiliary-state lower bound.
+Keep the losses \(2^{O(k)}\), \(k+1\), and the ambient variable count.
+\end{enumerate}
+The inexpensive all-cuts polynomial in
+Theorem~\ref{thm:all-cuts-countermodel}, the determinant coefficient
+\(E_{n,k}\), and the same-degree sparse subpermanent comparator should
+remain explicit calibration cases. These tests do not rule out joint
+structure methods. They identify exactly which information and cost
+control a successful such method still has to add.
+

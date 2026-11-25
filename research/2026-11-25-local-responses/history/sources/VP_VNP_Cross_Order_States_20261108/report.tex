@@ -1,0 +1,52 @@
+\input{preamble.tex}
+\newcommand{\comm}{\operatorname{comm}}
+\newcommand{\rR}{\mathfrak r}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Path}{\mathsf P}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\orb}{\operatorname{orb}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{1.8cm}
+{\sffamily\Huge VP vs VNP 研究报告\par}
+\vspace{0.6cm}
+{\sffamily\LARGE 跨顺序抵消的精确状态结构\par}
+\vspace{0.4cm}
+{\Large 忠实中心化、最优路径成本与共同缺陷递推\par}
+\vspace{1.3cm}
+{\large 2026 年 11 月 8 日\par}
+\vspace{1.2cm}
+\begin{minipage}{0.87\textwidth}
+\textbf{结论状态。}本报告没有证明一般算术电路的超多项式下界，也没有证明 $\VP\ne\VNP$。本轮的实质结果，是把目标中的局部标签结构和实际共同转移分别算清：给出不损失精确复杂度的中心化；计算两类提升的最优总状态数；写出一般提升的共同顺序修正恒等式；并用明确的廉价例子排除若干不可支付的正规化。
+
+\medskip
+\textbf{主要已证公式。}
+\begin{align*}
+\min_{q\text{ 仅含合法词}}\rR(q)&=\Path_H(n),\\
+\beta_H^\circ(n)\le\beta_H(n)&\le\beta_H^\circ(n+2),\\
+\min_{q\text{ 标签不变},\ \comm q=T^\circ}\rR(q)&=\Path_H(n-1),\\
+T-k!\ell c_E&=\sum_{\varnothing\ne S\subseteq E}(|S|-1)!h_S\sum_{e\in S}D_{S,e}.
+\end{align*}
+其中 $\Path_H(x)=\min_\pi\sum_{j=0}^k x^{|\partial_H S_j(\pi)|}$。第三式适用于各顶点度数为 $2$ 或 $3$、$n\ge3$ 的图；第一式的量词和状态计费见正文。
+
+\medskip
+\textbf{阅读方式。}第 1--2 节固定模型和历史归属；第 3--5 节给出最强结构定理；第 6--8 节处理真实转移与反例；第 9 节给出原参数下的后果和仍未解决的准确问题。所有数值复算只检查有限实例和指标，不替代证明。
+\end{minipage}
+\vfill
+{\small 文献结论、本轮完整推导及未解决问题在文中分别标明。}
+\end{titlepage}
+\tableofcontents
+\newpage
+\input{sections/01_model.tex}
+\input{sections/02_history.tex}
+\input{sections/03_legal.tex}
+\input{sections/04_centering.tex}
+\input{sections/05_symmetry.tex}
+\input{sections/06_flow.tex}
+\input{sections/07_counterexamples.tex}
+\input{sections/08_quotient.tex}
+\input{sections/09_conclusion.tex}
+\input{references.tex}
+\end{document}

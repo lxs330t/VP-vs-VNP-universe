@@ -1,0 +1,136 @@
+\section{本轮主定理：完整标签字符宽度恰由 branchwidth 决定}
+\label{sec:width}
+
+本节的定理针对所有精确组多线性电路，不附加大小、单调性、深度或稳定性假设。它给出一个真实门级约束，同时也划清这个约束无法单独提供的门数信息。
+
+\subsection{完整循环 Fourier 展开}
+把标签改编号为 $G=\Z_n$，取 $\omega=\exp(2\pi i/n)$。每边作可逆线性坐标变换
+\begin{align}
+Y^{(e)}_{p,q}&=\sum_{a,b\in G}\omega^{pa+qb}X^{(e)}_{a,b},\label{eq:fourier}\\
+X^{(e)}_{a,b}&=n^{-2}\sum_{p,q\in G}\omega^{-pa-qb}Y^{(e)}_{p,q}.
+\end{align}
+顶点平移 $h\in G^V$ 同时平移其各半边标签。一个半边频率词 $b\in G^{I(S)}$ 对应的 $Y$ 单项式是字符向量
+\begin{equation}
+\sigma_S(b)_u=\sum_{e\in S:e\ni u}b_{u,e}\pmod n
+\label{eq:charge}
+\end{equation}
+的特征向量，其平移特征值为 $\omega^{-\langle\sigma_S(b),h\rangle}$。记 $P_\sigma$ 为该特征空间投影，定义
+\[
+\cw_H(f)=\max_{P_\sigma f\ne0}|\supp\sigma|,\qquad
+\cw_H(0)=0,\qquad \cw_H(\cC)=\max_g\cw_H(f_g).
+\]
+此定义计入原变量输入，只记录出现的最大字符支撑，不记录字符数目。
+
+逐顶点使用
+\[
+\sum_{a\in G}\omega^{-a\sum_{e\ni u}b_{u,e}}
+=n\one_{\sum_{e\ni u}b_{u,e}=0}
+\]
+得到\emph{全部} Fourier 系数：
+\begin{equation}
+\boxed{
+T_{H,n}=n^{v-2k}\sum_{b\in\mathcal C_H}\prod_{e=uw}Y^{(e)}_{b_{u,e},b_{w,e}},\qquad
+\mathcal C_H=\{b:\textstyle\sum_{e\ni u}b_{u,e}=0\ \forall u\}.}
+\label{eq:flowexpansion}
+\end{equation}
+每顶点的约束涉及独立半边坐标，所以 $|\mathcal C_H|=n^{2k-v}$。频率词不要求一条边两端频率相同。原坐标的合法标签重复码与 Fourier 坐标的局部零和码互为湮灭子；式 \eqref{eq:flowexpansion} 已直接证明所需事实，无需借用额外编码定理。
+
+\subsection{同时检测所有边界的一个频率词}
+\begin{lemma}[不可再分的局部零和词]
+若 $n\ge\Delta$，存在 $b^*\in\mathcal C_H$，使对\emph{每个} $S\subseteq E$ 都有
+\begin{equation}
+\supp\sigma_S(b^*)=\partial_HS.
+\label{eq:detectboundary}
+\end{equation}
+\end{lemma}
+\begin{proof}
+在度数为 $r$ 的顶点把关联半边任意排序，依次赋频率
+\[
+(1,\ldots,1,-(r-1))\in\Z_n^r.
+\]
+$r=1$ 时这是 $(0)$。总和为零。对 $r\ge2$，一个非空真子集若不含最后一项，其整数和在 $[1,r-1]$；若包含最后一项，其整数和在 $[-(r-1),-1]$。因 $n\ge r$，二者模 $n$ 都非零。于是一个顶点的部分频率和非零，当且仅当 $S$ 取到该顶点非空且非全部的关联边，正是边界定义。
+\end{proof}
+
+\begin{lemma}[沿实际非零系数选择展开树]
+若一个组多线性电路输出的某个全组单项式系数非零，则可从输出递归选出一棵展开树，使每个被选门在相应限制单项式上的\emph{实际}系数非零。
+\end{lemma}
+\begin{proof}
+加法门的父系数为两子系数之和，父非零则至少一子非零，选择该子。若乘法门的子类型为不交的 $A,B$，一个指定组多线性单项式唯一分解为 $m_A m_B$，故
+\[
+[m_A m_B](f_af_b)=([m_A]f_a)([m_B]f_b).
+\]
+父非零时两子均非零。重复操作，删去空类型标量枝，收缩加法节点，得到叶子对应 $E$ 的二叉乘法树。共享门可在展开树重复，但非空类型在一个乘法展开中不能重复使用。若用 $Y$ 坐标读系数，原输入是单组线性形式，论证仍成立。
+\end{proof}
+这一选择不能替换成随便挑一个形式 parse-tree 项；后一项可能已在某个内部加法门处被抵消。
+
+\subsection{精确宽度分类与证明}
+定义图的 branchwidth 为
+\[
+\bw(H)=\min_{\mathcal T}\max_{S\text{ 是 }\mathcal T\text{ 的边切分}}|\partial_HS|,
+\]
+其中 $\mathcal T$ 遍历叶子与 $E$ 对应的 subcubic 分解树。等价地可沿一条边设根，考虑二叉树每个子树的叶集。为避开单边树的约定差异，以下取 $k\ge6$；目标渐近范围自动满足。
+
+\begin{theorem}[本轮推导：完整字符宽度的分类]
+若 $n\ge\max\{2,\Delta(H)\}$，则
+\begin{equation}
+\boxed{\min_{\cC\text{ 精确计算 }T_{H,n}}\cw_H(\cC)
+=\max\{2,\bw(H)\}.}
+\label{eq:widththeorem}
+\end{equation}
+此最小值不限制门数。右侧可以由一个规模
+\begin{equation}
+O\!\left(k(n^4+n^{2\bw(H)})\right)
+\label{eq:dpbudget}
+\end{equation}
+的实际电路达到。
+\end{theorem}
+\begin{proof}[下界]
+式 \eqref{eq:flowexpansion} 中 $b^*$ 单项式的系数为 $n^{v-2k}\ne0$。对其使用上述递归选择。每个选中类型 $S$ 的实际门含该频率限制词，故
+\[
+\cw_H(f_g)\ge |\supp\sigma_S(b^*)|=|\partial_HS|.
+\]
+选中的二叉乘法树给一个 branch decomposition，所以最大门宽度至少是 $\bw(H)$。此外目标依赖每个原变量；原变量 $X_{a,b}^{(e)}$ 在 $Y$ 坐标中包含两端均非零的字符，因 $n\ge2$，其字符宽度为 $2$。于是下界为 $\max\{2,\bw(H)\}$。
+\end{proof}
+\begin{proof}[上界]
+取宽度 $w=\bw(H)$ 的二叉分解树。对其子树类型 $S$ 和边界字符 $\sigma\in G^{\partial_HS}$，在边界外补零，记为 $\bar\sigma$，并定义
+\begin{equation}
+P_{S,\sigma}(Y)=\sum_{\substack{b\in G^{I(S)}:\\
+\sum_{e\in S:e\ni u}b_{u,e}=\bar\sigma_u\ \forall u}}
+\prod_{e=uw\in S}Y^{(e)}_{b_{u,e},b_{w,e}}.
+\label{eq:dpstates}
+\end{equation}
+它是单一字符 $\bar\sigma$。若 $S=A\sqcup B$ 是分解树的一次合并，则
+\begin{equation}
+P_{S,\sigma}=
+\sum_{\bar\sigma_A+\bar\sigma_B=\bar\sigma}
+P_{A,\sigma_A}P_{B,\sigma_B}.
+\label{eq:dprecurrence}
+\end{equation}
+父频率词唯一限制到两子类型；反之相容子频率词唯一拼合。新成为内部的顶点须由相容条件令电荷相消。\emph{只生成相容状态对}，因此每个中间乘积已经是父字符，而不是先形成高宽度项再求和抵消。累加也不增加字符支撑。
+
+叶状态是某个 $Y^{(e)}_{p,q}$，用原变量和复常数按式 \eqref{eq:fourier} 实现，所有预处理门只涉及该边两个顶点，宽度至多 $2$。根为 $P_{E,0}$，乘常数 $n^{v-2k}$ 即得目标。
+
+每边至多 $n^2$ 个 Fourier 线性形式，每个至多 $n^2$ 项，原坐标预处理规模 $O(kn^4)$。一次合并的子状态对数至多 $n^{|\partial A|+|\partial B|}\le n^{2w}$；每个相容对一次乘法，全部父状态的累加总数不超过相容对数。共有 $k-1$ 次合并，得到式 \eqref{eq:dpbudget}。例如使用私有常数节点、共享原输入，$6kn^4+4kn^{2w}+4$ 是足够的保守节点预算。
+\end{proof}
+
+\subsection{扩张性真正用在何处}
+若对每个平衡边集 $S$ 有 $|\partial_HS|\ge\beta k$，则任一二叉乘法树都有一个平衡子树，故上述证明给出\emph{真实平衡门}
+\begin{equation}
+\cw_H(f_g)\ge\beta k.
+\label{eq:balancedwidth}
+\end{equation}
+该边界条件也可由通常的有界度边扩张推出。令 $A$ 为只接触 $S$ 的顶点，$B$ 为只接触 $E\setminus S$ 的顶点，$D=\partial_HS$。有
+\[
+|A|,|B|\ge k/(3\Delta)-|D|,
+\]
+且 $A$ 与 $B$ 之间无边。若图边扩张常数为 $h>0$，取 $A,B$ 中较小者 $A_0$，则 $|A_0|\le v/2$，从而
+\[
+h\big(k/(3\Delta)-|D|\big)\le h|A_0|
+\le |E(A_0,V\setminus A_0)|\le\Delta|D|.
+\]
+故可取 $\beta=h/[3\Delta(\Delta+h)]$。
+
+\subsection{上一轮单比特低宽度为什么没有矛盾}
+完整循环群与单一二元平移子群给出不同投影。三价顶点的局部词 $(1,1,-2)$ 在完整群中没有非空真零和子集；约化到单一奇偶位后变成 $(1,1,0)$，非零项可两两配对。上一轮的路径化正是利用这种二元配对。对三价图，甚至用 $\F_2^2$ 的三个非零字符 $a,b,a+b$ 已能恢复不可再分的三路耦合。因而新定理识别的是\emph{所选标签表示曾遗漏的耦合}，不是从旧反例中推出矛盾。
+
+最后，定理只涉及前向值 $f_g$ 的字符宽度。\textbf{没有声称它同时精确分类全部端口响应 $q_{u,g}$ 的宽度。} 零项和内部抵消会使端口响应携带额外结构，这两个量不能混用。

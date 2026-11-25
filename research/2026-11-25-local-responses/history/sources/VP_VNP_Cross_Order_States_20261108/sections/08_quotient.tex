@@ -1,0 +1,32 @@
+\section{为什么线性地模掉廉价零式会丢失全部来源}
+
+这一节把“允许廉价零恒等式”推进到一个可直接验证的失败引理。对固定完整标签 $\lambda$，各顺序的词 $W_{\lambda,\pi}$ 在交换化后变成同一个单项式，所以
+\begin{equation}\label{eq:kernelspan}
+\ker(\comm)=\Span\{W_{\lambda,\pi}-W_{\lambda,\sigma}\}.
+\end{equation}
+证明：固定一个参考顺序 $\pi_0$。对核中的多项式，各 $\lambda$ 的系数和为零，因此其 $\lambda$ 部分可写成
+\[
+\sum_{\pi\ne\pi_0}a_\pi(\lambda)
+\bigl(W_{\lambda,\pi}-W_{\lambda,\pi_0}\bigr).
+\]
+每个两词差都有至多 $2(k+1)$ 个状态的 ABP。相邻交换生成全部排列，所以只用相邻交换的两词差也能张成整个核。
+
+\begin{lemma}[线性来源观测的因子化]
+若线性映射 $\mathscr L$ 对所有上述廉价两词差都为零，则存在 $\overline{\mathscr L}$，使
+\[
+\mathscr L=\overline{\mathscr L}\circ\comm.
+\]
+\end{lemma}
+\begin{proof}
+由 \eqref{eq:kernelspan}，$\ker\comm\subseteq\ker\mathscr L$。故定义 $\overline{\mathscr L}(\comm q)=\mathscr L(q)$ 与代表元无关。
+\end{proof}
+
+这只限制\emph{线性}观测，不能排除非线性的秩或共同生成成本。但它说明：若为保持对廉价零填充的稳健性，直接把这些零式的线性张成空间全部模掉，就只剩输出本身，所有来源信息都会丢失。
+
+类似地，所有此类零式均属于
+\[
+\bigl\langle[x^{(e)}_{a,b},x^{(f)}_{c,d}]:e\ne f\bigr\rangle
+\]
+生成的双边理想。不同生成元至多 $\binom{k}{2}n^4$ 个。Hrube\v{s} 的交换公理计数研究正是与这种观点相邻的原文 \cite{Hrubes}；它本身不提供上下文的共同生成成本。仅计算理想归属或不同生成元数，在本题里至多得到多项式数量。昂贵的可能是这些生成元两侧的共同上下文、路由和复用，而非生成元的名称。
+
+还有一个模型区别：部分交换 monoid 上的加权自动机将等价词的路径权重\emph{相加}，并不要求底层矩阵本身满足交换关系 \cite{ACDM}。本题也只有 \eqref{eq:allcoeff}，不是每个词系数独立顺序不变。把这两者混为一谈，就会错误地强制第 7 节的昂贵平坦化。

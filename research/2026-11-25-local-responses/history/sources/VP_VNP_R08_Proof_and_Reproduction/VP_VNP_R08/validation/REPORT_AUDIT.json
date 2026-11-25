@@ -1,0 +1,17 @@
+{
+  "pdf_pages": 24,
+  "layout": "All pages rendered and visually inspected; cover, notation table, main matrix construction, claim table and final bibliography checked at readable scale.",
+  "compile_diagnostics": {
+    "overfull_boxes": 0,
+    "missing_characters": 0,
+    "unresolved_references": 0
+  },
+  "exact_check_groups": 4,
+  "exact_check_records": 35,
+  "independent_mathematical_audits": [
+    "linear auxiliary model and main theorem",
+    "shared ideal, quartic and one-auxiliary classifications, finite jet",
+    "permanent quantifiers, cross-domain no-go statements, elimination examples"
+  ],
+  "scope": "Audit and exact examples support review; they do not replace a mathematical proof or constitute machine formalization."
+}

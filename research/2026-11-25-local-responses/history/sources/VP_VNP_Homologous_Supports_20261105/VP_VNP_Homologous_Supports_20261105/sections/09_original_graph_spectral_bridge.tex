@@ -1,0 +1,191 @@
+\section{将共同谱点上限直接提升回原始图目标}
+\label{sec:cycle-lift-spectral}
+
+本节补上 EPR 格式与原始图目标之间的方向问题。此前的 star-to-EPR 局部限制不能反向比较任意谱点。这里改用一个不同的构造：每个 GHZ 星形因子由同局部维数的 EPR 环网络\emph{渐近支配}。这是渐近 restriction 的关系，不是声称存在相同维数的一次精确局部限制。
+
+\subsection{所用的经典渐近转换定理}
+
+对非空 party 子集 $C\subseteq[k]$，写
+\[
+\Gamma_C(m)=\sum_{a=1}^m|a\rangle^{\otimes C}
+\otimes |1\rangle^{\otimes C^c},
+\]
+其中 $C^c$ 上的因子可视为一维。对 $d\ge3$，令 $\operatorname{Cyc}_d(q)$ 为 $d$ 个 parties 上的环 $C_d$ 的 EPR 网络，每条边为 $E_q$，所以每个 party 的局部维数为 $q^2$。
+
+Vrana--Christandl 的 \emph{Entanglement Distillation from Greenberger--Horne--Zeilinger Shares}（2017，arXiv:1603.03964v2）Theorem 1 证明：由每条超边上的二维 GHZ 态组成的超图网络，向全体 parties 共享的二维 GHZ 态的最优渐近转换率，按“所需输入拷贝数/输出拷贝数”计，等于超图最小割的倒数。该文式 (9) 给出同一网络在局部维数 $a,b$ 间的转换率 $\log b/\log a$。因为环的最小割为 $2$，这两个陈述给出
+\begin{equation}\label{eq:cycle-asymptotic-ghz}
+\boxed{\operatorname{Cyc}_d(q)\ \gtrsim\ \Gamma_{[d]}(q^2)
+\qquad(d\ge3,\ q\ge2).}
+\end{equation}
+更明确地，对每个固定的 $d,q$ 和每个 $\varepsilon>0$，存在任意大的输出拷贝数 $N$ 以及 $m_N\le(1+\varepsilon)N$，使 $\operatorname{Cyc}_d(q)^{\boxtimes m_N}$ 经局部线性映射限制为 $\Gamma_{[d]}(q^2)^{\boxtimes N}$。足够大的 $N$ 可能依赖 $d,q,\varepsilon$；下文只使用由此得到的谱点值不等式，不将此转换当成具有统一有限规模代价的分解算法。
+
+原始论文为 \url{https://arxiv.org/pdf/1603.03964}。一个明确的后续表述是 Christandl--Vrana--Zuiddam (2019), Theorem 1.44：图张量的渐近 subrank 的二进制指数等于最小割，特别地每个环的指数为 $2$；见 \url{https://ir.cwi.nl/pub/28609/28609.pdf}。
+
+经典证明的关键思路是，对 EPR/GHZ 共享标签施加适当的整数线性关系，使局部对角退化只保留满足这些关系的标签配置；利用线图的正交表示保证总消去权重能分配给各局部 party，再使保留配置在每个 party 上均唯一可辨，从而得到大的对角 GHZ 张量。最小割给出匹配的上界。我们在此引用该定理，后续桥接与维数核算则完整证明。
+
+若 $f$ 是 $k$-party universal spectral point，式 \eqref{eq:cycle-asymptotic-ghz} 在任意 $d$ 个指定 parties 上嵌入后给出
+\begin{equation}\label{eq:cycle-f-domination}
+f(\operatorname{Cyc}_C(q))\ge f(\Gamma_C(q^2)).
+\end{equation}
+理由是：每个实际局部 restriction 都使 $f$ 单调，且 Kronecker 可乘，所以
+\[
+f(\operatorname{Cyc}_C(q))^{m_N}
+\ge f(\Gamma_C(q^2))^N.
+\]
+取 $N$ 次方根，随后让 $m_N/N\to1$，即得 \eqref{eq:cycle-f-domination}。当 $|C|=2$ 时，用两条平行的 $E_q$ 边，二者恰好局部同构于 $E_{q^2}$；当 $|C|=1$ 时，$\Gamma_C(q^2)$ 只是一个非零局部向量，可直接由一维纯因子得到。这两个情形不需要渐近转换定理。
+
+\subsection{谱点随 GHZ 维数变化的精确幂律}
+
+\begin{lemma}[嵌入 GHZ 的维数幂律]\label{lem:embedded-ghz-power-law}
+对每个 universal spectral point $f$ 及非空 $C\subseteq[k]$，存在 $\alpha_C(f)\in[0,1]$，使所有整数 $m\ge1$ 同时满足
+\begin{equation}\label{eq:embedded-ghz-power-law}
+\boxed{f(\Gamma_C(m))=m^{\alpha_C(f)}.}
+\end{equation}
+当 $|C|=1$ 时，$\alpha_C(f)=0$。
+\end{lemma}
+\begin{proof}
+记 $\phi_C(m)=f(\Gamma_C(m))$。非零纯张量是 $\Gamma_C(m)$ 的局部限制，而全 $k$-party 单位张量 $U_m^k$ 可通过在 $C^c$ 上合并基向量限制为 $\Gamma_C(m)$，所以
+\[
+1\le\phi_C(m)\le m.
+\]
+局部截断给出 $m\le m'\Rightarrow\phi_C(m)\le\phi_C(m')$。通过将一对标签重新编号，
+\[
+\Gamma_C(a)\boxtimes\Gamma_C(b)\cong\Gamma_C(ab),
+\]
+故 $\phi_C(ab)=\phi_C(a)\phi_C(b)$。
+
+固定整数 $m\ge2$，对每个正整数 $N$ 置
+\[
+r_N=\lfloor N\log_2m\rfloor.
+\]
+则 $2^{r_N}\le m^N<2^{r_N+1}$。用单调性与乘法性，得到
+\[
+\phi_C(2)^{r_N}\le\phi_C(m)^N
+\le\phi_C(2)^{r_N+1}.
+\]
+取对数并除以 $N$，令 $N\to\infty$，便得
+\[
+\log_2\phi_C(m)=(\log_2m)\log_2\phi_C(2).
+\]
+取 $\alpha_C(f)=\log_2\phi_C(2)\in[0,1]$ 即可。单 party 的 $\Gamma_C(m)$ 始终是非零完全乘积张量，故其值恒为 $1$。
+\end{proof}
+
+\subsection{环替换保留原始 party 维数}
+
+令原始无自环图 $H=(V,E)$ 有 $k\ge2$ 条边且无孤立点。原始图张量的 parties 是边；对每个顶点 $v$，记其 incident edge 集为
+\[
+C_v=\{e\in E:e\ni v\}.
+\]
+按 incidence 腿重排后，原始目标正是
+\begin{equation}\label{eq:original-copy-product}
+T_{H,n}\cong\mathop{\boxtimes}_{v\in V}\Gamma_{C_v}(n).
+\end{equation}
+每个原始边 party 属于恰好两个 $C_v$，因此其局部空间维数是 $n^2$。
+
+对每个 $|C_v|\ge3$，在 $C_v$ 上任意选择一条环；对 $|C_v|=2$，选择两条平行边；对 $|C_v|=1$，不添加 EPR 边，只保留一个纯局部因子。所有这些环与平行边的并构成 $k$ 个原始边 parties 上的无自环多重图 $G_H$。
+
+一个原始 incidence leg 在所属环中度数为 $2$；一个原始边有两个端点。因此
+\begin{equation}\label{eq:cycle-replacement-degree}
+\Delta(G_H)\le4.
+\end{equation}
+对维数 $q$ 的 EPR 边，每个 incidence leg 的两个环端点合起来正好有维数 $q^2$；两个原始端点合起来有维数 $q^4$。度一顶点的纯因子可以嵌入相同空间而不改变任何谱点值。这说明环替换使用的不是额外的局部资源，而是与 $T_{H,q^2}$ 相同的原始 party 格式。
+
+由每个环的式 \eqref{eq:cycle-f-domination}，再用谱点的 Kronecker 可乘性，
+\begin{equation}\label{eq:original-cycle-domination}
+\boxed{f(T_{H,q^2})\le f(E(G_H,q))
+\quad\text{对每个 universal spectral point }f.}
+\end{equation}
+不同顶点的环可以共享粗 parties；其 incidence 子空间仍是彼此独立的张量因子，故这些局部转换和乘法关系在按原始边 regroup 后完全保留。
+
+\subsection{原始图目标的二次共同谱点上限}
+\label{subsec:original-quadratic-spectrum-cap}
+
+原始格式允许每个 party 使用同样的 $q^4$ 维空间，因此可以应用统一容量定理 \ref{thm:uniform-four-spectrum}。其极点仅由权重 $4$ 的单边、权重 $2$ 的纯奇圈和孤立点组成；按分量串接且按环序排列圈内顶点后，取前 $\lfloor k/2\rfloor$ 个顶点，至多部分切开一个分量，损失容量至多 $4$。由于极点容量均为整数，任意整数 $q\ge2$ 都可使用。
+
+\begin{theorem}[原始图目标的二次共同谱点上限]\label{thm:original-quadratic-universal-cap}
+设 $H=(V,E)$ 是无自环、无孤立点的原图，$k=|E|\ge2$，且 $n\ge4$。置
+\[
+q=\lfloor\sqrt n\rfloor,\qquad n_0=q^2.
+\]
+存在同一组原始格式 $(\mathbb C^{n^2})^{\otimes k}$ 中的单位平衡乘积原子 $a_1,\ldots,a_K$，其中 $K\le\binom k2+1$，以及与谱点无关的权重 $\lambda_\ell>0$、$\sum_\ell\lambda_\ell=1$，使所有 universal spectral points $f$ 同时满足
+\begin{equation}\label{eq:original-quadratic-all-f}
+\boxed{\begin{aligned}
+f(T_{H,n})&\le B_{H,n}^{(2)}\prod_{\ell=1}^K f(a_\ell)^{\lambda_\ell}\\
+&\le B_{H,n}^{(2)}\sum_{\ell=1}^K\lambda_\ell f(a_\ell),
+\end{aligned}}
+\qquad B_{H,n}^{(2)}=\left(\frac n{n_0}\right)^{|V|}n_0^2.
+\end{equation}
+而且
+\begin{equation}\label{eq:original-quadratic-cap}
+\boxed{B_{H,n}^{(2)}\le n^2\exp(4k/q).}
+\end{equation}
+当 $k=\Theta(\log n)$ 时，这个上限为 $(1+o(1))n^2$；当 $n$ 是整数平方时，精确为 $n^2$。
+\end{theorem}
+
+\begin{proof}
+仍使用前述环替换图 $G_H$。它的最大度至多为 $4$，每个 party 的实际维数至多 $q^4=n_0^2$。将所有局部空间统一嵌入 $\mathbb C^{q^4}$ 后，定理 \ref{thm:uniform-four-spectrum} 给出同一组原子与权重，使
+\[
+f(E(G_H,q))\le q^4\prod_\ell f(a_\ell)^{\lambda_\ell}
+\le q^4\sum_\ell\lambda_\ell f(a_\ell).
+\]
+该定理的极点容量均为整数 $2$ 或 $4$，因此任意整数 $q\ge2$ 都适用。所有原子的局部维数至多 $q^4=n_0^2\le n^2$；它们能嵌入原始格式，并保留各自的平衡乘积性。
+
+由式 \eqref{eq:original-copy-product} 和引理 \ref{lem:embedded-ghz-power-law}，有 $f(T_{H,m})=m^{A_H(f)}$，其中 $A_H(f)=\sum_{v\in V}\alpha_{C_v}(f)\le|V|$。因此结合环的渐近谱支配，
+\[
+f(T_{H,n})
+\le\left(\frac n{n_0}\right)^{|V|}f(T_{H,n_0})
+\le\left(\frac n{n_0}\right)^{|V|}f(E(G_H,q)).
+\]
+代入上式，并使用 $q^4=n_0^2$，即得 \eqref{eq:original-quadratic-all-f}。
+
+最后，因为 $n<(q+1)^2$，
+\[
+\ln\left(\frac n{n_0}\right)
+<2\ln(1+1/q)\le2/q.
+\]
+再用 $|V|\le2k$ 和 $n_0\le n$，得到
+\[
+B_{H,n}^{(2)}
+\le n^2\exp(2|V|/q)
+\le n^2\exp(4k/q).
+\]
+在 $k=\Theta(\log n)$ 时，$4k/q\to0$。若 $n$ 是整数平方，则 $n=n_0$，定义式直接给出 $B_{H,n}^{(2)}=n^2$。
+\end{proof}
+
+\paragraph{组合探针与单一谱支配张量。}
+同一组原子与权重意味着，对任意有限非负谱点组合 $\mathcal F=\sum_jc_jf_j$，都有
+\[
+\mathcal F(T_{H,n})
+\le B_{H,n}^{(2)}
+\sup_{a\in\mathcal A_{\mathcal B}}\mathcal F(a).
+\]
+同样，由平坦边际及 universal spectral extension，这一二次上限也同时覆盖所有 laminar upper quantum functionals 的有限非负组合。
+
+构造下面的 $F_*$ 时，取每个 $a_\ell$ 在其共同 $q^4$ 维局部子空间中的代表，去掉嵌入原始 $n^2$ 维空间时添加的零坐标。若令 $R_0=\lceil B_{H,n}^{(2)}\rceil$ 并置
+\[
+F_*=U_{R_0}^k\boxtimes\bigoplus_{\ell=1}^K a_\ell,
+\]
+则 $f(F_*)\ge f(T_{H,n})$ 对所有 universal spectral points 同时成立，且
+\[
+\operatorname{bpr}_{\mathcal B}(F_*)\le KR_0,
+\qquad
+\dim\mathcal H_e(F_*)=KR_0q^4
+=O\!\left(k^2n^4\exp(4k/q)\right).
+\]
+这里局部格式明确扩张。构造 $F_*$ 时可改用未归一化的 EPR 原子，这不改变任何谱点值，并使下面的单调电路只使用 $0,1$ 系数。统一容量极点的删边原子只包含权重 $4$ 的孤立边、以及权重 $2$ 的环和路径；相应图多项式可由树消息递推与一次环标签枚举用 $O(kq^6)$ 大小的单调算术电路计算。复制 $KR_0$ 个独立坐标 sector 后，得到
+\[
+L(F_*)=O\!\left(k^3n^5\exp(4k/q)\right).
+\]
+因此当 $k=\Theta(\log n)$ 时，$F_*$ 本身是一个格式多项式扩张的单调 VP 族。这个事实仍不能推出 $T_{H,n}$ 的小电路或小平衡分解：所用目标转换是渐近的，而平衡乘积类不对 Kronecker product 封闭。它加强的是这一类联合谱点方法的能力上限。
+
+\paragraph{证书的准确计费方式。}
+令 $\mathcal F=\sum_jc_jf_j$ 为非零有限非负组合，
+$M_{\mathcal F}=\sup_{a\in\mathcal A_{\mathcal B}}\mathcal F(a)$。
+各谱点由 direct sum 可加性与局部坐标合并 restriction 得到普通和次可加性，故分解 $T=\sum_{j=1}^r X_j$ 给出
+\[
+r\ge\mathcal F(T)/M_{\mathcal F}.
+\]
+本节证明的是这个证书的值至多 $B_{H,n}^{(2)}$，不是断言 $r\le B_{H,n}^{(2)}$。所有 laminar 上量子泛函的推论，使用文献 \cite{BoteroEtAl2026} 的 Proposition 4.3：图目标和构造原子每个切分的非零边缘谱均平坦，所以上、下泛函一致，并由同一个通用谱点延拓在该类全部张量上取值。不同 $\theta$ 可以选择不同延拓，但本节同一组原子适用于所有谱点，因此有限非负组合不产生额外损失。
+
+\paragraph{结论范围。}
+谱点共同支配不等于目标系数的生成，也不提供目标的单次小平衡分解。上述 VP 族使用了已核算的多项式格式扩张；目前证明的是通常非一致 VP 意义下的存在性。这里的能力上限不排除保留同源系数、像与核位置、交叉支持关系或对候选分解自适应消元的其他联合探针。

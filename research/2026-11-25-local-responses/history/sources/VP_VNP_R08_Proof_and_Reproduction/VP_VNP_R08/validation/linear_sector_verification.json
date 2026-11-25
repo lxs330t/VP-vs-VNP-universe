@@ -1,0 +1,163 @@
+{
+  "status": "all exact checks passed",
+  "checks": [
+    {
+      "case": "sharp_monomial",
+      "M": 1,
+      "degree": 4,
+      "value": "x**4",
+      "Hankel_rank": 1,
+      "inertia": [
+        1,
+        0
+      ]
+    },
+    {
+      "case": "sharp_monomial",
+      "M": 2,
+      "degree": 5,
+      "value": "x**5",
+      "Hankel_rank": 2,
+      "inertia": [
+        1,
+        1
+      ]
+    },
+    {
+      "case": "inhomogeneous_value",
+      "M": 2,
+      "value": "-x**5/2 - x**4",
+      "Hankel_rank": 2
+    },
+    {
+      "case": "sharp_monomial",
+      "M": 3,
+      "degree": 6,
+      "value": "x**6",
+      "Hankel_rank": 3,
+      "inertia": [
+        2,
+        1
+      ]
+    },
+    {
+      "case": "inhomogeneous_value",
+      "M": 3,
+      "value": "-x**6/2 - x**4",
+      "Hankel_rank": 3
+    },
+    {
+      "case": "sharp_monomial",
+      "M": 4,
+      "degree": 7,
+      "value": "x**7",
+      "Hankel_rank": 4,
+      "inertia": [
+        2,
+        2
+      ]
+    },
+    {
+      "case": "inhomogeneous_value",
+      "M": 4,
+      "value": "-x**7/2 - x**4",
+      "Hankel_rank": 4
+    },
+    {
+      "case": "sharp_monomial",
+      "M": 5,
+      "degree": 8,
+      "value": "x**8",
+      "Hankel_rank": 5,
+      "inertia": [
+        3,
+        2
+      ]
+    },
+    {
+      "case": "inhomogeneous_value",
+      "M": 5,
+      "value": "-x**8/2 - x**4",
+      "Hankel_rank": 5
+    },
+    {
+      "case": "sharp_monomial",
+      "M": 6,
+      "degree": 9,
+      "value": "x**9",
+      "Hankel_rank": 6,
+      "inertia": [
+        3,
+        3
+      ]
+    },
+    {
+      "case": "inhomogeneous_value",
+      "M": 6,
+      "value": "-x**9/2 - x**4",
+      "Hankel_rank": 6
+    },
+    {
+      "case": "sharp_monomial",
+      "M": 7,
+      "degree": 10,
+      "value": "x**10",
+      "Hankel_rank": 7,
+      "inertia": [
+        4,
+        3
+      ]
+    },
+    {
+      "case": "inhomogeneous_value",
+      "M": 7,
+      "value": "-x**10/2 - x**4",
+      "Hankel_rank": 7
+    },
+    {
+      "case": "sharp_monomial",
+      "M": 8,
+      "degree": 11,
+      "value": "x**11",
+      "Hankel_rank": 8,
+      "inertia": [
+        4,
+        4
+      ]
+    },
+    {
+      "case": "inhomogeneous_value",
+      "M": 8,
+      "value": "-x**11/2 - x**4",
+      "Hankel_rank": 8
+    },
+    {
+      "case": "affine_ABP_and_normalization",
+      "vertices": 5,
+      "auxiliaries": 8,
+      "degree": 4,
+      "value": "x**3*y + x**2 - x*y**3 + 3*x - y",
+      "determinant_of_Hessian": "1",
+      "normalized_pure_part": "x**2 + 3*x - y",
+      "normalized_quadratic_source": [
+        "0",
+        "(x - y)*(x + y)",
+        "0",
+        "0",
+        "0",
+        "x*y",
+        "0",
+        "x**2"
+      ]
+    },
+    {
+      "case": "jet_counterexample",
+      "M": 1,
+      "checked_degrees": [
+        4,
+        20
+      ],
+      "complete_value": "-x**4/(2 - 2*x)"
+    }
+  ]
+}

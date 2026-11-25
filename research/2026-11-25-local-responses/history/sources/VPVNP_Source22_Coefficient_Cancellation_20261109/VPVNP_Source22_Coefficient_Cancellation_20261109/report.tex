@@ -1,0 +1,36 @@
+\input{preamble}
+\title{\LARGE 局部生成像、标签抵消与式（22）\\[0.65em]
+\large VP 与 VNP 研究续篇：精确来源模型的推导与反例}
+\author{研究整理与独立复核}
+\date{2026 年 11 月 9 日}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\begin{abstract}
+本轮保持原（29）、（30）、（24）的目标和模型，直接检验式（22）的全称来源下界。
+尚未证明该下界，也未证明 $\VP\ne\VNP$。完成的结果集中在决定其可行证明机制的三个层面：
+第一，严格分开完整局部关系核与非法系数抵消核，并给出一个全局最优、全部局部生成映射单射、却仍依赖非法抵消的来源族；逐类型规范投影保留多项维数统计，但破坏目标生成。
+第二，对简单、最小度至少三的图，完全计算规范来源的局部核：所有关系由两前驱交空间生成，末层核仅为 $O(kn)$。
+第三，构造同一套真实共享程序，以 $n^{2+o(1)}$ 个状态实现全部切分同时满秩；随后在这套明确来源上构造式（22）的终点证书。即使廉价稠密换基令全部活跃坐标具有满支撑，仍有紧凑证书在图目标上取值大于 $1/2$。
+
+这组结果把有效问题收紧为：在递归来源的总维数预算下，非法抵消之后的合法像如何嵌入完整系数空间，是否包含指定图目标。仅记录来源维数、完整核、非法像秩，或全部切分的秩轮廓，都不足以回答它。文中给出自含证明、文献接口与适用范围，附精确有限规模复算程序。所谓“本轮推导”仅表示在本次研究中完成推导，不声明历史首创性。
+\end{abstract}
+\vfill
+\noindent\textbf{阅读顺序。} 第 1 节固定对象与量词；第 2 节给出最关键的核区别及最优反例；第 3 节计算规范图来源；第 4--5 节把廉价满秩程序与真实（22）证书放在同一来源上对照；第 6--8 节核对可迁移技术及其边界；第 9 节代回原参数并明确剩余缺口。
+\clearpage
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\input{sections/01_scope}
+\input{sections/02_kernels_ghz}
+\input{sections/03_canonical_graph}
+\input{sections/04_shared_fullrank}
+\input{sections/05_target_certificate}
+\input{sections/06_wick}
+\input{sections/07_literature_interfaces}
+\input{sections/08_affine_sources}
+\input{sections/09_consequences}
+\appendix
+\input{sections/10_verification}
+\clearpage
+\input{references}
+\end{document}

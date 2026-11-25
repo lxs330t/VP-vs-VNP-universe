@@ -1,0 +1,39 @@
+\input{preamble.tex}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\OSR}{\operatorname{OSR}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ZZZ}{\mathbb Z}
+\newcommand{\PP}{\mathcal P}
+\title{式（28）：共同来源与精确标签约束\\[0.5em]
+\large 从候选来源的可构造证书，到共同恢复与退化的成本}
+\author{理论推导与交叉核验记录}
+\date{2026年11月10日}
+\begin{document}
+\maketitle
+\begin{abstract}
+本轮保持图张量、全部前向来源及原式（28）的全称量词。一般数值下界尚未证明，未得到
+$\VP\ne\VNP$。最主要的积极结果是：独立半边的 Segre 代入在组多线性空间上单射，且将图目标的求值分解成按顶点的乘积；结合共同门图求值与随机保秩，可在关于已给来源程序和来源预算的多项式算术时间内检验固定候选，并在失败时实际生成式（22）的精确分离泛函。
+
+针对上一轮共同变形技术，证明任何对全部系数有效的有限代数线性合法恢复，都必须承担至少 $n^{|\partial_HS|}$ 维的边界配对；联合 Taylor 恢复因此有明确总响应数下界。完整分类了保持目标的加法对角权重，并给出低度有理变形的两项抵消反例。最后，在指定三正则图目标上构造真实前向来源的稳定子轨道：真类型递推和全部来源维数保持，但极限丢失目标，且合法像维数不变。
+
+这些结果区分了固定候选核验、全系数恢复与任意来源下界。扩张性进入了恢复成本定理，尚未进入对全部小来源成立的数值下界。
+\end{abstract}
+\paragraph{文献与新推导的界限。}
+随机求值保秩使用标准多项式恒等检验思想；本文针对来源模型给出自含推导。
+精读原始文献的范围为相关定理、定义和证明段，详见第\ref{sec:literature}节。
+“本轮推导”表示本次完整写出并核验，不声明历史首创。
+\newpage
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\newpage
+\input{sections/01_model.tex}
+\input{sections/02_evaluation.tex}
+\input{sections/03_recovery.tex}
+\input{sections/04_deformation.tex}
+\input{sections/05_symmetry.tex}
+\input{sections/06_exact_orbit.tex}
+\input{sections/07_literature.tex}
+\input{sections/08_conclusion.tex}
+\appendix
+\input{sections/09_checks.tex}
+\input{references.tex}
+\end{document}

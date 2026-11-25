@@ -1,0 +1,81 @@
+{
+  "status": "all exact checks passed",
+  "parameters": {
+    "graph": "K_2,2",
+    "n": 2,
+    "k": 4
+  },
+  "necessity_counterexamples": {
+    "target": {
+      "group_euler": true,
+      "single_label_ward": true,
+      "all_label_ward": true,
+      "cyclic": true,
+      "anchor": true
+    },
+    "omit_ward": {
+      "group_euler": true,
+      "single_label_ward": false,
+      "all_label_ward": false,
+      "cyclic": true,
+      "anchor": true
+    },
+    "omit_cyclic": {
+      "group_euler": true,
+      "single_label_ward": true,
+      "all_label_ward": true,
+      "cyclic": false,
+      "anchor": true
+    },
+    "omit_group_euler": {
+      "group_euler": false,
+      "single_label_ward": true,
+      "all_label_ward": true,
+      "cyclic": true,
+      "anchor": true
+    },
+    "omit_anchor": {
+      "group_euler": true,
+      "single_label_ward": true,
+      "all_label_ward": true,
+      "cyclic": true,
+      "anchor": false
+    }
+  },
+  "full_sm_linear_constraints": {
+    "ambient_dimension": 256,
+    "cyclic_orbits": 16,
+    "ward_killed_orbits": 15,
+    "kernel_dimension": 1
+  },
+  "projection_laplacian_spectrum": {
+    "0": 16,
+    "2": 64,
+    "4": 96,
+    "6": 64,
+    "8": 16
+  },
+  "hadamard": {
+    "left_support": 64,
+    "right_support": 64,
+    "intersection_support": 16,
+    "identity_exact": true,
+    "formula_gate_count_each": 15
+  },
+  "segre": {
+    "full_sm_images_distinct": 256,
+    "target_factorization_exact": true,
+    "half_edge_formula_gate_count": 15
+  },
+  "shared_defect_recurrence": {
+    "dag_nodes": 101,
+    "arithmetic_gates": 84,
+    "nonzero_local_defects": 6,
+    "nonzero_weighted_sources": 6,
+    "exact_output_error_zero": true,
+    "exact_shared_syzygy_zero": true,
+    "all_gate_and_context_support_types_exact": true,
+    "note": "Actual typed arithmetic DAG; reused edge sums, two crossing product trees, and an explicitly enumerated small target."
+  },
+  "scope": "Finite exact sanity checks; the general proofs are in exact_constraints.md."
+}

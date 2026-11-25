@@ -1,0 +1,19 @@
+{
+  "report.pdf": "e1134044faf5ac27c55dd9bcc3e024c85a44c4e6043ad2caa7a5a5924e6bbb1c",
+  "report.tex": "3a06f15dfd12d6096ff012061091da924f78aa914b477529a6db9dedca4f30bd",
+  "report_standalone.tex": "7ac658cfb40f176f4b0833ef869fea7bec5758e0a6d06115eecbca137b8e549f",
+  "sections/00_overview.tex": "8e1551e8e1a25a512b3584f84fbf87d207f3109e13d983f96ea9490a6f228b3c",
+  "sections/01_model_reductions.tex": "d1e4d0c4805481d841946eb1dd614ff077ef6650fbdb6ee36df7a988658b4d0d",
+  "sections/02_matching_classification.tex": "acf1a6f96cfe4d4a3fd384393f19e51271ebfdccb13b8fa92e554fbed2580bb8",
+  "sections/03_representation.tex": "52cd79bccd56a8b3ac5aeeb6492c0cf4eb48b5815a65b91932e33613d724bb58",
+  "sections/04_geometry_recovery.tex": "afaf6dfb45cd46b0095df5cdd3368fb6c9db26a253939914e5c79fb9c91af711",
+  "sections/05_calibration_outlook.tex": "2e6f84b2a1f759d7588f9ade4291ec0a67e029d53a6cc8df664bc3b70aaeafb0",
+  "sections/06_bibliography.tex": "2211d2badcde4bfcd0a0e2a184623734206b21a11890759793c9426f7bde64e5",
+  "README.txt": "0dcdd989160bc462b97aa3834abada409bb890ee6ef23d95fd00d71df0a7755d",
+  "START_HERE_ZH.txt": "9bd159658ab7de1d6edab96702fad4586677193537d60a5801cc85b66516f4ad",
+  "STATUS.txt": "b08c8fa03175ed1e575b6f4af5036bb0091d8a4a05fc4921f3eeed4876ac9677",
+  "SOURCE_READING_LOG.txt": "abc68ff8c523dc79e6ef6074b041cbe91aecd7ef1bbc084b1f44cc123fcd600c",
+  "checks.py": "a4ab9a285a9353f2495edd588ad9ea9ba4c9162e25a322fb5d9e903c0efcae10",
+  "checks_spectral_classes.py": "1cd673bc6327d87b81e84cbef12b28be289bc2b9f8c4237e2f6647163ac144cb",
+  "checks_output.txt": "c101aa7be2432f18ce0006fb0fd42e60d6a139cfde1deca762d261fe836dfafa"
+}

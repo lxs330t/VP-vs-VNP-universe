@@ -1,0 +1,308 @@
+\section{真实共享来源仍可在全部切分上同时满秩}
+\label{g-sec-fullrank}
+
+本节给出一个保留实际门图的校准。它不反驳式（22），也不计算图目标的
+$\beta$；它证明，\emph{共同生成、所有切分同时大秩、甚至全部前沿的秩容量条件}
+仍能由很小的真实来源库共同实现。下一节在这同一来源库上，构造图目标的显式
+式（22）证书，从而准确区分秩信息与目标系数信息。
+
+本节以 $N$ 表示每个变量组的维数，最后代入 $N=n^2$。
+设 $E=[k]$，$\HH_e=\C^N$，变量为
+$X^{(e)}=(X^{(e)}_1,\ldots,X^{(e)}_N)$。先处理偶数 $k=2m$。
+以下构造沿用 min-partition rank 文献中的平衡链思想；其中的共同特化机制
+与 \cite{FLSY2026} 一致。我们给出全部状态、位长和本题参数的自含推导，
+不将这种机制作为历史优先性主张。
+
+\subsection{类型子集上的奇偶状态程序}
+
+取一个类型族 $\mathcal X\subseteq2^E$，包含 $\varnothing,E$。
+只保留属于某条完整链的类型，这一删减不增加任何预算。
+在每个 $S\in\mathcal X$ 放置
+\begin{equation}
+ r_S=\begin{cases}1,&|S|\text{ 为偶数},\\N,&|S|\text{ 为奇数}.
+ \end{cases}
+ \label{g-eq-parity-width}
+\end{equation}
+若 $S,S\cup\{e\}\in\mathcal X$ 且 $e\notin S$，就在两类型之间放置转移
+\begin{equation}
+ B_{S,e}=a_{S,e}
+ \begin{cases}
+ (X^{(e)}_1,\ldots,X^{(e)}_N)^{\mathsf T},&|S|\text{ 为偶数},\\
+ (X^{(e)}_1,\ldots,X^{(e)}_N),&|S|\text{ 为奇数},
+ \end{cases}
+ \label{g-eq-parity-transition}
+\end{equation}
+其中每条类型边使用独立的标量参数 $a_{S,e}$。
+矩阵维数为 $r_{S\cup\{e\}}\times r_S$，每个非零矩阵元都是第 $e$ 组的线性形式。
+因此这是一张真正的组多线性 ABP，而不是对不同切分分别规定因子。
+
+令 $u_\varnothing=1$，并在同一图上递推
+\begin{equation}
+ u_T=\sum_{\substack{e\in T\\T-\{e\}\in\mathcal X}}
+ B_{T-\{e\},e}u_{T-\{e\}},\qquad
+ P_a=u_E.
+ \label{g-eq-forward-parity}
+\end{equation}
+设 $\Pi(\mathcal X)$ 是全部前缀类型均属于 $\mathcal X$ 的排列集合。
+对 $\sigma\in\Pi(\mathcal X)$，写
+$S_j^\sigma=\{\sigma(1),\ldots,\sigma(j)\}$，并记
+$\operatorname{IP}(X,Y)=\sum_{b=1}^NX_bY_b$。
+逐路径展开给出精确恒等式
+\begin{equation}
+ P_a=
+ \sum_{\sigma\in\Pi(\mathcal X)}
+ \left(\prod_{j=0}^{k-1}a_{S_j^\sigma,\sigma(j+1)}\right)
+ \prod_{h=1}^{m}
+ \operatorname{IP}\bigl(X^{(\sigma(2h-1))},X^{(\sigma(2h))}\bigr).
+ \label{g-eq-path-polynomial}
+\end{equation}
+每个相邻两步先保存一个完整组坐标，再与下一组的同一坐标配对求和。
+所有路径复用相同的类型状态与转移。
+
+令 $\UU_S$ 为 $u_S$ 各坐标的线性张成，未列入 $\mathcal X$ 的类型置 $\UU_S=0$。递推式直接保证
+$\UU_T\subseteq\sum_{e\in T}\HH_e\otimes\UU_{T-\{e\}}$。
+总来源预算与实际门数分别满足
+\begin{equation}
+ \beta(P_a)\le\sum_{S\in\mathcal X}\dim\UU_S
+ \le R:=\sum_{S\in\mathcal X}r_S\le N|\mathcal X|,
+ \qquad
+ \text{门数}=O(kN|\mathcal X|).
+ \label{g-eq-source-budget}
+\end{equation}
+最后的门数来自至多 $k|\mathcal X|$ 条类型边，每条边只需 $O(N)$ 次标量加乘。
+若取全部 Boolean 类型，状态数准确为 $2^{k-1}(N+1)$。
+下面减少类型数量，同时保留所有切分的最大秩。
+
+\subsection{一次共同特化使全部切分满秩}
+
+\begin{definition}[偏差至多一的完整链]
+\label{g-def-balanced-family}
+称 $\mathcal X$ 为 $1$-平衡链族，如果对每个 $A\subseteq E$、$|A|=m$，
+都存在完整链 $\varnothing=S_0\subset S_1\subset\cdots\subset S_k=E$，
+其中 $S_j\in\mathcal X$、$|S_j|=j$，并且
+\begin{equation}
+ \bigl||S_j\cap A|-|S_j\setminus A|\bigr|\le1
+ \quad(0\le j\le k).
+ \label{g-eq-one-balanced}
+\end{equation}
+\end{definition}
+
+\begin{proposition}[共同满秩与有界位长]
+\label{g-prop-simultaneous-rank}
+若 $\mathcal X$ 是 $1$-平衡链族，则存在一组\emph{共同的正整数}参数 $a$，使
+\begin{equation}
+ \rank\Flat_S(P_a)=N^{\min(|S|,k-|S|)}
+ \qquad(S\subseteq E).
+ \label{g-eq-all-fullrank}
+\end{equation}
+每个参数的二进制位长为 $O(k\log(N+1)+k+\log k)$。
+\end{proposition}
+
+\begin{proof}
+固定 $|A|=m$，选择定义中的链。在偶数前缀处，偏差是绝对值不超过 $1$ 的偶整数，
+所以必为 $0$。因此每两步新增的两个组恰有一个属于 $A$，另一个属于 $A^c$。
+暂把所选链的边参数设为 $1$，其余边参数设为 $0$。
+留下的类型边组成唯一一条完整链，故输出成为 $m$ 个跨越 $A\mid A^c$ 的内积的乘积。
+其展平矩阵是一个 $N^m$ 阶置换矩阵。因此
+\[
+ D_A(a):=\det\Flat_A(P_a)
+\]
+是非零参数多项式。这一步只证明每个 $D_A$ 非零，不要求所有切分共用同一个零一特化。
+
+每个输出系数对参数的次数至多 $k$，故
+\begin{equation}
+ \Delta(a):=\prod_{\substack{A\subseteq E\\|A|=m}}D_A(a)\ne0,
+ \qquad
+ \deg\Delta\le k\binom{k}{m}N^m\le k2^kN^m=:D.
+ \label{g-eq-minor-product}
+\end{equation}
+第一结论使用多项式环为整环。次数至多 $D$ 的非零多元多项式不可能在
+$\{1,\ldots,D+1\}^{\#\text{参数}}$ 上处处为零：对变量数归纳，
+以单变量次数界逐次排除即可。因此该正整数网格上存在使 $\Delta(a)\ne0$ 的共同取值。
+其位长至多 $\lceil\log_2(D+1)\rceil$，具有命题所称的界。
+
+现在所有大小为 $m$ 的切分均满秩。若 $|S|=j<m$，取 $A\supseteq S$、$|A|=m$。
+设 $\rank\Flat_S(P_a)=r$，写成
+$P_a=\sum_{i=1}^rf_i(X^S)g_i(X^{S^c})$。
+每一项在 $A\mid A^c$ 上的秩至多 $N^{m-j}$，因而
+\begin{equation}
+ N^m=\rank\Flat_A(P_a)\le rN^{m-j},\qquad r\ge N^j.
+ \label{g-eq-balanced-to-all}
+\end{equation}
+一般维数上界给出反向不等式。大小超过 $m$ 的切分由转置得到。
+\end{proof}
+
+正整数选择还保证所有路径系数非负，活跃状态的前向坐标均非零。
+在奇类型 $S$ 的第 $b$ 个坐标中，每个单项式都满足：
+完整组坐标标签 $b$ 的出现次数为奇数，其他标签的出现次数为偶数。
+不同 $b$ 的支撑因此不交，故这 $N$ 个坐标线性独立；偶类型只有一个非零坐标。
+对于偶数 $k$，同一图上的后向坐标也满足相同的奇偶支撑论证。
+于是本程序的节点张量 $F_S=\sum_{i=1}^{r_S}u_{S,i}h_{S,i}$ 确有
+$\rank\Flat_S(F_S)=r_S$。这说明节点两侧支持没有坐标冗余；
+\emph{不说明本程序在所有计算 $P_a$ 的程序中达到最小的 $\beta(P_a)$}。
+
+\subsection{一个自含的小类型族构造}
+
+\begin{lemma}[循环区间递归]
+\label{g-lem-elementary-chains}
+每个偶数大小 $k$ 的有序集合都有一个 $1$-平衡链族，大小为
+$\exp(O((\log k)^2))$。
+\end{lemma}
+
+\begin{proof}
+对有序偶数集合 $W$ 递归。若 $|W|=2$，取空集、第一个元素组成的单点集与 $W$，共三个子集。
+若 $|W|=q\ge4$，令 $h=2\lfloor q/4\rfloor$。
+对 $W$ 的每个长度为 $h$ 的循环区间 $I$，预先加入
+\begin{equation}
+ \mathcal X(I)\ \cup\ \{I\cup R:R\in\mathcal X(W\setminus I)\}.
+ \label{g-eq-recursive-family}
+\end{equation}
+各子问题沿用所诱导的顺序。这里把所有可能的区间都加入，所以族本身与后来选择的染色无关。
+
+给定平衡的 $\{+1,-1\}$ 染色，记各循环区间的染色和为 $c_1,\ldots,c_q$。
+由于 $h$ 为偶数，各 $c_i$ 为偶整数；相邻区间只交换一个元素，所以
+$c_{i+1}-c_i\in\{-2,0,2\}$。每个元素恰属于 $h$ 个区间，从而
+\[
+ \sum_{i=1}^qc_i=h\sum_{w\in W}\operatorname{color}(w)=0.
+\]
+若没有零值，必同时有正值与负值；沿循环从正值到负值时，步长至多 $2$ 的偶整数序列必经过 $0$，矛盾。
+所以存在一个平衡区间 $I$，其补集也平衡。先沿 $I$ 内的归纳链，再接上其补集内的归纳链。
+连接点的总偏差为 $0$，每一步只加入一个元素，故整个完整链的偏差始终至多 $1$。
+
+令 $f(q)$ 为该构造的大小上界，则
+\begin{equation}
+ f(q)\le q\bigl(f(h)+f(q-h)\bigr),\qquad f(2)=3.
+ \label{g-eq-chain-size-recursion}
+\end{equation}
+写 $q=2r$，两个子问题的半大小分别是 $\lfloor r/2\rfloor$ 与 $\lceil r/2\rceil$。
+递归深度至多 $\lceil\log_2r\rceil$。每层最多分成两个子问题，而每个递归边的乘法因子不超过 $q$，故
+\[
+ f(q)\le3(2q)^{\lceil\log_2(q/2)\rceil}
+       =\exp(O((\log q)^2)).
+\]
+\end{proof}
+
+文献还给出更强的组合构造：Fabris--Limaye--Srinivasan--Yehudayoff
+的正式版本 Theorem~7，即完整版本 Theorem~1.6，证明可取
+\begin{equation}
+ |\mathcal X|\le k^{O(\log k/\log\log k)}.
+ \label{g-eq-flsy-chains}
+\end{equation}
+其完整稿第5.6节还讨论组多线性迁移\cite{FLSY2026}。
+这里必须把该文的组数与组维分别换成本报告的 $k$ 与 $N$；
+不能把该文的组数记号直接当成我们的顶点标签数 $n$。
+式\eqref{g-eq-flsy-chains}改善子多项式因子，但本报告的核心参数结论已经由初等引理得到。
+
+\subsection{奇数次数及原参数的实际预算}
+
+若 $k=2m+1\ge3$，对每个 $j\in E$，在偶数集合 $E\setminus\{j\}$ 上取上述族 $\mathcal X_j$，
+并令 $\mathcal X=\{E\}\cup\bigcup_j\mathcal X_j$。
+所有真子类型仍用式\eqref{g-eq-parity-width}，只把终点维数改为 $r_E=1$。
+非最后一步保持原来的列、行转移；最后一步改为
+\begin{equation}
+ B_{E-\{j\},j}=a_{E-\{j\},j}\lambda_j(X^{(j)}),
+ \qquad \lambda_j(X^{(j)})=\sum_{b=1}^NX^{(j)}_b.
+ \label{g-eq-odd-terminal}
+\end{equation}
+任意完整路径的前 $k-1$ 步仍产生 $m$ 个内积，最后再乘一个 $\lambda_j$。
+
+固定 $|A|=m$，取 $j\in A^c$。在 $E\setminus\{j\}$ 上选一条相对于
+$A\mid(A^c\setminus\{j\})$ 的平衡链，再追加最后一步 $j$。
+孤立这条链时，输出为 $m$ 个跨切分内积乘以 $\lambda_j$。
+在展平矩阵中，把第 $j$ 组的列坐标固定为 $1$，就得到一个 $N^m$ 阶置换矩阵子式。
+对每个 $A$ 固定这样一个最大子式，重复式\eqref{g-eq-minor-product}的共同正整数特化证明，
+再使用式\eqref{g-eq-balanced-to-all}，便得到全部切分满秩。
+类型数与预算满足
+\begin{equation}
+ |\mathcal X|\le k\exp(O((\log k)^2))+1,
+ \qquad
+ \beta(P_a)\le Nk\exp(O((\log k)^2))+1.
+ \label{g-eq-odd-budget}
+\end{equation}
+这里不声称奇数版本的所有后向坐标独立；真实程序的存在已经足够给出这个上界，
+需要时可以再作语义压缩。
+
+对两种奇偶情形，代入 $N=n^2$ 与 $k=\Theta(\log n)$，得到
+\begin{equation}
+ \boxed{
+ \beta(P_a)\le n^2\exp(O((\log k)^2+\log k))=n^{2+o(1)}.
+ }
+ \label{g-eq-original-budget}
+\end{equation}
+实际算术门数也为 $n^{2+o(1)}$。参数个数不超过 $k|\mathcal X|$，
+每个参数位长为 $O(k\log N+k+\log k)$，因此共同选择并未藏入超多项式长度的常数。
+选择可以是非一致的，这与待研究电路模型一致。
+
+\subsection{可准确排除的秩方法范围}
+
+记完整切分秩轮廓为
+$\rho(p)=(\rank\Flat_S(p))_{S\subseteq E}$。
+考虑任意对每个坐标单调不减的数值函数 $\Gamma_{k,N}$，并假定它给出普遍有效下界：
+\[
+ \Gamma_{k,N}(\rho(p))\le\beta(p)
+ \quad\text{对所有相同组维数的组多线性 }p.
+\]
+由于 $P_a$ 的每个切分秩都达到维数上限，对任意目标 $p$ 有
+\begin{equation}
+ \Gamma_{k,N}(\rho(p))
+ \le\Gamma_{k,N}(\rho(P_a))
+ \le\beta(P_a)
+ \le n^{2+o(1)}.
+ \label{g-eq-rank-profile-barrier}
+\end{equation}
+因此这类方法不能在 $T_{H,n}$ 上给出 $n^{c(\log k)^2}$ 的目标下界。
+这个结论只针对明确界定的、逐坐标单调的秩轮廓下界。
+它没有排除精确来源子空间的位置、具体系数、共同核、依赖候选来源的线性证书，
+也没有排除利用特殊秩等式的非单调论证；尤其没有反驳式（22）。
+
+\subsection{全部前沿的秩容量条件仍然通过}
+
+这一校准还可放入实际 ABP 的全部前沿，而不只检查某个固定层。
+设 $k=2m$，$A\subseteq E$、$|A|=m$，并定义
+$d_A(S)=|S\cap A|-|S\setminus A|$。
+若 $C$ 是实际\emph{状态图}中截断所有源汇路径的顶点集，
+把每条路径按首次命中 $C$ 的状态归类，可精确写成
+\begin{equation}
+ p=\sum_{v\in C}\widetilde u_vh_v,
+ \qquad \widetilde u_v\in\HH_{S(v)},\quad h_v\in\HH_{S(v)^c}.
+ \label{g-eq-first-hit}
+\end{equation}
+$\widetilde u_v$ 只累加在到达 $v$ 前尚未命中 $C$ 的前缀；$h_v$ 使用全部后缀。
+这样每条完整路径恰计数一次，允许任意复系数抵消。
+
+写 $a=|S(v)\cap A|$、$b=|S(v)\cap A^c|$。
+单项 $\widetilde u_vh_v$ 的展平是两个局部展平的张量积，故其秩至多
+\[
+ N^{\min(a,b)+\min(m-a,m-b)}=N^{m-|a-b|}.
+\]
+于是，对任意状态级割以及由完整类型组成的割，分别有
+\begin{align}
+ \rank\Flat_A(p)&\le\sum_{v\in C}N^{m-|d_A(S(v))|},
+ \label{g-eq-state-cut-capacity}\\
+ \rank\Flat_A(p)&\le\sum_{S\in\mathcal C}r_SN^{m-|d_A(S)|}.
+ \label{g-eq-type-cut-capacity}
+\end{align}
+第二式要求 $C$ 包含每个 $S\in\mathcal C$ 的全部状态。
+对一般状态级割，按类型合并时应使用被选中状态数 $c_S\le r_S$，不能直接把它写成 $r_S$。
+
+对图目标，令 $b_H(A)=|\partial_HA|$。
+每个跨切分顶点贡献一个秩为 $n$ 的标签一致块，内部顶点只贡献秩一因子，因而
+$\rank\Flat_A(T_{H,n})=n^{b_H(A)}$。
+若每条路径都经过某个 $|d_A(S)|\ge t$ 的状态，取这些状态为割，得到
+\begin{equation}
+ n^{b_H(A)}\le Rn^{k-2t},
+ \qquad R\ge n^{b_H(A)-k+2t}.
+ \label{g-eq-graph-imbalance-loss}
+\end{equation}
+这里不能丢掉 $k-b_H(A)$ 的损失。例如三正则图有 $|V|=2k/3$，故
+$b_H(A)\le2k/3$；仅靠此式，$t>k/6$ 才可能开始给出正的 $n$ 次幂。
+
+本节的小程序同时通过所有这些容量检查。对每个 $A$，其平衡链在偶层满足 $d_A=0$、
+在奇层满足 $|d_A|=1$，所以沿链每个完整类型的容量
+$r_SN^{m-|d_A(S)|}$ 都为 $N^m$。
+任意完整类型割必遇到该链。
+对于任意状态级割，也可直接计数：沿这条类型链有 $N^m$ 条配对标签路径；
+一个偶层状态位于全部 $N^m$ 条路径上，一个奇层状态位于 $N^{m-1}$ 条路径上。
+割必须覆盖全部路径，联合计数给出式\eqref{g-eq-state-cut-capacity}右端至少为 $N^m$。
+因此全部切分、全部前沿的这些必要条件仍有廉价的共同实现。
+要推进式（22），必须继续使用它们未记录的具体目标系数。

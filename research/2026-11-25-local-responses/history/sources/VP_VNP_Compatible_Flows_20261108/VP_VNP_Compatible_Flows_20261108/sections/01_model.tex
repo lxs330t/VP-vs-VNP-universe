@@ -1,0 +1,106 @@
+\section{对象、量词和保持不变的复杂度门槛}
+
+\subsection{图目标与系数空间}
+设 $H=(V,E)$ 是简单有界度二分图，$k=|E|$。每条边 $e=uv$ 有一组变量
+\[
+X^{(e)}=(X^{(e)}_{a,b})_{a,b\in[n]},\qquad
+\HH_e=\C^{n}\otimes\C^{n},\qquad
+\HH_S=\bigotimes_{e\in S}\HH_e.
+\]
+目标为
+\begin{equation}\label{eq:target}
+T_{H,n}(X)=\sum_{\phi:V\to[n]}
+\prod_{e=uv\in E}X^{(e)}_{\phi(u),\phi(v)}.
+\end{equation}
+把组多线性多项式与其系数张量等同。完整半边赋值记为
+$\lambda=(\lambda_{e,u})_{u\in e,e\in E}$，合法性为
+\begin{equation}\label{eq:legal}
+\delta_H(\lambda)=
+\prod_{u\in V}\mathbf 1\{\lambda_{e,u}\text{ 对所有 }e\ni u\text{ 相同}\}.
+\end{equation}
+因此 $T_{H,n}$ 的合法系数为 $1$，全部非法系数为 $0$。本报告所有等式都包括这两类条件；不只匹配合法支持。
+
+一般结构定理适用于任意组多线性 $p\ne0$，不要求图结构。涉及中心化后唯一不变线及线图比较的部分，明确采用\textbf{简单三正则二分图}，于是 $v:=|V|=2k/3$。目标扩张条件写为：存在与 $k,n$ 无关的 $\gamma>0$，对所有 $k/3\le|S|\le2k/3$，
+\[
+b_H(S):=|\partial_HS|\ge\gamma k,
+\qquad
+\partial_HS=\{u:0<|E(u)\cap S|<\deg_H(u)\}.
+\]
+除明确说明之处，不把三价结论自动推广到其他度数。
+
+\subsection{全部精确提升，而非一个指定顺序}
+令 $q$ 为每个词恰使用每组一次的非交换多项式。记 $a_\pi(\lambda)$ 为完整边顺序 $\pi$、半边赋值 $\lambda$ 的词系数。交换化条件是
+\begin{equation}\label{eq:fiber}
+\boxed{\sum_{\pi\in\mathfrak S_E}a_\pi(\lambda)=\delta_H(\lambda)
+\quad\text{对每个 }\lambda.}
+\end{equation}
+不同 $\pi$ 之间允许任意复数抵消。
+
+对 $S\subseteq E$，令 $M_S(q)$ 的行是恰使用 $S$ 的全部词，列是恰使用 $E\setminus S$ 的全部词；矩阵元是连接两词后的系数。定义
+\begin{equation}\label{eq:beta}
+\rho_S(q)=\rank M_S(q),\qquad
+\rR(q)=\sum_{S\subseteq E}\rho_S(q),\qquad
+\beta(p)=\min_{\comm(q)=p}\rR(q).
+\end{equation}
+长度 $j$ 的普通 Hankel 矩阵按类型分成这些互不相交的块，所以其秩是 $\sum_{|S|=j}\rho_S(q)$。Nisan 的状态秩定理给出 $\rR(q)$ 与最小非交换 ABP 总状态数的相等关系；按残差类型分解便得到有类型版本 \cite{Nisan}。
+
+等价地，$\beta(p)$ 是以下 ABP 的最小总状态数。类型 $S$ 上有空间 $V_S$，源、汇维数各 $1$，转移
+\[
+B_{S,e}(X^{(e)}):V_S\longrightarrow V_{S\cup\{e\}},\qquad e\notin S,
+\]
+的矩阵元是第 $e$ 组变量的线性形式。不同路径可以采用不同边顺序。总状态数记为 $R=\sum_S\dim V_S$。一组线性形式的系数允许任意复常数；若每组维数至多 $N$，显式执行全部转移只需 $O(NR^2)$ 个二输入标量门。这里 $N=n^2$。
+
+\textbf{历史归属。} Chien--Sinclair 的 Theorem 3.2 已把这种“在恒等式纤维中最小化联合秩”的思想用于一般代数 \cite{CS}。本报告不把 $\beta$ 作为新复杂度模型。需要推进的是图目标上关于所有精确提升的定量约束。
+
+\subsection{从一般电路到共同状态：明确计入每一步损失}
+设普通电路二输入、无除法、大小 $s$。以 $[p]_S$ 表示恰在 $S$ 的每组取一次、其他组取零次的分量。每个乘法门满足
+\[
+[pq]_S=\sum_{A\sqcup B=S}[p]_A[q]_B.
+\]
+对全部 $S$，候选乘法项总数为
+$\sum_S2^{|S|}=3^k$；二输入求和门数更少。每个加法门只需逐分量相加。输入分量只需复制、置零或保持常数。因此有类型组多线性电路规模可取
+\begin{equation}\label{eq:compile}
+L\le2\cdot3^k(s+1).
+\end{equation}
+这一步不要求原电路的中间结果组多线性。
+
+交换平衡化及公式展开给出绝对常数 $A>0$，使
+\begin{equation}\label{eq:lift-bound}
+\beta(p)\le(L+1)^{A\log(k+1)}.
+\end{equation}
+这里及后文的 $\log$ 可固定为以 $2$ 为底；底数不影响渐近结论。为核对共同来源和类型，给出所需标准推导 \cite{VSBR,Nisan}。
+
+对次数 $m$ 的输出，在加法门向两侧展开，在乘法门只继续展开次数较大的子门、把另一子门乘到上下文中；首次遇到次数不超过 $2m/3$ 的门停止。停止门度数至少 $m/3$，其补因子也在 $[m/3,2m/3]$。汇总相同停止门得到
+\[
+p=\sum_{g\in\mathcal F}f_g h_g,\qquad |\mathcal F|\le L.
+\]
+所有 $h_g$ 沿同一个截断 DAG 反向累加：从输出置 $1$，过加法边传递当前乘数，过所选乘法边先乘另一输入，再向下累加。每条边只产生常数个门，所以\emph{所有} $h_g$ 的联合成本为 $O(L)$。组集合随路径相减，$f_g,h_g$ 始终使用不交组。
+
+递归深度 $d=O(\log(k+1))$。第 $i$ 层可用电路规模至多 $c^i(L+1)$，展开公式总规模受
+\[
+\exp\{O(d\log(L+1)+d^2)\}
+\le(L+1)^{O(\log(k+1))}
+\]
+控制，最后一步使用组多线性电路的 $L+1\ge k$。度数一的叶子直接是线性形式。固定每个公式乘法门的左右次序并串并联为 ABP，即得 \eqref{eq:lift-bound}。
+
+因此本轮的数量目标仍是对\textbf{全部}满足 \eqref{eq:fiber} 的 $q$ 证明
+\begin{equation}\label{eq:desired}
+\rR(q)\ge n^{c(\log k)^2}.
+\end{equation}
+只证明某个合法支持子类、某个对称子类或某种指定读取顺序的下界，不能替换这个全称量词。
+
+\subsection{VNP 归属的直接表示}
+给每个顶点 $u$ 配 $\ell=\lceil\log_2 n\rceil$ 个布尔求和位 $y_u$，用
+\[
+\chi_a(y_u)=\prod_{j=1}^{\ell}
+\begin{cases}y_{u,j},&a\text{ 的第 }j\text{ 位为 }1,\\
+1-y_{u,j},&a\text{ 的第 }j\text{ 位为 }0
+\end{cases}
+\]
+表示标签编码指示多项式（用 $0,\ldots,n-1$ 编码 $[n]$）。令
+\[
+P(X,y)=\prod_{e=uv}\left(\sum_{a,b\in[n]}
+\chi_a(y_u)\chi_b(y_v)X^{(e)}_{a,b}\right).
+\]
+在无孤立顶点图上，无效标签使某个边因子为零。因此
+$T_{H,n}=\sum_{y\in\{0,1\}^{v\ell}}P(X,y)$。$P$ 的电路规模为 $O(kn^2\ell)$，总次数为 $O(k\ell)$，求和位数为 $O(k\ell)$。取 $k=\Theta(\log n)$ 均为多项式预算，故该显式族属于 $\VNP$。后文任何一般超多项式电路下界才可据此导出分离。

@@ -1,0 +1,62 @@
+{
+  "status": "all finite exact checks passed",
+  "scope": "formula and indexing checks, not an asymptotic lower-bound proof",
+  "centering": [
+    {
+      "n": 2,
+      "source_labels": 4,
+      "all_cubic_coefficients": "exact"
+    },
+    {
+      "n": 3,
+      "source_labels": 5,
+      "all_cubic_coefficients": "exact"
+    },
+    {
+      "n": 4,
+      "source_labels": 6,
+      "all_cubic_coefficients": "exact"
+    }
+  ],
+  "gram": [
+    {
+      "n": 3,
+      "flattening_rank": 2,
+      "orbit_vector_rank": 3
+    },
+    {
+      "n": 4,
+      "flattening_rank": 3,
+      "orbit_vector_rank": 4
+    },
+    {
+      "n": 5,
+      "flattening_rank": 4,
+      "orbit_vector_rank": 5
+    }
+  ],
+  "legal_path": {
+    "graph": "three-edge path",
+    "n": 2,
+    "mixed_legal_rank": 26,
+    "optimal_path_cost": 6,
+    "fixed_order_rank": 6,
+    "all_flow_capacity_checks": "passed",
+    "weighted_check": "passed"
+  },
+  "pair_and_swap": {
+    "m": 2,
+    "n": 2,
+    "pair_rank": 7,
+    "symmetric_rank": 36,
+    "swap_old_middle_dimension": 1,
+    "swap_new_middle_dimension": 9
+  },
+  "flow_and_cube": {
+    "k": 4,
+    "total_state_dimension": 30,
+    "defect_value": -53,
+    "defect_flow": "exact",
+    "cube_orientations_checked": 48
+  }
+}

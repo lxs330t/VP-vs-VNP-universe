@@ -1,0 +1,196 @@
+{
+  "arithmetic": "integer polynomial dictionaries, Fraction elimination, Bareiss determinants",
+  "nonlinear_ideal": [
+    {
+      "seed": 0,
+      "gates": 4,
+      "variables": 2,
+      "output_degree": 8,
+      "nonlinear_ideal_identity": true,
+      "all_homogeneous_components": true,
+      "prefix_ideal_component_checks": 17
+    },
+    {
+      "seed": 1,
+      "gates": 4,
+      "variables": 2,
+      "output_degree": 12,
+      "nonlinear_ideal_identity": true,
+      "all_homogeneous_components": true,
+      "prefix_ideal_component_checks": 33
+    },
+    {
+      "seed": 2,
+      "gates": 4,
+      "variables": 2,
+      "output_degree": 12,
+      "nonlinear_ideal_identity": true,
+      "all_homogeneous_components": true,
+      "prefix_ideal_component_checks": 33
+    },
+    {
+      "seed": 3,
+      "gates": 4,
+      "variables": 2,
+      "output_degree": 16,
+      "nonlinear_ideal_identity": true,
+      "all_homogeneous_components": true,
+      "prefix_ideal_component_checks": 49
+    },
+    {
+      "seed": 4,
+      "gates": 4,
+      "variables": 2,
+      "output_degree": 7,
+      "nonlinear_ideal_identity": true,
+      "all_homogeneous_components": true,
+      "prefix_ideal_component_checks": 14
+    },
+    {
+      "seed": 5,
+      "gates": 4,
+      "variables": 2,
+      "output_degree": 8,
+      "nonlinear_ideal_identity": true,
+      "all_homogeneous_components": true,
+      "prefix_ideal_component_checks": 17
+    },
+    {
+      "seed": 6,
+      "gates": 4,
+      "variables": 2,
+      "output_degree": 12,
+      "nonlinear_ideal_identity": true,
+      "all_homogeneous_components": true,
+      "prefix_ideal_component_checks": 33
+    },
+    {
+      "seed": 7,
+      "gates": 4,
+      "variables": 2,
+      "output_degree": 12,
+      "nonlinear_ideal_identity": true,
+      "all_homogeneous_components": true,
+      "prefix_ideal_component_checks": 33
+    },
+    {
+      "seed": 8,
+      "gates": 4,
+      "variables": 2,
+      "output_degree": 16,
+      "nonlinear_ideal_identity": true,
+      "all_homogeneous_components": true,
+      "prefix_ideal_component_checks": 49
+    },
+    {
+      "seed": 9,
+      "gates": 4,
+      "variables": 2,
+      "output_degree": 16,
+      "nonlinear_ideal_identity": true,
+      "all_homogeneous_components": true,
+      "prefix_ideal_component_checks": 49
+    }
+  ],
+  "secant_information_completeness": [
+    {
+      "d": 3,
+      "k": 1,
+      "H_k_dimension": 4,
+      "parameter_monomials": 4,
+      "rank_exact": 4,
+      "nonzero_integer_minor": 9,
+      "mixed_outer_coefficient_rank": 16
+    },
+    {
+      "d": 3,
+      "k": 2,
+      "H_k_dimension": 10,
+      "parameter_monomials": 30,
+      "rank_exact": 10,
+      "nonzero_integer_minor": -3779136,
+      "mixed_outer_coefficient_rank": 100
+    },
+    {
+      "d": 4,
+      "k": 2,
+      "H_k_dimension": 15,
+      "parameter_monomials": 43,
+      "rank_exact": 15,
+      "nonzero_integer_minor": 801543976648704,
+      "mixed_outer_coefficient_rank": 225
+    }
+  ],
+  "prefix_hierarchy_saturation": {
+    "parameter_cases": 508,
+    "N_range": [
+      1,
+      4
+    ],
+    "d_range": [
+      2,
+      128
+    ],
+    "all_prefix_inequalities": true,
+    "status": "integer audit of saturation theorem, not a circuit construction"
+  },
+  "permanent_walsh_basis": [
+    {
+      "n": 2,
+      "split_quad_basis_dimension": 2,
+      "signed_character_basis_determinant": -2,
+      "all_prefix_saturation_budget": 2,
+      "known_hessian_lower_bound": 2,
+      "no_circuit_upper_bound_asserted": true
+    },
+    {
+      "n": 3,
+      "split_quad_basis_dimension": 4,
+      "signed_character_basis_determinant": 16,
+      "all_prefix_saturation_budget": 5,
+      "known_hessian_lower_bound": 5,
+      "no_circuit_upper_bound_asserted": true
+    },
+    {
+      "n": 4,
+      "split_quad_basis_dimension": 7,
+      "signed_character_basis_determinant": -512,
+      "all_prefix_saturation_budget": 8,
+      "known_hessian_lower_bound": 8,
+      "no_circuit_upper_bound_asserted": true
+    },
+    {
+      "n": 5,
+      "split_quad_basis_dimension": 11,
+      "signed_character_basis_determinant": 65536,
+      "all_prefix_saturation_budget": 13,
+      "known_hessian_lower_bound": 13,
+      "no_circuit_upper_bound_asserted": true
+    },
+    {
+      "n": 6,
+      "split_quad_basis_dimension": 16,
+      "signed_character_basis_determinant": -33554432,
+      "all_prefix_saturation_budget": 18,
+      "known_hessian_lower_bound": 18,
+      "no_circuit_upper_bound_asserted": true
+    },
+    {
+      "n": 7,
+      "split_quad_basis_dimension": 22,
+      "signed_character_basis_determinant": 68719476736,
+      "all_prefix_saturation_budget": 24,
+      "known_hessian_lower_bound": 25,
+      "no_circuit_upper_bound_asserted": true
+    },
+    {
+      "n": 8,
+      "split_quad_basis_dimension": 29,
+      "signed_character_basis_determinant": -562949953421312,
+      "all_prefix_saturation_budget": 31,
+      "known_hessian_lower_bound": 32,
+      "no_circuit_upper_bound_asserted": true
+    }
+  ],
+  "status": "finite checks of stated exact theorems; no asymptotic lower bound"
+}

@@ -1,0 +1,29 @@
+Exact checks: eta completion costs, 2026-10-31
+All scalar comparisons use integers or fractions; finite checks are not asymptotic proofs.
+PASS spectral filter n=3, k=1: support=3, marginal conditions=10, central weights
+PASS spectral filter n=4, k=1: support=7, marginal conditions=17, central weights
+PASS spectral filter n=5, k=2: support=120, marginal conditions=226, central weights
+PASS spectral filter n=6, k=2: support=600, marginal conditions=487, central weights
+PASS spectral filter n=6, k=3: support=720, marginal conditions=2887, central weights
+PASS spectral filter n=8, k=1: support=29, marginal conditions=65, central weights
+PASS forced matching responses and sign polarization n=5, k=2
+PASS forced matching responses and sign polarization n=6, k=2
+PASS forced matching responses and sign polarization n=6, k=3
+PASS one highest matching response recovers the complete lower prefix
+PASS cycle-type polynomials = divided multicolored-clique substitutions, including automorphism factors
+PASS marginal incidence rank n=3, k=0: 1 (exact mod 1000003, agrees with characteristic-zero formula)
+PASS marginal incidence rank n=3, k=1: 5 (exact mod 1000003, agrees with characteristic-zero formula)
+PASS marginal incidence rank n=4, k=1: 10 (exact mod 1000003, agrees with characteristic-zero formula)
+PASS marginal incidence rank n=4, k=2: 23 (exact mod 1000003, agrees with characteristic-zero formula)
+PASS marginal incidence rank n=5, k=2: 78 (exact mod 1000003, agrees with characteristic-zero formula)
+PASS Catalan completion dimensions n=3,...,10
+PASS sharp rank propagation n=6, blocks=1, rank=2: order=4
+PASS sharp rank propagation n=7, blocks=2, rank=2: order=3
+PASS sharp rank propagation n=8, blocks=3, rank=2: order=2
+PASS sharp rank propagation n=7, blocks=4, rank=2: order=0
+PASS sharp rank propagation n=8, blocks=3, rank=3: order=0
+PASS sharp rank propagation n=5, blocks=4, rank=1: order=1
+PASS determinant-twist calibration: all rank-one values/first responses correct; 72 second marginals fail
+ALL CHECKS PASSED
+
+Independent cut/join versus group-algebra check:

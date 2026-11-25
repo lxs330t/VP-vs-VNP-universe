@@ -1,0 +1,74 @@
+\section{增强来源到底增加了什么}
+\label{sec:sources}
+
+\subsection{同一门图上的限制与反向递推}
+\begin{proposition}[限制与原端口递推交换]
+保留原门图、类型和端口身份，把原变量按 $R_\rho$ 置零或保留，则
+\begin{equation}
+f_g(R_\rho\cC)=R_\rho f_g(\cC),\quad
+q_{u,g}(R_\rho\cC)=R_\rho q_{u,g}(\cC),\quad
+h_g^{\rm fr}(R_\rho\cC)=R_\rho h_g^{\rm fr}(\cC).
+\label{eq:restrictreverse}
+\end{equation}
+最后一式使用原类型与原重子门选择。
+\end{proposition}
+\begin{proof}
+$R_\rho$ 是变量代入同态，故前向加乘与之交换。式 \eqref{eq:reverse-add}--\eqref{eq:reverse-mult} 及其初始条件也只用加乘；反向拓扑归纳得到第二式。同一截断规则下的前沿递推给第三式。
+\end{proof}
+被置零的原输入仍有原端口响应，其响应可能非零。不能先改成一个无关的新常数零输入，再把该新端口导数当成原端口响应。此处等式比较的是保留身份的原递推。
+
+\subsection{按来源类型分块的精确掩码}
+对不交类型 $A,B$，系数严格满足
+\[
+c_{pq}(\lambda)=c_p(\lambda|_{I(A)})c_q(\lambda|_{I(B)}).
+\]
+固定一个原来源元组 $\tau=(z_1,\ldots,z_r)$，$r\le d$，不交类型 $S_i$ 并为 $S$，令 $p_\tau=\prod_i z_i$。各因子独立选择限制 $\rho_i=(Q_i,j_i,\epsilon_i)$，则
+\begin{align}
+c_{\prod_iR_{\rho_i}z_i}(\lambda)
+&=m_{\tau,\rho}(\lambda)c_{p_\tau}(\lambda),\label{eq:maskform}\\
+m_{\tau,\rho}(\lambda)
+&=\prod_i\prod_{u\in Q_i}\prod_{\substack{e\in S_i\\e\ni u}}
+\one\{\operatorname{enc}(\lambda_{u,e})_{j_i(u)}=\epsilon_i(u)\}.
+\end{align}
+令 $\mathcal A_\tau$ 为这些掩码的线性包，$\odot$ 表示逐坐标乘积，得到\emph{等式}
+\begin{equation}
+\boxed{\widehat{\cV}_S^{[d]}=
+\sum_\tau\mathcal A_\tau\odot\Span\{c_{p_\tau}\}.}
+\label{eq:schursources}
+\end{equation}
+编码文献称此类逐坐标乘积为 Schur 乘积；本式仅需上述系数恒等式，不调用任何有限域界 \cite{randriam}。
+
+类型不交有一个重要后果：\textbf{每个半边恰属于一个因子，额外掩码在该半边至多指定一个编码位。} 即使 $d$ 增大，也不能把多个限制堆到同一半边。某顶点的不同来源因子数至多是其在 $S$ 中的度数，故额外选中的不同位数至多 $\Delta$。这不限制原来源自身已有的标签信息。
+
+不同因子不能一般合并成一个统一顶点限制。例如同一顶点的两个边组，令
+\[
+z_1=x_0+x_1,\quad z_2=y_0+y_1.
+\]
+不同副本的乘积可给 $(R_0z_1)(R_1z_2)=x_0y_1$。而对 $p=z_1z_2$ 统一限制所得
+\[
+p,\quad R_0p=x_0y_0,\quad R_1p=x_1y_1
+\]
+的线性包不含 $x_0y_1$：其两个交叉坐标系数永远相同。这里反驳的是\emph{逐来源元组}的合并公式，没有声称包含全部原输入的任意完整来源库在这个小例上也有严格包含。
+
+在 $n=2^\ell$ 时，单比特掩码是 $(1\pm\chi_j)/2$，所以每个半边的额外 Fourier 频率只可能是 $0,e_1,\ldots,e_\ell$。因此若 $F_S$ 是原 $\cV_S^{[d]}$ 的频率支撑并集，增强后的支撑包含于
+\[
+F_S+\prod_{h\in I(S)}\{0,e_1,\ldots,e_\ell\}.
+\]
+它给必要条件，但不给大小预算：一个原坐标单项式的系数点质量已经有完整 Fourier 支撑。不能把此支撑数直接视为门数。
+
+\subsection{纯标签方向的精确列删除判据}
+取所有生成向量作为矩阵 $M_S$ 的行，因而 $\operatorname{rowspan}M_S=\widehat{\cV}_S^{[d]}$。可删除线性冗余行而不改变下述结论。令 $B_{S,Q,\alpha}\subseteq\Omega_S$ 是式 \eqref{eq:pureblock} 对应坐标块。则
+\begin{equation}
+\boxed{\dim\big(\widehat{\cV}_S^{[d]}\cap\HH_{S,\alpha}\big)
+=\rank M_S-\rank M_S|_{\Omega_S\setminus B_{S,Q,\alpha}}.}
+\label{eq:rankdrop}
+\end{equation}
+\begin{proof}
+考虑把行空间限制到块外坐标的线性映射。其核恰为支撑完全在 $B$ 中的向量，像维数为右侧第二项。秩零度定理给等式。
+\end{proof}
+零交等价于：块外坐标已经决定整个行空间。也等价于每个块内列都属于块外列的张成空间；于是存在对\emph{全部} $w\in\widehat{\cV}_S^{[d]}$ 同时有效的恢复公式
+\begin{equation}
+w(\lambda)=\sum_{\mu\notin B}a_{\lambda,\mu}w(\mu),\qquad \lambda\in B.
+\label{eq:commonrecovery}
+\end{equation}
+这正是线性码的 shortening/puncturing 对偶视角，但这里只使用一般复数线性代数。它提供可检验的缺口，不把“最小电路大小”换名成另一个未可计算的量。

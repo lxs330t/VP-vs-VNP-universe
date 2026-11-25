@@ -1,0 +1,161 @@
+\section{短退化文献中的可迁移部分与必要条件}
+\label{sec:short-deformation-literature}
+
+\subsection{共同交换生成元如何产生一次误差曲线}
+
+Ganesh--Koiran--Oliveira \cite{GKO}，\emph{Polynomial Bounds on Degeneration Order from Commutativity Properties of Tensor Slices}，arXiv:2608.10179v1，2026，命题~3.5、4.1 与定理~4.2 证明了一个很有用的三阶张量结论：当第一切片可逆、其余正规化切片是一个矩阵的多项式时，存在一次误差曲线；其精确 CP 秩至多边界秩的两倍。
+下面给出循环矩阵情形的独立推导，明确展示共同生成元的作用。
+
+\begin{proposition}[循环生成元的一次变形]
+设三阶张量的矩阵切片为
+\[
+ T_1=I_m,\qquad T_j=p_j(A)\quad(2\le j\le s),
+\]
+其中 $A\in\operatorname{Mat}_m(\mathbb C)$ 为循环矩阵，即最小多项式的次数为 $m$。
+则存在 $T'$ 使 $T+\varepsilon T'$ 在一般 $\varepsilon$ 处的 CP 秩为 $m$，从而
+\[
+ \underline{\operatorname{rank}}_{\rm CP}(T)=m,
+ \qquad\operatorname{rank}_{\rm CP}(T)\le2m.
+\]
+\end{proposition}
+
+\begin{proof}
+按最小多项式约化，可假定 $\deg p_j<m$。
+将 $A$ 共轭到伴随矩阵
+\[
+ C=\begin{pmatrix}
+ 0&1&0&\cdots&0\\
+ 0&0&1&\cdots&0\\
+ \vdots&&&\ddots&\vdots\\
+ 0&0&0&\cdots&1\\
+ -c_0&-c_1&-c_2&\cdots&-c_{m-1}
+ \end{pmatrix},
+ \quad f(z)=z^m+c_{m-1}z^{m-1}+\cdots+c_0.
+\]
+令 $E=E_{m1}$，$C_\varepsilon=C+\varepsilon E$。因
+\[
+ EC^aE=(C^a)_{1m}E=0\qquad(0\le a<m-1),
+\]
+任何次数小于 $m$ 的矩阵词若含两个 $E$ 就为零。因此
+\[
+ p_j(C_\varepsilon)=p_j(C)+\varepsilon B_j
+\]
+对某个固定 $B_j$ 成立。
+另一方面 $C_\varepsilon$ 的特征多项式为 $f(z)-\varepsilon$。在特征零下，只有有限多个 $\varepsilon$ 会使它与 $f'(z)$ 有共同根；一般参数下 $C_\varepsilon$ 有互异特征值。
+于是全部 $p_j(C_\varepsilon)$ 在同一基中对角化，给出一个 CP 秩 $m$ 的张量 $T_\varepsilon=T+\varepsilon T'$。
+第一切片的矩阵秩为 $m$，故边界 CP 秩至少为 $m$；上述曲线给出反向不等式。
+最后选取两个互异的一般参数 $a,b$，利用
+\[
+ T=\frac{bT_a-aT_b}{b-a}
+\]
+得到精确 CP 秩至多 $2m$。
+\end{proof}
+
+\paragraph{应用边界。}
+原文定理~4.10 的过完备版本需要一个\emph{实际存在的}有限维交换扩张，其中一个生成元为循环矩阵。
+仅知道某个元组属于交换扩张投影的闭包，不足以调用这个结论；原文定理~4.7 与推论~4.12 明确保留了该闭包/闭合性区别。
+本项目的 $D_S$ 在一般纤维中当然交换，但它们可能带极点。即使把相关有限维交换代数变形成半单代数，也尚未证明其表示能同时延拓为保留每个物理切分 Segre 约束的原子曲线。
+故上述文献提供短正规形的范例，没有自动解决一般跨切分退化。
+
+\subsection{标记代数作用张量的精确对接}
+
+现在采用本项目的记号：$r=\dim W$，$m$ 为不同切分标记的数目，
+$\mathcal A_R\subset\operatorname{End}_R\Lambda$ 是前述秩 $m$ 的有限平坦交换 order，
+$\mathcal A_0=\mathcal A_R/t\mathcal A_R$ 忠实作用于 $W$。
+其作用张量为
+\[
+ \mu\in\mathcal A_0^*\otimes W^*\otimes W,
+ \qquad\mu(a,v)=av.
+\]
+
+\begin{proposition}[辅助作用张量的边界秩与循环条件]
+\label{prop:action-tensor-gko-audit}
+上述作用张量满足
+\[
+ \underline{\operatorname{rank}}_{\rm CP}(\mu)=r.
+\]
+若切片空间 $\mathcal A_0\subset\operatorname{End}W$ 包含一个 $1$-regular 矩阵 $B$，则必有
+\[
+ m=r,\qquad\mathcal A_0=\mathbb C[B].
+\]
+所以 $m<r$ 时，GKO 定理~4.2 的 $1$-regular 假设不可能满足。
+然而，如果 $\mathcal A_0$ 是单生成代数，即使 $m<r$，GKO 命题~4.1 的较宽条件仍然适用，给出
+\[
+ \operatorname{rank}_{\rm CP}(\mu)\le2r
+\]
+以及一次输出误差曲线。
+\end{proposition}
+
+\begin{proof}
+选择 $\mathcal A_R$ 与 $\Lambda$ 的 $R$-基，将乘法作用写成 $R$ 上的三阶张量 $\mu(t)$。
+一般纤维的代数为 $K^m$，其模分解为
+\[
+ \Lambda\otimes K=\bigoplus_{S=1}^{m}V_S,
+ \qquad\dim_KV_S=r_S,\qquad\sum_Sr_S=r.
+\]
+在每个 $V_S$ 内选择一个基及其对偶，记坐标角色为 $\chi_S$，则
+\[
+ \mu(t)=\sum_{S=1}^{m}\sum_{j=1}^{r_S}
+ \chi_S\otimes v_{S,j}^*\otimes v_{S,j}.
+\]
+因此一般 CP 秩至多 $r$，特殊纤维的边界 CP 秩至多 $r$。
+对单位 $1\in\mathcal A_0$ 收缩第一方得到 $I_W$，其矩阵秩为 $r$。
+任意 CP 秩至多 $q$ 的张量经该收缩后矩阵秩至多 $q$，同一结论对闭包成立，故边界 CP 秩至少 $r$。
+
+若 $B$ 为 $1$-regular，则其最小多项式次数为 $r$，所以
+\[
+ r=\dim\mathbb C[B]\le\dim\mathcal A_0=m\le r.
+\]
+等号全部成立。
+若只知道 $\mathcal A_0=\mathbb C[B]$ 而 $\deg\operatorname{minpoly}(B)=m<r$，则 $B$ 不为 $1$-regular，但所有切片仍是 $B$ 的多项式；恒等切片可逆，故 GKO 命题~4.1 依然适用。
+\end{proof}
+
+\paragraph{为什么这仍不是原张量的去边界化。}
+上式的 CP 分解只记录一个有限维交换代数如何作用于抽象向量空间 $W$。
+本项目还要求输出腿通过固定物理嵌入 $\iota:W\hookrightarrow\mathcal H$ 后落在指定切分的 Segre 锥中。
+原始一般纤维的带标记分解具有额外条件
+\[
+ \iota_t(v_{S,j}(t))\in\widehat X_S.
+\]
+GKO 对切片进行的共同对角化变形没有证明保持这些条件。
+新的 CP 分解
+\[
+ \mu=\sum_{j=1}^{2r}f_j\otimes\ell_j\otimes w_j
+\]
+不保证任何 $\iota(w_j)$ 在某个允许切分上具有小矩阵秩。
+对于 $m<r$，新的一般切片甚至可能生成维数大于 $m$ 的交换代数：低维切片\emph{线性空间}的交换性不保证它对乘法封闭。
+
+因此，将分组标记细化为 $r$ 个逐原子标记，只消除了 $m<r$ 这个维数障碍，既不自动使特殊代数单生成，也不恢复物理 Segre 条件。
+如果忘记物理嵌入，任意 $r$ 维空间都可赋予 $\mathbb C^r$ 的对角作用并得到 CP 秩 $r$ 的作用张量；这一事实本身显然无法判断该空间是否来自允许原子的退化。
+
+\subsection{低次数隐式响应：系数属于同一个小生成代数}
+
+Dey--Dutta--Guo \cite{DDG} 的 \emph{An Exponential Top Fan-In Hierarchy for Border Depth-4 Circuits}，ECCC TR26-297（2026 年 11 月 3 日报告，11 月 4 日发布），在引理~6.16--6.17、推论~6.18 和定理~6.12 中，系统保留共同隐式分支直至最终系数提取。
+为避免符号混淆，这里将其 top fan-in 参数写成 $u$；它不是本项目的图边数 $k$。
+
+其系数步骤的数学结构可直接写出。令每个依赖坐标满足
+\[
+ Q_a(x,\phi_a)=0,\quad \phi_a(0)=0,
+ \quad\lambda_a=\partial_yQ_a(0,0)\in F((\varepsilon))^\times.
+\]
+在自由坐标中作 $x\mapsto zx$，记 $\Phi_a=\phi_a(\varepsilon,zx)$。若
+$Q_a(x,y)=\sum_jQ_{a,j}(x)y^j$，则
+\[
+ \lambda_a[z^d]\Phi_a
+ =-\sum_{(i,j)\notin\{(0,0),(0,1)\}}
+ H_i(Q_{a,j})[z^{d-i}]\Phi_a^j.
+\]
+右侧只用到较低阶的 $\Phi_a$ 系数，所以全部响应由同一有限组 $H_i(Q_{a,j})$ 生成。
+这不是将各阶响应的维数相加，而是一个真正的共享代数陈述。
+原文对 $\ell$ 个因子给出的生成元数界为
+\[
+ (\ell+u)(\Delta+1)^{u+1},
+\]
+其中 $\Delta$ 控制依赖方程与因子的次数。
+最终定理~6.12 的代价为
+\[
+ \log m=O\bigl(u4^u(u+\log\rho)\bigr),\qquad
+ r_{\rm gen}=O\bigl(u4^u(\Delta+1)^{u+1}\bigr),
+\]
+$\rho$ 为不同底层因子的数目。
+直接代入本项目的候选项数 $u=n^D$ 并不能给出所需的多项式成本，也不能把这篇论文的常数 bottom fan-in 条件当成当前平衡切分的任意高维因子条件。

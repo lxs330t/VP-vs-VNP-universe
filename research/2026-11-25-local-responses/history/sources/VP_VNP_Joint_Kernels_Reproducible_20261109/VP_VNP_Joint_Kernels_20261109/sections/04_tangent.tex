@@ -1,0 +1,149 @@
+\section{实际共同转移：换基方向与真正抵消方向的精确分离}
+\label{sec:tangent}
+
+固定来源中的共同核，和允许来源本身移动时的所有输出不变变化，是不同对象。本节在同一套实际转移上精确区分它们。背景是最小加权自动机的唯一性及内部换基理论 \cite{Kiefer}；下面证明所需的有类型一阶版本，并明确交换化多出的部分。
+
+\subsection{一阶短正合列}
+固定全部 $V_S$，将转移系数视为参数 $B$。记 $\mathcal Q(B)$ 为完整有序词系数，$\mathcal P(B)=\comm\mathcal Q(B)$ 为交换输出。假设每个类型在非交换词意义下前向可达、后向可观测；既有双向语义饱和蕴含此条件，因为交换响应的系数是相应词响应的和。
+
+定义
+\[
+\mathfrak g=\bigoplus_{\varnothing\ne S\ne E}\End(V_S),\qquad
+\mathcal C^1=\bigoplus_{S,e,a}\Hom(V_S,V_{S+e}).
+\]
+对 $K\in\mathfrak g$，冻结端点 $K_\varnothing=K_E=0$，定义内部换基的导数
+\[
+(d_BK)_{S,e}^{a}=K_{S+e}B_{S,e}^{a}-B_{S,e}^{a}K_S.
+\]
+
+\begin{theorem}[最小有序实现的一阶核]
+\label{thm:tangent-kernel}
+$d_B$ 单射，且
+\begin{equation}
+\ker D\mathcal Q_B=\im d_B.
+\label{eq:nc-tangent}
+\end{equation}
+因此有精确短正合列
+\begin{equation}
+\boxed{0\longrightarrow\mathfrak g
+\xrightarrow{d_B}\ker D\mathcal P_B
+\xrightarrow{D\mathcal Q_B}
+\im D\mathcal Q_B\cap\ker\comm
+\longrightarrow0.}
+\label{eq:exact-sequence}
+\end{equation}
+\end{theorem}
+\begin{proof}
+对有序前缀 $w$ 和补词 $v$，分别记词响应 $u_S(w)$、$h_S(v)$，则 $\mathcal Q(B)[wv]=h_S(v)u_S(w)$。设转移变化 $\Delta$ 满足 $D\mathcal Q_B(\Delta)=0$，对其导数加点记号。
+
+若 $\sum_wc_wu_S(w)=0$，则对每个补词 $v$，
+\[
+0=\sum_wc_w\dot{\mathcal Q}[wv]
+=h_S(v)\sum_wc_w\dot u_S(w)+\dot h_S(v)\sum_wc_wu_S(w)
+=h_S(v)\sum_wc_w\dot u_S(w).
+\]
+可观测性推出 $\sum_wc_w\dot u_S(w)=0$。可达性于是保证存在唯一线性算子 $K_S$ 满足 $K_Su_S(w)=\dot u_S(w)$。源端响应恒为 $1$，故 $K_\varnothing=0$；汇端所有有序系数导数为零，且输出非零，所以 $K_E=0$。
+
+对任意单字母扩展 $wa$ 求导，得到
+\[
+K_{S+e}B_{S,e}^{a}u_S(w)
+=\Delta_{S,e}^{a}u_S(w)+B_{S,e}^{a}K_Su_S(w).
+\]
+再用可达性，即得 $\Delta=d_BK$。反过来，$d_BK$ 沿每个完整词逐步望远镜相消，源汇为零，所以 $D\mathcal Q_B(d_BK)=0$。若 $d_BK=0$，从源端沿全部前缀归纳得到 $K_Su_S(w)=0$，可达性又给 $K_S=0$，证明单射。
+
+最后 $D\mathcal P_B=\comm\circ D\mathcal Q_B$。该恒等式和 \eqref{eq:nc-tangent} 直接给出 \eqref{eq:exact-sequence} 的核、像与满射性。
+\end{proof}
+
+本定理证明的是一阶精确结构，不声称每个一般一阶方向都能积成有限的等输出变形。原条件保留了所有词，而不是先将它们交换相加；否则 $u_S(wa)=B^au_S(w)$ 这个关键递推不再成立。
+
+交换输出的实际导数为
+\begin{equation}
+D\mathcal P_B(\Delta)=\sum_{S,e}h_{S+e}\Delta_{S,e}u_S.
+\label{eq:actual-derivative}
+\end{equation}
+它由每条路径选择一个被微分的转移得到，所有两侧响应来自同一原程序。参数与换基空间有明确维数
+\[
+\dim\mathcal C^1=N\sum_{S,e}r_Sr_{S+e}\le NR^2,
+\qquad\dim\mathfrak g=\sum_{\varnothing\ne S\ne E}r_S^2.
+\]
+所以 \eqref{eq:exact-sequence} 中的商空间准确记录了：哪些变化真正改变有序系数，但在交换化后消失。把它们都当成换基冗余会遗漏实际抵消。
+
+\subsection{标签电荷的局部线性判据}
+为字母赋权 $w_e(a)$，定义导子 $D X_{e,a}=w_e(a)X_{e,a}$，并令 $\Delta^D_{S,e,a}=w_e(a)B_{S,e}^{a}$。则 $D\mathcal Q_B(\Delta^D)=Dq$。由定理 \ref{thm:tangent-kernel}，
+\begin{equation}
+\boxed{Dq=0\iff
+\exists(K_S)_S:\quad
+w_e(a)B_{S,e}^{a}=K_{S+e}B_{S,e}^{a}-B_{S,e}^{a}K_S,
+\quad K_\varnothing=K_E=0.}
+\label{eq:ward}
+\end{equation}
+这是一组直接作用在实际矩阵上的线性方程，未知数不超过 $R^2$，标量方程不超过 $NR^2$。它不是在重新定义最小电路大小，给定 $B$ 后可直接核算。
+
+对图目标，在每个顶点 $v$ 选参考关联边 $e_v$。对其他关联边 $e$ 及标签 $a\in[n]$，取导子赋予 $(e,v)=a$ 的变量 $+1$ 权，赋予 $(e_v,v)=a$ 的变量 $-1$ 权。完整单项式的这些权全为零，当且仅当该顶点所有标签相等。不同顶点坐标独立，所以
+\begin{equation}
+\boxed{\text{全部标签导子的 \eqref{eq:ward} 可解}
+\iff q\text{ 的每个非零有序词都合法}.}
+\label{eq:ward-legal}
+\end{equation}
+图输出只保证 $D\comm(q)=0$；它没有保证 $Dq=0$。这就是全局标签对称性和实际转移逐路径合法性之间的精确差别。
+
+若某个线性系统不可解，则 $Dq\ne0$ 而 $\comm(Dq)=0$，因而存在一个真实非法有序词，其系数必须被其他顺序抵消。$Dq$ 可用三角块转移
+\[
+\begin{pmatrix}B_{S,e}&0\\D_eB_{S,e}&B_{S,e}\end{pmatrix}
+\]
+和源端原分量、汇端导数分量实现，状态至多 $2R$。非交换可达空间测试能找出非零词见证 \cite{Kiefer}。该证据证明抵消存在，不证明抵消昂贵。
+
+\subsection{前后向必须共用同一残差}
+对任意试选 $K$，令
+\[
+A_{S,e}=D_eB_{S,e}-K_{S+e}B_{S,e}+B_{S,e}K_S,
+\]
+并定义
+\[
+a_S=D_Su_S-K_Su_S,\qquad
+b_S=D_{E\setminus S}h_S+h_SK_S.
+\]
+对共同递推直接求导，得到
+\begin{align}
+a_T&=\sum_{e\in T}\bigl(B_{T-e,e}a_{T-e}+A_{T-e,e}u_{T-e}\bigr),\label{eq:forward-residue}\\
+b_S&=\sum_{e\notin S}\bigl(b_{S+e}B_{S,e}+h_{S+e}A_{S,e}\bigr).\label{eq:back-residue}
+\end{align}
+若 $Dp=0$，四个端点响应 $a_\varnothing,a_E,b_\varnothing,b_E$ 都为零。换基项在 \eqref{eq:actual-derivative} 中望远镜相消，所以
+\begin{equation}
+\sum_{S,e}h_{S+e}A_{S,e}u_S=0.
+\label{eq:ward-residue}
+\end{equation}
+这里同一个 $A_{S,e}$ 同时出现在前后方程中；不能分别给两个方向选择更有利的修正。局部共同核界控制固定来源内的某些消失组合，\eqref{eq:forward-residue}--\eqref{eq:ward-residue} 则保留来源移动及跨层抵消。这仍是原（29）--（30）的实际系数分析，没有另加覆盖假设。
+
+\subsection{全局最小状态也允许真正的非法系数抵消}
+取两组各 $N$ 个变量及 $p_N=\sum_a x_ay_a$。全部每组一次提升唯一写成
+\[
+q_C=\sum_{a,b}C_{ab}x_ay_b+\sum_{a,b}(I-C)_{ab}y_bx_a.
+\]
+Hankel 分块给出费用 $2+\rank C+\rank(I-C)\ge N+2$。若 $C^2=C$，秩和等于 $N$，达到全局最小。反过来，等号由经典恒等式
+\[
+\rank C+\rank(I-C)=N+\rank(C^2-C)
+\]
+强制幂等性；该式也可由 $\ker(C(I-C))=\ker C\oplus\ker(I-C)$ 直接证明。
+
+固定 $\rank C=r$、$0<r<N$。其一阶幂等条件为
+\[
+CH+HC=H.
+\]
+在基 $C=\diag(I_r,0)$ 中，恰有
+\[
+H=\begin{pmatrix}0&A\\B&0\end{pmatrix},\qquad
+\dim\{H\}=2r(N-r).
+\]
+这些方向改变有序系数，均为真实非换基方向。取 $K=HC-CH$，可算出 $[K,C]=H$，故 $C(t)=e^{tK}Ce^{-tK}$ 将它们积成精确等输出、等最小费用的族。在最小矩阵因子参数化中，商 $\ker D\mathcal P/\im d_B$ 也恰有该维数：$\delta C$ 同时落在秩 $r$ 与互补秩 $N-r$ 的切空间，恰限制两块对角为零；固定因子分解内部的变化则正是换基。
+
+尤其 $N=2$ 时，取
+\[
+C_t=\begin{pmatrix}1&t\\0&0\end{pmatrix},\qquad
+q_t=x_1y_1+t x_1y_2-t y_2x_1+y_2x_2.
+\]
+对任意 $t$，总状态为最优的 $4$。取 $Dx_1=x_1$、$Dy_1=-y_1$、其他权为零，则
+\[
+Dq_t=t(x_1y_2-y_2x_1),\qquad D\comm(q_t)=0.
+\]
+$t\ne0$ 时 \eqref{eq:ward} 不可解。这排除了“全局最小性加上精确输出对称性，就自动产生局部标签守恒”的推论。它不排除同一目标另有同成本合法提升，例如 $C=\diag(1,0)$；困难在于有无可控的共同重构，而不是有没有某个非合法表示。

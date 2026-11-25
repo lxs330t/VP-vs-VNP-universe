@@ -1,0 +1,131 @@
+\section{文献核查、归属与验证记录}\label{app:sources}
+
+\subsection{本轮真正使用的文献内容}
+“核查”指阅读原始论文中列明的定义、定理和有关证明部分；不是声称重新验证了每篇论文的全部结果。
+搜索摘要和二手解读只用于发现线索，不作为关键数学步骤的依据。
+
+\begin{longtable}{p{0.24\textwidth}p{0.30\textwidth}p{0.36\textwidth}}
+\toprule
+原始文献 & 实际核查的内容 & 在本报告中的作用\\\midrule
+\endhead
+Naslund~\cite{Naslund} & §2.2，Lemma 11；Problems 12--13。 & 大对角张量的普通分割秩；指定切分族问题的出处。\\
+Karam~\cite{KaramInterplay} & Theorems 1.4、1.9；Proposition 2.5；§3 的迭代损失。 & 识别本题的 incidence 分划；确认一般幂次界对增长的 $k$ 不足。\\
+Chekuri--Shepherd~\cite{ChekuriShepherd} & Lemma 1.3；Theorems 1.1、2.1；§3。 & 本轮主下界的整数森林打包及其辅助顶点处理。\\
+Vrana--Christandl~\cite{VranaChristandl} & GHZ 超图定义、Theorem 1 及退化构造。 & 启发局部 GHZ 提取；主定理改用统一的有限规模构造。\\
+Cadney 等~\cite{Cadney2014} & 四方边缘秩不等式及其支撑解释。 & 两切分支撑压缩的背景；本报告范数稳定性结论独立证明。\\
+Denker 等~\cite{Denker2026} & 主文定义及附录 A、B、C；四方非正交例。 & 区分项数、重叠、系数归一化；不移植三方专用正交化。\\
+Baily--Danelon~\cite{BailyDanelon2026} & §4，尤其 Lemma 4.9、Theorem 4.11 及显式退化式。 & 同项数归一化的非闭性障碍。有限维存在性的深层步骤按文献定理使用。\\
+Karam~\cite{KaramSunflower} & Construction 9；Theorem 3.5；§8、Question 8.4。 & 不同切分分解的任意函数转移；不把有限域 slice 结论移植到复数平衡秩。\\
+Kazhdan--Lampert--Polishchuk~\cite{KLP} & 定义、Theorem 1.4、相关 Taylor 生成证明。 & 解释普通 strength/奇异余维为何不保留平衡多重次数。\\
+Wigderson--Zuiddam~\cite{WigdersonZuiddam} & 网络压缩与谱框架，特别是 §12.5。 & 检查 EPR 局部压缩的操作范围；未把它当成混合切分秩的免费操作。\\
+Reingold--Vadhan--Wigderson~\cite{RVW} & 显式常度扩张图构造与谱扩张保证。 & 提供可选择的图族；本报告另证顶点扩张到边集合边界的转移。\\
+Brand--Kaski--Wang~\cite{BKW2026} & 分割秩与乘法复杂度的精确资源定义。 & 校准算术电路含义；不把其他分割秩的结论替换为平衡秩。\\
+Lampert--Moshkovitz~\cite{LampertMoshkovitz} & 定义、主定理及核范数讨论。 & 校准 determinant 的 slice/partition 差别。未将该版界宣称为所有后续版本的最优界。\\
+Gesmundo 等~\cite{Gesmundo2022} & 次数受限 strength 的定义、主要几何方法。 & 检查普通奇异余维路线的条件；其结论未被用作式（52）的证明步骤。\\
+\bottomrule
+\end{longtable}
+
+本轮还检索了多分区通信复杂性、DNNF、低深度算术电路和 min-partition rank 的最新障碍。
+这些线索没有产生可直接移植到任意复系数平衡分解的定理，故没有用检索到的标题充当证明依据。
+原问题此前涉及的 ETH 算法路线不是本轮的输入假设；本轮没有使用 ETH、其否定、随机化假设或任何尚未证明的复杂性猜想。
+
+\subsection{哪些内容属于本报告的推导}
+下列结论在本报告中逐步推导，而不是作为外部论文的已知定理引用：
+\begin{enumerate}
+\item $r\ge q^{\lambda_W}$ 的终端限制，以及 $g\log_n r\ge hk/[12(D-1)]$ 和 Hamming 分布推广。
+\item 支撑相容秩的精确值、支持泄漏计数及投影开销。
+\item 图张量原子范数的精确值、误差公式和 Gram 约束。
+\item 两切分的无维数范数正规化、一个例外项的加强和相应图张量下界。
+\item 环面对分解纤维的必要轨道维数，以及表明该条件单独不够的显式转移族。
+\item 对固定局部合并、乘法型谱及形式切分列表的适用边界测试。
+\end{enumerate}
+这些推导依赖明确标出的经典引理；它们尚未经外部同行评议。
+没有把新颖性未核实的重构表述为已经确认的首次发现。
+
+\subsection{计算核验做什么、没有做什么}
+随附的 \texttt{checks/verify\_identities.py} 与
+\texttt{checks/verify\_regularization.py} 只检查有明确数学意义的有限实例：
+双重树数字编码产生独立 EPR、树上相等条件恢复大对角张量、
+Hamming 改切分展开、非闭性族中的负幂抵消，以及两切分投影迹界和近似支撑压缩。
+随机实/复实例不替代普遍定理的证明；它们用于发现符号、重排和资源计数错误。
+证明的量词由正文论证承担。
+
+\begin{thebibliography}{99}
+\bibitem{Naslund}
+E. Naslund, \emph{The partition rank of a tensor and $k$-right corners in $\mathbb F_q^n$},
+Journal of Combinatorial Theory, Series A 174 (2020), 105190.
+\url{https://arxiv.org/abs/1701.04475}.
+
+\bibitem{KaramInterplay}
+T. Karam, \emph{The interplay between bounded ranks of tensors arising from partitions},
+Mathematika 70(4) (2024), e12277.
+\url{https://arxiv.org/abs/2310.11356}.
+\url{https://doi.org/10.1112/mtk.12277}.
+
+\bibitem{ChekuriShepherd}
+C. Chekuri and F. B. Shepherd, \emph{Approximate Integer Decompositions for Undirected Network Design Problems},
+SIAM Journal on Discrete Mathematics 23(1), 163--177, published electronically 17 December 2008.
+\url{https://doi.org/10.1137/040617339}.
+Author copy: \url{https://chekuri.cs.illinois.edu/papers/forest_packing_sidma.pdf}.
+
+\bibitem{VranaChristandl}
+P. Vrana and M. Christandl, \emph{Entanglement Distillation from Greenberger--Horne--Zeilinger Shares},
+Communications in Mathematical Physics 352 (2017), 621--627.
+\url{https://arxiv.org/abs/1603.03964}.
+
+\bibitem{Cadney2014}
+J. Cadney, M. Huber, N. Linden and A. Winter,
+\emph{Inequalities for the ranks of multipartite quantum states},
+Linear Algebra and its Applications 452 (2014), 153--171.
+\url{https://arxiv.org/abs/1308.0539}.
+
+\bibitem{Denker2026}
+S. Denker, I. Septembre, R. Krebs and O. Gühne,
+\emph{Quantifying the dimensionality of multiparticle entanglement via partition rank},
+preprint, 24 August 2026.
+\url{https://arxiv.org/abs/2608.23399}.
+
+\bibitem{BailyDanelon2026}
+B. Baily and A. Danelon, \emph{Closedness of bounded strength and partition rank loci},
+preprint, 20 October 2026.
+\url{https://arxiv.org/abs/2610.28792}.
+
+\bibitem{KaramSunflower}
+T. Karam, \emph{Small sunflowers and the structure of slice rank decompositions},
+Journal of the London Mathematical Society 113(3) (2026), e70485;
+shorter version in ITCS 2024, Article 67.
+\url{https://arxiv.org/abs/2308.07101}.
+\url{https://doi.org/10.1112/jlms.70485}.
+
+\bibitem{KLP}
+D. Kazhdan, A. Lampert and A. Polishchuk, \emph{Schmidt rank and singularities},
+arXiv:2104.10198, version 4, 18 February 2023.
+\url{https://arxiv.org/abs/2104.10198}.
+
+\bibitem{WigdersonZuiddam}
+A. Wigderson and J. Zuiddam, \emph{Asymptotic spectra: theory, applications and extensions},
+author manuscript (2025), especially §12.
+\url{https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_Final_2025.pdf}.
+
+\bibitem{RVW}
+O. Reingold, S. Vadhan and A. Wigderson,
+\emph{Entropy waves, the zig-zag graph product, and new constant-degree expanders},
+Annals of Mathematics 155 (2002), 157--187.
+\url{https://annals.math.princeton.edu/2002/155-1/p04}.
+
+\bibitem{BKW2026}
+C. Brand, P. Kaski and J. Wang, \emph{Partition Rank and Algebraic Circuit Lower Bounds},
+ESA 2026, LIPIcs, Article 63.
+\url{https://doi.org/10.4230/LIPIcs.ESA.2026.63}.
+
+\bibitem{LampertMoshkovitz}
+A. Lampert and G. Moshkovitz, \emph{Slice Rank and Partition Rank of the Determinant},
+ITCS 2026, LIPIcs, Article 90.
+\url{https://doi.org/10.4230/LIPIcs.ITCS.2026.90}.
+
+\bibitem{Gesmundo2022}
+F. Gesmundo, P. Ghosal, C. Ikenmeyer and V. Lysikov,
+\emph{Degree-Restricted Strength Decompositions and Algebraic Branching Programs},
+FSTTCS 2022, LIPIcs, Article 20.
+\url{https://doi.org/10.4230/LIPIcs.FSTTCS.2022.20}.
+\end{thebibliography}

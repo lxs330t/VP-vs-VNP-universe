@@ -1,0 +1,106 @@
+\section{保留共同消去的精确算子：短接压缩}
+\label{sec:shorted-operator}
+
+这里使用的是经典 shorted operator / 广义 Schur 补，有限维理论可追溯至 Anderson (1971)，并由 Anderson--Trapp (1975) 扩展。下面给出本问题所需的自含证明；算子本身的定义与 Schur 恒等式不是本轮新发明。原始文献为
+\url{https://epubs.siam.org/doi/abs/10.1137/0120053}
+及
+\url{https://epubs.siam.org/doi/10.1137/0128007}。
+
+以下全部空间有限维，内积为复 Hilbert 内积，$C^+$ 表示 Moore--Penrose 伪逆。令
+\[
+A:\mathcal C\longrightarrow\mathcal H,
+\qquad S=AA^*\ge0,
+\]
+为某组固定原始支持的合成映射及其正算子。给定目标子空间 $\mathcal T\subseteq\mathcal H$，记其正交投影为 $R$，并定义
+\[
+A_{\mathcal T}=RA,\qquad A_\perp=(I-R)A,
+\qquad K=\ker A_\perp.
+\]
+系数 $c\in K$ 正好满足：各项在目标子空间外的分量共同抵消。定义作用在 $\mathcal T$ 上的正算子
+\begin{equation}\label{eq:shorted-definition}
+\boxed{Z=A_{\mathcal T}P_KA_{\mathcal T}^*.}
+\end{equation}
+
+\begin{theorem}[共同消去的短接算子]\label{thm:shorted-exact}
+将 $S$ 按 $\mathcal H=\mathcal T\oplus\mathcal T^\perp$ 分块。则
+\begin{align}
+Z&=S_{\mathcal T\mathcal T}
+-S_{\mathcal T\perp}S_{\perp\perp}^+S_{\perp\mathcal T},
+\label{eq:shorted-schur}\\
+\operatorname{ran}Z
+&=\mathcal T\cap\operatorname{ran}S,
+\label{eq:shorted-range}\\
+\operatorname{rank}Z
+&=\dim\ker A_\perp-\dim\ker A.
+\label{eq:shorted-rank}
+\end{align}
+此外
+\[
+0\le Z\le S_{\mathcal T\mathcal T}.
+\]
+若 $\mathcal T\subseteq\operatorname{ran}S$，则 $Z$ 在 $\mathcal T$ 上正定，而且
+\begin{equation}\label{eq:shorted-inverse}
+\boxed{(RS^+R)|_{\mathcal T}=Z^{-1}.}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+对任意有限维映射 $B$，$B^*(BB^*)^+B$ 是 $\operatorname{ran}B^*=(\ker B)^\perp$ 的正交投影。取 $B=A_\perp$，便有
+\[
+P_K=I-A_\perp^*(A_\perp A_\perp^*)^+A_\perp.
+\]
+代入 \eqref{eq:shorted-definition}，并使用
+\[
+A_{\mathcal T}A_{\mathcal T}^*=S_{\mathcal T\mathcal T},
+\quad A_{\mathcal T}A_\perp^*=S_{\mathcal T\perp},
+\quad A_\perp A_\perp^*=S_{\perp\perp},
+\]
+即得 \eqref{eq:shorted-schur}。由 $0\le P_K\le I$ 得正性与压缩上界。
+
+对任意映射 $C$，$\operatorname{ran}(CC^*)=\operatorname{ran}C$，故
+\[
+\operatorname{ran}Z=A_{\mathcal T}(K)=A(K).
+\]
+第二个等式成立，因为 $c\in K$ 时 $Ac\in\mathcal T$。另一方面，若 $y\in\mathcal T\cap\operatorname{ran}A$，可写 $y=Ac$，于是 $A_\perp c=0$，故 $y\in A(K)$。再用 $\operatorname{ran}A=\operatorname{ran}S$，得到 \eqref{eq:shorted-range}。映射 $A|_K$ 的核为 $\ker A$，因为 $\ker A\subseteq K$；秩--零度公式给出 \eqref{eq:shorted-rank}。
+
+假设现在 $\mathcal T\subseteq\operatorname{ran}S$。由值域公式，$Z$ 在 $\mathcal T$ 上可逆。对任意 $t\in\mathcal T$，标准最小范数公式给出
+\[
+\min_{Ac=t}\|c\|_2^2=\langle t,S^+t\rangle.
+\]
+约束 $Ac=t\in\mathcal T$ 等价于 $c\in K$ 且 $A_{\mathcal T}c=t$。将 $A_{\mathcal T}|_K$ 视为从 $K$ 到 $\mathcal T$ 的满射，其 Gram 正算子正是 $Z$，所以
+\[
+\min_{\substack{c\in K\\A_{\mathcal T}c=t}}\|c\|_2^2
+=\langle t,Z^{-1}t\rangle.
+\]
+两个二次型对所有 $t\in\mathcal T$ 相等，极化即得 \eqref{eq:shorted-inverse}。
+\end{proof}
+
+\paragraph{假设不能删除。}
+若 $\mathcal T\not\subseteq\operatorname{ran}S$，则一般不能将式 \eqref{eq:shorted-inverse} 中的逆机械替换为伪逆。例如
+\[
+S=\begin{pmatrix}1&1\\1&1\end{pmatrix},
+\qquad \mathcal T=\operatorname{span}\{e_1\},
+\]
+给出 $Z=0$，但 $(RS^+R)|_{\mathcal T}=1/4$。
+
+\paragraph{统一压缩小量的准确含义。}
+若在精确包含 $\mathcal T\subseteq\operatorname{ran}S$ 下有
+\[
+S_{\mathcal T\mathcal T}\le\delta I_{\mathcal T},\qquad\delta>0,
+\]
+那么
+\[
+0<Z\le\delta I_{\mathcal T},\qquad
+Z^{-1}\ge\delta^{-1}I_{\mathcal T}.
+\]
+因此每一个目标方向都需要大的最小系数范数：
+\begin{equation}\label{eq:shorted-cost-every-direction}
+\boxed{\min_{Ac=t}\|c\|_2^2\ge\delta^{-1}\|t\|_2^2
+\quad(t\in\mathcal T).}
+\end{equation}
+若只有 $\operatorname{Tr}S_{\mathcal T\mathcal T}\le d\delta$，其中 $d=\dim\mathcal T$，则能推出的是平均需求
+\[
+\operatorname{Tr}Z^{-1}\ge\frac{d^2}{\operatorname{Tr}Z}
+\ge\frac d\delta.
+\]
+前一个结论强于后一个，但两者都不是项数下界：当前模型允许任意大的系数，且 $Z$ 的小特征值可以来自原始支持的几何接近。它们准确保留了目标子空间外的共同消去，给出下一步应估计的算子，而没有无依据地禁止抵消。

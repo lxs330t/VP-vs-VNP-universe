@@ -1,0 +1,48 @@
+\input{preamble.tex}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{10mm}
+{\LARGE\bfseries 联合 Gram 不等式\par}
+\vspace{5mm}
+{\Large 图对称性下的下界与一般退化的成本\par}
+\vspace{10mm}
+{\large VP vs VNP 集中研究记录\par}
+{\large 2026 年 11 月 5 日\par}
+\vspace{10mm}
+\begin{minipage}{0.91\textwidth}
+\textbf{结论状态。}一般式 (42) 所要求的超多项式下界仍未证明，VP 与 VNP 的分离也未证明。本轮得到一个直接针对图目标的受限定理：若原始乘积支撑的\emph{总空间}在图相位环面作用下稳定，则
+\[
+z^*G^+z\le r^3n^{-b}.
+\]
+在 $b=\Omega(k)$、$k=\Theta(\log n)$ 时，这一受限模型中的精确分解需要 $r\ge n^{b/3}=n^{\Omega(\log n)}$。该稳定性条件尚不能免费施加到一般候选分解。
+
+\textbf{一般情形的准确缺口。}边界可行性允许把包含目标的 $r$ 维极限平面取成环面不变；但极限平面未必仍由 $r$ 个真实允许乘积原子张成。跨切分碰撞产生的导数方向，正是受限定理未控制的部分。
+
+\textbf{本轮还闭合了什么。}联合 Gram 优化与边界平衡秩距离的等价；一个每方 $29$ 维、精确平衡秩 $6$ 而边界平衡秩 $3$ 的显式例子；该例全部三项分解的最优系数成本及其发散率；无提升迹预算时一级 PPT 松弛对任何目标恒为满值；可分提升的精确成本；稳定子正规化迁移中的合并与删除代价。
+
+另由有限群不变量证明：$k\ge3q!$ 时，全部平衡原子的并没有非零 $q$ 次共同消失式；因此一个自然的四级无标记理想松弛在 $k\ge72$ 后对图目标也产生假阳性。
+
+\textbf{来源与验证。}原始退化构造明确归于 Baily--Danelon。文献定理、本文推导、条件性接口和开放问题分别标明。本文没有完成全球新颖性检索或同行评议，数值检查也不代替一般证明。
+\end{minipage}
+\vfill
+{\small 完整包包含全部证明源码、参考文献定位与有限维复算程序。\par}
+\end{titlepage}
+\begingroup\footnotesize\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\clearpage
+\input{sections/01_setup.tex}
+\input{sections/02_graph_symmetry.tex}
+\input{sections/03_gram_border.tex}
+\input{sections/04_ppt_lifts.tex}
+\input{sections/05_stabilizer_transfer.tex}
+\input{sections/06_apolarity_frontier.tex}
+\input{sections/06b_joint_quartic.tex}
+\input{sections/06c_fixed_degree_barrier.tex}
+\input{sections/07_outlook.tex}
+\appendix
+\input{sections/08_circuit_bridge.tex}
+\input{sections/09_ppt_exact_trace.tex}
+\input{sections/10_quadratic_equations.tex}
+\input{sections/11_verification.tex}
+\input{references.tex}
+\end{document}

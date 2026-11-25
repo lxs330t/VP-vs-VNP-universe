@@ -1,0 +1,108 @@
+\section{固定输出、固定节点秩，指定相容族仍可非闭}
+\label{sec:degenerations}
+
+沿用第 \ref{sec:restrictions} 节全部显式对象。本节把同一个反例变为一条有界多项式节点曲线：非零参数时存在共同流，零参数时出现非零障碍，而且所有共同边流都被迫发散。这里研究的是\emph{指定节点族}的相容性，不是输出复杂度集合的闭性。
+
+\subsection{保持输出不变的显式变形}
+再取第四组泛函
+\[
+c=(1^2,2^2,\ldots,M^2).
+\]
+因 $M\ge3$，$a,b,c$ 线性独立。令
+\begin{align}
+u&=\tfrac45w_1-\tfrac15w_2,\\
+u_1&=-\tfrac25w_1+\tfrac25w_2,&
+u_2&=\tfrac65w_1-\tfrac35w_2.
+\label{eq:deg-u-vectors}
+\end{align}
+直接核对得到
+\begin{equation}
+u=u_1+u_2,\quad q(u)=1,\quad c(u)=0,
+\quad a(u_1)=0,\quad b(u_2)=0,\quad b(u_1)=\tfrac25.
+\label{eq:deg-u-identities}
+\end{equation}
+记 $W_0=(\operatorname{id}_{V_0}\otimes c)R_3\in V_0$。定义
+\begin{align}
+R_1(t)&=R_1+tW_0\otimes u_1,\\
+R_2(t)&=R_2+tW_0\otimes u_2,\\
+R_3(t)&=R_3-tW_0\otimes u.
+\label{eq:deg-right-tensors}
+\end{align}
+于是
+\begin{equation}
+R_1(t)+R_2(t)+R_3(t)=p
+\quad\text{对所有 }t\in\C.
+\label{eq:deg-fixed-output}
+\end{equation}
+前两者仍属于 $V_0\otimes J_1,V_0\otimes J_2$。第三者属于
+\begin{equation}
+V_0\otimes J_3(t),\qquad J_3(t)=\ker(q+tc).
+\label{eq:deg-moving-hyperplane}
+\end{equation}
+事实上，$R_3(t)=(\operatorname{id}_{V_0}\otimes(I-tuc))R_3$，而
+\[
+(I-tuc)^{-1}=I+tuc,
+\qquad (q+tc)(I-tuc)=q,
+\]
+均由 $c(u)=0,q(u)=1$ 得出。因此这是 $J_3(0)\to J_3(t)$ 的同构。
+
+节点仍按 \eqref{eq:rst-nodes} 设置，只将相应二组、三组节点换成 $R_i(t)$；三个单组节点始终为 $p/3$，两个端点始终为 $p$。
+
+\begin{theorem}[常秩节点族中的非闭相容性]
+\label{thm:deg-nonclosed}
+存在一个不含零的有限异常集合 $B\subset\C$，使上述节点族满足：
+\begin{enumerate}
+\item 对全部 $t\notin B$，每个节点的原生秩与 $t=0$ 相同，总预算为 $3m^2+6m+2$；所有层和、两端目标及全部单侧生成条件均成立。
+\item 对全部 $t\notin B\cup\{0\}$，节点族具有共同流；在 $t=0$，其障碍为 \eqref{eq:rst-explicit-D}，故不相容。
+\item 对任意非零参数处的共同流，令 $A(t)$ 为其 $x\to xy$ 边张量，必有
+\begin{equation}
+c(A(t))=\frac Dt+c(p/3)-\frac25W_0.
+\label{eq:deg-forced-pole}
+\end{equation}
+因此任何趋近零参数的共同流选择，都至少有一个固定系数线性组合按 $1/t$ 发散。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+三个右节点在 $t=0$ 的原生秩均为 $m^2$，即对应允许空间的最大值。分别选一个在零点非零的极大子式；它们是 $t$ 的多项式，其非零根组成有限集合 $B$。由于 $R_1(t),R_2(t),R_3(t)$ 分别落在维数 $m^2$ 的后向允许支持内，秩不会超过 $m^2$，所以 $t\notin B$ 时恰保持原秩。三个单组节点固定；三个三组节点的剩余单组秩也仍为 $m$，因为二组节点对 $H_{\rm remaining}\otimes J_i(t)$ 满秩。其余节点不变。
+
+因此关键层边空间仍精确具有 \eqref{eq:rst-actual-D} 的形式，只需将 $J_3$ 换为 $J_3(t)$。每两个不同超平面的和均为 $W$，故所有左端的单侧生成成立；每个右端需求本身属于其超平面，故前向亦成立。其他层的共同流与前节相同。
+
+六边形消元依然成立。现在需要解
+\begin{align}
+a(A)&=0,\\
+b(A)&=b(R_1(t)-p/3),\\
+(q+tc)(A)&=(q+tc)(p/3).
+\label{eq:deg-three-equations}
+\end{align}
+当 $t\ne0$ 时，$a,b,q+tc$ 线性独立，所以映射 $W\to\C^3$ 满射。对每个 $V_0$ 系数分别解这三个标量等式，得到共同流。$t=0$ 时则还原为前节不可解的方程。
+
+最后将前两式相加，并从第三式中减去，得到
+\begin{align*}
+t\,c(A)
+&=(q+tc)(p/3)-b(R_1(t)-p/3)\\
+&=\frac{(a+2b)p}{3}-b(R_1)
+ +t\bigl(c(p/3)-b(u_1)W_0\bigr)\\
+&=D+t\bigl(c(p/3)-\tfrac25W_0\bigr).
+\end{align*}
+这证明 \eqref{eq:deg-forced-pole}。取一个满足 $\rho(D)\ne0$ 的固定 $\rho\in V_0^*$，则 $\rho(c(A))$ 的 $1/t$ 项非零，不能通过选择其他共同解去掉。
+\end{proof}
+
+\subsection{精确模型中的适用范围}
+节点张量自身按 $t$ 多项式变化且有界收敛，逐节点秩保持；然而其共同边实现没有有界选择，极限节点族出现新障碍。因此对固定秩候选空间作紧化时，不能免费假定每个节点极限都继承精确共同实现。发散不是坐标选坏造成的表象：\eqref{eq:deg-forced-pole} 约束了任意边流。
+
+这个结论不表示 $p$ 的复杂度在极限跳变。$p$ 始终相同，且可改用其他低预算相容节点族。它也不代替文献中关于不同 ABP 模型之边界闭性的定理；那些结论区分非交换、trace、交换单调等模型 \cite{Border}，这里则固定了更细的节点数据。
+
+为了让方程可复核，附带脚本用有理数精确计算 $M=3,m=2$ 的实例。结果如下：
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+固定系统 & 系数矩阵秩 & 增广矩阵秩\\
+\midrule
+$t=0$ 前向 &48&48\\
+$t=0$ 后向 &72&72\\
+$t=0$ 共同 &88&89\\
+$t=1$ 共同 &96&96\\
+\bottomrule
+\end{tabular}
+\end{center}
+总节点秩为 $26$。全部六个非空真坐标投影的候选均相容，三个删除单坐标的投影保持整个节点秩向量。脚本还以符号计算验证 \eqref{eq:deg-forced-pole}。这些复算用于核对公式与索引；一般证明是定理 \ref{thm:rst-invisible} 和定理 \ref{thm:deg-nonclosed} 的上述推导。

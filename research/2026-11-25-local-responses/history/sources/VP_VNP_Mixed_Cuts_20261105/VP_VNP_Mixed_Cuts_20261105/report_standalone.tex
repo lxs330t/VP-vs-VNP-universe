@@ -1,0 +1,2420 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC},ItalicFeatures={FakeSlant=0.15}]
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{Noto Sans Mono CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.2pt
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,longtable,array,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{fancyhdr}
+\hypersetup{pdftitle={混合平衡切分：切分多样性下界与抵消障碍},pdfauthor={Research synthesis and checked derivations},pdfsubject={A focused study of balanced partition rank for graph homomorphism tensors}}
+\setlength{\headheight}{16pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 混合平衡切分与图张量下界}
+\fancyhead[R]{\small 2026年11月5日}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=3pt,topsep=5pt}
+\allowdisplaybreaks[2]
+\renewcommand{\contentsname}{目录}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{说明}
+\newtheorem{example}[theorem]{例}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\bpr}{\operatorname{bpr}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Flat}{\operatorname{Flat}}
+\newcommand{\GHZ}{\operatorname{GHZ}}
+\newcommand{\EPR}{\operatorname{EPR}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\str}{\operatorname{str}}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\title{混合平衡切分：切分多样性下界与抵消障碍\\[5pt]
+\large 对式（52）的集中研究：共同细分、无维数正规化与严格边界}
+\author{研究综合与独立推导核查}
+\date{2026年11月5日（北京时间）}
+\begin{document}
+\maketitle
+% BEGIN sections/00_overview.tex
+\begin{abstract}
+本报告集中研究图同态张量 $T_{H,n}$ 的混合平衡分割秩。
+目标仍是：对显式有界度二分扩张图、$k=\Theta(\log n)$，
+在每项切分和复系数完全任意时证明 $r=n^{\omega(1)}$。
+这一不受限结论尚未闭合。
+
+本轮得到两条真正允许抵消的受限下界机制。
+第一条把实际切分的共同细分与 Euler 图森林打包结合，证明
+\[
+ g\log_n r\ge\frac{hk}{12(D-1)},
+ \qquad g\le2^m,
+\]
+其中 $m$ 为不同切分数，$g$ 为共同细分的非空单元数，且此简化界取 $n\ge2^{4(D-1)}$。
+因此 $g=o(k)$，特别是 $m\le(1-\eps)\log_2 k$，足以推出超多项式下界。
+第二条在任意两种切分之间建立无维数的原子范数正规化：
+若 $T=X+Y$ 的两部分在相应切分上的秩为 $p,s$，则
+\[
+ \gamma_{\{P,Q\}}(T)
+ \le\bigl(2ps+4\sqrt p+(4+\sqrt2)\sqrt s\bigr)\|T\|_2.
+\]
+结合目标的精确原子范数 $n^{b/2}$，得到两切分分解的下界
+$r\ge\tfrac12n^{b/4}$。
+
+报告还给出任意切分分布的 Hamming 误差不等式、支撑相容模型的精确答案、
+任意复分解所必需的支持泄漏与 Gram 病态性，并核查非闭性、乘法型谱和普通奇异余维等方法的限度。
+这些结论不应被表述为 VP 与 VNP 的分离证明。
+\end{abstract}
+
+\subsection*{先读这几项结论}
+
+令 $b=\min_{S\text{ 平衡}}|\partial_H S|$，扩张图上 $b\ge hk/3$。
+本轮可核查的主要成果和边界如下。
+
+\begin{enumerate}
+\item \textbf{共同细分的精确下界。}
+对任意复分解，若其实际切分的共同细分有 $g$ 个单元，则
+\[
+ r\ge\left\lfloor n^{1/[2(D-1)]}\right\rfloor^{\lceil hk/(3g)\rceil}.
+\]
+它是有限规模、完全精确的限制论证，不使用渐近 SLOCC 速率，也不要求项范数受控。
+
+\item \textbf{两切分抵消的独立控制。}
+只有两种切分时，任意 $r$ 项分解满足 $\gamma\le4r^2\|T\|_2$，
+所以图张量需要 $r\ge\tfrac12n^{b/4}$。
+若只有一个项使用例外切分，则加强到
+\[
+ r\ge n^b/(1+2\sqrt2)^2.
+\]
+
+\item \textbf{任意切分的受限精确答案。}
+每项单独不越出目标支持时，即便允许复系数，也恰好需要 $n^b$ 项；非负分解是其特例。
+去掉支撑条件后，得到的是必须发生多少支持外抵消的定量约束，而不是相同的项数界。
+
+\item \textbf{完整式（52）仍缺的步骤。}
+仅 $\log_2 k$ 个平衡切分就能逐边区分所有参与方。
+我们的共同合并方法在此时失去大维数对角见证，
+两切分正规化也尚无可控地扩展到全部切分的证明。
+我们明确给出一个长度为多项式的\emph{形式切分列表}，它满足本轮所有数值型切分分布约束；
+该列表不是张量分解，只说明还必须利用系数和零支持方程。
+\end{enumerate}
+
+上一轮的 $n^{\Theta(\log n)}$ 下界针对一个指定的行列式符号求积模型，不能直接当成一般辅助状态规模下界。
+本轮固定少量切分时的 $n^{\Omega(\log n)}$ 界允许任意复系数抵消，但仍有切分族这一明确限制。
+两者都需要保持各自的资源模型。
+
+\textbf{证明状态。}
+新组合和引理在本报告中给出完整推导，核心步骤经过不同支线的交叉审查；
+这不是形式证明验证或外部同行评审。
+“本轮推导”表示本报告独立给出并检查，不表示已经完成全球文献新颖性认定。
+文献已知定理、此次推导和未闭合目标分别注明。
+
+% END sections/00_overview.tex
+
+\setcounter{tocdepth}{1}
+\hypersetup{bookmarksdepth=2}
+\begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\newpage
+% BEGIN sections/01_setup.tex
+\section{对象、量词与可用的图族}\label{sec:setup}
+
+\subsection{式（52）究竟要求什么}
+令 $H=(V_L\sqcup V_R,E)$ 是没有孤立点的有限二分多重图，$k=|E|$，最大顶点度为 $D\ge2$。
+每条边 $e=uv$ 有自己的变量组 $X^{(e)}=(X^{(e)}_{ab})_{a,b\in[n]}$。
+定义
+\begin{equation}\label{eq:graphpoly}
+ T_{H,n}(X)=\sum_{\phi:V(H)\to[n]}
+                 \prod_{e=uv\in E}X^{(e)}_{\phi(u),\phi(v)}.
+\end{equation}
+它对 $k$ 个边变量组逐组一次，总次数为 $k$，变量总数为 $kn^2$。
+在本报告中，系数域始终为 $\C$，没有系数高度、符号、范数或正交性限制。
+
+一个允许的平衡切分是无序二分 $\{S,S^c\}$，其中
+\[
+  k/3\le |S|\le 2k/3,
+  \qquad S^c=E\setminus S.
+\]
+所有此类切分组成 $\calB$。平衡分割秩定义为
+\begin{equation}\label{eq:bpr}
+ \bpr(T)=\min\left\{r:T=\sum_{j=1}^{r}A_j(X^{S_j})B_j(X^{S_j^c}),
+                      \{S_j,S_j^c\}\in\calB\right\}.
+\end{equation}
+每一项可以使用不同切分。因子的电路复杂度不计入 $r$。
+因此，这个下界比只限制某种张量收缩顺序、某种网络拓扑或某一固定展开更强。
+
+即使原式允许任意多项式因子，也可不增加项数地回到系数张量模型。
+记 $\pi_S$ 为提取在 $S$ 中每个边变量组次数均为 $1$ 的多齐次分量，则
+\[
+ \pi_E\bigl(A(X^S)B(X^{S^c})\bigr)
+   =\pi_S(A)\,\pi_{S^c}(B).
+\]
+对分解取 $\pi_E$，右端仍至多 $r$ 项，左端不变。
+下文遂把 $T_{H,n}$ 同时视为多项式和它的系数张量。
+
+式（52）的完整目标，是对适当显式有界度图族、$k=\Theta(\log n)$，证明
+\[
+                    \bpr(T_{H_k,n})=n^{\omega(1)}.
+\]
+本报告证明的是带有切分分布信息的联合下界，以及若干严格受限模型的精确答案；
+\textbf{没有证明上述不受限命题}。
+
+\subsection{符号表}
+\begin{longtable}{p{0.20\textwidth}p{0.72\textwidth}}
+\toprule
+符号 & 含义\\\midrule
+$n,k,D$ & 标号集大小、图边数、最大顶点度；$D$ 是固定常数。\\
+$\partial_H S$ & 同时邻接 $S$ 和 $S^c$ 中边的图顶点。\\
+$h$ & 全部边子集的边界扩张常数，见式~\eqref{eq:edge-expansion}。\\
+$b$ & $\min_{\{S,S^c\}\in\calB}|\partial_H S|$。\\
+$r,m$ & 分解项数、实际使用的不同无序切分数。\\
+$g$ & 这些切分的共同细分中非空单元的个数。\\
+$q$ & $\lfloor n^{1/[2(D-1)]}\rfloor$，精确图化时的 EPR 维数。\\
+$N$ & $n^{|V(H)|}$，目标系数张量的非零坐标数。\\
+$B$ & $n^b$，最小平衡 Schmidt 秩。\\
+$\Psi$ & $N^{-1/2}T_{H,n}$，单位 Hilbert 范数张量。\\
+$\gamma_{\calB}$ & 单位平衡乘积张量所生成的原子范数。\\
+\bottomrule
+\end{longtable}
+
+\subsection{把每条边拆成两个 incidence 因子}
+每个边空间写成
+\[
+ V_e=\C^n_{(u,e)}\otimes\C^n_{(v,e)}.
+\]
+把这些 incidence 因子重新按图顶点排列，即得精确恒等式
+\begin{equation}\label{eq:ghz-product}
+ T_{H,n}=\bigotimes_{v\in V(H)}
+ \left(\sum_{a=1}^{n}\bigotimes_{e\ni v}|a\rangle_{(v,e)}\right).
+\end{equation}
+括号内是一个 $\deg(v)$ 方、局部维数为 $n$ 的未归一化 GHZ 张量。
+这不是近似或物理类比：逐项展开右端，独立选择每个顶点标号，正好得到式~\eqref{eq:graphpoly}。
+但实际的张量各方仍是完整的边空间 $V_e$；拆开的两个 incidence 因子不能被任意分到一个允许切分的两侧。
+
+这个表示把我们的对象精确嵌入 Naslund 的对角张量乘积问题，以及 Karam 的指定切分族秩框架~\cite{Naslund,KaramInterplay}。
+它也解释了 GHZ 份额的局部限制和纠缠蒸馏为什么能进入本问题~\cite{VranaChristandl}。
+后者的渐近定理并不直接给出我们需要的、在 $k$ 增长时统一有效的有限规模下界；第~\ref{sec:diversity} 节逐步构造有限规模限制。
+
+\subsection{固定切分的精确谱}
+对 $S\subsetneq E$，把图顶点分成 $I_S$、$I_{S^c}$、$\partial_H S$：
+前三类分别表示仅邻接 $S$、仅邻接 $S^c$、两侧均邻接。
+固定边界赋值 $\alpha\in[n]^{\partial_H S}$ 后，两侧内部赋值独立。
+于是
+\begin{equation}\label{eq:schmidt-raw}
+ T_{H,n}=\sum_{\alpha\in[n]^{\partial_H S}} U_\alpha\otimes V_\alpha,
+\end{equation}
+其中 $U_\alpha$ 是左侧全部内部一致赋值的基向量之和，$V_\alpha$ 同理。
+不同 $\alpha$ 的支持互不相交，且
+\[
+ \langle U_\alpha,U_\beta\rangle
+   =\delta_{\alpha\beta}n^{|I_S|},\qquad
+ \langle V_\alpha,V_\beta\rangle
+   =\delta_{\alpha\beta}n^{|I_{S^c}|}.
+\]
+因此 $\|T_{H,n}\|^2=N$，归一化后得到 Schmidt 分解
+\begin{equation}\label{eq:flat-spectrum}
+ \Psi=n^{-|\partial_H S|/2}
+       \sum_{\alpha\in[n]^{\partial_H S}}
+               u_\alpha\otimes v_\alpha,
+ \qquad
+ \rk\Flat_S(T_{H,n})=n^{|\partial_H S|}.
+\end{equation}
+这里 $u_\alpha,v_\alpha$ 各自构成正交归一族。
+这一精确谱是后续范数计算的依据，但它本身不把不同切分的项数相加。
+
+\subsection{需要的是全部边子集的扩张}
+主定理使用条件
+\begin{equation}\label{eq:edge-expansion}
+ |\partial_H S|\ge h\min(|S|,|S^c|)
+ \quad(\varnothing\ne S\subsetneq E),\qquad h>0.
+\end{equation}
+它比只对平衡切分给出边界下界更明确，因为森林打包还要检查隔开少量终端的切分。
+对通常的常度扩张图，这一条件有统一常数。
+
+具体地，设 $H$ 为 $D$ 正则图，且图顶点的边扩张满足
+\[
+ |E(A,V\setminus A)|\ge a\min(|A|,|V\setminus A|).
+\]
+令 $s=\min(|S|,|S^c|)$，$B_S=\partial_H S$，$L=I_S$，$R=I_{S^c}$。
+由于每一侧边的两个端点都属于该侧内部点和边界点，
+\[
+ |L|+|B_S|\ge 2|S|/D,\qquad
+ |R|+|B_S|\ge 2|S^c|/D.
+\]
+故 $\min(|L|,|R|)\ge2s/D-|B_S|$。
+$L$ 和 $R$ 之间没有边；取两者中较小者，其大小至多 $|V|/2$，所以
+\[
+ D|B_S|\ge a\min(|L|,|R|)
+             \ge a(2s/D-|B_S|).
+\]
+整理得
+\begin{equation}\label{eq:h-from-a}
+ |B_S|\ge \frac{2a}{D(D+a)}s.
+\end{equation}
+因此可取 $h=2a/[D(D+a)]$，并且 $b\ge hk/3$。
+
+显式常度扩张图可采用 zig-zag 构造~\cite{RVW}，再取二分双覆盖。
+若原图非平凡邻接特征值绝对值不超过 $(1-\delta)D$，双覆盖的邻接矩阵是
+\[
+ \begin{pmatrix}0&A\\A&0\end{pmatrix},
+\]
+特征值为原图特征值的正负两份，除平凡的 $D,-D$ 外保持同一绝对值界。
+对任意顶点集 $A_0$，令 $f=\one_{A_0}-(|A_0|/|V|)\one$，则
+\[
+ |E(A_0,A_0^c)|=\langle f,(DI-A)f\rangle
+ \ge\delta D\,|A_0|\bigl(1-|A_0|/|V|\bigr).
+\]
+当 $|A_0|\le|V|/2$ 时可取 $a=\delta D/2$。
+沿一个大小比有统一上界的显式序列，选取边数 $k(n)=\Theta(\log n)$ 即可。
+本轮全部主下界只使用式~\eqref{eq:edge-expansion} 和常数度界，不依赖某一特定扩张图的代数构造细节。
+
+% END sections/01_setup.tex
+
+% BEGIN sections/02_cut_diversity.tex
+\section{共同细分与切分多样性：一个可以闭合的联合下界}
+\label{sec:cut-diversity}
+\label{sec:diversity}
+
+本节允许各项使用不同切分，也允许任意复系数。我们得到的约束不只针对某一个展平矩阵，而是同时处理一个切分族。代价是：下界依赖这些切分的共同细分有多少个非空单元。这个参数既带来一个严格的部分结论，也准确标出了本方法尚未覆盖的范围。
+
+以下设 \(k=|E(H)|\)、\(D\ge2\) 为最大度上界，并使用前节的扩张假设
+\begin{equation}
+ |\partial_H S|\ge h\min\{|S|,k-|S|\}
+ \qquad(\varnothing\ne S\subsetneq E(H)).
+ \label{eq:cd-expansion}
+\end{equation}
+这里需要对所有尺度的边集合成立的扩张性质，而不只是对平衡边集合成立的性质。
+
+\subsection{主结论：共同单元数乘以秩指数必须增长}
+
+考虑一个具体分解
+\begin{equation}
+ T_{H,n}=\sum_{j=1}^{r} A_j(X^{S_j})B_j(X^{S_j^c}),
+ \qquad k/3\le |S_j|\le2k/3.
+ \label{eq:cd-decomposition}
+\end{equation}
+将无序切分 \(S\mid S^c\) 与 \(S^c\mid S\) 视为同一个切分。设分解实际使用了 \(m\) 个不同切分。给它们各选一个方向，记为 \(S^{(1)},\ldots,S^{(m)}\)。在边集合上定义
+\[
+ e\sim f
+ \quad\Longleftrightarrow\quad
+ \one_{e\in S^{(\ell)}}=\one_{f\in S^{(\ell)}}
+ \quad\text{对每个 }\ell\in[m].
+\]
+其非空等价类记为
+\[
+ E(H)=C_1\sqcup\cdots\sqcup C_g.
+\]
+这些类就是全部切分的共同细分单元。每条边只有一个 \(m\) 位成员编码，故
+\begin{equation}
+ 2\le g\le\min\{k,2^m\}.
+ \label{eq:cd-cell-count}
+\end{equation}
+每一个 \(S_j\) 都是若干完整单元的并。
+
+\begin{theorem}[共同细分下界]
+\label{thm:cd-main}
+在上述条件下，令
+\[
+ q=\left\lfloor n^{\,1/[2(D-1)]}\right\rfloor.
+\]
+则任意分解 \eqref{eq:cd-decomposition} 都满足
+\begin{equation}
+ \boxed{\quad r\ge q^{\,\lceil hk/(3g)\rceil}.\quad}
+ \label{eq:cd-exact}
+\end{equation}
+特别地，当 \(n\ge2^{4(D-1)}\) 时，
+\begin{equation}
+ \boxed{\quad
+ g\log_n r\ge \frac{hk}{12(D-1)},\qquad
+ r\ge n^{\,hk/[12(D-1)2^m]}.
+ \quad}
+ \label{eq:cd-clean}
+\end{equation}
+\end{theorem}
+
+这个结论不要求不同项线性独立，不要求最小分解唯一，也不限制项的范数。下面先证明一个更一般的终端连通性定理，再推出此结果。
+
+\subsection{把同一切分族允许合并的边组成一个参与方}
+
+将 \(X^e\) 的 \(n^2\) 个系数坐标看作一个边参与方。其空间可分解为两个关联腿：
+\[
+ \C^{n^2}_e=\C^n_{(u,e)}\otimes\C^n_{(v,e)}
+ \qquad(e=uv).
+\]
+图张量的系数张量可以精确写为
+\begin{equation}
+ T_{H,n}
+ =
+ \bigotimes_{v\in V(H)}
+ \left(\sum_{a=1}^{n}\ \bigotimes_{e\ni v} e_a^{(v,e)}\right).
+ \label{eq:cd-star-factorization}
+\end{equation}
+这里的等号包含张量因子的重排；原来的参与方仍然是每条边的两个腿。
+
+现将同一单元 \(C_i\) 中的边参与方合为一个单元参与方。因为每个切分都是完整单元的并，任何分别作用在这些单元上的线性映射，都同时保持 \eqref{eq:cd-decomposition} 中每一项的二分乘积结构。
+
+定义一个以 \([g]\) 为顶点集的多重超图 \(\mathcal H\)。每个原图顶点 \(v\) 贡献一个带有标签 \(v\) 的超边
+\begin{equation}
+ J_v=\{i\in[g]:\text{有一条 }C_i\text{ 中的边与 }v\text{ 关联}\}.
+ \label{eq:cd-hyperedge}
+\end{equation}
+相同顶点集的超边仍分别保留，因此割中超边的数目按原顶点计数。显然 \(|J_v|\le D\)。
+
+同一星在一个单元中可能出现多个腿。这不造成额外开销：在该单元内部施加线性映射
+\[
+ e_{a_1}\otimes\cdots\otimes e_{a_t}
+ \longmapsto
+ \begin{cases}
+ e_a,&a_1=\cdots=a_t=a,\\
+ 0,&\text{否则},
+ \end{cases}
+\]
+就把它们压成一个腿。由 \eqref{eq:cd-star-factorization}，每个星因此恰好变为
+\begin{equation}
+ \GHZ_n(J_v)=\sum_{a=1}^{n}\bigotimes_{i\in J_v}e_a.
+ \label{eq:cd-ghz-star}
+\end{equation}
+不同星在单元内部使用不同的张量因子，所以这些映射可以独立进行。
+
+选择一个终端单元集合 \(W\subseteq[g]\)，要求 \(|W|\ge2\)，并且
+\begin{equation}
+ \text{每个 }S_j\mid S_j^c
+ \text{ 的两侧都含有至少一个 }W\text{ 中的单元}.
+ \label{eq:cd-terminal-separation}
+\end{equation}
+其余单元称为辅助单元。定义终端超边连通度
+\begin{equation}
+ \lambda_W=
+ \min_{\substack{U\subseteq[g]\\
+                  U\cap W\ne\varnothing,\ W\setminus U\ne\varnothing}}
+ \bigl|\{v:J_v\cap U\ne\varnothing,\ J_v\setminus U\ne\varnothing\}\bigr|.
+ \label{eq:cd-lambda}
+\end{equation}
+这是一个整数。若 \(C_U=\bigcup_{i\in U}C_i\)，被最小化的数量正是
+\begin{equation}
+ |\delta_{\mathcal H}(U)|=|\partial_H C_U|.
+ \label{eq:cd-hypergraph-cut}
+\end{equation}
+式 \eqref{eq:cd-lambda} 不要求割把所有辅助单元放在某一侧；它已经允许辅助单元任意分布。
+
+\begin{theorem}[终端连通性下界]
+\label{thm:cd-terminal}
+假设一个边参与方分解的所有切分都是单元 \(C_1,\ldots,C_g\) 的并，且 \(W\) 满足 \eqref{eq:cd-terminal-separation}。则
+\begin{equation}
+ \boxed{\quad
+ r\ge
+ \left\lfloor n^{\,1/[2(D-1)]}\right\rfloor^{\lambda_W}.
+ \quad}
+ \label{eq:cd-terminal-bound}
+\end{equation}
+此处不需要扩张假设；扩张只在随后估计 \(\lambda_W\) 时使用。
+\end{theorem}
+
+\subsection{需要的图论定理及其适用条件}
+
+我们使用下述精确的整数打包结论。它不涉及大 \(n\) 极限。
+
+\begin{lemma}[Euler 图中的森林打包，Chekuri--Shepherd]
+\label{lem:cd-forest-packing}
+设 \(G\) 是每个顶点度数均为偶数的无向多重图，\(p\) 为正整数。给定若干顶点对 \((s_i,t_i)\)，若每对的边连通度均至少为 \(2p\)，则存在 \(p\) 个两两边不交的森林，使每一个森林都连接每一对 \((s_i,t_i)\)。
+\end{lemma}
+
+这正是 \cite[Lemma 1.3]{ChekuriShepherd}。我们只需其单一终端集合的情形。固定 \(w_0\in W\)，指定顶点对为
+\[
+ (w_0,w),\qquad w\in W\setminus\{w_0\}.
+\]
+那么每个所得森林都有一个包含整个 \(W\) 的树分支。
+
+为说明这里为什么没有漏掉辅助顶点或奇偶性条件，下面给出该情形的推导，所用的两个标准定理也在同一原始论文中精确陈述。
+
+\begin{enumerate}
+ \item \textbf{Mader 分裂定理。}
+ 若无向多重图中的顶点 \(x\) 具有正偶数度，且不与桥关联，则可选择两条关联边 \(xu,xv\)，将它们替换为 \(uv\)，同时保持所有不含 \(x\) 的顶点对的边连通度。重复这一操作可以消去 \(x\)。
+ \item \textbf{Nash--Williams--Tutte 树打包定理。}
+ 无向多重图含有 \(p\) 棵边不交生成树，当且仅当对每一个划分为 \(t\) 个非空块的顶点划分，块间边数至少为 \(p(t-1)\)。
+\end{enumerate}
+
+在 Euler 多重图中，每一个非平凡连通分支都没有桥。因此可在辅助顶点上反复进行 Mader 分裂。每次分裂保持其余顶点的度数，删除形成的环只改变偶数度数，所以可以继续消去辅助顶点。只保留包含终端的分支后，得到一个仅以终端为顶点、最小割至少为 \(2p\) 的多重图。
+
+对它的任意 \(t\) 块划分，各块割的总和至少为 \(2pt\)。每条块间边计数两次，故块间边数至少为
+\[
+ pt\ge p(t-1).
+\]
+树打包定理于是给出 \(p\) 棵边不交生成树。逆向展开每次分裂，把新边换回原来的两条边，各新边所代表的原图边集互不相交。因此得到 \(p\) 个边不交、各自连接全部终端的子图；删去多余边即可得到所需的树。这解释了引理在本节所用情形中的完整传递。
+
+\subsection{把每个有限维星张量变为独立的 EPR 边}
+
+令
+\begin{equation}
+ a=D-1,\qquad q=\lfloor n^{1/(2a)}\rfloor.
+ \label{eq:cd-q}
+\end{equation}
+对于一个含有 \(s_v=|J_v|\ge2\) 个不同单元的星，选择以 \(J_v\) 为顶点集的任意树 \(K_v\)。把每条树边复制一次；复制后的带标签边多重集记为 \(F_v\)。于是
+\begin{equation}
+ |F_v|=2(s_v-1)\le2a,\qquad q^{|F_v|}\le n.
+ \label{eq:cd-star-capacity}
+\end{equation}
+
+选定一个单射
+\[
+ \operatorname{enc}_v:[q]^{F_v}\hookrightarrow[n].
+\]
+这相当于把保留的星标签写成 \(|F_v|\) 个独立的 \(q\) 进制数字。在单元 \(i\in J_v\) 上定义线性映射
+\begin{align}
+ L_{v,i}e_{\operatorname{enc}_v(z)}
+ &=\bigotimes_{\substack{f\in F_v\\i\in f}}e_{z_f},
+ &&z=(z_f)_{f\in F_v}, \label{eq:cd-digit-map}\\
+ L_{v,i}e_b&=0,
+ &&b\notin\operatorname{im}(\operatorname{enc}_v). \nonumber
+\end{align}
+直接展开可得
+\begin{align}
+ \left(\bigotimes_{i\in J_v}L_{v,i}\right)\GHZ_n(J_v)
+ &=\sum_{z\in[q]^{F_v}}
+   \bigotimes_{i\in J_v}\bigotimes_{\substack{f\in F_v\\i\in f}}e_{z_f}
+ \nonumber\\
+ &=\bigotimes_{f=ij\in F_v}
+   \left(\sum_{z_f=1}^{q}e_{z_f}^{(i)}\otimes e_{z_f}^{(j)}\right).
+ \label{eq:cd-ghz-epr}
+\end{align}
+右侧恰好是 \(F_v\) 各边上独立的 \(\EPR_q\) 张量的乘积。
+
+这里有一个必要的资源核算：来自同一个原星的两条 EPR 边，使用不同的数字 \(z_f\)。因此后来不同树即使经过同一个原顶点，也不会重复使用同一自由标签。式 \eqref{eq:cd-star-capacity} 已经为全部这些独立数字支付了维数。
+
+把所有星的倍增树合并，得到以单元为顶点的多重图 \(G\)。单元内的孤立星因子可用坐标投影映到 \(1\)。由各树的边都被复制两次，\(G\) 的所有度数为偶数。
+
+若超边 \(J_v\) 跨过 \(U\mid U^c\)，树 \(K_v\) 至少有一条边跨过此割；倍增后至少有两条。因此对每个单元割，
+\begin{equation}
+ |\delta_G(U)|\ge2|\delta_{\mathcal H}(U)|.
+ \label{eq:cd-double-cut}
+\end{equation}
+特别地，每一个分离终端的割至少有 \(2\lambda_W\) 条图边。终端之间的边连通度因而至少为 \(2\lambda_W\)。
+
+\subsection{同时恢复一个大对角张量}
+
+\begin{proof}[定理 \ref{thm:cd-terminal} 的证明]
+若 \(\lambda_W=0\) 或 \(q=1\)，所述界仅为 \(r\ge1\)，由目标张量非零即得。以下设 \(\lambda_W\ge1\) 且 \(q\ge2\)。
+
+对上节得到的 Euler 多重图 \(G\)，应用引理 \ref{lem:cd-forest-packing}，得到 \(\lambda_W\) 个边不交的树
+\[
+ F_1,\ldots,F_{\lambda_W},
+\]
+每棵都包含所有终端。它们可以共享辅助顶点，但不能共享 EPR 边。
+
+固定其中一棵树 \(F_\ell\)。在每个参与该树的单元上，施加“所有关联边标签相等”的线性条件。在终端 \(i\in W\) 上保留共同标签：
+\begin{equation}
+ M_{\ell,i}\left(\bigotimes_{f\ni i}e_{z_f}\right)
+ =
+ \begin{cases}
+ e_z,&\text{所有 }z_f=z,\\
+ 0,&\text{否则}.
+ \end{cases}
+ \label{eq:cd-tree-terminal-map}
+\end{equation}
+在该树的辅助单元上使用同一相等条件，但把满足条件的基向量映到标量 \(1\)。
+
+由于树连通，所有保留下来的边标签必然相等。反过来，每个 \(z\in[q]\) 给出一个且仅一个满足条件的边标签赋值。因此这棵树的 EPR 张量被精确映为
+\begin{equation}
+ \GHZ_q(W)=\sum_{z=1}^{q}\bigotimes_{i\in W}e_z.
+ \label{eq:cd-tree-ghz}
+\end{equation}
+不存在额外的赋值数因子。
+
+各棵树使用边不交的 EPR 因子，所以可同时独立施加这些映射。未使用的 EPR 边在两端投影到标签 \(1\)。在每个终端处，把 \(\lambda_W\) 个输出标签组成一个标签，便得到
+\begin{equation}
+ T_{H,n}\ \longrightarrow\
+ \bigotimes_{\ell=1}^{\lambda_W}\GHZ_q(W)
+ =
+ \GHZ_{q^{\lambda_W}}(W).
+ \label{eq:cd-final-restriction}
+\end{equation}
+箭头中的每一步都是单元参与方上的局部线性映射，允许辅助单元最终映到一维空间。
+
+对原分解 \eqref{eq:cd-decomposition} 施加同一映射。因为每项的切分都是完整单元的并，输出仍然是该项对应终端切分上的二分乘积。条件 \eqref{eq:cd-terminal-separation} 保证两侧均有终端，故切分非平凡。零项可以删去。因此
+\[
+ \pr\bigl(\GHZ_{q^{\lambda_W}}(W)\bigr)\le r.
+\]
+Naslund 的对角张量引理给出
+\[
+ \pr(\GHZ_N(W))=N\qquad(|W|\ge2),
+\]
+见 \cite{Naslund}；该引理适用于任意域。代入 \(N=q^{\lambda_W}\) 即得 \eqref{eq:cd-terminal-bound}。
+\end{proof}
+
+上述证明不依赖系数正性。局部映射作用于整个等式，而不是逐项估计系数大小，因此复数抵消不会破坏这一传递。
+
+\subsection{利用扩张选择终端，并读出参数范围}
+
+\begin{proof}[定理 \ref{thm:cd-main} 的证明]
+选择大单元作为终端：
+\begin{equation}
+ W=\{i\in[g]:|C_i|\ge k/(3g)\}.
+ \label{eq:cd-large-terminals}
+\end{equation}
+若某个平衡侧 \(S_j\) 不包含终端，它的每个单元都严格小于 \(k/(3g)\)，总大小就严格小于 \(k/3\)，矛盾。对补侧同理。因此 \(W\) 满足 \eqref{eq:cd-terminal-separation}，特别地 \(|W|\ge2\)。
+
+任何分离终端的单元割 \(U\mid U^c\)，在原边集合的两侧都包含一个至少有 \(k/(3g)\) 条边的终端单元。由 \eqref{eq:cd-expansion} 和 \eqref{eq:cd-hypergraph-cut}，
+\[
+ |\delta_{\mathcal H}(U)|
+ =|\partial_H C_U|
+ \ge h\min\{|C_U|,k-|C_U|\}
+ \ge \frac{hk}{3g}.
+\]
+于是
+\begin{equation}
+ \lambda_W\ge\left\lceil\frac{hk}{3g}\right\rceil.
+ \label{eq:cd-lambda-expansion}
+\end{equation}
+定理 \ref{thm:cd-terminal} 立即给出 \eqref{eq:cd-exact}。
+
+最后，若 \(n\ge2^{4(D-1)}\)，令 \(x=n^{1/[2(D-1)]}\ge4\)。有
+\[
+ q=\lfloor x\rfloor\ge x/2\ge\sqrt{x}
+ =n^{1/[4(D-1)]}.
+\]
+代回 \eqref{eq:cd-exact}，再使用 \(g\le2^m\)，得到 \eqref{eq:cd-clean}。
+\end{proof}
+
+更精确的、对 \(k\) 一致的渐近版本是
+\begin{equation}
+ \log_n r
+ \ge\frac{hk}{3g}
+ \left(\frac{1}{2(D-1)}-\frac{\log2}{\log n}\right).
+ \label{eq:cd-asymptotic}
+\end{equation}
+因此对固定 \(D\)，式 \eqref{eq:cd-clean} 中的常数 \(12\) 可以渐近改为 \(6+o(1)\)。关键之处是这里没有先固定 \(k\) 再令 \(n\to\infty\) 的量词交换：所有有限维映射已经显式构造，\(k=\Theta(\log n)\) 可以直接代入。
+
+\begin{corollary}[少量切分的超多项式下界]
+\label{cor:cd-few-cuts}
+固定 \(D,h>0\)。若某分解使用的不同切分数满足
+\[
+ m\le(1-\varepsilon)\log_2 k
+ \qquad(0<\varepsilon<1),
+\]
+则对充分大的 \(n\)，
+\[
+ r\ge n^{\,h k^\varepsilon/[12(D-1)]}.
+\]
+当 \(k=\Theta(\log n)\) 时，这是 \(n^{\omega(1)}\) 下界。
+
+反过来，若 \(r\le n^C\)，则必须有
+\begin{equation}
+ g\ge\frac{hk}{12(D-1)C},
+ \qquad
+ m\ge \log_2 k-\log_2\frac{12(D-1)C}{h}.
+ \label{eq:cd-diversity-necessary}
+\end{equation}
+\end{corollary}
+
+这里约束的是实际出现的切分，而非预先允许使用的全集。即使 \(m\) 很大，只要共同细分仍较粗，关于 \(g\) 的结论依然有效。
+
+\subsection{从精确共同细分推广到切分的近似覆盖}
+
+现在允许某些切分穿过单元内部。这个误差可以逐项精确计费。
+
+\begin{lemma}[搬移边参与方的代价]
+\label{lem:cd-cut-change}
+若一个张量项在 \(S\mid S^c\) 上为二分乘积，则对任意另一切分 \(T\mid T^c\)，它可以写成至多
+\[
+ n^{2|S\triangle T|}
+\]
+个 \(T\mid T^c\) 上的二分乘积。
+\end{lemma}
+
+\begin{proof}
+记 \(d=n^2\)、\(U=S\setminus T\)、\(V=T\setminus S\)。沿要搬到另一侧的边参与方展开标准基：
+\[
+ A(X^S)=\sum_{\alpha\in[d]^U}
+ A_\alpha(X^{S\cap T})\,e_\alpha(X^U),
+\]
+\[
+ B(X^{S^c})=\sum_{\beta\in[d]^V}
+ e_\beta(X^V)\,B_\beta(X^{S^c\cap T^c}).
+\]
+于是
+\[
+ AB=\sum_{\alpha,\beta}
+ \underbrace{A_\alpha e_\beta}_{T\text{ 侧}}
+ \underbrace{e_\alpha B_\beta}_{T^c\text{ 侧}}.
+\]
+项数至多为
+\[
+ d^{|U|+|V|}=n^{2|S\triangle T|}.
+\]
+这里也可以选择 \(T^c\) 作为方向，从而对无序切分取两个方向中的较小距离。
+\end{proof}
+
+给定任意非空单元划分
+\[
+ \mathcal C=\{C_1,\ldots,C_g\}
+ \quad\text{且}\quad g\ge2,
+\]
+定义其平衡单元并族
+\[
+ \mathcal B(\mathcal C)=
+ \left\{
+ \bigcup_{i\in I}C_i:
+ k/3\le\left|\bigcup_{i\in I}C_i\right|\le2k/3
+ \right\}.
+\]
+以下要求 \(\mathcal B(\mathcal C)\ne\varnothing\)。由于它对取补封闭，可以直接定义
+\begin{equation}
+ \delta_j(\mathcal C)
+ =\min_{T\in\mathcal B(\mathcal C)}|S_j\triangle T|.
+ \label{eq:cd-distance}
+\end{equation}
+这个量允许为每一项选择不同的最近单元并。
+
+\begin{theorem}[带有切分误差的联合不等式]
+\label{thm:cd-profile}
+对任意分解 \eqref{eq:cd-decomposition} 和任意上述单元划分 \(\mathcal C\)，有
+\begin{equation}
+ \boxed{\quad
+ \sum_{j=1}^{r}n^{2\delta_j(\mathcal C)}
+ \ge q^{\,\lceil hk/(3g)\rceil}.
+ \quad}
+ \label{eq:cd-profile-exact}
+\end{equation}
+在 \(n\ge2^{4(D-1)}\) 时，特别有
+\begin{equation}
+ \boxed{\quad
+ \sum_{j=1}^{r}n^{2\delta_j(\mathcal C)}
+ \ge n^{\,hk/[12(D-1)g]}.
+ \quad}
+ \label{eq:cd-profile-clean}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+为每个 \(j\) 选择达到 \eqref{eq:cd-distance} 的平衡单元并 \(T_j\)。根据引理 \ref{lem:cd-cut-change}，将第 \(j\) 项展开成至多 \(n^{2\delta_j(\mathcal C)}\) 个 \(T_j\)-乘积。展开后的总项数至多为左侧之和，所有切分都保持完整单元。
+
+再次选择 \eqref{eq:cd-large-terminals} 的大单元作为终端。每个平衡单元并都分离终端，且 \eqref{eq:cd-lambda-expansion} 的证明只依赖单元大小和扩张，不要求 \(\mathcal C\) 恰好是全部切分的最粗共同细分。应用定理 \ref{thm:cd-terminal}，得到展开后的项数至少为右侧，从而证明结论。
+\end{proof}
+
+一个便于使用的版本是：先选 \(m\) 个平衡参考切分 \(T_1,\ldots,T_m\)，以其共同细分作为 \(\mathcal C\)，于是 \(g\le2^m\)。定义到这些无序参考切分的距离
+\[
+ d_j=\min_{\ell\in[m]}
+ \min\{|S_j\triangle T_\ell|,\ |S_j\triangle T_\ell^c|\}.
+\]
+显然 \(\delta_j(\mathcal C)\le d_j\)，所以
+\begin{equation}
+ \sum_{j=1}^{r}n^{2d_j}
+ \ge n^{\,hk/[12(D-1)g]}.
+ \label{eq:cd-reference-profile}
+\end{equation}
+若所有 \(d_j\le d\)，便有
+\begin{equation}
+ \boxed{\quad
+ r\ge
+ n^{\,hk/[12(D-1)g]-2d}
+ \ge
+ n^{\,hk/[12(D-1)2^m]-2d}.
+ \quad}
+ \label{eq:cd-cover-radius}
+\end{equation}
+当右侧指数为正且趋于无穷时，这给出超多项式下界。它把“只能使用少数切分”的结论扩展为“全部切分都可以被少数参考切分近似覆盖”的结论，并明确支付偏离参考切分的代价。对任意复系数分解，式 \eqref{eq:cd-profile-exact} 作为一条联合不等式仍然有效。
+
+\subsection{为什么这还不能推出不受限制的式（52）}
+
+取 \(k=2^s\)，用二进制串 \(b\in\{0,1\}^s\) 给边参与方编号，并取
+\begin{equation}
+ S_t=\{b:b_t=1\},\qquad 1\le t\le s.
+ \label{eq:cd-binary-cuts}
+\end{equation}
+每个切分恰好把 \(k\) 条边平分，但其共同细分已经把每一条边单独区分。因此
+\[
+ m=\log_2 k,\qquad g=k.
+\]
+这一构造只是一个合法切分族，没有给出目标图张量的短分解。它说明式 \eqref{eq:cd-diversity-necessary} 所要求的切分多样性，在组合上只需约 \(\log_2 k\) 个切分就可以达到；目前没有理由断言一个多项式长度分解不能使用这样的切分族。
+
+进一步，若一个固定的分组要求保持 \eqref{eq:cd-binary-cuts} 中所有切分为完整组的并，那么每个组只能包含一条边。对这类共同兼容分组上的局部线性映射，即使允许收缩一些辅助参与方，输出的大对角张量
+\[
+ \GHZ_N(W),\qquad |W|\ge2,
+\]
+也满足
+\begin{equation}
+ \boxed{N\le n^2.}
+ \label{eq:cd-diagonal-ceiling}
+\end{equation}
+证明很直接：选任一保留终端边 \(e\)。原张量在 \(e\mid E\setminus\{e\}\) 上的展平秩至多为该边空间维数 \(n^2\)。终端上的线性映射，以及补侧所有映射和辅助收缩，都不能增加此矩阵秩；而目标对角张量在此割上的秩等于 \(N\)。即使把输出终端空间形式上设得更大，其局部映射的像仍至多是 \(n^2\) 维。
+
+因此，本节闭合的是一个带有共同细分参数或切分覆盖参数的下界。要得到完全不受限制的式（52），还需要处理 \(g=\Theta(k)\) 且切分不能被有效近似覆盖的情形。式 \eqref{eq:cd-diagonal-ceiling} 限制的是这里的共同分组与单个对角限制机制，并不排除别的联合不变量。
+
+\subsection{一个不调用森林打包的初级版本}
+
+为了把引入图论工具前后的收益分开，最后给出一个较短的替代论证。
+
+\begin{proposition}[星不交打包版本]
+\label{prop:cd-elementary}
+在定理 \ref{thm:cd-terminal} 的条件下，
+\begin{equation}
+ r\ge n^{\,\lceil\lambda_W/(g-1)\rceil}.
+ \label{eq:cd-elementary}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+只要终端仍在超图的同一连通分支中，就能选择一个连接全部终端的连通超边子族，使用至多 \(g-1\) 条超边。一个构造方法是从一个终端开始，沿超边逐步扩张已到达的顶点集合；每次选取的超边至少带来一个新顶点，所以最多需要 \(g-1\) 步。到达全部终端后即可停止。
+
+反复选择这样的子族并删去所用超边。若已经删去了
+\[
+ t(g-1)<\lambda_W
+\]
+条超边，终端就不可能被分离：否则一个原本至少有 \(\lambda_W\) 条跨越超边的终端割，已经被删空，矛盾。因此至少可以选出
+\[
+ p=\left\lceil\frac{\lambda_W}{g-1}\right\rceil
+\]
+个超边两两不交、各自连接全部终端的子族。
+
+直接在每个子族的星张量 \(\GHZ_n(J_v)\) 上使用相等标签映射。连通性使该子族的全部星标签相等；终端保留标签，辅助单元收缩，输出 \(\GHZ_n(W)\)。因为各子族使用不同的原星，\(p\) 次操作独立，输出为 \(\GHZ_{n^p}(W)\)。再次应用对角张量的分割秩结论，即得 \eqref{eq:cd-elementary}。
+\end{proof}
+
+结合扩张，这个初级版本给出
+\[
+ r\ge n^{\,\lceil hk/[3g(g-1)]\rceil}.
+\]
+它在 \(g\) 很小时可能比 \eqref{eq:cd-exact} 的常数更好；但随 \(g\) 增长，它损失了额外的一个 \(g\)。倍增树编码与 Euler 森林打包正是用固定的维数损失 \(2(D-1)\) 换掉了这个随切分细化增长的损失。因此阈值由初级版本的约 \(\tfrac12\log_2 k\)，推进到主结论的约 \(\log_2 k\)。
+
+% END sections/02_cut_diversity.tex
+
+% BEGIN sections/03_support.tex
+\section{目标支撑上的精确下界，以及必须发生的抵消}
+\label{sec:support}
+
+本节把一个容易被混淆的边界完全算清：如果每个乘积项都保持目标张量的
+支撑，则允许不同切分、允许复系数以后，下界仍然精确等于最小边界的指数。
+一般复系数分解突破这个下界时，必然在目标支撑之外引入大量系数，并让它们
+逐项抵消。我们给出这种抵消所需位置数的下界；这个数本身还不是电路成本。
+
+记
+\[
+ \Omega=\prod_{e\in E(H)}[n]^2,
+ \qquad
+ \Gamma=\{\omega\in\Omega:\text{同一顶点的全部关联标签一致}\}.
+\]
+由于图没有孤立顶点，顶点赋值与 $\Gamma$ 一一对应，因而
+\begin{equation}
+ T_{H,n}(\omega)=\one_\Gamma(\omega),
+ \qquad N:=|\Gamma|=n^{|V(H)|}.
+ \label{eq:support-Gamma}
+\end{equation}
+本节始终把 $T_{H,n}$ 同时视为这个系数张量。设
+\begin{equation}
+ b=\min_{S\in\calB}|\partial_H S|,
+ \qquad L=\frac{N}{n^b}.
+ \label{eq:support-capacity}
+\end{equation}
+这里 $L$ 是计数容量；它与前文表示最大顶点度数的 $D$ 无关。
+
+\subsection{逐项保持支撑时，下界精确闭合}
+
+\begin{definition}[保持支撑的混合分解]
+在分解
+\[
+ T_{H,n}=\sum_{j=1}^r Z_j,
+ \qquad Z_j=A_j(X^{S_j})B_j(X^{S_j^c}),
+ \qquad S_j\in\calB
+\]
+中，如果每个 $Z_j$ 都满足 $\supp Z_j\subseteq\Gamma$，称该分解逐项保持
+目标支撑。其最小项数记为 $\bpr_\Gamma(T_{H,n})$。因子的系数仍可为任意复数。
+另外，$\bpr_+(T_{H,n})$ 表示要求各乘积项的系数均为非负实数时的最小项数。
+\end{definition}
+
+\begin{theorem}[保持支撑的精确复杂度]
+\label{thm:support-compatible-exact}
+对没有孤立顶点的图 $H$，有
+\begin{equation}
+ \boxed{\qquad
+ \bpr_\Gamma(T_{H,n})=\bpr_+(T_{H,n})=n^b.
+ \qquad}
+ \label{eq:support-exact}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+先证明下界。固定一个非零项 $Z=A(X^S)B(X^{S^c})$，并假设其支撑包含于
+$\Gamma$。由于两组变量不相交，乘积系数没有同一项内的合并歧义，而且
+\[
+ \supp Z=\supp A\times\supp B.
+\]
+$A$ 的每个非零系数对应的部分赋值都必须在 $S$ 内部一致：如果某个顶点在
+$S$ 中的两条关联使用不同标签，把它与 $B$ 的任一非零系数配对，就会得到
+$\Gamma$ 外的非零系数。$B$ 也满足同样的内部一致性。
+
+对每个边界顶点 $v\in\partial_H S$，令 $I_v$ 为 $\supp A$ 中出现的该顶点
+标签集合，$J_v$ 为 $\supp B$ 中出现的标签集合。两个集合非空。
+笛卡尔乘积支撑要求每一对 $i\in I_v,j\in J_v$ 都满足 $i=j$，所以
+\[
+ I_v=J_v=\{a_v\}
+\]
+必须是同一个单点。也就是说，一个保持支撑的乘积项必须固定其全部边界
+顶点的标签。因此
+\begin{equation}
+ |\supp Z|\le n^{|V(H)|-|\partial_H S|}\le N/n^b=L.
+ \label{eq:one-support-rectangle}
+\end{equation}
+任何分解的各项支撑都必须覆盖 $\Gamma$；目标支撑内部允许复数抵消也不影响
+这个必要条件。故 $N\le rL$，从而 $r\ge n^b$。
+
+如果分解中的每个乘积项系数都非负，则目标的每个零系数是若干非负数之和。
+这些数必须分别为零。因此非负分解自动逐项保持目标支撑，得到同一下界。
+
+再证明上界。取一个满足 $|\partial_H S|=b$ 的平衡切分。对每个边界赋值
+$\alpha:\partial_H S\to[n]$，令 $A_\alpha$ 为所有与 $\alpha$ 相容的
+$S$ 内部一致部分赋值所对应单项式之和，令 $B_\alpha$ 为补侧的相应和。
+固定边界标签后，两侧内部顶点的标签可以独立选择，所以
+\begin{equation}
+ T_{H,n}=\sum_{\alpha\in[n]^{\partial_H S}}A_\alpha B_\alpha.
+ \label{eq:support-boundary-enumeration}
+\end{equation}
+每个顶点赋值在右侧恰出现一次。各项系数非负、支撑包含于 $\Gamma$，项数
+恰为 $n^b$，证明完成。
+\end{proof}
+
+在具有 $b=\Omega(k)$ 的图族上，定理~\ref{thm:support-compatible-exact}
+给出 $n^{\Omega(k)}$。这是一个精确的受限模型结论。一般复系数分解不要求
+各项保持支撑，而是允许不同切分在 $\Gamma$ 外相互抵消；因此不能从
+\eqref{eq:support-exact} 直接删除下标 $\Gamma$ 或 $+$。
+
+\subsection{少于最小平衡边界秩时，需要多少支撑外的抵消？}
+
+现在完全取消支撑和系数符号限制，固定任意分解
+\begin{equation}
+ T_{H,n}=\sum_{j=1}^r Z_j,
+ \qquad Z_j=A_j(X^{S_j})B_j(X^{S_j^c}),
+ \qquad S_j\in\calB.
+ \label{eq:arbitrary-support-decomposition}
+\end{equation}
+定义
+\begin{align}
+ K_j&=|\supp Z_j\cap\Gamma|,&
+ Q_j&=|\supp Z_j\setminus\Gamma|,&
+ L_j&=\frac{N}{n^{|\partial_H S_j|}}\le L.
+ \label{eq:leakage-definitions}
+\end{align}
+$K_j$ 数出第 $j$ 项覆盖的合法系数位置，$Q_j$ 数出它引入的非法位置。
+这些量只记录系数是否为零，不对系数的绝对值作任何假设。
+
+\begin{theorem}[必须发生的支撑外抵消]
+\label{thm:leakage-count}
+每个乘积项都满足
+\begin{equation}
+ Q_j\ge\frac{K_j^2}{L_j}-K_j
+       \ge\frac{K_j^2}{L}-K_j.
+ \label{eq:one-atom-leakage}
+\end{equation}
+若 $r<n^b$，则
+\begin{equation}
+ \boxed{\quad
+ \sum_{j=1}^r Q_j\ge N\left(\frac{n^b}{r}-1\right).
+ \quad}
+ \label{eq:total-leakage}
+\end{equation}
+特别地，令
+\[
+ \mathcal U=\bigcup_{j=1}^r(\supp Z_j\setminus\Gamma),
+\]
+则
+\begin{equation}
+ \boxed{\quad
+ |\mathcal U|\ge\frac{N(n^b-r)}{r^2}.
+ \quad}
+ \label{eq:cancellation-location-count}
+\end{equation}
+$\mathcal U$ 中的每个位置都至少有两个非零乘积项系数参与抵消。
+\end{theorem}
+
+\begin{proof}
+固定 $j$，暂时省去下标。只考虑 $A,B$ 在各自一侧内部一致的部分赋值上的
+非零系数。对 $\alpha\in[n]^{\partial_H S}$，分别以 $a_\alpha,b_\alpha$
+表示两侧边界标签等于 $\alpha$ 的这类系数个数。于是
+\begin{equation}
+ K=\sum_\alpha a_\alpha b_\alpha.
+ \label{eq:legal-rectangle-blocks}
+\end{equation}
+
+令 $V_S^\circ$ 为仅关联 $S$ 中边的顶点集，$V_C^\circ$ 为仅关联 $S^c$
+中边的顶点集。固定边界标签以后，每一侧的内部一致部分赋值由其内部顶点
+标签唯一决定，故
+\[
+ a_\alpha\le n^{|V_S^\circ|},\qquad
+ b_\alpha\le n^{|V_C^\circ|},\qquad
+ a_\alpha b_\alpha\le n^{|V_S^\circ|+|V_C^\circ|}=L_j.
+\]
+
+将边界标签为 $\alpha$ 的左侧非零系数与标签为 $\beta$ 的右侧非零系数
+配对，仍然得到非零乘积系数。只要 $\alpha\ne\beta$，这个位置就不属于
+$\Gamma$。因此
+\begin{align}
+ Q&\ge\sum_{\alpha\ne\beta}a_\alpha b_\beta\notag\\
+  &=\left(\sum_\alpha a_\alpha\right)
+    \left(\sum_\alpha b_\alpha\right)-K.
+ \label{eq:offdiagonal-count}
+\end{align}
+由 Cauchy--Schwarz 不等式以及 $a_\alpha b_\alpha\le L_j$，有
+\begin{align}
+ \left(\sum_\alpha a_\alpha\right)
+ \left(\sum_\alpha b_\alpha\right)
+ &\ge\left(\sum_\alpha\sqrt{a_\alpha b_\alpha}\right)^2\notag\\
+ &\ge\left(\frac{\sum_\alpha a_\alpha b_\alpha}{\sqrt{L_j}}\right)^2
+ =\frac{K^2}{L_j}.
+ \label{eq:rectangle-spillage-cauchy}
+\end{align}
+这证明 \eqref{eq:one-atom-leakage}。
+
+设 $P=\sum_jK_j$。因为各项支撑必须覆盖 $\Gamma$，所以 $P\ge N$。
+对 \eqref{eq:one-atom-leakage} 求和，再使用一次 Cauchy--Schwarz，得到
+\[
+ \sum_jQ_j\ge\frac{\sum_jK_j^2}{L}-P
+             \ge\frac{P^2}{rL}-P.
+\]
+当 $r<n^b$ 时，$rL<N$。函数 $x\mapsto x^2/(rL)-x$ 在 $x\ge N$ 上
+递增，故
+\[
+ \sum_jQ_j\ge\frac{N^2}{rL}-N
+             =N\left(\frac{n^b}{r}-1\right).
+\]
+每个支撑外位置最多被 $r$ 个 $Q_j$ 计数，因此
+$r|\mathcal U|\ge\sum_jQ_j$，推出 \eqref{eq:cancellation-location-count}。
+最后，在 $\omega\in\mathcal U$ 处至少有一个 $Z_j(\omega)\ne0$，而
+$\sum_jZ_j(\omega)=T_{H,n}(\omega)=0$，所以不可能只有一个非零项。
+\end{proof}
+
+当 $b=\Omega(k)$ 而 $r$ 只有多项式大小时，
+\eqref{eq:total-leakage} 要求大量支撑外系数精确抵消。这是一个对任意复数
+分解有效的必要条件。但一个简短的因子电路也可能生成极多非零系数，因此
+这个计数还没有把抵消转化为算术操作数或三次驻值辅助规模。
+
+\subsection{支撑投影的精确代价}
+
+设 $\Pi_H$ 为逐系数投影
+\[
+ \Pi_H(Z)=\one_\Gamma\odot Z,
+\]
+其中 $\odot$ 表示逐系数乘积。给定跨 $S|S^c$ 的乘积项 $Z=A\otimes B$，
+令 $A_\alpha,B_\alpha$ 分别为原因子在内部一致、边界标签固定为 $\alpha$
+的系数位置上的限制，保留这些位置原有的复系数。直接逐系数检查给出
+\begin{equation}
+ \boxed{\quad
+ \Pi_H(A\otimes B)
+   =\sum_{\alpha\in[n]^{\partial_H S}}A_\alpha\otimes B_\alpha.
+ \quad}
+ \label{eq:exact-support-projection}
+\end{equation}
+右侧每一项都保持目标支撑。
+
+\begin{proposition}[投影后的固定切分秩]
+\label{prop:projected-atom-rank}
+记 $m_S(A,B)$ 为同时满足 $A_\alpha\ne0$ 和 $B_\alpha\ne0$ 的边界
+赋值个数。则
+\begin{equation}
+ \rk\Flat_S\bigl(\Pi_H(A\otimes B)\bigr)
+   =m_S(A,B)\le n^{|\partial_H S|}.
+ \label{eq:projected-block-rank}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+按边界标签对左右系数坐标分别分块。
+\eqref{eq:exact-support-projection} 在这个矩阵表示中是块对角矩阵：不同
+$\alpha$ 的行支撑和列支撑都不相交。每个非零对角块等于
+$A_\alpha\otimes B_\alpha$，其矩阵秩为一。块对角矩阵的秩等于各块秩之和。
+\end{proof}
+
+这个投影不能作为免费的预处理。取全一系数张量
+\[
+ J=\bigotimes_{e\in E(H)}\left(\sum_{i,j=1}^n e_{ij}^{(e)}\right).
+\]
+它对每个切分都是一个乘积项，但 $\Pi_H(J)=T_{H,n}$。
+定理~\ref{thm:support-compatible-exact} 表明，若要求投影结果逐项保持支撑，
+至少需要 $n^b$ 项。对固定切分 $S$，命题~\ref{prop:projected-atom-rank}
+更给出精确代价 $n^{|\partial_H S|}$。
+
+如果允许投影结果重新使用任意复系数和任意混合切分，那么
+$\bpr(\Pi_H(J))=\bpr(T_{H,n})$ 正是原问题。于是，先删掉全部非法系数，
+再应用矩形计数的方案，仍然需要证明这次投影在所研究成本模型中的代价。
+
+% END sections/03_support.tex
+
+% BEGIN sections/04_norm.tex
+\section{平坦 Schmidt 谱、精确原子范数与抵消的条件数}
+\label{sec:atomic}
+
+本节把量子态语言中的几何重叠、分解系数和 Gram 矩阵分开计算。
+Denker 等人的近期工作将 partition rank 与多体纠缠维数、几何优化及其 SDP 松弛联系起来；
+其中三方情形的正交化，与四方以上一般切分不能直接正交化的区别，正是本节必须保留的区别\cite{Denker2026}。
+以下关于图张量的精确计算与条件数推论均给出独立证明。
+
+令 $H=(V,E)$ 无孤立点，$|E|=k$。
+把多项式的系数视为张量，记
+\begin{equation}
+ T=T_{H,n}=\sum_{\phi:V\to[n]}
+       \bigotimes_{e=uv\in E}|\phi(u),\phi(v)\rangle_e,
+ \qquad
+ \Psi=\frac{T}{n^{|V|/2}}.
+ \label{eq:normalized-network}
+\end{equation}
+不同的 $\phi$ 对应不同的标准基向量：只要知道每条边两个端点的标签，便知道所有顶点的标签。
+因此 $\|T\|_2^2=n^{|V|}$，并且 $\|\Psi\|_2=1$。
+这里及下文 $\|\cdot\|_2$ 表示系数张量的 Hilbert--Schmidt 范数。
+
+设 $\calB$ 是一个非空的允许二分集合；本轮主要取所有平衡二分。
+为避免与图的最大度 $D$ 混淆，记
+\begin{equation}
+ b(S)=|\partial_H S|,
+ \qquad b=\min_{S\in\calB}b(S),
+ \qquad B=n^b,
+ \qquad B_S=n^{b(S)}.
+ \label{eq:B-definition}
+\end{equation}
+同一个二分及其补集只算一种切分。
+
+\subsection{全部非零 Schmidt 系数都能精确写出}
+
+\begin{lemma}[平坦谱]
+\label{lem:flat-spectrum}
+对于每个边二分 $S|S^c$，$\Psi$ 的非零 Schmidt 系数均为 $B_S^{-1/2}$，共有 $B_S$ 个。
+于是对于任意沿该二分的单位乘积向量 $a=u\otimes v$，
+\begin{equation}
+ |\langle a,\Psi\rangle|\le B_S^{-1/2}.
+ \label{eq:single-atom-overlap}
+\end{equation}
+该上界可以取到。
+\end{lemma}
+
+\begin{proof}
+在尚未把关联腿合并为边参与方之前，$\Psi$ 是
+\[
+ \bigotimes_{v\in V}\frac1{\sqrt n}
+          \sum_{i=1}^n |i\rangle^{\otimes d_v}.
+\]
+对一个固定二分，完全位于同一侧的顶点因子是局部单位向量。
+每个边界顶点 $v\in\partial_H S$ 则给出
+\[
+ \frac1{\sqrt n}\sum_{i=1}^n
+       |i\rangle^{\otimes d_{v,S}}
+       \otimes |i\rangle^{\otimes d_{v,S^c}},
+ \qquad d_{v,S},d_{v,S^c}\ge1,
+\]
+这是 $n$ 个系数相等的 Schmidt 分解。
+不同顶点所用关联腿彼此独立；重新合并同侧的关联腿不改变 Schmidt 系数。
+因此存在两族正交单位向量，使得
+\begin{equation}
+ \Psi=B_S^{-1/2}\sum_{\alpha\in[n]^{\partial_H S}}
+       u^{(S)}_\alpha\otimes v^{(S^c)}_\alpha.
+ \label{eq:exact-schmidt-network}
+\end{equation}
+最大单位乘积重叠等于最大 Schmidt 系数，给出结论。
+\end{proof}
+
+\subsection{不限制分解项数时，凸范数恰好只看最小边界}
+
+称沿某个 $S\in\calB$ 可分离的单位向量为一个\emph{允许原子}，其集合记为 $\calA_{\calB}$。
+定义
+\begin{equation}
+ \gamma_{\calB}(x)
+   =\inf\left\{\sum_j|c_j|:
+       x=\sum_j c_j a_j,\ a_j\in\calA_{\calB}\right\}.
+ \label{eq:atomic-norm-def}
+\end{equation}
+此处项数没有预先限制。
+这是通常的原子范数；每条固定切分的单位乘积原子是紧集，有限并仍是紧集，
+而所有标准基向量都在其中，故其凸包定义了整个张量空间上的范数。
+在一条固定切分上，这个范数就是相应矩阵化的核范数。
+
+\begin{theorem}[原子范数及其误差松弛的精确值]
+\label{thm:exact-atomic}
+对于 \eqref{eq:normalized-network} 中的单位图张量，
+\begin{equation}
+ \boxed{\gamma_{\calB}(\Psi)=\sqrt B=n^{b/2}.}
+ \label{eq:exact-atomic}
+\end{equation}
+进一步，对于 $0\le\eps\le1$，
+\begin{equation}
+ \boxed{
+ \inf_{\|x-\Psi\|_2\le\eps}\gamma_{\calB}(x)
+       =(1-\eps)\sqrt B.}
+ \label{eq:robust-atomic}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+对于任意允许分解，利用引理 \ref{lem:flat-spectrum} 得
+\[
+ 1=|\langle\Psi,\Psi\rangle|
+  \le\sum_j|c_j|\,|\langle\Psi,a_j\rangle|
+  \le B^{-1/2}\sum_j|c_j|.
+\]
+所以 $\gamma_{\calB}(\Psi)\ge\sqrt B$。
+选取达到最小边界的切分，式 \eqref{eq:exact-schmidt-network} 有 $B$ 项，
+每项系数 $B^{-1/2}$，给出反向不等式。
+
+若 $\|x-\Psi\|_2\le\eps$，则
+\[
+ |\langle\Psi,x\rangle|
+ \ge1-|\langle\Psi,x-\Psi\rangle|
+ \ge1-\eps.
+\]
+同一个对偶见证 $\sqrt B\,\Psi$ 因而给出
+$\gamma_{\calB}(x)\ge(1-\eps)\sqrt B$。
+令 $x=(1-\eps)\Psi$ 即取到等号。
+\end{proof}
+
+这条定理是一项完整的计算，但不能把 $\gamma_{\calB}$ 的值直接当成分解项数。
+它允许对许多不同切分求和，最后的最优值仍等于最小边界切分的 Schmidt 核范数。
+若要从它得到项数下界，必须补上关于系数大小的数学论证。
+
+\subsection{项数与系数能量之间的精确损耗}
+
+\begin{proposition}[系数能量约束]
+\label{prop:coefficient-energy}
+设
+\[
+ \Psi=\sum_{j=1}^r c_j a_j,
+ \qquad \|a_j\|_2=1,
+ \qquad a_j\text{ 沿 }S_j|S_j^c\text{ 可分离},
+ \qquad E_c=\sum_{j=1}^r|c_j|^2.
+\]
+则
+\begin{equation}
+ E_c\sum_{j=1}^r B_{S_j}^{-1}\ge1,
+ \qquad
+ \boxed{rE_c\ge B.}
+ \label{eq:energy-rank-tradeoff}
+\end{equation}
+若 $x=\sum_jc_ja_j$ 仅满足 $\|x-\Psi\|_2\le\eps<1$，则相应地
+\begin{equation}
+ E_c\sum_{j=1}^r B_{S_j}^{-1}\ge(1-\eps)^2,
+ \qquad rE_c\ge(1-\eps)^2 B.
+ \label{eq:energy-rank-error}
+\end{equation}
+若 $\|x\|_2=1$ 且 $|\langle x,\Psi\rangle|^2\ge1-\eps$，右端可改成 $1-\eps$。
+\end{proposition}
+
+\begin{proof}
+对于精确分解，
+\[
+ 1\le\sum_j |c_j|B_{S_j}^{-1/2}
+ \le\left(\sum_j|c_j|^2\right)^{1/2}
+       \left(\sum_jB_{S_j}^{-1}\right)^{1/2}.
+\]
+平方后得到第一个不等式，再用 $B_{S_j}\ge B$ 即得第二个。
+近似版本分别将左端的 $1$ 替换为 $1-\eps$ 或 $\sqrt{1-\eps}$。
+\end{proof}
+
+例如，若另有 $E_c\le n^C$ 的假设，便得到 $r\ge n^{b-C}$。
+但是任意复系数分解并没有这个假设。
+即使输出的系数非负，也不能由此断定其有最短的非负因子分解。
+另一方面，若所有因子项确实逐项非负，可取 $c_j\ge0$ 和逐坐标非负的单位原子；原子之间的内积非负，从而
+\[
+ 1=\left\|\sum_jc_ja_j\right\|_2^2
+   \ge\sum_j c_j^2=E_c.
+\]
+因此非负分解需要 $r\ge B$，并由最小切分的 Schmidt 展开取到。
+
+\subsection{完整的 Gram 证书与近似情形}
+
+仅观察每一项与目标的重叠，尚未记录这些项之间的干涉。
+令 $A:\C^r\to\bigotimes_{e\in E}\C^{n^2}$ 的第 $j$ 列为 $a_j$，并记
+\begin{equation}
+ G=A^*A,
+ \qquad v=A^*\Psi,
+ \qquad L=\Span\{a_1,\ldots,a_r\}.
+ \label{eq:gram-data}
+\end{equation}
+$G$ 的对角元均为 $1$，但非对角元可以有任意复相位。
+记 $G^\dagger$ 为 Moore--Penrose 广义逆，$\lambda_+(G)$ 为最小的正特征值。
+
+\begin{theorem}[精确 Gram 公式]
+\label{thm:gram-certificate}
+对于上述原子列表，
+\begin{align}
+ \sup_{x\in L,\ \|x\|_2=1}|\langle\Psi,x\rangle|^2
+     &=v^*G^\dagger v,
+       \label{eq:gram-fidelity}\\
+ \operatorname{dist}(\Psi,L)^2
+     &=1-v^*G^\dagger v,
+       \label{eq:gram-distance}\\
+ v^*G^\dagger v
+     &\le\frac{\sum_j B_{S_j}^{-1}}{\lambda_+(G)}.
+       \label{eq:gram-estimate}
+\end{align}
+因此，若该张成空间包含一个误差至多 $\eps<1$ 的近似，则
+\begin{equation}
+ \boxed{
+ \lambda_+(G)
+  \le\frac{\sum_j B_{S_j}^{-1}}{1-\eps^2}
+  \le\frac{r}{B(1-\eps^2)}.}
+ \label{eq:gram-necessary-error}
+\end{equation}
+对于精确最短分解，可取线性无关的原子，因而
+\begin{equation}
+ \lambda_{\min}(G)\le \frac rB.
+ \label{eq:gram-exact-condition}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+到 $L$ 的正交投影为 $P_L=AG^\dagger A^*$。
+于是
+\[
+ \|P_L\Psi\|_2^2=\langle\Psi,P_L\Psi\rangle
+     =v^*G^\dagger v.
+\]
+投影的变分性质与 Pythagoras 恒等式分别给出
+\eqref{eq:gram-fidelity}、\eqref{eq:gram-distance}。
+同时 $v\in\operatorname{range}(G)$，所以
+\[
+ v^*G^\dagger v\le\lambda_+(G)^{-1}\|v\|_2^2
+       \le\lambda_+(G)^{-1}\sum_j B_{S_j}^{-1}.
+\]
+若存在误差至多 $\eps$ 的近似，投影误差至多 $\eps$，故该平方重叠至少为 $1-\eps^2$。
+最后，最短分解中的原子必线性无关；否则沿一个线性关系调整系数，可以消去至少一项，
+并且不会改变任何余项所属的切分。
+\end{proof}
+
+如果 $b\ge ck$，$k=\Theta(\log n)$，而 $r\le n^C$，
+式 \eqref{eq:gram-exact-condition} 要求
+\[
+ \lambda_{\min}(G)\le n^{C-ck}=n^{-\Omega(\log n)}.
+\]
+这说明任何短分解都必须具有非常严重的近线性相关性。
+它精确指出了所需抵消的规模，却没有排除这种抵消。
+复算术电路和本题的分解模型并不限制 Gram 特征值；
+因此本节的结论是\emph{条件数的必要条件}，尚不是任意复系数情形的项数下界。
+
+% END sections/04_norm.tex
+
+% BEGIN sections/05_barriers.tex
+\section{哪些加强已经遇到明确障碍}\label{sec:barriers}
+
+\subsection{为什么对数个切分已经足以耗尽共同合并空间}
+设 $k=2^a$，把图边用 $a$ 位二进制串标记。
+对每一位取该位为 $1$ 的边集 $S_i$。
+每个 $S_i$ 恰含 $k/2$ 条边，因而都是平衡切分；任意两条不同的边至少在一个 $S_i$ 中被分开。
+故这 $a=\log_2 k$ 个切分的共同细分已经有 $g=k$ 个单元。
+
+如果一种证明先把边各方合并成固定单元，并要求每个原切分仍是这些单元的并，
+那么任何一个合并单元都必须包含在共同细分的一个单元内。
+在上述例子中，每个单元只能是一条边。
+随后只做单元内局部线性映射、并把部分单元缩并为标量，若输出是
+\[
+ \Delta_L=\sum_{i=1}^L|i\rangle^{\otimes t},\qquad t\ge2,
+\]
+则每个保留的输出方跨单方切分的矩阵秩等于 $L$。
+局部映射不增加这一矩阵秩，而对应输入方维数只有 $n^2$，所以
+\begin{equation}\label{eq:local-diagonal-ceiling}
+                              L\le n^2.
+\end{equation}
+这解释了第~\ref{sec:diversity} 节证明的具体失效位置：一旦实际切分能够逐边编码，
+一个共同的、大维数 GHZ 见证便不再有可用的局部空间。
+这里限制的是这套共同合并后局部限制的方法，并非断言任何可能的下界方法都受此上界约束。
+
+\subsection{一般 fragmentation 定理的参数损失}
+把 $2k$ 个 incidence 位置按顶点星分成分划 $P$，把允许边切分改写成这些位置的二分族 $\mathcal R$。
+Karam 的定理~\cite[Theorem 1.4]{KaramInterplay} 在 $P$ 不细于任何 $\mathcal R$ 中分划时给出
+\begin{equation}\label{eq:karam-bound}
+ \mathcal R\text{-rank}(\Delta_P)\ge n^{c(2k)},
+ \qquad c(d)=3^{-2^{d+1}}.
+\end{equation}
+连通性保证该假设成立：若一个非平凡边切分不分裂任何顶点星，图就会分成两个非空部分。
+但在 $k=\Theta(\log n)$ 时，式~\eqref{eq:karam-bound} 的指数趋于零。
+该定理识别了正确的切分族结构，却没有提供需要的增长率。
+
+对本图张量有更直接的统一多项式下界。对每条边施加
+\[
+           |a,b\rangle\longmapsto \delta_{ab}|a\rangle.
+\]
+保留下来的标号在每条边两端相等；图连通，所以所有顶点标号相等。
+输出是 $\Delta_n$。任意非平凡边切分仍是非平凡切分，附录~\ref{app:diagonal} 给出
+\begin{equation}\label{eq:unconditional-n}
+                        \bpr(T_{H,n})\ge n.
+\end{equation}
+这比直接代入一般 fragmentation 指数更好，但仍不能分离 VP 与 VNP。
+
+\subsection{同样项数下的统一范数归一化不成立}
+Denker 等人~\cite[Appendices A--B]{Denker2026} 讨论了多方分割秩中的正交化问题。
+三方的 slice 型分解可以正交化；四方已有不能保持指定项数和切分的例子。
+因此，不能把任意 $r$ 项混合切分分解当作 $r$ 个正交分量。
+
+更直接的几何障碍来自 Baily--Danelon~\cite[Theorem 4.11]{BailyDanelon2026}：
+即使只有四方并且仅使用平衡的 $2|2$ 切分，秩至多 $3$ 的集合也可以不闭合。
+下面记录其退化的代数形式，以便明确抵消发生在哪里。
+
+令 $x_i,y_i$ 属于第 $i$ 个变量组，$p_{ij}$ 是第 $i,j$ 两组上的双线性形式。
+写
+\[
+ a_{12}=x_1y_2-x_2y_1,\quad
+ a_{13}=x_3y_1-x_1y_3,\quad
+ a_{23}=x_2y_3-x_3y_2,
+ \qquad A_{ij}(t)=a_{ij}+tp_{ij}.
+\]
+有两条逐项可验的 syzygy：
+\[
+ x_3a_{12}+x_2a_{13}+x_1a_{23}=0,
+ \qquad y_3a_{12}+y_2a_{13}+y_1a_{23}=0.
+\]
+定义
+\begin{align*}
+ \Xi={}&a_{12}p_{34}+a_{13}p_{24}+a_{23}p_{14}\\
+ &+y_4(x_3p_{12}+x_2p_{13}+x_1p_{23})
+  +x_4(y_3p_{12}+y_2p_{13}+y_1p_{23}).
+\end{align*}
+对于 $t\ne0$，
+\begin{align}\label{eq:nonclosed-family}
+ \Xi_t={}& A_{12}(t)\left(p_{34}+\frac{x_3y_4+y_3x_4}{t}\right)\notag\\
+ &+ A_{13}(t)\left(p_{24}+\frac{x_2y_4+y_2x_4}{t}\right)\notag\\
+ &+ A_{23}(t)\left(p_{14}+\frac{x_1y_4+y_1x_4}{t}\right)\\
+ ={}&\Xi+t(p_{12}p_{34}+p_{13}p_{24}+p_{23}p_{14}).\notag
+\end{align}
+每一项均为 $2|2$ 平衡乘积；所有 $t^{-1}$ 项通过上述 syzygy 精确消去。
+该文证明可以在一个固定、足够大的有限维四方空间中选择这些形式，使 $\Xi$ 的普通分割秩等于 $4$。
+这是本报告引入的文献定理，而非仅从上面的代数展开推出的事实。
+
+\begin{proposition}\label{prop:no-same-r-normalization}
+不存在只依赖于项数 $r$、方数和各方维数的有限统一常数，
+能保证每个单位范数、平衡秩至多 $r$ 的张量，都可用\emph{同样至多 $r$ 项}分解，且归一化原子的系数绝对值之和有该常数上界。
+这在一个固定四方空间、$r=3$ 时就失败。
+\end{proposition}
+\begin{proof}
+归一化式~\eqref{eq:nonclosed-family}，得到 $\Psi_t\to\Psi_0$，其中前者平衡秩至多 $3$，后者普通分割秩为 $4$。
+若对所有 $t$ 都能写
+\[
+ \Psi_t=\sum_{j=1}^{3}c_{j,t}u_{j,t},\qquad
+ \|u_{j,t}\|=1,\quad u_{j,t}\text{ 是某个平衡切分的乘积},\quad
+ \sum_j|c_{j,t}|\le C,
+\]
+则有限个切分所对应的单位乘积张量集合是紧集，系数也属于紧集。
+取子列可使所有 $c_{j,t},u_{j,t}$ 同时收敛。
+极限仍给出 $\Psi_0$ 的至多 $3$ 项平衡分解，与普通分割秩为 $4$ 矛盾。
+\end{proof}
+
+这个命题\textbf{没有}否定允许增加项数后的范数控制。
+一般原子范数 $\gamma_{\calB}$ 的定义允许任意有限项数，固定维数中它对单位球当然有界。
+附录~\ref{app:regularization} 反而证明：只涉及两个切分时，可以增加项数来得到与局部维数无关的多项式范数上界。
+必须区分“保留原来 $r$ 项的系数界”和“用更多项实现的最优原子范数界”。
+
+\subsection{乘法型谱不变量的一项严格限制}
+令 $\mu$ 是定义在任意局部格式的 $k$ 方张量上的非负函数，
+对局部同构不变，且对逐方 Kronecker 乘积满足
+\[
+                    \mu(A\otimes_{\rm K}B)\le\mu(A)\mu(B).
+\]
+若还要求对\emph{每个}允许的平衡乘积原子 $a$ 有 $\mu(a)\le1$，那么当
+$D\le\lfloor2k/3\rfloor$ 时，
+\begin{equation}\label{eq:multiplicative-no-go}
+                              \mu(T_{H,n})\le1.
+\end{equation}
+证明很短：将式~\eqref{eq:ghz-product} 中每个顶点 GHZ 因子补上其余边方的一维因子。
+其非平凡支撑只有 $\deg(v)\le D$ 个边方，可以全部包含在某个平衡侧内，
+所以它本身是一个允许的平衡乘积。
+这些因子的逐方 Kronecker 乘积正是 $T_{H,n}$，逐次应用次乘性即可。
+
+因此，不能直接把一套对所有平衡原子归一化、又具有上述次乘性的渐近谱不变量，作为此目标的大值见证。
+Wigderson--Zuiddam 的张量网络谱和压缩理论~\cite{WigdersonZuiddam} 本身并没有被否定；
+这里失败的是将其乘法资源结构与“平衡乘积项数”直接等同的迁移。
+平衡乘积原子并不对逐方 Kronecker 乘法封闭。
+
+\subsection{普通分割秩与低阶奇异余维的上限}
+任取一条边 $e$，逐基展开即可写
+\[
+                 T_{H,n}=\sum_{a,b=1}^n|a,b\rangle_e\otimes W_{ab},
+\]
+所以普通分割秩至多 $n^2$。这些切分通常是 $1|(k-1)$，不在我们允许的平衡族内。
+因此不能把普通分割秩、analytic rank 或普通 strength 的界直接替换为 $\bpr$ 的界。
+
+对于任意边逐组一次多项式 $f$，令两个完整边变量组为零，则 $f$ 的所有一阶偏导都为零，
+因为一个一阶偏导至多移去其中一组。
+于是
+\[
+                         \codim\Sing(f)\le2n^2.
+\]
+更一般地，同时把 $t+1$ 个边变量组置零，则所有总阶数至多 $t$ 的偏导都为零，故相应共同零点簇的余维至多
+\begin{equation}\label{eq:jet-codim-ceiling}
+                            (t+1)n^2\qquad(0\le t<k).
+\end{equation}
+令 $\rk_S(f)$ 表示把 $f$ 写成正次数齐次因子乘积之和所需的最少项数。
+这采用该文的 Schmidt 秩约定；若将 strength 定义为项数减一，须相应平移。
+Kazhdan--Lampert--Polishchuk~\cite[Theorem 1.4]{KLP} 在特征零的齐次情形给出
+\[
+       \tfrac12\codim\Sing(f)\le\rk_S(f)
+       \le(\deg f-1)\codim\Sing(f).
+\]
+其生成式允许一次因子，不能保持平衡多重次数。
+在 $k=\Theta(\log n)$ 窗口，式~\eqref{eq:jet-codim-ceiling} 所控制的这类余维始终只是多项式量级。
+这不排除更细的几何不变量，但指出了直接使用这些余维的限度。
+
+% END sections/05_barriers.tex
+
+% BEGIN sections/06_outlook.tex
+\section{对式（52）的最终判断与可继续推进的精确命题}\label{sec:outlook}
+
+\subsection{这一轮确实增加了什么}
+本轮不是只再次观察到图张量的固定切分谱很大。
+第~\ref{sec:diversity} 节把\emph{同一个}局部限制同时施加到全部实际分解项，
+保留各项的不同切分，并把目标送到一个已知普通分割秩的大对角张量。
+所以这个部分结论已经跨过“分别算秩再相加”的障碍。
+
+它给出一个可独立计算的联合结构不等式：
+\begin{equation}\label{eq:final-joint}
+                   g\log_n r\ge c_H k,
+ \qquad c_H=\frac{h}{12(D-1)}.
+\end{equation}
+如果存在 $r\le n^C$ 的短分解，就必须有
+\[
+                    g\ge(c_H/C)k,
+ \qquad m\ge\log_2 k-O_{H,C}(1).
+\]
+因此短分解必须产生线性数量的共同细分单元。
+这个要求不随因子的范数、系数高度或符号改变。
+
+另一方面，附录~\ref{app:regularization} 控制了任意两种切分之间的全部抵消：
+\[
+ \text{两切分 $r$ 项}\quad\Longrightarrow\quad
+ \gamma\le4r^2\|T\|_2.
+\]
+它把一个此前只能用于条件良好分解的范数见证，变成了两切分模型中无条件有效的下界。
+这是与森林打包不同的第二条机制；两条机制均没有扩展成不受限式（52）。
+
+\subsection{不能仅凭新的切分分布不等式完成分离}
+这里给出一个精确的局限测试。
+考虑一个形式列表：把所有平衡无序切分各重复 $n$ 次。
+其总长度至多 $n2^{k-1}$，当 $k=\Theta(\log n)$ 时为多项式。
+我们没有为此列表指定任何因子，更没有声称它是 $T_{H,n}$ 的分解。
+
+对任意使平衡单元并族非空的 $g$ 单元划分
+$\calP=\{C_1,\ldots,C_g\}$（$2\le g\le k$），在每个单元中选取
+$\lfloor|C_i|/2\rfloor$ 或 $\lceil|C_i|/2\rceil$ 条边，使总数为 $\lfloor k/2\rfloor$。
+所得边集 $S$ 是平衡的。它与任意单元并的 Hamming 距离至少为
+\[
+ \sum_{i=1}^{g}\left\lfloor\frac{|C_i|}{2}\right\rfloor
+ \ge\frac{k-g}{2}.
+\]
+因此在该形式列表中，至少有 $n$ 项达到这个误差，故
+\begin{equation}\label{eq:formal-cut-profile}
+ \sum_j n^{2\delta_j(\calP)}
+       \ge n^{1+k-g}\ge n^{k/g}.
+\end{equation}
+最后一步因为
+$g(1+k-g)-k=(g-1)(k-g)\ge0$。
+
+取单边切分可知扩张常数 $h\le2$；$D\ge2$。
+记 $x=k/g\ge1$，于是
+\[
+ \log_n\left(q^{\lceil hk/(3g)\rceil}\right)
+ \le\frac{hx/3+1}{2(D-1)}
+ \le x/3+1/2\le x.
+\]
+所以式~\eqref{eq:formal-cut-profile} 甚至满足第~\ref{sec:diversity} 节的精确 Hamming 形式下界。
+这个测试说明：\textbf{切分数和粗化误差的数值约束，需要与系数相容条件相联，才能排除所有多项式项数候选。}
+并不是再优化一个常数就能补上最后一步。
+
+\subsection{为什么完整目标仍然具有分离意义}
+记 $s(f)$ 为二输入门、无除法复算术电路大小，采用 VP 的通常电路模型。
+上一轮用到的平衡乘积化可以简洁重述如下。
+对次数 $k$ 的齐次多项式，选出首次跨过次数 $k/2$ 的乘法门。
+这些门的两个输入次数至多 $k/2$；把其输出形式地替换为新变量后，
+次数 $k$ 的输出至多对这些新变量一次，因为两个这样的权次数之和超过 $k$。
+把这些变量全置零则输出为零。
+故输出是至多电路门数个 $p_iq_i$ 的和。
+
+若 $\deg p_i\le2k/3$，这项已平衡；
+否则写 $p_i=a_ib_i$，两输入次数均至多 $k/2$，其中较大者次数超过 $k/3$。
+将另一输入与 $q_i$ 合并，就得到一次数在 $[k/3,k/2]$ 的因子以及其补因子。
+先齐次化的一般电路只付出 $O((k+1)^2)$ 开销。
+
+对于边逐组一次的输出，把每个平衡乘积投影到逐组一次分量。
+每个分配边组给左、右因子的选择贡献一项，选择总数至多 $2^k$。
+因此
+\begin{equation}\label{eq:circuit-bpr-transfer}
+                  \bpr(f)\le O(2^k(k+1)^2s(f)).
+\end{equation}
+在 $k=\Theta(\log n)$ 时，前面的损失为多项式。
+所以若真正证明不受限的 $\bpr(T_{H_k,n})=n^{\omega(1)}$，就获得显式一般算术电路超多项式下界。
+
+这里目标族也确实属于 VNP。令 $\ell=\lceil\log_2 n\rceil$，为每个图顶点引入
+$\ell$ 个 Boolean 求和变量 $z_v$。对 $a\in[n]$，令 $a_t$ 为 $a-1$ 的二进制编码，置
+\[
+ \chi_a(z_v)=\prod_{t=1}^{\ell}
+       z_{v,t}^{a_t}(1-z_{v,t})^{1-a_t},\qquad
+ W_e(X,z_u,z_v)=\sum_{a,b=1}^{n}X^{(e)}_{ab}\chi_a(z_u)\chi_b(z_v).
+\]
+在 Boolean 点上，每个 $\chi_a$ 精确选择一个合法顶点标号；不合法编码的所有选择器均为零。
+由于图没有孤立点，
+\[
+ T_{H,n}(X)=\sum_{z\in\{0,1\}^{|V|\ell}}\prod_{e=uv\in E}W_e(X,z_u,z_v).
+\]
+这给出以下明确的资源界：
+\[
+ \text{求和变量数}=O(k\log n),\qquad
+ \text{见证电路大小}=O(kn^2\log n),\qquad
+ \text{见证次数}=O(k\log n).
+\]
+当 $k=\Theta(\log n)$ 时这些参数均为多项式有界，
+故满足 VNP 定义。
+
+结合前轮到匹配多项式及正则三次驻值实现的定量归约，才能转回目标辅助规模。
+这一逻辑没有允许我们把“不同切分数少”的附加条件施加到任意小电路上。
+
+\subsection{一个比统一系数界更合适的待证命题}
+本轮的非闭性审计表明，保持同样项数的统一系数界要求过强。
+更合理的问题是允许增加项数，只控制\emph{最优}原子范数。
+例如，下述命题若对所有允许的张量成立，就足以完成当前目标：
+\begin{equation}\label{eq:open-regularization}
+ \gamma_{\calB}(F)
+       \le 2^{Ck}\bigl(\bpr(F)+1\bigr)^A\|F\|_2,
+ \qquad A,C\text{ 为绝对常数}.
+\end{equation}
+它是\textbf{尚未证明、也未被本报告确立为正确猜想}的充分条件。
+对 $F=\Psi$，若成立，则
+\[
+ (r+1)^A\ge2^{-Ck}n^{b/2}
+ \ge2^{-Ck}n^{hk/6},
+\]
+在 $k=\Theta(\log n)$ 时立刻给出超多项式下界。
+我们已经证明它在只出现两种切分时有常数指数版本，
+而 Baily--Danelon 的非闭性并没有否定“允许增加项数”的这类命题。
+当然，不排除存在三个或更多交叉切分、固定小项数而最优原子范数随局部维数增长的反例。
+
+一个具体且可判成败的下一步，是固定四个交集组，允许三种交叉切分
+\[
+                        12|34,\quad13|24,\quad14|23,
+\]
+研究一个统一于局部维数的界
+\[
+ \gamma_{\{12|34,13|24,14|23\}}(F)
+       \le P(r)\|F\|_2,
+\]
+其中 $P$ 的次数、系数需明确给出；或者构造固定 $r$ 的反例。
+即使得到这个三切分结论，也还须严格追踪更多切分的依赖，不能把固定切分数的常数默认为 $k$ 增长时仍可用。
+
+\subsection{最终状态}
+\begin{center}
+\begin{tabular}{p{0.42\textwidth}p{0.45\textwidth}}
+\toprule
+命题范围 & 本轮状态\\\midrule
+共同细分 $g=o(k)$，任意复系数 & 已证超多项式项数下界。\\
+$m\le(1-\eps)\log_2 k$ 个不同切分 & 已证 $r\ge n^{\Omega(k^\eps)}$。\\
+任意两种切分，任意抵消 & 已证 $r\ge\tfrac12n^{b/4}$，并有误差版本。\\
+一个例外切分项 & 已证 $r\ge n^b/(1+2\sqrt2)^2$。\\
+每项支撑包含于目标支持 & 精确答案 $n^b$。\\
+任意数量平衡切分、任意复系数 & 式（52）仍未闭合；统一无条件界仍仅有本报告证明的 $r\ge n$。\\
+VP 与 VNP 分离 & 未证明。\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+现在较清楚的证明感觉是：必须找到能够同时保留多个切分的操作，或者能够在多个切分之间控制抵消的正规化。
+前者在共同单元仍大时通过森林打包实现；后者在两切分时通过支撑投影实现。
+真正未被处理的是：大量交叉切分已经逐边区分参与方之后，输出所要求的相同系数与零坐标，怎样限制它们共同完成抵消的能力。
+
+% END sections/06_outlook.tex
+
+\appendix
+% BEGIN sections/07_diagonal.tex
+\section{对角张量的分割秩：所用引理的完整证明}\label{app:diagonal}
+
+我们使用 Naslund 的对角引理~\cite[Lemma 11]{Naslund}。
+为使主论证可独立阅读，以下以 $\C$ 为底域重写证明。
+
+\begin{lemma}\label{lem:diagonal-rank}
+设 $t\ge2$，$\lambda_1,\ldots,\lambda_L$ 均非零，则
+\[
+ \Delta=\sum_{i=1}^{L}\lambda_i|i\rangle^{\otimes t}
+ \quad\Longrightarrow\quad \pr(\Delta)=L.
+\]
+其中普通分割秩允许每一项沿任意非平凡二分相乘，切分随项变化。
+\end{lemma}
+\begin{proof}
+显式展开给出上界 $L$。对方数 $t$ 归纳证明下界。
+$t=2$ 是对角矩阵的秩。
+假设有一个 $r<L$ 项分解，将每项写成
+\[
+                   f_j(x_{S_j})g_j(x_{S_j^c}),
+\]
+并把较小一侧记为 $S_j$。
+
+若没有任何单方因子，则所有两侧至少含两个方。
+对任一方，例如 $x_1$，把函数沿该坐标求和。
+左端仍是 $L$ 个非零对角系数的 $(t-1)$ 方张量；
+右端每项仍跨一个非平凡二分，项数不超过 $r$，与归纳假设矛盾。
+
+否则，存在某一方 $x_a$，有 $u\ge1$ 项以它为单方因子。
+在 $\C^L$ 中考虑这 $u$ 个单方函数的共同湮灭子空间
+\[
+ \mathcal V=\left\{v:\sum_{i=1}^{L}v(i)f_j(i)=0
+                  \text{ 对所有上述单方项成立}\right\}.
+\]
+它的维数至少 $L-u$。存在 $v\in\mathcal V$ 具有至少 $L-u$ 个非零坐标：
+例如选取该空间的一组基，从不恒为零的坐标上避开有限个线性超平面即可。
+这样的坐标至少有 $\dim\mathcal V$ 个，否则空间本身维数会更小。
+
+用 $v$ 沿第 $a$ 方缩并。
+左端有至少 $L-u$ 个非零对角系数 $\lambda_iv(i)$，
+所以归纳假设给出普通分割秩至少 $L-u$。
+右端的 $u$ 个单方项全部消失；其余项缩并后仍跨非平凡二分，
+因为若其某一侧原来恰为 $\{a\}$，该项本应已被算在这 $u$ 项中。
+故右端秩至多 $r-u<L-u$，矛盾。
+\end{proof}
+
+若只允许普通分割族的一部分，秩只能更大。
+因此，只要主定理中的每一个乘积项经共同局部映射后仍保有一个非平凡二分，
+输出 $\Delta_{q^p}$ 就足以证明原项数至少 $q^p$。
+这个步骤完全允许复系数抵消；它不使用支撑计数或范数归一化。
+
+% END sections/07_diagonal.tex
+
+% BEGIN sections/08_regularization.tex
+\section{两种切分的无维数正规化：允许增加项数以后能证明什么}
+\label{sec:regularization}
+\label{app:regularization}
+
+前面的非闭性现象排除了一个过强要求：不能保证每个最短分解在保持原项数时具有统一有界的系数。
+但这并未排除允许增加项数后的范数控制。
+本节直接重建两条无维数的正规化不等式。
+它们不假设原分解正交，也不假设原系数有界；新分解只使用原有两种切分。
+这里的论证与常数均在下文证明，不能理解为文献 \cite{Denker2026} 已经证明了这些结论。
+
+\subsection{任意两种切分：共同小空间与范数控制}
+
+设 $P=S|S^c$、$Q=R|R^c$ 是任意两种二分。
+将参与方按照这两个二分的交集归成四组
+\begin{equation}
+ I_1=S\cap R,\quad I_2=S\cap R^c,\quad
+ I_3=S^c\cap R,\quad I_4=S^c\cap R^c.
+ \label{eq:four-blocks}
+\end{equation}
+空交集对应一维 Hilbert 空间。
+以 $\mathcal H_i$ 表示第 $i$ 组的空间，则 $P=12|34$、$Q=13|24$。
+在四组上分别施加局部线性映射，仍然是对 $P$、$Q$ 都局部的操作。
+这是本节能够同时保留两种切分的原因。
+
+\begin{lemma}[两个低秩支撑的稳健压缩]
+\label{lem:two-support-compression}
+设 $T=X+Y$，且
+\[
+ \rk\Flat_{12|34}(X)\le p,
+ \qquad \rk\Flat_{13|24}(Y)\le s,
+ \qquad p,s\ge1.
+\]
+则对每个 $i\in\{1,2,3,4\}$，存在 $\mathcal H_i$ 上秩至多 $2ps$ 的正交投影 $\Pi_i$，使得
+\begin{equation}
+ \|(I-\Pi_i)X\|_2\le\sqrt2\,\|T\|_2.
+ \label{eq:one-block-compression}
+\end{equation}
+这里 $\Pi_i$ 在其他三个空间上按恒等算子延拓。
+\end{lemma}
+
+\begin{proof}
+先处理 $i=1$。
+由 $X$ 的 $12|34$ 秩界，可在 $\mathcal H_3\otimes\mathcal H_4$ 上选取秩至多 $p$ 的正交投影 $P_{34}$，满足
+\[
+ (I_{12}\otimes P_{34})X=X.
+\]
+同理由 $Y$ 的 $13|24$ 秩界，可在 $\mathcal H_2\otimes\mathcal H_4$ 上选取秩至多 $s$ 的正交投影 $Q_{24}$，满足
+\[
+ (I_{13}\otimes Q_{24})Y=Y.
+\]
+在 $\mathcal H_2\otimes\mathcal H_3\otimes\mathcal H_4$ 上适当延拓这两个投影，记为 $\widehat P$、$\widehat Q$，并定义
+\[
+ K=\widehat P\widehat Q\widehat P.
+\]
+作用于四方张量时，默认在第 $1$ 组上补恒等算子；下式的 $\tr K$ 只在 $234$ 空间取迹。
+于是 $0\preceq K\preceq I$，并且
+\begin{align}
+ \tr K
+ &=\tr(\widehat P\widehat Q)
+   =\tr_{\mathcal H_4}\!\left[
+       (\tr_{\mathcal H_3}P_{34})
+       (\tr_{\mathcal H_2}Q_{24})\right]
+       \notag\\
+ &\le (\tr P_{34})(\tr Q_{24})\le ps.
+ \label{eq:overlap-projector-trace}
+\end{align}
+最后一步使用正半定算子 $A,B$ 的初等不等式
+$\tr(AB)\le(\tr A)(\tr B)$；例如由 $B\preceq(\tr B)I$ 即得。
+
+因为 $\widehat P X=X$、$\widehat QY=Y$，有
+\begin{align}
+ \langle X,(I-K)X\rangle
+  &=\langle X,(I-\widehat Q)X\rangle
+    =\|(I-\widehat Q)X\|_2^2\notag\\
+  &=\|(I-\widehat Q)T\|_2^2
+    \le\|T\|_2^2.
+ \label{eq:high-overlap-K}
+\end{align}
+令 $R_1$ 是 $K$ 对应特征值至少 $1/2$ 的谱投影。
+式 \eqref{eq:overlap-projector-trace} 给出 $\rk R_1\le2ps$，而算子不等式
+\[
+ I-R_1\preceq2(I-K)
+\]
+与 \eqref{eq:high-overlap-K} 给出
+\begin{equation}
+ \|X-(I_1\otimes R_1)X\|_2^2\le2\|T\|_2^2.
+ \label{eq:complement-low-rank}
+\end{equation}
+张量 $(I_1\otimes R_1)X$ 沿 $1|234$ 的 Schmidt 秩至多 $2ps$。
+因此 $X$ 在该切分的最佳秩 $2ps$ 截断误差也至多 $\sqrt2\|T\|_2$。
+取其左 Schmidt 支撑上的投影为 $\Pi_1$，便得到 \eqref{eq:one-block-compression}。
+
+另外三组完全同理，但所用支撑需要明确列出：
+对 $i=2$ 使用 $X$ 的 $34$ 支撑和 $Y$ 的 $13$ 支撑；
+对 $i=3$ 使用 $X$ 的 $12$ 支撑和 $Y$ 的 $24$ 支撑；
+对 $i=4$ 使用 $X$ 的 $12$ 支撑和 $Y$ 的 $13$ 支撑。
+每次两个支撑在剩余三组中的一组重叠，故同样有迹界 $ps$。
+\end{proof}
+
+\begin{theorem}[任意两种切分的无维数原子范数界]
+\label{thm:two-cut-regularization}
+在引理 \ref{lem:two-support-compression} 的条件下，
+\begin{equation}
+ \boxed{
+ \gamma_{\{P,Q\}}(T)
+ \le\left(2ps+4\sqrt p+(4+\sqrt2)\sqrt s\right)\|T\|_2.}
+ \label{eq:two-cut-atomic-bound}
+\end{equation}
+也可以交换 $p,s$ 后取较小的常数。
+此外存在至多 $4p^2s^2+2p+2s$ 项的分解，实现上述系数绝对值和的上界。
+特别地，如果 $T$ 有一个共 $r$ 项、只使用 $P,Q$ 两种切分的分解，则
+\begin{equation}
+ \boxed{\gamma_{\{P,Q\}}(T)\le4r^2\|T\|_2.}
+ \label{eq:two-cut-crude-bound}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+令 $\Pi=\Pi_1\otimes\Pi_2\otimes\Pi_3\otimes\Pi_4$。
+四个局部投影彼此对易，故
+\[
+ I-\Pi\preceq\sum_{i=1}^4(I-\Pi_i).
+\]
+结合引理得到
+\begin{equation}
+ \|X-\Pi X\|_2^2\le8\|T\|_2^2.
+ \label{eq:joint-core-error}
+\end{equation}
+将 $T$ 写成
+\begin{equation}
+ T=(X-\Pi X)+(Y-\Pi Y)+\Pi T.
+ \label{eq:core-tail-split}
+\end{equation}
+记三项依次为 $X_1,Y_1,T_0$。
+因为 $\Pi$ 对 $P$、$Q$ 都是局部的，
+\[
+ \rk\Flat_P(X_1)\le2p,
+ \qquad \rk\Flat_Q(Y_1)\le2s.
+\]
+同时
+\[
+ \|X_1\|_2\le2\sqrt2\|T\|_2,
+ \qquad
+ \|Y_1\|_2
+ =\|(I-\Pi)T-X_1\|_2
+ \le(1+2\sqrt2)\|T\|_2.
+\]
+在一条固定切分上，核范数至多是秩的平方根乘以 Hilbert--Schmidt 范数，因此
+\begin{align*}
+ \gamma_{\{P,Q\}}(X_1)
+  &\le\sqrt{2p}\,\|X_1\|_2
+    \le4\sqrt p\,\|T\|_2,\\
+ \gamma_{\{P,Q\}}(Y_1)
+  &\le\sqrt{2s}\,\|Y_1\|_2
+    \le(4+\sqrt2)\sqrt s\,\|T\|_2.
+\end{align*}
+
+剩下的 $T_0$ 在四组的每一组上都只使用至多 $2ps$ 维空间。
+所以沿 $12|34$ 的矩阵秩至多 $(2ps)^2$，并且 $\|T_0\|_2\le\|T\|_2$。
+再次用核范数界得到
+\[
+ \gamma_{\{P,Q\}}(T_0)\le2ps\,\|T\|_2.
+\]
+对 \eqref{eq:core-tail-split} 的三项分别作 Schmidt 展开，便得到
+\eqref{eq:two-cut-atomic-bound} 及所声称的项数。
+
+对于一个 $r$ 项的原分解，按切分将项合并为 $X$、$Y$。
+若两类都非空，可取 $p,s\ge1$ 且 $p+s\le r$。
+利用
+\[
+ 2ps\le\frac{r^2}{2},
+ \qquad 4\sqrt p+(4+\sqrt2)\sqrt s\le6(p+s)\le6r,
+\]
+以及 $r\ge2$，即可将常数粗略放大到 $4r^2$。
+若原分解只使用一种切分，直接由矩阵核范数界得到
+$\gamma(T)\le\sqrt r\|T\|_2$，当然也满足 \eqref{eq:two-cut-crude-bound}。
+\end{proof}
+
+\begin{remark}[与四方 Schmidt 秩不等式的关系]
+Cadney--Huber--Linden--Winter 证明，对于同一个四方纯态，
+其约化态的秩满足 $r_1\le r_{12}r_{13}$\cite{Cadney2014}。
+上述支撑迹计算在 $T=0$、即 $Y=-X$ 时，也能恢复这一乘积界：
+此时 $KX=X$，可以选取 $K$ 的 $1$ 特征空间，维数至多 $ps$，而不需要阈值 $1/2$。
+本节额外保留了 $T=X+Y\ne0$ 的残差范数，进而控制正规化分解的系数和；
+这一稳健范数结论由本节直接证明，没有从该文的秩不等式直接引入。
+\end{remark}
+
+\begin{corollary}[两种切分允许任意抵消时的图张量下界]
+\label{cor:two-cut-norm-lower}
+若 $\Psi$ 有一个只使用两种允许切分的 $r$ 项分解，则
+\begin{equation}
+ \boxed{r\ge\frac12 B^{1/4}=\frac12 n^{b/4}.}
+ \label{eq:two-cut-norm-lower}
+\end{equation}
+若存在同样切分类型的近似 $T'$，满足
+$\|T'-\Psi\|_2\le\eps<1$，则
+\begin{equation}
+ r\ge\frac12\sqrt{\frac{1-\eps}{1+\eps}}\,B^{1/4}.
+ \label{eq:two-cut-norm-approx-lower}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+精确情形由 $\sqrt B=\gamma_{\calB}(\Psi)
+\le\gamma_{\{P,Q\}}(\Psi)\le4r^2$ 得到。
+近似情形由定理 \ref{thm:exact-atomic} 的误差版本以及
+$\|T'\|_2\le1+\eps$ 得到
+\[
+ (1-\eps)\sqrt B
+   \le\gamma_{\calB}(T')
+   \le4r^2(1+\eps).
+\]
+\end{proof}
+
+这一论证没有借助图的展开性，直到最后才代入 $b\ge ck$。
+它解释了为什么固定两种切分的全部抵消确实可以控制：
+发生大幅抵消的两组张量可以同时压缩到四个交集组上的小空间，
+而空间外的部分具有受输出范数控制的能量。
+第三种切分可能横跨这些交集组，使上述投影不再保持其秩。
+即使第三种切分恰为 $14|23$、仍保留这四组，余下两类项之和也不再自动具有单一 $Q$ 切分的小秩支撑。
+此时不能直接得到式~\eqref{eq:high-overlap-K} 所需的 $\widehat QY=Y$。
+所以，既要处理共同局部性，也要处理混合残差的支撑，不能机械迭代本证明。
+
+\subsection{一个例外项：项数平方根级的范数界}
+
+任意两种切分的结果可以进一步改进一个特别重要的情况：除了一个项以外，其余项都使用同一个切分。
+
+\begin{proposition}[一个 $P$ 乘积项与 $Q$ 秩 $s$]
+\label{prop:one-exception-regularization}
+设 $X$ 沿 $P$ 是一个乘积张量，$\rk\Flat_Q(Y)\le s$，$s\ge1$，且 $T=X+Y$。
+则
+\begin{equation}
+ \boxed{
+ \gamma_{\{P,Q\}}(T)
+   \le\bigl(\sqrt{s+1}+2\sqrt{2s}\bigr)\|T\|_2.}
+ \label{eq:one-exception-atomic}
+\end{equation}
+存在至多 $s+1$ 个 $P$ 乘积项和 $2s$ 个 $Q$ 乘积项，实现该界。
+换言之，即使原来的 $s+1$ 项分解系数极不稳定，至多 $3s+1$ 项足以达到这个范数控制。
+\end{proposition}
+
+\begin{proof}
+继续使用 \eqref{eq:four-blocks} 的四组空间。
+写 $X=u_{12}\otimes v_{34}$，所有标量系数均可吸收到 $u$ 或 $v$ 中。
+对两因子分别作 Schmidt 分解：
+\[
+ u_{12}=\sum_i\alpha_i a_i\otimes b_i,
+ \qquad
+ v_{34}=\sum_j\beta_j c_j\otimes d_j,
+ \qquad \alpha_i,\beta_j\ge0.
+\]
+各组向量分别正交归一。
+重新按 $Q=13|24$ 合并后，得到一个明确的 Schmidt 分解
+\begin{equation}
+ X=\sum_{i,j}\alpha_i\beta_j
+      (a_i\otimes c_j)\otimes(b_i\otimes d_j).
+ \label{eq:kronecker-schmidt}
+\end{equation}
+其 Schmidt 系数为所有 $\alpha_i\beta_j$。
+取其中最大的 $s$ 个系数对应项之和为 $Z$；若总项数不足 $s$ 则全部保留。
+即使某些系数相等，仍可在 \eqref{eq:kronecker-schmidt} 给定的乘积奇异向量基中任取所需个数；
+这仍是最优秩 $s$ 截断，无须在简并奇异空间中选取纠缠的基向量。
+
+Eckart--Young 定理给出
+\[
+ \|X-Z\|_2
+   =\min_{\rk\Flat_Q(W)\le s}\|X-W\|_2
+   \le\|X-(-Y)\|_2=\|T\|_2.
+\]
+关键在于 \eqref{eq:kronecker-schmidt} 的每个保留项不仅沿 $Q$ 可分离，
+而且在四组上完全可分离，故也沿 $P$ 可分离。
+于是
+\[
+ \rk\Flat_P(Z)\le s,
+ \qquad \rk\Flat_Q(Z)\le s.
+\]
+令
+\[
+ R_0=X-Z,\qquad U_0=Y+Z.
+\]
+则 $T=R_0+U_0$，并且
+\begin{align*}
+ \rk\Flat_P(R_0)&\le s+1,&
+ \|R_0\|_2&\le\|T\|_2,\\
+ \rk\Flat_Q(U_0)&\le2s,&
+ \|U_0\|_2&\le\|T\|_2+\|R_0\|_2\le2\|T\|_2.
+\end{align*}
+分别在 $P$、$Q$ 上作 Schmidt 展开并对奇异值使用 Cauchy--Schwarz，不等式立即成立。
+这里没有声称 $R_0$ 与 $U_0$ 互相正交。
+\end{proof}
+
+\begin{corollary}[一个例外切分项的近最小切分下界]
+\label{cor:one-exception-lower}
+若 $\Psi$ 的 $r$ 项分解中，除一个项以外的所有项都使用同一个切分，则
+\begin{equation}
+ \boxed{r\ge\frac{B}{(1+2\sqrt2)^2}.}
+ \label{eq:one-exception-lower}
+\end{equation}
+若只要求相同类型的分解近似 $\Psi$，且 Hilbert--Schmidt 误差至多 $\eps<1$，则
+\begin{equation}
+ r\ge\left(\frac{1-\eps}{1+\eps}\right)^2
+            \frac{B}{(1+2\sqrt2)^2}.
+ \label{eq:one-exception-approx-lower}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+令 $s=r-1$。对于 $r\ge2$，命题给出
+\[
+ \gamma_{\{P,Q\}}(T)
+ \le\bigl(\sqrt r+2\sqrt{2(r-1)}\bigr)\|T\|_2
+ \le(1+2\sqrt2)\sqrt r\,\|T\|_2.
+\]
+精确情形代入 $T=\Psi$ 和 $\gamma_{\calB}(\Psi)=\sqrt B$ 即得。
+近似情形再用
+$\gamma_{\calB}(T)\ge(1-\eps)\sqrt B$、$\|T\|_2\le1+\eps$。
+若只出现一种切分或只有一项，直接应用固定切分的谱界即可覆盖相应端点。
+\end{proof}
+
+\subsection{本节完成的部分与仍然缺少的统一不等式}
+
+本节证明了以下两个不同强度的结论。
+任意两种切分之间，允许增加项数可把原子范数控制为 $O(r^2)\|T\|_2$；
+若其中一种切分只出现一个项，则可改进为 $O(\sqrt r)\|T\|_2$。
+二者均允许任意复系数和任意严重的原始抵消。
+它们说明，不能保持原项数正交化，并不等于完全不能正规化。
+
+但对于不限制不同切分数的分解，本节没有证明
+\begin{equation}
+ \gamma_{\calB}(T)\le F(k,r)\|T\|_2
+ \qquad\text{只要 }\bpr_{\calB}(T)\le r
+ \label{eq:unresolved-norm-rank}
+\end{equation}
+具有足够好的 $F$。
+若能证明
+\[
+ F(k,r)\le2^{O(k)}r^{O(1)},
+\]
+则结合精确原子范数 $n^{\Omega(k)}$，在 $k=\Theta(\log n)$ 的窗口便可得到所需的超多项式项数下界。
+相反，若只能证明 $F(k,r)=r^{O(k)}$，一般只能得到固定多项式级的下界。
+这一区别不能藏在 ``常数依赖于张量阶数'' 的记号里。
+
+三个或更多切分已超出了本节的小空间论证：
+除了投影可能提高其他切分上各项的秩，混合残差本身也缺少所需的单一低秩支撑。
+寻找一个同时控制这两项损失的机制，或证明针对本题图张量的更强正规化，
+仍然是未完成的一步。
+
+% END sections/08_regularization.tex
+
+% BEGIN sections/09_fibers.tex
+\section{抵消的代数后果：对称轨道与分解纤维}
+\label{sec:fibers}
+
+本附录给出第~\ref{sec:support}~节抵消机制的一个代数版本。
+合法支撑恰好是一个显式代数环面的不变子空间；任何少于 $n^b$ 项的分解都
+必须属于一族具有正维对称轨道的分解。随后给出一个秩为二、却拥有极大分解
+纤维的例子，说明还需要对允许的变换作实质控制。
+
+沿用 $\Gamma=\supp T_{H,n}$、$N=n^{|V(H)|}$、
+$b=\min_{S\in\calB}|\partial_H S|$ 和 $L=N/n^b$。
+
+\subsection{合法支撑是一个环面的零权空间}
+
+对每个顶点 $v$、关联边 $e\ni v$ 和标签 $i\in[n]$，引入非零复数
+$\lambda_{v,e,i}$，并施加关系
+\begin{equation}
+ \prod_{e\ni v}\lambda_{v,e,i}=1
+ \qquad(v\in V(H),\ i\in[n]).
+ \label{eq:vertex-torus-relations}
+\end{equation}
+这些参数组成一个连通代数环面
+\[
+ G=\prod_{v\in V(H)}\prod_{i=1}^n
+    \left\{(\lambda_e)_{e\ni v}\in(\C^*)^{\deg(v)}:
+                \prod_{e\ni v}\lambda_e=1\right\},
+\]
+其维数为 $n\sum_v(\deg(v)-1)=n(2k-|V(H)|)$。
+它在边模式 $e=uv$ 上的作用定义为
+\begin{equation}
+ e_{ij}^{(e)}\longmapsto
+   \lambda_{u,e,i}\lambda_{v,e,j}e_{ij}^{(e)}.
+ \label{eq:edge-torus-action}
+\end{equation}
+这是分别作用于每个边模式的可逆线性变换，所以保持每种切分下的秩一条件。
+一个合法顶点赋值在顶点 $v$ 处积累的标量恰为
+$\prod_{e\ni v}\lambda_{v,e,\phi(v)}=1$；因此 $G$ 固定 $T_{H,n}$。
+
+\begin{lemma}[不变系数空间]
+\label{lem:torus-invariant-support}
+$G$ 作用的零权空间，恰好是所有支撑包含于 $\Gamma$ 的系数张量所组成的
+线性空间。
+\end{lemma}
+
+\begin{proof}
+一个关联标签赋值 $\psi$ 对应的基向量，其特征标为
+\[
+ \chi_\psi(\lambda)
+  =\prod_{v\in V(H)}\prod_{e\ni v}\lambda_{v,e,\psi(v,e)}.
+\]
+若 $\psi$ 在每个顶点都一致，则由 \eqref{eq:vertex-torus-relations}，这个
+特征标恒为一。
+
+反过来，若某个顶点 $v$ 的两个关联 $e,f$ 使用不同标签，记
+$i=\psi(v,e)\ne\psi(v,f)$。取
+\[
+ \lambda_{v,e,i}=t,\qquad
+ \lambda_{v,f,i}=t^{-1},
+\]
+并令其余参数为一。这个一参数子群满足全部环面关系，但对应基向量的权为
+$t$，因而不在零权空间。不同顶点的参数彼此独立，所以任何不合法关联赋值
+都具有非零权。最后，环面作用在上述系数基下已经对角化；其不变子空间由
+零权基向量张成，正好得到结论。
+\end{proof}
+
+\subsection{短分解必须具有多大的对称轨道？}
+
+固定一个切分列表 $S_1,\ldots,S_r$。这里的分解纤维是有序元组
+$(Z_1,\ldots,Z_r)$ 的集合，满足
+\[
+ T_{H,n}=\sum_{j=1}^rZ_j,
+ \qquad \rk\Flat_{S_j}(Z_j)\le1.
+\]
+我们使用乘积张量 $Z_j$ 本身作为坐标，已经去除了因子表示
+$A_j\mapsto cA_j, B_j\mapsto c^{-1}B_j$ 的无关自由度。由于 $G$ 固定目标
+并保持各切分的秩一锥，$G$ 作用把一个分解送到同一纤维中的另一个分解。
+
+\begin{theorem}[短分解的必要轨道维数]
+\label{thm:torus-orbit-necessary}
+设
+\[
+ T_{H,n}=\sum_{j=1}^rZ_j,
+ \qquad Z_j=A_j(X^{S_j})B_j(X^{S_j^c}),
+ \qquad S_j\in\calB,
+\]
+且 $r<n^b$。则该分解元组的 $G$-轨道维数至少为
+\begin{equation}
+ \boxed{\qquad
+ \left\lceil\log_2\frac{n^b}{r}\right\rceil.
+ \qquad}
+ \label{eq:torus-orbit-dimension}
+\end{equation}
+去掉零项，并把每个非零 $Z_j$ 换成其射影直线以后，所得轨道仍满足同一个
+维数下界。特别地，这样的分解不可能只有有限多个射影表示。
+\end{theorem}
+
+\begin{proof}
+各项支撑必须覆盖 $\Gamma$，所以存在一个 $Z=A\otimes B$，其合法非零
+位置数 $K$ 至少为 $N/r$。设它的切分为 $S|S^c$，并令 $\mathcal C$ 为
+那些同时使 $A_\alpha\ne0$、$B_\alpha\ne0$ 的边界赋值
+$\alpha\in[n]^{\partial_H S}$，其中限制因子与
+\eqref{eq:exact-support-projection} 的定义相同。
+每个固定边界赋值最多给出
+$L_S=N/n^{|\partial_H S|}\le L$ 个合法位置，因此
+\begin{equation}
+ m:=|\mathcal C|\ge\frac{K}{L_S}\ge\frac{n^b}{r}.
+ \label{eq:many-boundary-labels}
+\end{equation}
+
+对每个 $v\in\partial_H S$，选一个 $e_v\in S$ 和一个 $f_v\in S^c$ 的
+关联。考虑 $G$ 中满足
+\[
+ \lambda_{v,e_v,i}=t_{v,i},\qquad
+ \lambda_{v,f_v,i}=t_{v,i}^{-1},\qquad
+ \text{其余参数均为一}
+\]
+的子环面。在两侧内部一致、边界标签分别为 $\alpha,\beta$ 的系数位置上，
+该子环面的特征标是
+\begin{equation}
+ \prod_{v\in\partial_H S}
+       t_{v,\alpha_v}t_{v,\beta_v}^{-1}.
+ \label{eq:boundary-character-difference}
+\end{equation}
+
+用 $w_\alpha\in\{0,1\}^{n|\partial_H S|}$ 表示 $\alpha$ 的 标签指示编码：
+在每个顶点对应的 $n$ 个坐标中，仅标签 $\alpha_v$ 对应的坐标为一。
+由于乘积支撑是 笛卡尔乘积，对任意 $\alpha,\beta\in\mathcal C$，
+都可以把 $A_\alpha$ 的一个非零系数与 $B_\beta$ 的一个非零系数配对。
+所以 $Z$ 中实际出现的权包含全部
+\begin{equation}
+ w_\alpha-w_\beta,
+ \qquad \alpha,\beta\in\mathcal C.
+ \label{eq:occurring-weights}
+\end{equation}
+
+对一个对角环面作用，向量轨道的维数等于其非零系数所对应特征标生成的
+格的有理秩。这是因为稳定子由这些特征标等于一的方程切出，其余维数正是
+该秩。由 \eqref{eq:occurring-weights}，$Z$ 的轨道维数至少为集合
+$\{w_\alpha:\alpha\in\mathcal C\}$ 的仿射维数，记为 $a$。
+
+任意 $a$ 维仿射子空间最多包含 $2^a$ 个 $0/1$ 向量。为验证这一点，在其
+平移线性空间上选取 $a$ 个线性独立的坐标泛函；投影到这些坐标是单射，而
+$0/1$ 向量的投影最多有 $2^a$ 种。因此
+\[
+ m\le2^a,
+ \qquad a\ge\lceil\log_2m\rceil
+             \ge\left\lceil\log_2(n^b/r)\right\rceil.
+\]
+整个分解元组的轨道映到 $Z$ 的轨道，故其维数至少同样大。
+
+最后，$Z$ 至少有一个属于 $\Gamma$ 的非零系数，而该系数的权为零。
+如果一个环面元素把 $Z$ 变成 $cZ$，比较这个不变的非零系数就得到 $c=1$。
+所以 $Z$ 的向量轨道和射影轨道维数相同。这个单个射影分量已经给出
+\eqref{eq:torus-orbit-dimension}，证明完成。
+\end{proof}
+
+\begin{remark}[有限可辨识性会蕴含什么]
+最短分解的非零项 $Z_1,\ldots,Z_r$ 必线性独立。否则从一个关系
+$\sum_jc_jZ_j=0$ 中选 $c_t\ne0$，就能把目标重写为至多 $r-1$ 个允许的
+乘积项。如果一个连通环面固定最短分解中每条射影直线，则各 $Z_j$ 是权向量；
+目标不变性和上述线性独立性进一步强迫它们的权均为零。由
+引理~\ref{lem:torus-invariant-support} 和定理~\ref{thm:support-compatible-exact}，
+这会给出 $r\ge n^b$。真正缺少的是对目标张量全部最短分解的这种有限性或
+可辨识性结论。
+\end{remark}
+
+\subsection{秩二张量已经允许极大的分解纤维}
+
+仅仅要求纤维有正维，甚至要求很大的维数，都不能单独作为一般混合秩下界。
+下面的例子还表明，因子缩放以外存在由任意函数参数化的真实变换。
+
+设 $k=3\ell$，把边模式集合分成
+\[
+ E=P\sqcup Q\sqcup R,
+ \qquad |P|=|Q|=|R|=\ell,
+\]
+并令每个模式空间维数为 $d_{\mathrm{loc}}=n^2$。在每个模式选两个不同坐标
+$x_0^{(e)},x_1^{(e)}$，考虑
+\begin{equation}
+ F=\prod_{e\in E}x_0^{(e)}+\prod_{e\in E}x_1^{(e)}.
+ \label{eq:rank-two-fiber-example}
+\end{equation}
+对每个非平凡切分，两条单项式在左右两侧分别线性独立，所以对应矩阵展开
+秩为二。这排除了任意切分上的单个乘积表示，而显式两项表示给出
+$\bpr(F)=2$。
+
+令
+\[
+ a=\prod_{e\in P}x_0^{(e)},\quad
+ b_0=\prod_{e\in Q\cup R}x_0^{(e)},\quad
+ c=\prod_{e\in Q}x_1^{(e)},\quad
+ d_0=\prod_{e\in P\cup R}x_1^{(e)}.
+\]
+于是 $F=ab_0+cd_0$。对任意仅依赖 $R$ 中模式的集合多线性张量 $W$，恒有
+\begin{equation}
+ \boxed{\quad
+ F=a\bigl(b_0+cW\bigr)
+   +c\bigl(d_0-aW\bigr).
+ \quad}
+ \label{eq:arbitrary-function-transfer}
+\end{equation}
+两项的切分分别为 $P\mid(Q\cup R)$ 和 $Q\mid(P\cup R)$，都满足平衡条件。
+新增的两项 $acW$ 与 $-acW$ 精确抵消。
+
+\begin{proposition}[最短分解纤维的巨大维数]
+\label{prop:large-minimal-fiber}
+\eqref{eq:rank-two-fiber-example} 的最短平衡分解纤维包含一个维数为
+\begin{equation}
+ d_{\mathrm{loc}}^\ell=n^{2k/3}
+ \label{eq:rank-two-fiber-dimension}
+\end{equation}
+的仿射子族。即使把两项分别换成射影直线，这个维数仍然保持。
+\end{proposition}
+
+\begin{proof}
+$R$ 上全部集合多线性张量 $W$ 构成一个 $d_{\mathrm{loc}}^\ell$ 维线性空间。
+\eqref{eq:arbitrary-function-transfer} 的第一项随 $W$ 的变化是 $acW$，
+而多项式环为整环、$ac\ne0$，所以这个参数映射是单射仿射映射。
+
+第一项中，$ab_0$ 在 $Q$ 上使用全零标签，而 $acW$ 在 $Q$ 上使用全一标签，
+两者支撑不交。因此第一项永远非零，其全零单项式系数始终为一。第二项的
+$cd_0$ 与 $acW$ 在 $P$ 上分别使用全一和全零标签，所以第二项也永远非零，
+全一单项式系数始终为一。两项表示始终是最短表示。
+
+上述固定为一的系数还排除了射影化引入的额外同一性：如果两个第一项只差
+一个非零标量，比较全零系数就知道该标量为一，进而得到对应的 $W$ 相同。
+故射影分解族也有同样维数。
+\end{proof}
+
+这个变换是 Karam 关于分割秩分解的 Construction~9 在平衡切分上的具体化
+\cite{KaramSunflower}。它提示我们需要先识别并控制
+\eqref{eq:arbitrary-function-transfer} 这类任意函数的转移，再讨论分解的
+有限性。该文 Theorem~3.5 的计数结论针对有限域上的 slice rank；其第八节
+说明相应有限性在无限域上会失败，并把 partition rank 的相应结构定理列为
+Question~8.4。因此该结论不能直接用于复数域上的混合平衡切分。
+
+定理~\ref{thm:torus-orbit-necessary} 给出了目标图张量的一个真实必要条件，
+命题~\ref{prop:large-minimal-fiber} 则说明一般分解纤维完全有能力容纳这样的
+维数。要由这条路线产生数值下界，仍需一个保留目标图结构、并在任意函数
+转移之后仍然有效的额外约束。
+
+% END sections/09_fibers.tex
+
+% BEGIN sections/10_sources.tex
+\section{文献核查、归属与验证记录}\label{app:sources}
+
+\subsection{本轮真正使用的文献内容}
+“核查”指阅读原始论文中列明的定义、定理和有关证明部分；不是声称重新验证了每篇论文的全部结果。
+搜索摘要和二手解读只用于发现线索，不作为关键数学步骤的依据。
+
+\begin{longtable}{p{0.24\textwidth}p{0.30\textwidth}p{0.36\textwidth}}
+\toprule
+原始文献 & 实际核查的内容 & 在本报告中的作用\\\midrule
+\endhead
+Naslund~\cite{Naslund} & §2.2，Lemma 11；Problems 12--13。 & 大对角张量的普通分割秩；指定切分族问题的出处。\\
+Karam~\cite{KaramInterplay} & Theorems 1.4、1.9；Proposition 2.5；§3 的迭代损失。 & 识别本题的 incidence 分划；确认一般幂次界对增长的 $k$ 不足。\\
+Chekuri--Shepherd~\cite{ChekuriShepherd} & Lemma 1.3；Theorems 1.1、2.1；§3。 & 本轮主下界的整数森林打包及其辅助顶点处理。\\
+Vrana--Christandl~\cite{VranaChristandl} & GHZ 超图定义、Theorem 1 及退化构造。 & 启发局部 GHZ 提取；主定理改用统一的有限规模构造。\\
+Cadney 等~\cite{Cadney2014} & 四方边缘秩不等式及其支撑解释。 & 两切分支撑压缩的背景；本报告范数稳定性结论独立证明。\\
+Denker 等~\cite{Denker2026} & 主文定义及附录 A、B、C；四方非正交例。 & 区分项数、重叠、系数归一化；不移植三方专用正交化。\\
+Baily--Danelon~\cite{BailyDanelon2026} & §4，尤其 Lemma 4.9、Theorem 4.11 及显式退化式。 & 同项数归一化的非闭性障碍。有限维存在性的深层步骤按文献定理使用。\\
+Karam~\cite{KaramSunflower} & Construction 9；Theorem 3.5；§8、Question 8.4。 & 不同切分分解的任意函数转移；不把有限域 slice 结论移植到复数平衡秩。\\
+Kazhdan--Lampert--Polishchuk~\cite{KLP} & 定义、Theorem 1.4、相关 Taylor 生成证明。 & 解释普通 strength/奇异余维为何不保留平衡多重次数。\\
+Wigderson--Zuiddam~\cite{WigdersonZuiddam} & 网络压缩与谱框架，特别是 §12.5。 & 检查 EPR 局部压缩的操作范围；未把它当成混合切分秩的免费操作。\\
+Reingold--Vadhan--Wigderson~\cite{RVW} & 显式常度扩张图构造与谱扩张保证。 & 提供可选择的图族；本报告另证顶点扩张到边集合边界的转移。\\
+Brand--Kaski--Wang~\cite{BKW2026} & 分割秩与乘法复杂度的精确资源定义。 & 校准算术电路含义；不把其他分割秩的结论替换为平衡秩。\\
+Lampert--Moshkovitz~\cite{LampertMoshkovitz} & 定义、主定理及核范数讨论。 & 校准 determinant 的 slice/partition 差别。未将该版界宣称为所有后续版本的最优界。\\
+Gesmundo 等~\cite{Gesmundo2022} & 次数受限 strength 的定义、主要几何方法。 & 检查普通奇异余维路线的条件；其结论未被用作式（52）的证明步骤。\\
+\bottomrule
+\end{longtable}
+
+本轮还检索了多分区通信复杂性、DNNF、低深度算术电路和 min-partition rank 的最新障碍。
+这些线索没有产生可直接移植到任意复系数平衡分解的定理，故没有用检索到的标题充当证明依据。
+原问题此前涉及的 ETH 算法路线不是本轮的输入假设；本轮没有使用 ETH、其否定、随机化假设或任何尚未证明的复杂性猜想。
+
+\subsection{哪些内容属于本报告的推导}
+下列结论在本报告中逐步推导，而不是作为外部论文的已知定理引用：
+\begin{enumerate}
+\item $r\ge q^{\lambda_W}$ 的终端限制，以及 $g\log_n r\ge hk/[12(D-1)]$ 和 Hamming 分布推广。
+\item 支撑相容秩的精确值、支持泄漏计数及投影开销。
+\item 图张量原子范数的精确值、误差公式和 Gram 约束。
+\item 两切分的无维数范数正规化、一个例外项的加强和相应图张量下界。
+\item 环面对分解纤维的必要轨道维数，以及表明该条件单独不够的显式转移族。
+\item 对固定局部合并、乘法型谱及形式切分列表的适用边界测试。
+\end{enumerate}
+这些推导依赖明确标出的经典引理；它们尚未经外部同行评议。
+没有把新颖性未核实的重构表述为已经确认的首次发现。
+
+\subsection{计算核验做什么、没有做什么}
+随附的 \texttt{checks/verify\_identities.py} 与
+\texttt{checks/verify\_regularization.py} 只检查有明确数学意义的有限实例：
+双重树数字编码产生独立 EPR、树上相等条件恢复大对角张量、
+Hamming 改切分展开、非闭性族中的负幂抵消，以及两切分投影迹界和近似支撑压缩。
+随机实/复实例不替代普遍定理的证明；它们用于发现符号、重排和资源计数错误。
+证明的量词由正文论证承担。
+
+\begin{thebibliography}{99}
+\bibitem{Naslund}
+E. Naslund, \emph{The partition rank of a tensor and $k$-right corners in $\mathbb F_q^n$},
+Journal of Combinatorial Theory, Series A 174 (2020), 105190.
+\url{https://arxiv.org/abs/1701.04475}.
+
+\bibitem{KaramInterplay}
+T. Karam, \emph{The interplay between bounded ranks of tensors arising from partitions},
+Mathematika 70(4) (2024), e12277.
+\url{https://arxiv.org/abs/2310.11356}.
+\url{https://doi.org/10.1112/mtk.12277}.
+
+\bibitem{ChekuriShepherd}
+C. Chekuri and F. B. Shepherd, \emph{Approximate Integer Decompositions for Undirected Network Design Problems},
+SIAM Journal on Discrete Mathematics 23(1), 163--177, published electronically 17 December 2008.
+\url{https://doi.org/10.1137/040617339}.
+Author copy: \url{https://chekuri.cs.illinois.edu/papers/forest_packing_sidma.pdf}.
+
+\bibitem{VranaChristandl}
+P. Vrana and M. Christandl, \emph{Entanglement Distillation from Greenberger--Horne--Zeilinger Shares},
+Communications in Mathematical Physics 352 (2017), 621--627.
+\url{https://arxiv.org/abs/1603.03964}.
+
+\bibitem{Cadney2014}
+J. Cadney, M. Huber, N. Linden and A. Winter,
+\emph{Inequalities for the ranks of multipartite quantum states},
+Linear Algebra and its Applications 452 (2014), 153--171.
+\url{https://arxiv.org/abs/1308.0539}.
+
+\bibitem{Denker2026}
+S. Denker, I. Septembre, R. Krebs and O. Gühne,
+\emph{Quantifying the dimensionality of multiparticle entanglement via partition rank},
+preprint, 24 August 2026.
+\url{https://arxiv.org/abs/2608.23399}.
+
+\bibitem{BailyDanelon2026}
+B. Baily and A. Danelon, \emph{Closedness of bounded strength and partition rank loci},
+preprint, 20 October 2026.
+\url{https://arxiv.org/abs/2610.28792}.
+
+\bibitem{KaramSunflower}
+T. Karam, \emph{Small sunflowers and the structure of slice rank decompositions},
+Journal of the London Mathematical Society 113(3) (2026), e70485;
+shorter version in ITCS 2024, Article 67.
+\url{https://arxiv.org/abs/2308.07101}.
+\url{https://doi.org/10.1112/jlms.70485}.
+
+\bibitem{KLP}
+D. Kazhdan, A. Lampert and A. Polishchuk, \emph{Schmidt rank and singularities},
+arXiv:2104.10198, version 4, 18 February 2023.
+\url{https://arxiv.org/abs/2104.10198}.
+
+\bibitem{WigdersonZuiddam}
+A. Wigderson and J. Zuiddam, \emph{Asymptotic spectra: theory, applications and extensions},
+author manuscript (2025), especially §12.
+\url{https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_Final_2025.pdf}.
+
+\bibitem{RVW}
+O. Reingold, S. Vadhan and A. Wigderson,
+\emph{Entropy waves, the zig-zag graph product, and new constant-degree expanders},
+Annals of Mathematics 155 (2002), 157--187.
+\url{https://annals.math.princeton.edu/2002/155-1/p04}.
+
+\bibitem{BKW2026}
+C. Brand, P. Kaski and J. Wang, \emph{Partition Rank and Algebraic Circuit Lower Bounds},
+ESA 2026, LIPIcs, Article 63.
+\url{https://doi.org/10.4230/LIPIcs.ESA.2026.63}.
+
+\bibitem{LampertMoshkovitz}
+A. Lampert and G. Moshkovitz, \emph{Slice Rank and Partition Rank of the Determinant},
+ITCS 2026, LIPIcs, Article 90.
+\url{https://doi.org/10.4230/LIPIcs.ITCS.2026.90}.
+
+\bibitem{Gesmundo2022}
+F. Gesmundo, P. Ghosal, C. Ikenmeyer and V. Lysikov,
+\emph{Degree-Restricted Strength Decompositions and Algebraic Branching Programs},
+FSTTCS 2022, LIPIcs, Article 20.
+\url{https://doi.org/10.4230/LIPIcs.FSTTCS.2022.20}.
+\end{thebibliography}
+
+% END sections/10_sources.tex
+
+\end{document}

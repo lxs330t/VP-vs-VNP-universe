@@ -1,0 +1,38 @@
+\section{精确复算、文献迁移和交付范围}
+
+\subsection{复算用于发现错误，不代替证明}
+附包四个程序均在当前版本上执行成功，采用整数、有理数或精确符号运算，没有通过浮点近零判断证明抵消。
+\begin{enumerate}
+\item \texttt{check\_rook\_graph\_reduction.py}：复算 clone 公式的八个小图，包括平行边和含负数的输入矩阵，核对归一化及无额外 $k!$。
+\item \texttt{check\_coefficients\_and\_defects.py}：在 $K_{2,2},n=2$ 的完整 $256$ 维组多线性空间中，循环重标有 $16$ 个轨道，Ward 条件删除 $15$ 个，剩余核维数为 $1$。分别删除组次数、Ward、循环或锚点均有反例；投影谱、Hadamard 及半边公式的全部系数一致。一个含两种交叉乘法树和复用边和的真实 $84$ 运算门 DAG 中，六个非零加权缺陷精确抵消，所有反向支持均为严格补集。
+\item \texttt{check\_frontier\_counterexamples.py}：核对 $13$ 门例所有门非零且自身一致、三项前沿的非法系数、完整 $n=3$ 四环目标，以及 Strassen 七项式。指定非法单项式的七项贡献为 $(1,0,0,0,-1,0,0)$。
+\item \texttt{check\_hessian.py}：逐标签枚举构造 Hessian，得到下表。
+\end{enumerate}
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule 图（$n=2$）&变量数&全 $J$ 秩&环点总秩&环主块秩\\\midrule
+$C_4$&16&12&16&16\\
+$K_{3,3}$，取六环&36&27&30&24\\
+$C_4$ 加一悬挂边&20&14&18&16\\\bottomrule
+\end{tabular}
+\end{center}
+普遍结论依赖正文逐项证明；这些有限实例只检查符号、槽位、标签方向与归一化。所有测试 stdout 和结构化结果都保留在附包中。
+
+\subsection{文献如何进入证明，哪些地方没有迁移}
+\begin{longtable}{p{0.28\textwidth}p{0.65\textwidth}}
+\toprule 文献 & 实际使用及边界\\\midrule\endhead
+VSBR；Kumar--Oliveira--Saptharishi & 齐次化、指定乘法路径的门商、前沿分解。正文自含证明补齐联合预算，不把门商认作普通导数。\\
+Baur--Strassen；Arvind--Raja & 反向微分及组多线性门导数。区分非标量乘除法的计数模型和本报告全部加乘门预算。\\
+Björklund 等 & 任意环上的快速子集卷积，迁移到环 $\C[X]$。更快普通编译不保持语法组多线性。\\
+Arvind--Joglekar--Srinivasan & Hadamard 系数交集及永久式例子；非交换 ABP 闭包有共同顺序条件。\\
+Strassen & 七乘积和四输出重组。作为必须允许的真实抵消，并示范某个合法共同边界仍可保留快速算法。\\
+Bläser--Engels & 参数化类、匹配硬度及与 VP/VNP 的接口。不将参数化分离假设当作本轮无条件下界。\\
+Dwivedi--Pago--Seppelt & 普通/对称 hom 族和树宽关系的准确条件。不将输出对称性升格为门图对称性。\\
+Komarath--Pandey--Rahul；Brand 等 & 图宽和多模张量成本的模型边界；单调模型、party 定义和重组成本均保持原有限定。\\
+\bottomrule
+\end{longtable}
+
+\subsection{交付与未完成部分}
+报告主文是最终结论；附包包含可重编译的 \LaTeX{} 源文件、精确检查程序、结果日志、七个输入包的来源清单，以及更长的分支推导笔记。分支笔记保留推导过程的冗余记号，以主文的统一定义和结论状态为准。
+
+尚未证明：一般平衡秩的超多项式下界；任意小电路的低成本一致前沿正规化；投影后全部门值的足够小联合预算；或者任何其他能在 $k=\Theta(\log n)$ 下排除所有固定 $s\le n^C$ 的独立可估联合量。也没有宣称上一轮的边界秩或共同退化目标已经解决。

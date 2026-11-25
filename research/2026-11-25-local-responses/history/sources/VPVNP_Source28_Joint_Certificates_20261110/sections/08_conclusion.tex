@@ -1,0 +1,66 @@
+\section{实际复杂度后果与未跨过的最后量词}
+\subsection{本轮最强的已证推进是什么}
+本轮的积极结论是一个\emph{固定候选的构造性定理}：对已给实际来源，独立半边求值保留所有系数信息，同时目标在采样族上廉价求值；因此可以在关于来源预算和已给共同 DAG 成本的多项式算术时间内，以单侧错误的随机算法核验包含，并在检测到失败时输出精确泛函。
+这比只说“线性代数保证存在某个证书”更具体，且不假定来源合法、非负、固定顺序或有界系数。
+
+同时证明了三个应保留的边界：
+\begin{enumerate}
+\item 对全部坐标通用的线性合法恢复必须承载 $n^b$ 维边界双正交配对；多点 Taylor 的总响应数不能免费缩小。
+\item 标签平均和低次数变形可以把难度藏进投影算子；来源维数小、参数次数低或不变空间维数小，都不足以证明该算子廉价。
+\item 指定立方图目标的稳定子轨道能保持来源维数及全部真类型包含，却在极限丢失目标；$A_E\ker B_E$ 的维数可保持，位置仍改变。
+\end{enumerate}
+这些结果没有证明低预算可行来源不存在。它们不是对式（28）的替代命题。
+
+\subsection{精确剩余命题不变}
+对每个预算 $R<n^{c(\log k)^2}$ 的候选来源，仍需证明下列两件事至少一件发生：
+\begin{enumerate}
+\item 某个真类型 $T$ 有 $\UU_T\not\subseteq\im\mu_T$；
+\item 全部真类型通过，但 $p\notin\im\mu_E$，即 $p_{\rm leg}\notin A_E\ker B_E$。
+\end{enumerate}
+本轮只是让固定候选的证伪可以直接做：使用第\ref{sec:evaluation}节产生的点及权重，检查
+\[
+ \sum_i c_i\Sigma(X_a^{(e)}u_{T-e,j})(\eta_i)=0
+ \quad\text{对全部 }e,a,j,
+ \qquad
+ \sum_i c_i\Sigma(u)(\eta_i)\ne0.
+\]
+所有这些等式都可在同一来源 DAG 上联合求值。
+但“每个失败候选都可高效证伪”和“所有低预算候选都失败”是不同量词；后者恰是尚缺的下界。
+
+\paragraph{底层图像。}
+图一致性要求两侧边界标签形成精确单位配对。若算法预先承诺显式保存这套配对，维数下界就成立。
+一般程序却只需生成一个输出，能够在不同类型和路径间共同抵消；我们不能要求其在中间层显式实现通用合法恢复。
+来源自适应证书可以避免支付整个投影的成本，但仍须利用递推与扩张性，证明它对\emph{每个}低预算来源存在。
+本轮将可计算的候选核验与这个存在性缺口分开，避免把恢复表示的下界误认成计算下界。
+
+\subsection{\texorpdfstring{代回 $k=\Theta(\log n)$}{代回对数规模参数}}
+若未来证明 $\beta(T_{H,n})\ge n^{g(k)}$，由式\eqref{eq:compile}，
+\[
+ g(k)\le A\log(k+1)\log_n(L+1),
+\]
+而 $L+1\le3\cdot3^k(s+1)$，所以
+\begin{equation}
+ \boxed{\log_n(s+1)\ge
+ \frac{g(k)}{A\log(k+1)}
+ -\frac{k\log3+\log3}{\log n}.}
+ \label{eq:parameter-consequence}
+\end{equation}
+此处对数用同一底；常数归入 $A$ 不影响结论。
+在 $k=\Theta(\log n)$ 时，最后一项为 $O(1)$。
+\begin{center}
+\begin{tabular}{p{0.43\textwidth}p{0.45\textwidth}}
+\toprule
+对全部来源成立的目标端界 & 一般电路后果\\
+\midrule
+$\beta\ge n^{c\log k}$ & 只有固定幂级别，不能分离\\
+$\beta\ge n^{\omega(\log k)}$ & 排除任意固定多项式规模\\
+$\beta\ge n^{c(\log k)^2}$ & $s\ge n^{\Omega(\log\log n)}$\\
+$\beta\ge n^{ck}$ & $s\ge n^{\Omega(\log n/\log\log n)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+本轮的 $n^{\gamma k}$ 恢复成本与高预算退化反例均不能填入这张表第一列的全称量词。
+因此本轮没有得到 $\VP\ne\VNP$，也没有把决定性步骤缩成只需优化常数的工作。
+
+保持式（28）为主问题是合理的。下一步真正需要的是一个从任意小来源递推导出、并能与图目标联合系数冲突的代数限制；它必须通过本文的求值、恢复成本、对称化和稳定子退化校准。
+这句话是对未完成任务的准确定位，不是新增一个未经来源解释的覆盖猜想。
