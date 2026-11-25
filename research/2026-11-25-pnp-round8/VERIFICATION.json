@@ -1,0 +1,355 @@
+{
+  "round": 8,
+  "date": "2026-11-25",
+  "status": "PASS",
+  "python_version": "3.12.14",
+  "arithmetic": "Exact integers, binary linear algebra and rational fractions",
+  "checks": {
+    "punctured_support": {
+      "program": "verify_punctured_support.py",
+      "record": "punctured_support_results.json",
+      "result": {
+        "seed": 2026112508,
+        "status": "PASS",
+        "supported_random_affine_punctured_merges": 287,
+        "recursive_decomposition_lifts": 2113,
+        "merge_rules": {
+          "affine-plus-affine": 168,
+          "affine-overlap-fills-hole": 45,
+          "two-holes-filled": 10,
+          "singleton-translation": 56,
+          "one-dimensional-hole-transfer": 8
+        },
+        "connected_plane_arrangements": 90,
+        "three_transverse_plane_source_and_shifted_lifts": 1280,
+        "all_simple_graphs_through_four_vertices": 76,
+        "exact_graph_fibers_and_two_partition_identities": 1099,
+        "exhaustive_complete_graph_minimum_width": {
+          "3": 2,
+          "4": 3
+        },
+        "large_path": {
+          "vertices": 80,
+          "source_bits": 237,
+          "support_size": "1208925819614629174706175",
+          "yes_and_no_checked": true
+        },
+        "large_cycle": {
+          "vertices": 80,
+          "source_bits": 240,
+          "witnesses": 8
+        },
+        "complete_graph": {
+          "vertices": 20,
+          "source_bits": 570,
+          "minimum_boundary_width_proved": 19,
+          "witnesses": 8
+        },
+        "unsupported_coupling_returns_unknown": true,
+        "scope": "Exact finite implementation checks; general statements use the accompanying proofs."
+      }
+    },
+    "affine_dichotomy": {
+      "program": "verify_affine_dichotomy.py",
+      "record": "affine_dichotomy_results.json",
+      "result": {
+        "seed": 2026112508,
+        "all_nonempty_supports_through_dimension_three": 274,
+        "affine_supports": 66,
+        "nonaffine_three_corner_restrictions": 208,
+        "random_period_quotient_instances": 160,
+        "lifted_residual_witnesses": 247,
+        "cut_width_nonincrease_checks": 244,
+        "all_affine_complete_reductions": 40,
+        "global_period_cascade_steps": 2,
+        "graphs_through_four_vertices": 76,
+        "proper_colorings_lifted_to_quadratic_inputs": 1777,
+        "degree_three_core_equivalences": 93,
+        "peeled_vertex_coloring_lifts": 166,
+        "hard_family_pairwise_zero_plane_checks": 9807,
+        "pairwise_zero_full_image_counterexamples": 1,
+        "bounded_subfamily_direct_sum_checks": 22066,
+        "clone_graph_colorings_projected": 162,
+        "brute_force_quadratic_output_histograms": 3,
+        "factored_correlation_identities": 84,
+        "phi_weights": {
+          "1": 2,
+          "2": 2,
+          "3": 4
+        },
+        "status": "PASS",
+        "scope": "Exact finite checks; complexity classifications rely on the written reductions and established NP-completeness of 3-coloring."
+      }
+    },
+    "boundary": {
+      "program": "boundary_verify.py",
+      "record": "boundary_results.json",
+      "result": {
+        "seed": 2026112601,
+        "status": "PASS",
+        "random_wiring_instances": 120,
+        "exact_weighted_target_counts": 466,
+        "verified_label_witnesses": 211,
+        "exhaustive_small_layout_comparisons": 12,
+        "triangle_strip_yes_no_checks": 44,
+        "path_surjectivity_and_dense_equation_change_checks": 8,
+        "local_actual_moment_support_cases": 30,
+        "local_support_atoms_and_input_witnesses": 57,
+        "safe_state_budget_exception": true,
+        "constant_support_affine_centering_width": 0,
+        "large_coupled_examples": {
+          "consistent": {
+            "vertices": 64,
+            "edges": 125,
+            "blocks": 189,
+            "source_bits": 558,
+            "equations": 250,
+            "width": 4,
+            "maximum_reached_states": 3,
+            "transitions_attempted": 1110,
+            "satisfiable": true,
+            "exact_source_count": 904625697166532776746648320380374280103671755200316906558262375061821325312,
+            "global_syndrome_support_lower_bound": "3^125",
+            "attained_energy_count_lower_bound": 126
+          },
+          "inconsistent": {
+            "vertices": 64,
+            "edges": 125,
+            "blocks": 189,
+            "source_bits": 558,
+            "equations": 250,
+            "width": 4,
+            "maximum_reached_states": 3,
+            "transitions_attempted": 1106,
+            "satisfiable": false,
+            "exact_source_count": 0,
+            "global_syndrome_support_lower_bound": "3^125",
+            "attained_energy_count_lower_bound": 126
+          }
+        },
+        "scope": "Exact finite checks; the FPT layout theorem is an external dependency and is not implemented."
+      }
+    },
+    "certificate": {
+      "program": "certificate_verify.py",
+      "record": "certificate_results.json",
+      "result": {
+        "seed": 2026112517,
+        "random_systems": 70,
+        "dictionary_minima": 120,
+        "punctured_correlations": 124,
+        "punctured_exact_formula_checks": 28,
+        "punctured_source_identities": 5,
+        "chain_image_and_minmass_checks": 4,
+        "chain_dictionary_bounds": 22,
+        "support_polynomial_checks": 70,
+        "status": "PASS",
+        "scope": "Finite exact controls of proved restricted-certificate bounds; no unrestricted complexity lower bound."
+      }
+    },
+    "sfo_subdivision_bridge": {
+      "program": "verify_sfo_subdivision.py",
+      "record": "sfo_subdivision_results.json",
+      "result": {
+        "status": "PASS",
+        "local_path_orientation_tables": 8,
+        "multigraph_cases": 13,
+        "exhaustive_subdivided_simple_graph_counts": 39,
+        "exact_constant_interpolations": 13,
+        "maximum_subdivided_edges": 18,
+        "maximum_subdivided_vertices": 19,
+        "cases": [
+          {
+            "name": "empty_graph",
+            "source_vertices": 0,
+            "source_edges": 0,
+            "source_loops": 0,
+            "source_sfo_count": 1,
+            "state_polynomial_coefficients_low_to_high": [
+              1
+            ],
+            "interpolated_constant": 1
+          },
+          {
+            "name": "isolated_vertex",
+            "source_vertices": 1,
+            "source_edges": 0,
+            "source_loops": 0,
+            "source_sfo_count": 0,
+            "state_polynomial_coefficients_low_to_high": [
+              0
+            ],
+            "interpolated_constant": 0
+          },
+          {
+            "name": "single_edge",
+            "source_vertices": 2,
+            "source_edges": 1,
+            "source_loops": 0,
+            "source_sfo_count": 0,
+            "state_polynomial_coefficients_low_to_high": [
+              0,
+              0
+            ],
+            "interpolated_constant": 0
+          },
+          {
+            "name": "single_loop",
+            "source_vertices": 1,
+            "source_edges": 1,
+            "source_loops": 1,
+            "source_sfo_count": 1,
+            "state_polynomial_coefficients_low_to_high": [
+              2,
+              0
+            ],
+            "interpolated_constant": 2
+          },
+          {
+            "name": "two_parallel_edges",
+            "source_vertices": 2,
+            "source_edges": 2,
+            "source_loops": 0,
+            "source_sfo_count": 2,
+            "state_polynomial_coefficients_low_to_high": [
+              2,
+              0,
+              0
+            ],
+            "interpolated_constant": 2
+          },
+          {
+            "name": "three_parallel_edges",
+            "source_vertices": 2,
+            "source_edges": 3,
+            "source_loops": 0,
+            "source_sfo_count": 6,
+            "state_polynomial_coefficients_low_to_high": [
+              6,
+              6,
+              0,
+              0
+            ],
+            "interpolated_constant": 6
+          },
+          {
+            "name": "loop_and_edge",
+            "source_vertices": 2,
+            "source_edges": 2,
+            "source_loops": 1,
+            "source_sfo_count": 1,
+            "state_polynomial_coefficients_low_to_high": [
+              2,
+              0,
+              0
+            ],
+            "interpolated_constant": 2
+          },
+          {
+            "name": "two_loops_and_edge",
+            "source_vertices": 2,
+            "source_edges": 3,
+            "source_loops": 2,
+            "source_sfo_count": 2,
+            "state_polynomial_coefficients_low_to_high": [
+              8,
+              8,
+              0,
+              0
+            ],
+            "interpolated_constant": 8
+          },
+          {
+            "name": "loop_and_parallel_edges",
+            "source_vertices": 2,
+            "source_edges": 3,
+            "source_loops": 1,
+            "source_sfo_count": 3,
+            "state_polynomial_coefficients_low_to_high": [
+              6,
+              6,
+              0,
+              0
+            ],
+            "interpolated_constant": 6
+          },
+          {
+            "name": "three_loops_one_vertex",
+            "source_vertices": 1,
+            "source_edges": 3,
+            "source_loops": 3,
+            "source_sfo_count": 1,
+            "state_polynomial_coefficients_low_to_high": [
+              8,
+              12,
+              6,
+              0
+            ],
+            "interpolated_constant": 8
+          },
+          {
+            "name": "triangle",
+            "source_vertices": 3,
+            "source_edges": 3,
+            "source_loops": 0,
+            "source_sfo_count": 2,
+            "state_polynomial_coefficients_low_to_high": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "interpolated_constant": 2
+          },
+          {
+            "name": "three_edge_path",
+            "source_vertices": 4,
+            "source_edges": 3,
+            "source_loops": 0,
+            "source_sfo_count": 0,
+            "state_polynomial_coefficients_low_to_high": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "interpolated_constant": 0
+          },
+          {
+            "name": "isolated_plus_parallel",
+            "source_vertices": 3,
+            "source_edges": 2,
+            "source_loops": 0,
+            "source_sfo_count": 0,
+            "state_polynomial_coefficients_low_to_high": [
+              0,
+              0,
+              0
+            ],
+            "interpolated_constant": 0
+          }
+        ],
+        "scope": "Exact finite identity checks; the polynomial-time Turing reduction is proved in the accompanying note."
+      }
+    }
+  },
+  "packaged_python_sha256": {
+    "affine_dichotomy.py": "308dfaae2976cea9cb7fb3d18662a235a30802734d5477c65ec752c6f086ba18",
+    "boundary_examples.py": "bf4c045b361d140b8bc56224dc1c2995f036296620d7f0a59fbda118ea0819b0",
+    "boundary_solver.py": "719932e7d7cf2670a8a1663cbd31de442ccab8d66f10c38304716a574a742281",
+    "boundary_verify.py": "ef649a738cb847d15e447370b37905602f30fa3ee169266564d20858eebff672",
+    "certificate_solver.py": "87314f5daa50a0d57df31d3f9896fdf82ce4f4a6a79113d1fd70f893f7c52b46",
+    "certificate_verify.py": "79cc86ba8c7392f0b6fc20d9a7833231a1fa2beb8713bcb7ed89d62c69b2439e",
+    "punctured_support_solver.py": "8cb04456bb726a7ddd1dd4cb5b03d3c95c69c9b5aa4a38107b0d10086837ef7a",
+    "run_checks.py": "651c59caa7d48bece62e784187b06111adba78f40fdf9f1832d5c9ef1b093a8f",
+    "verify_affine_dichotomy.py": "b41610de36c503d5339310fd35b04329e7c1153676c9a1ff49df8c70a940aac4",
+    "verify_punctured_support.py": "0fe434e25458643610f803ded79902437280e3247d483e391e48c3e04a5c3c8f",
+    "verify_sfo_subdivision.py": "cc53b2067a2a22fffdd61d6eea094517d0bc91c1ef906f063abc4e64964cb4db"
+  },
+  "scope": [
+    "Finite checks validate formulas and implementations; general theorems rely on the written proofs.",
+    "Independent mathematical/code audits are recorded separately.",
+    "The external FPT layout algorithm and SFO hardness/approximation proofs are not implemented.",
+    "No unrestricted P versus NP result or proof-assistant verification is claimed."
+  ]
+}

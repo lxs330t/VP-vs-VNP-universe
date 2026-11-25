@@ -1,8 +1,10 @@
 # VP vs VNP universe — research archive
 
-## Latest research: Round 7 (2026-11-25)
+## Latest research: Round 8 (2026-11-25)
 
-[English report](research/2026-11-25-pnp-round7/ROUND7_REPORT.md) · [code and reproducibility](research/2026-11-25-pnp-round7/README.md) · [claims and limits](research/2026-11-25-pnp-round7/CLAIMS.md) · [next research handoff](NEXT_ROUND_P_VS_NP.md).
+[English report](research/2026-11-25-pnp-round8/ROUND8_REPORT.md) · [code and reproducibility](research/2026-11-25-pnp-round8/README.md) · [claims and limits](research/2026-11-25-pnp-round8/CLAIMS.md) · [next research handoff](NEXT_ROUND_P_VS_NP.md).
+
+Round 8 constructs exact support renormalization for coupled quadratic blocks: affine spaces with one missing point merge with polynomial witness recovery, a three-plane extension handles a collective relation, and graph couplings connect the resulting decision algorithm to independent-set partition functions and sink-free orientation counts. A second exact boundary algorithm handles weighted local supports with charged layout costs. The remaining arbitrary wiring is NP-complete even when every fixed number of original contribution planes is in direct sum. Sparse output-correlation certificates still require exponential expansion on an easy coupled chain. Four main exact suites, an auxiliary simple-graph counting bridge check, complete proofs, primary-source attribution and independent audits are included. General P versus NP remains open.
 
 Round 7 transfers the user's O–G–f/correlation-order framework to exact Boolean decision. It constructs actual correlation algebras from quadratic Gauss sums, reconstructs the attained-energy law from its first singular Hankel matrix, and connects its minimal polynomial to an Euler-operator annihilator of the partition function. An explicit family has 3^t reachable syndromes but constant energy, so order-two moments certify its contradiction. A complementary finite-operator theorem gives exact state-threshold search and deterministic witness recovery. Four exact verification programs and independent audits are included. All representation, coefficient-access and discovery costs remain explicit; P vs NP is not resolved.
 
@@ -10,13 +12,14 @@ Round 6 studies effective merging in Boolean quadratic elimination. It gives a f
 
 | Recent round | Research entry |
 |---|---|
+| 8: support renormalization, boundary elimination and collective coupling | [Report](research/2026-11-25-pnp-round8/ROUND8_REPORT.md) · [independent audit](research/2026-11-25-pnp-round8/independent_audit.md) |
 | 7: actual correlation algebras, energy closure and certified operator readout | [Report](research/2026-11-25-pnp-round7/ROUND7_REPORT.md) · [independent audit](research/2026-11-25-pnp-round7/INDEPENDENT_AUDIT.md) |
 | 6: certified quadratic compression and decision quotients | [Report](research/2026-11-25-pnp-round6/ROUND6_REPORT.md) · [independent audit](research/2026-11-25-pnp-round6/INDEPENDENT_AUDIT.md) |
 | 5: a designated Gibbs marginal, dual-code controls, quadratic derivative fibers | [Report](research/2026-11-25-pnp-round5/LOCAL_DECISION_DUAL_CODES_AND_QUADRATIC_ELIMINATION.md) |
 | 4: thermodynamic masking and existential decision | [Report](research/2026-11-25-pnp-round4/THERMODYNAMIC_MASKING_AND_DECISION.md) |
 | 3: swap purity and mixed-cut cancellation mass | [Report and reproducibility](research/2026-11-25-pnp-round3/README.md) |
 
-All historical research files remain intact. New research materials and commit messages are in English; user reports are in Chinese. UPLOAD_STATUS.json is the historical Round 2 receipt. Subsequent commits and their actual file trees are recorded in Git history. The root manifest includes all repository files except itself, through Round 7.
+All historical research files remain intact. New research materials and commit messages are in English; user reports are in Chinese. UPLOAD_STATUS.json is the historical Round 2 receipt. Subsequent commits and their actual file trees are recorded in Git history. The root manifest includes all repository files except itself, through Round 8.
 
 ---
 

@@ -1,0 +1,181 @@
+{
+  "status": "PASS",
+  "local_path_orientation_tables": 8,
+  "multigraph_cases": 13,
+  "exhaustive_subdivided_simple_graph_counts": 39,
+  "exact_constant_interpolations": 13,
+  "maximum_subdivided_edges": 18,
+  "maximum_subdivided_vertices": 19,
+  "cases": [
+    {
+      "name": "empty_graph",
+      "source_vertices": 0,
+      "source_edges": 0,
+      "source_loops": 0,
+      "source_sfo_count": 1,
+      "state_polynomial_coefficients_low_to_high": [
+        1
+      ],
+      "interpolated_constant": 1
+    },
+    {
+      "name": "isolated_vertex",
+      "source_vertices": 1,
+      "source_edges": 0,
+      "source_loops": 0,
+      "source_sfo_count": 0,
+      "state_polynomial_coefficients_low_to_high": [
+        0
+      ],
+      "interpolated_constant": 0
+    },
+    {
+      "name": "single_edge",
+      "source_vertices": 2,
+      "source_edges": 1,
+      "source_loops": 0,
+      "source_sfo_count": 0,
+      "state_polynomial_coefficients_low_to_high": [
+        0,
+        0
+      ],
+      "interpolated_constant": 0
+    },
+    {
+      "name": "single_loop",
+      "source_vertices": 1,
+      "source_edges": 1,
+      "source_loops": 1,
+      "source_sfo_count": 1,
+      "state_polynomial_coefficients_low_to_high": [
+        2,
+        0
+      ],
+      "interpolated_constant": 2
+    },
+    {
+      "name": "two_parallel_edges",
+      "source_vertices": 2,
+      "source_edges": 2,
+      "source_loops": 0,
+      "source_sfo_count": 2,
+      "state_polynomial_coefficients_low_to_high": [
+        2,
+        0,
+        0
+      ],
+      "interpolated_constant": 2
+    },
+    {
+      "name": "three_parallel_edges",
+      "source_vertices": 2,
+      "source_edges": 3,
+      "source_loops": 0,
+      "source_sfo_count": 6,
+      "state_polynomial_coefficients_low_to_high": [
+        6,
+        6,
+        0,
+        0
+      ],
+      "interpolated_constant": 6
+    },
+    {
+      "name": "loop_and_edge",
+      "source_vertices": 2,
+      "source_edges": 2,
+      "source_loops": 1,
+      "source_sfo_count": 1,
+      "state_polynomial_coefficients_low_to_high": [
+        2,
+        0,
+        0
+      ],
+      "interpolated_constant": 2
+    },
+    {
+      "name": "two_loops_and_edge",
+      "source_vertices": 2,
+      "source_edges": 3,
+      "source_loops": 2,
+      "source_sfo_count": 2,
+      "state_polynomial_coefficients_low_to_high": [
+        8,
+        8,
+        0,
+        0
+      ],
+      "interpolated_constant": 8
+    },
+    {
+      "name": "loop_and_parallel_edges",
+      "source_vertices": 2,
+      "source_edges": 3,
+      "source_loops": 1,
+      "source_sfo_count": 3,
+      "state_polynomial_coefficients_low_to_high": [
+        6,
+        6,
+        0,
+        0
+      ],
+      "interpolated_constant": 6
+    },
+    {
+      "name": "three_loops_one_vertex",
+      "source_vertices": 1,
+      "source_edges": 3,
+      "source_loops": 3,
+      "source_sfo_count": 1,
+      "state_polynomial_coefficients_low_to_high": [
+        8,
+        12,
+        6,
+        0
+      ],
+      "interpolated_constant": 8
+    },
+    {
+      "name": "triangle",
+      "source_vertices": 3,
+      "source_edges": 3,
+      "source_loops": 0,
+      "source_sfo_count": 2,
+      "state_polynomial_coefficients_low_to_high": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "interpolated_constant": 2
+    },
+    {
+      "name": "three_edge_path",
+      "source_vertices": 4,
+      "source_edges": 3,
+      "source_loops": 0,
+      "source_sfo_count": 0,
+      "state_polynomial_coefficients_low_to_high": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "interpolated_constant": 0
+    },
+    {
+      "name": "isolated_plus_parallel",
+      "source_vertices": 3,
+      "source_edges": 2,
+      "source_loops": 0,
+      "source_sfo_count": 0,
+      "state_polynomial_coefficients_low_to_high": [
+        0,
+        0,
+        0
+      ],
+      "interpolated_constant": 0
+    }
+  ],
+  "scope": "Exact finite identity checks; the polynomial-time Turing reduction is proved in the accompanying note."
+}

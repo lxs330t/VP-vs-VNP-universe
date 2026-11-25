@@ -1,0 +1,45 @@
+{
+  "seed": 2026112601,
+  "status": "PASS",
+  "random_wiring_instances": 120,
+  "exact_weighted_target_counts": 466,
+  "verified_label_witnesses": 211,
+  "exhaustive_small_layout_comparisons": 12,
+  "triangle_strip_yes_no_checks": 44,
+  "path_surjectivity_and_dense_equation_change_checks": 8,
+  "local_actual_moment_support_cases": 30,
+  "local_support_atoms_and_input_witnesses": 57,
+  "safe_state_budget_exception": true,
+  "constant_support_affine_centering_width": 0,
+  "large_coupled_examples": {
+    "consistent": {
+      "vertices": 64,
+      "edges": 125,
+      "blocks": 189,
+      "source_bits": 558,
+      "equations": 250,
+      "width": 4,
+      "maximum_reached_states": 3,
+      "transitions_attempted": 1110,
+      "satisfiable": true,
+      "exact_source_count": 904625697166532776746648320380374280103671755200316906558262375061821325312,
+      "global_syndrome_support_lower_bound": "3^125",
+      "attained_energy_count_lower_bound": 126
+    },
+    "inconsistent": {
+      "vertices": 64,
+      "edges": 125,
+      "blocks": 189,
+      "source_bits": 558,
+      "equations": 250,
+      "width": 4,
+      "maximum_reached_states": 3,
+      "transitions_attempted": 1106,
+      "satisfiable": false,
+      "exact_source_count": 0,
+      "global_syndrome_support_lower_bound": "3^125",
+      "attained_energy_count_lower_bound": 126
+    }
+  },
+  "scope": "Exact finite checks; the FPT layout theorem is an external dependency and is not implemented."
+}

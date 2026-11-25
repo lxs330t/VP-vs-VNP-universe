@@ -1,0 +1,40 @@
+{
+  "seed": 2026112508,
+  "status": "PASS",
+  "supported_random_affine_punctured_merges": 287,
+  "recursive_decomposition_lifts": 2113,
+  "merge_rules": {
+    "affine-plus-affine": 168,
+    "affine-overlap-fills-hole": 45,
+    "two-holes-filled": 10,
+    "singleton-translation": 56,
+    "one-dimensional-hole-transfer": 8
+  },
+  "connected_plane_arrangements": 90,
+  "three_transverse_plane_source_and_shifted_lifts": 1280,
+  "all_simple_graphs_through_four_vertices": 76,
+  "exact_graph_fibers_and_two_partition_identities": 1099,
+  "exhaustive_complete_graph_minimum_width": {
+    "3": 2,
+    "4": 3
+  },
+  "large_path": {
+    "vertices": 80,
+    "source_bits": 237,
+    "support_size": "1208925819614629174706175",
+    "yes_and_no_checked": true
+  },
+  "large_cycle": {
+    "vertices": 80,
+    "source_bits": 240,
+    "witnesses": 8
+  },
+  "complete_graph": {
+    "vertices": 20,
+    "source_bits": 570,
+    "minimum_boundary_width_proved": 19,
+    "witnesses": 8
+  },
+  "unsupported_coupling_returns_unknown": true,
+  "scope": "Exact finite implementation checks; general statements use the accompanying proofs."
+}

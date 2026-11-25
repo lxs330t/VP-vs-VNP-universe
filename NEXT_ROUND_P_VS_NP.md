@@ -1,3 +1,58 @@
+# Next research round: collective relations with compositional support certificates
+
+Updated 2026-11-25 after Round 8. Read [the integrated report](research/2026-11-25-pnp-round8/ROUND8_REPORT.md), [claim ledger](research/2026-11-25-pnp-round8/CLAIMS.md), [primary-source scope](research/2026-11-25-pnp-round8/SOURCES_AND_PROVENANCE.md), and [code and reproducibility](research/2026-11-25-pnp-round8/README.md). Preserve historical mathematical files. Use English for research and commits, Chinese for the user. Standing authorization covers publication; inspect the remote head, preserve concurrent changes and verify an expected-head nonforce update.
+
+## Completed Round 8 checkpoint
+
+- The fixed quadratic block phi=(1+xy,1+xz+yz) has three nonzero labels with multiplicities 2,2,4. Every specified correlation of an arbitrary supplied linear wiring is a product of local character values 1,-1/2,-1/2,0.
+- Two punctured affine supports with one-dimensional direction overlap leave the hole p+q+ell; overlap dimension at least two fills the affine carrier. Polynomial decomposition and source recovery are implemented. Full affine and singleton cases are included.
+- A connected overlap graph of t rank-two planes has total rank R<=t+1. Its nonzero support sum is one-hole for R=t+1 and full for R<=t. The exact support and original-source witness are polynomial from the supplied wiring. Unknown input decomposition discovery is not free.
+- Three pairwise-transverse two-planes spanning dimension four also fill their carrier, with an implemented witness lift. Unsupported generic merges return UNKNOWN.
+- With an edge block contributing to its endpoint coordinates, a tree misses h_v=deg(v)-1 mod2 and a cyclic component is surjective. Exact graph source counts are a signed-activity independence polynomial and a positive orientation sum; at h they equal 2^(2E-V) times the SFO count. Counting hardness is a cited external SFO consequence under exact scaling/Turing reductions; decision and witness construction are polynomial.
+- Positive weighted local supports admit exact boundary recurrence with at most 2^kappa states, kappa=dim(past span intersect future span). A local actual-Gram support extraction wrapper is implemented. General FPT order discovery is the external Jeong--Kim--Oum theorem; the included small layout routine is exponential.
+- Explicit local-period quotients have polynomial discovery and reverse witness lift, preserve decision, and do not increase inherited boundary width. They need not preserve nonuniform counts.
+- Arbitrary affine wiring of a fixed nonempty support S is polynomial for affine S and NP-complete for non-affine S, a specialized known CSP classification with an explicit three-corner/coloring proof. The same phi realizes the hard class.
+- For every fixed k, hardness persists when every at-most-k ORIGINAL contribution planes are in direct sum. This is not k-wise independence of output bits or a lower bound against adaptive composites. Pairwise transversality alone is not a hardness criterion: the three-plane full-image control remains easy.
+- Sparse target-Gram certificates are exactly verifiable and optimizable for an explicit dictionary. A punctured output cube needs all characters for exact output-only vanishing. On the t-chain, the generic 2^(-3t) threshold forces K>=2^(t+1)-1; a separately certified 2^(-2t) threshold gives only K>2^t. Source/factored proofs remain short.
+- Uniform polynomial construction of the minimal attained-energy polynomial is equivalent to P=NP, using only NP energy-support questions in the reverse direction. No exact #SAT consequence is assumed.
+- Four main packaged exact suites, the auxiliary SFO subdivision/interpolation check, and independent mathematical/code audits passed. The graph-class bridge from general SFO counting to simple loopless graphs is proved rather than presumed from the external statement. Finite checks supplement the proofs; no global priority or Lean claim is made.
+
+These are completed operations and comparisons, not future proposals.
+
+## Primary next lift: products plus collective relations
+
+Study the supplied model sum_j A_j s_j=b, s_j in F2^2 minus zero. Keep the original source section of phi. The known positive cases simplify overlapping planes, local periods or small boundary spans. The hard coloring class can avoid every dependence involving at most a fixed number of original blocks. The next representation must therefore retain independent products cheaply and exploit a later collective relation without first enumerating their 3^t support.
+
+Choose one growing, nontrivially coupled family of pairwise-transverse original planes outside the already solved constant-size motif and bounded-width recurrence. Construct its symbolic relation representation, exact merge/readout rules and source lift, or produce a definitive counterexample to the proposed closure. Possible mathematical inputs include subspace-arrangement dependencies, matroid circuits, algebraic source certificates, finite-group additive structure and constraint polymorphisms. No one language is privileged; the construction and costs are.
+
+For each proposed extension, charge:
+
+1. Discovery from the supplied encoded input, including any decomposition or relation presentation.
+2. Intermediate representation length, multiplicities if used, and exact arithmetic.
+3. Verification of symbolic support equalities or one-sided certificates; semantic equality is not a free oracle.
+4. The complete final existential readout and original-input witness lift.
+5. The resource growing on the fixed-k coloring family. Small initial blocks do not imply small adaptive closure.
+
+Test the extension on the three-plane full-image motif, one-hole chain, cyclic graph, complete graph, pinned triangle strip, affine and product-orbit controls, and the fixed-k hard wiring. The same local block supports easy and NP-complete couplings; identify which collective relation property the algorithm actually exploits.
+
+## Parallel decision target: construct the minimal relation
+
+The polynomial g_Q(u)=product over attained energies (u-e) is a precise decision-complete object. It always has polynomial output length. Constructing it for arbitrary Q is equivalent to P=NP, so its mere existence or a universal annihilator is not progress on construction. Seek an effective support-only relation construction on a new family without recovering all energy weights. Explicit source identities and compositional support proofs are acceptable mechanisms when their verification and search are charged.
+
+The Round 7 supplied-operator threshold is solved; useful operator discovery remains open. Compare any new operator or correlation aggregate with the support methods on the same controls. Keep actual uniform-input moments distinct from unknown satisfying-state moments and pseudoexpectations.
+
+## Preserved cautions and deliverable
+
+The first exploratory nonzero-overlap-implies-fullness claim was false; dimension one leaves a hole. Disconnected pairwise-overlap components may still have collective dependencies. Large global image, large energy support, large expanded Walsh lists and large boundary width each occur in polynomially solvable controls. None is a universal decision lower bound.
+
+The local weights are nonuniform. Support quotients are not automatically counting quotients. The SFO hardness/approximation and FPT layout statements retain their external dependencies. The sparse near-full certificate bound retains its exact threshold. The fixed-k direct-sum promise concerns original source planes, not arbitrary generated composites or statistical output independence.
+
+Close one new effective extension or counterexample, independently audit it, run meaningful exact checks, publish the English record and verify the actual remote commit. Do not claim unattended future activity unless a real automation was created. General P versus NP remains the final target and remains open.
+
+---
+
+## Earlier Round 7 handoff, preserved for history
+
 # Next research round: effective task-specific correlation closure
 
 Updated 2026-11-25 after Round 7. Start with [the integrated Round 7 report](research/2026-11-25-pnp-round7/ROUND7_REPORT.md), [claim ledger](research/2026-11-25-pnp-round7/CLAIMS.md), [source provenance](research/2026-11-25-pnp-round7/SOURCES_AND_PROVENANCE.md), and [code and checks](research/2026-11-25-pnp-round7/README.md). Preserve historical research files. Write new material in English and report to the user in Chinese. Existing authorization covers publishing current and subsequent research; inspect the current remote head, preserve concurrent changes, and use an expected-head nonforce update.

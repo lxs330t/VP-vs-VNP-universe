@@ -1,0 +1,13 @@
+{
+  "seed": 2026112517,
+  "random_systems": 70,
+  "dictionary_minima": 120,
+  "punctured_correlations": 124,
+  "punctured_exact_formula_checks": 28,
+  "punctured_source_identities": 5,
+  "chain_image_and_minmass_checks": 4,
+  "chain_dictionary_bounds": 22,
+  "support_polynomial_checks": 70,
+  "status": "PASS",
+  "scope": "Finite exact controls of proved restricted-certificate bounds; no unrestricted complexity lower bound."
+}
