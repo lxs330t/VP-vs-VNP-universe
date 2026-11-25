@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "seed": 2026112517,
+  "arbitrary_distribution_algebra_cases": 40,
+  "exact_fiber_probabilities_checked": 251,
+  "largest_support": 16,
+  "log_support_degree_bound_checked_in_every_case": true,
+  "exact_full_affine_groups_checked": {
+    "1": 2,
+    "2": 24,
+    "3": 1344
+  },
+  "affine_twirl_mean_variance_and_degree_energy": "PASS",
+  "scope": "Finite exact sanity checks; general claims have proofs in INDEPENDENT_AUDIT.md."
+}

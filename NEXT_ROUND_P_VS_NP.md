@@ -1,3 +1,56 @@
+# Next research round: effective task-specific correlation closure
+
+Updated 2026-11-25 after Round 7. Start with [the integrated Round 7 report](research/2026-11-25-pnp-round7/ROUND7_REPORT.md), [claim ledger](research/2026-11-25-pnp-round7/CLAIMS.md), [source provenance](research/2026-11-25-pnp-round7/SOURCES_AND_PROVENANCE.md), and [code and checks](research/2026-11-25-pnp-round7/README.md). Preserve historical research files. Write new material in English and report to the user in Chinese. Existing authorization covers publishing current and subsequent research; inspect the current remote head, preserve concurrent changes, and use an expected-head nonforce update.
+
+## Completed Round 7 checkpoint
+
+- The O–G–f transfer now has an explicit domain map, actual Gram metric and exact quadratic correlation oracle. F2 degree, original-input real Walsh degree and output-label correlation order are distinguished.
+- Standard orthogonal Walsh grading requires the uniform full output law. The independent-output-flip generator cannot descend through a nonfull actual relation; other relation-adapted generators remain open.
+- The adaptive actual-character algorithm constructs the full output algebra in poly(N,m,r) time, r=|im Q|, with O(mr^2) scalar Gauss queries, exact fiber counts and original-input witness self-reduction.
+- The first-singular energy Hankel algorithm recovers the monic attained-energy polynomial g, exact energy weights, and witnesses. SAT iff g(0)=0. Its cost is poly(N,m,s) times sum_{j<=min(2s,m)} binomial(m,j), where s=|im H|. The equivalent minimal p(D) annihilator of Z, D=z d/dz, is proved.
+- The t-block example has full output support 3^t, constant energy 2t, and order-two closure. The specified previous affine-consequence/radical/Fourier fallback retains nonlinear dimension 2t. Unknown invertible affine input scrambling is handled without a supplied decomposition. The example is a structured contradiction, not unrestricted hardness.
+- Singular-safe Christoffel refutation, a dense-YES/gapped-NO promise filter, exact affine-twirl controls, and the distinction between precision bits and sampling/mode costs are complete.
+- Compression leakage identities and the local-to-global disturbance bound are proved. For supplied rational involutions, K-I not PSD gives an exact rational state below clause cost one and a deterministic witness. State-threshold search in the supplied family is complete; discovering useful operators is not.
+- Four packaged exact verification programs and independent proof/code audits passed. No global novelty or Lean verification is claimed.
+
+Do not present these as future proposals. The next step must extend their effective scope.
+
+## Primary next lift: a coupled family with a cheaper decision module
+
+The full character algebra can be exponential, while the energy algebra always has dimension at most m+1. Consequently abstract low dimension alone is not the next theorem. The required advance is a way to discover the relevant relations or compute the needed coefficient aggregates more cheaply for a concrete coupled class.
+
+Choose one explicit family extending the constant-energy blocks or the Round 6 product-orbit examples. Possible targets are a computable collection of block energies with a controlled coupling algebra, a sparse border of task-relevant observables with exact membership tests, or a relation-adapted generator whose kernel and readout remain certified. Construct and prove one extension, or find a definitive counterexample to its proposed closure.
+
+For every proposed compression, supply:
+
+1. Its construction from the actual encoded input; a hidden decomposition is not free advice.
+2. An algorithm for all Gram entries or aggregate correlations, including their total number and bit lengths.
+3. Closure under the operations actually used by the final SAT readout, or a rigorous disturbance/error budget at the decision margin.
+4. A sound stopping rule and a complete witness lift when the result is YES.
+5. The composed resource bound, including residual nonemptiness, branching, certificates and any conditioning.
+
+Input pinning is an available safe operation: it preserves quadraticity and only shrinks the actual output and energy supports. Arbitrary equation mixing may change the energy law. A two-valued succinct SAT indicator is not an admissible shortcut, because its mean already contains the desired answer and the tractable quadratic-phase interface may be lost.
+
+## Parallel target: constructing useful small operator families
+
+The supplied-operator threshold theorem has removed state-threshold search as an obstacle after rational involutions are known. The unsolved step is obtaining useful operators from the formula, or from a computable actual-moment space. A scalar family already encodes an ordinary witness, so existence of a small family is not a discovery theorem.
+
+If using correlation truncation, measure multiplication leakage L_i=(I-P)Z_iP. A scalar tail bound does not imply small leakage. If using spectral sign rounding, charge exact representation or certified numerical approximation; the current code accepts explicit rational involutions. Derive either the actual global cost below one or a sufficient local-plus-commutator bound. Failure returns UNKNOWN, never UNSAT.
+
+## Controls, attribution and universal gap
+
+Retain affine/parity systems, easy XOR feasibility, the zero homogeneous witness, product-orbit maps A(x⊙y)=b, punctured cubes, the constant-energy block family, and two-valued indicators with inaccessible means. They prevent representation cost or high order from being mistaken for intrinsic decision difficulty.
+
+An error target 2^-N requires O(N) bits; it is not by itself an exact-arithmetic lower bound. Haar/twirl suppression leaves the invariant SAT density to be computed. Actual uniform-input moments, unknown satisfying-state moments and pseudoexpectations are different resources.
+
+Flat extension, Prony reconstruction, Krawtchouk identities and null-design support bounds have established sources. The current methods are scoped constructive assemblies; their failure on a family does not rule out general algorithms. A universal polynomial discovery-and-readout procedure would imply P=NP. A lower bound for these particular representations still needs a bridge to all polynomial-time Boolean computation before implying P≠NP. Neither universal result is present.
+
+Deliver a proved extension, an implemented algorithm with charged resources, or a concrete counterexample; include independent review and exact finite controls. Publish the English record and verify the real remote commit. Do not claim an unattended background process or schedule unless one was actually created.
+
+---
+
+## Earlier Round 6 handoff, preserved for history
+
 # Next research round: certified decision compression beyond the current quadratic quotients
 
 Updated 2026-11-25 after Round 6. Read [the latest complete report](research/2026-11-25-pnp-round6/ROUND6_REPORT.md), [claim ledger](research/2026-11-25-pnp-round6/CLAIMS.md), and [reproducible code](research/2026-11-25-pnp-round6/README.md). Preserve all historical research files. Write new material in English and report to the user in Chinese. Existing authorization covers publishing current and subsequent research to this repository; inspect the current head and use an expected-head update.

@@ -1,0 +1,122 @@
+{
+  "date": "2026-11-25",
+  "round": 7,
+  "status": "PASS",
+  "programs_executed": 4,
+  "arithmetic": "Exact integers and fractions; Python standard library only.",
+  "scope": "Finite implementation checks and structural examples. General claims rest on the supplied proofs and independent analytic audits. No complexity-class separation or proof-assistant verification is claimed.",
+  "suites": [
+    {
+      "program": "test_actual_gram_solver.py",
+      "result": {
+        "seed": 2026112509,
+        "exact_algebra_cases": 47,
+        "target_fiber_counts_compared": 284,
+        "witness_self_reductions": 24,
+        "involutions_metric_selfadjointness_and_commutation": "checked in every finite algebra",
+        "duplicate_constraint_support_size": 2,
+        "forty_input_variable_two_syndrome_count": 549756338176,
+        "basis_budget_raises_without_unsat_claim": true,
+        "status": "PASS",
+        "scope": "Finite exact checks; asymptotic claims are proved in the research note."
+      }
+    },
+    {
+      "program": "test_moment_energy_solver.py",
+      "result": {
+        "seed": 2026112509,
+        "random_quadratic_systems": 100,
+        "exact_power_moments": 1060,
+        "krawtchouk_level_identities": 480,
+        "christoffel_minimum_and_atom_bounds": 580,
+        "witness_self_reductions": 25,
+        "binomial_christoffel_checks": 54,
+        "parity_gram_indistinguishability_checks": 18,
+        "chebyshev_grid_checks": 23,
+        "two_energy_example": {
+          "n": 6,
+          "m": 7,
+          "support": [
+            0,
+            4
+          ],
+          "count": 27,
+          "gauss_calls": 99,
+          "max_constraint_order": 4
+        },
+        "constant_energy_contradiction_family": {
+          "blocks": 8,
+          "n": 24,
+          "m": 24,
+          "support": [
+            16
+          ],
+          "count": 0,
+          "max_constraint_order": 2,
+          "gauss_calls": 301,
+          "round6_residual_quadratic_dimension_by_proof": 16
+        },
+        "status": "PASS",
+        "scope": "Finite exact checks of actual energy moments; not a general complexity separation."
+      }
+    },
+    {
+      "program": "verify_operator_rounding.py",
+      "result": {
+        "seed": 2026112509,
+        "random_rational_models": 80,
+        "individual_local_to_global_bounds": 240,
+        "certified_random_witness_extractions": 39,
+        "certified_operator_families_after_exact_state_threshold_search": 56,
+        "explicit_noncommuting_toys": [
+          {
+            "t": "1/20",
+            "local_cost": "1/401",
+            "commutator_budget": "80/401",
+            "sufficient_bound": "81/401",
+            "actual_global_cost": "1201/160801",
+            "witness": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "t": "3/5",
+            "local_cost": "9/34",
+            "commutator_budget": "30/17",
+            "sufficient_bound": "69/34",
+            "actual_global_cost": "189/289",
+            "witness": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "contradictory_unit_clause_control": true,
+        "exact_compression_leakage_identities": 204,
+        "status": "PASS",
+        "scope": "Finite exact rational checks; no model-discovery or general SAT claim."
+      }
+    },
+    {
+      "program": "audit_correlation_algebra.py",
+      "result": {
+        "status": "PASS",
+        "seed": 2026112517,
+        "arbitrary_distribution_algebra_cases": 40,
+        "exact_fiber_probabilities_checked": 251,
+        "largest_support": 16,
+        "log_support_degree_bound_checked_in_every_case": true,
+        "exact_full_affine_groups_checked": {
+          "1": 2,
+          "2": 24,
+          "3": 1344
+        },
+        "affine_twirl_mean_variance_and_degree_energy": "PASS",
+        "scope": "Finite exact sanity checks; general claims have proofs in INDEPENDENT_AUDIT.md."
+      }
+    }
+  ]
+}

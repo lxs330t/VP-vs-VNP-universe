@@ -1,0 +1,36 @@
+{
+  "seed": 2026112509,
+  "random_quadratic_systems": 100,
+  "exact_power_moments": 1060,
+  "krawtchouk_level_identities": 480,
+  "christoffel_minimum_and_atom_bounds": 580,
+  "witness_self_reductions": 25,
+  "binomial_christoffel_checks": 54,
+  "parity_gram_indistinguishability_checks": 18,
+  "chebyshev_grid_checks": 23,
+  "two_energy_example": {
+    "n": 6,
+    "m": 7,
+    "support": [
+      0,
+      4
+    ],
+    "count": 27,
+    "gauss_calls": 99,
+    "max_constraint_order": 4
+  },
+  "constant_energy_contradiction_family": {
+    "blocks": 8,
+    "n": 24,
+    "m": 24,
+    "support": [
+      16
+    ],
+    "count": 0,
+    "max_constraint_order": 2,
+    "gauss_calls": 301,
+    "round6_residual_quadratic_dimension_by_proof": 16
+  },
+  "status": "PASS",
+  "scope": "Finite exact checks of actual energy moments; not a general complexity separation."
+}

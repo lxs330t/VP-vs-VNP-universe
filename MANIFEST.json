@@ -1,7 +1,7 @@
 {
   "date": "2026-11-25",
-  "scope": "Round 6 additions and root coordination updates; Round 4 and Round 5 report hashes added; existing historical hashes retained; excludes only this root manifest. Historical mathematical blobs are preserved, not all rerun or rehashed from remote in this round.",
-  "file_count_excluding_root_manifest": 982,
+  "scope": "Round 7 additions and root coordination updates; all existing historical hashes retained; excludes only this root manifest. Historical mathematical blobs are preserved and compared by Git object identity, not all rerun or downloaded in this round.",
+  "file_count_excluding_root_manifest": 1002,
   "files": [
     {
       "path": ".gitignore",
@@ -10,18 +10,18 @@
     },
     {
       "path": "AGENTS.md",
-      "bytes": 4885,
-      "sha256": "65a663ab669a3caaf32a3d5e86bbe0325ccde929df5710ea97a8f51861baa835"
+      "bytes": 7230,
+      "sha256": "c6489dd48cbadd56976072d213f772d3b03763b3cb98fdc86f5f29f1bf17a68a"
     },
     {
       "path": "NEXT_ROUND_P_VS_NP.md",
-      "bytes": 11189,
-      "sha256": "8564896d137ac88ae32871cd28cc4daa63a47d64e95d49b153a7c9bdcce39427"
+      "bytes": 18002,
+      "sha256": "c8371515ee041de54c3895b763ce2ffe0e389de3560e658a1e0eb0a2bced24c7"
     },
     {
       "path": "README.md",
-      "bytes": 8861,
-      "sha256": "85b77a87777c3e2559987f017388544885b57f2c55b2622c70cc04ea212ce571"
+      "bytes": 9799,
+      "sha256": "6a443d59ca0feb534021ea4893484baa0d0d31101a12c9c553eb3d7d670e363b"
     },
     {
       "path": "UPLOAD_STATUS.json",
@@ -4872,6 +4872,106 @@
       "path": "research/2026-11-25-pnp-round6/verify_semantic_elimination.py",
       "bytes": 3483,
       "sha256": "f0f347a58872bad73d439ffbe46c455671c321f6922c08dfe5c62845172312c4"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round7/CLAIMS.md",
+      "bytes": 7391,
+      "sha256": "280ed401be8c47d46636ca30bbc9bc2504f2c8cc73ab5e057792b949c0afe32a"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round7/CORRELATION_FILTERS.md",
+      "bytes": 27914,
+      "sha256": "9c8202ea7e084b4f474c1c1903d1e1501bd54e0b9adede25d3133356c6710014"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round7/INDEPENDENT_AUDIT.md",
+      "bytes": 31035,
+      "sha256": "42f0018e6188ee297d5fa8d07392024aba83e83314bd27fc05cc96c8a145536d"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round7/INTRINSIC_CORRELATIONS.md",
+      "bytes": 23848,
+      "sha256": "59d8f50b51e29eb03c95175f7d3939cfbda2bdc525ffc99cc6a5b6517a196ea3"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round7/README.md",
+      "bytes": 6628,
+      "sha256": "cdca31c00a88cab7f92187b78d1c5a25fb2b3def5c5585dae6357da5e02f2575"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round7/ROUND7_REPORT.md",
+      "bytes": 30214,
+      "sha256": "820199bc54c4f3c0d2bd4c352edc6b1cd6d8f93175aec8d42f86d71adbe826d9"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round7/SOURCES_AND_PROVENANCE.md",
+      "bytes": 8435,
+      "sha256": "237511622bb36516e06dec9d8f0c7967fc832dde72ae190979ddfe8561ed6ac8"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round7/VERIFICATION.json",
+      "bytes": 3994,
+      "sha256": "f3974de3ab64d20d6ecc0088e82b7795e76f40c580411ab3dcfc01f9cb02bdd6"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round7/actual_gram_results.json",
+      "bytes": 475,
+      "sha256": "065d1fba8e24d22f1b9412a3c8d5e18809a887fd700ecc08cb0642e424415f69"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round7/actual_gram_solver.py",
+      "bytes": 8775,
+      "sha256": "e5d0e398b35018aae8aaeaeaf6dbf33ab62ba4c55d698e00d3f1dca1c690c1b9"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round7/audit_correlation_algebra.py",
+      "bytes": 7354,
+      "sha256": "0bf96c7380965a29585caf5118961cd056e99ec3a2d4b6704f39ed56d4c1bfd9"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round7/audit_correlation_algebra_results.json",
+      "bytes": 454,
+      "sha256": "e173395c41267b91e59a0174f54cc9e4e2b2357d3962d7826fba88ccb5344b08"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round7/certified_operator_rounding.py",
+      "bytes": 9129,
+      "sha256": "56f11e4b2fb05aaa1bafd612d54feb71c36758e1cfe1899f1253c436ed701426"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round7/moment_energy_results.json",
+      "bytes": 859,
+      "sha256": "e8db577442fbacb2940ed5e5b6ebe9c513e14de50d5f3167651705cd22227b91"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round7/moment_energy_solver.py",
+      "bytes": 7777,
+      "sha256": "693f7ff894861d1a8d9214ab4f2b1392f6018f27fba83bb8735f75801e74e4bf"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round7/operator_rounding_results.json",
+      "bytes": 918,
+      "sha256": "d27b71eda7d02fdfb9e43b501baa1043918e2f56c6f7c39d249069275c06a5dd"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round7/run_checks.py",
+      "bytes": 1698,
+      "sha256": "4f12fa5a19fc857d5d51479c8fdb792e2da0595e32f7952e6ab021fc0d5cb467"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round7/test_actual_gram_solver.py",
+      "bytes": 4270,
+      "sha256": "5dbf85f7f31c1ff76d614af8af2a3bd9557de3ba5458d53ff47fd69146e02a45"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round7/test_moment_energy_solver.py",
+      "bytes": 7152,
+      "sha256": "e311b5258e7e80899ab9306f0c2ae1314c7e5b5db71bcf8f55762c43b1471f6b"
+    },
+    {
+      "path": "research/2026-11-25-pnp-round7/verify_operator_rounding.py",
+      "bytes": 7499,
+      "sha256": "c28f7c0c86f6bac653471fb972cd0a4647bbee4affb6b1ccd6ded1f66a296a09"
     },
     {
       "path": "research/2026-11-25-structure-pnp/SIY_Structure_PNP_20261125.md",

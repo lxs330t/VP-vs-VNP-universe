@@ -1,19 +1,22 @@
 # VP vs VNP universe — research archive
 
-## Latest research: Round 6 (2026-11-25)
+## Latest research: Round 7 (2026-11-25)
 
-[English report](research/2026-11-25-pnp-round6/ROUND6_REPORT.md) · [code and reproducibility](research/2026-11-25-pnp-round6/README.md) · [claims and limits](research/2026-11-25-pnp-round6/CLAIMS.md) · [next research handoff](NEXT_ROUND_P_VS_NP.md).
+[English report](research/2026-11-25-pnp-round7/ROUND7_REPORT.md) · [code and reproducibility](research/2026-11-25-pnp-round7/README.md) · [claims and limits](research/2026-11-25-pnp-round7/CLAIMS.md) · [next research handoff](NEXT_ROUND_P_VS_NP.md).
+
+Round 7 transfers the user's O–G–f/correlation-order framework to exact Boolean decision. It constructs actual correlation algebras from quadratic Gauss sums, reconstructs the attained-energy law from its first singular Hankel matrix, and connects its minimal polynomial to an Euler-operator annihilator of the partition function. An explicit family has 3^t reachable syndromes but constant energy, so order-two moments certify its contradiction. A complementary finite-operator theorem gives exact state-threshold search and deterministic witness recovery. Four exact verification programs and independent audits are included. All representation, coefficient-access and discovery costs remain explicit; P vs NP is not resolved.
 
 Round 6 studies effective merging in Boolean quadratic elimination. It gives a full translation-symmetry formula conditional on certified affine support, a constructive nonlinear radical/output quotient, and a decision-only product-orbit quotient whose exact counting version retains nonuniform weights. The reference algorithms and seven finite verification programs are included. The degree/auxiliary/branch tradeoff and semantic-certificate hardness results delimit these methods; they do not establish P vs NP or unrestricted VP vs VNP. Established elimination, ElimLin and Fourier ingredients are explicitly attributed.
 
 | Recent round | Research entry |
 |---|---|
+| 7: actual correlation algebras, energy closure and certified operator readout | [Report](research/2026-11-25-pnp-round7/ROUND7_REPORT.md) · [independent audit](research/2026-11-25-pnp-round7/INDEPENDENT_AUDIT.md) |
 | 6: certified quadratic compression and decision quotients | [Report](research/2026-11-25-pnp-round6/ROUND6_REPORT.md) · [independent audit](research/2026-11-25-pnp-round6/INDEPENDENT_AUDIT.md) |
 | 5: a designated Gibbs marginal, dual-code controls, quadratic derivative fibers | [Report](research/2026-11-25-pnp-round5/LOCAL_DECISION_DUAL_CODES_AND_QUADRATIC_ELIMINATION.md) |
 | 4: thermodynamic masking and existential decision | [Report](research/2026-11-25-pnp-round4/THERMODYNAMIC_MASKING_AND_DECISION.md) |
 | 3: swap purity and mixed-cut cancellation mass | [Report and reproducibility](research/2026-11-25-pnp-round3/README.md) |
 
-All historical research files remain intact. New research materials and commit messages are in English; user reports are in Chinese. UPLOAD_STATUS.json is the historical Round 2 receipt. Subsequent commits and their actual file trees are recorded in Git history. The root manifest now includes the previously omitted Round 4–5 reports as well as Round 6.
+All historical research files remain intact. New research materials and commit messages are in English; user reports are in Chinese. UPLOAD_STATUS.json is the historical Round 2 receipt. Subsequent commits and their actual file trees are recorded in Git history. The root manifest includes all repository files except itself, through Round 7.
 
 ---
 

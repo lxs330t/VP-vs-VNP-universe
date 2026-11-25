@@ -1,0 +1,12 @@
+{
+  "seed": 2026112509,
+  "exact_algebra_cases": 47,
+  "target_fiber_counts_compared": 284,
+  "witness_self_reductions": 24,
+  "involutions_metric_selfadjointness_and_commutation": "checked in every finite algebra",
+  "duplicate_constraint_support_size": 2,
+  "forty_input_variable_two_syndrome_count": 549756338176,
+  "basis_budget_raises_without_unsat_claim": true,
+  "status": "PASS",
+  "scope": "Finite exact checks; asymptotic claims are proved in the research note."
+}

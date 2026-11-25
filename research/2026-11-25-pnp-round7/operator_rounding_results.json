@@ -1,0 +1,37 @@
+{
+  "seed": 2026112509,
+  "random_rational_models": 80,
+  "individual_local_to_global_bounds": 240,
+  "certified_random_witness_extractions": 39,
+  "certified_operator_families_after_exact_state_threshold_search": 56,
+  "explicit_noncommuting_toys": [
+    {
+      "t": "1/20",
+      "local_cost": "1/401",
+      "commutator_budget": "80/401",
+      "sufficient_bound": "81/401",
+      "actual_global_cost": "1201/160801",
+      "witness": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "t": "3/5",
+      "local_cost": "9/34",
+      "commutator_budget": "30/17",
+      "sufficient_bound": "69/34",
+      "actual_global_cost": "189/289",
+      "witness": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "contradictory_unit_clause_control": true,
+  "exact_compression_leakage_identities": 204,
+  "status": "PASS",
+  "scope": "Finite exact rational checks; no model-discovery or general SAT claim."
+}
