@@ -10,10 +10,14 @@ Do not ask for the same upload authorization again. Do not substitute another re
 
 Read UPLOAD_STATUS.json for the verified import record. Repository access is established. Before any later write, inspect the current remote head and preserve concurrent changes. Never force-push over unseen work. Verify the remote commit and file tree before reporting a successful upload.
 
-The two dated research directories are preserved handoff snapshots. Their old statements that the repository URL was unknown are superseded by this root. Historical mathematical files remain unchanged; current interpretation is governed by the novelty audit, CLAIMS.md and ERRATA.md.
+The first two dated research directories are preserved handoff snapshots. The latest research is research/2026-11-25-pnp-round2/. Their old statements that the repository URL was unknown are superseded by this root. Historical mathematical files remain unchanged; current interpretation is governed by the novelty audit, CLAIMS.md and ERRATA.md.
 
 ## Next research round
 
 The user's next-round objective is P vs NP. Read NEXT_ROUND_P_VS_NP.md and the latest complete report. Carry out actual derivations or counterexamples for a precisely stated next lift; do not merely restate sufficient conjectures or relabel representation cost as general circuit complexity.
 
 Preserve model restrictions, external theorem dependencies, complete quantifiers, attribution, and the difference between independent derivation and established global novelty. The current unrestricted Boolean problem is open in this project. Do not claim a general separation from the restricted weighted-determinant theorem.
+
+## Latest mathematical checkpoint
+
+Round 2 is complete. Read research/2026-11-25-pnp-round2/README.md and CLAIMS.md. The arbitrary polynomial perturbation D bound and the row-local shared-channel E bound have different hypotheses. The SAT interface is nonnegative; its shared rational dictionary exact algorithm is XP, while the explicit nonnegative dictionary positivity algorithm is FPT. Preserve these distinctions. RH source reading was targeted and no full local kernel rebuild was performed.

@@ -8,25 +8,37 @@
 
 用户已授权在本仓库保存当前及后续研究成果。2026-11-25 已确认账号拥有此私有仓库的读写权限；初始仓库为空，本次导入保留两份交付目录和可恢复的历史源文件。实际导入提交及核验状态记录于 [UPLOAD_STATUS.json](UPLOAD_STATUS.json)。
 
-两份日期目录保持为上传前快照，其中“仓库 URL 尚未确定”的旧说明由本页更新；历史数学文本不作追溯改写。当前结论的解释优先级由各目录的声明、更正与新颖性审计确定。
+前两份日期目录保持为上传前快照，其中“仓库 URL 尚未确定”的旧说明由本页更新；历史数学文本不作追溯改写。当前结论的解释优先级由各目录的声明、更正与新颖性审计确定。
 
 ## 阅读入口
 
 | 内容 | 入口 |
 |---|---|
-| 本轮思想层析与 P vs NP 探索 | [完整报告](research/2026-11-25-structure-pnp/SIY_Structure_PNP_20261125.md) · [PDF](research/2026-11-25-structure-pnp/SIY_Structure_PNP_20261125.pdf) |
+| **最新：P vs NP 第二轮** | [综合报告](research/2026-11-25-pnp-round2/PNP_ROUND2_REPORT_ZH.md) · [PDF](research/2026-11-25-pnp-round2/PNP_ROUND2_REPORT_ZH.pdf) · [目录与复现](research/2026-11-25-pnp-round2/README.md) |
+| 低秩扰动、共享 apolar 通道 | [完整证明](research/2026-11-25-pnp-round2/EXPANDED_SOURCE_CERTIFICATE.md) · [独立审计](research/2026-11-25-pnp-round2/INDEPENDENT_SOURCE_AUDIT.md) |
+| SAT 接口与共同字典读取 | [构造与算法](research/2026-11-25-pnp-round2/BOOLEAN_GLOBAL_INTERFACE.md) · [独立审计](research/2026-11-25-pnp-round2/BOOLEAN_INDEPENDENT_AUDIT.md) |
+| Alpöge–Claude RH/git 研读 | [版本、阅读范围、结构迁移](research/2026-11-25-pnp-round2/RH_SOURCE_AND_TRANSFER.md) |
+| 上一轮思想层析与 P vs NP 探索 | [完整报告](research/2026-11-25-structure-pnp/SIY_Structure_PNP_20261125.md) · [PDF](research/2026-11-25-structure-pnp/SIY_Structure_PNP_20261125.pdf) |
 | 任意复权行列式和的指数下界 | [短证明](research/2026-11-25-structure-pnp/Weighted_Determinant_Sums_20261125.md) · [PDF](research/2026-11-25-structure-pnp/Weighted_Determinant_Sums_20261125.pdf) · [独立复核](research/2026-11-25-structure-pnp/audit/REWEIGHTED_DETERMINANT_AUDIT.md) |
 | VP/VNP 与 O/A 的机制比较 | [研究目录入口](research/2026-11-25-local-responses/README.md) · [比较报告](research/2026-11-25-local-responses/docs/COMPARISON_ZH.md) |
 | 参数化分离的新颖性纠正 | [审计](research/2026-11-25-local-responses/docs/NOVELTY_AUDIT_20261125.md) · [声明账本](research/2026-11-25-local-responses/CLAIMS.md) · [更正](research/2026-11-25-local-responses/ERRATA.md) |
 | 十月至十一月可恢复的历史材料 | [25 份归档索引](research/2026-11-25-local-responses/history/INDEX.md) |
 | 下一轮 P vs NP 研究交接 | [NEXT_ROUND_P_VS_NP.md](NEXT_ROUND_P_VS_NP.md) |
 
+## 第二轮新增结果
+
+来源已从逐位置重赋权 determinant 扩展到任意多项式低秩扰动。写 $n=3k+m$，来源数 $r$ 与扰动符号秩 $d$ 满足
+$$rD_{k,d}\ge3^k,\qquad D_{k,d}=\sum_{j\le\min(d,k)}\binom kj2^{k-j}.$$
+在逐行线性共享通道子模型中，预算可加强为 $E_{k,d}=\min\{D_{k,d},2^k\binom{2d}{d}\}$，并保留 border 与全系数误差版本。
+
+本轮还闭合了局部非负秩至多二的 SAT 正系数接口、共同字典的精确占据数算法、非负字典的类型 ILP 判定。Grassmann/apolar 代数和相关算法机制已有先例，具体归属与未闭合普适性步骤见 [本轮声明](research/2026-11-25-pnp-round2/CLAIMS.md)。
+
 ## 数学状态
 
 **本项目尚未证明 P=NP 或 P≠NP。** 旧路线中关于全部允许来源的联合证书命题也仍未闭合。
 
 1. **外部依赖与贡献归属。** 抽象分离 $\mathrm{VFPT}_{\mathbb C}\subsetneq\mathrm{VW}[1]_{\mathbb C}$ 是外部 OpenAI H Theorem 4.1 与标准 weighted Clique 成员关系的短推论；我们的 rook/clone 路线是替代证明。定量局部响应、压缩与非线性资源推论保留 CLAIMS.md 中逐项列明的 G/H 等外部前提。
-2. **本轮独立受限模型定理。** 若
+2. **上一轮独立受限模型定理。** 若
    $$\operatorname{per}_n(X)=\sum_{t=1}^{r}c_t\det(W_t\odot X),\qquad c_t\in\mathbb C,\ W_t\in\mathbb C^{n\times n},$$
    则精确项数与 border 项数满足
    $$r_n\ge\underline r_n\ge\left\lceil(3/2)^{\lfloor n/3\rfloor}\right\rceil.$$
@@ -38,6 +50,8 @@
 
 ## 可复现入口
 
+第二轮的三个复算脚本、依赖与独立审计记录见 [第二轮 README](research/2026-11-25-pnp-round2/README.md)。一般结论依赖书面证明，有限复算用于发现符号、重数和实现错误。
+
 旧 dossier 的具体环境与七组既有检查见 [REPRODUCIBILITY.md](research/2026-11-25-local-responses/REPRODUCIBILITY.md)。
 
 ```bash
@@ -46,14 +60,14 @@ python -m pip install -r requirements.txt
 python verification/run_all.py
 ```
 
-新一轮使用 SymPy 1.14.0，两个脚本可分别运行：
+上一轮使用 SymPy 1.14.0，两个脚本可分别运行：
 
 ```bash
 python research/2026-11-25-structure-pnp/verify_research.py
 python research/2026-11-25-structure-pnp/verify_weighted_determinants.py
 ```
 
-此次归档复核了文件完整性，未为了上传重复运行长时间数学验证；既有运行结果随各目录保留。根目录 MANIFEST.json 记录全部待上传文件（不含它自身）的 SHA256。
+此次归档复核了文件完整性，未为了上传重复运行长时间数学验证；既有运行结果随各目录保留。根目录 MANIFEST.json 记录当前全部文件（不含它自身）的 SHA256。
 
 ## 历史与归属
 

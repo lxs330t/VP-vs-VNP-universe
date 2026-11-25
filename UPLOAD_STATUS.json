@@ -3,16 +3,20 @@
   "repository_url": "https://github.com/lxs330t/VP-vs-VNP-universe",
   "git_url": "https://github.com/lxs330t/VP-vs-VNP-universe.git",
   "user_upload_authorized": true,
-  "remote_upload_status": "import_in_progress",
-  "remote_commit": null,
+  "remote_upload_status": "initial_import_verified",
+  "remote_commit": "b5982f01bafa8b4c0d660477988ad4dcc6843e65",
   "observations": [
     "2026-11-25: get_repo returned pull=true and push=true for lxs330t.",
-    "2026-11-25: contents API reported that the repository was empty."
+    "2026-11-25: contents API reported that the repository was empty.",
+    "2026-11-25: main was advanced without force to b5982f01bafa8b4c0d660477988ad4dcc6843e65; all 930 path/SHA/mode entries match the prepared archive."
   ],
-  "required_next_step": "Complete import and verify the remote tree; record the resulting commit.",
+  "required_next_step": "Publish and verify the second-round research content, then record its commit in a publication receipt.",
   "preservation": "Dated research directory contents are copied unchanged; only root coordination documents are new.",
   "access_verified": true,
   "repository_visibility": "private",
   "default_branch": "main",
-  "initial_repository_empty": true
+  "initial_repository_empty": true,
+  "remote_tree": "a137c0250b24903dc278bd9845c35ce0cfe1ba52",
+  "verified_import_files": 930,
+  "verified_path_sha_mode_matches": 930
 }

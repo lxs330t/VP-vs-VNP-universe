@@ -1,0 +1,26 @@
+{
+  "pages": 13,
+  "bytes": 281330,
+  "warnings": [],
+  "page_text_lengths": [
+    1510,
+    1197,
+    785,
+    857,
+    631,
+    898,
+    814,
+    1094,
+    613,
+    759,
+    1243,
+    1248,
+    2029
+  ],
+  "date": "2026-11-25",
+  "visual_review": "All 13 pages inspected; no clipping, overlap or missing Chinese glyphs observed.",
+  "latest_render_identical_to_reviewed": true,
+  "relative_links_checked": 48,
+  "missing_relative_links": [],
+  "pdf_sha256": "f63da834dc297592099d4c08c7fc53b99b0be33bcb6827471b71f143484ec73b"
+}

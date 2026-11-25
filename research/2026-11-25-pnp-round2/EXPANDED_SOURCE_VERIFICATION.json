@@ -1,0 +1,232 @@
+{
+  "seed": 33020261125,
+  "arithmetic": "integer exterior algebra; exact SymPy QQ matrix ranks",
+  "wick_checks": [
+    {
+      "d": 0,
+      "q": 0,
+      "exterior_value": 1,
+      "determinant_value": 1
+    },
+    {
+      "d": 0,
+      "q": 1,
+      "exterior_value": 0,
+      "determinant_value": 0
+    },
+    {
+      "d": 1,
+      "q": 0,
+      "exterior_value": 1,
+      "determinant_value": 1
+    },
+    {
+      "d": 1,
+      "q": 1,
+      "exterior_value": 9,
+      "determinant_value": 9
+    },
+    {
+      "d": 1,
+      "q": 2,
+      "exterior_value": 0,
+      "determinant_value": 0
+    },
+    {
+      "d": 2,
+      "q": 0,
+      "exterior_value": 1,
+      "determinant_value": 1
+    },
+    {
+      "d": 2,
+      "q": 1,
+      "exterior_value": 8,
+      "determinant_value": 8
+    },
+    {
+      "d": 2,
+      "q": 2,
+      "exterior_value": 32,
+      "determinant_value": 32
+    },
+    {
+      "d": 2,
+      "q": 3,
+      "exterior_value": 0,
+      "determinant_value": 0
+    },
+    {
+      "d": 3,
+      "q": 0,
+      "exterior_value": 1,
+      "determinant_value": 1
+    },
+    {
+      "d": 3,
+      "q": 1,
+      "exterior_value": 9,
+      "determinant_value": 9
+    },
+    {
+      "d": 3,
+      "q": 2,
+      "exterior_value": 6,
+      "determinant_value": 6
+    },
+    {
+      "d": 3,
+      "q": 3,
+      "exterior_value": -18,
+      "determinant_value": -18
+    },
+    {
+      "d": 3,
+      "q": 4,
+      "exterior_value": 0,
+      "determinant_value": 0
+    },
+    {
+      "d": 4,
+      "q": 0,
+      "exterior_value": 1,
+      "determinant_value": 1
+    },
+    {
+      "d": 4,
+      "q": 1,
+      "exterior_value": 2,
+      "determinant_value": 2
+    },
+    {
+      "d": 4,
+      "q": 2,
+      "exterior_value": 222,
+      "determinant_value": 222
+    },
+    {
+      "d": 4,
+      "q": 3,
+      "exterior_value": 3,
+      "determinant_value": 3
+    },
+    {
+      "d": 4,
+      "q": 4,
+      "exterior_value": 11100,
+      "determinant_value": 11100
+    },
+    {
+      "d": 4,
+      "q": 5,
+      "exterior_value": 0,
+      "determinant_value": 0
+    }
+  ],
+  "coefficient_identity_checks": [
+    {
+      "n": 5,
+      "d": 0,
+      "tested_permutations": 12,
+      "includes_zero_weights": true,
+      "passed": true
+    },
+    {
+      "n": 5,
+      "d": 1,
+      "tested_permutations": 12,
+      "includes_zero_weights": true,
+      "passed": true
+    },
+    {
+      "n": 5,
+      "d": 2,
+      "tested_permutations": 12,
+      "includes_zero_weights": true,
+      "passed": true
+    },
+    {
+      "n": 5,
+      "d": 3,
+      "tested_permutations": 12,
+      "includes_zero_weights": true,
+      "passed": true
+    }
+  ],
+  "one_channel_rank_checks": [
+    {
+      "n": 6,
+      "k": 2,
+      "d": 1,
+      "rank_over_QQ": 7,
+      "D_bound": 8,
+      "grassmann_bound": 8,
+      "nonconsecutive_column_partition": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "n": 9,
+      "k": 3,
+      "d": 1,
+      "rank_over_QQ": 15,
+      "D_bound": 20,
+      "grassmann_bound": 16,
+      "nonconsecutive_column_partition": [
+        6,
+        2,
+        0,
+        5,
+        4,
+        8,
+        3,
+        7,
+        1
+      ]
+    },
+    {
+      "n": 12,
+      "k": 4,
+      "d": 1,
+      "rank_over_QQ": 31,
+      "D_bound": 48,
+      "grassmann_bound": 32,
+      "nonconsecutive_column_partition": [
+        9,
+        7,
+        0,
+        11,
+        8,
+        2,
+        1,
+        3,
+        5,
+        10,
+        4,
+        6
+      ]
+    }
+  ],
+  "constants": {
+    "sum_p_3over2_squared": "25/54",
+    "H_p_nats": 0.8675632284814612,
+    "fixed_error_d_over_k_threshold": 0.05479418536216919,
+    "threshold_is_numerical_display_only": true,
+    "binomial_identity_checked_k": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "limitations": "Finite checks verify identities/instances; the general bounds rely on the written proof."
+}
