@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-26",
+  "status": "PASS",
+  "scope": "Exact checks supplement the accompanying proofs. Finite cases, seeded runs and independent reviews do not establish derandomization or P versus NP.",
+  "arithmetic": "Exact binary and extension-field arithmetic; exact nonnegative integer counts.",
+  "suites": [
+    {
+      "command": "python verify_general_algebra.py",
+      "results": "general_algebra_results.json",
+      "independent_implementation": true,
+      "production_evaluator_comparisons": 330054,
+      "corank_one_comparisons": 44156,
+      "direct_minor_checks": 8278,
+      "original_domain_checks": 10902,
+      "production_witness_extractions": 2886,
+      "domains": "Exhaustive GF(2) through r=3; exhaustive GF(4) through r=2; rank-stratified GF(4), GF(8), GF(16) through r=8; additional exact rainbow and lifted-rank controls.",
+      "note": "Check categories overlap; their counts must not be added as distinct inputs."
+    },
+    {
+      "command": "python verify_fingerprint_solver.py",
+      "results": "fingerprint_solver_results.json",
+      "complete_binary_target_instances": 4164,
+      "random_target_instances": 175,
+      "extraction_cases": 3128,
+      "domains": "All binary A of orders 1,2,3 and every target, then seeded orders 4 through 8; direct numerical controls and dense growing witness controls of orders 16,32,48.",
+      "negative_control": "Strong suffix family of order 24 returns NOT_FOUND, explicitly not a deterministic UNSAT certificate."
+    },
+    {
+      "command": "python verify_structure_quotients.py",
+      "results": "structure_quotients_results.json",
+      "matrix_checks": 687,
+      "matrix_target_table_checks": 7713,
+      "pair_closure_checks": 2432,
+      "twin_span_checks": 687,
+      "cyclic_band_target_checks": 2420,
+      "growing_controls": {
+        "unequal_blowup_variables": 161,
+        "prime_cycle_variables": 1001
+      },
+      "limits": "Actual decomposition width is charged; capped methods return UNKNOWN; these exact deterministic classes do not constitute a general deterministic solver."
+    },
+    {
+      "command": "python audit_structural_obstructions.py",
+      "results": "audit_structural_obstructions_results.json",
+      "exhaustive_family_assignments": 8176,
+      "principal_minor_comparisons": 1008,
+      "nonzero_criterion_matrices": 530,
+      "large_witness_orders": [
+        16,
+        32,
+        64,
+        128
+      ]
+    },
+    {
+      "command": "python verify_decision_boundary.py",
+      "results": "decision_boundary_results.json",
+      "graphs": 75,
+      "vertex_assignments": 5421,
+      "full_block_assignments": 1767,
+      "independent_read_only_rerun": true,
+      "limits": "Graph 3-colorability is the external hardness premise. No NP-hardness of the single-functional problem is claimed."
+    }
+  ],
+  "audit": "INDEPENDENT_AUDIT.md",
+  "formalization": "No Lean or other proof-assistant kernel replay.",
+  "artifact_sha256": {
+    "audit_structural_obstructions.py": "a57fd3a293200fc898d8f664e4bef8bc4e77091ba10cb4efd8a30a7ea3ce6607",
+    "audit_structural_obstructions_results.json": "ba30e1651fc28891e2729e2ba20a2b377124539c90df3e9e1726a4f81d2c7fb0",
+    "decision_boundary_results.json": "faaaa9432a306384fedce96ace9889d1bf9160435534d33f0494449c54affa9d",
+    "fingerprint_solver.py": "cfef25d0d4fa4bfb75a8ad8d671d405c617e8ccb5b7b2e76db8aa461507b9689",
+    "fingerprint_solver_results.json": "a76a31ebb7c7f3cc2708bf6a8ebc23f3b713dd99d3693c7ed11420c16ab28ae4",
+    "general_algebra.py": "3c5504d8d8cf43bf5af398049660562b0474551e6a8fc3ff3697a813d95f221d",
+    "general_algebra_results.json": "a85626cd05394c282855f9b6b2bab13c4b3d8ee22370359a87dd556ae7ee00a5",
+    "structure_quotients.py": "dacf9dda3a335c20926e7cdd0be2b142bffb91ed5f29a26bab9dd27d529d485f",
+    "structure_quotients_results.json": "23b6eb85a03c1514b02866bc8a21c881b909a0fe62f3bf01ed4baeaddec3a62b",
+    "verify_decision_boundary.py": "7fa8346f8addf2a49c190b2d7ebf9ea51278dc5a0889c109a455501468316e04",
+    "verify_fingerprint_solver.py": "9b87d5fc95edbed19003a3a30fe0f73de259945b67c63628a7842b228c2ff71d",
+    "verify_general_algebra.py": "80ee081f67a476088a7403b99e8256cf122f975780f154cdb3487f18aea9d3ac",
+    "verify_structure_quotients.py": "35b5b3c4833d2bfab6ff40d5d8992ed847e837155e9a4efefdb911481336b973"
+  }
+}

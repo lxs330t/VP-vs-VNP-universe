@@ -10,7 +10,7 @@ Do not ask for the same upload authorization again. Do not substitute another re
 
 Read UPLOAD_STATUS.json for the verified import record. Repository access is established. Before any later write, inspect the current remote head and preserve concurrent changes. Never force-push over unseen work. Verify the remote commit and file tree before reporting a successful upload.
 
-The first two dated research directories are preserved handoff snapshots. The latest research is research/2026-11-26-pnp-round9/. Read its README.md, ROUND9_REPORT.md, CLAIMS.md, NEXT_TARGETS.md and EXECUTION_LOG.md. Round 9 is the initial checkpoint in the requested six-hour research window; scheduled continuations are not completed research. Earlier statements that the repository URL was unknown are superseded by this root. Historical mathematical files remain unchanged; current interpretation is governed by the applicable novelty audits, CLAIMS.md and ERRATA.md.
+The first two dated research directories are preserved handoff snapshots. The latest research is research/2026-11-26-pnp-round10/. Read its README.md, ROUND10_REPORT.md, CLAIMS.md, DECISION_BOUNDARY.md, NEXT_TARGETS.md and EXECUTION_LOG.md. Round 10 is a completed independent continuation from the verified Round 9 checkpoint. A scheduled window is not evidence of six completed continuous hours, and no missing scheduled result was recovered. Earlier statements that the repository URL was unknown are superseded by this root. Historical mathematical files remain unchanged; current interpretation is governed by the applicable novelty audits, CLAIMS.md and ERRATA.md.
 
 ## Next research round
 
@@ -66,7 +66,7 @@ For a shifted t-block chain, exact expanded Walsh exclusion needs D=2^(t+1) char
 The next lift should handle collective relations among growing families of non-affine local supports while keeping products symbolic and preserving witness sections. The fixed three-plane motif, bounded-width recurrence and all other completed subroutines must not be repackaged as future work. Test any extension on the fixed-k coloring family and charge construction, verification, intermediate description and readout. General P versus NP, global novelty and Lean formalization remain unestablished.
 
 
-## Current Round 9 checkpoint
+## Historical Round 9 checkpoint
 
 Start with research/2026-11-26-pnp-round9/ROUND9_REPORT.md, CLAIMS.md,
 NEXT_TARGETS.md, literature_audit.md, principal_kernel.md and VERIFICATION.json.
@@ -97,3 +97,51 @@ schedule. Each continuation should save new concrete work in a separately
 named checkpoint, read a fresh remote head, preserve historical mathematical
 files and verify the published tree. General P versus NP remains open, and
 the retained hard coloring family has rank deficiency growing linearly.
+
+## Current Round 10 checkpoint
+
+Start with research/2026-11-26-pnp-round10/ROUND10_REPORT.md, CLAIMS.md,
+general_algebra.md, structure_quotients.md, DECISION_BOUNDARY.md,
+INDEPENDENT_AUDIT.md and VERIFICATION.json. The arbitrary binary target
+x_i(Ax)_i=0, e^T x=1 now has a complete one-sided randomized polynomial search
+implementation with direct cubic evaluation for every numerical rank, followed
+by deterministic endpoint extraction and original-witness verification.
+NOT_FOUND is not a deterministic UNSAT certificate. Fixed seeds are test
+fixtures, not derandomization. A general deterministic polynomial solver is
+still unresolved here.
+
+The existing Codex--Wang rank-deficiency preprint already establishes randomized
+tractability and endpoint extraction, and handles singular weights by
+interpolation. This round independently derives and implements direct all-rank
+formulas. Preserve that attribution; do not describe the source as incorrect.
+The included finite-field construction is polynomial for q=O(n), not for an
+arbitrary independent field degree.
+
+Completed deterministic structures include an exact eight-entry module table
+with polynomial splitter discovery and charged decomposition arity, the active
+twin-span theorem for arbitrary targets, unequal seven-cycle blowups, and the
+modular-prime family A_n=I+P+P^2. Every nonzero target is YES for n=5 or n>=8
+in that family, with direct witnesses and exact three-state transfer counts.
+An unbounded prime module therefore need not be difficult. Width limits return
+UNKNOWN, and a quotient span is never a free oracle.
+
+The strongly connected transpose counterexample has identical principal
+minors and opposite uniform-target answers. Ordinary nonsymmetric principal
+supports need not be delta-matroids. The exact odd or distinguished rainbow
+circuit formulation is available, but ordinary intersection rank tests are
+vacuous and no constraint-preserving deterministic parity reduction is proved.
+
+All fixed-A single-target answers reveal only span K(A). Multiple simultaneous
+constraints Cx=b restore NP-completeness even for a direct sum of symmetric
+swap blocks, by an explicit three-coloring reduction. Completing single-target
+derandomization does not automatically solve this joint problem. A polynomial
+deterministic SAT reduction to the present RP language would already imply
+NP=RP and must not be presumed. General P versus NP remains open.
+
+Five packaged exact suites passed, including 330,054 independent evaluator
+comparisons and an independent read-only rerun of the joint-decision verifier.
+Read the audit for the distinction between proofs, code reviews and reruns.
+The next targets are deterministic nonzero evaluation, a correct distinguished
+rainbow reduction, and joint existential compression with all costs charged.
+Publication remains authorized; inspect a fresh remote head, make only a
+nonforce descendant update, and verify both new blobs and historical identity.

@@ -1,0 +1,205 @@
+{
+  "status": "PASS",
+  "arithmetic": "exact F2 masks and nonnegative integer counts",
+  "seed": 2611261002,
+  "checks": {
+    "matrix_checks": 687,
+    "matrix_target_table_checks": 7713,
+    "pair_closure_checks": 2432,
+    "twin_span_checks": 687
+  },
+  "nested_module_width": 5,
+  "cyclic_blowups": [
+    {
+      "sizes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "variables": 7,
+      "solutions": 8,
+      "span_dimension": 6,
+      "width": 7,
+      "targets": 131
+    },
+    {
+      "sizes": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "variables": 8,
+      "solutions": 14,
+      "span_dimension": 7,
+      "width": 7,
+      "targets": 259
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "variables": 14,
+      "solutions": 449,
+      "span_dimension": 13,
+      "width": 7,
+      "targets": 83
+    },
+    {
+      "sizes": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1
+      ],
+      "variables": 10,
+      "solutions": 45,
+      "span_dimension": 9,
+      "width": 7,
+      "targets": 83
+    }
+  ],
+  "random_relabelings": 20,
+  "large_unequal_blowup": {
+    "sizes": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "variables": 161,
+    "width": 7,
+    "total_count": "86431721197918369719697150287669125709825",
+    "odd_target_count": "43215860598959184859848575143834562854912",
+    "all_ones_target": "UNSAT",
+    "nonuniform_target": "SAT"
+  },
+  "width_cap_returns": "UNKNOWN",
+  "seconds": 2.839118,
+  "invalid_supplied_tree": "REJECTED",
+  "cyclic_band_target_checks": 2420,
+  "cyclic_band_spans": [
+    {
+      "n": 1,
+      "solutions": 1,
+      "span_dimension": 0
+    },
+    {
+      "n": 2,
+      "solutions": 3,
+      "span_dimension": 2
+    },
+    {
+      "n": 3,
+      "solutions": 4,
+      "span_dimension": 2
+    },
+    {
+      "n": 4,
+      "solutions": 3,
+      "span_dimension": 2
+    },
+    {
+      "n": 5,
+      "solutions": 6,
+      "span_dimension": 5
+    },
+    {
+      "n": 6,
+      "solutions": 6,
+      "span_dimension": 4
+    },
+    {
+      "n": 7,
+      "solutions": 8,
+      "span_dimension": 6
+    },
+    {
+      "n": 8,
+      "solutions": 11,
+      "span_dimension": 8
+    },
+    {
+      "n": 9,
+      "solutions": 13,
+      "span_dimension": 9
+    },
+    {
+      "n": 10,
+      "solutions": 18,
+      "span_dimension": 10
+    },
+    {
+      "n": 11,
+      "solutions": 23,
+      "span_dimension": 11
+    },
+    {
+      "n": 12,
+      "solutions": 30,
+      "span_dimension": 12
+    },
+    {
+      "n": 13,
+      "solutions": 40,
+      "span_dimension": 13
+    },
+    {
+      "n": 14,
+      "solutions": 52,
+      "span_dimension": 14
+    },
+    {
+      "n": 15,
+      "solutions": 69,
+      "span_dimension": 15
+    },
+    {
+      "n": 16,
+      "solutions": 91,
+      "span_dimension": 16
+    },
+    {
+      "n": 17,
+      "solutions": 120,
+      "span_dimension": 17
+    },
+    {
+      "n": 18,
+      "solutions": 159,
+      "span_dimension": 18
+    }
+  ],
+  "large_prime_cycle": {
+    "n": 1001,
+    "total_count_bits": 407,
+    "odd_count_bits": 406,
+    "nonuniform_target": "SAT",
+    "all_ones_target": "SAT",
+    "method": "3-state exact transfer and explicit local-move witness"
+  },
+  "limits": [
+    "The modular-width parameter is not uniformly bounded.",
+    "Finite checks supplement the written proofs.",
+    "No general polynomial-time algorithm is established."
+  ]
+}

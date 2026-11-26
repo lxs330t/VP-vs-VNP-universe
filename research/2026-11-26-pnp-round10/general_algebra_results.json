@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "arithmetic": "exact GF(2), GF(4), GF(8), GF(16)",
+  "counts": {
+    "production_evaluator_comparisons": 330054,
+    "exhaustive_GF2": 66066,
+    "minor_expansion_checks": 8278,
+    "exhaustive_GF4": 262404,
+    "rank_stratified_extension_field_checks": 1584,
+    "odd_rainbow_circuit_checks": 3634,
+    "original_domain_fingerprint_checks": 10902,
+    "production_witness_extractions": 2886,
+    "lifted_rank_gap_cycle_controls": 2044
+  },
+  "evaluator_branches": {
+    "zero_dimension": 6,
+    "corank_one": 44156,
+    "full_rank": 283116,
+    "lower_rank": 2776
+  },
+  "seconds": 20.811409,
+  "limits": [
+    "The odd rainbow-circuit routine is an exponential verifier, not a new polynomial algorithm.",
+    "Finite field checks validate the singular-safe identities, not a general deterministic PIT claim."
+  ],
+  "additional_structural_audit_seconds": 0.116446
+}

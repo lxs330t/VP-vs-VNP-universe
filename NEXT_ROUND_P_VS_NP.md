@@ -1,4 +1,54 @@
-# Active continuation: the exceptional deficiency-one target
+# Active continuation: deterministic nonzero evaluation and joint existential constraints
+
+Updated 2026-11-26 after completed Round 10. Read the [integrated
+report](research/2026-11-26-pnp-round10/ROUND10_REPORT.md), [claim
+ledger](research/2026-11-26-pnp-round10/CLAIMS.md), [precise next
+targets](research/2026-11-26-pnp-round10/NEXT_TARGETS.md), [joint-decision
+boundary](research/2026-11-26-pnp-round10/DECISION_BOUNDARY.md), and [independent
+audit](research/2026-11-26-pnp-round10/INDEPENDENT_AUDIT.md).
+
+For arbitrary A,e the single-functional target has a completed randomized
+polynomial search implementation. Its direct numerical evaluator handles full
+rank, corank one and lower rank; a nonzero value yields a deterministic checked
+witness. Randomized tractability and endpoint extraction have an explicitly
+credited prior rank-deficiency theorem. Do not repeat this completed interface
+as a new proposal, claim that singularity was a source bug, or turn NOT_FOUND
+into a deterministic NO certificate.
+
+The next single-target advance must close deterministic nonzero evaluation or
+provide a constraint-preserving distinguished-rainbow-circuit algorithm.
+Uniform common weights fail even in dimension two. Ordinary maximum-size
+matroid intersections are vacuous. Original principal minors fail on an
+unbounded strongly connected transpose family; target-aware auxiliary
+constructions remain possible. A deterministic linear matroid parity algorithm
+is known, but the needed reduction is not supplied.
+
+Exact eight-entry modules, active twin spans, unequal seven-cycle blowups and
+the module-prime family I+P+P^2 are completed deterministic controls. Large
+module width is not intrinsic hardness. Extend their effective scope, for
+example to a growing class of low-rank intermodule interactions, while charging
+discovery, intermediate description, final decision and witness recovery.
+
+For the return to P versus NP, preserve joint existential information. All
+fixed-A single-functional answers give only span K(A). The problem x in K(A),
+Cx=b is NP-complete even on a direct sum of swap blocks; every individual
+nonzero parity target on those same blocks is trivial. A reduction from SAT
+to the present RP single-target language would already imply NP=RP and is not
+free. A universal deterministic polynomial joint solver would imply P=NP.
+
+Write English proofs, code and commits; report in Chinese. Existing
+authorization covers publication. Preserve historical mathematical files,
+inspect the fresh remote head, publish a nonforce descendant, and verify the
+resulting tree and all retained blob identities. Record actual execution.
+The missing earlier scheduled continuation is not completed research and
+must not be reported as six uninterrupted hours. General P versus NP remains
+open; no Lean replay or global priority claim is established.
+
+---
+
+## Historical Round 9 handoff (superseded by the active targets above)
+
+# The exceptional deficiency-one target
 
 Updated 2026-11-26 after the first Round 9 checkpoint. Read the [integrated
 report](research/2026-11-26-pnp-round9/ROUND9_REPORT.md), [claim ledger](research/2026-11-26-pnp-round9/CLAIMS.md),

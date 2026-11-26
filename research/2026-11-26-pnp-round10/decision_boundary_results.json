@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "checks": {
+    "graphs": 75,
+    "vertex_assignments": 5421,
+    "full_block_assignments": 1767
+  },
+  "fixed_single_target_summary_counterexample": {
+    "zero_matrix_K": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "swap_matrix_K": [
+      0,
+      1,
+      2
+    ],
+    "same_span": true,
+    "joint_target_missing_only_in_swap": 3
+  },
+  "limits": [
+    "Finite checks supplement the direct all-graph reduction.",
+    "The hardness statement imports established graph 3-colorability.",
+    "No NP-hardness of the single-functional problem is claimed."
+  ]
+}
